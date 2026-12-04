@@ -17,6 +17,7 @@ SpaceSense is an offline-first Android storage analyzer: show what fills the pho
 ## Documents
 
 - [docs/SYSTEM_DESIGN.md](docs/SYSTEM_DESIGN.md): the spec (in Vietnamese). Code comments cite its sections as `§n`. Read the relevant section before implementing a feature. `[HYP]` marks unverified assumptions; `[DECISION]` marks changeable design choices.
+- [docs/UI_DESIGN_SYSTEM.md](docs/UI_DESIGN_SYSTEM.md): UI colors, type, spacing and UI content rules (in Vietnamese). Read before building or changing screens.
 - [docs/APK_FEATURE_ANALYSIS.md](docs/APK_FEATURE_ANALYSIS.md): background research on competitor APKs behind the product and scope choices (in Vietnamese).
 - [docs/agents/issue-tracker.md](docs/agents/issue-tracker.md): how skills read and write GitHub issues.
 - [docs/agents/triage-labels.md](docs/agents/triage-labels.md): triage role to label mapping.
