@@ -1,0 +1,254 @@
+# SpaceSense – Mô tả màn hình (bước 4)
+
+Ngày: 2026-12-05. Trạng thái: **đã duyệt**; gồm cả phần bổ sung sau bước 5 (xem [FEATURE_MATRIX.md](FEATURE_MATRIX.md) mục 6).
+
+Quy ước chung cho mọi màn: offline không đổi gì trừ khi ghi khác; thành công của thao tác nhỏ báo bằng `SnackBar`; nút Back của hệ thống đi lên một cấp. Bottom sheet cuộn được khi nội dung cao hơn màn. Thanh hành động cuối màn theo quy tắc chữ lớn ở C04 ([DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)).
+
+Mockup: [prototype/index.html](prototype/index.html), số liệu mẫu. Mã component `C..` xem [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md), mã `F..` xem [FEATURE_MATRIX.md](FEATURE_MATRIX.md), luồng xem [USER_FLOWS.md](USER_FLOWS.md).
+
+Chuỗi trong mockup là bản tiếng Việt mẫu; code lấy từ ARB.
+
+## S02 – Trang chủ
+
+Tính năng: F03, F10, F11, F12, F13. Mockup: [s02-home.html](prototype/s02-home.html).
+
+**Bố cục** (trên xuống):
+
+1. App bar: "SpaceSense".
+2. Số lớn "Còn trống X GB", dòng "Đã dùng … trong …".
+3. `StorageRuler` (C01).
+4. Thẻ danh sách 4 `CategoryRow` (C02).
+5. Tối đa 2 `SuggestionCard` (C03): kết quả quét (tonal), thùng rác (viền).
+6. Nút "Quét" (filled, 56dp) cố định trên `NavigationBar`.
+
+Nội dung 2–5 cuộn được; nút và thanh điều hướng đứng yên.
+
+**Trạng thái**
+
+| Trạng thái | Hiển thị |
+|---|---|
+| Thành công | Như trên |
+| Rỗng (chưa quét) | Thẻ "Chưa quét lần nào" thay các thẻ gợi ý. Thẻ thùng rác ẩn khi thùng rác trống |
+| Loading | Khung xám theo bố cục, giữ nút Quét ẩn đến khi biết quyền |
+| Đang quét | Thẻ tiến trình trên cùng; nút đổi thành "Xem tiến trình" |
+| Chưa có quyền | Vẫn hiện tổng và dung lượng trống; `StateView` kèm "Cấp quyền" thay danh mục và nút Quét |
+| Quyền giới hạn | Banner kèm "Cho phép tất cả" |
+| Chưa có quyền âm thanh | Hàng âm thanh ghi "Chưa cấp quyền", kèm chú thích phần này đang tính vào "Khác" |
+| Lỗi | Banner kèm "Thử lại", giữ số liệu lần trước |
+| Offline | Không đổi |
+
+**Tương tác**
+
+- "Quét": mở S03, chạy cả trùng 100% và chụp liên tiếp.
+- Hàng Ảnh, Video, Âm thanh: S07. Hàng "Khác": sheet S08.
+- Thẻ kết quả: S04. Thẻ thùng rác: S10.
+- Thẻ "Công cụ" sau các thẻ gợi ý: Nén ảnh (GĐ 1.5) mở S12, Tự dọn (GĐ 2) mở S14, Theo album (GĐ 2) mở S15. Hai mục đầu ghi "Pro" và mở S16 khi chưa mua. Bản MVP không có thẻ này.
+
+## S04 – Kết quả quét
+
+Tính năng: F03, F23, F24, F25, F30, F31, F32, F34, F40, F41, F53. Mockup: [s04-results.html](prototype/s04-results.html).
+
+**Bố cục**
+
+1. App bar có nút quay lại.
+2. Số lớn dung lượng có thể lấy lại, dòng số nhóm và số mục bị bỏ qua.
+3. `FilterChip`: Tất cả, Trùng 100%, Chụp liên tiếp.
+4. Danh sách `DupGroupCard` (C05), sắp theo dung lượng lấy lại được.
+5. `AdSlot` (C11) sau nhóm thứ hai (chỉ Free).
+6. `WhatIfBar` (C04) cố định cuối màn khi có mục được chọn.
+
+**Trạng thái**
+
+| Trạng thái | Hiển thị |
+|---|---|
+| Thành công | Nhóm trùng 100% được chọn sẵn; nhóm chụp liên tiếp không |
+| Chưa chọn gì | Ẩn `WhatIfBar` |
+| Loading | Khung xám |
+| Rỗng | "Không tìm thấy ảnh trùng", số ảnh đã xem và bỏ qua, "Về Trang chủ" |
+| Lỗi | "Quét bị dừng", nói rõ chưa xoá gì, "Quét lại" |
+| Quyền giới hạn | Banner như S02, trên số lớn |
+| Bộ lọc rỗng | "Không còn nhóm …", "Xem tất cả" |
+| Chữ rất lớn | Thanh thu gọn và sheet dọn (C04) |
+| Offline | `AdSlot` ẩn, còn lại không đổi |
+
+**Tương tác**
+
+- Ô chọn của thẻ: chọn hoặc bỏ mọi ảnh trừ ảnh "Giữ" (một chạm).
+- Chạm thẻ: S05 (đổi ảnh giữ, chọn từng ảnh). Chạm ảnh: S06.
+- Nhóm nhiều hơn 3 ảnh: hiện 2 ảnh, ô thứ ba ghi "+N", mở S05.
+- Hai nút xoá mở thẳng hộp thoại hệ thống. Đồng ý thì sang S09; huỷ thì ở lại, giữ lựa chọn.
+- "Tìm ảnh tương tự toàn thư viện" (F26, GĐ 1.5): dưới số lớn; Free ghi thêm "Pro" và mở S16; Pro chạy quét riêng qua S03 rồi mở danh sách "Ảnh tương tự", không chọn sẵn. Bản MVP không có nút này.
+- Đổi bộ lọc giữ nguyên lựa chọn; `WhatIfBar` luôn tính cả mục đang bị ẩn `[DECISION]`.
+- Bộ lọc không còn nhóm: thông báo và "Xem tất cả".
+
+## S09 – Kết quả dọn
+
+Tính năng: F42, F44, F54. Mockup: [s09-cleanup-result.html](prototype/s09-cleanup-result.html).
+
+**Bố cục**: biểu tượng, tiêu đề nói đã làm gì, `ResultSummary` (C10), các nút ở cuối màn với "Xong" (filled) dưới cùng. Không có app bar.
+
+**Trạng thái**
+
+| Trạng thái | Hiển thị | Nút |
+|---|---|---|
+| Chuyển vào thùng rác | 0 MB giải phóng ngay, X MB chờ; nói rõ máy chưa trống thêm | Xong, Hoàn tác, Dọn thùng rác |
+| Xoá vĩnh viễn | X MB giải phóng ngay; dung lượng trống mới | Xong |
+| Lỗi một phần | Số ảnh làm được và không làm được | Xong, Thử lại, Hoàn tác |
+| Loading | "Đang chuyển vào thùng rác" hoặc "Đang xoá" | Không |
+| Lỗi một phần khi xoá vĩnh viễn | Số ảnh đã xoá và còn lại, X MB giải phóng ngay | Xong, Thử lại |
+| Rỗng | Không có: huỷ ở hộp thoại hệ thống thì không mở S09 | – |
+| Offline | Không đổi | – |
+
+**Tương tác**
+
+- "Xong": interstitial (Free, tối đa 1 lần mỗi phiên, bỏ qua nếu chưa tải được) rồi về S02.
+- "Hoàn tác": hộp thoại hệ thống khôi phục, rồi về S04.
+- "Dọn thùng rác": S10.
+- Nút Back của hệ thống: về S02, không quảng cáo.
+
+## S01 – Onboarding
+
+Tính năng: F01, F02, F04, F74. Mockup: [s01-onboarding.html](prototype/s01-onboarding.html).
+
+- **Bố cục:** biểu tượng và tiêu đề; thẻ 3 ý (vì sao cần quyền, ảnh không rời máy, người dùng quyết định xoá gì); công tắc "Gửi dữ liệu ẩn danh" mặc định tắt; liên kết chính sách; cuối màn "Để sau" và "Cho phép xem ảnh và video".
+- **Trạng thái:** một trạng thái. Loading là hộp thoại hệ thống; từ chối thì sang S02 "chưa có quyền"; không có trạng thái rỗng hay lỗi.
+- **Tương tác:** đồng ý quyền, rồi biểu mẫu UMP (EU/UK, giao diện của Google), rồi S02. "Để sau": S02 chưa có quyền.
+
+## S03 – Đang quét
+
+Tính năng: F20, F21, F22. Mockup: [s03-scanning.html](prototype/s03-scanning.html).
+
+- **Bố cục:** số đã xử lý, thanh tiến trình, danh sách 4 giai đoạn (`ScanProgress`, C09), chú thích quét tiếp khi rời màn, nút "Huỷ".
+- **Trạng thái:** loading là thanh bất định khi chưa biết tổng; lỗi nói rõ nguyên nhân và chưa xoá gì; thành công tự chuyển sang S04; rỗng nằm ở S04.
+- **Tương tác:** "Huỷ" dừng quét và về S02. Back chỉ rời màn, quét vẫn chạy (N01).
+- **Quyền thông báo** (Android 13+) `[DECISION]`: chưa có quyền thì không hứa thông báo; nút "Báo tiến trình ở thông báo" mở hộp thoại hệ thống. Không hỏi tự động, không chặn quét. Từ chối thì giữ nguyên màn; bị từ chối hẳn thì ẩn nút.
+- **Quét toàn thư viện** (F26, GĐ 1.5): cùng màn, ba giai đoạn riêng.
+
+## S05 – Chi tiết nhóm
+
+Tính năng: F31, F32, F34, F40, F41. Mockup: [s05-group.html](prototype/s05-group.html).
+
+- **Bố cục:** app bar ghi loại và số ảnh; `ReasonLine`; mỗi ảnh một thẻ (ảnh lớn, ngày, dung lượng, thư mục, ô chọn, "Giữ ảnh này"); `WhatIfBar` khi có chọn.
+- **Trạng thái:** loading khung xám; rỗng khi nhóm không còn; lỗi đọc nhóm có "Thử lại"; ảnh thu nhỏ lỗi thì hiện biểu tượng, vẫn giữ thông tin chữ.
+- **Tương tác:** "Giữ ảnh này" chuyển nhãn "Giữ", bỏ chọn ảnh đó. Ảnh đang "Giữ" không có ô chọn nên không thể xoá cả nhóm. Chạm ảnh: S06.
+
+## S06 – Xem và so sánh ảnh
+
+Tính năng: F33. Mockup: [s06-compare.html](prototype/s06-compare.html).
+
+- **Bố cục:** từ nhóm thì hai ảnh xếp trên dưới, kèm độ phân giải, dung lượng, giờ chụp; từ danh mục thì một ảnh.
+- **Trạng thái:** loading khung xám; lỗi "Không mở được ảnh". Không có trạng thái rỗng.
+- **Tương tác:** vuốt ngang đổi ảnh so với ảnh "Giữ"; chụm để phóng to, hai ảnh phóng cùng vị trí `[HYP]`. Mọi thao tác vuốt có nút thay thế: "Ảnh trước", "Ảnh sau" ở cuối màn.
+
+## S07 – Danh mục
+
+Tính năng: F05, F34, F40, F41, F90. Mockup: [s07-category.html](prototype/s07-category.html).
+
+- **Bố cục:** app bar tên danh mục và tổng; danh sách sắp theo dung lượng (ảnh nhỏ, tên, dung lượng, ngày, ô chọn); `WhatIfBar` khi có chọn. Không chọn sẵn.
+- **Trạng thái:** loading, rỗng, lỗi, chưa có quyền âm thanh (xin quyền khi mở). Quyền giới hạn: banner như S02.
+- **Lọc theo album** (từ S15, GĐ 2): app bar ghi tên album và dung lượng.
+- **Tương tác:** chạm hàng mở S06 hoặc trình phát của hệ thống (video, âm thanh); chạm ô chọn để chọn.
+
+## S08 – Phần "Khác"
+
+Tính năng: F11. Mockup: [s08-other.html](prototype/s08-other.html).
+
+- **Bố cục:** bottom sheet: tổng, cách tính, gồm những gì, vì sao không liệt kê được.
+- **Trạng thái:** thêm đoạn cảnh báo và "Cho phép tất cả" khi quyền giới hạn hoặc thiếu quyền âm thanh. Không có loading hay lỗi (số liệu đã có từ S02).
+- **Tương tác:** vuốt xuống, chạm nền hoặc "Đã hiểu" để đóng.
+
+## S10 – Thùng rác
+
+Tính năng: F43, F44, F45. Mockup: [s10-trash.html](prototype/s10-trash.html).
+
+- **Bố cục:** dung lượng đang giữ và nói rõ vẫn chiếm chỗ; "Lịch sử dọn"; "Chọn tất cả"; danh sách kèm số ngày còn lại; khi có chọn thì thanh hành động trên `NavigationBar`: "Xoá vĩnh viễn" và "Khôi phục" (nút chính).
+- **Trạng thái:** loading, rỗng, lỗi; thành công báo bằng `SnackBar` và cập nhật tổng.
+- **Chữ rất lớn:** thanh hành động thu gọn theo C04.
+- **Tương tác:** cả hai hành động mở hộp thoại hệ thống; huỷ thì giữ lựa chọn.
+
+## S11 – Lịch sử dọn
+
+Tính năng: F46. Mockup: [s11-history.html](prototype/s11-history.html).
+
+- **Bố cục:** tổng đã giải phóng (chỉ tính xoá vĩnh viễn qua app), danh sách mới nhất trước.
+- **Trạng thái:** loading, rỗng, lỗi.
+- **Tương tác:** chỉ xem. Mục hệ thống tự xoá sau 30 ngày không được ghi `[HYP]`.
+
+## S12 – Nén ảnh (GĐ 1.5)
+
+Tính năng: F60, F64. Mockup: [s12-compress.html](prototype/s12-compress.html).
+
+- **Bố cục:** `SegmentedButton` 3 mức, mô tả mức, `FilterChip` "Chưa nén" và "Đã nén", lưới ảnh, ước tính trước và sau, nút "Nén N ảnh".
+- **Trạng thái:** chưa chọn (nút tắt), đang ước tính, rỗng, lỗi. Người dùng Free chạm thẻ Nén ảnh thì mở S16.
+- **Tương tác:** đổi mức hoặc lựa chọn thì ước tính lại.
+- **Ảnh đã nén** (F64) `[DECISION]`: cả ảnh gốc đã nén lẫn bản nén nằm ở "Đã nén", có nhãn, không chọn được. Tệp bị sửa (đổi dung lượng hoặc ngày sửa) thì mất đánh dấu. Mọi ảnh đã nén: trạng thái rỗng kèm "Xem ảnh đã nén".
+
+## S13 – Tiến trình và kết quả nén (GĐ 1.5)
+
+Tính năng: F61. Mockup: [s13-compress-result.html](prototype/s13-compress-result.html).
+
+- **Bố cục:** tiến trình huỷ được; kết quả gồm hai số (ảnh gốc, bản nén), nói rõ máy đang dùng thêm chỗ; "Giữ ảnh gốc" (nút chính) và "Chuyển ảnh gốc vào thùng rác".
+- **Trạng thái:** đang nén, xong, lỗi một phần, hết chỗ. Huỷ giữa chừng thì giữ các bản đã tạo, báo số lượng và cho cùng hai lựa chọn như khi xong.
+- **Tương tác:** chuyển ảnh gốc qua hộp thoại hệ thống rồi sang S09. Chỉ chuyển ảnh gốc đã nén thành công.
+
+## S14 – Tự dọn (GĐ 2)
+
+Tính năng: F06, F07, F62, F63. Mockup: [s14-auto-clean.html](prototype/s14-auto-clean.html).
+
+- **Bố cục:** công tắc quy tắc; số ngày 30, 60, 90 `[DECISION]`; tần suất; công tắc "Dọn không cần hỏi lại" (`MANAGE_MEDIA`); số ảnh đang khớp.
+- **Trạng thái:** tắt, bật, thiếu quyền thông báo, không ảnh nào khớp, loading, lỗi lưu. Màn "xem lại trước khi dọn" mở từ N02 hoặc "Xem danh sách".
+- **Tương tác:** thay đổi lưu ngay. Bật lần đầu xin quyền thông báo. Công tắc `MANAGE_MEDIA` mở cài đặt hệ thống.
+
+## S15 – Dung lượng theo album (GĐ 2)
+
+Tính năng: F82. Mockup: [s15-albums.html](prototype/s15-albums.html).
+
+- `[DECISION]` F82 ghi là treemap; thiết kế dùng danh sách có thanh tỉ lệ cho đúng hướng A (chữ lớn, tên album dài, TalkBack).
+- **Trạng thái:** loading, rỗng, lỗi, quyền giới hạn.
+- **Tương tác:** chạm album mở S07 đã lọc theo album (có mockup ở S07).
+
+## S16 – Pro
+
+Tính năng: F50, F51, F52, F55. Mockup: [s16-pro.html](prototype/s16-pro.html).
+
+- **Bố cục:** hộp thoại toàn màn có nút đóng; bảng Free/Pro chỉ gồm tính năng đã phát hành; "Khôi phục giao dịch mua" và nút mua kèm giá từ Play Billing. Giá trong mockup là giá mẫu.
+- **Trạng thái:** loading giá, offline hoặc lỗi giá (không hiện nút mua), đang chờ, không tìm thấy giao dịch, thành công. Không có trạng thái rỗng.
+- **Tương tác:** huỷ ở bảng thanh toán thì ở lại; "Tiếp tục" quay lại chỗ đã mở paywall.
+
+## S17 – Cài đặt
+
+Tính năng: F27, F52, F72, F74, F81. Mockup: [s17-settings.html](prototype/s17-settings.html).
+
+- **Bố cục:** Pro và khôi phục mua; Ngôn ngữ; Độ nhạy (Pro, GĐ 1.5); Nhắc dọn (GĐ 2); Lịch sử dọn; Gửi dữ liệu ẩn danh; Lựa chọn quảng cáo (chỉ khi UMP yêu cầu, ẩn với Pro); Chính sách; Báo lỗi bản dịch.
+- **Trạng thái:** offline khi mở liên kết thì hiện banner. Không có loading, rỗng.
+- **Tương tác:** "Báo lỗi bản dịch" mở email soạn sẵn ngôn ngữ và khoá chuỗi.
+- **Nhắc dọn** (GĐ 2): bật lần đầu xin quyền thông báo. Từ chối thì công tắc vẫn tắt, banner kèm "Mở cài đặt".
+
+## S18 – Ngôn ngữ
+
+Tính năng: F70. Mockup: [s18-language.html](prototype/s18-language.html).
+
+- **Bố cục:** "Theo hệ thống" rồi 20 ngôn ngữ bằng tên bản địa.
+- **Trạng thái:** một trạng thái (dữ liệu nằm trong app).
+- **Tương tác:** chọn là áp dụng ngay; tiếng Ả Rập đổi sang RTL.
+
+## N01–N03 – Thông báo
+
+Tính năng: F21, F63, F81. Mockup: [n01-notifications.html](prototype/n01-notifications.html). Khung thông báo do hệ thống vẽ; mockup chỉ chốt nội dung và nút.
+
+| Mã | Khi nào | Nút | Chạm thông báo |
+|---|---|---|---|
+| N01 | Đang quét khi app ở nền, đã có quyền thông báo | Huỷ | S03 |
+| N02 đã dọn | Quy tắc chạy, có `MANAGE_MEDIA` | Hoàn tác | S10 |
+| N02 chờ xác nhận | Quy tắc chạy, không có quyền | Xem lại | Danh sách xem lại (S14) |
+| N03 (GĐ 2) | Nhắc hằng tháng | Mở | S02 |
+
+Chuỗi thông báo không có engine Flutter nằm ở tài nguyên Android, sinh từ ARB (SD §16.3).
+
+## W01 – Widget (GĐ 2)
+
+Tính năng: F80. Mockup: [w01-widget.html](prototype/w01-widget.html).
+
+- **Bố cục:** dung lượng trống, thanh đã dùng, dòng đã dùng trên tổng.
+- **Trạng thái:** loading, khoá khi chưa có Pro `[DECISION]` (BC §12 xếp Pro, SD không nêu), lỗi.
+- **Tương tác:** chạm mở S02; bản khoá mở S16.

@@ -131,6 +131,7 @@ Nhãn: `[REA]` đã xác minh bằng REA trên APK tham khảo · `[HYP]` giả 
 | `dup_group` | `group_id` | `type(exact/similar)`, `member_ids`, `keep_id`, `reason_code`, `reason_params`, `bytes_reclaimable` | Có thể tính lại; lưu để mở app nhanh |
 | `cleanup_log` | `id` | `ts`, `action`, `count`, `bytes` | Hiển thị lịch sử và tổng đã giải phóng |
 | `rule` | `id` | `type`, `params_json`, `enabled`, `last_run` | Pro |
+| `compressed` | `media_id` | `size`, `date_modified`, `ts` | Ảnh gốc đã nén và bản nén, để không nén lại; bỏ đánh dấu khi `size/date_modified` đổi. Pro, GĐ 1.5 |
 
 Cài đặt đơn giản (ngưỡng, đã xem onboarding, trạng thái consent, cache Pro) dùng DataStore/SharedPreferences. Không lưu bản sao nội dung ảnh; chỉ lưu `media_id` và số liệu suy ra.
 
@@ -180,7 +181,7 @@ Quy tắc ads: không hiển thị khi đang quét/xoá, không ở màn xin quy
 | `READ_MEDIA_VISUAL_USER_SELECTED` (API 34+) | truy cập một phần | Hỗ trợ giảm cấp |
 | `READ_MEDIA_AUDIO` | danh mục âm thanh | Xin khi cần |
 | `ACCESS_MEDIA_LOCATION` | – | **Không xin** (không cần vị trí EXIF cho quét) |
-| `POST_NOTIFICATIONS` | thông báo quy tắc tự dọn | Xin khi bật quy tắc |
+| `POST_NOTIFICATIONS` | thông báo quy tắc tự dọn, nhắc hằng tháng, tiến trình quét | Xin khi bật quy tắc hoặc nhắc hằng tháng; khi quét chỉ xin nếu người dùng bấm nút ở màn quét, không chặn quét `[DECISION]`. Chưa cấp thì quét vẫn chạy, thông báo tiến trình không hiện trong khay `[HYP]` |
 | `MANAGE_MEDIA` | quy tắc tự dọn không hộp thoại | Tuỳ chọn, người dùng tự cấp; `[HYP]` kiểm chứng |
 | `INTERNET`, `ACCESS_NETWORK_STATE`, `AD_ID` | ads/billing/analytics | Khai báo trong Data safety |
 
