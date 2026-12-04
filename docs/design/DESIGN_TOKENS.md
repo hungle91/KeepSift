@@ -1,6 +1,6 @@
-# SpaceSense – UI Design System
+# SpaceSense – Design tokens
 
-Ghi lại giao diện app đang dùng tại `main@d17542b` (2026-12-04). Nguồn trong code: `ThemeData(colorSchemeSeed: Colors.indigo)` ở `lib/main.dart`; quy tắc lấy từ [SYSTEM_DESIGN.md](SYSTEM_DESIGN.md) §7 và §16. Bản xem trực quan (riêng tư): https://claude.ai/artifact/3fpBLFUc1d156oXkZZTFbm
+Ghi lại giao diện app đang dùng tại `main@d17542b` (2026-12-04). Nguồn trong code: `ThemeData(colorSchemeSeed: Colors.indigo)` ở `lib/main.dart`; quy tắc lấy từ [SYSTEM_DESIGN.md](../SYSTEM_DESIGN.md) §7 và §16. Bản xem trực quan (riêng tư): https://claude.ai/artifact/3fpBLFUc1d156oXkZZTFbm
 
 ## Nguyên tắc nội dung
 

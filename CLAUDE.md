@@ -17,10 +17,10 @@ SpaceSense is an offline-first Android storage analyzer: show what fills the pho
 ## Documents
 
 - [docs/SYSTEM_DESIGN.md](docs/SYSTEM_DESIGN.md): the spec (in Vietnamese). Code comments cite its sections as `§n`. Read the relevant section before implementing a feature. `[HYP]` marks unverified assumptions; `[DECISION]` marks changeable design choices.
-- [docs/UI_DESIGN_SYSTEM.md](docs/UI_DESIGN_SYSTEM.md): UI colors, type, spacing and UI content rules (in Vietnamese). Read before building or changing screens.
+- [docs/design/DESIGN_TOKENS.md](docs/design/DESIGN_TOKENS.md): color roles, type scale, spacing, radius and UI content, accessibility and brand rules (in Vietnamese). Read before building or changing screens.
 - [docs/design/FEATURE_MATRIX.md](docs/design/FEATURE_MATRIX.md): feature codes, priorities, target users, screen mapping and open design questions (in Vietnamese). Read before designing or building a screen.
 - [docs/design/USER_FLOWS.md](docs/design/USER_FLOWS.md): navigation structure, screen codes `S..` and user flows in Mermaid (in Vietnamese). Read before adding a screen or changing navigation.
-- [docs/design/DESIGN_SYSTEM.md](docs/design/DESIGN_SYSTEM.md): chosen visual direction, design tokens and shared components, extending UI_DESIGN_SYSTEM.md (in Vietnamese). Read before building a component.
+- [docs/design/DESIGN_SYSTEM.md](docs/design/DESIGN_SYSTEM.md): chosen visual direction, token usage and shared components, extending DESIGN_TOKENS.md (in Vietnamese). Read before building a component.
 - [docs/design/SCREENS.md](docs/design/SCREENS.md): per-screen layout, components, states and interactions, with HTML mockups in `docs/design/prototype/` (in Vietnamese). Read before building a screen.
 - [docs/APK_FEATURE_ANALYSIS.md](docs/APK_FEATURE_ANALYSIS.md): background research on competitor APKs behind the product and scope choices (in Vietnamese).
 - [docs/agents/issue-tracker.md](docs/agents/issue-tracker.md): how skills read and write GitHub issues.
@@ -60,6 +60,16 @@ Scaffold only. The Pigeon bridge is generated but `MainActivity` registers no im
 - Similar-photo thresholds favor precision over recall.
 - Real progress only: no artificial delays. Ads never block a task and initialize only after UMP consent.
 - Photos and hashes never leave the device; analytics carry no file names, paths or hashes.
+
+## Screens follow the prototype
+
+When you add or change a screen, match its mockup in `docs/design/prototype/` (one HTML file per screen code, listed in `index.html`).
+
+- Before coding, read the mockup, that screen's section in `docs/design/SCREENS.md`, and the components it uses in `docs/design/DESIGN_SYSTEM.md`.
+- Match layout, element order, components, button emphasis, and every state the mockup draws.
+- Behavior comes from `SCREENS.md`; colors, type and spacing come from `docs/design/DESIGN_TOKENS.md` (category colors from `DESIGN_SYSTEM.md`), not from values copied out of the HTML.
+- Sample numbers and Vietnamese strings in the mockup are placeholders; real strings come from ARB.
+- If the screen or state has no mockup, or the mockup cannot be built as drawn or conflicts with the docs, ask the user before deviating. Once agreed, update the mockup and `SCREENS.md` too.
 
 ## UI and localization
 

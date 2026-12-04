@@ -2,7 +2,7 @@
 
 Ngày: 2026-12-05. Trạng thái: **đã duyệt**. Hướng đã chọn: **A – Thước dung lượng**. Mockup token và component (sáng, tối) trên [canvas](https://claude.ai/artifact/BFohtYCRoYWHAGd4Yu4hc7).
 
-Tài liệu này mở rộng [UI_DESIGN_SYSTEM.md](../UI_DESIGN_SYSTEM.md). Bảng màu theo role, thang chữ, khoảng cách và bo góc gốc nằm ở đó, không chép lại.
+Tài liệu này mở rộng [DESIGN_TOKENS.md](DESIGN_TOKENS.md). Bảng màu theo role, thang chữ, khoảng cách và bo góc gốc nằm ở đó, không chép lại.
 
 ## 1. Nguyên tắc của hướng A
 
