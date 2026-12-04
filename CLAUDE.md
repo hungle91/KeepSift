@@ -16,6 +16,7 @@ SpaceSense is an offline-first Android storage analyzer: show what fills the pho
 
 ## Documents
 
+- [GLOSSARY.md](GLOSSARY.md): domain terms and the words to avoid (in Vietnamese). Use its terms in issues, code names and UI copy.
 - [docs/SYSTEM_DESIGN.md](docs/SYSTEM_DESIGN.md): the spec (in Vietnamese). Code comments cite its sections as `§n`. Read the relevant section before implementing a feature. `[HYP]` marks unverified assumptions; `[DECISION]` marks changeable design choices.
 - [docs/design/DESIGN_TOKENS.md](docs/design/DESIGN_TOKENS.md): color roles, type scale, spacing, radius and UI content, accessibility and brand rules (in Vietnamese). Read before building or changing screens.
 - [docs/design/FEATURE_MATRIX.md](docs/design/FEATURE_MATRIX.md): feature codes, priorities, target users, screen mapping and open design questions (in Vietnamese). Read before designing or building a screen.
