@@ -18,6 +18,9 @@ SpaceSense is an offline-first Android storage analyzer: show what fills the pho
 
 - [docs/SYSTEM_DESIGN.md](docs/SYSTEM_DESIGN.md): the spec (in Vietnamese). Code comments cite its sections as `§n`. Read the relevant section before implementing a feature. `[HYP]` marks unverified assumptions; `[DECISION]` marks changeable design choices.
 - [docs/APK_FEATURE_ANALYSIS.md](docs/APK_FEATURE_ANALYSIS.md): background research on competitor APKs behind the product and scope choices (in Vietnamese).
+- [docs/agents/issue-tracker.md](docs/agents/issue-tracker.md): how skills read and write GitHub issues.
+- [docs/agents/triage-labels.md](docs/agents/triage-labels.md): triage role to label mapping.
+- [docs/agents/domain.md](docs/agents/domain.md): how skills use the glossary and ADRs.
 
 ## Commands
 
@@ -60,3 +63,17 @@ Scaffold only. The Pigeon bridge is generated but `MainActivity` registers no im
 - English is the fallback locale (`preferred-supported-locales` in `l10n.yaml`).
 - Arabic is RTL: use `start`/`end`, `EdgeInsetsDirectional` and `AlignmentDirectional`. Do not fix widths around translated text.
 - A new language needs an ARB file and an entry in `android/app/src/main/res/xml/locales_config.xml`. Keep `bundle.language.enableSplit = false`.
+
+## Agent skills
+
+### Issue tracker
+
+Issues and specs live in GitHub Issues of `hungle91/SpaceSense` (`gh` CLI). See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five default labels, unchanged. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
