@@ -1,0 +1,349 @@
+# SpaceSense – System Design
+
+Ngày: 2026-12-04. Nguồn gốc: `APK_FEATURE_ANALYSIS.md` (mục 11–16, Phụ lục A) và các phân tích đi kèm.
+Nhãn: `[REA]` đã xác minh bằng REA trên APK tham khảo · `[HYP]` giả thuyết cần kiểm chứng trước khi dựa vào · `[DECISION]` quyết định thiết kế (có lý do, đổi được nếu có bằng chứng mới).
+
+## 1. Mục tiêu và phạm vi
+
+**Sản phẩm.** SpaceSense là ứng dụng Android giúp người dùng *hiểu* điện thoại đầy vì cái gì (ảnh, video, âm thanh), tìm ảnh trùng/tương tự, xem trước số GB sẽ giải phóng (What-if), rồi mới xoá, kèm lý do cho mỗi đề xuất. Offline-first, một nhà phát triển, không backend, không đăng nhập. Pro mua đứt.
+
+**Trong phạm vi MVP** (khớp mục 13 của báo cáo):
+- Home: tổng/trống bộ nhớ, phân loại theo danh mục (ảnh, video, âm thanh, khác).
+- Quét ảnh trùng 100% và ảnh tương tự; nhóm, xem trước, chọn, What-if, xoá/chuyển thùng rác.
+- Thùng rác khôi phục được.
+- Pro lifetime (bỏ ads, ảnh tương tự nâng cao, nén ảnh, quy tắc tự dọn).
+- Ads nhẹ (AdMob + UMP) cho bản Free.
+- Đa ngôn ngữ: 20 ngôn ngữ, mặc định tiếng Anh, hỗ trợ RTL (tiếng Ả Rập) – xem §16.
+
+**Ngoài phạm vi** (mục 12 báo cáo): đăng nhập, cloud, sync, AI, treemap toàn file, cache/app ít dùng, process killer, dọn thông báo, accessibility, đo pin, iOS (sản phẩm riêng, dùng PhotoKit).
+
+**Ràng buộc.** Một người làm; chi phí vận hành thấp; ảnh người dùng không rời thiết bị; qua được rà soát quyền của Google Play.
+
+## 2. Bài học từ APK tham khảo → quyết định thiết kế
+
+| Quan sát `[REA]` (Phụ lục A) | Hệ quả thiết kế |
+|---|---|
+| CleanMax tìm ảnh trùng bằng average-hash 8×8, Hamming ≤ 10, so sánh mọi cặp O(n²), đọc cột `_data` | Pipeline 2 tầng: trùng chính xác (size + checksum) rồi ảnh tương tự bằng dHash trong cửa sổ thời gian/BK-tree; chỉ dùng MediaStore ID + `Uri`, không dùng đường dẫn file |
+| CleanMax kéo dài thời gian quét tối thiểu ~3 giây bằng `Thread.sleep` và có dialog quảng cáo chặn luồng | Không loading giả; tiến trình là số thật; ads không chặn tác vụ |
+| CleanMax lưu ID ảnh đã nén trong Room để tách "đã nén/chưa nén" | Giữ ý tưởng: bảng chỉ mục cục bộ + log tác vụ |
+| Avast: `AutoCleanFrequency` (ngày/3 ngày/tuần/2 tuần/tháng), lọc theo tuổi file, thông báo dung lượng đã dọn, `PremiumService` quyết định cho phép chạy | Quy tắc tự dọn (Pro) theo WorkManager; luôn chuyển thùng rác, không xoá thẳng |
+| Avast/CCleaner/CleanMax: 30–46 permission, 5–6 mạng ads, tài khoản, cấu hình điều khiển từ server | Quyền tối thiểu, 1 mạng ads, không tài khoản, không cấu hình từ xa |
+| `GarbageType` của CleanMax (6 loại rác); giá trị thật trên Android hiện đại thấp `[HYP]` | Không làm quét rác hệ thống/cache |
+
+## 3. Quyết định chính
+
+| # | Quyết định | Lý do | Đánh đổi / điều kiện đổi |
+|---|---|---|---|
+| D1 `[DECISION]` | **Flutter (UI) + lõi Kotlin native** (MediaStore, quét, hash, WorkManager), giao tiếp bằng Pigeon + EventChannel | Phần nặng và phụ thuộc API Android nằm ở native; Flutter cho UI nhanh, dễ dùng lại nếu làm iOS sau; công cụ Dart/Flutter đã có sẵn trong môi trường | Hai ngôn ngữ, thêm lớp cầu nối. Nếu chỉ Android và không bao giờ iOS: Kotlin + Compose đơn giản hơn |
+| D2 | **minSdk 30**, targetSdk 36 (APK tham khảo cũng target 36 `[REA]`) | Cần `MediaStore.createTrashRequest/createDeleteRequest` (API 30), thùng rác hệ thống, `IS_FAVORITE`, Scoped Storage đầy đủ | Bỏ thiết bị Android 10 trở xuống; cần kiểm tra tỉ lệ thiết bị thật trong thị trường mục tiêu `[HYP]` |
+| D3 | **Chỉ MediaStore**, không `MANAGE_EXTERNAL_STORAGE` | Quyền đó bị Google Play kiểm soát chặt; báo cáo đã chọn tránh | Không thấy file ngoài MediaStore (APK, tài liệu, thư mục tuỳ ý) – chấp nhận ở MVP |
+| D4 | **Chỉ mục cục bộ bằng Room (native)**; kết quả quét lưu bền | Quét lại ảnh chưa đổi sẽ bỏ qua hash; app dùng thưa nên quét tăng dần là then chốt trải nghiệm | Thêm migration schema |
+| D5 | **Xoá = chuyển thùng rác hệ thống** (`createTrashRequest`), có tuỳ chọn "xoá vĩnh viễn ngay" | Hoàn tác được (mặc định 30 ngày), không tự xây thùng rác riêng | **File trong thùng rác vẫn chiếm dung lượng** cho đến khi hết hạn hoặc xoá vĩnh viễn → What-if và Home phải tách rõ "giải phóng ngay" và "sau khi dọn thùng rác" (xem §7.5) |
+| D6 | Không backend; chỉ mạng cho: AdMob, UMP, Play Billing, Firebase (analytics/crash tối thiểu, có consent) | Chi phí vận hành thấp, ảnh không rời máy | Không có cấu hình từ xa; đổi giá/paywall phải phát bản mới hoặc dùng Play Console |
+| D7 | Pro = **một sản phẩm one-time** (`pro_lifetime`), kiểm tra bằng Play Billing, lưu cục bộ, khôi phục bằng `queryPurchases` | Không cần server; khớp mô hình mua đứt | Dễ bị bẻ khoá trên máy root; chấp nhận ở quy mô indie |
+| D8 `[DECISION]` | **20 ngôn ngữ, mặc định `en`**; chuỗi nằm trong ARB (Flutter `gen_l10n`) + một tập nhỏ `strings.xml` native sinh từ ARB; **không** tách ngôn ngữ trong AAB (`enableSplit=false`) để chọn ngôn ngữ trong app luôn dùng được | App ít chuỗi (khoảng vài trăm) nên chi phí dịch thấp; Avast cũng gửi nhiều gói ngôn ngữ riêng và khai báo `AppLocalesMetadataHolderService` cho chọn ngôn ngữ từng app `[REA]` | APK/AAB lớn thêm vài trăm KB `[HYP]`; chất lượng dịch cần quy trình (§16.7) |
+
+## 4. Kiến trúc tổng quan
+
+```
+┌──────────────────────────── Flutter (Dart) ─────────────────────────────┐
+│ UI:   Home · ScanResult · GroupDetail · Trash · Settings · Paywall        │
+│ Logic: ViewModels (ChangeNotifier) · WhatIfCalculator · PaywallGate        │
+│ Data:  StorageRepository · DuplicateRepository · TrashRepository ·         │
+│        EntitlementRepository · AdsService (google_mobile_ads, UMP)        │
+└───────────────▲──────────────────────────────────────────────────────────┘
+                │ Pigeon (gọi 1 lần) + EventChannel (stream tiến trình/kết quả)
+┌───────────────┴──────────────── Kotlin native core ──────────────────────┐
+│ MediaIndexer ── ContentResolver query ──► MediaStore                     │
+│ StorageStatsProvider ── StorageStatsManager (tổng/trống)                  │
+│ DuplicateEngine: ExactStage → SimilarStage → GroupBuilder → Recommender   │
+│ ActionExecutor: createTrashRequest / createDeleteRequest / restore         │
+│ CompressEngine (Pro): ImageDecoder → JPEG → MediaStore.insert + EXIF       │
+│ RuleWorker (Pro): WorkManager periodic                                    │
+│ Room DB: media_index · hash_cache · dup_group · cleanup_log · rule         │
+└───────────────────────────────────────────────────────────────────────────┘
+        Play Billing · AdMob/UMP · Firebase (qua plugin Flutter)
+```
+
+**Phân lớp (UI → Logic → Data).** UI chỉ hiển thị trạng thái; ViewModel giữ trạng thái và gọi repository; repository che toàn bộ cầu nối native. Lõi native không biết gì về UI.
+
+**Luồng dữ liệu một lần quét.** UI gọi `startScan(mode)` → native phát stream `ScanProgress{stage, done, total}` và cuối cùng `ScanResult{groups, bytesReclaimable}` → repository lưu vào bộ nhớ và Room → ViewModel cập nhật UI. Hủy quét bằng `cancelScan()`.
+
+## 5. Thành phần native chi tiết
+
+### 5.1 MediaIndexer
+- Truy vấn `MediaStore.Images` và `MediaStore.Video` bằng cột: `_ID`, `SIZE`, `WIDTH`, `HEIGHT`, `DATE_TAKEN`, `DATE_MODIFIED`, `MIME_TYPE`, `BUCKET_DISPLAY_NAME`, `RELATIVE_PATH`, `DISPLAY_NAME`, `IS_FAVORITE`. Không đọc `_data`.
+- Làm mới tăng dần: so khoá `(media_id, date_modified, size)` với `media_index`; chỉ xử lý dòng mới/đổi; xoá dòng không còn trong MediaStore.
+- Âm thanh (`READ_MEDIA_AUDIO`) chỉ truy vấn khi người dùng chủ động mở danh mục đó; nếu từ chối vẫn dùng được các phần khác.
+
+### 5.2 StorageStatsProvider
+- `StorageStatsManager.getTotalBytes/getFreeBytes(StorageManager.UUID_DEFAULT)` cho tổng/trống (không cần quyền đặc biệt).
+- Danh mục: ảnh/video/âm thanh = tổng `SIZE` từ MediaStore; **"Khác" = đã dùng − tổng danh mục đã biết**, gắn nhãn rõ "Ứng dụng, hệ thống và tệp khác" (không phân rã – không cần `PACKAGE_USAGE_STATS`).
+
+### 5.3 DuplicateEngine
+
+**Tầng 1 – Trùng chính xác**
+1. Nhóm ứng viên theo `(SIZE, WIDTH, HEIGHT)`; nhóm ≥ 2 mới xét.
+2. Hash nhanh (SHA-1 của 64 KB đầu + 64 KB cuối + size) để loại sớm, rồi SHA-1 toàn file để xác nhận.
+3. Kết quả: nhóm "Trùng 100%", an toàn để tự chọn giữ 1.
+
+**Tầng 2 – Ảnh tương tự**
+1. Với ảnh chưa nằm trong nhóm chính xác: lấy ảnh nhỏ bằng `ContentResolver.loadThumbnail` (không giải mã ảnh gốc).
+2. Tính **dHash 64-bit** (lưới xám 9×8, so sánh pixel liền kề) lưu vào `hash_cache` kèm `hash_version`.
+3. Tạo ứng viên:
+   - **Chế độ "Chụp liên tiếp"** (Free): sắp theo `DATE_TAKEN`; chỉ so sánh trong cửa sổ thời gian W (đề xuất 10 phút) → O(n·k).
+   - **Chế độ "Mọi ảnh giống nhau"** (Pro): BK-tree theo khoảng cách Hamming trên toàn bộ ảnh.
+4. Điều kiện nhóm: Hamming ≤ T, cùng hướng (dọc/ngang), tỉ lệ khung hình gần nhau. `T`, `W` là hằng cấu hình, **phải hiệu chỉnh bằng bộ ảnh thử** (xem §11); giá trị khởi điểm T=6, W=10 phút `[HYP]`. Ngưỡng lỏng (CleanMax dùng 10/64 với aHash `[REA]`) là nguyên nhân nhầm ảnh tối/ảnh chụp màn hình.
+5. Dùng liên kết thành phần (union-find) để gộp nhóm; giới hạn kích thước nhóm tối đa để tránh "chuỗi" ảnh khác dần nhau.
+6. Chạy song song bằng pool nhỏ (số lõi − 1), hủy được, ghi `hash_cache` theo lô.
+
+**GroupBuilder + Recommender (tất định, không AI)**
+- Điểm "ảnh nên giữ" = chuẩn hoá của: độ nét (phương sai Laplacian trên ảnh 128 px), độ phân giải, dung lượng, `IS_FAVORITE` (cộng mạnh), ưu tiên bản gốc hơn bản có tên/thư mục chỉnh sửa.
+- Mỗi đề xuất sinh một **lý do** từ quy tắc, ví dụ: "3 ảnh chụp trong 2 giây; ảnh này nét nhất, 4,1 MB, độ phân giải cao nhất". Mã lý do + tham số lưu trong DB, chuỗi hiển thị dịch qua ARB.
+
+### 5.4 ActionExecutor
+- **Chuyển thùng rác**: `MediaStore.createTrashRequest(resolver, uris, true)` → `PendingIntent` do Flutter/Activity chạy; hệ thống hiện hộp thoại xác nhận một lần cho cả lô.
+- **Xoá vĩnh viễn ngay**: `createDeleteRequest`.
+- **Khôi phục**: `createTrashRequest(..., false)`.
+- Đọc danh sách thùng rác bằng truy vấn với `QUERY_ARG_MATCH_TRASHED` (chỉ thấy mục app có quyền xem; **kiểm tra trên thiết bị thật** `[HYP]`).
+- Ghi `cleanup_log(ts, action, count, bytes)` sau khi người dùng xác nhận.
+
+### 5.5 CompressEngine (Pro, giai đoạn 1.5)
+- Đọc ảnh bằng `ImageDecoder`, thu nhỏ theo preset (An toàn/Cân bằng/Tối đa), nén JPEG, **giữ EXIF** (`ExifInterface`), ghi bản mới vào `Pictures/SpaceSense/` bằng `MediaStore.insert` (`IS_PENDING`).
+- Ước tính tiết kiệm trước khi làm (nén thử mẫu vài ảnh).
+- Chỉ sau khi người dùng xác nhận mới chuyển ảnh gốc vào thùng rác (D5). Không bao giờ ghi đè ảnh gốc.
+- Không nằm trong tham chiếu từ APK (chưa đọc được thuật toán nén của CleanMax `[REA]`): tự thiết kế.
+
+### 5.6 RuleWorker (Pro)
+- WorkManager periodic (tần suất người dùng chọn: ngày/tuần/tháng, lấy cảm hứng từ `AutoCleanFrequency` `[REA]`).
+- Quy tắc MVP: "Ảnh chụp màn hình cũ hơn N ngày" (nhận diện bằng `RELATIVE_PATH`/`DISPLAY_NAME` chứa "Screenshot", khác nhau theo hãng máy `[HYP]`).
+- Hành vi: tìm ứng viên → **chuyển thùng rác** (không xoá vĩnh viễn) → thông báo tóm tắt kèm nút hoàn tác.
+- Hai chế độ theo quyền:
+  1. Có `MANAGE_MEDIA` (người dùng cấp trong cài đặt đặc biệt) → thực hiện không cần hộp thoại `[HYP]` (cần kiểm chứng điều kiện và chính sách Play).
+  2. Không có → thông báo "N ảnh sẵn sàng dọn", chạm để xác nhận bằng hộp thoại hệ thống.
+
+## 6. Mô hình dữ liệu (Room)
+
+| Bảng | Khoá | Cột chính | Ghi chú |
+|---|---|---|---|
+| `media_index` | `media_id` | `kind`, `size`, `width`, `height`, `date_taken`, `date_modified`, `bucket`, `relative_path`, `is_favorite`, `is_screenshot` | Bản sao tối thiểu của MediaStore để quét tăng dần |
+| `hash_cache` | `media_id` | `sha1_quick`, `sha1_full?`, `dhash`, `sharpness`, `hash_version`, `computed_at` | Vô hiệu khi `date_modified/size` đổi hoặc `hash_version` đổi |
+| `dup_group` | `group_id` | `type(exact/similar)`, `member_ids`, `keep_id`, `reason_code`, `reason_params`, `bytes_reclaimable` | Có thể tính lại; lưu để mở app nhanh |
+| `cleanup_log` | `id` | `ts`, `action`, `count`, `bytes` | Hiển thị lịch sử và tổng đã giải phóng |
+| `rule` | `id` | `type`, `params_json`, `enabled`, `last_run` | Pro |
+
+Cài đặt đơn giản (ngưỡng, đã xem onboarding, trạng thái consent, cache Pro) dùng DataStore/SharedPreferences. Không lưu bản sao nội dung ảnh; chỉ lưu `media_id` và số liệu suy ra.
+
+## 7. Luồng người dùng chính
+
+### 7.1 Lần đầu
+Splash tối thiểu → onboarding 1 màn (vì sao cần quyền ảnh/video, "ảnh không rời máy") → xin `READ_MEDIA_IMAGES/VIDEO` (Android 14+ chấp nhận cả `READ_MEDIA_VISUAL_USER_SELECTED`) → UMP (EU/UK) → Home.
+Truy cập một phần (người dùng chỉ chọn vài ảnh): hiển thị chế độ giới hạn và nút "Cho phép tất cả" thay vì chặn.
+
+### 7.2 Home
+Thanh dung lượng + danh mục (ảnh/video/âm thanh/khác) + 1–2 thẻ gợi ý thật ("N nhóm ảnh trùng – X MB") + nút Quét. Thẻ gợi ý lấy từ `dup_group` đã lưu, không bịa số.
+
+### 7.3 Quét và kết quả
+Quét (tiến trình thật theo `stage`) → danh sách nhóm sắp theo dung lượng có thể lấy lại. Mỗi nhóm có ảnh được đề xuất giữ, **lý do**, và chọn xoá các ảnh còn lại bằng một chạm. Chạm ảnh để xem trước, so sánh cạnh nhau.
+
+### 7.4 What-if
+Thanh cố định cuối màn hình: `Đã chọn N ảnh · X MB`. `WhatIfCalculator` (Dart thuần) chỉ cộng `size` các mục chọn, nên tức thì và kiểm thử được.
+
+### 7.5 Xoá và thùng rác (điểm quan trọng)
+Thùng rác hệ thống giữ file đến 30 ngày và **vẫn chiếm dung lượng**. UI phải nói thật:
+- Nút chính: "Chuyển vào thùng rác (hoàn tác trong 30 ngày)".
+- Nút phụ: "Xoá vĩnh viễn và giải phóng ngay".
+- What-if hiển thị hai dòng: "Giải phóng ngay: X MB (nếu xoá vĩnh viễn)" và "Đang chờ trong thùng rác: Y MB".
+- Home có thẻ "Thùng rác đang giữ Y GB – Xoá hẳn".
+
+### 7.6 Paywall
+Mở khi người dùng chạm tính năng Pro (nén ảnh, quy tắc tự dọn, chế độ ảnh tương tự nâng cao, bỏ ads). Một màn so sánh Free/Pro, giá từ Play Billing, nút khôi phục mua. Không overlay khi thoát app, không chặn tác vụ cơ bản.
+
+## 8. Kiếm tiền và quyền hạn tính năng
+
+| Tính năng | Free | Pro |
+|---|---|---|
+| Phân tích dung lượng, What-if, lý do đề xuất | ✔ không giới hạn | ✔ |
+| Trùng chính xác + ảnh chụp liên tiếp (cửa sổ thời gian) | ✔ không giới hạn số ảnh | ✔ |
+| Ảnh tương tự toàn thư viện, chọn giữ 1 nâng cao, ngưỡng tuỳ chỉnh | – | ✔ |
+| Nén ảnh | – | ✔ |
+| Quy tắc tự dọn (screenshot cũ…) | – | ✔ |
+| Quảng cáo | Banner ở màn kết quả; ≤ 1 interstitial/phiên sau khi hoàn tất dọn | Không |
+
+Quy tắc ads: không hiển thị khi đang quét/xoá, không ở màn xin quyền, không dialog chặn chờ ads. Ads chỉ khởi tạo sau UMP. Pro: `EntitlementRepository` chặn tải ads. Giá và mức chuyển đổi giữ nguyên là giả thuyết `[HYP]` (xem mục 14 báo cáo).
+
+## 9. Quyền, quyền riêng tư, chính sách Play
+
+| Quyền | Dùng cho | Ghi chú |
+|---|---|---|
+| `READ_MEDIA_IMAGES`, `READ_MEDIA_VIDEO` (API 33+) | quét ảnh/video | Phải khai báo đúng mục đích với chính sách quyền ảnh/video của Play; chuẩn bị giải trình "chức năng cốt lõi" và chế độ giới hạn `[HYP]` |
+| `READ_MEDIA_VISUAL_USER_SELECTED` (API 34+) | truy cập một phần | Hỗ trợ giảm cấp |
+| `READ_MEDIA_AUDIO` | danh mục âm thanh | Xin khi cần |
+| `ACCESS_MEDIA_LOCATION` | – | **Không xin** (không cần vị trí EXIF cho quét) |
+| `POST_NOTIFICATIONS` | thông báo quy tắc tự dọn | Xin khi bật quy tắc |
+| `MANAGE_MEDIA` | quy tắc tự dọn không hộp thoại | Tuỳ chọn, người dùng tự cấp; `[HYP]` kiểm chứng |
+| `INTERNET`, `ACCESS_NETWORK_STATE`, `AD_ID` | ads/billing/analytics | Khai báo trong Data safety |
+
+**Không dùng:** `MANAGE_EXTERNAL_STORAGE`, `QUERY_ALL_PACKAGES`, `PACKAGE_USAGE_STATS`, Accessibility, Notification Listener, vị trí, danh bạ, tài khoản (khác biệt có chủ đích với 30–46 quyền của đối thủ `[REA]`).
+**Quyền riêng tư:** ảnh và hash không rời thiết bị; Firebase chỉ gửi sự kiện ẩn danh có consent; Data safety form phải trùng thực tế.
+
+## 10. Hiệu năng và độ tin cậy
+
+Mục tiêu (cần đo, đều là `[HYP]`): quét ban đầu 20.000 ảnh ≤ vài phút trên máy tầm trung; quét lại ảnh đã lập chỉ mục ≤ 10 giây; không làm đơ UI (mọi việc nặng ngoài luồng chính); RAM ổn định (chỉ giải mã thumbnail).
+
+- Quét chạy trong foreground service ngắn khi app ra nền để không bị hệ thống dừng; hủy được; lưu điểm tiếp tục theo lô.
+- `hash_version` để đổi thuật toán mà không sai dữ liệu cũ.
+- Xử lý lỗi: file bị xoá giữa lúc quét, thumbnail lỗi, `SecurityException` khi mất quyền → bỏ qua mục và báo tổng số bỏ qua; không bao giờ coi lỗi là "trùng".
+- Không bao giờ xoá khi chưa có xác nhận hệ thống hoặc quyền `MANAGE_MEDIA` đã cấp.
+
+## 11. Kiểm thử và hiệu chỉnh (kiểm chứng giả thuyết 2 của báo cáo)
+
+1. **Bộ ảnh thử tổng hợp**: sinh ảnh gốc + biến thể (đổi kích thước, JPEG chất lượng khác, cắt viền, đổi sáng, xoay 90°, ảnh chụp liên tiếp, ảnh chụp màn hình giống nhau) kèm nhãn đúng/sai.
+2. **Đo precision/recall** của dHash theo T và W; chọn ngưỡng theo mục tiêu **precision cao** (nhầm ảnh khác nhau là rủi ro xoá nhầm, nghiêm trọng hơn bỏ sót).
+3. Unit test: dHash, nhóm exact, union-find giới hạn nhóm, Recommender (điểm và mã lý do), `WhatIfCalculator`, quy tắc screenshot.
+4. Instrumented test trên thiết bị/emulator: MediaStore thật, trash/restore, rút quyền giữa chừng, Android 11/13/14.
+5. Benchmark: 5k/20k/50k ảnh; đo thời gian, RAM, pin.
+6. Thử hộp thoại trash trên ít nhất 2 hãng máy (hành vi OEM khác nhau `[HYP]`).
+
+## 12. Cấu trúc dự án và build
+
+```
+spacesense/
+  lib/
+    ui/            (screens, widgets)
+    logic/         (view models, what_if, paywall_gate)
+    data/          (repositories, pigeon-generated api)
+    l10n/          (ARB: app_en.arb là nguồn + 19 ngôn ngữ còn lại, xem §16)
+  pigeons/         (định nghĩa API cầu nối)
+  android/app/src/main/kotlin/.../core/
+    index/ stats/ duplicate/ action/ compress/ rule/ db/
+  test/ · integration_test/ · android/app/src/androidTest/
+```
+Phụ thuộc chính (cố ý ít): `google_mobile_ads`, `in_app_purchase`, `firebase_core/analytics/crashlytics`, `pigeon`, `provider`. Không dùng router riêng (3 màn dùng Navigator). Native: Room, WorkManager, AndroidX ExifInterface. Mục tiêu kích thước APK/AAB nhỏ (có R8, tách ABI) `[HYP]`.
+
+## 13. Quan sát (analytics) tối thiểu
+
+Chỉ sự kiện cần ra quyết định: `scan_started/completed(mode, count, duration_bucket)`, `groups_found(n_bucket)`, `selection_whatif(bytes_bucket)`, `delete_confirmed(action, count_bucket)`, `trash_restore`, `paywall_view(source)`, `purchase_success`, `ad_impression(type)`. Không gửi tên file, đường dẫn, hash, vị trí. Crashlytics bật khi có consent. Mục đích: đo giữ chân D1/D7, tỷ lệ Pro và eCPM thật để thay các giả thuyết ở mục 14 báo cáo.
+
+## 14. Lộ trình triển khai (khớp mục 16 báo cáo)
+
+| Giai đoạn | Nội dung | Tiêu chí hoàn thành |
+|---|---|---|
+| 0. Tiền kiểm chứng (1–2 tuần) | Bộ ảnh thử, hiệu chỉnh dHash, thử `createTrashRequest/loadThumbnail` trên 2 máy thật, thử khả năng liệt kê thùng rác; dựng hạ tầng l10n (ARB, pseudo-locale, CI kiểm tra khoá) | Precision đạt mục tiêu; xác nhận hành vi trash/OEM; giao diện chạy được ở `en` và `ar` (RTL) |
+| 1. MVP (khoảng 6–8 tuần `[HYP]`) | Home, MediaIndexer, trùng chính xác, chụp liên tiếp, What-if, lý do, xoá/thùng rác, onboarding, quyền, ads + UMP, billing Pro (bỏ ads), 20 ngôn ngữ (§16) | Phát hành Play (Closed rồi Production) |
+| 1.5 | Nén ảnh (Pro), ảnh tương tự toàn thư viện (Pro) | Đo tiết kiệm thật trên ảnh người dùng |
+| 2 | Quy tắc tự dọn (Pro), widget, nhắc theo tháng, treemap theo album/thư mục MediaStore | D7 đủ để biện minh |
+| 3 | Thử giá, vị trí ads, A/B paywall | Đủ dữ liệu cài đặt/chuyển đổi |
+| 4 | Video trùng; ngôn ngữ ngoài 20 ngôn ngữ ban đầu; cân nhắc iOS (PhotoKit, sản phẩm riêng) | Có bằng chứng giữ chân/Pro |
+
+## 15. Rủi ro và việc cần xác minh
+
+| Rủi ro / giả thuyết | Tác động | Cách giảm / xác minh |
+|---|---|---|
+| Thùng rác vẫn chiếm dung lượng nên người dùng thấy "chưa giải phóng" | Mất lòng tin, đánh giá thấp | Thông điệp rõ (§7.5), nút xoá vĩnh viễn, thẻ Home theo dõi dung lượng thùng rác |
+| Google Play từ chối/siết quyền ảnh-video | Không phát hành được | Chuẩn bị giải trình, chế độ giới hạn, thử photo picker làm phương án dự phòng |
+| `MANAGE_MEDIA` và liệt kê thùng rác không như dự kiến | Quy tắc tự dọn kém tiện | Kiểm chứng ở giai đoạn 0; luôn có phương án xác nhận qua thông báo |
+| Nhầm ảnh khác nhau là trùng | Xoá nhầm | Ngưỡng ưu tiên precision, thùng rác, so sánh cạnh nhau, không tự chọn nhóm "tương tự" khi độ tin cậy thấp |
+| Quét chậm/ngốn pin | Gỡ app | Quét tăng dần, thumbnail, foreground service ngắn, benchmark |
+| Cạnh tranh miễn phí (Google Photos, Files by Google) | Khó thu hút | Khác biệt ở minh bạch + What-if + lý do + mua đứt; kiểm chứng bằng bản beta |
+| Số liệu thị trường/doanh thu chưa xác minh | Quyết định sai | Chỉ dùng sau khi có dữ liệu thật; bản nháp ý tưởng đã đánh dấu chưa kiểm chứng |
+| Tên SpaceSense có thể trùng/nhãn hiệu | Phải đổi tên | Tra cứu trước khi đăng ký |
+| Bảo trì khi Android đổi quy tắc media | Chi phí thường xuyên | Giữ lớp truy cập MediaStore mỏng, test theo từng bản Android |
+| Bản dịch sai/gượng ở các ngôn ngữ ít kiểm soát; vỡ giao diện do chuỗi dài hoặc RTL | Đánh giá thấp, mất tin cậy ở màn xoá | Quy trình §16.7, kiểm thử pseudo-locale/golden, nút "Báo lỗi bản dịch", ưu tiên rà soát bản dịch ở màn xoá/thùng rác/paywall |
+
+## 16. Đa ngôn ngữ (i18n/l10n)
+
+Ghi chú nguồn: danh sách 20 ngôn ngữ do người dùng cung cấp ban đầu viết cho web; ở đây áp dụng cho ứng dụng Android. Ngôn ngữ mặc định (khi không khớp locale nào): **tiếng Anh `en`**.
+
+### 16.1 Danh sách và ánh xạ locale
+
+| # | Ngôn ngữ | Tên bản địa (hiển thị trong bộ chọn) | Locale yêu cầu | Flutter `Locale` | File ARB | Android (`locales_config` / native `values-*`) | Hướng | Dạng số nhiều (CLDR) |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Tiếng Việt | Tiếng Việt | `vi` | `vi` | `app_vi.arb` | `vi` / `values-vi` | LTR | other |
+| 2 | Tiếng Anh | English | `en` | `en` (mặc định) | `app_en.arb` (nguồn) | `en` / `values` | LTR | one, other |
+| 3 | Tiếng Trung giản thể | 简体中文 | `zh` | `zh` (script Hans) | `app_zh.arb` | `zh-Hans` / `values-b+zh+Hans` | LTR | other |
+| 4 | Tiếng Trung phồn thể | 繁體中文 | `zh_TW` | `zh_Hant_TW` | `app_zh_Hant_TW.arb` | `zh-Hant-TW` / `values-b+zh+Hant+TW` | LTR | other |
+| 5 | Tiếng Nhật | 日本語 | `ja` | `ja` | `app_ja.arb` | `ja` / `values-ja` | LTR | other |
+| 6 | Tiếng Hàn | 한국어 | `ko` | `ko` | `app_ko.arb` | `ko` / `values-ko` | LTR | other |
+| 7 | Tiếng Tây Ban Nha | Español | `es` | `es` | `app_es.arb` | `es` / `values-es` | LTR | one, many, other |
+| 8 | Tiếng Pháp | Français | `fr` | `fr` | `app_fr.arb` | `fr` / `values-fr` | LTR | one, many, other |
+| 9 | Tiếng Đức | Deutsch | `de` | `de` | `app_de.arb` | `de` / `values-de` | LTR | one, other |
+| 10 | Tiếng Bồ Đào Nha | Português | `pt` | `pt` | `app_pt.arb` | `pt` / `values-pt` | LTR | one, many, other |
+| 11 | Tiếng Nga | Русский | `ru` | `ru` | `app_ru.arb` | `ru` / `values-ru` | LTR | one, few, many, other |
+| 12 | Tiếng Ả Rập | العربية | `ar` | `ar` | `app_ar.arb` | `ar` / `values-ar` | **RTL** | zero, one, two, few, many, other |
+| 13 | Tiếng Hindi | हिन्दी | `hi` | `hi` | `app_hi.arb` | `hi` / `values-hi` | LTR | one, other |
+| 14 | Tiếng Indonesia | Bahasa Indonesia | `id` | `id` | `app_id.arb` | `id` / `values-in` (mã cũ của Android) | LTR | other |
+| 15 | Tiếng Thái | ไทย | `th` | `th` | `app_th.arb` | `th` / `values-th` | LTR | other |
+| 16 | Tiếng Mã Lai | Bahasa Melayu | `ms` | `ms` | `app_ms.arb` | `ms` / `values-ms` | LTR | other |
+| 17 | Tiếng Ý | Italiano | `it` | `it` | `app_it.arb` | `it` / `values-it` | LTR | one, many, other |
+| 18 | Tiếng Thổ Nhĩ Kỳ | Türkçe | `tr` | `tr` | `app_tr.arb` | `tr` / `values-tr` | LTR | one, other |
+| 19 | Tiếng Ba Lan | Polski | `pl` | `pl` | `app_pl.arb` | `pl` / `values-pl` | LTR | one, few, many, other |
+| 20 | Tiếng Hà Lan | Nederlands | `nl` | `nl` | `app_nl.arb` | `nl` / `values-nl` | LTR | one, other |
+
+`[HYP]` cần kiểm chứng trên thiết bị: cách Flutter và Android chọn bản dịch cho `zh-Hant-HK`/`zh-Hant` (đề xuất rơi về `zh_Hant_TW`) và cho `zh-CN` (rơi về `zh`); mã `in`/`id` cho tiếng Indonesia ở tài nguyên native.
+
+### 16.2 Cơ chế chọn ngôn ngữ
+
+- Mặc định theo ngôn ngữ hệ thống; nếu hệ thống không thuộc 20 ngôn ngữ → **`en`**. Thứ tự dự phòng: khớp đầy đủ → khớp ngôn ngữ (+script) → `en`.
+- Settings → **Ngôn ngữ**: danh sách 20 ngôn ngữ hiển thị bằng *tên bản địa* (cột 4), mục đầu "Theo hệ thống". Chọn xong áp dụng ngay, không khởi động lại thủ công.
+- Android 13+: khai báo `android:localeConfig` (`res/xml/locales_config.xml`) để hệ thống hiện SpaceSense trong "Ngôn ngữ ứng dụng" của Cài đặt; Android thấp hơn dùng `AppCompatDelegate.setApplicationLocales` và `AppLocalesMetadataHolderService` (Avast khai báo đúng service này `[REA]`). Lựa chọn trong app và trong hệ thống phải đồng bộ một nguồn: dùng API ngôn ngữ ứng dụng của Android làm nguồn sự thật, Flutter đọc từ đó.
+- **AAB: tắt tách gói theo ngôn ngữ** (`bundle { language { enableSplit = false } }`) để người dùng chọn được ngôn ngữ không có trên danh sách ngôn ngữ thiết bị. Đánh đổi: tăng kích thước tải vài trăm KB `[HYP]`.
+- Tên thương hiệu **SpaceSense không dịch**; tiêu đề và mô tả trên Play có bản địa hoá riêng (§16.6).
+
+### 16.3 Nguồn chuỗi và cấu trúc
+
+- **Flutter**: `l10n.yaml` + `flutter gen_l10n`; `app_en.arb` là nguồn, mỗi khoá có `@mô tả` (ngữ cảnh, nơi hiển thị, giới hạn độ dài) và khai báo kiểu cho placeholder. Không hardcode chuỗi trong widget.
+- **Chuỗi sinh từ logic**: lõi native chỉ trả **mã lý do + tham số** (ví dụ `burst_best_sharpness{count, seconds, size}`), Flutter ghép chuỗi qua ARB. Nhờ vậy lý do đề xuất xoá (§5.3) dịch được mà native không chứa văn bản.
+- **Native (Kotlin)**: chỉ phần chạy không có Flutter engine, như thông báo của `RuleWorker` (khoảng 5–8 chuỗi) và chuỗi hộp thoại hệ thống do app tự đặt. Lưu trong `res/values*/strings.xml`, **sinh tự động từ một tập con ARB** bằng script để không có hai nguồn sự thật.
+- Chuỗi số nhiều bằng cú pháp ICU `plural` trong ARB; mỗi ngôn ngữ phải có đủ dạng số nhiều bắt buộc theo cột cuối bảng §16.1 (CI kiểm tra).
+- Không ghép câu bằng cách nối chuỗi; truyền cả câu có placeholder để dịch đúng thứ tự từ.
+
+### 16.4 Định dạng theo vùng
+
+- **Dung lượng**: dùng cơ số 1000 (GB/MB) để khớp trang Lưu trữ của hệ thống `[HYP]` (kiểm tra trên máy thật); ký hiệu đơn vị nằm trong ARB để địa phương hoá (ví dụ tiếng Nga/Ả Rập dùng ký hiệu riêng). Số thập phân và phân cách dùng `intl` `NumberFormat` theo locale.
+- **Ngày giờ**: `DateFormat` theo locale; "ngày chụp", "đã xoá lúc" không tự ghép chuỗi.
+- **Chữ số**: theo locale do `intl` trả về; với `ar` và `hi` kiểm tra bằng mắt và quyết định ép chữ số Latin nếu giao diện lệch `[HYP]`.
+- **Sắp xếp/so sánh chuỗi**: dùng so sánh theo locale cho tên album hiển thị; không áp dụng cho khoá nội bộ.
+
+### 16.5 Giao diện: RTL, chữ, độ dài
+
+- **RTL (`ar`)**: dùng `Directionality` của Flutter; mọi lề, căn, biểu tượng dùng `EdgeInsetsDirectional`, `AlignmentDirectional`, `start/end` thay vì `left/right`; biểu tượng có hướng (mũi tên, quay lại) tự lật; biểu đồ dung lượng và thanh What-if vẫn đúng ý nghĩa khi lật; số và đường dẫn giữ chiều LTR nội bộ.
+- **Chữ và font**: dùng font hệ thống cho CJK, Thái, Ả Rập, Devanagari (không đóng gói font để giữ kích thước nhỏ); kiểm tra chiều cao dòng và cắt dòng với tiếng Thái (không có khoảng trắng giữa từ) và Hindi.
+- **Độ dài**: tiếng Đức, Nga, Pháp, Ba Lan thường dài hơn tiếng Anh khoảng 30% `[HYP]`; không đặt chiều rộng/cao cố định, cho phép xuống dòng; nút hành động quan trọng ("Chuyển vào thùng rác", "Xoá vĩnh viễn") không được cắt chữ. Hỗ trợ cỡ chữ hệ thống lớn.
+- Thông điệp quan trọng về thùng rác (§7.5) phải được kiểm duyệt bản dịch kỹ vì sai nghĩa dẫn đến xoá nhầm hoặc hiểu nhầm dung lượng.
+
+### 16.6 Store listing
+
+- Bản địa hoá trên Google Play cho cả 20 ngôn ngữ: tiêu đề (≤ 30 ký tự), mô tả ngắn (≤ 80), mô tả đầy đủ, ảnh chụp màn hình. Tiêu đề kiểu `SpaceSense: Storage Analyzer` được dịch phần mô tả, giữ nguyên thương hiệu; kiểm tra độ dài từng ngôn ngữ (đặc biệt Đức, Nga).
+- Ảnh chụp màn hình: ưu tiên nhóm ngôn ngữ chính (§16.7); các ngôn ngữ còn lại có thể dùng ảnh tiếng Anh lúc đầu `[HYP]`.
+- Chính sách quyền riêng tư và Data safety: bản tiếng Anh bắt buộc; bản địa hoá khuyến nghị cho các ngôn ngữ chính. Hộp thoại đồng ý (UMP) do Google đã dịch sẵn.
+
+### 16.7 Quy trình dịch và kiểm soát chất lượng
+
+1. Viết `app_en.arb` hoàn chỉnh (khoảng vài trăm chuỗi `[HYP]`), có mô tả ngữ cảnh và bảng thuật ngữ (thùng rác, nhóm ảnh, giữ, xoá vĩnh viễn, giải phóng…).
+2. Dịch máy 19 ngôn ngữ còn lại, giữ nhất quán thuật ngữ bằng bảng thuật ngữ.
+3. **Nhóm ưu tiên** (thị trường mục tiêu của báo cáo: Mỹ, Anh, Canada, Úc, châu Âu): `en, es, fr, de, pt, it, nl, pl` cộng `vi` (thị trường nhà phát triển) – thuê hoặc nhờ người bản ngữ rà soát trước khi phát hành, đặc biệt các màn xoá, thùng rác, quyền, paywall.
+4. Nhóm còn lại (`zh, zh_TW, ja, ko, ru, ar, hi, id, th, ms, tr`): dịch máy + kiểm tra tự động; rà soát bản ngữ sau phát hành theo dữ liệu người dùng. Ghi nhận đây là rủi ro chất lượng có chủ đích `[HYP]`.
+5. Nút "Báo lỗi bản dịch" trong Settings (mở email có sẵn ngôn ngữ, khoá chuỗi hiển thị) để thu thập sửa lỗi.
+6. **CI**: kiểm tra mọi ARB có đủ khoá của `en`, placeholder khớp, đủ dạng số nhiều bắt buộc, không còn chuỗi thừa; cảnh báo chuỗi vượt giới hạn độ dài khai báo; chặn merge nếu thiếu.
+
+### 16.8 Kiểm thử
+
+- **Pseudo-locale** (chuỗi kéo dài + ký tự có dấu) để phát hiện cắt chữ và chuỗi hardcode.
+- **Golden/screenshot test** cho các màn chính ở `en`, `de` (dài), `ru` (dài, cyrillic), `ar` (RTL), `ja` (CJK), `th` (không khoảng trắng), `hi` (Devanagari), `zh_Hant_TW`.
+- Kiểm tra thủ công: đổi ngôn ngữ ngay trong app, đổi từ Cài đặt hệ thống, thiết bị có ngôn ngữ ngoài 20 ngôn ngữ (phải về `en`), cỡ chữ lớn nhất, thông báo của `RuleWorker` đúng ngôn ngữ app.
+- Kiểm tra unit: định dạng dung lượng, số nhiều của ru/pl/ar tại các giá trị biên (1, 2, 5, 11, 21, 100).
+
+### 16.9 Phân tích (analytics) và vận hành
+
+- Chỉ ghi thuộc tính ngôn ngữ ở dạng gộp (ngôn ngữ ứng dụng hiện tại), không ghi chuỗi người dùng; dùng để biết ngôn ngữ nào cần ưu tiên rà soát lại.
+- Thêm ngôn ngữ mới sau này: thêm ARB + `locales_config` + bản địa hoá store; không cần đổi kiến trúc.
+
+## 17. Việc cần làm ngay
+
+1. Dựng dự án Flutter + module Kotlin, sinh cầu Pigeon cho `startScan/cancelScan/getStorageSummary/trash/restore`.
+2. Viết bộ ảnh thử và hiệu chỉnh ngưỡng (giai đoạn 0).
+3. Thử trash/restore/liệt kê thùng rác trên máy thật.
+4. Chốt tên sản phẩm và package.
+5. Chuẩn bị bản nháp Data safety và giải trình quyền ảnh/video.
+6. Dựng hạ tầng l10n: `l10n.yaml`, `app_en.arb` đầu tiên, 19 ARB rỗng, `locales_config.xml`, script sinh `strings.xml` native, CI kiểm tra ARB.
