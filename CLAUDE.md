@@ -1,0 +1,62 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project
+
+SpaceSense is an offline-first Android storage analyzer: show what fills the phone, find duplicate and similar photos, preview the space freed, then delete with a stated reason. One developer, no backend, no login, one-time Pro purchase. Flutter UI over a Kotlin native core.
+
+## Working rules
+
+- Talk to the user in Vietnamese. Use another language only when the user asks.
+- Save every document you create in `docs/`. Ask the user before saving one anywhere else.
+- Keep code comments to a minimum: only to explain a reason the code cannot show.
+- When a code change alters logic that a document describes, update that document after the code.
+- When you add a new `.md` document, add it to the list under Documents with what it is for.
+
+## Documents
+
+- [docs/SYSTEM_DESIGN.md](docs/SYSTEM_DESIGN.md): the spec (in Vietnamese). Code comments cite its sections as `§n`. Read the relevant section before implementing a feature. `[HYP]` marks unverified assumptions; `[DECISION]` marks changeable design choices.
+- [docs/APK_FEATURE_ANALYSIS.md](docs/APK_FEATURE_ANALYSIS.md): background research on competitor APKs behind the product and scope choices (in Vietnamese).
+
+## Commands
+
+```
+flutter pub get
+dart run pigeon --input pigeons/core_api.dart   # after editing the bridge definition
+flutter gen-l10n                                # after editing ARB files
+flutter analyze                                 # excludes android/**
+flutter test
+flutter test test/logic/what_if_test.dart       # one file
+flutter test --plain-name "Arabic is right-to-left"   # one test
+flutter run
+```
+
+## Current state
+
+Scaffold only. The Pigeon bridge is generated but `MainActivity` registers no implementation, the Scan button is disabled, and each folder under `android/app/src/main/kotlin/com/xocamistudio/spacesense/core/` holds only a README naming its component and design section.
+
+## Architecture
+
+- **Layers:** `lib/ui` → `lib/logic` (`ChangeNotifier` view models via `provider`, plus pure Dart such as the What-if sum) → `lib/data` (repositories that hide the native bridge). No router package; use `Navigator`.
+- **Bridge:** [pigeons/core_api.dart](pigeons/core_api.dart) is the only source. It generates `lib/data/core_api.g.dart` and `core/CoreApi.g.kt`; never edit those. One-shot calls go through `CoreHostApi`; scan progress and results stream through the `scanEvents` event channel as the sealed `ScanEvent`.
+- **Native core:** MediaStore indexing, storage stats, two-stage duplicate detection (exact SHA-1, then dHash), trash/delete, Room cache, and later compression and WorkManager rules. It knows nothing about the UI.
+- **No user-facing text from native:** it returns a reason code plus params (`DupGroup.reasonCode`, `reasonParams`) and Flutter builds the string from ARB. The exception is engine-less work such as notifications (§16.3).
+
+## Constraints that are easy to violate
+
+- MediaStore only, addressed by ID and `Uri`. Never read `_data` or request `MANAGE_EXTERNAL_STORAGE`, `QUERY_ALL_PACKAGES`, `PACKAGE_USAGE_STATS` or `ACCESS_MEDIA_LOCATION` (§9).
+- minSdk 30. `READ_MEDIA_AUDIO` is requested only when the user opens the audio category.
+- Delete means move to system trash by default. Trashed files still occupy space, so the UI must separate "freed now" from "held in trash" (§7.5). Nothing is deleted without system confirmation.
+- A scan error skips the item and counts it in `skippedCount`; it never makes the item a duplicate.
+- Similar-photo thresholds favor precision over recall.
+- Real progress only: no artificial delays. Ads never block a task and initialize only after UMP consent.
+- Photos and hashes never leave the device; analytics carry no file names, paths or hashes.
+
+## UI and localization
+
+- Import Material from `package:material_ui/material_ui.dart`, not `package:flutter/material.dart`. For the same reason [lib/main.dart](lib/main.dart) builds `localizationsDelegates` by hand instead of using `AppLocalizations.localizationsDelegates`.
+- `lib/l10n/app_en.arb` is the source; no hardcoded strings in widgets. Add each new key to every other ARB file, and commit the generated `app_localizations*.dart` files.
+- English is the fallback locale (`preferred-supported-locales` in `l10n.yaml`).
+- Arabic is RTL: use `start`/`end`, `EdgeInsetsDirectional` and `AlignmentDirectional`. Do not fix widths around translated text.
+- A new language needs an ARB file and an entry in `android/app/src/main/res/xml/locales_config.xml`. Keep `bundle.language.enableSplit = false`.
