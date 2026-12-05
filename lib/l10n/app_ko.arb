@@ -1,5 +1,22 @@
 {
   "@@locale": "ko",
   "appTitle": "KeepSift",
-  "scanButton": "스캔"
+  "scanButton": "스캔",
+  "reasonGroupExact": "바이트 단위까지 동일합니다.",
+  "reasonGroupBurst": "{count, plural, other{{duration} 안에 찍은 사진 {count}장.}}",
+  "reasonGroupSimilar": "{count, plural, other{비슷한 사진 {count}장.}}",
+  "reasonKeepFavorite": "남길 사진은 즐겨찾기 사진입니다.",
+  "reasonKeepOriginal": "남길 사진은 {bucket}의 원본입니다.",
+  "reasonKeepHighestResolution": "남길 사진의 해상도가 가장 높습니다.",
+  "reasonKeepSharpest": "남길 사진이 가장 선명합니다({size}).",
+  "reasonKeepLargest": "남길 사진이 가장 큽니다({size}).",
+  "reasonKeepEarliest": "남길 사진은 가장 오래된 사본입니다.",
+  "durationSeconds": "{count, plural, other{{count}초}}",
+  "durationMinutes": "{count, plural, other{{count}분}}",
+  "durationHours": "{count, plural, other{{count}시간}}",
+  "sizeBytes": "{value} B",
+  "sizeKilobytes": "{value} kB",
+  "sizeMegabytes": "{value} MB",
+  "sizeGigabytes": "{value} GB",
+  "reasonLine": "{group} {keeper}"
 }

@@ -149,6 +149,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Scan'**
   String get scanButton;
+
+  /// First sentence of the reason line (§5.3) on a duplicate group card; the keeper sentence follows. Exact group: every photo is the same file. Wraps on the card. Max 70 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Identical down to the byte.'**
+  String get reasonGroupExact;
+
+  /// First sentence of the reason line (§5.3) on a duplicate group card; the keeper sentence follows. Burst group: {count} photos, {duration} from first to last, e.g. "2 seconds". Wraps on the card. Max 70 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} photo taken within {duration}.} other{{count} photos taken within {duration}.}}'**
+  String reasonGroupBurst(int count, String duration);
+
+  /// First sentence of the reason line (§5.3) on a duplicate group card; the keeper sentence follows. Similar group of {count} photos. Wraps on the card. Max 70 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} similar photo.} other{{count} similar photos.}}'**
+  String reasonGroupSimilar(int count);
+
+  /// Second sentence of the reason line (§5.3): why this photo is the keeper. Follows the group sentence. The keeper is marked favorite in the gallery. Wraps on the card. Max 70 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'The kept photo is a favorite.'**
+  String get reasonKeepFavorite;
+
+  /// Second sentence of the reason line (§5.3): why this photo is the keeper. Follows the group sentence. The keeper is the camera original (in DCIM); {bucket} is its folder name, e.g. Camera. Wraps on the card. Max 70 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'The kept photo is the original in {bucket}.'**
+  String reasonKeepOriginal(String bucket);
+
+  /// Second sentence of the reason line (§5.3): why this photo is the keeper. Follows the group sentence. The keeper has clearly more pixels than the others. Wraps on the card. Max 70 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'The kept photo has the highest resolution.'**
+  String get reasonKeepHighestResolution;
+
+  /// Second sentence of the reason line (§5.3): why this photo is the keeper. Follows the group sentence. The keeper is clearly sharper; {size} is its file size, e.g. "4.1 MB". Wraps on the card. Max 70 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'The kept photo is the sharpest, {size}.'**
+  String reasonKeepSharpest(String size);
+
+  /// Second sentence of the reason line (§5.3): why this photo is the keeper. Follows the group sentence. The keeper is the biggest file; {size} is its file size. Wraps on the card. Max 70 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'The kept photo is the largest, {size}.'**
+  String reasonKeepLargest(String size);
+
+  /// Second sentence of the reason line (§5.3): why this photo is the keeper. Follows the group sentence. Nothing else sets the photos apart; the keeper was taken or added first. Wraps on the card. Max 70 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'The kept photo is the oldest copy.'**
+  String get reasonKeepEarliest;
+
+  /// Span of a burst group, put into reasonGroupBurst as {duration}. Write the form that fits after the preposition there (accusative in ru, genitive in pl). Max 20 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} second} other{{count} seconds}}'**
+  String durationSeconds(int count);
+
+  /// Span of a burst group, put into reasonGroupBurst as {duration}. Write the form that fits after the preposition there (accusative in ru, genitive in pl). Max 20 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} minute} other{{count} minutes}}'**
+  String durationMinutes(int count);
+
+  /// Span of a burst group, put into reasonGroupBurst as {duration}. Write the form that fits after the preposition there (accusative in ru, genitive in pl). Max 20 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} hour} other{{count} hours}}'**
+  String durationHours(int count);
+
+  /// File size with its unit, base 1000 (§16.4). {value} is already formatted for the locale. Bytes. Max 6 characters besides the number.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} B'**
+  String sizeBytes(String value);
+
+  /// File size with its unit, base 1000 (§16.4). {value} is already formatted for the locale. Kilobytes. Max 6 characters besides the number.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} kB'**
+  String sizeKilobytes(String value);
+
+  /// File size with its unit, base 1000 (§16.4). {value} is already formatted for the locale. Megabytes. Max 6 characters besides the number.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} MB'**
+  String sizeMegabytes(String value);
+
+  /// File size with its unit, base 1000 (§16.4). {value} is already formatted for the locale. Gigabytes. Max 6 characters besides the number.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} GB'**
+  String sizeGigabytes(String value);
+
+  /// Joins the group sentence and the keeper sentence of a reason (§5.3), both already translated. Keep the usual space, or none, between two sentences. No limit of its own; each sentence has one.
+  ///
+  /// In en, this message translates to:
+  /// **'{group} {keeper}'**
+  String reasonLine(String group, String keeper);
 }
 
 class _AppLocalizationsDelegate

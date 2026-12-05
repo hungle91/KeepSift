@@ -55,6 +55,10 @@ _Avoid_: ảnh giống, ảnh na ná
 Ảnh trong nhóm được đề xuất hoặc được người dùng đặt để giữ lại; không thể bị chọn để dọn.
 _Avoid_: ảnh gốc, ảnh tốt nhất
 
+**Bản gốc** (camera original):
+Ảnh trong nhóm nằm trong thư mục máy ảnh (`DCIM/`), khác với bản sao do app khác lưu ở Download, Pictures hay thư mục app chat.
+_Avoid_: ảnh gốc (chỉ dùng cho nén ảnh)
+
 **Lý do** (reason):
 Câu giải thích vì sao một ảnh là ảnh giữ, dựng từ mã lý do và tham số.
 _Avoid_: gợi ý, giải thích AI

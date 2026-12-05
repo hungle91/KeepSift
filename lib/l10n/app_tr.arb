@@ -1,5 +1,22 @@
 {
   "@@locale": "tr",
   "appTitle": "KeepSift",
-  "scanButton": "Tara"
+  "scanButton": "Tara",
+  "reasonGroupExact": "Bayt bayt aynı.",
+  "reasonGroupBurst": "{count, plural, one{{count} fotoğraf {duration} içinde çekildi.} other{{count} fotoğraf {duration} içinde çekildi.}}",
+  "reasonGroupSimilar": "{count, plural, one{{count} benzer fotoğraf.} other{{count} benzer fotoğraf.}}",
+  "reasonKeepFavorite": "Saklanan fotoğraf favorilerde.",
+  "reasonKeepOriginal": "Saklanan fotoğraf {bucket} içindeki orijinal.",
+  "reasonKeepHighestResolution": "Saklanan fotoğrafın çözünürlüğü en yüksek.",
+  "reasonKeepSharpest": "Saklanan fotoğraf en net olanı, {size}.",
+  "reasonKeepLargest": "Saklanan fotoğraf en büyüğü, {size}.",
+  "reasonKeepEarliest": "Saklanan fotoğraf en eski kopya.",
+  "durationSeconds": "{count, plural, one{{count} saniye} other{{count} saniye}}",
+  "durationMinutes": "{count, plural, one{{count} dakika} other{{count} dakika}}",
+  "durationHours": "{count, plural, one{{count} saat} other{{count} saat}}",
+  "sizeBytes": "{value} B",
+  "sizeKilobytes": "{value} kB",
+  "sizeMegabytes": "{value} MB",
+  "sizeGigabytes": "{value} GB",
+  "reasonLine": "{group} {keeper}"
 }

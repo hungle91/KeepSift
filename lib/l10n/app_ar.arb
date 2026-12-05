@@ -1,5 +1,22 @@
 {
   "@@locale": "ar",
   "appTitle": "KeepSift",
-  "scanButton": "فحص"
+  "scanButton": "فحص",
+  "reasonGroupExact": "متطابقة بايتًا ببايت.",
+  "reasonGroupBurst": "{count, plural, zero{{count} صورة التُقطت خلال {duration}.} one{صورة واحدة التُقطت خلال {duration}.} two{صورتان التُقطتا خلال {duration}.} few{{count} صور التُقطت خلال {duration}.} many{{count} صورة التُقطت خلال {duration}.} other{{count} صورة التُقطت خلال {duration}.}}",
+  "reasonGroupSimilar": "{count, plural, zero{{count} صورة متشابهة.} one{صورة واحدة متشابهة.} two{صورتان متشابهتان.} few{{count} صور متشابهة.} many{{count} صورة متشابهة.} other{{count} صورة متشابهة.}}",
+  "reasonKeepFavorite": "الصورة المحتفَظ بها من المفضّلة.",
+  "reasonKeepOriginal": "الصورة المحتفَظ بها هي الأصل في {bucket}.",
+  "reasonKeepHighestResolution": "الصورة المحتفَظ بها بأعلى دقة.",
+  "reasonKeepSharpest": "الصورة المحتفَظ بها هي الأوضح، {size}.",
+  "reasonKeepLargest": "الصورة المحتفَظ بها هي الأكبر، {size}.",
+  "reasonKeepEarliest": "الصورة المحتفَظ بها هي أقدم نسخة.",
+  "durationSeconds": "{count, plural, zero{{count} ثانية} one{ثانية واحدة} two{ثانيتين} few{{count} ثوانٍ} many{{count} ثانية} other{{count} ثانية}}",
+  "durationMinutes": "{count, plural, zero{{count} دقيقة} one{دقيقة واحدة} two{دقيقتين} few{{count} دقائق} many{{count} دقيقة} other{{count} دقيقة}}",
+  "durationHours": "{count, plural, zero{{count} ساعة} one{ساعة واحدة} two{ساعتين} few{{count} ساعات} many{{count} ساعة} other{{count} ساعة}}",
+  "sizeBytes": "{value} ب",
+  "sizeKilobytes": "{value} ك.ب",
+  "sizeMegabytes": "{value} م.ب",
+  "sizeGigabytes": "{value} غ.ب",
+  "reasonLine": "{group} {keeper}"
 }

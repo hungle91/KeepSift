@@ -111,8 +111,30 @@ Hai chế độ quét (`ScanMode`) đều chạy tầng 1; chúng chỉ khác c�
 6. Bước 2 chạy song song bằng pool nhỏ (số lõi − 1). Chỉ luồng gọi ghi DB, theo lô 200 dòng mỗi transaction, và gọi `onProgress`. Huỷ được: signal được truyền vào `loadThumbnail`, các dòng đã xong được ghi, mỗi dòng có đủ ba giá trị hoặc không có.
 
 **GroupBuilder + Recommender (tất định, không AI)**
-- Điểm "ảnh nên giữ" = chuẩn hoá của: độ nét (phương sai Laplacian trên ảnh 128 px), độ phân giải, dung lượng, `IS_FAVORITE` (cộng mạnh), ưu tiên bản gốc hơn bản có tên/thư mục chỉnh sửa.
-- Mỗi đề xuất sinh một **lý do** từ quy tắc, ví dụ: "3 ảnh chụp trong 2 giây; ảnh này nét nhất, 4,1 MB, độ phân giải cao nhất". Mã lý do + tham số lưu trong DB, chuỗi hiển thị dịch qua ARB.
+`recommend(type, members)` (`core/duplicate/Recommender.kt`) là hàm thuần, không đọc DB. Mỗi thành viên là dòng `media_index` kèm `sharpness` (null nếu tầng 2 chưa tính, như các bản không phải đại diện của nhóm trùng 100%). Hàm trả `keepId`, `reasonCode` và `reasonParams`. Cùng đầu vào, theo bất kỳ thứ tự nào, cho cùng kết quả.
+
+- **Chọn ảnh giữ theo thứ bậc, không cộng điểm** `[DECISION]`: điểm cộng có trọng số không giải thích trung thực được (ảnh thắng nhờ dung lượng nhưng lý do lại nói "nét nhất"). Các bước xét lần lượt, mỗi bước giữ lại các ảnh tốt nhất ở bước đó cho bước sau:
+  1. Ảnh yêu thích (`is_favorite`).
+  2. Bản gốc: `relative_path` bắt đầu bằng `DCIM/`. Chưa nhận ra ảnh đã chỉnh sửa theo tên vì `media_index` không lưu `DISPLAY_NAME`; nếu cần thì thêm cờ lúc lập chỉ mục như `is_screenshot`.
+  3. Độ phân giải (`width × height`, cạnh 0 tính 0 pixel).
+  4. Độ nét. Bỏ qua bước này nếu ảnh nào còn lại chưa có `sharpness`.
+  5. Dung lượng lớn nhất.
+  6. `DATE_TAKEN` sớm nhất (ảnh không có ngày xếp sau), rồi id nhỏ nhất.
+- Bước 3 và 4 chỉ loại ảnh khi giá trị lớn nhất ≥ 1,1 × giá trị đứng sau (giá trị lớn nhất trong các giá trị nhỏ hơn nó) `[DECISION]`; ngược lại bước đó bị bỏ qua, vì chênh dưới 10% không đủ chắc. Độ phân giải đứng trước độ nét để bản gốc thắng bản đã bị nén lại khi gửi qua app chat.
+- Nhóm trùng 100% chỉ xét bước 1, 2, 6: các bản giống từng byte có cùng độ phân giải, độ nét và dung lượng, và chỉ đại diện có `sharpness`.
+- **Mã lý do** là bước đầu tiên loại được ít nhất một ảnh. Bước đó xét cả nhóm và ảnh giữ có giá trị tốt nhất ở bước đó, nên câu lý do đúng với cả nhóm. Không bước 1–5 nào loại được ảnh thì mã là `earliest`.
+- Tham số là chuỗi; Flutter định dạng theo locale. `count` (số ảnh) và `size` (byte của ảnh giữ) luôn có. Nhóm chụp liên tiếp có thêm `seconds = max(1, ⌈(DATE_TAKEN muộn nhất − sớm nhất) / 1000⌉)`. Mã `original` có thêm `bucket` (tên thư mục của ảnh giữ, null thì `"DCIM"`).
+
+| Mã lý do | Bước | Tham số riêng | Khoá ARB |
+|---|---|---|---|
+| `favorite` | 1 | | `reasonKeepFavorite` |
+| `original` | 2 | `bucket` | `reasonKeepOriginal{bucket}` |
+| `highest_resolution` | 3 | | `reasonKeepHighestResolution` |
+| `sharpest` | 4 | | `reasonKeepSharpest{size}` |
+| `largest` | 5 | | `reasonKeepLargest{size}` |
+| `earliest` | 6, hoặc không bước nào loại được ảnh | | `reasonKeepEarliest` |
+
+**Lý do** gồm hai câu độc lập, ghép bằng `reasonLine{group, keeper}` (tiếng Nhật, Trung không có dấu cách giữa hai câu). Câu về nhóm: `reasonGroupExact`, `reasonGroupBurst{count, duration}`, `reasonGroupSimilar{count}`. Câu về ảnh giữ theo bảng trên. `reasonText` (`lib/logic/reason_text.dart`) dựng câu; mã lạ thì chỉ có câu về nhóm. `duration` là `seconds` đổi ra giây (< 60), phút (< 3600) hoặc giờ, làm tròn lên, qua `durationSeconds/Minutes/Hours{count}`. `size` định dạng bằng `formatSize` (§16.4). Ví dụ: "3 ảnh chụp trong 2 giây. Ảnh được giữ nét nhất, 4,1 MB."
 
 ### 5.4 ActionExecutor
 - **Chuyển thùng rác**: `MediaStore.createTrashRequest(resolver, uris, true)` → `PendingIntent` do Flutter/Activity chạy; hệ thống hiện hộp thoại xác nhận một lần cho cả lô.
@@ -142,7 +164,7 @@ Hai chế độ quét (`ScanMode`) đều chạy tầng 1; chúng chỉ khác c�
 |---|---|---|---|
 | `media_index` | `media_id` | `kind`, `size`, `width`, `height`, `date_taken`, `date_modified`, `bucket`, `relative_path`, `is_favorite`, `is_screenshot` | Bản sao tối thiểu của MediaStore để quét tăng dần |
 | `hash_cache` | `media_id` | `sha1_quick?`, `sha1_full?`, `dhash?`, `sharpness?`, `brightness?`, `date_modified`, `size`, `hash_version`, `computed_at` | `date_modified/size` là của file lúc tính hash; vô hiệu khi khác `media_index` hoặc `hash_version` đổi. Giá trị hash để trống đến khi tầng cần nó chạy |
-| `dup_group` | `group_id` | `type(exact/similar)`, `member_ids`, `keep_id`, `reason_code`, `reason_params`, `bytes_reclaimable` | Có thể tính lại; lưu để mở app nhanh |
+| `dup_group` | `group_id` | `type(exact/burst/similar)`, `member_ids`, `keep_id`, `reason_code`, `reason_params`, `bytes_reclaimable` | Có thể tính lại; lưu để mở app nhanh |
 | `cleanup_log` | `id` | `ts`, `action`, `count`, `bytes` | Hiển thị lịch sử và tổng đã giải phóng |
 | `rule` | `id` | `type`, `params_json`, `enabled`, `last_run` | Pro |
 | `compressed` | `media_id` | `size`, `date_modified`, `ts` | Ảnh gốc đã nén và bản nén, để không nén lại; bỏ đánh dấu khi `size/date_modified` đổi. Pro, GĐ 1.5 |
@@ -336,14 +358,14 @@ Riêng `zh-HK` và `zh-MO`, Flutter mặc định chọn giản thể, lệch v�
 ### 16.3 Nguồn chuỗi và cấu trúc
 
 - **Flutter**: `l10n.yaml` + `flutter gen_l10n`; `app_en.arb` là nguồn, mỗi khoá có `@mô tả` (ngữ cảnh, nơi hiển thị, giới hạn độ dài) và khai báo kiểu cho placeholder. Không hardcode chuỗi trong widget.
-- **Chuỗi sinh từ logic**: lõi native chỉ trả **mã lý do + tham số** (ví dụ `burst_best_sharpness{count, seconds, size}`), Flutter ghép chuỗi qua ARB. Nhờ vậy lý do đề xuất xoá (§5.3) dịch được mà native không chứa văn bản.
+- **Chuỗi sinh từ logic**: lõi native chỉ trả **mã lý do + tham số** (ví dụ `sharpest` với `{count, size, seconds}`), Flutter ghép chuỗi qua ARB. Nhờ vậy lý do đề xuất xoá (§5.3) dịch được mà native không chứa văn bản.
 - **Native (Kotlin)**: chỉ phần chạy không có Flutter engine, như thông báo của `RuleWorker` (khoảng 5–8 chuỗi) và chuỗi hộp thoại hệ thống do app tự đặt. Lưu trong `res/values*/strings.xml`, **sinh tự động từ một tập con ARB** bằng script để không có hai nguồn sự thật. Đánh dấu khoá bằng `"x-native": true` trong `@khoá` của `app_en.arb`, rồi chạy `dart run tool/gen_native_strings.dart`. Kotlin truyền tham số theo thứ tự `placeholders` khai báo ở `en`; kiểu `int` thành `%d`, còn lại `%s` (giá trị đã định dạng sẵn). Chỉ hỗ trợ một `plural` mỗi chuỗi, không hỗ trợ `select`, `date`, `time`, và dùng `one`/`two` thay cho `=1`/`=2`.
 - Chuỗi số nhiều bằng cú pháp ICU `plural` trong ARB; mỗi ngôn ngữ phải có đủ dạng số nhiều bắt buộc theo cột cuối bảng §16.1 (CI kiểm tra).
 - Không ghép câu bằng cách nối chuỗi; truyền cả câu có placeholder để dịch đúng thứ tự từ.
 
 ### 16.4 Định dạng theo vùng
 
-- **Dung lượng**: dùng cơ số 1000 (GB/MB) để khớp trang Lưu trữ của hệ thống `[HYP]` (kiểm tra trên máy thật); ký hiệu đơn vị nằm trong ARB để địa phương hoá (ví dụ tiếng Nga/Ả Rập dùng ký hiệu riêng). Số thập phân và phân cách dùng `intl` `NumberFormat` theo locale.
+- **Dung lượng**: dùng cơ số 1000 (GB/MB) để khớp trang Lưu trữ của hệ thống `[HYP]` (kiểm tra trên máy thật); ký hiệu đơn vị nằm trong ARB để địa phương hoá (ví dụ tiếng Nga/Ả Rập dùng ký hiệu riêng). Số thập phân và phân cách dùng `intl` `NumberFormat` theo locale. `formatSize` (`lib/logic/format_size.dart`): B, kB, MB, GB (`sizeBytes/Kilobytes/Megabytes/Gigabytes{value}`, số và đơn vị nối bằng dấu cách không ngắt dòng), tối đa 1 chữ số thập phân; làm tròn ra 1000 thì lên đơn vị lớn hơn (999 950 B là "1 MB").
 - **Ngày giờ**: `DateFormat` theo locale; "ngày chụp", "đã xoá lúc" không tự ghép chuỗi.
 - **Chữ số**: theo locale do `intl` trả về; với `ar` và `hi` kiểm tra bằng mắt và quyết định ép chữ số Latin nếu giao diện lệch `[HYP]`.
 - **Sắp xếp/so sánh chuỗi**: dùng so sánh theo locale cho tên album hiển thị; không áp dụng cho khoá nội bộ.

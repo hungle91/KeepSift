@@ -1,5 +1,22 @@
 {
   "@@locale": "ms",
   "appTitle": "KeepSift",
-  "scanButton": "Imbas"
+  "scanButton": "Imbas",
+  "reasonGroupExact": "Sama hingga setiap bait.",
+  "reasonGroupBurst": "{count, plural, other{{count} foto diambil dalam {duration}.}}",
+  "reasonGroupSimilar": "{count, plural, other{{count} foto serupa.}}",
+  "reasonKeepFavorite": "Foto yang disimpan ialah kegemaran.",
+  "reasonKeepOriginal": "Foto yang disimpan ialah foto asal dalam {bucket}.",
+  "reasonKeepHighestResolution": "Foto yang disimpan mempunyai resolusi tertinggi.",
+  "reasonKeepSharpest": "Foto yang disimpan paling tajam, {size}.",
+  "reasonKeepLargest": "Foto yang disimpan paling besar, {size}.",
+  "reasonKeepEarliest": "Foto yang disimpan ialah salinan paling lama.",
+  "durationSeconds": "{count, plural, other{{count} saat}}",
+  "durationMinutes": "{count, plural, other{{count} minit}}",
+  "durationHours": "{count, plural, other{{count} jam}}",
+  "sizeBytes": "{value} B",
+  "sizeKilobytes": "{value} kB",
+  "sizeMegabytes": "{value} MB",
+  "sizeGigabytes": "{value} GB",
+  "reasonLine": "{group} {keeper}"
 }

@@ -1,5 +1,22 @@
 {
   "@@locale": "vi",
   "appTitle": "KeepSift",
-  "scanButton": "Quét"
+  "scanButton": "Quét",
+  "reasonGroupExact": "Giống nhau từng byte.",
+  "reasonGroupBurst": "{count, plural, other{{count} ảnh chụp trong {duration}.}}",
+  "reasonGroupSimilar": "{count, plural, other{{count} ảnh tương tự.}}",
+  "reasonKeepFavorite": "Ảnh được giữ là ảnh yêu thích.",
+  "reasonKeepOriginal": "Giữ bản gốc trong {bucket}.",
+  "reasonKeepHighestResolution": "Ảnh được giữ có độ phân giải cao nhất.",
+  "reasonKeepSharpest": "Ảnh được giữ nét nhất, {size}.",
+  "reasonKeepLargest": "Ảnh được giữ có dung lượng lớn nhất, {size}.",
+  "reasonKeepEarliest": "Ảnh được giữ là bản sớm nhất.",
+  "durationSeconds": "{count, plural, other{{count} giây}}",
+  "durationMinutes": "{count, plural, other{{count} phút}}",
+  "durationHours": "{count, plural, other{{count} giờ}}",
+  "sizeBytes": "{value} B",
+  "sizeKilobytes": "{value} kB",
+  "sizeMegabytes": "{value} MB",
+  "sizeGigabytes": "{value} GB",
+  "reasonLine": "{group} {keeper}"
 }

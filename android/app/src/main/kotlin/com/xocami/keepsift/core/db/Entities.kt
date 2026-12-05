@@ -6,7 +6,7 @@ import androidx.room.PrimaryKey
 
 enum class MediaKind { IMAGE, VIDEO, AUDIO }
 
-enum class GroupType { EXACT, SIMILAR }
+enum class GroupType { EXACT, BURST, SIMILAR }
 
 enum class CleanupAction { TRASH, DELETE_PERMANENTLY }
 

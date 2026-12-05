@@ -1,5 +1,22 @@
 {
   "@@locale": "pt",
   "appTitle": "KeepSift",
-  "scanButton": "Analisar"
+  "scanButton": "Analisar",
+  "reasonGroupExact": "Idênticas byte a byte.",
+  "reasonGroupBurst": "{count, plural, one{{count} foto tirada em {duration}.} many{{count} de fotos tiradas em {duration}.} other{{count} fotos tiradas em {duration}.}}",
+  "reasonGroupSimilar": "{count, plural, one{{count} foto semelhante.} many{{count} de fotos semelhantes.} other{{count} fotos semelhantes.}}",
+  "reasonKeepFavorite": "A foto mantida é uma favorita.",
+  "reasonKeepOriginal": "A foto mantida é o original em {bucket}.",
+  "reasonKeepHighestResolution": "A foto mantida tem a maior resolução.",
+  "reasonKeepSharpest": "A foto mantida é a mais nítida, {size}.",
+  "reasonKeepLargest": "A foto mantida é a maior, {size}.",
+  "reasonKeepEarliest": "A foto mantida é a cópia mais antiga.",
+  "durationSeconds": "{count, plural, one{{count} segundo} many{{count} de segundos} other{{count} segundos}}",
+  "durationMinutes": "{count, plural, one{{count} minuto} many{{count} de minutos} other{{count} minutos}}",
+  "durationHours": "{count, plural, one{{count} hora} many{{count} de horas} other{{count} horas}}",
+  "sizeBytes": "{value} B",
+  "sizeKilobytes": "{value} kB",
+  "sizeMegabytes": "{value} MB",
+  "sizeGigabytes": "{value} GB",
+  "reasonLine": "{group} {keeper}"
 }

@@ -1,7 +1,151 @@
 {
   "@@locale": "en",
   "appTitle": "KeepSift",
-  "@appTitle": { "description": "Brand name, never translated. App bar, task switcher and notifications.", "x-native": true },
+  "@appTitle": {
+    "description": "Brand name, never translated. App bar, task switcher and notifications.",
+    "x-native": true
+  },
   "scanButton": "Scan",
-  "@scanButton": { "description": "Primary button on Home that starts a scan. Max 20 characters." }
+  "@scanButton": {
+    "description": "Primary button on Home that starts a scan. Max 20 characters."
+  },
+  "reasonGroupExact": "Identical down to the byte.",
+  "@reasonGroupExact": {
+    "description": "First sentence of the reason line (§5.3) on a duplicate group card; the keeper sentence follows. Exact group: every photo is the same file. Wraps on the card. Max 70 characters."
+  },
+  "reasonGroupBurst": "{count, plural, one{{count} photo taken within {duration}.} other{{count} photos taken within {duration}.}}",
+  "@reasonGroupBurst": {
+    "description": "First sentence of the reason line (§5.3) on a duplicate group card; the keeper sentence follows. Burst group: {count} photos, {duration} from first to last, e.g. \"2 seconds\". Wraps on the card. Max 70 characters.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonGroupSimilar": "{count, plural, one{{count} similar photo.} other{{count} similar photos.}}",
+  "@reasonGroupSimilar": {
+    "description": "First sentence of the reason line (§5.3) on a duplicate group card; the keeper sentence follows. Similar group of {count} photos. Wraps on the card. Max 70 characters.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reasonKeepFavorite": "The kept photo is a favorite.",
+  "@reasonKeepFavorite": {
+    "description": "Second sentence of the reason line (§5.3): why this photo is the keeper. Follows the group sentence. The keeper is marked favorite in the gallery. Wraps on the card. Max 70 characters."
+  },
+  "reasonKeepOriginal": "The kept photo is the original in {bucket}.",
+  "@reasonKeepOriginal": {
+    "description": "Second sentence of the reason line (§5.3): why this photo is the keeper. Follows the group sentence. The keeper is the camera original (in DCIM); {bucket} is its folder name, e.g. Camera. Wraps on the card. Max 70 characters.",
+    "placeholders": {
+      "bucket": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonKeepHighestResolution": "The kept photo has the highest resolution.",
+  "@reasonKeepHighestResolution": {
+    "description": "Second sentence of the reason line (§5.3): why this photo is the keeper. Follows the group sentence. The keeper has clearly more pixels than the others. Wraps on the card. Max 70 characters."
+  },
+  "reasonKeepSharpest": "The kept photo is the sharpest, {size}.",
+  "@reasonKeepSharpest": {
+    "description": "Second sentence of the reason line (§5.3): why this photo is the keeper. Follows the group sentence. The keeper is clearly sharper; {size} is its file size, e.g. \"4.1 MB\". Wraps on the card. Max 70 characters.",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonKeepLargest": "The kept photo is the largest, {size}.",
+  "@reasonKeepLargest": {
+    "description": "Second sentence of the reason line (§5.3): why this photo is the keeper. Follows the group sentence. The keeper is the biggest file; {size} is its file size. Wraps on the card. Max 70 characters.",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonKeepEarliest": "The kept photo is the oldest copy.",
+  "@reasonKeepEarliest": {
+    "description": "Second sentence of the reason line (§5.3): why this photo is the keeper. Follows the group sentence. Nothing else sets the photos apart; the keeper was taken or added first. Wraps on the card. Max 70 characters."
+  },
+  "durationSeconds": "{count, plural, one{{count} second} other{{count} seconds}}",
+  "@durationSeconds": {
+    "description": "Span of a burst group, put into reasonGroupBurst as {duration}. Write the form that fits after the preposition there (accusative in ru, genitive in pl). Max 20 characters.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "durationMinutes": "{count, plural, one{{count} minute} other{{count} minutes}}",
+  "@durationMinutes": {
+    "description": "Span of a burst group, put into reasonGroupBurst as {duration}. Write the form that fits after the preposition there (accusative in ru, genitive in pl). Max 20 characters.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHours": "{count, plural, one{{count} hour} other{{count} hours}}",
+  "@durationHours": {
+    "description": "Span of a burst group, put into reasonGroupBurst as {duration}. Write the form that fits after the preposition there (accusative in ru, genitive in pl). Max 20 characters.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sizeBytes": "{value} B",
+  "@sizeBytes": {
+    "description": "File size with its unit, base 1000 (§16.4). {value} is already formatted for the locale. Bytes. Max 6 characters besides the number.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "sizeKilobytes": "{value} kB",
+  "@sizeKilobytes": {
+    "description": "File size with its unit, base 1000 (§16.4). {value} is already formatted for the locale. Kilobytes. Max 6 characters besides the number.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "sizeMegabytes": "{value} MB",
+  "@sizeMegabytes": {
+    "description": "File size with its unit, base 1000 (§16.4). {value} is already formatted for the locale. Megabytes. Max 6 characters besides the number.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "sizeGigabytes": "{value} GB",
+  "@sizeGigabytes": {
+    "description": "File size with its unit, base 1000 (§16.4). {value} is already formatted for the locale. Gigabytes. Max 6 characters besides the number.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonLine": "{group} {keeper}",
+  "@reasonLine": {
+    "description": "Joins the group sentence and the keeper sentence of a reason (§5.3), both already translated. Keep the usual space, or none, between two sentences. No limit of its own; each sentence has one.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      },
+      "keeper": {
+        "type": "String"
+      }
+    }
+  }
 }

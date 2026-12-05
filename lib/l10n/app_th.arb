@@ -1,5 +1,22 @@
 {
   "@@locale": "th",
   "appTitle": "KeepSift",
-  "scanButton": "สแกน"
+  "scanButton": "สแกน",
+  "reasonGroupExact": "เหมือนกันทุกไบต์",
+  "reasonGroupBurst": "{count, plural, other{{count} รูปที่ถ่ายภายใน {duration}}}",
+  "reasonGroupSimilar": "{count, plural, other{รูปที่คล้ายกัน {count} รูป}}",
+  "reasonKeepFavorite": "รูปที่เก็บไว้เป็นรายการโปรด",
+  "reasonKeepOriginal": "รูปที่เก็บไว้เป็นต้นฉบับใน {bucket}",
+  "reasonKeepHighestResolution": "รูปที่เก็บไว้มีความละเอียดสูงสุด",
+  "reasonKeepSharpest": "รูปที่เก็บไว้คมชัดที่สุด {size}",
+  "reasonKeepLargest": "รูปที่เก็บไว้มีขนาดใหญ่ที่สุด {size}",
+  "reasonKeepEarliest": "รูปที่เก็บไว้เป็นสำเนาที่เก่าที่สุด",
+  "durationSeconds": "{count, plural, other{{count} วินาที}}",
+  "durationMinutes": "{count, plural, other{{count} นาที}}",
+  "durationHours": "{count, plural, other{{count} ชั่วโมง}}",
+  "sizeBytes": "{value} B",
+  "sizeKilobytes": "{value} kB",
+  "sizeMegabytes": "{value} MB",
+  "sizeGigabytes": "{value} GB",
+  "reasonLine": "{group} {keeper}"
 }

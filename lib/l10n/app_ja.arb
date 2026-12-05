@@ -1,5 +1,22 @@
 {
   "@@locale": "ja",
   "appTitle": "KeepSift",
-  "scanButton": "スキャン"
+  "scanButton": "スキャン",
+  "reasonGroupExact": "バイト単位で同一です。",
+  "reasonGroupBurst": "{count, plural, other{{duration}以内に撮影された{count}枚の写真。}}",
+  "reasonGroupSimilar": "{count, plural, other{似ている写真{count}枚。}}",
+  "reasonKeepFavorite": "残す写真はお気に入りです。",
+  "reasonKeepOriginal": "残す写真は{bucket}のオリジナルです。",
+  "reasonKeepHighestResolution": "残す写真は解像度が最も高いです。",
+  "reasonKeepSharpest": "残す写真が最も鮮明です（{size}）。",
+  "reasonKeepLargest": "残す写真が最も大きいです（{size}）。",
+  "reasonKeepEarliest": "残す写真は最も古いコピーです。",
+  "durationSeconds": "{count, plural, other{{count}秒}}",
+  "durationMinutes": "{count, plural, other{{count}分}}",
+  "durationHours": "{count, plural, other{{count}時間}}",
+  "sizeBytes": "{value} B",
+  "sizeKilobytes": "{value} kB",
+  "sizeMegabytes": "{value} MB",
+  "sizeGigabytes": "{value} GB",
+  "reasonLine": "{group}{keeper}"
 }

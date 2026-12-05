@@ -14,4 +14,106 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get scanButton => '스캔';
+
+  @override
+  String get reasonGroupExact => '바이트 단위까지 동일합니다.';
+
+  @override
+  String reasonGroupBurst(int count, String duration) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$duration 안에 찍은 사진 $count장.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reasonGroupSimilar(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '비슷한 사진 $count장.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reasonKeepFavorite => '남길 사진은 즐겨찾기 사진입니다.';
+
+  @override
+  String reasonKeepOriginal(String bucket) {
+    return '남길 사진은 $bucket의 원본입니다.';
+  }
+
+  @override
+  String get reasonKeepHighestResolution => '남길 사진의 해상도가 가장 높습니다.';
+
+  @override
+  String reasonKeepSharpest(String size) {
+    return '남길 사진이 가장 선명합니다($size).';
+  }
+
+  @override
+  String reasonKeepLargest(String size) {
+    return '남길 사진이 가장 큽니다($size).';
+  }
+
+  @override
+  String get reasonKeepEarliest => '남길 사진은 가장 오래된 사본입니다.';
+
+  @override
+  String durationSeconds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count초',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String durationMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count분',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String durationHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count시간',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sizeBytes(String value) {
+    return '$value B';
+  }
+
+  @override
+  String sizeKilobytes(String value) {
+    return '$value kB';
+  }
+
+  @override
+  String sizeMegabytes(String value) {
+    return '$value MB';
+  }
+
+  @override
+  String sizeGigabytes(String value) {
+    return '$value GB';
+  }
+
+  @override
+  String reasonLine(String group, String keeper) {
+    return '$group $keeper';
+  }
 }

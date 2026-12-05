@@ -1,5 +1,22 @@
 {
   "@@locale": "zh_Hant_TW",
   "appTitle": "KeepSift",
-  "scanButton": "掃描"
+  "scanButton": "掃描",
+  "reasonGroupExact": "逐位元組完全相同。",
+  "reasonGroupBurst": "{count, plural, other{{duration}內拍攝的 {count} 張照片。}}",
+  "reasonGroupSimilar": "{count, plural, other{{count} 張相似照片。}}",
+  "reasonKeepFavorite": "保留的照片已加入最愛。",
+  "reasonKeepOriginal": "保留的照片是 {bucket} 中的原始照片。",
+  "reasonKeepHighestResolution": "保留的照片解析度最高。",
+  "reasonKeepSharpest": "保留的照片最清晰，{size}。",
+  "reasonKeepLargest": "保留的照片最大，{size}。",
+  "reasonKeepEarliest": "保留的照片是最早的副本。",
+  "durationSeconds": "{count, plural, other{{count} 秒}}",
+  "durationMinutes": "{count, plural, other{{count} 分鐘}}",
+  "durationHours": "{count, plural, other{{count} 小時}}",
+  "sizeBytes": "{value} B",
+  "sizeKilobytes": "{value} kB",
+  "sizeMegabytes": "{value} MB",
+  "sizeGigabytes": "{value} GB",
+  "reasonLine": "{group}{keeper}"
 }
