@@ -2,6 +2,7 @@ plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+    id("com.google.devtools.ksp")
 }
 
 android {
@@ -51,12 +52,21 @@ kotlin {
     }
 }
 
+// Committed so a later version can be written as a migration (§6).
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
+}
+
 flutter {
     source = "../.."
 }
 
 dependencies {
+    implementation("androidx.room:room-runtime:2.8.5")
+    ksp("androidx.room:room-compiler:2.8.5")
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.robolectric:robolectric:4.18.1")
+    testImplementation("androidx.test:core:1.7.0")
 }
 
 // DHashCalibrationTest runs only with -Pdataset=<dir> (docs/DHASH_CALIBRATION.md).

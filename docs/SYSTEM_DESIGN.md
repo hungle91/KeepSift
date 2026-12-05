@@ -128,13 +128,15 @@ Nhãn: `[REA]` đã xác minh bằng REA trên APK tham khảo · `[HYP]` giả 
 | Bảng | Khoá | Cột chính | Ghi chú |
 |---|---|---|---|
 | `media_index` | `media_id` | `kind`, `size`, `width`, `height`, `date_taken`, `date_modified`, `bucket`, `relative_path`, `is_favorite`, `is_screenshot` | Bản sao tối thiểu của MediaStore để quét tăng dần |
-| `hash_cache` | `media_id` | `sha1_quick`, `sha1_full?`, `dhash`, `sharpness`, `hash_version`, `computed_at` | Vô hiệu khi `date_modified/size` đổi hoặc `hash_version` đổi |
+| `hash_cache` | `media_id` | `sha1_quick?`, `sha1_full?`, `dhash?`, `sharpness?`, `date_modified`, `size`, `hash_version`, `computed_at` | `date_modified/size` là của file lúc tính hash; vô hiệu khi khác `media_index` hoặc `hash_version` đổi. Giá trị hash để trống đến khi tầng cần nó chạy |
 | `dup_group` | `group_id` | `type(exact/similar)`, `member_ids`, `keep_id`, `reason_code`, `reason_params`, `bytes_reclaimable` | Có thể tính lại; lưu để mở app nhanh |
 | `cleanup_log` | `id` | `ts`, `action`, `count`, `bytes` | Hiển thị lịch sử và tổng đã giải phóng |
 | `rule` | `id` | `type`, `params_json`, `enabled`, `last_run` | Pro |
 | `compressed` | `media_id` | `size`, `date_modified`, `ts` | Ảnh gốc đã nén và bản nén, để không nén lại; bỏ đánh dấu khi `size/date_modified` đổi. Pro, GĐ 1.5 |
 
 Cài đặt đơn giản (ngưỡng, đã xem onboarding, trạng thái consent, cache Pro) dùng DataStore/SharedPreferences. Không lưu bản sao nội dung ảnh; chỉ lưu `media_id` và số liệu suy ra.
+
+File DB nằm trong `noBackupFilesDir` nên Auto Backup không đưa hash ra khỏi máy (§9). Schema xuất ở `android/app/schemas/`, commit cùng code; đổi schema thì tăng version và viết migration. Hai bảng `rule`, `compressed` chưa tạo.
 
 ## 7. Luồng người dùng chính
 

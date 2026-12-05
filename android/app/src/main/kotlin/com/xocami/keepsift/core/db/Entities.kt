@@ -1,0 +1,61 @@
+package com.xocami.keepsift.core.db
+
+import androidx.room.ColumnInfo
+import androidx.room.Entity
+import androidx.room.PrimaryKey
+
+enum class MediaKind { IMAGE, VIDEO, AUDIO }
+
+enum class GroupType { EXACT, SIMILAR }
+
+enum class CleanupAction { TRASH, DELETE }
+
+@Entity(tableName = "media_index")
+data class MediaEntry(
+    @PrimaryKey @ColumnInfo(name = "media_id") val mediaId: Long,
+    val kind: MediaKind,
+    val size: Long,
+    val width: Int,
+    val height: Int,
+    @ColumnInfo(name = "date_taken") val dateTaken: Long?,
+    @ColumnInfo(name = "date_modified") val dateModified: Long,
+    val bucket: String?,
+    @ColumnInfo(name = "relative_path") val relativePath: String?,
+    @ColumnInfo(name = "is_favorite") val isFavorite: Boolean,
+    @ColumnInfo(name = "is_screenshot") val isScreenshot: Boolean,
+)
+
+/** Each hash is null until the stage that needs it has run. */
+@Entity(tableName = "hash_cache")
+data class HashEntry(
+    @PrimaryKey @ColumnInfo(name = "media_id") val mediaId: Long,
+    @ColumnInfo(name = "sha1_quick") val sha1Quick: String?,
+    @ColumnInfo(name = "sha1_full") val sha1Full: String?,
+    val dhash: Long?,
+    val sharpness: Double?,
+    /** [dateModified] and [size] of the file that was hashed, not of the file now. */
+    @ColumnInfo(name = "date_modified") val dateModified: Long,
+    val size: Long,
+    @ColumnInfo(name = "hash_version") val hashVersion: Int,
+    @ColumnInfo(name = "computed_at") val computedAt: Long,
+)
+
+@Entity(tableName = "dup_group")
+data class DupGroupEntry(
+    @PrimaryKey(autoGenerate = true) @ColumnInfo(name = "group_id") val groupId: Long = 0,
+    val type: GroupType,
+    @ColumnInfo(name = "member_ids") val memberIds: List<Long>,
+    @ColumnInfo(name = "keep_id") val keepId: Long,
+    @ColumnInfo(name = "reason_code") val reasonCode: String,
+    @ColumnInfo(name = "reason_params") val reasonParams: Map<String, String>,
+    @ColumnInfo(name = "bytes_reclaimable") val bytesReclaimable: Long,
+)
+
+@Entity(tableName = "cleanup_log")
+data class CleanupEntry(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val ts: Long,
+    val action: CleanupAction,
+    val count: Int,
+    val bytes: Long,
+)
