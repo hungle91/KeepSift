@@ -97,7 +97,8 @@ int _deepHash(Object? value) {
   return value.hashCode;
 }
 
-enum ScanMode { exact, burst, allSimilar }
+/// Both modes include exact matching (§5.3).
+enum ScanMode { standard, fullLibrary }
 
 enum ScanStage { indexing, exactMatch, similarMatch, grouping }
 

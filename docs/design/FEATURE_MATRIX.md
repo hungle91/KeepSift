@@ -142,7 +142,7 @@ Phạm vi sau quyết định: chỉ Android; thiết kế MVP, GĐ 1.5 và 2; F
 ## 4. Điểm thiếu sẽ xử lý trong thiết kế (không cần quyết ngay)
 
 - Truy cập một phần hoặc chưa cấp quyền âm thanh làm phần "Khác" phình ra: phải ghi chú ngay trên biểu đồ.
-- Một nút Quét nhưng cầu Pigeon `startScan` nhận một `ScanMode` mỗi lần: bản Free cần chạy cả trùng 100% và chụp liên tiếp.
+- `startScan` nhận một `ScanMode` mỗi lần: nút Quét chạy Quét chuẩn (`standard`, Free: trùng 100% + chụp liên tiếp); Quét toàn thư viện (`fullLibrary`, Pro, F26: trùng 100% + ảnh tương tự toàn thư viện) mở từ S04.
 - Banner và thanh What-if cùng muốn nằm cuối màn kết quả.
 - Trạng thái "offline" chỉ ảnh hưởng quảng cáo, giá trong paywall và mua hàng; phần quét và xoá chạy bình thường.
 - Giao diện mẫu bằng tiếng Việt; ngôn ngữ dự phòng của app vẫn là tiếng Anh (SD §16).

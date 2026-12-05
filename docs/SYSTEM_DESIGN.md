@@ -67,7 +67,7 @@ Nhãn: `[REA]` đã xác minh bằng REA trên APK tham khảo · `[HYP]` giả 
 
 **Phân lớp (UI → Logic → Data).** UI chỉ hiển thị trạng thái; ViewModel giữ trạng thái và gọi repository; repository che toàn bộ cầu nối native. Lõi native không biết gì về UI.
 
-**Luồng dữ liệu một lần quét.** UI gọi `startScan(mode)` → native phát stream `ScanProgress{stage, done, total}` và cuối cùng `ScanResult{groups, bytesReclaimable}` → repository lưu vào bộ nhớ và Room → ViewModel cập nhật UI. Hủy quét bằng `cancelScan()`.
+**Luồng dữ liệu một lần quét.** UI gọi `startScan(mode)` → native phát stream `ScanProgress{stage, done, total}` và cuối cùng `ScanResult{groups, bytesReclaimable}` → repository lưu vào bộ nhớ và Room → ViewModel cập nhật UI. Hủy quét bằng `cancelScan()`. `mode` là `standard` (Quét chuẩn, Free: trùng 100% + chụp liên tiếp) hoặc `fullLibrary` (Quét toàn thư viện, Pro: trùng 100% + ảnh tương tự trên toàn thư viện).
 
 ## 5. Thành phần native chi tiết
 
@@ -86,6 +86,8 @@ Nhãn: `[REA]` đã xác minh bằng REA trên APK tham khảo · `[HYP]` giả 
 
 ### 5.3 DuplicateEngine
 
+Hai chế độ quét (`ScanMode`) đều chạy tầng 1; chúng chỉ khác cách tạo ứng viên ở tầng 2 (bước 3).
+
 **Tầng 1 – Trùng chính xác**
 1. Nhóm ứng viên theo `(SIZE, WIDTH, HEIGHT)`; nhóm ≥ 2 mới xét.
 2. Hash nhanh (SHA-1 của 64 KB đầu + 64 KB cuối + size) để loại sớm, rồi SHA-1 toàn file để xác nhận.
@@ -95,8 +97,8 @@ Nhãn: `[REA]` đã xác minh bằng REA trên APK tham khảo · `[HYP]` giả 
 1. Với ảnh chưa nằm trong nhóm chính xác, trừ ảnh chụp màn hình (nhận diện như §5.6) và ảnh tối (độ sáng trung bình của ảnh nhỏ dưới một ngưỡng `[HYP]`): lấy ảnh nhỏ bằng `ContentResolver.loadThumbnail(uri, Size(256, 256), …)` (không giải mã ảnh gốc).
 2. Tính **dHash 64-bit** (lưới xám 9×8, so sánh pixel liền kề) lưu vào `hash_cache` kèm `hash_version`. Hàm `dHash` (`core/duplicate/DHash.kt`) tự thu ảnh về 9×8 bằng trung bình vùng, để app và công cụ hiệu chỉnh trên JVM cho cùng một hash; đổi thuật toán thì tăng `HASH_VERSION`.
 3. Tạo ứng viên:
-   - **Chế độ "Chụp liên tiếp"** (Free): sắp theo `DATE_TAKEN`; chỉ so sánh trong cửa sổ thời gian W → O(n·k).
-   - **Chế độ "Mọi ảnh giống nhau"** (Pro): BK-tree theo khoảng cách Hamming trên toàn bộ ảnh.
+   - **Quét chuẩn** (`standard`, Free), tìm nhóm chụp liên tiếp: sắp theo `DATE_TAKEN`; chỉ so sánh trong cửa sổ thời gian W → O(n·k).
+   - **Quét toàn thư viện** (`fullLibrary`, Pro), tìm nhóm ảnh tương tự: BK-tree theo khoảng cách Hamming trên toàn bộ ảnh.
 4. Điều kiện nhóm: Hamming ≤ T, cùng hướng (dọc/ngang), tỉ lệ khung hình gần nhau. `T`, `W` là hằng cấu hình, hiệu chỉnh bằng bộ ảnh thử (§11, [DHASH_CALIBRATION.md](DHASH_CALIBRATION.md)): **T=6, W=30 phút**, T lớn nhất không nhầm cặp ảnh thường nào trên 5 seed. Ảnh tối cùng cảnh và ảnh chụp màn hình cùng app trùng hash ở mọi T, nên bị loại khỏi tầng 2 (bước 1) và chỉ được xét ở tầng 1. Hai giá trị mới chỉ đo trên ảnh tổng hợp; cần kiểm lại trên ảnh thật (§11 mục 4). Ngưỡng lỏng (CleanMax dùng 10/64 với aHash `[REA]`) là nguyên nhân nhầm ảnh tối/ảnh chụp màn hình.
 5. Dùng liên kết thành phần (union-find) để gộp nhóm; giới hạn kích thước nhóm tối đa để tránh "chuỗi" ảnh khác dần nhau.
 6. Chạy song song bằng pool nhỏ (số lõi − 1), hủy được, ghi `hash_cache` theo lô.
@@ -165,7 +167,7 @@ Thùng rác hệ thống giữ file đến 30 ngày và **vẫn chiếm dung lư
 - Home có thẻ "Thùng rác đang giữ Y GB – Xoá hẳn".
 
 ### 7.6 Paywall
-Mở khi người dùng chạm tính năng Pro (nén ảnh, quy tắc tự dọn, chế độ ảnh tương tự nâng cao, bỏ ads). Một màn so sánh Free/Pro, giá từ Play Billing, nút khôi phục mua. Không overlay khi thoát app, không chặn tác vụ cơ bản.
+Mở khi người dùng chạm tính năng Pro (nén ảnh, quy tắc tự dọn, quét toàn thư viện, bỏ ads). Một màn so sánh Free/Pro, giá từ Play Billing, nút khôi phục mua. Không overlay khi thoát app, không chặn tác vụ cơ bản.
 
 ## 8. Kiếm tiền và quyền hạn tính năng
 

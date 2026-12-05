@@ -198,10 +198,10 @@ class FlutterError (
   val details: Any? = null
 ) : RuntimeException()
 
+/** Both modes include exact matching (§5.3). */
 enum class ScanMode(val raw: Int) {
-  EXACT(0),
-  BURST(1),
-  ALL_SIMILAR(2);
+  STANDARD(0),
+  FULL_LIBRARY(1);
 
   companion object {
     private val pigeonValues = values()
