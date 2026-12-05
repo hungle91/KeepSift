@@ -259,7 +259,7 @@ Chỉ sự kiện cần ra quyết định: `scan_started/completed(mode, count,
 
 **Đã chốt (2026-12-05): tên `KeepSift`, package `com.xocami.keepsift`.** Tên không dịch.
 
-Chủ dự án đã tra `KeepSift` và chưa thấy ai dùng. Tìm nhanh trên web cũng không thấy trùng tên. WIPO Global Brand Database, USPTO, EUIPO và Cục Sở hữu trí tuệ Việt Nam: chưa có ghi nhận đã tra `[HYP]`.
+Chủ dự án đã tra `KeepSift` trên Google Play, Apple App Store và Google Search, chưa thấy ai dùng. Tìm nhanh trên web cũng không thấy trùng tên. WIPO Global Brand Database, USPTO, EUIPO và Cục Sở hữu trí tuệ Việt Nam: chưa có ghi nhận đã tra `[HYP]`.
 
 Tên tạm trước đó, `SpaceSense`, bị bỏ vì:
 
