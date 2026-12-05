@@ -107,6 +107,7 @@ Nhãn: `[REA]` đã xác minh bằng REA trên APK tham khảo · `[HYP]` giả 
 - **Khôi phục**: `createTrashRequest(..., false)`.
 - Đọc danh sách thùng rác bằng truy vấn với `QUERY_ARG_MATCH_TRASHED` (chỉ thấy mục app có quyền xem; **kiểm tra trên thiết bị thật** `[HYP]`).
 - Ghi `cleanup_log(ts, action, count, bytes)` sau khi người dùng xác nhận.
+- Mỗi yêu cầu tối đa **2000 URI**, quá số này ném `IllegalArgumentException` (đo trên emulator Android 17, máy hãng chưa thử). `[DECISION]` Chia lô 2000, mỗi lô một hộp thoại. Người dùng huỷ (`RESULT_CANCELED`): giữ nguyên lựa chọn, không ghi log cho lô bị huỷ và dừng các lô sau. Kết quả từng máy: [TRASH_DEVICE_TEST.md](TRASH_DEVICE_TEST.md).
 
 ### 5.5 CompressEngine (Pro, giai đoạn 1.5)
 - Đọc ảnh bằng `ImageDecoder`, thu nhỏ theo preset (An toàn/Cân bằng/Tối đa), nén JPEG, **giữ EXIF** (`ExifInterface`), ghi bản mới vào `Pictures/SpaceSense/` bằng `MediaStore.insert` (`IS_PENDING`).

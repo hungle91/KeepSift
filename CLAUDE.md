@@ -24,6 +24,7 @@ SpaceSense is an offline-first Android storage analyzer: show what fills the pho
 - [docs/design/DESIGN_SYSTEM.md](docs/design/DESIGN_SYSTEM.md): chosen visual direction, token usage and shared components, extending DESIGN_TOKENS.md (in Vietnamese). Read before building a component.
 - [docs/design/SCREENS.md](docs/design/SCREENS.md): per-screen layout, components, states and interactions, with HTML mockups in `docs/design/prototype/` (in Vietnamese). Read before building a screen.
 - [docs/DHASH_CALIBRATION.md](docs/DHASH_CALIBRATION.md): dHash precision/recall by T and W on the synthetic photo set, how to rerun it, and the T, W choice for §5.3 (in Vietnamese).
+- [docs/TRASH_DEVICE_TEST.md](docs/TRASH_DEVICE_TEST.md): how to run the debug-only trash probe, per-device results for trash, restore and delete, and the batch limit (in Vietnamese).
 - [docs/APK_FEATURE_ANALYSIS.md](docs/APK_FEATURE_ANALYSIS.md): background research on competitor APKs behind the product and scope choices (in Vietnamese).
 - [docs/agents/issue-tracker.md](docs/agents/issue-tracker.md): how skills read and write GitHub issues.
 - [docs/agents/triage-labels.md](docs/agents/triage-labels.md): triage role to label mapping.
