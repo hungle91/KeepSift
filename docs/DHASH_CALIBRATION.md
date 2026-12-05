@@ -133,7 +133,7 @@ Bảng được ghi vào `build/app/reports/dhash-calibration.md`. Không có `-
 
 Lần chạy này dùng cách chia loại cặp cũ, khi mọi cặp có ảnh `burst` đều tính là cặp chụp liên tiếp. Kết luận không đổi: FP ảnh tối vẫn là 18 và FP same_app là 24 ở T = 6. Recall tăng 1–15 điểm tuỳ loại, ví dụ ở T = 6: `resized` 0,86, `cropped` 0,25, recall tổng 0,43.
 
-Cách `loadThumbnail` thật thu ảnh trên máy vẫn là `[HYP]`, cần đo trên thiết bị (§11 mục 4). Thumbnail EXIF nhúng sẵn (khoảng 160×120) cũng chưa được mô phỏng.
+Cách `loadThumbnail` thật thu ảnh trên máy vẫn là `[HYP]`, cần đo trên thiết bị (§11 mục 4). Thumbnail EXIF nhúng sẵn (khoảng 160×120) cũng chưa được mô phỏng. Emulator API 37 trả về 333×250 cho ảnh 4000×3000 khi yêu cầu 256×256 ([THUMBNAIL_BENCHMARK.md](THUMBNAIL_BENCHMARK.md)), khác với mô phỏng cạnh dài 256.
 
 ## Quyết định
 

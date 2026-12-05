@@ -193,6 +193,8 @@ Quy tắc ads: không hiển thị khi đang quét/xoá, không ở màn xin quy
 
 Mục tiêu (cần đo, đều là `[HYP]`): quét ban đầu 20.000 ảnh ≤ vài phút trên máy tầm trung; quét lại ảnh đã lập chỉ mục ≤ 10 giây; không làm đơ UI (mọi việc nặng ngoài luồng chính); RAM ổn định (chỉ giải mã thumbnail).
 
+Đo `loadThumbnail` 256 px, 1.000 ảnh 12 MP, **chỉ trên emulator** (API 37, 4 lõi; máy tầm trung chưa đo, mục tiêu vẫn là `[HYP]`): lần đầu 62 ms/ảnh với 1 luồng và 27 ms/ảnh với 3 luồng; khi thumbnail đã có sẵn là 12 và 6 ms/ảnh; RAM app 33–47 MB, không tăng theo số ảnh. Nếu ngoại suy tuyến tính, 20.000 ảnh lần đầu mất khoảng 9 phút chỉ riêng thumbnail trên emulator này. Chi tiết: [THUMBNAIL_BENCHMARK.md](THUMBNAIL_BENCHMARK.md).
+
 - Quét chạy trong foreground service ngắn khi app ra nền để không bị hệ thống dừng; hủy được; lưu điểm tiếp tục theo lô.
 - `hash_version` để đổi thuật toán mà không sai dữ liệu cũ.
 - Xử lý lỗi: file bị xoá giữa lúc quét, thumbnail lỗi, `SecurityException` khi mất quyền → bỏ qua mục và báo tổng số bỏ qua; không bao giờ coi lỗi là "trùng".
