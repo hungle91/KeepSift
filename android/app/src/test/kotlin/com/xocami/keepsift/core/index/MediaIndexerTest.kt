@@ -130,7 +130,7 @@ class MediaIndexerTest {
     @After
     fun close() = db.close()
 
-    private fun hash(id: Long) = HashEntry(id, "quick$id", null, 1L, 1.0, 1_700_000_000, 100, 1, 20)
+    private fun hash(id: Long) = HashEntry(id, "quick$id", null, 1L, 1.0, 90.0, 1_700_000_000, 100, 1, 20)
 
     @Test
     fun writeRemovesMissingRowsAndTheirHashes() {

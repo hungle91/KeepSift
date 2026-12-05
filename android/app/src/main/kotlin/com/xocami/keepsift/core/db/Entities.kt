@@ -39,11 +39,26 @@ data class HashEntry(
     @ColumnInfo(name = "sha1_full") val sha1Full: String?,
     val dhash: Long?,
     val sharpness: Double?,
+    val brightness: Double?,
     /** [dateModified] and [size] of the file that was hashed, not of the file now. */
     @ColumnInfo(name = "date_modified") val dateModified: Long,
     val size: Long,
     @ColumnInfo(name = "hash_version") val hashVersion: Int,
     @ColumnInfo(name = "computed_at") val computedAt: Long,
+)
+
+/** A `hash_cache` row for this indexed file with no hash yet; each stage fills its own columns (§6). */
+fun MediaEntry.blankHashes() = HashEntry(
+    mediaId = mediaId,
+    sha1Quick = null,
+    sha1Full = null,
+    dhash = null,
+    sharpness = null,
+    brightness = null,
+    dateModified = dateModified,
+    size = size,
+    hashVersion = HASH_VERSION,
+    computedAt = 0,
 )
 
 @Entity(tableName = "dup_group")

@@ -10,6 +10,7 @@ import com.xocami.keepsift.core.db.HashEntry
 import com.xocami.keepsift.core.db.KeepSiftDatabase
 import com.xocami.keepsift.core.db.MediaEntry
 import com.xocami.keepsift.core.db.MediaKind
+import com.xocami.keepsift.core.db.blankHashes
 import com.xocami.keepsift.core.index.VOLUME
 import java.io.FileNotFoundException
 import java.io.IOException
@@ -44,17 +45,7 @@ class ExactGroupFinder(private val db: KeepSiftDatabase, private val open: (medi
         val total = candidates.sumOf { group -> group.count { cached[it.mediaId]?.sha1Quick == null } }
         var done = 0
 
-        fun cachedOrBlank(entry: MediaEntry) = cached[entry.mediaId] ?: HashEntry(
-            mediaId = entry.mediaId,
-            sha1Quick = null,
-            sha1Full = null,
-            dhash = null,
-            sharpness = null,
-            dateModified = entry.dateModified,
-            size = entry.size,
-            hashVersion = HASH_VERSION,
-            computedAt = 0,
-        )
+        fun cachedOrBlank(entry: MediaEntry) = cached[entry.mediaId] ?: entry.blankHashes()
 
         /** Null, and nothing cached for the item, if any read of it fails. */
         fun readHashes(entry: MediaEntry, read: (FileChannel) -> HashEntry): HashEntry? {

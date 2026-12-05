@@ -177,7 +177,7 @@ class ExactGroupFinderTest {
     fun `stage 1 keeps the stage 2 hashes of a valid row`() {
         image(1, bytes(1000))
         image(2, bytes(1000))
-        val stage2 = HashEntry(1, null, null, dhash = 42, sharpness = 1.5, dateModified = 10, size = 1000, HASH_VERSION, 0)
+        val stage2 = HashEntry(1, null, null, dhash = 42, sharpness = 1.5, brightness = 90.0, dateModified = 10, size = 1000, HASH_VERSION, 0)
         db.hashCache().upsert(listOf(stage2))
 
         finder.find()
@@ -192,7 +192,7 @@ class ExactGroupFinderTest {
     fun `a stale row is replaced by one for the indexed file`() {
         image(1, bytes(1000), dateModified = 11)
         image(2, bytes(1000))
-        val stale = HashEntry(1, "old", "old", dhash = 42, sharpness = 1.5, dateModified = 10, size = 1000, HASH_VERSION, 0)
+        val stale = HashEntry(1, "old", "old", dhash = 42, sharpness = 1.5, brightness = 90.0, dateModified = 10, size = 1000, HASH_VERSION, 0)
         db.hashCache().upsert(listOf(stale))
 
         assertEquals(ExactGroups(groups = listOf(listOf(1L, 2L)), skipped = 0), finder.find())

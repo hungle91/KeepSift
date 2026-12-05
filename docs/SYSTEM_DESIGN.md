@@ -97,14 +97,18 @@ Hai chế độ quét (`ScanMode`) đều chạy tầng 1; chúng chỉ khác c�
 5. Kết quả: nhóm "Trùng 100%" (danh sách `media_id` sắp tăng dần), an toàn để tự chọn giữ 1.
 
 **Tầng 2 – Ảnh tương tự**
-1. Với ảnh chưa nằm trong nhóm chính xác, trừ ảnh chụp màn hình (nhận diện như §5.6) và ảnh tối (độ sáng trung bình của ảnh nhỏ dưới một ngưỡng `[HYP]`): lấy ảnh nhỏ bằng `ContentResolver.loadThumbnail(uri, Size(256, 256), …)` (không giải mã ảnh gốc).
-2. Tính **dHash 64-bit** (lưới xám 9×8, so sánh pixel liền kề) lưu vào `hash_cache` kèm `hash_version`. Hàm `dHash` (`core/duplicate/DHash.kt`) tự thu ảnh về 9×8 bằng trung bình vùng, để app và công cụ hiệu chỉnh trên JVM cho cùng một hash; đổi thuật toán thì tăng `HASH_VERSION`.
+1. Ảnh được xét: `IMAGE`, trừ ảnh chụp màn hình (nhận diện như §5.6); mỗi nhóm trùng 100% chỉ giữ một đại diện (id nhỏ nhất), vì các bản giống từng byte cho cùng ảnh nhỏ, và loại cả nhóm thì bản sao A' làm A không bao giờ ghép được với ảnh chụp liên tiếp B. Không lọc theo `DATE_TAKEN` ở bước này (ảnh không có `DATE_TAKEN` vẫn cần cho quét toàn thư viện). Người gọi chọn danh sách này. Lấy ảnh nhỏ bằng `ContentResolver.loadThumbnail(uri, Size(256, 256), signal)` (không giải mã ảnh gốc). Ảnh tối chỉ biết được sau khi có ảnh nhỏ, nên được loại ở bước 4 bằng `brightness` dưới một ngưỡng `[HYP]` (việc của #24, đo bằng phân bố độ sáng ảnh `dark` trong `DHashCalibrationTest`).
+2. `ThumbnailHasher` (`core/duplicate/`) tính từ cùng một mảng pixel của ảnh nhỏ và lưu vào `hash_cache` kèm `hash_version`:
+   - **dHash 64-bit** (lưới xám 9×8, so sánh pixel liền kề). Hàm `dHash` (`core/duplicate/DHash.kt`) tự thu ảnh về 9×8 bằng trung bình vùng, để app và công cụ hiệu chỉnh trên JVM cho cùng một hash.
+   - **Độ nét** `sharpness` (`Sharpness.kt`): luma như `dHash`, thu về cạnh dài 128 px bằng trung bình vùng, phương sai Laplacian 4 lân cận trên các pixel bên trong. Chỉ so trong một nhóm nên không có đơn vị.
+   - **Độ sáng** `brightness`: luma trung bình 0–255. Lưu giá trị thô để đổi ngưỡng ảnh tối không phải tính lại.
+   - Đổi cách tính bất kỳ giá trị nào thì tăng `HASH_VERSION`. Ảnh nhỏ lỗi (`IOException`, `SecurityException`) hoặc kích thước 0: bỏ qua, đếm vào số bỏ qua, không ghi cache.
 3. Tạo ứng viên:
    - **Quét chuẩn** (`standard`, Free), tìm nhóm chụp liên tiếp: sắp theo `DATE_TAKEN`; chỉ so sánh trong cửa sổ thời gian W → O(n·k).
    - **Quét toàn thư viện** (`fullLibrary`, Pro), tìm nhóm ảnh tương tự: BK-tree theo khoảng cách Hamming trên toàn bộ ảnh.
-4. Điều kiện nhóm: Hamming ≤ T, cùng hướng (dọc/ngang), tỉ lệ khung hình gần nhau. `T`, `W` là hằng cấu hình, hiệu chỉnh bằng bộ ảnh thử (§11, [DHASH_CALIBRATION.md](DHASH_CALIBRATION.md)): **T=6, W=30 phút**, T lớn nhất không nhầm cặp ảnh thường nào trên 5 seed. Ảnh tối cùng cảnh và ảnh chụp màn hình cùng app trùng hash ở mọi T, nên bị loại khỏi tầng 2 (bước 1) và chỉ được xét ở tầng 1. Hai giá trị mới chỉ đo trên ảnh tổng hợp; cần kiểm lại trên ảnh thật (§11 mục 4). Ngưỡng lỏng (CleanMax dùng 10/64 với aHash `[REA]`) là nguyên nhân nhầm ảnh tối/ảnh chụp màn hình.
+4. Điều kiện nhóm: Hamming ≤ T, cùng hướng (dọc/ngang), tỉ lệ khung hình gần nhau. `T`, `W` là hằng cấu hình, hiệu chỉnh bằng bộ ảnh thử (§11, [DHASH_CALIBRATION.md](DHASH_CALIBRATION.md)): **T=6, W=30 phút**, T lớn nhất không nhầm cặp ảnh thường nào trên 5 seed. Ảnh tối cùng cảnh và ảnh chụp màn hình cùng app trùng hash ở mọi T, nên bị loại khỏi tầng 2 (ảnh chụp màn hình ở bước 1, ảnh tối theo `brightness` dưới ngưỡng `[HYP]` ở bước này) và chỉ được xét ở tầng 1. Hai giá trị mới chỉ đo trên ảnh tổng hợp; cần kiểm lại trên ảnh thật (§11 mục 4). Ngưỡng lỏng (CleanMax dùng 10/64 với aHash `[REA]`) là nguyên nhân nhầm ảnh tối/ảnh chụp màn hình.
 5. Dùng liên kết thành phần (union-find) để gộp nhóm; giới hạn kích thước nhóm tối đa để tránh "chuỗi" ảnh khác dần nhau.
-6. Chạy song song bằng pool nhỏ (số lõi − 1), hủy được, ghi `hash_cache` theo lô.
+6. Bước 2 chạy song song bằng pool nhỏ (số lõi − 1). Chỉ luồng gọi ghi DB, theo lô 200 dòng mỗi transaction, và gọi `onProgress`. Huỷ được: signal được truyền vào `loadThumbnail`, các dòng đã xong được ghi, mỗi dòng có đủ ba giá trị hoặc không có.
 
 **GroupBuilder + Recommender (tất định, không AI)**
 - Điểm "ảnh nên giữ" = chuẩn hoá của: độ nét (phương sai Laplacian trên ảnh 128 px), độ phân giải, dung lượng, `IS_FAVORITE` (cộng mạnh), ưu tiên bản gốc hơn bản có tên/thư mục chỉnh sửa.
@@ -137,17 +141,17 @@ Hai chế độ quét (`ScanMode`) đều chạy tầng 1; chúng chỉ khác c�
 | Bảng | Khoá | Cột chính | Ghi chú |
 |---|---|---|---|
 | `media_index` | `media_id` | `kind`, `size`, `width`, `height`, `date_taken`, `date_modified`, `bucket`, `relative_path`, `is_favorite`, `is_screenshot` | Bản sao tối thiểu của MediaStore để quét tăng dần |
-| `hash_cache` | `media_id` | `sha1_quick?`, `sha1_full?`, `dhash?`, `sharpness?`, `date_modified`, `size`, `hash_version`, `computed_at` | `date_modified/size` là của file lúc tính hash; vô hiệu khi khác `media_index` hoặc `hash_version` đổi. Giá trị hash để trống đến khi tầng cần nó chạy |
+| `hash_cache` | `media_id` | `sha1_quick?`, `sha1_full?`, `dhash?`, `sharpness?`, `brightness?`, `date_modified`, `size`, `hash_version`, `computed_at` | `date_modified/size` là của file lúc tính hash; vô hiệu khi khác `media_index` hoặc `hash_version` đổi. Giá trị hash để trống đến khi tầng cần nó chạy |
 | `dup_group` | `group_id` | `type(exact/similar)`, `member_ids`, `keep_id`, `reason_code`, `reason_params`, `bytes_reclaimable` | Có thể tính lại; lưu để mở app nhanh |
 | `cleanup_log` | `id` | `ts`, `action`, `count`, `bytes` | Hiển thị lịch sử và tổng đã giải phóng |
 | `rule` | `id` | `type`, `params_json`, `enabled`, `last_run` | Pro |
 | `compressed` | `media_id` | `size`, `date_modified`, `ts` | Ảnh gốc đã nén và bản nén, để không nén lại; bỏ đánh dấu khi `size/date_modified` đổi. Pro, GĐ 1.5 |
 
-`hash_cache` dùng một `HASH_VERSION` chung cho cả dòng (`core/db/Entities.kt`): đổi cách tính bất kỳ hash nào thì tăng version, mọi hash của dòng cũ được tính lại. Mỗi tầng ghi gộp: dòng còn hiệu lực thì giữ hash của tầng khác và chỉ điền hash còn thiếu; dòng cũ hoặc chưa có thì tạo mới với `date_modified/size` lấy từ `media_index`.
+`hash_cache` dùng một `HASH_VERSION` chung cho cả dòng (`core/db/Entities.kt`): đổi cách tính bất kỳ hash nào thì tăng version, mọi hash của dòng cũ được tính lại. Mỗi tầng ghi gộp: dòng còn hiệu lực thì giữ hash của tầng khác và chỉ điền hash còn thiếu; dòng cũ hoặc chưa có thì tạo mới với `date_modified/size` lấy từ `media_index` (`MediaEntry.blankHashes()`). Một dòng đã xong tầng 2 khi `dhash`, `sharpness` và `brightness` đều có; thiếu giá trị nào thì tính lại cả ba.
 
 Cài đặt đơn giản (ngưỡng, đã xem onboarding, trạng thái consent, cache Pro) dùng DataStore/SharedPreferences. Không lưu bản sao nội dung ảnh; chỉ lưu `media_id` và số liệu suy ra.
 
-File DB nằm trong `noBackupFilesDir` nên Auto Backup không đưa hash ra khỏi máy (§9). Schema xuất ở `android/app/schemas/`, commit cùng code; đổi schema thì tăng version và viết migration. Hai bảng `rule`, `compressed` chưa tạo.
+File DB nằm trong `noBackupFilesDir` nên Auto Backup không đưa hash ra khỏi máy (§9). Schema xuất ở `android/app/schemas/`, commit cùng code; đổi schema thì tăng version và viết migration. Đang ở version 2 (thêm `brightness`, `@AutoMigration` từ 1). Hai bảng `rule`, `compressed` chưa tạo.
 
 ## 7. Luồng người dùng chính
 

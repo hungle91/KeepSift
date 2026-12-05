@@ -41,6 +41,7 @@ class KeepSiftDatabaseTest {
         sha1Full = null,
         dhash = Long.MIN_VALUE,
         sharpness = 1.5,
+        brightness = 90.0,
         dateModified = 10,
         size = 100,
         hashVersion = version,
