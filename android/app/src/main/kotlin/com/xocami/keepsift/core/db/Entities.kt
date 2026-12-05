@@ -8,7 +8,7 @@ enum class MediaKind { IMAGE, VIDEO, AUDIO }
 
 enum class GroupType { EXACT, SIMILAR }
 
-enum class CleanupAction { TRASH, DELETE }
+enum class CleanupAction { TRASH, DELETE_PERMANENTLY }
 
 @Entity(tableName = "media_index")
 data class MediaEntry(

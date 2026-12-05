@@ -95,7 +95,7 @@ class KeepSiftDatabaseTest {
     @Test
     fun cleanupLogListsNewestFirst() {
         val first = CleanupEntry(ts = 1, action = CleanupAction.TRASH, count = 3, bytes = 300)
-        val second = CleanupEntry(ts = 2, action = CleanupAction.DELETE, count = 1, bytes = 50)
+        val second = CleanupEntry(ts = 2, action = CleanupAction.DELETE_PERMANENTLY, count = 1, bytes = 50)
         val dao = db.cleanupLog()
         dao.insert(first)
         dao.insert(second)

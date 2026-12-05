@@ -60,3 +60,12 @@ jobs:
       - name: Kotlin unit tests
         working-directory: android
         run: ./gradlew :app:testDebugUnitTest
+
+      # The build above rewrites the exported Room schema.
+      - name: Check the Room schema is committed
+        run: |
+          if [ -n "$(git status --porcelain android/app/schemas)" ]; then
+            git diff android/app/schemas
+            echo "::error::Room schema changed. Bump the database version, add a migration and commit the schema."
+            exit 1
+          fi
