@@ -295,7 +295,7 @@ Ghi chú nguồn: danh sách 20 ngôn ngữ do người dùng cung cấp ban đ�
 
 - **Flutter**: `l10n.yaml` + `flutter gen_l10n`; `app_en.arb` là nguồn, mỗi khoá có `@mô tả` (ngữ cảnh, nơi hiển thị, giới hạn độ dài) và khai báo kiểu cho placeholder. Không hardcode chuỗi trong widget.
 - **Chuỗi sinh từ logic**: lõi native chỉ trả **mã lý do + tham số** (ví dụ `burst_best_sharpness{count, seconds, size}`), Flutter ghép chuỗi qua ARB. Nhờ vậy lý do đề xuất xoá (§5.3) dịch được mà native không chứa văn bản.
-- **Native (Kotlin)**: chỉ phần chạy không có Flutter engine, như thông báo của `RuleWorker` (khoảng 5–8 chuỗi) và chuỗi hộp thoại hệ thống do app tự đặt. Lưu trong `res/values*/strings.xml`, **sinh tự động từ một tập con ARB** bằng script để không có hai nguồn sự thật.
+- **Native (Kotlin)**: chỉ phần chạy không có Flutter engine, như thông báo của `RuleWorker` (khoảng 5–8 chuỗi) và chuỗi hộp thoại hệ thống do app tự đặt. Lưu trong `res/values*/strings.xml`, **sinh tự động từ một tập con ARB** bằng script để không có hai nguồn sự thật. Đánh dấu khoá bằng `"x-native": true` trong `@khoá` của `app_en.arb`, rồi chạy `dart run tool/gen_native_strings.dart`. Kotlin truyền tham số theo thứ tự `placeholders` khai báo ở `en`; kiểu `int` thành `%d`, còn lại `%s` (giá trị đã định dạng sẵn). Chỉ hỗ trợ một `plural` mỗi chuỗi, không hỗ trợ `select`, `date`, `time`, và dùng `one`/`two` thay cho `=1`/`=2`.
 - Chuỗi số nhiều bằng cú pháp ICU `plural` trong ARB; mỗi ngôn ngữ phải có đủ dạng số nhiều bắt buộc theo cột cuối bảng §16.1 (CI kiểm tra).
 - Không ghép câu bằng cách nối chuỗi; truyền cả câu có placeholder để dịch đúng thứ tự từ.
 

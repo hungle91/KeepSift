@@ -138,7 +138,7 @@ abstract class AppLocalizations {
     ),
   ];
 
-  /// Brand name, never translated. App bar and task switcher.
+  /// Brand name, never translated. App bar, task switcher and notifications.
   ///
   /// In en, this message translates to:
   /// **'SpaceSense'**

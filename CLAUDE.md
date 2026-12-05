@@ -36,6 +36,7 @@ dart run pigeon --input pigeons/core_api.dart   # after editing the bridge defin
 dart format lib/data/core_api.g.dart            # right after pigeon; CI compares the formatted file
 dart run tool/gen_pseudo.dart                   # after editing app_en.arb, before gen-l10n
 flutter gen-l10n                                # after editing ARB files
+dart run tool/gen_native_strings.dart           # after editing ARB keys marked x-native
 dart run tool/check_arb.dart                    # ARB keys, placeholders, plural forms; CI blocks on errors
 flutter analyze                                 # excludes android/**
 flutter test
@@ -54,7 +55,7 @@ Scaffold only. The Pigeon bridge is generated but `MainActivity` registers no im
 - **Layers:** `lib/ui` → `lib/logic` (`ChangeNotifier` view models via `provider`, plus pure Dart such as the What-if sum) → `lib/data` (repositories that hide the native bridge). No router package; use `Navigator`.
 - **Bridge:** [pigeons/core_api.dart](pigeons/core_api.dart) is the only source. It generates `lib/data/core_api.g.dart` and `core/CoreApi.g.kt`; never edit those. One-shot calls go through `CoreHostApi`; scan progress and results stream through the `scanEvents` event channel as the sealed `ScanEvent`.
 - **Native core:** MediaStore indexing, storage stats, two-stage duplicate detection (exact SHA-1, then dHash), trash/delete, Room cache, and later compression and WorkManager rules. It knows nothing about the UI.
-- **No user-facing text from native:** it returns a reason code plus params (`DupGroup.reasonCode`, `reasonParams`) and Flutter builds the string from ARB. The exception is engine-less work such as notifications (§16.3).
+- **No user-facing text from native:** it returns a reason code plus params (`DupGroup.reasonCode`, `reasonParams`) and Flutter builds the string from ARB. The exception is engine-less work such as notifications (§16.3): mark the key `"x-native": true` in `app_en.arb`; `res/values*/strings.xml` is generated, never edit it.
 
 ## Constraints that are easy to violate
 

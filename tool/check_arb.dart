@@ -12,7 +12,7 @@ const _oneManyOther = ['one', 'many', 'other'];
 const _slavic = ['one', 'few', 'many', 'other'];
 
 // SYSTEM_DESIGN §16.1, CLDR column.
-const _pluralForms = {
+const pluralForms = {
   'vi': _other,
   'zh': _other,
   'ja': _other,
@@ -44,7 +44,7 @@ ArbReport checkArb(Map<String, Map<String, dynamic>> arbs) {
   };
 
   for (final MapEntry(key: locale, value: arb) in arbs.entries) {
-    final forms = _pluralForms[locale.split('_').first];
+    final forms = pluralForms[locale.split('_').first];
     if (forms == null) {
       errors.add(
         '$locale: no plural rule for this language (SYSTEM_DESIGN §16.1)',
@@ -75,8 +75,8 @@ ArbReport checkArb(Map<String, Map<String, dynamic>> arbs) {
         warnings.add('$at is ${message.length} characters, limit ${limit[1]}');
       }
 
-      for (final (name, found) in message.plurals) {
-        final missing = forms.where((f) => !found.contains(f));
+      for (final (:name, start: _, end: _, :branches) in message.plurals) {
+        final missing = forms.where((f) => !branches.containsKey(f));
         if (missing.isNotEmpty) {
           errors.add('$at plural "$name" is missing: ${missing.join(', ')}');
         }
@@ -97,8 +97,8 @@ ArbReport checkArb(Map<String, Map<String, dynamic>> arbs) {
         errors.add('$at placeholder "$name" is a select, but not in en');
       }
       // A translation that drops the plural syntax skips the loop above.
-      final plain = {for (final (name, _) in original.plurals) name}
-          .difference({for (final (name, _) in message.plurals) name})
+      final plain = {for (final p in original.plurals) p.name}
+          .difference({for (final p in message.plurals) p.name})
           .intersection(message.args);
       if (forms.length > 1) {
         for (final name in plain) {
@@ -120,6 +120,14 @@ ArbReport checkArb(Map<String, Map<String, dynamic>> arbs) {
   return (errors: errors, warnings: warnings);
 }
 
+/// Offsets: [start, end) spans the whole block, a branch only its body.
+typedef IcuPlural = ({
+  String name,
+  int start,
+  int end,
+  Map<String, (int, int)> branches,
+});
+
 /// The subset of ICU MessageFormat that gen-l10n accepts without escaping.
 class IcuMessage {
   final args = <String>{};
@@ -127,7 +135,10 @@ class IcuMessage {
   /// Offsets of the code units that are text to translate.
   final literals = <int>{};
   final selects = <String>{};
-  final plurals = <(String, Set<String>)>[];
+  final plurals = <IcuPlural>[];
+
+  /// True when a placeholder is formatted as a date or time.
+  bool formats = false;
 
   /// Longest branch, placeholders not counted.
   // shortcut: counts code points, so Thai or Hindi marks inflate it; count
@@ -166,50 +177,54 @@ class IcuMessage {
       if (open == null) return null;
       final name = open[1]!;
       args.add(name);
-      i = _format.matchAsPrefix(s, open.end)?.end ?? open.end;
+      final start = open.start;
+      final format = _format.matchAsPrefix(s, open.end);
+      if (format != null) formats = true;
+      i = format?.end ?? open.end;
       final kind = _kind.matchAsPrefix(s, i);
+      final branches = <String, (int, int)>{};
       if (kind != null) {
         i = kind.end;
-        final found = <String>{};
         var longest = 0;
         for (var b = _branch.matchAsPrefix(s, i); b != null;) {
           final body = _text(s, b.end);
           if (body == null || body.$1 >= s.length) return null;
           if (kind[1] == 'select') {
-            found.add(b[1]!);
+            branches[b[1]!] = (b.end, body.$1);
           } else {
             final category = _exact[b[1]] ?? b[1]!;
             if (!_categories.contains(category)) return null;
-            found.add(category);
+            branches[category] = (b.end, body.$1);
           }
           longest = max(longest, body.$2);
           i = body.$1 + 1;
           b = _branch.matchAsPrefix(s, i);
         }
-        if (!found.contains('other') && kind[1] == 'select') return null;
-        if (kind[1] == 'select') {
-          selects.add(name);
-        } else {
-          plurals.add((name, found));
-        }
+        if (!branches.containsKey('other') && kind[1] == 'select') return null;
         length += longest;
         i += s.substring(i).length - s.substring(i).trimLeft().length;
       }
       if (i >= s.length || s[i] != '}') return null;
       i++;
+      if (kind?[1] == 'select') selects.add(name);
+      if (kind?[1] == 'plural') {
+        plurals.add((name: name, start: start, end: i, branches: branches));
+      }
     }
     return (i, length);
   }
 }
 
+Map<String, Map<String, dynamic>> readArbs() => {
+  // app_en_XA.arb is the generated pseudo-locale, not a language.
+  for (final file in Directory('lib/l10n').listSync().whereType<File>())
+    if (RegExp(r'app_(?!en_XA)(\w+)\.arb$').firstMatch(file.path)
+        case final match?)
+      match[1]!: jsonDecode(file.readAsStringSync()) as Map<String, dynamic>,
+};
+
 void main() {
-  final arbs = <String, Map<String, dynamic>>{
-    for (final file in Directory('lib/l10n').listSync().whereType<File>())
-      // app_en_XA.arb is the generated pseudo-locale, not a language.
-      if (RegExp(r'app_(?!en_XA)(\w+)\.arb$').firstMatch(file.path)
-          case final match?)
-        match[1]!: jsonDecode(file.readAsStringSync()) as Map<String, dynamic>,
-  };
+  final arbs = readArbs();
   final report = checkArb(arbs);
   // `::warning::` and `::error::` become annotations in GitHub Actions.
   for (final warning in report.warnings) {
