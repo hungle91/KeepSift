@@ -13,6 +13,8 @@ analyzer:
   exclude:
     - build/**
     - android/**
+    # gen-l10n output imports deprecated delegates; main.dart does not use them.
+    - lib/l10n/app_localizations.dart
 
 linter:
   # The lint rules applied to this project can be customized in the

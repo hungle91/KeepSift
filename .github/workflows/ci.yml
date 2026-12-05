@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.1
+          cache: true
+          pub-cache: true
+
+      - run: flutter pub get --enforce-lockfile
+
+      - name: Check generated files match their sources
+        run: |
+          flutter gen-l10n
+          dart run pigeon --input pigeons/core_api.dart
+          dart format lib/data/core_api.g.dart
+          if [ -n "$(git status --porcelain)" ]; then
+            git status --short
+            git diff
+            echo "::error::Generated files are out of date. Regenerate (CLAUDE.md, Commands) and commit."
+            exit 1
+          fi
+
+      - run: flutter analyze
+      - run: flutter test
+      - run: flutter build apk --debug

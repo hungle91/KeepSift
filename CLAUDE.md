@@ -33,6 +33,7 @@ SpaceSense is an offline-first Android storage analyzer: show what fills the pho
 ```
 flutter pub get
 dart run pigeon --input pigeons/core_api.dart   # after editing the bridge definition
+dart format lib/data/core_api.g.dart            # right after pigeon; CI compares the formatted file
 flutter gen-l10n                                # after editing ARB files
 flutter analyze                                 # excludes android/**
 flutter test
