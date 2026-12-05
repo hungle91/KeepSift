@@ -25,10 +25,11 @@ import android.widget.ScrollView
 import android.widget.TextView
 import java.io.ByteArrayOutputStream
 import java.io.File
+import java.time.Instant
 import java.time.LocalDateTime
 import kotlin.concurrent.thread
 
-// Debug-only probe of the system trash dialogs (docs/TRASH_DEVICE_TEST.md).
+// Debug-only probe of the system trash (docs/TRASH_DEVICE_TEST.md).
 class TrashProbeActivity : Activity() {
     private val permission = if (Build.VERSION.SDK_INT >= 33) {
         Manifest.permission.READ_MEDIA_IMAGES
@@ -36,16 +37,14 @@ class TrashProbeActivity : Activity() {
         Manifest.permission.READ_EXTERNAL_STORAGE
     }
     private val folder = "${Environment.DIRECTORY_PICTURES}/SpaceSenseTrashTest/"
+    // Android 17 moves trashed files, and their RELATIVE_PATH, under .trash-storage.
+    private val trashFolder = ".trash-storage/$folder"
     private val images = MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
     private lateinit var count: EditText
     private lateinit var output: TextView
     private val buttons = mutableListOf<Button>()
-    private var pendingName = ""
     private var pending = ""
     private var launchedAt = 0L
-    private var sent = listOf<Uri>()
-    // The query may not return trashed images (no media permission), so remember them.
-    private var lastTrashed = listOf<Uri>()
 
     private class Item(val uri: Uri, val trashed: Boolean)
 
@@ -67,19 +66,24 @@ class TrashProbeActivity : Activity() {
             request("trash", n, { !it.trashed }) { MediaStore.createTrashRequest(contentResolver, it, true) }
         }
         button(column, "Restore N") { n ->
-            val listed = items().filter { it.trashed }.map { it.uri }
-            send("restore", n, listed.ifEmpty { lastTrashed }) { MediaStore.createTrashRequest(contentResolver, it, false) }
+            request("restore", n, { it.trashed }) { MediaStore.createTrashRequest(contentResolver, it, false) }
         }
         button(column, "Delete N permanently") { n ->
             request("delete", n, { true }) { MediaStore.createDeleteRequest(contentResolver, it) }
         }
         button(column, "Count") { log("count: ${state()}") }
+        button(column, "List trash") { listTrash() }
         output = TextView(this).apply { setTextIsSelectable(true) }
         column.addView(output)
         setContentView(ScrollView(this).apply { addView(column) })
 
         // Needed to see seeded images again after a reinstall drops ownership.
-        requestPermissions(arrayOf(permission), 0)
+        val wanted = if (Build.VERSION.SDK_INT >= 33) {
+            arrayOf(permission, Manifest.permission.READ_MEDIA_VIDEO)
+        } else {
+            arrayOf(permission)
+        }
+        requestPermissions(wanted, 0)
         log("${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})")
         log("count: ${state()}")
     }
@@ -131,9 +135,9 @@ class TrashProbeActivity : Activity() {
         val args = Bundle().apply {
             putString(
                 ContentResolver.QUERY_ARG_SQL_SELECTION,
-                "${MediaStore.MediaColumns.RELATIVE_PATH} = ? AND ${MediaStore.MediaColumns.DISPLAY_NAME} LIKE ?",
+                "${MediaStore.MediaColumns.RELATIVE_PATH} IN (?, ?) AND ${MediaStore.MediaColumns.DISPLAY_NAME} LIKE ?",
             )
-            putStringArray(ContentResolver.QUERY_ARG_SQL_SELECTION_ARGS, arrayOf(folder, "probe_%"))
+            putStringArray(ContentResolver.QUERY_ARG_SQL_SELECTION_ARGS, arrayOf(folder, trashFolder, "probe_%"))
             putInt(MediaStore.QUERY_ARG_MATCH_TRASHED, MediaStore.MATCH_INCLUDE)
         }
         val columns = arrayOf(MediaStore.MediaColumns._ID, MediaStore.MediaColumns.IS_TRASHED)
@@ -146,6 +150,34 @@ class TrashProbeActivity : Activity() {
         }
     }
 
+    // Read-only and covers the whole system trash. Names are logged for probe images only.
+    private fun listTrash() {
+        val args = Bundle().apply {
+            putInt(MediaStore.QUERY_ARG_MATCH_TRASHED, MediaStore.MATCH_ONLY)
+        }
+        val columns = arrayOf(
+            MediaStore.MediaColumns.OWNER_PACKAGE_NAME,
+            MediaStore.MediaColumns.RELATIVE_PATH,
+            MediaStore.MediaColumns.DATE_EXPIRES,
+            MediaStore.MediaColumns.MIME_TYPE,
+            MediaStore.MediaColumns.DISPLAY_NAME,
+        )
+        var total = 0
+        try {
+            contentResolver.query(MediaStore.Files.getContentUri(MediaStore.VOLUME_EXTERNAL), columns, args, null)?.use {
+                while (it.moveToNext()) {
+                    total++
+                    val expires = if (it.isNull(2)) "none" else Instant.ofEpochSecond(it.getLong(2)).toString()
+                    val name = it.getString(4)?.takeIf { n -> n.startsWith("probe_") } ?: "(hidden)"
+                    log("trashed owner=${it.getString(0)} path=${it.getString(1)} expires=$expires type=${it.getString(3)} name=$name")
+                }
+            }
+            log("trash list: $total items; ${state()}")
+        } catch (e: Exception) {
+            log("trash list threw $e")
+        }
+    }
+
     private fun state(): String {
         val all = items()
         val trashed = all.count { it.trashed }
@@ -154,14 +186,8 @@ class TrashProbeActivity : Activity() {
     }
 
     private fun request(name: String, n: Int, eligible: (Item) -> Boolean, create: (List<Uri>) -> PendingIntent) {
-        send(name, n, items().filter(eligible).map { it.uri }, create)
-    }
-
-    private fun send(name: String, n: Int, candidates: List<Uri>, create: (List<Uri>) -> PendingIntent) {
-        val uris = candidates.take(n)
+        val uris = items().filter(eligible).take(n).map { it.uri }
         if (uris.isEmpty()) return log("$name: nothing to do; ${state()}")
-        sent = uris
-        pendingName = name
         pending = "$name asked=$n sent=${uris.size}"
         log("$pending before: ${state()}")
         try {
@@ -179,9 +205,6 @@ class TrashProbeActivity : Activity() {
             RESULT_OK -> "OK"
             RESULT_CANCELED -> "CANCELED"
             else -> resultCode.toString()
-        }
-        if (resultCode == RESULT_OK) {
-            lastTrashed = if (pendingName == "trash") sent else lastTrashed - sent.toSet()
         }
         val ms = SystemClock.elapsedRealtime() - launchedAt
         log("$pending result=$result after ${ms}ms; ${state()}")
