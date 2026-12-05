@@ -88,12 +88,12 @@ Nhãn: `[REA]` đã xác minh bằng REA trên APK tham khảo · `[HYP]` giả 
 3. Kết quả: nhóm "Trùng 100%", an toàn để tự chọn giữ 1.
 
 **Tầng 2 – Ảnh tương tự**
-1. Với ảnh chưa nằm trong nhóm chính xác: lấy ảnh nhỏ bằng `ContentResolver.loadThumbnail` (không giải mã ảnh gốc).
-2. Tính **dHash 64-bit** (lưới xám 9×8, so sánh pixel liền kề) lưu vào `hash_cache` kèm `hash_version`.
+1. Với ảnh chưa nằm trong nhóm chính xác, trừ ảnh chụp màn hình (nhận diện như §5.6) và ảnh tối (độ sáng trung bình của ảnh nhỏ dưới một ngưỡng `[HYP]`): lấy ảnh nhỏ bằng `ContentResolver.loadThumbnail(uri, Size(256, 256), …)` (không giải mã ảnh gốc).
+2. Tính **dHash 64-bit** (lưới xám 9×8, so sánh pixel liền kề) lưu vào `hash_cache` kèm `hash_version`. Hàm `dHash` (`core/duplicate/DHash.kt`) tự thu ảnh về 9×8 bằng trung bình vùng, để app và công cụ hiệu chỉnh trên JVM cho cùng một hash; đổi thuật toán thì tăng `HASH_VERSION`.
 3. Tạo ứng viên:
-   - **Chế độ "Chụp liên tiếp"** (Free): sắp theo `DATE_TAKEN`; chỉ so sánh trong cửa sổ thời gian W (đề xuất 10 phút) → O(n·k).
+   - **Chế độ "Chụp liên tiếp"** (Free): sắp theo `DATE_TAKEN`; chỉ so sánh trong cửa sổ thời gian W → O(n·k).
    - **Chế độ "Mọi ảnh giống nhau"** (Pro): BK-tree theo khoảng cách Hamming trên toàn bộ ảnh.
-4. Điều kiện nhóm: Hamming ≤ T, cùng hướng (dọc/ngang), tỉ lệ khung hình gần nhau. `T`, `W` là hằng cấu hình, **phải hiệu chỉnh bằng bộ ảnh thử** (xem §11); giá trị khởi điểm T=6, W=10 phút `[HYP]`. Ngưỡng lỏng (CleanMax dùng 10/64 với aHash `[REA]`) là nguyên nhân nhầm ảnh tối/ảnh chụp màn hình.
+4. Điều kiện nhóm: Hamming ≤ T, cùng hướng (dọc/ngang), tỉ lệ khung hình gần nhau. `T`, `W` là hằng cấu hình, hiệu chỉnh bằng bộ ảnh thử (§11, [DHASH_CALIBRATION.md](DHASH_CALIBRATION.md)): **T=6, W=30 phút**, T lớn nhất không nhầm cặp ảnh thường nào trên 5 seed. Ảnh tối cùng cảnh và ảnh chụp màn hình cùng app trùng hash ở mọi T, nên bị loại khỏi tầng 2 (bước 1) và chỉ được xét ở tầng 1. Hai giá trị mới chỉ đo trên ảnh tổng hợp; cần kiểm lại trên ảnh thật (§11 mục 4). Ngưỡng lỏng (CleanMax dùng 10/64 với aHash `[REA]`) là nguyên nhân nhầm ảnh tối/ảnh chụp màn hình.
 5. Dùng liên kết thành phần (union-find) để gộp nhóm; giới hạn kích thước nhóm tối đa để tránh "chuỗi" ảnh khác dần nhau.
 6. Chạy song song bằng pool nhỏ (số lõi − 1), hủy được, ghi `hash_cache` theo lô.
 
@@ -200,7 +200,7 @@ Mục tiêu (cần đo, đều là `[HYP]`): quét ban đầu 20.000 ảnh ≤ v
 ## 11. Kiểm thử và hiệu chỉnh (kiểm chứng giả thuyết 2 của báo cáo)
 
 1. **Bộ ảnh thử tổng hợp**: sinh ảnh gốc + biến thể (đổi kích thước, JPEG chất lượng khác, cắt viền, đổi sáng, xoay 90°, ảnh chụp liên tiếp, ảnh chụp màn hình giống nhau) kèm nhãn đúng/sai. Công cụ: `dart run tool/gen_testset.dart [seed] [thư mục]`, mặc định ghi vào `build/testset/` (không commit): `images/`, `images.csv` (kích thước, nhóm, loại biến thể, thời điểm chụp giả lập) và `pairs.csv` (mọi cặp; `same` = 1 khi cùng nhóm). Cùng nhóm là cùng một cảnh, gồm cả bản xoay 90°, nên khi đo recall cần tách theo loại biến thể.
-2. **Đo precision/recall** của dHash theo T và W; chọn ngưỡng theo mục tiêu **precision cao** (nhầm ảnh khác nhau là rủi ro xoá nhầm, nghiêm trọng hơn bỏ sót).
+2. **Đo precision/recall** của dHash theo T và W; chọn ngưỡng theo mục tiêu **precision cao** (nhầm ảnh khác nhau là rủi ro xoá nhầm, nghiêm trọng hơn bỏ sót). Công cụ và kết quả: [DHASH_CALIBRATION.md](DHASH_CALIBRATION.md).
 3. Unit test: dHash, nhóm exact, union-find giới hạn nhóm, Recommender (điểm và mã lý do), `WhatIfCalculator`, quy tắc screenshot.
 4. Instrumented test trên thiết bị/emulator: MediaStore thật, trash/restore, rút quyền giữa chừng, Android 11/13/14.
 5. Benchmark: 5k/20k/50k ảnh; đo thời gian, RAM, pin.
@@ -218,7 +218,7 @@ spacesense/
   pigeons/         (định nghĩa API cầu nối)
   android/app/src/main/kotlin/.../core/
     index/ stats/ duplicate/ action/ compress/ rule/ db/
-  test/ · integration_test/ · android/app/src/androidTest/
+  test/ · integration_test/ · android/app/src/test/ (JVM) · android/app/src/androidTest/
 ```
 Phụ thuộc chính (cố ý ít): `google_mobile_ads`, `in_app_purchase`, `firebase_core/analytics/crashlytics`, `pigeon`, `provider`. Không dùng router riêng (3 màn dùng Navigator). Native: Room, WorkManager, AndroidX ExifInterface. Mục tiêu kích thước APK/AAB nhỏ (có R8, tách ABI) `[HYP]`.
 

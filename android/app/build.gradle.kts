@@ -54,3 +54,18 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+dependencies {
+    testImplementation("junit:junit:4.13.2")
+}
+
+// DHashCalibrationTest runs only with -Pdataset=<dir> (docs/DHASH_CALIBRATION.md).
+tasks.withType<Test>().configureEach {
+    providers.gradleProperty("dataset").orNull?.let { systemProperty("dataset", file(it).absolutePath) }
+    systemProperty("reportDir", layout.buildDirectory.dir("reports").get().asFile.absolutePath)
+}
+
+// Unit tests compile against android.jar alone; the calibration test decodes JPEG with javax.imageio.
+tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>()
+    .matching { it.name.endsWith("UnitTestKotlin") }
+    .configureEach { compilerOptions.noJdk.set(false) }

@@ -23,6 +23,7 @@ SpaceSense is an offline-first Android storage analyzer: show what fills the pho
 - [docs/design/USER_FLOWS.md](docs/design/USER_FLOWS.md): navigation structure, screen codes `S..` and user flows in Mermaid (in Vietnamese). Read before adding a screen or changing navigation.
 - [docs/design/DESIGN_SYSTEM.md](docs/design/DESIGN_SYSTEM.md): chosen visual direction, token usage and shared components, extending DESIGN_TOKENS.md (in Vietnamese). Read before building a component.
 - [docs/design/SCREENS.md](docs/design/SCREENS.md): per-screen layout, components, states and interactions, with HTML mockups in `docs/design/prototype/` (in Vietnamese). Read before building a screen.
+- [docs/DHASH_CALIBRATION.md](docs/DHASH_CALIBRATION.md): dHash precision/recall by T and W on the synthetic photo set, how to rerun it, and the T, W choice for §5.3 (in Vietnamese).
 - [docs/APK_FEATURE_ANALYSIS.md](docs/APK_FEATURE_ANALYSIS.md): background research on competitor APKs behind the product and scope choices (in Vietnamese).
 - [docs/agents/issue-tracker.md](docs/agents/issue-tracker.md): how skills read and write GitHub issues.
 - [docs/agents/triage-labels.md](docs/agents/triage-labels.md): triage role to label mapping.
@@ -39,6 +40,8 @@ flutter gen-l10n                                # after editing ARB files
 dart run tool/gen_native_strings.dart           # after editing ARB keys marked x-native
 dart run tool/check_arb.dart                    # ARB keys, placeholders, plural forms; CI blocks on errors
 dart run tool/gen_testset.dart [seed] [dir]     # labeled photo set for dHash tuning, in build/testset (§11)
+cd android && ./gradlew :app:testDebugUnitTest  # Kotlin unit tests; gradlew appears after a flutter build
+cd android && ./gradlew :app:testDebugUnitTest --tests "*DHashCalibration*" -Pdataset=../../build/testset --rerun   # dHash tables (docs/DHASH_CALIBRATION.md)
 flutter analyze                                 # excludes android/**
 flutter test
 flutter test test/logic/what_if_test.dart       # one file
@@ -49,7 +52,7 @@ flutter run --dart-define=PSEUDO_LOCALE=true    # debug only: pseudo-locale (§1
 
 ## Current state
 
-Scaffold only. The Pigeon bridge is generated but `MainActivity` registers no implementation, the Scan button is disabled, and each folder under `android/app/src/main/kotlin/com/xocamistudio/spacesense/core/` holds only a README naming its component and design section.
+Scaffold only. The Pigeon bridge is generated but `MainActivity` registers no implementation, the Scan button is disabled, and each folder under `android/app/src/main/kotlin/com/xocamistudio/spacesense/core/` holds only a README naming its component and design section, except `duplicate/DHash.kt` (the dHash function and its JVM tests).
 
 ## Architecture
 
