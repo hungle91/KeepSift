@@ -35,7 +35,7 @@ class ThumbProbeActivity : Activity() {
         output = TextView(this).apply { fitsSystemWindows = true }
         setContentView(output)
         val command = intent.getStringExtra("run")
-        val n = intent.getIntExtra("n", 1000)
+        val n = intent.getIntExtra("n", 1000).coerceIn(1, 5000)
         val threads = intent.getIntExtra("threads", 1)
         Thread {
             try {

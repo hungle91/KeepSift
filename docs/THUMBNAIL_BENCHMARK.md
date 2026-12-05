@@ -10,18 +10,26 @@ adb install -r build/app/outputs/flutter-apk/app-debug.apk
 adb logcat -s ThumbProbe
 ```
 
-Ở cửa sổ khác, chạy lần lượt từng lệnh và đợi dòng `done` hoặc `result`. `threads` song song bằng số lõi − 1.
+Ở cửa sổ khác, chạy lần lượt từng lệnh và đợi dòng `done` hoặc `result`. Máy cần trống khoảng 1,5 GB. Thay `3` bằng số lõi − 1 của máy (`adb shell nproc`). Mỗi lượt `load` phải chạy trên đủ 1.000 ảnh vừa `seed`; nếu `seed` dở dang thì `clean` rồi làm lại.
 
 ```
 adb shell am start -S -n com.xocami.spacesense/.ThumbProbeActivity --es run seed --ei n 1000
 adb shell am start -S -n com.xocami.spacesense/.ThumbProbeActivity --es run load --ei threads 1
+adb shell am start -S -n com.xocami.spacesense/.ThumbProbeActivity --es run load --ei threads 1
 adb shell am start -S -n com.xocami.spacesense/.ThumbProbeActivity --es run clean
 adb shell am start -S -n com.xocami.spacesense/.ThumbProbeActivity --es run seed --ei n 1000
+adb shell am start -S -n com.xocami.spacesense/.ThumbProbeActivity --es run load --ei threads 3
 adb shell am start -S -n com.xocami.spacesense/.ThumbProbeActivity --es run load --ei threads 3
 adb shell am start -S -n com.xocami.spacesense/.ThumbProbeActivity --es run clean
 ```
 
-Lần `load` đầu sau `seed` là **lạnh** (hệ thống phải tạo thumbnail); chạy `load` lần nữa là **ấm** (đã có sẵn). Chạy `clean` trước khi gỡ app, vì gỡ rồi thì công cụ không còn xoá được ảnh đó mà không hỏi.
+Lần `load` đầu sau `seed` là **lạnh** (hệ thống phải tạo thumbnail); chạy `load` lần nữa là **ấm** (đã có sẵn). Bộ nhớ MediaProvider lấy bằng lệnh dưới, trước và sau mỗi lượt (tên gói trên máy hãng có thể khác):
+
+```
+adb shell dumpsys meminfo com.google.android.providers.media.module
+```
+
+Chạy `clean` trước khi gỡ app, vì gỡ rồi thì công cụ không còn xoá được ảnh đó mà không hỏi.
 
 ## Kết quả
 
@@ -43,3 +51,5 @@ Emulator `Pixel_10_Pro` (`sdk_gphone16k_x86_64`, API 37, 4 lõi, 4 GB RAM) trên
 - Ảnh tạo ra không có thumbnail EXIF nhúng sẵn, định dạng chỉ là JPEG. Ảnh máy ảnh thật, HEIC và ảnh trên thẻ nhớ có thể cho số khác.
 - Tốc độ emulator phụ thuộc máy tính, không đại diện cho điện thoại.
 - Chưa đo pin, nhiệt, và chưa tính thời gian dHash.
+- Lần gọi lỗi vẫn được tính vào thời gian (các lượt trên không có lỗi).
+- "Lạnh" là chưa có thumbnail; tệp gốc vừa ghi xong có thể vẫn nằm trong bộ đệm của hệ điều hành.
