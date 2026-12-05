@@ -37,6 +37,7 @@ jobs:
 
       - name: Check generated files match their sources
         run: |
+          dart run tool/gen_pseudo.dart
           flutter gen-l10n
           dart run pigeon --input pigeons/core_api.dart
           dart format lib/data/core_api.g.dart

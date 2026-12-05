@@ -330,7 +330,7 @@ Ghi chú nguồn: danh sách 20 ngôn ngữ do người dùng cung cấp ban đ�
 
 ### 16.8 Kiểm thử
 
-- **Pseudo-locale** (chuỗi kéo dài + ký tự có dấu) để phát hiện cắt chữ và chuỗi hardcode.
+- **Pseudo-locale** (chuỗi kéo dài + ký tự có dấu) để phát hiện cắt chữ và chuỗi hardcode. `tool/gen_pseudo.dart` sinh `app_en_XA.arb` từ `app_en.arb`; chỉ bản debug dùng được. Bật bằng `flutter run --dart-define=PSEUDO_LOCALE=true`: chữ nào của app không nằm trong `[...]` là hardcode (chữ có sẵn của Material vẫn là tiếng Anh thường), mất dấu `]` là bị cắt.
 - **Golden/screenshot test** cho các màn chính ở `en`, `de` (dài), `ru` (dài, cyrillic), `ar` (RTL), `ja` (CJK), `th` (không khoảng trắng), `hi` (Devanagari), `zh_Hant_TW`.
 - Kiểm tra thủ công: đổi ngôn ngữ ngay trong app, đổi từ Cài đặt hệ thống, thiết bị có ngôn ngữ ngoài 20 ngôn ngữ (phải về `en`), cỡ chữ lớn nhất, thông báo của `RuleWorker` đúng ngôn ngữ app.
 - Kiểm tra unit: định dạng dung lượng, số nhiều của ru/pl/ar tại các giá trị biên (1, 2, 5, 11, 21, 100).

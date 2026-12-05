@@ -1,7 +1,17 @@
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'l10n/app_localizations.dart';
 import 'ui/home_screen.dart';
+
+// Debug only: pseudo-locale for spotting clipped and hardcoded text.
+const pseudoLocale = Locale('en', 'XA');
+const _forcePseudo = bool.fromEnvironment('PSEUDO_LOCALE');
+
+List<Locale> appLocales({bool pseudo = kDebugMode}) => [
+  for (final locale in AppLocalizations.supportedLocales)
+    if (pseudo || locale != pseudoLocale) locale,
+];
 
 void main() {
   runApp(const SpaceSenseApp());
@@ -20,7 +30,8 @@ class SpaceSenseApp extends StatelessWidget {
         AppLocalizations.delegate,
         ...GlobalMaterialLocalizations.delegates,
       ],
-      supportedLocales: AppLocalizations.supportedLocales,
+      locale: kDebugMode && _forcePseudo ? pseudoLocale : null,
+      supportedLocales: appLocales(),
       theme: ThemeData(colorSchemeSeed: Colors.indigo),
       darkTheme: ThemeData(
         colorSchemeSeed: Colors.indigo,

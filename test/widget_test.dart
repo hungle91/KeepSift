@@ -21,4 +21,20 @@ void main() {
     final context = tester.element(find.byType(Scaffold));
     expect(Directionality.of(context), TextDirection.rtl);
   });
+
+  testWidgets('debug builds offer the pseudo-locale', (tester) async {
+    tester.platformDispatcher.localesTestValue = const [Locale('en', 'XA')];
+    addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+
+    await tester.pumpWidget(const SpaceSenseApp());
+
+    expect(find.text('[Šçåñ]'), findsOneWidget);
+  });
+
+  test('release builds keep exactly the 20 languages', () {
+    final locales = appLocales(pseudo: false);
+
+    expect(locales, hasLength(20));
+    expect(locales, isNot(contains(pseudoLocale)));
+  });
 }

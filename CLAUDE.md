@@ -34,6 +34,7 @@ SpaceSense is an offline-first Android storage analyzer: show what fills the pho
 flutter pub get
 dart run pigeon --input pigeons/core_api.dart   # after editing the bridge definition
 dart format lib/data/core_api.g.dart            # right after pigeon; CI compares the formatted file
+dart run tool/gen_pseudo.dart                   # after editing app_en.arb, before gen-l10n
 flutter gen-l10n                                # after editing ARB files
 dart run tool/check_arb.dart                    # ARB keys, placeholders, plural forms; CI blocks on errors
 flutter analyze                                 # excludes android/**
@@ -41,6 +42,7 @@ flutter test
 flutter test test/logic/what_if_test.dart       # one file
 flutter test --plain-name "Arabic is right-to-left"   # one test
 flutter run
+flutter run --dart-define=PSEUDO_LOCALE=true    # debug only: pseudo-locale (§16.8)
 ```
 
 ## Current state
@@ -77,7 +79,7 @@ When you add or change a screen, match its mockup in `docs/design/prototype/` (o
 ## UI and localization
 
 - Import Material from `package:material_ui/material_ui.dart`, not `package:flutter/material.dart`. For the same reason [lib/main.dart](lib/main.dart) builds `localizationsDelegates` by hand instead of using `AppLocalizations.localizationsDelegates`.
-- `lib/l10n/app_en.arb` is the source; no hardcoded strings in widgets. Add each new key to every other ARB file, and commit the generated `app_localizations*.dart` files.
+- `lib/l10n/app_en.arb` is the source; no hardcoded strings in widgets. Add each new key to every other ARB file (`app_en_XA.arb` is generated, never edit it), and commit the generated `app_localizations*.dart` files.
 - English is the fallback locale (`preferred-supported-locales` in `l10n.yaml`).
 - Arabic is RTL: use `start`/`end`, `EdgeInsetsDirectional` and `AlignmentDirectional`. Do not fix widths around translated text.
 - A new language needs an ARB file and an entry in `android/app/src/main/res/xml/locales_config.xml`. Keep `bundle.language.enableSplit = false`.

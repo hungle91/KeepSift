@@ -114,6 +114,7 @@ abstract class AppLocalizations {
     Locale('en'),
     Locale('ar'),
     Locale('de'),
+    Locale('en', 'XA'),
     Locale('es'),
     Locale('fr'),
     Locale('hi'),
@@ -191,6 +192,18 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   switch (locale.toString()) {
     case 'zh_Hant_TW':
       return AppLocalizationsZhHantTw();
+  }
+
+  // Lookup logic when language+country codes are specified.
+  switch (locale.languageCode) {
+    case 'en':
+      {
+        switch (locale.countryCode) {
+          case 'XA':
+            return AppLocalizationsEnXa();
+        }
+        break;
+      }
   }
 
   // Lookup logic when only language code is specified.

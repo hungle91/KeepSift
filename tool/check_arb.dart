@@ -39,8 +39,8 @@ ArbReport checkArb(Map<String, Map<String, dynamic>> arbs) {
   final warnings = <String>[];
   final en = arbs['en']!;
   final keys = en.keys.where((k) => !k.startsWith('@')).toList();
-  final source = <String, _Message?>{
-    for (final key in keys) key: _Message.parse(en[key] as String),
+  final source = <String, IcuMessage?>{
+    for (final key in keys) key: IcuMessage.parse(en[key] as String),
   };
 
   for (final MapEntry(key: locale, value: arb) in arbs.entries) {
@@ -63,7 +63,7 @@ ArbReport checkArb(Map<String, Map<String, dynamic>> arbs) {
         errors.add('$locale: missing key "$key"');
         continue;
       }
-      final message = _Message.parse(text as String);
+      final message = IcuMessage.parse(text as String);
       if (message == null) {
         errors.add('$at has invalid ICU syntax');
         continue;
@@ -121,8 +121,11 @@ ArbReport checkArb(Map<String, Map<String, dynamic>> arbs) {
 }
 
 /// The subset of ICU MessageFormat that gen-l10n accepts without escaping.
-class _Message {
+class IcuMessage {
   final args = <String>{};
+
+  /// Offsets of the code units that are text to translate.
+  final literals = <int>{};
   final selects = <String>{};
   final plurals = <(String, Set<String>)>[];
 
@@ -140,8 +143,8 @@ class _Message {
   static const _exact = {'=0': 'zero', '=1': 'one', '=2': 'two'};
   static const _categories = {'zero', 'one', 'two', 'few', 'many', 'other'};
 
-  static _Message? parse(String source) {
-    final message = _Message();
+  static IcuMessage? parse(String source) {
+    final message = IcuMessage();
     final end = message._text(source, 0);
     if (end == null || end.$1 != source.length) return null;
     message.length = end.$2;
@@ -153,6 +156,7 @@ class _Message {
     var length = 0;
     while (i < s.length && s[i] != '}') {
       if (s[i] != '{') {
+        literals.add(i);
         final rune = s.codeUnitAt(i);
         if (rune < 0xDC00 || rune > 0xDFFF) length++;
         i++;
@@ -201,7 +205,9 @@ class _Message {
 void main() {
   final arbs = <String, Map<String, dynamic>>{
     for (final file in Directory('lib/l10n').listSync().whereType<File>())
-      if (RegExp(r'app_(\w+)\.arb$').firstMatch(file.path) case final match?)
+      // app_en_XA.arb is the generated pseudo-locale, not a language.
+      if (RegExp(r'app_(?!en_XA)(\w+)\.arb$').firstMatch(file.path)
+          case final match?)
         match[1]!: jsonDecode(file.readAsStringSync()) as Map<String, dynamic>,
   };
   final report = checkArb(arbs);

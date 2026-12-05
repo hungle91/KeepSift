@@ -15,3 +15,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get scanButton => 'Scan';
 }
+
+/// The translations for English (`en_XA`).
+class AppLocalizationsEnXa extends AppLocalizationsEn {
+  AppLocalizationsEnXa() : super('en_XA');
+
+  @override
+  String get appTitle => '[ŠþåçéŠéñšé~~]';
+
+  @override
+  String get scanButton => '[Šçåñ]';
+}
