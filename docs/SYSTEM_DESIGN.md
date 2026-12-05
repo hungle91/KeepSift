@@ -251,9 +251,30 @@ Chỉ sự kiện cần ra quyết định: `scan_started/completed(mode, count,
 | Quét chậm/ngốn pin | Gỡ app | Quét tăng dần, thumbnail, foreground service ngắn, benchmark |
 | Cạnh tranh miễn phí (Google Photos, Files by Google) | Khó thu hút | Khác biệt ở minh bạch + What-if + lý do + mua đứt; kiểm chứng bằng bản beta |
 | Số liệu thị trường/doanh thu chưa xác minh | Quyết định sai | Chỉ dùng sau khi có dữ liệu thật; bản nháp ý tưởng đã đánh dấu chưa kiểm chứng |
-| Tên SpaceSense có thể trùng/nhãn hiệu | Phải đổi tên | Tra cứu trước khi đăng ký |
+| Tên SpaceSense trùng sản phẩm khác và có đơn nhãn hiệu của Signify (§15.1) | Phải đổi tên, bị gỡ khỏi Play | Chốt tên trước khi tạo app trên Play Console |
 | Bảo trì khi Android đổi quy tắc media | Chi phí thường xuyên | Giữ lớp truy cập MediaStore mỏng, test theo từng bản Android |
 | Bản dịch sai/gượng ở các ngôn ngữ ít kiểm soát; vỡ giao diện do chuỗi dài hoặc RTL | Đánh giá thấp, mất tin cậy ở màn xoá | Quy trình §16.7, kiểm thử pseudo-locale/golden, nút "Báo lỗi bản dịch", ưu tiên rà soát bản dịch ở màn xoá/thùng rác/paywall |
+
+### 15.1 Tên sản phẩm và package
+
+**Package: đã chốt `com.xocami.spacesense`** (2026-12-05).
+
+**Tên sản phẩm: chưa chốt** `[HYP]`. `SpaceSense` là tên tạm. Tra cứu web ngày 2026-12-05, chưa phải tra cứu nhãn hiệu đầy đủ:
+
+- Signify (hãng đèn Philips/WiZ) dùng "SpaceSense™" cho tính năng phát hiện chuyển động ([thông cáo](https://www.signify.com/en-us/our-company/news/press-releases/2022/20220916-surprisingly-thoughtful-lighting-for-everyone-signify-brings-to-light-motion-detection-technology-spacesense)).
+- Đơn nhãn hiệu Mỹ `SPACESENSE` số 79356436, nộp 2022-08-19, chủ đơn "Signify Intellectual Property", nhóm 9 và 11; hàng hoá nhóm 9 gồm cả ứng dụng di động tải về (cho chiếu sáng). Nguồn: [Justia](https://trademarks.justia.com/793/56/spacesense-79356436.html), đọc qua trích đoạn tìm kiếm; trạng thái ghi nhận cũ nhất từ 2022-12, hiện tại chưa rõ. Số bắt đầu bằng 79 thường là đơn mở rộng theo Madrid, nên có thể có đăng ký ở nước khác.
+- Google Play đã có app tên "SpaceSense" (`com.bbxspacesense`, Black Box Network Services), thuộc mảng IoT.
+
+**Cần tra trước khi chốt:** trạng thái đơn trên USPTO TSDR; WIPO Global Brand Database; EUIPO eSearch; Cục Sở hữu trí tuệ Việt Nam; nếu giữ tên thì hỏi luật sư nhãn hiệu.
+
+**Nếu đổi tên, cần sửa:**
+
+- ARB: `appTitle` trong mọi `lib/l10n/app_*.arb`, rồi sinh lại `app_localizations*.dart` và `res/values*/strings.xml`.
+- Android: `android:label` trong `AndroidManifest.xml`; `namespace`, `applicationId`, thư mục và `package` Kotlin; đường dẫn và package trong `pigeons/core_api.dart`, rồi sinh lại Pigeon. Package chỉ đổi được **trước khi** tạo app trên Play Console.
+- Dart: `name` và `description` trong `pubspec.yaml` (kéo theo `import 'package:spacesense/...'`), lớp `SpaceSenseApp`.
+- Công cụ debug: thư mục ảnh thử `SpaceSense*Test` và lệnh `adb` trong `docs/TRASH_DEVICE_TEST.md`, `docs/THUMBNAIL_BENCHMARK.md`.
+- Tài liệu và mockup: `CLAUDE.md`, `README.md`, `GLOSSARY.md`, `docs/*.md`, `docs/design/` (cả `prototype/*.html`).
+- GitHub: tên repo `hungle91/SpaceSense` và tiêu đề issue (tuỳ chọn).
 
 ## 16. Đa ngôn ngữ (i18n/l10n)
 
