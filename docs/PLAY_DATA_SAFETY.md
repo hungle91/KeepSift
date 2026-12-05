@@ -1,0 +1,104 @@
+# Bản nháp Data safety và giải trình quyền ảnh/video
+
+Soạn ngày 2026-12-05 cho issue #14. Nguồn: SYSTEM_DESIGN.md §7.1, §9, §13 và các trang chính sách ở cuối tài liệu (đọc cùng ngày). Đây là bản nháp: chủ dự án rà lại và tự nộp trên Play Console. Nhãn `[HYP]` là điều chưa xác minh.
+
+**Bản nháp mô tả MVP dự kiến, không phải bản build hiện tại.** Hiện chưa có SDK AdMob, UMP, Firebase hay Play Billing; manifest release chưa có `INTERNET`. Trước khi nộp phải đối chiếu lại với manifest đã gộp của bản release.
+
+## 1. Quyền
+
+| Quyền | Dùng cho | Trong manifest hiện tại |
+|---|---|---|
+| `READ_MEDIA_IMAGES`, `READ_MEDIA_VIDEO` (API 33+) | dung lượng theo danh mục, tìm ảnh trùng/tương tự | Có |
+| `READ_MEDIA_VISUAL_USER_SELECTED` (API 34+) | chế độ giới hạn | Có |
+| `READ_MEDIA_AUDIO` | danh mục âm thanh, chỉ xin khi mở | Có |
+| `READ_EXTERNAL_STORAGE` (`maxSdkVersion=32`) | như trên, cho Android 11–12 | Có |
+| `POST_NOTIFICATIONS` | quy tắc tự dọn, nhắc hằng tháng, tiến trình quét | Chưa |
+| `MANAGE_MEDIA` | quy tắc tự dọn không hộp thoại, tuỳ chọn `[HYP]` | Chưa |
+| `INTERNET`, `ACCESS_NETWORK_STATE`, `AD_ID` | ads, billing, analytics | Chưa (chỉ `INTERNET` ở debug/profile) |
+
+Thư viện Play Billing dự kiến tự thêm `com.android.vending.BILLING` `[HYP]`.
+
+Không xin: `ACCESS_MEDIA_LOCATION`, `MANAGE_EXTERNAL_STORAGE`, `QUERY_ALL_PACKAGES`, `PACKAGE_USAGE_STATS`, Accessibility, Notification Listener, vị trí, danh bạ, tài khoản.
+
+## 2. Giải trình quyền ảnh và video
+
+Chính sách: app target Android 13+ chỉ được xin `READ_MEDIA_IMAGES`/`READ_MEDIA_VIDEO` khi bộ chọn hệ thống (Photo Picker) không đủ cho chức năng cốt lõi; app phải nộp khai báo trong Play Console và cố gắng phục vụ người dùng không cấp quyền rộng. Trang đã đọc không liệt kê các ô của form, giới hạn ký tự hay yêu cầu video, nên các đoạn dưới viết ngắn để dễ cắt `[HYP]`.
+
+Google có chấp nhận app dọn dung lượng là trường hợp hợp lệ hay không: chưa thấy văn bản nào nói rõ `[HYP]`. Lập luận của KeepSift là app quản lý ảnh/video.
+
+### 2.1 Core functionality (bản tiếng Anh để nộp)
+
+> KeepSift is a photo and video storage manager. Its core function is to show how much space the user's photos and videos take, find exact duplicate photos and similar photos across the library, and let the user review each group, see the space to be freed, and move selected items to the system trash. All processing happens on the device; photos, videos and their hashes are never uploaded.
+
+### 2.2 Why the Photo Picker is not sufficient
+
+> Duplicate and similar-photo detection must compare each photo against the rest of the library. With the Photo Picker, the user would have to find and select the duplicates by hand, which is the task the app exists to do. Storage totals per category and incremental rescans also require persistent access to the media library, not a one-time selection.
+
+### 2.3 Partial access
+
+> If the user grants access to selected photos only (Android 14+), KeepSift keeps working in a limited mode: it analyzes the selected items, shows a banner explaining that results are partial, and offers an "Allow all" button. If the user denies access, the app still shows total and free storage. Access is never forced.
+
+### 2.4 Cần có trước khi nộp
+
+- Chế độ giới hạn và trạng thái chưa cấp quyền (SCREENS.md S02, S04, S07) chạy thật trong build nộp.
+- S01 giải thích lý do trước hộp thoại quyền.
+- Video quay luồng xin quyền, quét, xem nhóm, xoá, và chế độ giới hạn (chuẩn bị sẵn phòng khi bị hỏi `[HYP]`).
+- Mô tả trên Store nêu tìm ảnh trùng và quản lý dung lượng ảnh/video là chức năng chính.
+- Nếu bị từ chối: phương án dự phòng là Photo Picker (SD §15), khi đó phải bỏ hai quyền khỏi manifest và thu hẹp tính năng.
+
+## 3. Data safety
+
+Theo Google, "collect" là gửi dữ liệu ra khỏi thiết bị, kể cả do SDK; dữ liệu chỉ xử lý trên máy không phải khai. Bên xử lý thay mặt nhà phát triển (service provider) không tính là "share".
+
+### 3.1 Câu hỏi chung
+
+| Câu hỏi | Trả lời nháp |
+|---|---|
+| App có thu thập hoặc chia sẻ dữ liệu người dùng? | Có (do SDK) |
+| Mọi dữ liệu mã hoá khi truyền? | Có (AdMob dùng TLS, Firebase dùng HTTPS) |
+| Có cách để người dùng yêu cầu xoá dữ liệu? | **Chủ dự án quyết.** App không có tài khoản; trả lời "Có" chỉ khi công bố được kênh nhận yêu cầu và cách thực hiện |
+| Tạo tài khoản | Không |
+
+### 3.2 Loại dữ liệu phải khai
+
+| Loại (Play) | Nguồn | Thu thập | Chia sẻ | Bắt buộc/Tuỳ chọn | Mục đích |
+|---|---|---|---|---|---|
+| Location › Approximate location | AdMob (địa chỉ IP, có thể suy ra vị trí chung) `[HYP]` | Có | Có | Bắt buộc | Advertising, Analytics, Fraud prevention |
+| App activity › App interactions | AdMob; Firebase Analytics (sự kiện SD §13) | Có | Có (AdMob) | Bắt buộc (do AdMob) | Advertising, Analytics, Fraud prevention |
+| App info and performance › Crash logs | AdMob; Crashlytics | Có | Có (AdMob) | Bắt buộc (do AdMob) | Advertising, Analytics, Fraud prevention |
+| App info and performance › Diagnostics | AdMob; Crashlytics | Có | Có (AdMob) | Bắt buộc (do AdMob) | Advertising, Analytics, Fraud prevention |
+| Device or other IDs | AdMob (ad ID, app set ID); ID cài đặt của Analytics, Crashlytics | Có | Có (AdMob) | Bắt buộc (do AdMob) | Advertising, Analytics, Fraud prevention |
+
+- Danh sách của AdMob lấy từ trang công bố cho Google Mobile Ads SDK (Legacy) 25.5.0; trang UMP hiện cùng nội dung. Đối chiếu lại theo phiên bản SDK thực dùng.
+- Cách xếp dữ liệu Analytics và Crashlytics vào loại của Play là suy luận; trang Firebase không gán loại, và trang của Google Analytics (answer/11582702) chưa đọc `[HYP]`.
+- Firebase là service provider nên phần của Firebase không tính "share" `[HYP]`: phải tắt mọi tuỳ chọn chia sẻ dữ liệu trong Google Analytics.
+- Người dùng Pro không tải ads, nhưng form khai theo mọi người dùng.
+
+### 3.3 Không khai, và lý do
+
+| Dữ liệu | Lý do |
+|---|---|
+| Photos, Videos, Audio files, Files and docs | Chỉ xử lý trên máy; ảnh và hash không rời thiết bị |
+| Tên file, đường dẫn, hash | Không gửi qua analytics hay crash log |
+| Vị trí EXIF | Không xin `ACCESS_MEDIA_LOCATION` |
+| Financial info › Purchase history, payment info | Google Play xử lý thanh toán; app chỉ lưu quyền Pro trên máy. Sự kiện `purchase_success` tính vào App interactions. Tài liệu Data safety của Play Billing chưa đọc `[HYP]` |
+| Personal info, Contacts, Messages | App không đọc. Email "Báo lỗi bản dịch" do người dùng tự gửi bằng app email |
+
+## 4. Điều kiện để các câu trả lời trên đúng
+
+Việc phải làm khi tích hợp SDK:
+
+- Analytics và Crashlytics tắt mặc định trong manifest, chỉ bật khi người dùng bật công tắc "Gửi dữ liệu ẩn danh" (S01, S17; FEATURE_MATRIX Q8).
+- AdMob chỉ khởi tạo sau UMP; không khởi tạo cho Pro.
+- Sự kiện analytics đúng danh sách SD §13, cộng thuộc tính ngôn ngữ app (SD §16.9); giá trị dạng nhóm (`*_bucket`).
+- Crashlytics không có custom key, log hay user ID chứa tên file, đường dẫn, `Uri`, hash. Rà cả thông điệp ngoại lệ, vì chúng có thể chứa đường dẫn.
+- Có chính sách quyền riêng tư công khai (bản tiếng Anh bắt buộc, SD §16.6), mở được từ S01 và S17, khớp với form.
+- Form phải nộp cho cả closed, open và production; chỉ internal testing được miễn.
+
+## Nguồn
+
+- [Chính sách quyền hạn chế, gồm Photo and Video permissions](https://support.google.com/googleplay/android-developer/answer/14115180)
+- [Data safety](https://support.google.com/googleplay/android-developer/answer/10787469)
+- [AdMob: Play data disclosure](https://developers.google.com/admob/android/privacy/play-data-disclosure)
+- [UMP: Play data disclosure](https://developers.google.com/admob/ump/android/play-data-disclosure)
+- [Firebase: Play data disclosure](https://firebase.google.com/docs/android/play-data-disclosure)

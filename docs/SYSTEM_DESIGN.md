@@ -181,6 +181,7 @@ Quy tắc ads: không hiển thị khi đang quét/xoá, không ở màn xin quy
 | `READ_MEDIA_IMAGES`, `READ_MEDIA_VIDEO` (API 33+) | quét ảnh/video | Phải khai báo đúng mục đích với chính sách quyền ảnh/video của Play; chuẩn bị giải trình "chức năng cốt lõi" và chế độ giới hạn `[HYP]` |
 | `READ_MEDIA_VISUAL_USER_SELECTED` (API 34+) | truy cập một phần | Hỗ trợ giảm cấp |
 | `READ_MEDIA_AUDIO` | danh mục âm thanh | Xin khi cần |
+| `READ_EXTERNAL_STORAGE` (`maxSdkVersion=32`) | quét media trên Android 11–12 | Các bản này không có `READ_MEDIA_*` |
 | `ACCESS_MEDIA_LOCATION` | – | **Không xin** (không cần vị trí EXIF cho quét) |
 | `POST_NOTIFICATIONS` | thông báo quy tắc tự dọn, nhắc hằng tháng, tiến trình quét | Xin khi bật quy tắc hoặc nhắc hằng tháng; khi quét chỉ xin nếu người dùng bấm nút ở màn quét, không chặn quét `[DECISION]`. Chưa cấp thì quét vẫn chạy, thông báo tiến trình không hiện trong khay `[HYP]` |
 | `MANAGE_MEDIA` | quy tắc tự dọn không hộp thoại | Tuỳ chọn, người dùng tự cấp; `[HYP]` kiểm chứng |
@@ -370,5 +371,5 @@ Riêng `zh-HK` và `zh-MO`, Flutter mặc định chọn giản thể, lệch v�
 2. Viết bộ ảnh thử và hiệu chỉnh ngưỡng (giai đoạn 0).
 3. Thử trash/restore/liệt kê thùng rác trên máy thật.
 4. Chốt tên sản phẩm và package. (Xong, §15.1.)
-5. Chuẩn bị bản nháp Data safety và giải trình quyền ảnh/video.
+5. Chuẩn bị bản nháp Data safety và giải trình quyền ảnh/video. (Bản nháp: [PLAY_DATA_SAFETY.md](PLAY_DATA_SAFETY.md).)
 6. Dựng hạ tầng l10n: `l10n.yaml`, `app_en.arb` đầu tiên, 19 ARB rỗng, `locales_config.xml`, script sinh `strings.xml` native, CI kiểm tra ARB.
