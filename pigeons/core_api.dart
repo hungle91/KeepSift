@@ -5,8 +5,8 @@ import 'package:pigeon/pigeon.dart';
 @ConfigurePigeon(
   PigeonOptions(
     dartOut: 'lib/data/core_api.g.dart',
-    kotlinOut: 'android/app/src/main/kotlin/com/xocamistudio/spacesense/core/CoreApi.g.kt',
-    kotlinOptions: KotlinOptions(package: 'com.xocamistudio.spacesense.core'),
+    kotlinOut: 'android/app/src/main/kotlin/com/xocami/spacesense/core/CoreApi.g.kt',
+    kotlinOptions: KotlinOptions(package: 'com.xocami.spacesense.core'),
     dartPackageName: 'spacesense',
   ),
 )

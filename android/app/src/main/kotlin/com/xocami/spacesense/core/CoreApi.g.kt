@@ -2,7 +2,7 @@
 // See also: https://pub.dev/packages/pigeon
 @file:Suppress("UNCHECKED_CAST", "ArrayInDataClass")
 
-package com.xocamistudio.spacesense.core
+package com.xocami.spacesense.core
 
 import android.util.Log
 import io.flutter.plugin.common.BasicMessageChannel

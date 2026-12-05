@@ -1,4 +1,4 @@
-package com.xocamistudio.spacesense
+package com.xocami.spacesense
 
 import io.flutter.embedding.android.FlutterActivity
 

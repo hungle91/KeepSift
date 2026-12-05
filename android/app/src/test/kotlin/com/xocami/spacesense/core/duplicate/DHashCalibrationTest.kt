@@ -1,4 +1,4 @@
-package com.xocamistudio.spacesense.core.duplicate
+package com.xocami.spacesense.core.duplicate
 
 import java.awt.RenderingHints
 import java.awt.image.BufferedImage

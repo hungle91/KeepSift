@@ -53,7 +53,7 @@ flutter run --dart-define=PSEUDO_LOCALE=true    # debug only: pseudo-locale (§1
 
 ## Current state
 
-Scaffold only. The Pigeon bridge is generated but `MainActivity` registers no implementation, the Scan button is disabled, and each folder under `android/app/src/main/kotlin/com/xocamistudio/spacesense/core/` holds only a README naming its component and design section, except `duplicate/DHash.kt` (the dHash function and its JVM tests).
+Scaffold only. The Pigeon bridge is generated but `MainActivity` registers no implementation, the Scan button is disabled, and each folder under `android/app/src/main/kotlin/com/xocami/spacesense/core/` holds only a README naming its component and design section, except `duplicate/DHash.kt` (the dHash function and its JVM tests).
 
 ## Architecture
 

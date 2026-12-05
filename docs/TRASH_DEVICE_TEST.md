@@ -7,11 +7,11 @@ Công cụ `TrashProbeActivity` chỉ có trong bản debug. Nó chỉ liệt k�
 ```
 flutter build apk --debug
 adb install -r build/app/outputs/flutter-apk/app-debug.apk
-adb shell am start -n com.xocamistudio.spacesense/.TrashProbeActivity
+adb shell am start -n com.xocami.spacesense/.TrashProbeActivity
 adb logcat -s TrashProbe
 ```
 
-Công cụ không có biểu tượng trên màn hình chính (để `flutter run` vẫn mở app), nên cần `adb`. Log cũng nằm ở `Android/data/com.xocamistudio.spacesense/files/trash_probe.log`.
+Công cụ không có biểu tượng trên màn hình chính (để `flutter run` vẫn mở app), nên cần `adb`. Log cũng nằm ở `Android/data/com.xocami.spacesense/files/trash_probe.log`.
 
 Mỗi máy làm đủ các bước sau, và chụp màn hình hộp thoại:
 
