@@ -13,5 +13,5 @@ class AppLocalizationsVi extends AppLocalizations {
   String get appTitle => 'SpaceSense';
 
   @override
-  String get scanButton => 'Scan';
+  String get scanButton => 'Quét';
 }

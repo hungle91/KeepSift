@@ -13,10 +13,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appTitle => 'SpaceSense';
 
   @override
-  String get scanButton => 'Scan';
+  String get scanButton => '扫描';
 }
 
 /// The translations for Chinese, as used in Taiwan, using the Han script (`zh_Hant_TW`).
 class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   AppLocalizationsZhHantTw() : super('zh_Hant_TW');
+
+  @override
+  String get appTitle => 'SpaceSense';
+
+  @override
+  String get scanButton => '掃描';
 }

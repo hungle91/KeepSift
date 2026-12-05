@@ -13,5 +13,5 @@ class AppLocalizationsHi extends AppLocalizations {
   String get appTitle => 'SpaceSense';
 
   @override
-  String get scanButton => 'Scan';
+  String get scanButton => 'स्कैन करें';
 }

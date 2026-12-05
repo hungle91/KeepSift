@@ -47,6 +47,9 @@ jobs:
             exit 1
           fi
 
+      - name: Check ARB files
+        run: dart run tool/check_arb.dart
+
       - run: flutter analyze
       - run: flutter test
       - run: flutter build apk --debug

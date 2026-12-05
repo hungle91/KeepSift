@@ -1,3 +1,5 @@
 {
-  "@@locale": "ms"
+  "@@locale": "ms",
+  "appTitle": "SpaceSense",
+  "scanButton": "Imbas"
 }

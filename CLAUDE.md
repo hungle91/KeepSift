@@ -35,6 +35,7 @@ flutter pub get
 dart run pigeon --input pigeons/core_api.dart   # after editing the bridge definition
 dart format lib/data/core_api.g.dart            # right after pigeon; CI compares the formatted file
 flutter gen-l10n                                # after editing ARB files
+dart run tool/check_arb.dart                    # ARB keys, placeholders, plural forms; CI blocks on errors
 flutter analyze                                 # excludes android/**
 flutter test
 flutter test test/logic/what_if_test.dart       # one file
