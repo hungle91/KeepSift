@@ -150,7 +150,7 @@ internal fun readEntries(cursor: Cursor, kind: MediaKind, onRow: () -> Unit = {}
                     bucket = cursor.getString(bucket),
                     relativePath = relativePath,
                     isFavorite = cursor.getInt(isFavorite) == 1,
-                    // Screenshot rules delete matches, so audio must never match.
+                    // Auto-clean rules move screenshots to trash, so audio must never match.
                     isScreenshot = kind != MediaKind.AUDIO && isScreenshot(relativePath, cursor.getString(displayName)),
                 ),
             )
