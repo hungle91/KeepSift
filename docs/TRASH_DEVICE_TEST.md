@@ -46,8 +46,9 @@ Chưa thử ở đâu: Android 11, restore lô 2001, delete lô 500, thùng rác
 
 Thêm vào các bước trên:
 
-- Chuyển một ảnh vào thùng rác bằng Google Photos và một ảnh bằng app thư viện của hãng.
-- Bấm `List trash` khi chưa cho quyền ảnh, rồi cho quyền ảnh và video và bấm lại. Thử cả "Cho phép một phần" (Android 14 trở lên).
+- Chụp hai ảnh mới chỉ để thử (không dùng ảnh thật cần giữ, không dùng ảnh `probe_*` vì chủ sở hữu vẫn là app). Tắt sao lưu đám mây trước, vì xoá trong Google Photos có thể xoá cả bản trên đám mây.
+- Chuyển một ảnh vào thùng rác bằng Google Photos và ảnh kia bằng app thư viện của hãng. Ghi lại giờ chuyển và dung lượng để đối chiếu với `id`, `size` trong log (tên tệp bị ẩn).
+- Bấm `List trash` khi chưa cho quyền ảnh, rồi cho quyền ảnh và video (Cài đặt > Ứng dụng > SpaceSense > Quyền) và bấm lại. Giờ trong `expires` là UTC. Thử cả "Cho phép một phần" (Android 14 trở lên).
 
 | Mục trong thùng rác | Emulator Android 17 | Hãng 1 | Hãng 2 |
 |---|---|---|---|

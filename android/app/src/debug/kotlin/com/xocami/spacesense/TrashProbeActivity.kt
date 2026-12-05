@@ -135,9 +135,9 @@ class TrashProbeActivity : Activity() {
         val args = Bundle().apply {
             putString(
                 ContentResolver.QUERY_ARG_SQL_SELECTION,
-                "${MediaStore.MediaColumns.RELATIVE_PATH} IN (?, ?) AND ${MediaStore.MediaColumns.DISPLAY_NAME} LIKE ?",
+                "${MediaStore.MediaColumns.RELATIVE_PATH} IN (?, ?) AND ${MediaStore.MediaColumns.DISPLAY_NAME} GLOB ?",
             )
-            putStringArray(ContentResolver.QUERY_ARG_SQL_SELECTION_ARGS, arrayOf(folder, trashFolder, "probe_%"))
+            putStringArray(ContentResolver.QUERY_ARG_SQL_SELECTION_ARGS, arrayOf(folder, trashFolder, "probe_*"))
             putInt(MediaStore.QUERY_ARG_MATCH_TRASHED, MediaStore.MATCH_INCLUDE)
         }
         val columns = arrayOf(MediaStore.MediaColumns._ID, MediaStore.MediaColumns.IS_TRASHED)
@@ -161,15 +161,17 @@ class TrashProbeActivity : Activity() {
             MediaStore.MediaColumns.DATE_EXPIRES,
             MediaStore.MediaColumns.MIME_TYPE,
             MediaStore.MediaColumns.DISPLAY_NAME,
+            MediaStore.MediaColumns._ID,
+            MediaStore.MediaColumns.SIZE,
         )
         var total = 0
         try {
-            contentResolver.query(MediaStore.Files.getContentUri(MediaStore.VOLUME_EXTERNAL), columns, args, null)?.use {
+            checkNotNull(contentResolver.query(MediaStore.Files.getContentUri(MediaStore.VOLUME_EXTERNAL), columns, args, null)).use {
                 while (it.moveToNext()) {
                     total++
                     val expires = if (it.isNull(2)) "none" else Instant.ofEpochSecond(it.getLong(2)).toString()
                     val name = it.getString(4)?.takeIf { n -> n.startsWith("probe_") } ?: "(hidden)"
-                    log("trashed owner=${it.getString(0)} path=${it.getString(1)} expires=$expires type=${it.getString(3)} name=$name")
+                    log("trashed id=${it.getLong(5)} size=${it.getLong(6)} owner=${it.getString(0)} path=${it.getString(1)} expires=$expires type=${it.getString(3)} name=$name")
                 }
             }
             log("trash list: $total items; ${state()}")
@@ -182,7 +184,9 @@ class TrashProbeActivity : Activity() {
         val all = items()
         val trashed = all.count { it.trashed }
         val granted = checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED
-        return "normal=${all.size - trashed} trashed=$trashed permission=$granted"
+        val video = Build.VERSION.SDK_INT >= 33 &&
+            checkSelfPermission(Manifest.permission.READ_MEDIA_VIDEO) == PackageManager.PERMISSION_GRANTED
+        return "normal=${all.size - trashed} trashed=$trashed permission=$granted video=$video"
     }
 
     private fun request(name: String, n: Int, eligible: (Item) -> Boolean, create: (List<Uri>) -> PendingIntent) {
