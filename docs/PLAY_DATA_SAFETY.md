@@ -16,7 +16,7 @@ Soạn ngày 2026-12-05 cho issue #14. Nguồn: SYSTEM_DESIGN.md §7.1, §9, §1
 | `MANAGE_MEDIA` | quy tắc tự dọn không hộp thoại, tuỳ chọn `[HYP]` | Chưa |
 | `INTERNET`, `ACCESS_NETWORK_STATE`, `AD_ID` | ads, billing, analytics | Chưa (chỉ `INTERNET` ở debug/profile) |
 
-Thư viện Play Billing dự kiến tự thêm `com.android.vending.BILLING` `[HYP]`.
+Thư viện Play Billing dự kiến tự thêm `com.android.vending.BILLING` `[HYP]`. Foreground service khi quét ở nền (SD §10) có thể cần `FOREGROUND_SERVICE*` và khai báo riêng trên Play; WorkManager cũng gộp thêm quyền của nó. Cả hai chưa xác minh `[HYP]`.
 
 Không xin: `ACCESS_MEDIA_LOCATION`, `MANAGE_EXTERNAL_STORAGE`, `QUERY_ALL_PACKAGES`, `PACKAGE_USAGE_STATS`, Accessibility, Notification Listener, vị trí, danh bạ, tài khoản.
 
@@ -28,11 +28,11 @@ Google có chấp nhận app dọn dung lượng là trường hợp hợp lệ 
 
 ### 2.1 Core functionality (bản tiếng Anh để nộp)
 
-> KeepSift is a photo and video storage manager. Its core function is to show how much space the user's photos and videos take, find exact duplicate photos and similar photos across the library, and let the user review each group, see the space to be freed, and move selected items to the system trash. All processing happens on the device; photos, videos and their hashes are never uploaded.
+> KeepSift is a photo and video storage manager. Its core function is to show how much space the user's photos and videos take, find exact duplicate photos and similar photos across the library, and list videos by size. The user reviews photo groups and the video list, sees the space to be freed, and moves selected items to the system trash. All processing happens on the device; photos, videos and their hashes are never uploaded.
 
 ### 2.2 Why the Photo Picker is not sufficient
 
-> Duplicate and similar-photo detection must compare each photo against the rest of the library. With the Photo Picker, the user would have to find and select the duplicates by hand, which is the task the app exists to do. Storage totals per category and incremental rescans also require persistent access to the media library, not a one-time selection.
+> Duplicate and similar-photo detection must compare each photo against the rest of the library. With the Photo Picker, the user would have to find and select the duplicates by hand, which is the task the app exists to do. Videos are listed by size across the whole library so the user can find what takes the most space; a picker cannot show that without the user choosing the videos first. Storage totals per category and incremental rescans also require persistent access to the media library, not a one-time selection.
 
 ### 2.3 Partial access
 
@@ -42,7 +42,7 @@ Google có chấp nhận app dọn dung lượng là trường hợp hợp lệ 
 
 - Chế độ giới hạn và trạng thái chưa cấp quyền (SCREENS.md S02, S04, S07) chạy thật trong build nộp.
 - S01 giải thích lý do trước hộp thoại quyền.
-- Video quay luồng xin quyền, quét, xem nhóm, xoá, và chế độ giới hạn (chuẩn bị sẵn phòng khi bị hỏi `[HYP]`).
+- Video quay luồng xin quyền, quét, xem nhóm, danh sách video theo dung lượng (S07), chuyển vào thùng rác, và chế độ giới hạn (chuẩn bị sẵn phòng khi bị hỏi `[HYP]`).
 - Mô tả trên Store nêu tìm ảnh trùng và quản lý dung lượng ảnh/video là chức năng chính.
 - Nếu bị từ chối: phương án dự phòng là Photo Picker (SD §15), khi đó phải bỏ hai quyền khỏi manifest và thu hẹp tính năng.
 
@@ -58,6 +58,7 @@ Theo Google, "collect" là gửi dữ liệu ra khỏi thiết bị, kể cả d
 | Mọi dữ liệu mã hoá khi truyền? | Có (AdMob dùng TLS, Firebase dùng HTTPS) |
 | Có cách để người dùng yêu cầu xoá dữ liệu? | **Chủ dự án quyết.** App không có tài khoản; trả lời "Có" chỉ khi công bố được kênh nhận yêu cầu và cách thực hiện |
 | Tạo tài khoản | Không |
+| Dữ liệu có chỉ được xử lý tạm thời (ephemeral)? | Không, cho mọi loại ở §3.2 (dữ liệu dùng cho quảng cáo, hồ sơ không được tính là ephemeral) `[HYP]` |
 
 ### 3.2 Loại dữ liệu phải khai
 
@@ -69,6 +70,7 @@ Theo Google, "collect" là gửi dữ liệu ra khỏi thiết bị, kể cả d
 | App info and performance › Diagnostics | AdMob; Crashlytics | Có | Có (AdMob) | Bắt buộc (do AdMob) | Advertising, Analytics, Fraud prevention |
 | Device or other IDs | AdMob (ad ID, app set ID); ID cài đặt của Analytics, Crashlytics | Có | Có (AdMob) | Bắt buộc (do AdMob) | Advertising, Analytics, Fraud prevention |
 
+- Sự kiện analytics theo SD §13, đều thuộc App interactions: `scan_started`, `scan_completed` (mode, count, duration_bucket), `groups_found` (n_bucket), `selection_whatif` (bytes_bucket), `delete_confirmed` (action, count_bucket), `trash_restore`, `paywall_view` (source), `purchase_success`, `ad_impression` (type).
 - Danh sách của AdMob lấy từ trang công bố cho Google Mobile Ads SDK (Legacy) 25.5.0; trang UMP hiện cùng nội dung. Đối chiếu lại theo phiên bản SDK thực dùng.
 - Cách xếp dữ liệu Analytics và Crashlytics vào loại của Play là suy luận; trang Firebase không gán loại, và trang của Google Analytics (answer/11582702) chưa đọc `[HYP]`.
 - Firebase là service provider nên phần của Firebase không tính "share" `[HYP]`: phải tắt mọi tuỳ chọn chia sẻ dữ liệu trong Google Analytics.
