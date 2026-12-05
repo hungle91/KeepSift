@@ -14,17 +14,23 @@ List<Locale> appLocales({bool pseudo = kDebugMode}) => [
 ];
 
 // Android reads Hong Kong and Macau Chinese without a script as Traditional;
-// Flutter alone would pick Simplified (SYSTEM_DESIGN §16.1).
-Locale _withScript(Locale locale) =>
-    locale.languageCode == 'zh' &&
-        locale.scriptCode == null &&
-        const {'HK', 'MO'}.contains(locale.countryCode)
-    ? Locale.fromSubtags(
-        languageCode: 'zh',
-        scriptCode: 'Hant',
-        countryCode: locale.countryCode,
-      )
-    : locale;
+// Flutter alone would pick Simplified (SYSTEM_DESIGN §16.1). Only the first
+// Chinese entry changes: a later one would otherwise outrank it on script match.
+List<Locale>? _traditionalForHkMo(List<Locale>? preferred) {
+  final first = preferred?.indexWhere((l) => l.languageCode == 'zh') ?? -1;
+  if (first < 0) return preferred;
+  final locale = preferred![first];
+  if (locale.scriptCode != null ||
+      !const {'HK', 'MO'}.contains(locale.countryCode)) {
+    return preferred;
+  }
+  return [...preferred]
+    ..[first] = Locale.fromSubtags(
+      languageCode: 'zh',
+      scriptCode: 'Hant',
+      countryCode: locale.countryCode,
+    );
+}
 
 void main() {
   runApp(const SpaceSenseApp());
@@ -46,10 +52,7 @@ class SpaceSenseApp extends StatelessWidget {
       locale: kDebugMode && _forcePseudo ? pseudoLocale : null,
       supportedLocales: appLocales(),
       localeListResolutionCallback: (locales, supported) =>
-          basicLocaleListResolution(
-            locales?.map(_withScript).toList(),
-            supported,
-          ),
+          basicLocaleListResolution(_traditionalForHkMo(locales), supported),
       theme: ThemeData(colorSchemeSeed: Colors.indigo),
       darkTheme: ThemeData(
         colorSchemeSeed: Colors.indigo,

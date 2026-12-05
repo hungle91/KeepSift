@@ -57,6 +57,20 @@ void main() {
     });
   }
 
+  testWidgets('a later Hong Kong entry does not override Simplified first', (
+    tester,
+  ) async {
+    tester.platformDispatcher.localesTestValue = const [
+      Locale('zh', 'CN'),
+      Locale('zh', 'HK'),
+    ];
+    addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+
+    await tester.pumpWidget(const SpaceSenseApp());
+
+    expect(find.text('扫描'), findsOneWidget);
+  });
+
   test('release builds keep exactly the 20 languages', () {
     final locales = appLocales(pseudo: false);
 
