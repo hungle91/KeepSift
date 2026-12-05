@@ -38,7 +38,7 @@ dart run tool/gen_pseudo.dart                   # after editing app_en.arb, befo
 flutter gen-l10n                                # after editing ARB files
 dart run tool/gen_native_strings.dart           # after editing ARB keys marked x-native
 dart run tool/check_arb.dart                    # ARB keys, placeholders, plural forms; CI blocks on errors
-dart run tool/gen_testset.dart [seed]           # labeled photo set for dHash tuning, in build/testset (§11)
+dart run tool/gen_testset.dart [seed] [dir]     # labeled photo set for dHash tuning, in build/testset (§11)
 flutter analyze                                 # excludes android/**
 flutter test
 flutter test test/logic/what_if_test.dart       # one file

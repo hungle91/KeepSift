@@ -73,8 +73,9 @@ List<TestImage> _scene(Random random, String group, int index) {
   ];
   final grain = random.nextInt(1 << 30);
   final original = _paint(top, bottom, shapes, grain);
-  // Scenes sit hours apart, so only pictures of one moment share a window.
-  final time = _epoch + index * 180 * _minute;
+  // Four scenes per outing, minutes apart, so W alone cannot separate them.
+  final time =
+      _epoch + (index ~/ 4) * 180 * _minute + (index % 4) * 2 * _minute;
 
   TestImage variant(String name, img.Image image, {int quality = 92}) =>
       TestImage(group, name, time, image, quality: quality);
@@ -174,20 +175,18 @@ img.Color _color(Random random, [int limit = 256]) => img.ColorRgb8(
   random.nextInt(limit),
 );
 
-// Different screens of three apps, each with a near copy taken a moment later.
-// The screens of one app share their chrome and are hard negatives.
+// Screens of one app share their chrome, so they are hard negatives. The three
+// layouts spread the distances from nearly identical to clearly different.
 List<TestImage> _screenshots(Random random) {
   final result = <TestImage>[];
-  var time = _epoch - 60 * _minute;
+  var time = _epoch;
   for (var app = 0; app < 3; app++) {
     final accent = _color(random, 200);
     for (var screen = 0; screen < 4; screen++) {
-      final rows = [
-        for (var i = 0; i < 9; i++)
-          (title: 80 + random.nextInt(160), body: 120 + random.nextInt(150)),
-      ];
+      final content = random.nextInt(1 << 30);
       final group = 'app${app}_screen$screen';
       img.Image draw(int clock) {
+        final random = Random(content);
         final image = img.Image(width: 360, height: 800)
           ..clear(img.ColorRgb8(250, 250, 250));
         void box(int x, int y, int w, int h, img.Color color) => img.fillRect(
@@ -200,16 +199,32 @@ List<TestImage> _screenshots(Random random) {
         );
         final ink = img.ColorRgb8(60, 60, 60);
         final faint = img.ColorRgb8(170, 170, 170);
+        final white = img.ColorRgb8(255, 255, 255);
         box(0, 0, 360, 80, accent);
         // Clock and battery are all that differ between near copies.
-        box(12, 6, 20 + clock % 17, 10, img.ColorRgb8(255, 255, 255));
-        box(320, 6, 10 + clock % 23, 10, img.ColorRgb8(255, 255, 255));
-        box(16, 40, 140, 18, img.ColorRgb8(255, 255, 255));
-        for (final (i, row) in rows.indexed) {
-          final y = 96 + i * 70;
-          box(16, y, 48, 48, faint);
-          box(80, y + 6, row.title, 12, ink);
-          box(80, y + 30, row.body, 10, faint);
+        box(12, 6, 20 + clock % 17, 10, white);
+        box(320, 6, 10 + clock % 23, 10, white);
+        box(16, 40, 140, 18, white);
+        switch (app) {
+          case 0: // A list.
+            for (var i = 0; i < 9; i++) {
+              final y = 96 + i * 70;
+              box(16, y, 48, 48, faint);
+              box(80, y + 6, 80 + random.nextInt(160), 12, ink);
+              box(80, y + 30, 120 + random.nextInt(150), 10, faint);
+            }
+          case 1: // A photo grid.
+            for (var y = 84; y < 740; y += 110) {
+              for (var x = 0; x < 360; x += 90) {
+                box(x + 2, y, 86, 106, _color(random));
+              }
+            }
+          default: // A chat.
+            for (var y = 96; y < 700; y += 40 + random.nextInt(60)) {
+              final w = 100 + random.nextInt(180);
+              final mine = random.nextBool();
+              box(mine ? 344 - w : 16, y, w, 36, mine ? accent : faint);
+            }
         }
         box(0, 740, 360, 60, img.ColorRgb8(230, 230, 230));
         return image;
@@ -227,30 +242,42 @@ List<TestImage> _screenshots(Random random) {
   return result;
 }
 
-List<TestImage> _dark(Random random) => [
-  for (var i = 0; i < 12; i++)
-    TestImage(
-      'dark$i',
-      'dark',
-      _epoch - 30 * _minute + i * 10000,
-      _paint(
-        _color(random, 24),
-        _color(random, 24),
+// Each room has one lamp that dominates the picture; the faint objects are all
+// that tell its photos apart. Photos of different rooms differ more.
+List<TestImage> _dark(Random random) {
+  final result = <TestImage>[];
+  for (var room = 0; room < 3; room++) {
+    final lampX = (room + 1) * _width ~/ 4;
+    for (var i = 0; i < 4; i++) {
+      final image = _paint(
+        _color(random, 12),
+        _color(random, 12),
         [
-          for (var n = 0; n < 4; n++)
+          for (var n = 0; n < 3; n++)
             (
               x: random.nextInt(_width),
               y: random.nextInt(_height),
-              rx: 20 + random.nextInt(80),
-              ry: 20 + random.nextInt(80),
-              color: _color(random, 48),
+              rx: 10 + random.nextInt(40),
+              ry: 10 + random.nextInt(40),
+              color: _color(random, 30),
             ),
         ],
         random.nextInt(1 << 30),
-        noise: 4,
-      ),
-    ),
-];
+        noise: 3,
+      );
+      for (final p in image) {
+        final glow = max(0, 40 - (p.x - lampX).abs() ~/ 10);
+        p
+          ..r = min(255, p.r + glow)
+          ..g = min(255, p.g + glow)
+          ..b = min(255, p.b + glow);
+      }
+      final n = room * 4 + i;
+      result.add(TestImage('dark$n', 'dark', _epoch + n * 10000, image));
+    }
+  }
+  return result;
+}
 
 void main(List<String> args) {
   final seed = args.isEmpty ? 1 : int.parse(args[0]);
@@ -258,7 +285,14 @@ void main(List<String> args) {
   final set = buildTestSet(seed: seed);
   // Stale images from another run would not match the labels.
   final images = Directory('${out.path}/images');
-  if (images.existsSync()) images.deleteSync(recursive: true);
+  if (images.existsSync()) {
+    // Never wipe a folder this tool did not write.
+    if (!File('${out.path}/images.csv').existsSync()) {
+      stderr.writeln('${images.path} exists without images.csv; not deleting.');
+      exit(1);
+    }
+    images.deleteSync(recursive: true);
+  }
   images.createSync(recursive: true);
   for (final i in set) {
     File('${images.path}/${i.name}').writeAsBytesSync(i.bytes);

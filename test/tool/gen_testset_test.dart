@@ -71,6 +71,57 @@ void main() {
     }
   });
 
+  // A rough stand-in for the dHash of §5.3, only to check the set is useful.
+  int distance(TestImage a, TestImage b) {
+    List<bool> hash(TestImage i) {
+      final small = img.copyResize(
+        img.decodeJpg(i.bytes)!,
+        width: 9,
+        height: 8,
+        interpolation: img.Interpolation.average,
+      );
+      return [
+        for (var y = 0; y < 8; y++)
+          for (var x = 0; x < 8; x++)
+            img.getLuminance(small.getPixel(x, y)) >
+                img.getLuminance(small.getPixel(x + 1, y)),
+      ];
+    }
+
+    final ha = hash(a), hb = hash(b);
+    return [
+      for (var n = 0; n < 64; n++)
+        if (ha[n] != hb[n]) n,
+    ].length;
+  }
+
+  List<int> negatives(String variant) {
+    final items = set.where((i) => i.variant == variant).toList();
+    return [
+      for (var a = 0; a < items.length; a++)
+        for (var b = a + 1; b < items.length; b++) distance(items[a], items[b]),
+    ]..sort();
+  }
+
+  test('some dark and screenshot negatives look alike, some do not', () {
+    for (final variant in ['dark', 'screenshot']) {
+      final distances = negatives(variant);
+      final close = distances.where((d) => d <= 10).length;
+      expect(close, greaterThan(distances.length ~/ 20), reason: variant);
+      expect(
+        close,
+        lessThan(distances.length * 3 ~/ 4),
+        reason: '$variant $distances',
+      );
+    }
+  });
+
+  test('different scenes are also taken within one window', () {
+    final gap =
+        one('scene1', 'original').takenAt - one('scene0', 'original').takenAt;
+    expect(gap.abs(), lessThan(10 * 60 * 1000));
+  });
+
   test('the manifest lists each image with size, group and time', () {
     final lines = imagesCsv(set).trim().split('\n');
     expect(lines.first, 'file,width,height,group,variant,taken_at_ms');

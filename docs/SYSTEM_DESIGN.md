@@ -199,7 +199,7 @@ Mục tiêu (cần đo, đều là `[HYP]`): quét ban đầu 20.000 ảnh ≤ v
 
 ## 11. Kiểm thử và hiệu chỉnh (kiểm chứng giả thuyết 2 của báo cáo)
 
-1. **Bộ ảnh thử tổng hợp**: sinh ảnh gốc + biến thể (đổi kích thước, JPEG chất lượng khác, cắt viền, đổi sáng, xoay 90°, ảnh chụp liên tiếp, ảnh chụp màn hình giống nhau) kèm nhãn đúng/sai. Công cụ: `dart run tool/gen_testset.dart [seed]`, ghi vào `build/testset/` (không commit): `images/`, `images.csv` (kích thước, nhóm, loại biến thể, thời điểm chụp giả lập) và `pairs.csv` (mọi cặp; `same` = 1 khi cùng nhóm). Cùng nhóm là cùng một cảnh, gồm cả bản xoay 90°, nên khi đo recall cần tách theo loại biến thể.
+1. **Bộ ảnh thử tổng hợp**: sinh ảnh gốc + biến thể (đổi kích thước, JPEG chất lượng khác, cắt viền, đổi sáng, xoay 90°, ảnh chụp liên tiếp, ảnh chụp màn hình giống nhau) kèm nhãn đúng/sai. Công cụ: `dart run tool/gen_testset.dart [seed] [thư mục]`, mặc định ghi vào `build/testset/` (không commit): `images/`, `images.csv` (kích thước, nhóm, loại biến thể, thời điểm chụp giả lập) và `pairs.csv` (mọi cặp; `same` = 1 khi cùng nhóm). Cùng nhóm là cùng một cảnh, gồm cả bản xoay 90°, nên khi đo recall cần tách theo loại biến thể.
 2. **Đo precision/recall** của dHash theo T và W; chọn ngưỡng theo mục tiêu **precision cao** (nhầm ảnh khác nhau là rủi ro xoá nhầm, nghiêm trọng hơn bỏ sót).
 3. Unit test: dHash, nhóm exact, union-find giới hạn nhóm, Recommender (điểm và mã lý do), `WhatIfCalculator`, quy tắc screenshot.
 4. Instrumented test trên thiết bị/emulator: MediaStore thật, trash/restore, rút quyền giữa chừng, Android 11/13/14.
