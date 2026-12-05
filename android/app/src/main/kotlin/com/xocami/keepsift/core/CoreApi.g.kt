@@ -2,7 +2,7 @@
 // See also: https://pub.dev/packages/pigeon
 @file:Suppress("UNCHECKED_CAST", "ArrayInDataClass")
 
-package com.xocami.spacesense.core
+package com.xocami.keepsift.core
 
 import android.util.Log
 import io.flutter.plugin.common.BasicMessageChannel
@@ -526,7 +526,7 @@ interface CoreHostApi {
     fun setUp(binaryMessenger: BinaryMessenger, api: CoreHostApi?, messageChannelSuffix: String = "") {
       val separatedMessageChannelSuffix = if (messageChannelSuffix.isNotEmpty()) ".$messageChannelSuffix" else ""
       run {
-        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.spacesense.CoreHostApi.getStorageSummary$separatedMessageChannelSuffix", codec)
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.keepsift.CoreHostApi.getStorageSummary$separatedMessageChannelSuffix", codec)
         if (api != null) {
           channel.setMessageHandler { _, reply ->
             CoroutineScope(Dispatchers.Main).launch {
@@ -543,7 +543,7 @@ interface CoreHostApi {
         }
       }
       run {
-        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.spacesense.CoreHostApi.startScan$separatedMessageChannelSuffix", codec)
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.keepsift.CoreHostApi.startScan$separatedMessageChannelSuffix", codec)
         if (api != null) {
           channel.setMessageHandler { message, reply ->
             val args = message as List<Any?>
@@ -561,7 +561,7 @@ interface CoreHostApi {
         }
       }
       run {
-        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.spacesense.CoreHostApi.cancelScan$separatedMessageChannelSuffix", codec)
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.keepsift.CoreHostApi.cancelScan$separatedMessageChannelSuffix", codec)
         if (api != null) {
           channel.setMessageHandler { _, reply ->
             val wrapped: List<Any?> = try {
@@ -577,7 +577,7 @@ interface CoreHostApi {
         }
       }
       run {
-        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.spacesense.CoreHostApi.trash$separatedMessageChannelSuffix", codec)
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.keepsift.CoreHostApi.trash$separatedMessageChannelSuffix", codec)
         if (api != null) {
           channel.setMessageHandler { message, reply ->
             val args = message as List<Any?>
@@ -596,7 +596,7 @@ interface CoreHostApi {
         }
       }
       run {
-        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.spacesense.CoreHostApi.restore$separatedMessageChannelSuffix", codec)
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.keepsift.CoreHostApi.restore$separatedMessageChannelSuffix", codec)
         if (api != null) {
           channel.setMessageHandler { message, reply ->
             val args = message as List<Any?>
@@ -615,7 +615,7 @@ interface CoreHostApi {
         }
       }
       run {
-        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.spacesense.CoreHostApi.deletePermanently$separatedMessageChannelSuffix", codec)
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.keepsift.CoreHostApi.deletePermanently$separatedMessageChannelSuffix", codec)
         if (api != null) {
           channel.setMessageHandler { message, reply ->
             val args = message as List<Any?>
@@ -678,7 +678,7 @@ class ScanEventsEventChannel(messenger: BinaryMessenger, instanceName: String = 
   private val channel: EventChannel
 
   init {
-    var channelName = "dev.flutter.pigeon.spacesense.CoreEventApi.scanEvents"
+    var channelName = "dev.flutter.pigeon.keepsift.CoreEventApi.scanEvents"
     if (instanceName.isNotEmpty()) {
       channelName += ".$instanceName"
     }

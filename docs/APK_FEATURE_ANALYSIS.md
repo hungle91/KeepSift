@@ -7,10 +7,10 @@ Ngày phân tích: 2026-12-04. Nhãn nguồn: `[REA]` `[EXT:<tool>]` `[WEB]` `[H
 - 3 APK (bundle `.apks`), cùng nhóm "phone cleaner": Avast Cleanup, CCleaner, CleanMax Pro.
 - Avast Cleanup và CCleaner dùng **cùng một codebase** `[REA]` (cùng versionCode 800011534, cùng package nội bộ `com.avast.android.cleaner.*`, class count 68.545 vs 68.547). Thực chất chỉ có 2 sản phẩm khác biệt: "bộ công cụ lớn kiểu Avast/CCleaner" và "cleaner nhỏ gọn CleanMax".
 - Đối thủ lớn nặng: 46 permission, 4–6 mạng quảng cáo, đăng nhập tài khoản, billing. CleanMax nhẹ nhưng nặng ads + tracking + cấu hình từ xa.
-- **Đề xuất**: **SpaceSense** (storage intelligence, Android trước) – app offline-first giúp người dùng *hiểu* dung lượng đang đi đâu rồi mới xoá: phân tích theo danh mục ảnh/video/âm thanh/download, **ảnh trùng/tương tự**, file lớn, mô phỏng "What-if" và lý do đề xuất xoá; Pro mua đứt (nén ảnh, tự dọn theo quy tắc, bỏ ads). Không login, quyền hẹp (MediaStore). Xem mục 11. (Photo Tidy ở mục 9–10 là hướng A; SpaceSense là định vị và phạm vi mở rộng có kiểm soát của A.)
+- **Đề xuất**: **KeepSift** (storage intelligence, Android trước) – app offline-first giúp người dùng *hiểu* dung lượng đang đi đâu rồi mới xoá: phân tích theo danh mục ảnh/video/âm thanh/download, **ảnh trùng/tương tự**, file lớn, mô phỏng "What-if" và lý do đề xuất xoá; Pro mua đứt (nén ảnh, tự dọn theo quy tắc, bỏ ads). Không login, quyền hẹp (MediaStore). Xem mục 11. (Photo Tidy ở mục 9–10 là hướng A; KeepSift là định vị và phạm vi mở rộng có kiểm soát của A.)
 - Giới hạn lớn: REA đã đọc code thật cho ảnh trùng, quét danh sách nén ảnh, quét audio (CleanMax) và cấu trúc Auto Clean (Avast); các tính năng còn lại chỉ ở mức class/field; chưa chạy UI (mục 2, 18, Phụ lục A).
 
-> Ghi chú tên: hướng A ở mục 9–10 vẫn gọi là Photo Tidy (tên lúc chấm điểm); sản phẩm đề xuất cuối là SpaceSense = A + lớp phân tích dung lượng (xem mục 11). Phụ lục A dùng tên SpaceSense.
+> Ghi chú tên: hướng A ở mục 9–10 vẫn gọi là Photo Tidy (tên lúc chấm điểm); sản phẩm đề xuất cuối là KeepSift = A + lớp phân tích dung lượng (xem mục 11). Phụ lục A dùng tên KeepSift.
 
 ## 2. REA Setup & Analysis Status
 
@@ -166,7 +166,7 @@ Cảnh báo: chưa đọc review Google Play, chưa có số liệu tải/doanh 
 | C | **Auto Clean Scheduler**: dọn tự động theo quy tắc (screenshot > 30 ngày, Download cũ) | Người lười dọn | Avast/CCleaner autoclean | Quy tắc rõ ràng, thùng rác phục hồi | TB | Cần quyền, cần tin cậy |
 | D | **Notification Cleaner/Summary** | Quá nhiều noti | CleanMax | – | TB | Quyền nhạy cảm, nhu cầu thấp |
 | E | **Battery drain per app** | Pin tụt | Avast | – | Cao | Cần usage stats, thay thế bằng Android settings |
-| F | **SpaceSense** (đề xuất của người dùng, 2026-12-04): A + phân tích dung lượng theo danh mục + What-if + giải thích lý do đề xuất xoá | Không biết xoá gì khi báo đầy | CleanMax (duplicate/nén), Avast (Adviser/feed, Auto Clean) | Hiểu trước khi xoá, mua đứt, minh bạch | TB | Phạm vi dễ phình; xem mục 11 và 17 |
+| F | **KeepSift** (đề xuất của người dùng, 2026-12-04): A + phân tích dung lượng theo danh mục + What-if + giải thích lý do đề xuất xoá | Không biết xoá gì khi báo đầy | CleanMax (duplicate/nén), Avast (Adviser/feed, Auto Clean) | Hiểu trước khi xoá, mua đứt, minh bạch | TB | Phạm vi dễ phình; xem mục 11 và 17 |
 
 ## 10. Product Scoring & Ranking
 
@@ -188,9 +188,9 @@ Cảnh báo: chưa đọc review Google Play, chưa có số liệu tải/doanh 
 | Mở rộng | 7 | 5 | 7 | 4 | 4 |
 | **Tổng** | **84** | 74 | 79 | 62 | 57 |
 
-Xếp hạng: A > C > B > D > E. F (SpaceSense) không chấm riêng: là A cộng lớp phân tích/What-if (độ phức tạp thêm thấp–TB nếu chỉ dùng MediaStore + `StorageStatsManager`); chấm lại nếu mở rộng sang treemap toàn file hoặc iOS.
+Xếp hạng: A > C > B > D > E. F (KeepSift) không chấm riêng: là A cộng lớp phân tích/What-if (độ phức tạp thêm thấp–TB nếu chỉ dùng MediaStore + `StorageStatsManager`); chấm lại nếu mở rộng sang treemap toàn file hoặc iOS.
 
-## 11. Recommended Product: **SpaceSense** (trước đây ghi Photo Tidy; tên tạm, chưa kiểm tra trùng tên/nhãn hiệu `[HYP]`)
+## 11. Recommended Product: **KeepSift** (trước đây ghi Photo Tidy; tên tạm, chưa kiểm tra trùng tên/nhãn hiệu `[HYP]`)
 
 **Định vị:** "Hiểu điện thoại đầy vì cái gì, rồi mới xoá" – chẩn đoán trước, xoá sau, thay vì nút dọn một chạm. Nền tảng: Android trước; iOS là sản phẩm riêng (chỉ có thư viện ảnh, không có file system), chưa nằm trong phạm vi.
 
@@ -202,7 +202,7 @@ Xếp hạng: A > C > B > D > E. F (SpaceSense) không chấm riêng: là A cộ
 - **Điều kiện thành công**: nhận diện tương tự chính xác, xoá an toàn, ASO tốt, ads không gây khó chịu.
 - **Giả thuyết cần kiểm chứng trước khi làm**: (1) người dùng chấp nhận trả Pro một lần cho tiện ích ảnh; (2) thuật toán trùng/tương tự on-device đủ nhanh trên máy tầm trung; (3) Play Store chấp nhận quyền cần dùng (nên dùng MediaStore/Photo Picker, tránh `MANAGE_EXTERNAL_STORAGE`); (4) CPI/ASO khả thi; (5) người dùng thấy "phân tích dung lượng + What-if" khác biệt đủ để chọn app này thay Files by Google (Files by Google đã có phần visualization `[WEB]`, mục 8).
 
-## 12. Feature Classification (SpaceSense)
+## 12. Feature Classification (KeepSift)
 
 | Nhóm | Tính năng |
 |---|---|
@@ -291,7 +291,7 @@ Mua đứt phát sinh một lần mỗi người mua; người mua mới mỗi t
 
 ## 19. Final Recommendation
 
-Làm **SpaceSense** (Android trước): phân tích dung lượng theo danh mục, ảnh trùng/tương tự, What-if kèm lý do đề xuất, thùng rác an toàn, Pro lifetime (nén ảnh, rule tự động, bỏ ads). Trước khi code: kiểm chứng 4 giả thuyết ở mục 11, đọc review thực tế trên Google Play của CleanMax/CCleaner, và quyết định chiến lược quyền (MediaStore thay vì all-files).
+Làm **KeepSift** (Android trước): phân tích dung lượng theo danh mục, ảnh trùng/tương tự, What-if kèm lý do đề xuất, thùng rác an toàn, Pro lifetime (nén ảnh, rule tự động, bỏ ads). Trước khi code: kiểm chứng 4 giả thuyết ở mục 11, đọc review thực tế trên Google Play của CleanMax/CCleaner, và quyết định chiến lược quyền (MediaStore thay vì all-files).
 
 ---
 
@@ -321,7 +321,7 @@ Nhãn: **[XM]** = REA đã đọc code (method/class) và xác minh; **[CT]** = 
 - Không thấy bước kiểm tra trùng chính xác (size + checksum) trước aHash `[XM]` (không có trong nhánh này).
 - Không có hoàn tác/thùng rác trong nhánh này (chưa thấy) `[CT]`.
 
-**Cho SpaceSense:** (1) Pass 1: nhóm theo size + SHA-1/Hash nhanh (trùng 100%); (2) Pass 2: dHash/pHash 64-bit + chỉ so sánh trong cùng nhóm thời gian (±1 ngày/EXIF) hoặc dùng bucket (BK-tree/LSH) thay vì O(n²); (3) lấy ảnh qua `MediaStore` id + `MediaStore.createDeleteRequest` (không cần all-files); (4) "Giữ bản tốt nhất" tự chọn theo độ phân giải/dung lượng/ngày; (5) thùng rác phục hồi.
+**Cho KeepSift:** (1) Pass 1: nhóm theo size + SHA-1/Hash nhanh (trùng 100%); (2) Pass 2: dHash/pHash 64-bit + chỉ so sánh trong cùng nhóm thời gian (±1 ngày/EXIF) hoặc dùng bucket (BK-tree/LSH) thay vì O(n²); (3) lấy ảnh qua `MediaStore` id + `MediaStore.createDeleteRequest` (không cần all-files); (4) "Giữ bản tốt nhất" tự chọn theo độ phân giải/dung lượng/ngày; (5) thùng rác phục hồi.
 
 ---
 
@@ -338,7 +338,7 @@ Nhãn: **[XM]** = REA đã đọc code (method/class) và xác minh; **[CT]** = 
 
 **Ý tưởng:** biến ảnh lớn thành ảnh nhỏ hơn mà vẫn xem được → "lấy lại GB" mà không xoá ảnh (giá trị cao với người sợ xoá).
 
-**Rủi ro:** thay đổi/ghi đè ảnh gốc, mất EXIF, chất lượng. **Cho SpaceSense:** nén theo preset (An toàn/Cân bằng/Tối đa), xem trước tiết kiệm bao nhiêu, giữ EXIF, lưu bản nén vào album mới và chỉ xoá bản gốc khi người dùng xác nhận (qua `createDeleteRequest`), ghi lịch sử bằng Room hoặc DataStore.
+**Rủi ro:** thay đổi/ghi đè ảnh gốc, mất EXIF, chất lượng. **Cho KeepSift:** nén theo preset (An toàn/Cân bằng/Tối đa), xem trước tiết kiệm bao nhiêu, giữ EXIF, lưu bản nén vào album mới và chỉ xoá bản gốc khi người dùng xác nhận (qua `createDeleteRequest`), ghi lịch sử bằng Room hoặc DataStore.
 
 ---
 
@@ -351,7 +351,7 @@ Nhãn: **[XM]** = REA đã đọc code (method/class) và xác minh; **[CT]** = 
 
 **Ý tưởng:** gom "rác" thành 6 nhóm dễ hiểu, 1 nút xoá, hiện kết quả GB.
 **Thực tế (Nhận định):** trên Android hiện đại, rác thật sự (cache của app khác) không xoá được nếu không có quyền hệ thống; giá trị chủ yếu từ `APK_FILES`, `EMPTY_FOLDERS`, `THUMBNAILS`, file quảng cáo. → **Giá trị thật thấp hơn nhiều so với cảm giác UI.**
-**Cho SpaceSense:** không làm rác hệ thống; chỉ làm các thứ có thể đo thật (APK tải về, thumbnail dư, ảnh chụp màn hình cũ).
+**Cho KeepSift:** không làm rác hệ thống; chỉ làm các thứ có thể đo thật (APK tải về, thumbnail dư, ảnh chụp màn hình cũ).
 
 ---
 
@@ -398,7 +398,7 @@ Nhãn: **[XM]** = REA đã đọc code (method/class) và xác minh; **[CT]** = 
 4. `AutoCleanFragment` hiển thị lịch sử/kết quả; `AutoCleanViewModel.scheduleCleaning/updateFrequency/updateSizeNotification`.
 **Chưa xác minh:** thứ tự chính xác, điều kiện Pro, có dùng thùng rác hay xoá thẳng. Giả thuyết `[HYP]`: tính năng này chỉ cho Pro (có `PremiumService`).
 **Ý tưởng:** "đặt và quên" → vừa tạo giá trị, vừa là hook giữ chân & thông báo định kỳ. **Rủi ro:** xoá tự động không hỏi → cần thùng rác/xác nhận.
-**Cho SpaceSense (Pro):** rule "Ảnh chụp màn hình > N ngày → chuyển thùng rác"; chạy bằng WorkManager; thông báo tóm tắt, luôn có Undo 30 ngày.
+**Cho KeepSift (Pro):** rule "Ảnh chụp màn hình > N ngày → chuyển thùng rác"; chạy bằng WorkManager; thông báo tóm tắt, luôn có Undo 30 ngày.
 
 ---
 
@@ -418,7 +418,7 @@ Nhãn: **[XM]** = REA đã đọc code (method/class) và xác minh; **[CT]** = 
 
 ### A11. Tổng hợp: ý tưởng đáng giữ lại
 
-| Ý tưởng (APK) | Giá trị | Cách làm trong SpaceSense |
+| Ý tưởng (APK) | Giá trị | Cách làm trong KeepSift |
 |---|---|---|
 | Hash cảm nhận để nhóm ảnh giống (CleanMax) | Cao | dHash/pHash + prefilter trùng 100%, bucket theo thời gian |
 | Hiển thị "GB lấy lại" ngay trong nhóm | Cao | Tổng dung lượng nhóm + tổng toàn bộ |

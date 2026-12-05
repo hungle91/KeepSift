@@ -141,7 +141,7 @@ abstract class AppLocalizations {
   /// Brand name, never translated. App bar, task switcher and notifications.
   ///
   /// In en, this message translates to:
-  /// **'SpaceSense'**
+  /// **'KeepSift'**
   String get appTitle;
 
   /// Primary button on Home that starts a scan. Max 20 characters.

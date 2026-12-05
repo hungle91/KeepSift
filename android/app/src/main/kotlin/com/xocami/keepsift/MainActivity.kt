@@ -1,4 +1,4 @@
-package com.xocami.spacesense
+package com.xocami.keepsift
 
 import io.flutter.embedding.android.FlutterActivity
 

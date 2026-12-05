@@ -431,7 +431,7 @@ class CoreHostApi {
 
   Future<StorageSummary> getStorageSummary() async {
     final pigeonVar_channelName =
-        'dev.flutter.pigeon.spacesense.CoreHostApi.getStorageSummary$pigeonVar_messageChannelSuffix';
+        'dev.flutter.pigeon.keepsift.CoreHostApi.getStorageSummary$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -449,7 +449,7 @@ class CoreHostApi {
 
   Future<void> startScan(ScanMode mode) async {
     final pigeonVar_channelName =
-        'dev.flutter.pigeon.spacesense.CoreHostApi.startScan$pigeonVar_messageChannelSuffix';
+        'dev.flutter.pigeon.keepsift.CoreHostApi.startScan$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -468,7 +468,7 @@ class CoreHostApi {
 
   Future<void> cancelScan() async {
     final pigeonVar_channelName =
-        'dev.flutter.pigeon.spacesense.CoreHostApi.cancelScan$pigeonVar_messageChannelSuffix';
+        'dev.flutter.pigeon.keepsift.CoreHostApi.cancelScan$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -486,7 +486,7 @@ class CoreHostApi {
   /// False when the user dismisses the system confirmation dialog.
   Future<bool> trash(List<int> mediaIds) async {
     final pigeonVar_channelName =
-        'dev.flutter.pigeon.spacesense.CoreHostApi.trash$pigeonVar_messageChannelSuffix';
+        'dev.flutter.pigeon.keepsift.CoreHostApi.trash$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -506,7 +506,7 @@ class CoreHostApi {
 
   Future<bool> restore(List<int> mediaIds) async {
     final pigeonVar_channelName =
-        'dev.flutter.pigeon.spacesense.CoreHostApi.restore$pigeonVar_messageChannelSuffix';
+        'dev.flutter.pigeon.keepsift.CoreHostApi.restore$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -526,7 +526,7 @@ class CoreHostApi {
 
   Future<bool> deletePermanently(List<int> mediaIds) async {
     final pigeonVar_channelName =
-        'dev.flutter.pigeon.spacesense.CoreHostApi.deletePermanently$pigeonVar_messageChannelSuffix';
+        'dev.flutter.pigeon.keepsift.CoreHostApi.deletePermanently$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -556,7 +556,7 @@ Stream<ScanEvent> scanEvents({String instanceName = ''}) {
     instanceName = '.$instanceName';
   }
   final EventChannel scanEventsChannel = EventChannel(
-    'dev.flutter.pigeon.spacesense.CoreEventApi.scanEvents$instanceName',
+    'dev.flutter.pigeon.keepsift.CoreEventApi.scanEvents$instanceName',
     pigeonMethodCodec,
   );
   return scanEventsChannel.receiveBroadcastStream().map((dynamic event) {

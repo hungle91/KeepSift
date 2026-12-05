@@ -1,4 +1,4 @@
-# SpaceSense – Design tokens
+# KeepSift – Design tokens
 
 Ghi lại giao diện app đang dùng tại `main@d17542b` (2026-12-04). Nguồn trong code: `ThemeData(colorSchemeSeed: Colors.indigo)` ở `lib/main.dart`; quy tắc lấy từ [SYSTEM_DESIGN.md](../SYSTEM_DESIGN.md) §7 và §16. Bản xem trực quan (riêng tư): https://claude.ai/artifact/3fpBLFUc1d156oXkZZTFbm
 
@@ -9,7 +9,7 @@ Ghi lại giao diện app đang dùng tại `main@d17542b` (2026-12-04). Nguồn
 - Mọi đề xuất xoá đều kèm lý do.
 - Thẻ gợi ý chỉ hiện số liệu thật; tiến trình thật, không trì hoãn giả.
 - Ảnh không rời máy.
-- "SpaceSense" không dịch. Không nối chuỗi; số nhiều dùng ICU `plural`.
+- "KeepSift" không dịch. Không nối chuỗi; số nhiều dùng ICU `plural`.
 
 ## Màu
 

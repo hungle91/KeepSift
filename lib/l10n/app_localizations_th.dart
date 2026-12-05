@@ -10,7 +10,7 @@ class AppLocalizationsTh extends AppLocalizations {
   AppLocalizationsTh([String locale = 'th']) : super(locale);
 
   @override
-  String get appTitle => 'SpaceSense';
+  String get appTitle => 'KeepSift';
 
   @override
   String get scanButton => 'สแกน';

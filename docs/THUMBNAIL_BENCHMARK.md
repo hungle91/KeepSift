@@ -1,6 +1,6 @@
 # Đo `loadThumbnail` (#11)
 
-Công cụ `ThumbProbeActivity` chỉ có trong bản debug. Nó tạo ảnh `probe_*` 4000×3000 trong `Pictures/SpaceSenseThumbTest/`, gọi `loadThumbnail(uri, Size(256, 256))` cho từng ảnh, rồi xoá được ảnh đã tạo.
+Công cụ `ThumbProbeActivity` chỉ có trong bản debug. Nó tạo ảnh `probe_*` 4000×3000 trong `Pictures/KeepSiftThumbTest/`, gọi `loadThumbnail(uri, Size(256, 256))` cho từng ảnh, rồi xoá được ảnh đã tạo.
 
 ## Cách chạy
 
@@ -13,14 +13,14 @@ adb logcat -s ThumbProbe
 Ở cửa sổ khác, chạy lần lượt từng lệnh và đợi dòng `done` hoặc `result`. Máy cần trống khoảng 1,5 GB. Thay `3` bằng số lõi − 1 của máy (`adb shell nproc`). Mỗi lượt `load` phải chạy trên đủ 1.000 ảnh vừa `seed`; nếu `seed` dở dang thì `clean` rồi làm lại.
 
 ```
-adb shell am start -S -n com.xocami.spacesense/.ThumbProbeActivity --es run seed --ei n 1000
-adb shell am start -S -n com.xocami.spacesense/.ThumbProbeActivity --es run load --ei threads 1
-adb shell am start -S -n com.xocami.spacesense/.ThumbProbeActivity --es run load --ei threads 1
-adb shell am start -S -n com.xocami.spacesense/.ThumbProbeActivity --es run clean
-adb shell am start -S -n com.xocami.spacesense/.ThumbProbeActivity --es run seed --ei n 1000
-adb shell am start -S -n com.xocami.spacesense/.ThumbProbeActivity --es run load --ei threads 3
-adb shell am start -S -n com.xocami.spacesense/.ThumbProbeActivity --es run load --ei threads 3
-adb shell am start -S -n com.xocami.spacesense/.ThumbProbeActivity --es run clean
+adb shell am start -S -n com.xocami.keepsift/.ThumbProbeActivity --es run seed --ei n 1000
+adb shell am start -S -n com.xocami.keepsift/.ThumbProbeActivity --es run load --ei threads 1
+adb shell am start -S -n com.xocami.keepsift/.ThumbProbeActivity --es run load --ei threads 1
+adb shell am start -S -n com.xocami.keepsift/.ThumbProbeActivity --es run clean
+adb shell am start -S -n com.xocami.keepsift/.ThumbProbeActivity --es run seed --ei n 1000
+adb shell am start -S -n com.xocami.keepsift/.ThumbProbeActivity --es run load --ei threads 3
+adb shell am start -S -n com.xocami.keepsift/.ThumbProbeActivity --es run load --ei threads 3
+adb shell am start -S -n com.xocami.keepsift/.ThumbProbeActivity --es run clean
 ```
 
 Lần `load` đầu sau `seed` là **lạnh** (hệ thống phải tạo thumbnail); chạy `load` lần nữa là **ấm** (đã có sẵn). Bộ nhớ MediaProvider lấy bằng lệnh dưới, trước và sau mỗi lượt (tên gói trên máy hãng có thể khác):

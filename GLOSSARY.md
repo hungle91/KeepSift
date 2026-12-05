@@ -1,4 +1,4 @@
-# SpaceSense
+# KeepSift
 
 Ứng dụng Android giúp người dùng hiểu bộ nhớ máy bị chiếm bởi gì, tìm ảnh trùng và ảnh tương tự, xem trước dung lượng sẽ giải phóng, rồi mới dọn.
 

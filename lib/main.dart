@@ -33,11 +33,11 @@ List<Locale>? _traditionalForHkMo(List<Locale>? preferred) {
 }
 
 void main() {
-  runApp(const SpaceSenseApp());
+  runApp(const KeepSiftApp());
 }
 
-class SpaceSenseApp extends StatelessWidget {
-  const SpaceSenseApp({super.key});
+class KeepSiftApp extends StatelessWidget {
+  const KeepSiftApp({super.key});
 
   @override
   Widget build(BuildContext context) {

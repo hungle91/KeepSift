@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appTitle": "SpaceSense",
+  "appTitle": "KeepSift",
   "@appTitle": { "description": "Brand name, never translated. App bar, task switcher and notifications.", "x-native": true },
   "scanButton": "Scan",
   "@scanButton": { "description": "Primary button on Home that starts a scan. Max 20 characters." }

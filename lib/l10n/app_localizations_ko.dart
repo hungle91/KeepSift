@@ -10,7 +10,7 @@ class AppLocalizationsKo extends AppLocalizations {
   AppLocalizationsKo([String locale = 'ko']) : super(locale);
 
   @override
-  String get appTitle => 'SpaceSense';
+  String get appTitle => 'KeepSift';
 
   @override
   String get scanButton => '스캔';

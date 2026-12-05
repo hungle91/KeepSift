@@ -1,17 +1,17 @@
 # Thử thùng rác và xoá vĩnh viễn trên máy thật (#9, #10)
 
-Công cụ `TrashProbeActivity` chỉ có trong bản debug. Nó chỉ tác động lên ảnh tên `probe_*` trong `Pictures/SpaceSenseTrashTest/`. Riêng nút `List trash` đọc toàn bộ thùng rác hệ thống (chỉ đọc), và chỉ ghi tên tệp của ảnh `probe_*`; log vẫn chứa đường dẫn thư mục và app sở hữu, nên xem lại trước khi gửi.
+Công cụ `TrashProbeActivity` chỉ có trong bản debug. Nó chỉ tác động lên ảnh tên `probe_*` trong `Pictures/KeepSiftTrashTest/`. Riêng nút `List trash` đọc toàn bộ thùng rác hệ thống (chỉ đọc), và chỉ ghi tên tệp của ảnh `probe_*`; log vẫn chứa đường dẫn thư mục và app sở hữu, nên xem lại trước khi gửi.
 
 ## Cách chạy
 
 ```
 flutter build apk --debug
 adb install -r build/app/outputs/flutter-apk/app-debug.apk
-adb shell am start -n com.xocami.spacesense/.TrashProbeActivity
+adb shell am start -n com.xocami.keepsift/.TrashProbeActivity
 adb logcat -s TrashProbe
 ```
 
-Công cụ không có biểu tượng trên màn hình chính (để `flutter run` vẫn mở app), nên cần `adb`. Log cũng nằm ở `Android/data/com.xocami.spacesense/files/trash_probe.log`.
+Công cụ không có biểu tượng trên màn hình chính (để `flutter run` vẫn mở app), nên cần `adb`. Log cũng nằm ở `Android/data/com.xocami.keepsift/files/trash_probe.log`.
 
 Mỗi máy làm đủ các bước sau, và chụp màn hình hộp thoại:
 
@@ -27,9 +27,9 @@ Mỗi máy làm đủ các bước sau, và chụp màn hình hộp thoại:
 
 | Mục | Emulator Google `sdk_gphone16k_x86_64`, Android 17 (API 37) | Hãng 1 | Hãng 2 |
 |---|---|---|---|
-| Hộp thoại trash | "Allow SpaceSense to move N photos to trash?", Deny / Allow | chưa thử | chưa thử |
-| Hộp thoại restore | "Allow SpaceSense to move N photos out of trash?" | chưa thử | chưa thử |
-| Hộp thoại delete | "Allow SpaceSense to delete N photos?" | chưa thử | chưa thử |
+| Hộp thoại trash | "Allow KeepSift to move N photos to trash?", Deny / Allow | chưa thử | chưa thử |
+| Hộp thoại restore | "Allow KeepSift to move N photos out of trash?" | chưa thử | chưa thử |
+| Hộp thoại delete | "Allow KeepSift to delete N photos?" | chưa thử | chưa thử |
 | Đồng ý | `RESULT_OK` | chưa thử | chưa thử |
 | Từ chối | `RESULT_CANCELED`, số mục thường không đổi | chưa thử | chưa thử |
 | Nút Back | Hộp thoại không đóng (mới thử một lần, với trash) | chưa thử | chưa thử |
@@ -48,7 +48,7 @@ Thêm vào các bước trên:
 
 - Chụp hai ảnh mới chỉ để thử (không dùng ảnh thật cần giữ, không dùng ảnh `probe_*` vì chủ sở hữu vẫn là app). Tắt sao lưu đám mây trước, vì xoá trong Google Photos có thể xoá cả bản trên đám mây.
 - Chuyển một ảnh vào thùng rác bằng Google Photos và ảnh kia bằng app thư viện của hãng. Ghi lại giờ chuyển và dung lượng để đối chiếu với `id`, `size` trong log (tên tệp bị ẩn).
-- Bấm `List trash` khi chưa cho quyền ảnh, rồi cho quyền ảnh và video (Cài đặt > Ứng dụng > SpaceSense > Quyền) và bấm lại. Giờ trong `expires` là UTC. Thử cả "Cho phép một phần" (Android 14 trở lên).
+- Bấm `List trash` khi chưa cho quyền ảnh, rồi cho quyền ảnh và video (Cài đặt > Ứng dụng > KeepSift > Quyền) và bấm lại. Giờ trong `expires` là UTC. Thử cả "Cho phép một phần" (Android 14 trở lên).
 
 | Mục trong thùng rác | Emulator Android 17 | Hãng 1 | Hãng 2 |
 |---|---|---|---|

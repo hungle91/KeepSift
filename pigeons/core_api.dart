@@ -5,9 +5,9 @@ import 'package:pigeon/pigeon.dart';
 @ConfigurePigeon(
   PigeonOptions(
     dartOut: 'lib/data/core_api.g.dart',
-    kotlinOut: 'android/app/src/main/kotlin/com/xocami/spacesense/core/CoreApi.g.kt',
-    kotlinOptions: KotlinOptions(package: 'com.xocami.spacesense.core'),
-    dartPackageName: 'spacesense',
+    kotlinOut: 'android/app/src/main/kotlin/com/xocami/keepsift/core/CoreApi.g.kt',
+    kotlinOptions: KotlinOptions(package: 'com.xocami.keepsift.core'),
+    dartPackageName: 'keepsift',
   ),
 )
 enum ScanMode { exact, burst, allSimilar }

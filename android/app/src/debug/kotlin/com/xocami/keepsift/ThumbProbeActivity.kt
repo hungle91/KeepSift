@@ -1,4 +1,4 @@
-package com.xocami.spacesense
+package com.xocami.keepsift
 
 import android.app.Activity
 import android.content.ContentUris
@@ -25,7 +25,7 @@ import kotlin.random.Random
 
 // Debug-only benchmark of loadThumbnail, driven by adb (docs/THUMBNAIL_BENCHMARK.md).
 class ThumbProbeActivity : Activity() {
-    private val folder = "${Environment.DIRECTORY_PICTURES}/SpaceSenseThumbTest/"
+    private val folder = "${Environment.DIRECTORY_PICTURES}/KeepSiftThumbTest/"
     private val images = MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
     private lateinit var output: TextView
 

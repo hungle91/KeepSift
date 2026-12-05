@@ -9,7 +9,7 @@
         android:maxSdkVersion="32" />
     <application
         android:localeConfig="@xml/locales_config"
-        android:label="SpaceSense"
+        android:label="KeepSift"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

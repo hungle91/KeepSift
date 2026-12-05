@@ -1,4 +1,4 @@
-package com.xocami.spacesense.core.duplicate
+package com.xocami.keepsift.core.duplicate
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows

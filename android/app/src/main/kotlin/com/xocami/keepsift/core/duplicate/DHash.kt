@@ -1,4 +1,4 @@
-package com.xocami.spacesense.core.duplicate
+package com.xocami.keepsift.core.duplicate
 
 import kotlin.math.ceil
 import kotlin.math.floor

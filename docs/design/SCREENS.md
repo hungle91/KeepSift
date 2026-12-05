@@ -1,4 +1,4 @@
-# SpaceSense – Mô tả màn hình (bước 4)
+# KeepSift – Mô tả màn hình (bước 4)
 
 Ngày: 2026-12-05. Trạng thái: **đã duyệt**; gồm cả phần bổ sung sau bước 5 (xem [FEATURE_MATRIX.md](FEATURE_MATRIX.md) mục 6).
 
@@ -14,7 +14,7 @@ Tính năng: F03, F10, F11, F12, F13. Mockup: [s02-home.html](prototype/s02-home
 
 **Bố cục** (trên xuống):
 
-1. App bar: "SpaceSense".
+1. App bar: "KeepSift".
 2. Số lớn "Còn trống X GB", dòng "Đã dùng … trong …".
 3. `StorageRuler` (C01).
 4. Thẻ danh sách 4 `CategoryRow` (C02).

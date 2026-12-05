@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:spacesense/logic/what_if.dart';
+import 'package:keepsift/logic/what_if.dart';
 
 void main() {
   test('sums selected sizes', () {

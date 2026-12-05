@@ -1,4 +1,4 @@
-# SpaceSense – Kiến trúc thông tin và luồng người dùng (bước 2)
+# KeepSift – Kiến trúc thông tin và luồng người dùng (bước 2)
 
 Ngày: 2026-12-04. Trạng thái: **đã duyệt**. Nền tảng: Android (Material 3). Mã `F..` xem [FEATURE_MATRIX.md](FEATURE_MATRIX.md).
 
@@ -171,7 +171,7 @@ S16 chỉ liệt kê tính năng đã phát hành: MVP là bỏ quảng cáo; 1.
 flowchart TD
   A[S02: Nén ảnh] --> B["S12: chọn ảnh, mức An toàn / Cân bằng / Tối đa<br/>ước tính tiết kiệm"]
   B --> C["S13: tiến trình, huỷ được"]
-  C --> D["S13: bản nén ở Pictures/SpaceSense, ảnh gốc còn nguyên"]
+  C --> D["S13: bản nén ở Pictures/KeepSift, ảnh gốc còn nguyên"]
   D -->|Giữ ảnh gốc| E[S02]
   D -->|Chuyển ảnh gốc vào thùng rác| F[Hộp thoại hệ thống] --> G[S09]
 ```

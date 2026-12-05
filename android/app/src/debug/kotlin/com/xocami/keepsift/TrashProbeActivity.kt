@@ -1,4 +1,4 @@
-package com.xocami.spacesense
+package com.xocami.keepsift
 
 import android.Manifest
 import android.app.Activity
@@ -36,7 +36,7 @@ class TrashProbeActivity : Activity() {
     } else {
         Manifest.permission.READ_EXTERNAL_STORAGE
     }
-    private val folder = "${Environment.DIRECTORY_PICTURES}/SpaceSenseTrashTest/"
+    private val folder = "${Environment.DIRECTORY_PICTURES}/KeepSiftTrashTest/"
     // Android 17 moves trashed files, and their RELATIVE_PATH, under .trash-storage.
     private val trashFolder = ".trash-storage/$folder"
     private val images = MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)

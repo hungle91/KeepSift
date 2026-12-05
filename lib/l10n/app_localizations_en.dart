@@ -10,7 +10,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'SpaceSense';
+  String get appTitle => 'KeepSift';
 
   @override
   String get scanButton => 'Scan';
@@ -21,7 +21,7 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
   AppLocalizationsEnXa() : super('en_XA');
 
   @override
-  String get appTitle => '[ŠþåçéŠéñšé~~]';
+  String get appTitle => '[ĶééþŠîƒţ~]';
 
   @override
   String get scanButton => '[Šçåñ]';

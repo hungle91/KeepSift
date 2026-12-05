@@ -1,11 +1,11 @@
-# SpaceSense – System Design
+# KeepSift – System Design
 
 Ngày: 2026-12-04. Nguồn gốc: `APK_FEATURE_ANALYSIS.md` (mục 11–16, Phụ lục A) và các phân tích đi kèm.
 Nhãn: `[REA]` đã xác minh bằng REA trên APK tham khảo · `[HYP]` giả thuyết cần kiểm chứng trước khi dựa vào · `[DECISION]` quyết định thiết kế (có lý do, đổi được nếu có bằng chứng mới).
 
 ## 1. Mục tiêu và phạm vi
 
-**Sản phẩm.** SpaceSense là ứng dụng Android giúp người dùng *hiểu* điện thoại đầy vì cái gì (ảnh, video, âm thanh), tìm ảnh trùng/tương tự, xem trước số GB sẽ giải phóng (What-if), rồi mới xoá, kèm lý do cho mỗi đề xuất. Offline-first, một nhà phát triển, không backend, không đăng nhập. Pro mua đứt.
+**Sản phẩm.** KeepSift là ứng dụng Android giúp người dùng *hiểu* điện thoại đầy vì cái gì (ảnh, video, âm thanh), tìm ảnh trùng/tương tự, xem trước số GB sẽ giải phóng (What-if), rồi mới xoá, kèm lý do cho mỗi đề xuất. Offline-first, một nhà phát triển, không backend, không đăng nhập. Pro mua đứt.
 
 **Trong phạm vi MVP** (khớp mục 13 của báo cáo):
 - Home: tổng/trống bộ nhớ, phân loại theo danh mục (ảnh, video, âm thanh, khác).
@@ -110,7 +110,7 @@ Nhãn: `[REA]` đã xác minh bằng REA trên APK tham khảo · `[HYP]` giả 
 - Mỗi yêu cầu tối đa **2000 URI**, quá số này ném `IllegalArgumentException` (đo trên emulator Android 17, máy hãng chưa thử). `[DECISION]` Chia lô 2000, mỗi lô một hộp thoại. Người dùng huỷ (`RESULT_CANCELED`): giữ nguyên lựa chọn, không ghi log cho lô bị huỷ và dừng các lô sau. Kết quả từng máy: [TRASH_DEVICE_TEST.md](TRASH_DEVICE_TEST.md).
 
 ### 5.5 CompressEngine (Pro, giai đoạn 1.5)
-- Đọc ảnh bằng `ImageDecoder`, thu nhỏ theo preset (An toàn/Cân bằng/Tối đa), nén JPEG, **giữ EXIF** (`ExifInterface`), ghi bản mới vào `Pictures/SpaceSense/` bằng `MediaStore.insert` (`IS_PENDING`).
+- Đọc ảnh bằng `ImageDecoder`, thu nhỏ theo preset (An toàn/Cân bằng/Tối đa), nén JPEG, **giữ EXIF** (`ExifInterface`), ghi bản mới vào `Pictures/KeepSift/` bằng `MediaStore.insert` (`IS_PENDING`).
 - Ước tính tiết kiệm trước khi làm (nén thử mẫu vài ảnh).
 - Chỉ sau khi người dùng xác nhận mới chuyển ảnh gốc vào thùng rác (D5). Không bao giờ ghi đè ảnh gốc.
 - Không nằm trong tham chiếu từ APK (chưa đọc được thuật toán nén của CleanMax `[REA]`): tự thiết kế.
@@ -212,7 +212,7 @@ Mục tiêu (cần đo, đều là `[HYP]`): quét ban đầu 20.000 ảnh ≤ v
 ## 12. Cấu trúc dự án và build
 
 ```
-spacesense/
+keepsift/
   lib/
     ui/            (screens, widgets)
     logic/         (view models, what_if, paywall_gate)
@@ -251,30 +251,21 @@ Chỉ sự kiện cần ra quyết định: `scan_started/completed(mode, count,
 | Quét chậm/ngốn pin | Gỡ app | Quét tăng dần, thumbnail, foreground service ngắn, benchmark |
 | Cạnh tranh miễn phí (Google Photos, Files by Google) | Khó thu hút | Khác biệt ở minh bạch + What-if + lý do + mua đứt; kiểm chứng bằng bản beta |
 | Số liệu thị trường/doanh thu chưa xác minh | Quyết định sai | Chỉ dùng sau khi có dữ liệu thật; bản nháp ý tưởng đã đánh dấu chưa kiểm chứng |
-| Tên SpaceSense trùng sản phẩm khác và có đơn nhãn hiệu của Signify (§15.1) | Phải đổi tên, bị gỡ khỏi Play | Chốt tên trước khi tạo app trên Play Console |
+| Tên KeepSift chưa tra đủ cơ sở dữ liệu nhãn hiệu (§15.1) | Phải đổi tên | Tra WIPO, USPTO, EUIPO, Cục SHTT trước khi phát hành |
 | Bảo trì khi Android đổi quy tắc media | Chi phí thường xuyên | Giữ lớp truy cập MediaStore mỏng, test theo từng bản Android |
 | Bản dịch sai/gượng ở các ngôn ngữ ít kiểm soát; vỡ giao diện do chuỗi dài hoặc RTL | Đánh giá thấp, mất tin cậy ở màn xoá | Quy trình §16.7, kiểm thử pseudo-locale/golden, nút "Báo lỗi bản dịch", ưu tiên rà soát bản dịch ở màn xoá/thùng rác/paywall |
 
 ### 15.1 Tên sản phẩm và package
 
-**Package: đã chốt `com.xocami.spacesense`** (2026-12-05).
+**Đã chốt (2026-12-05): tên `KeepSift`, package `com.xocami.keepsift`.** Tên không dịch.
 
-**Tên sản phẩm: chưa chốt** `[HYP]`. `SpaceSense` là tên tạm. Tra cứu web ngày 2026-12-05, chưa phải tra cứu nhãn hiệu đầy đủ:
+Chủ dự án đã tra `KeepSift` và chưa thấy ai dùng. Tìm nhanh trên web cũng không thấy trùng tên. WIPO Global Brand Database, USPTO, EUIPO và Cục Sở hữu trí tuệ Việt Nam: chưa có ghi nhận đã tra `[HYP]`.
 
-- Signify (hãng đèn Philips/WiZ) dùng "SpaceSense™" cho tính năng phát hiện chuyển động ([thông cáo](https://www.signify.com/en-us/our-company/news/press-releases/2022/20220916-surprisingly-thoughtful-lighting-for-everyone-signify-brings-to-light-motion-detection-technology-spacesense)).
-- Đơn nhãn hiệu Mỹ `SPACESENSE` số 79356436, nộp 2022-08-19, chủ đơn "Signify Intellectual Property", nhóm 9 và 11; hàng hoá nhóm 9 gồm cả ứng dụng di động tải về (cho chiếu sáng). Nguồn: [Justia](https://trademarks.justia.com/793/56/spacesense-79356436.html), đọc qua trích đoạn tìm kiếm; trạng thái ghi nhận cũ nhất từ 2022-12, hiện tại chưa rõ. Số bắt đầu bằng 79 thường là đơn mở rộng theo Madrid, nên có thể có đăng ký ở nước khác.
-- Google Play đã có app tên "SpaceSense" (`com.bbxspacesense`, Black Box Network Services), thuộc mảng IoT.
+Tên tạm trước đó, `SpaceSense`, bị bỏ vì:
 
-**Cần tra trước khi chốt:** trạng thái đơn trên USPTO TSDR; WIPO Global Brand Database; EUIPO eSearch; Cục Sở hữu trí tuệ Việt Nam; nếu giữ tên thì hỏi luật sư nhãn hiệu.
-
-**Nếu đổi tên, cần sửa:**
-
-- ARB: `appTitle` trong mọi `lib/l10n/app_*.arb`, rồi sinh lại `app_localizations*.dart` và `res/values*/strings.xml`.
-- Android: `android:label` trong `AndroidManifest.xml`; `namespace`, `applicationId`, thư mục và `package` Kotlin; đường dẫn và package trong `pigeons/core_api.dart`, rồi sinh lại Pigeon. Package chỉ đổi được **trước khi** tạo app trên Play Console.
-- Dart: `name` và `description` trong `pubspec.yaml` (kéo theo `import 'package:spacesense/...'`), lớp `SpaceSenseApp`.
-- Công cụ debug: thư mục ảnh thử `SpaceSense*Test` và lệnh `adb` trong `docs/TRASH_DEVICE_TEST.md`, `docs/THUMBNAIL_BENCHMARK.md`.
-- Tài liệu và mockup: `CLAUDE.md`, `README.md`, `GLOSSARY.md`, `docs/*.md`, `docs/design/` (cả `prototype/*.html`).
-- GitHub: tên repo `hungle91/SpaceSense` và tiêu đề issue (tuỳ chọn).
+- Signify (Philips/WiZ) dùng "SpaceSense™" ([thông cáo](https://www.signify.com/en-us/our-company/news/press-releases/2022/20220916-surprisingly-thoughtful-lighting-for-everyone-signify-brings-to-light-motion-detection-technology-spacesense)).
+- Có đơn nhãn hiệu Mỹ `SPACESENSE` số 79356436, nhóm 9 và 11, gồm cả ứng dụng di động cho chiếu sáng ([Justia](https://trademarks.justia.com/793/56/spacesense-79356436.html), đọc qua trích đoạn tìm kiếm, trạng thái hiện tại chưa rõ).
+- Google Play đã có app tên "SpaceSense" (`com.bbxspacesense`).
 
 ## 16. Đa ngôn ngữ (i18n/l10n)
 
@@ -320,9 +311,9 @@ Riêng `zh-HK` và `zh-MO`, Flutter mặc định chọn giản thể, lệch v�
 
 - Mặc định theo ngôn ngữ hệ thống; nếu hệ thống không thuộc 20 ngôn ngữ → **`en`**. Thứ tự dự phòng: khớp đầy đủ → khớp ngôn ngữ (+script) → `en`.
 - Settings → **Ngôn ngữ**: danh sách 20 ngôn ngữ hiển thị bằng *tên bản địa* (cột 4), mục đầu "Theo hệ thống". Chọn xong áp dụng ngay, không khởi động lại thủ công.
-- Android 13+: khai báo `android:localeConfig` (`res/xml/locales_config.xml`) để hệ thống hiện SpaceSense trong "Ngôn ngữ ứng dụng" của Cài đặt; Android thấp hơn dùng `AppCompatDelegate.setApplicationLocales` và `AppLocalesMetadataHolderService` (Avast khai báo đúng service này `[REA]`). Lựa chọn trong app và trong hệ thống phải đồng bộ một nguồn: dùng API ngôn ngữ ứng dụng của Android làm nguồn sự thật, Flutter đọc từ đó.
+- Android 13+: khai báo `android:localeConfig` (`res/xml/locales_config.xml`) để hệ thống hiện KeepSift trong "Ngôn ngữ ứng dụng" của Cài đặt; Android thấp hơn dùng `AppCompatDelegate.setApplicationLocales` và `AppLocalesMetadataHolderService` (Avast khai báo đúng service này `[REA]`). Lựa chọn trong app và trong hệ thống phải đồng bộ một nguồn: dùng API ngôn ngữ ứng dụng của Android làm nguồn sự thật, Flutter đọc từ đó.
 - **AAB: tắt tách gói theo ngôn ngữ** (`bundle { language { enableSplit = false } }`) để người dùng chọn được ngôn ngữ không có trên danh sách ngôn ngữ thiết bị. Đánh đổi: tăng kích thước tải vài trăm KB `[HYP]`.
-- Tên thương hiệu **SpaceSense không dịch**; tiêu đề và mô tả trên Play có bản địa hoá riêng (§16.6).
+- Tên thương hiệu **KeepSift không dịch**; tiêu đề và mô tả trên Play có bản địa hoá riêng (§16.6).
 
 ### 16.3 Nguồn chuỗi và cấu trúc
 
@@ -348,7 +339,7 @@ Riêng `zh-HK` và `zh-MO`, Flutter mặc định chọn giản thể, lệch v�
 
 ### 16.6 Store listing
 
-- Bản địa hoá trên Google Play cho cả 20 ngôn ngữ: tiêu đề (≤ 30 ký tự), mô tả ngắn (≤ 80), mô tả đầy đủ, ảnh chụp màn hình. Tiêu đề kiểu `SpaceSense: Storage Analyzer` được dịch phần mô tả, giữ nguyên thương hiệu; kiểm tra độ dài từng ngôn ngữ (đặc biệt Đức, Nga).
+- Bản địa hoá trên Google Play cho cả 20 ngôn ngữ: tiêu đề (≤ 30 ký tự), mô tả ngắn (≤ 80), mô tả đầy đủ, ảnh chụp màn hình. Tiêu đề kiểu `KeepSift: Storage Analyzer` được dịch phần mô tả, giữ nguyên thương hiệu; kiểm tra độ dài từng ngôn ngữ (đặc biệt Đức, Nga).
 - Ảnh chụp màn hình: ưu tiên nhóm ngôn ngữ chính (§16.7); các ngôn ngữ còn lại có thể dùng ảnh tiếng Anh lúc đầu `[HYP]`.
 - Chính sách quyền riêng tư và Data safety: bản tiếng Anh bắt buộc; bản địa hoá khuyến nghị cho các ngôn ngữ chính. Hộp thoại đồng ý (UMP) do Google đã dịch sẵn.
 
@@ -378,6 +369,6 @@ Riêng `zh-HK` và `zh-MO`, Flutter mặc định chọn giản thể, lệch v�
 1. Dựng dự án Flutter + module Kotlin, sinh cầu Pigeon cho `startScan/cancelScan/getStorageSummary/trash/restore`.
 2. Viết bộ ảnh thử và hiệu chỉnh ngưỡng (giai đoạn 0).
 3. Thử trash/restore/liệt kê thùng rác trên máy thật.
-4. Chốt tên sản phẩm và package.
+4. Chốt tên sản phẩm và package. (Xong, §15.1.)
 5. Chuẩn bị bản nháp Data safety và giải trình quyền ảnh/video.
 6. Dựng hạ tầng l10n: `l10n.yaml`, `app_en.arb` đầu tiên, 19 ARB rỗng, `locales_config.xml`, script sinh `strings.xml` native, CI kiểm tra ARB.

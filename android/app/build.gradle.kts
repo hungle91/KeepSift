@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.xocami.spacesense"
+    namespace = "com.xocami.keepsift"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -16,7 +16,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.xocami.spacesense"
+        applicationId = "com.xocami.keepsift"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = 30

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-SpaceSense is an offline-first Android storage analyzer: show what fills the phone, find duplicate and similar photos, preview the space freed, then delete with a stated reason. One developer, no backend, no login, one-time Pro purchase. Flutter UI over a Kotlin native core.
+KeepSift is an offline-first Android storage analyzer: show what fills the phone, find duplicate and similar photos, preview the space freed, then delete with a stated reason. One developer, no backend, no login, one-time Pro purchase. Flutter UI over a Kotlin native core.
 
 ## Working rules
 
@@ -54,7 +54,7 @@ flutter run --dart-define=PSEUDO_LOCALE=true    # debug only: pseudo-locale (§1
 
 ## Current state
 
-Scaffold only. The Pigeon bridge is generated but `MainActivity` registers no implementation, the Scan button is disabled, and each folder under `android/app/src/main/kotlin/com/xocami/spacesense/core/` holds only a README naming its component and design section, except `duplicate/DHash.kt` (the dHash function and its JVM tests).
+Scaffold only. The Pigeon bridge is generated but `MainActivity` registers no implementation, the Scan button is disabled, and each folder under `android/app/src/main/kotlin/com/xocami/keepsift/core/` holds only a README naming its component and design section, except `duplicate/DHash.kt` (the dHash function and its JVM tests).
 
 ## Architecture
 
@@ -95,7 +95,7 @@ When you add or change a screen, match its mockup in `docs/design/prototype/` (o
 
 ### Issue tracker
 
-Issues and specs live in GitHub Issues of `hungle91/SpaceSense` (`gh` CLI). See `docs/agents/issue-tracker.md`.
+Issues and specs live in GitHub Issues of `hungle91/KeepSift` (`gh` CLI). See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 

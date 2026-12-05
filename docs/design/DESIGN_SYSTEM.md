@@ -1,4 +1,4 @@
-# SpaceSense – Design system (bước 3)
+# KeepSift – Design system (bước 3)
 
 Ngày: 2026-12-05. Trạng thái: **đã duyệt**. Hướng đã chọn: **A – Thước dung lượng**. Mockup token và component (sáng, tối) trên [canvas](https://claude.ai/artifact/BFohtYCRoYWHAGd4Yu4hc7).
 
@@ -9,7 +9,7 @@ Tài liệu này mở rộng [DESIGN_TOKENS.md](DESIGN_TOKENS.md). Bảng màu t
 - Thấy máy đầy vì gì trước, hành động sau: số lớn, thanh chia đoạn, danh sách danh mục.
 - Thanh chia đoạn chỉ là minh hoạ. Mọi số liệu đều có trong danh sách chữ bên dưới.
 - Nội dung xếp một cột. Hàng cao theo nội dung, chịu được chữ dài, cỡ chữ lớn và RTL.
-- Tên "SpaceSense" viết bằng `title-large`, màu `on-surface`. Chưa có logo.
+- Tên "KeepSift" viết bằng `title-large`, màu `on-surface`. Chưa có logo.
 
 ## 2. Màu
 
