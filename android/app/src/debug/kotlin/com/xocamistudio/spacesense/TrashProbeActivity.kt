@@ -3,9 +3,11 @@ package com.xocamistudio.spacesense
 import android.Manifest
 import android.app.Activity
 import android.app.PendingIntent
+import android.content.ContentResolver
 import android.content.ContentUris
 import android.content.ContentValues
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.net.Uri
@@ -23,15 +25,22 @@ import android.widget.ScrollView
 import android.widget.TextView
 import java.io.ByteArrayOutputStream
 import java.io.File
+import java.time.LocalDateTime
 import kotlin.concurrent.thread
 
 // Debug-only probe of the system trash dialogs (docs/TRASH_DEVICE_TEST.md).
 class TrashProbeActivity : Activity() {
+    private val permission = if (Build.VERSION.SDK_INT >= 33) {
+        Manifest.permission.READ_MEDIA_IMAGES
+    } else {
+        Manifest.permission.READ_EXTERNAL_STORAGE
+    }
     private val folder = "${Environment.DIRECTORY_PICTURES}/SpaceSenseTrashTest/"
     private val images = MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
     private lateinit var count: EditText
     private lateinit var output: TextView
     private val buttons = mutableListOf<Button>()
+    private var pendingName = ""
     private var pending = ""
     private var launchedAt = 0L
     private var sent = listOf<Uri>()
@@ -70,11 +79,6 @@ class TrashProbeActivity : Activity() {
         setContentView(ScrollView(this).apply { addView(column) })
 
         // Needed to see seeded images again after a reinstall drops ownership.
-        val permission = if (Build.VERSION.SDK_INT >= 33) {
-            Manifest.permission.READ_MEDIA_IMAGES
-        } else {
-            Manifest.permission.READ_EXTERNAL_STORAGE
-        }
         requestPermissions(arrayOf(permission), 0)
         log("${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})")
         log("count: ${state()}")
@@ -125,8 +129,11 @@ class TrashProbeActivity : Activity() {
     // Only ever returns images inside the probe folder, so real photos stay untouched.
     private fun items(): List<Item> {
         val args = Bundle().apply {
-            putString(android.content.ContentResolver.QUERY_ARG_SQL_SELECTION, "${MediaStore.MediaColumns.RELATIVE_PATH} = ?")
-            putStringArray(android.content.ContentResolver.QUERY_ARG_SQL_SELECTION_ARGS, arrayOf(folder))
+            putString(
+                ContentResolver.QUERY_ARG_SQL_SELECTION,
+                "${MediaStore.MediaColumns.RELATIVE_PATH} = ? AND ${MediaStore.MediaColumns.DISPLAY_NAME} LIKE ?",
+            )
+            putStringArray(ContentResolver.QUERY_ARG_SQL_SELECTION_ARGS, arrayOf(folder, "probe_%"))
             putInt(MediaStore.QUERY_ARG_MATCH_TRASHED, MediaStore.MATCH_INCLUDE)
         }
         val columns = arrayOf(MediaStore.MediaColumns._ID, MediaStore.MediaColumns.IS_TRASHED)
@@ -142,7 +149,8 @@ class TrashProbeActivity : Activity() {
     private fun state(): String {
         val all = items()
         val trashed = all.count { it.trashed }
-        return "normal=${all.size - trashed} trashed=$trashed"
+        val granted = checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED
+        return "normal=${all.size - trashed} trashed=$trashed permission=$granted"
     }
 
     private fun request(name: String, n: Int, eligible: (Item) -> Boolean, create: (List<Uri>) -> PendingIntent) {
@@ -153,6 +161,7 @@ class TrashProbeActivity : Activity() {
         val uris = candidates.take(n)
         if (uris.isEmpty()) return log("$name: nothing to do; ${state()}")
         sent = uris
+        pendingName = name
         pending = "$name asked=$n sent=${uris.size}"
         log("$pending before: ${state()}")
         try {
@@ -171,12 +180,15 @@ class TrashProbeActivity : Activity() {
             RESULT_CANCELED -> "CANCELED"
             else -> resultCode.toString()
         }
-        if (resultCode == RESULT_OK && pending.startsWith("trash")) lastTrashed = sent
+        if (resultCode == RESULT_OK) {
+            lastTrashed = if (pendingName == "trash") sent else lastTrashed - sent.toSet()
+        }
         val ms = SystemClock.elapsedRealtime() - launchedAt
         log("$pending result=$result after ${ms}ms; ${state()}")
     }
 
-    private fun log(line: String) {
+    private fun log(message: String) {
+        val line = "${LocalDateTime.now()} $message"
         Log.i("TrashProbe", line)
         File(getExternalFilesDir(null), "trash_probe.log").appendText("$line\n")
         if (::output.isInitialized) output.text = "$line\n${output.text}"
