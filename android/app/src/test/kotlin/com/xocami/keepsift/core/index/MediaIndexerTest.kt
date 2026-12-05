@@ -65,6 +65,8 @@ class MediaIndexerTest {
         FakeMediaStore.denied = false
         FakeMediaStore.images = cursor()
         FakeMediaStore.videos = cursor()
+        FakeMediaStore.audio = cursor()
+        FakeMediaStore.queried.clear()
         shadowOf(ApplicationProvider.getApplicationContext<Application>())
             .grantPermissions(Manifest.permission.READ_MEDIA_IMAGES, Manifest.permission.READ_MEDIA_VIDEO)
     }
@@ -162,9 +164,11 @@ class MediaIndexerTest {
 
         override fun query(uri: Uri, p: Array<String>?, s: String?, a: Array<String>?, o: String?): Cursor? {
             assertEquals(MediaStore.VOLUME_EXTERNAL_PRIMARY, uri.pathSegments.first())
+            queried += uri.pathSegments[1]
             return when {
                 denied -> throw SecurityException("permission revoked")
-                uri.pathSegments.contains("images") -> images
+                uri.pathSegments[1] == "audio" -> audio
+                uri.pathSegments[1] == "images" -> images
                 else -> videos
             }
         }
@@ -178,6 +182,8 @@ class MediaIndexerTest {
             var denied = false
             var images: Cursor? = null
             var videos: Cursor? = null
+            var audio: Cursor? = null
+            val queried = mutableListOf<String>()
         }
     }
 
@@ -232,6 +238,64 @@ class MediaIndexerTest {
         indexer().refresh()
 
         assertEquals(listOf(entry(2)), db.mediaIndex().all())
+    }
+
+    private fun audio(id: Long) =
+        entry(id).copy(kind = MediaKind.AUDIO, width = 0, height = 0, dateTaken = null)
+
+    private fun audioRow(id: Long, size: Long? = 100, name: String = "track$id.mp3") =
+        row(id, size = size, width = null, height = null, dateTaken = null, name = name)
+
+    private fun grantAudio() = shadowOf(ApplicationProvider.getApplicationContext<Application>())
+        .grantPermissions(Manifest.permission.READ_MEDIA_AUDIO)
+
+    @Test
+    fun refreshNeverQueriesAudio() {
+        grantAudio()
+        db.mediaIndex().upsert(listOf(audio(9)))
+
+        indexer().refresh()
+
+        assertEquals(listOf("images", "video"), FakeMediaStore.queried)
+        assertEquals(listOf(audio(9)), db.mediaIndex().all())
+    }
+
+    @Test
+    fun withoutAudioPermissionAudioIsNotQueriedAndPhotosStillIndex() {
+        FakeMediaStore.images = cursor(row(1))
+        val indexer = indexer()
+
+        assertThrows(SecurityException::class.java) { indexer.refreshAudio() }
+        assertEquals(emptyList<String>(), FakeMediaStore.queried)
+
+        assertEquals(0, indexer.refresh())
+        assertEquals(listOf(entry(1)), db.mediaIndex().all())
+    }
+
+    @Test
+    fun refreshAudioReplacesOnlyAudioRows() {
+        grantAudio()
+        // A track named like a screenshot must not become a target of the screenshot rules.
+        FakeMediaStore.audio = cursor(audioRow(2, name = "Screenshot sound.mp3"), audioRow(3, size = 0))
+        db.mediaIndex().upsert(listOf(entry(1), audio(9)))
+
+        val skipped = indexer().refreshAudio()
+
+        assertEquals(1, skipped)
+        assertEquals(listOf("audio"), FakeMediaStore.queried)
+        assertEquals(setOf(entry(1), audio(2)), db.mediaIndex().all().toSet())
+    }
+
+    @Test
+    @Config(sdk = [30])
+    fun beforeAndroid13StorageAccessCoversAudio() {
+        shadowOf(ApplicationProvider.getApplicationContext<Application>())
+            .grantPermissions(Manifest.permission.READ_EXTERNAL_STORAGE)
+        FakeMediaStore.audio = cursor(audioRow(2))
+
+        indexer().refreshAudio()
+
+        assertEquals(listOf(audio(2)), db.mediaIndex().all())
     }
 
     @Test

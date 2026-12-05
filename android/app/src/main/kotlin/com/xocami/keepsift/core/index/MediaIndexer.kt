@@ -31,34 +31,65 @@ private val PROJECTION = arrayOf(
     MediaColumns.IS_FAVORITE,
 )
 
-/** Keeps `media_index` in step with the photos and videos MediaStore shows this app (§5.1). */
+/** Keeps `media_index` in step with the media MediaStore shows this app (§5.1). */
 class MediaIndexer(private val context: Context, private val db: KeepSiftDatabase) {
     /**
-     * Blocking; call off the main thread. Writes nothing if access is missing, the query fails or
-     * [cancel] fires, so a lost permission never empties the index. Returns the number of skipped rows.
+     * Photos and videos. Blocking; call off the main thread. Writes nothing if access is missing, the
+     * query fails or [cancel] fires, so a lost permission never empties the index. Returns the number
+     * of skipped rows.
      */
     fun refresh(cancel: CancellationSignal? = null, onProgress: (done: Int, total: Int) -> Unit = { _, _ -> }): Int {
         // Without access MediaStore returns only this app's own files instead of throwing.
-        if (!hasAccess()) throw SecurityException("no photo and video access")
-        val rows = query(MediaStore.Images.Media.getContentUri(VOLUME), cancel).use { images ->
-            query(MediaStore.Video.Media.getContentUri(VOLUME), cancel).use { videos ->
-                val total = images.count + videos.count
-                var done = 0
-                val onRow = {
-                    cancel?.throwIfCanceled()
-                    onProgress(++done, total)
-                }
-                readEntries(images, MediaKind.IMAGE, onRow) + readEntries(videos, MediaKind.VIDEO, onRow)
+        if (!hasVisualAccess()) throw SecurityException("no photo and video access")
+        return index(
+            listOf(
+                MediaKind.IMAGE to MediaStore.Images.Media.getContentUri(VOLUME),
+                MediaKind.VIDEO to MediaStore.Video.Media.getContentUri(VOLUME),
+            ),
+            cancel,
+            onProgress,
+        )
+    }
+
+    /** Like [refresh], for audio. Call only when the user opens the audio category (§5.1). */
+    fun refreshAudio(cancel: CancellationSignal? = null, onProgress: (done: Int, total: Int) -> Unit = { _, _ -> }): Int {
+        val permission = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            Manifest.permission.READ_MEDIA_AUDIO
+        } else {
+            Manifest.permission.READ_EXTERNAL_STORAGE
+        }
+        if (!granted(permission)) throw SecurityException("no audio access")
+        return index(listOf(MediaKind.AUDIO to MediaStore.Audio.Media.getContentUri(VOLUME)), cancel, onProgress)
+    }
+
+    private fun index(
+        collections: List<Pair<MediaKind, Uri>>,
+        cancel: CancellationSignal?,
+        onProgress: (done: Int, total: Int) -> Unit,
+    ): Int {
+        val cursors = mutableListOf<Cursor>()
+        val rows = try {
+            collections.forEach { (_, uri) -> cursors += query(uri, cancel) }
+            val total = cursors.sumOf { it.count }
+            var done = 0
+            val onRow = {
+                cancel?.throwIfCanceled()
+                onProgress(++done, total)
             }
+            collections.zip(cursors).flatMap { (collection, cursor) -> readEntries(cursor, collection.first, onRow) }
+        } finally {
+            cursors.forEach(Cursor::close)
         }
         cancel?.throwIfCanceled()
         val entries = rows.filterNotNull()
-        writeIndex(db, setOf(MediaKind.IMAGE, MediaKind.VIDEO), entries)
+        writeIndex(db, collections.mapTo(HashSet()) { it.first }, entries)
         return rows.size - entries.size
     }
 
-    private fun hasAccess(): Boolean {
-        fun granted(permission: String) = context.checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED
+    private fun granted(permission: String) =
+        context.checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED
+
+    private fun hasVisualAccess(): Boolean {
         val full = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             granted(Manifest.permission.READ_MEDIA_IMAGES) && granted(Manifest.permission.READ_MEDIA_VIDEO)
         } else {
@@ -119,7 +150,8 @@ internal fun readEntries(cursor: Cursor, kind: MediaKind, onRow: () -> Unit = {}
                     bucket = cursor.getString(bucket),
                     relativePath = relativePath,
                     isFavorite = cursor.getInt(isFavorite) == 1,
-                    isScreenshot = isScreenshot(relativePath, cursor.getString(displayName)),
+                    // Screenshot rules delete matches, so audio must never match.
+                    isScreenshot = kind != MediaKind.AUDIO && isScreenshot(relativePath, cursor.getString(displayName)),
                 ),
             )
         }
