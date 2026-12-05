@@ -31,6 +31,32 @@ void main() {
     expect(find.text('[Šçåñ]'), findsOneWidget);
   });
 
+  // What Android picks for its own resources (SYSTEM_DESIGN §16.1).
+  for (final (tag, device, text) in const [
+    ('zh-HK', Locale('zh', 'HK'), '掃描'),
+    ('zh-MO', Locale('zh', 'MO'), '掃描'),
+    ('zh-CN', Locale('zh', 'CN'), '扫描'),
+    (
+      'zh-Hant-HK',
+      Locale.fromSubtags(
+        languageCode: 'zh',
+        scriptCode: 'Hant',
+        countryCode: 'HK',
+      ),
+      '掃描',
+    ),
+    ('in-ID', Locale('in', 'ID'), 'Pindai'),
+  ]) {
+    testWidgets('$tag shows "$text"', (tester) async {
+      tester.platformDispatcher.localesTestValue = [device];
+      addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+
+      await tester.pumpWidget(const SpaceSenseApp());
+
+      expect(find.text(text), findsOneWidget);
+    });
+  }
+
   test('release builds keep exactly the 20 languages', () {
     final locales = appLocales(pseudo: false);
 

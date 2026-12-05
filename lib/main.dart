@@ -13,6 +13,19 @@ List<Locale> appLocales({bool pseudo = kDebugMode}) => [
     if (pseudo || locale != pseudoLocale) locale,
 ];
 
+// Android reads Hong Kong and Macau Chinese without a script as Traditional;
+// Flutter alone would pick Simplified (SYSTEM_DESIGN §16.1).
+Locale _withScript(Locale locale) =>
+    locale.languageCode == 'zh' &&
+        locale.scriptCode == null &&
+        const {'HK', 'MO'}.contains(locale.countryCode)
+    ? Locale.fromSubtags(
+        languageCode: 'zh',
+        scriptCode: 'Hant',
+        countryCode: locale.countryCode,
+      )
+    : locale;
+
 void main() {
   runApp(const SpaceSenseApp());
 }
@@ -32,6 +45,11 @@ class SpaceSenseApp extends StatelessWidget {
       ],
       locale: kDebugMode && _forcePseudo ? pseudoLocale : null,
       supportedLocales: appLocales(),
+      localeListResolutionCallback: (locales, supported) =>
+          basicLocaleListResolution(
+            locales?.map(_withScript).toList(),
+            supported,
+          ),
       theme: ThemeData(colorSchemeSeed: Colors.indigo),
       darkTheme: ThemeData(
         colorSchemeSeed: Colors.indigo,

@@ -284,7 +284,16 @@ Ghi chú nguồn: danh sách 20 ngôn ngữ do người dùng cung cấp ban đ�
 | 19 | Tiếng Ba Lan | Polski | `pl` | `pl` | `app_pl.arb` | `pl` / `values-pl` | LTR | one, few, many, other |
 | 20 | Tiếng Hà Lan | Nederlands | `nl` | `nl` | `app_nl.arb` | `nl` / `values-nl` | LTR | one, other |
 
-`[HYP]` cần kiểm chứng trên thiết bị: cách Flutter và Android chọn bản dịch cho `zh-Hant-HK`/`zh-Hant` (đề xuất rơi về `zh_Hant_TW`) và cho `zh-CN` (rơi về `zh`); mã `in`/`id` cho tiếng Indonesia ở tài nguyên native.
+Chọn bản dịch (kiểm trên emulator API 37, đặt ngôn ngữ theo từng app bằng `cmd locale set-app-locales`; máy hãng và Android 11–14 chưa thử):
+
+| Locale hệ thống đưa xuống | Flutter | Native `values-*` |
+|---|---|---|
+| `zh-Hant`, `zh-Hant-TW`, `zh-Hant-HK`, `zh-Hant-MO`, `zh-TW` | `zh_Hant_TW` | `values-b+zh+Hant+TW` |
+| `zh-HK`, `zh-MO` (không có script) | `zh_Hant_TW` (nhờ `lib/main.dart`) | `values-b+zh+Hant+TW` |
+| `zh`, `zh-CN`, `zh-Hans-CN` | `zh` | `values-b+zh+Hans` |
+| `id-ID`, `in-ID` (Android đổi thành `id-ID`) | `id` | `values-in` |
+
+Riêng `zh-HK` và `zh-MO`, Flutter mặc định chọn giản thể, lệch với native; `lib/main.dart` thêm script `Hant` trước khi chọn.
 
 ### 16.2 Cơ chế chọn ngôn ngữ
 
