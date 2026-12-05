@@ -72,8 +72,10 @@ Nhãn: `[REA]` đã xác minh bằng REA trên APK tham khảo · `[HYP]` giả 
 ## 5. Thành phần native chi tiết
 
 ### 5.1 MediaIndexer
-- Truy vấn `MediaStore.Images` và `MediaStore.Video` bằng cột: `_ID`, `SIZE`, `WIDTH`, `HEIGHT`, `DATE_TAKEN`, `DATE_MODIFIED`, `MIME_TYPE`, `BUCKET_DISPLAY_NAME`, `RELATIVE_PATH`, `DISPLAY_NAME`, `IS_FAVORITE`. Không đọc `_data`.
-- Làm mới tăng dần: so khoá `(media_id, date_modified, size)` với `media_index`; chỉ xử lý dòng mới/đổi; xoá dòng không còn trong MediaStore.
+- Truy vấn `MediaStore.Images` và `MediaStore.Video` bằng cột: `_ID`, `SIZE`, `WIDTH`, `HEIGHT`, `DATE_TAKEN`, `DATE_MODIFIED`, `BUCKET_DISPLAY_NAME`, `RELATIVE_PATH`, `DISPLAY_NAME`, `IS_FAVORITE`. Không đọc `_data`. `DISPLAY_NAME` chỉ dùng để tính `is_screenshot` (chứa "screenshot" trong `RELATIVE_PATH` hoặc `DISPLAY_NAME`, không phân biệt hoa thường; quy tắc theo hãng mở rộng ở §5.6), không lưu.
+- `[DECISION]` Chỉ volume `VOLUME_EXTERNAL_PRIMARY`, khớp tổng/trống theo `UUID_DEFAULT` ở §5.2; dọn ảnh trên thẻ SD không giải phóng bộ nhớ máy.
+- Làm mới tăng dần: đọc toàn bộ cursor, so cả dòng với `media_index` (không chỉ `(media_id, date_modified, size)`, vì đổi yêu thích hay album có thể giữ nguyên `date_modified`); chỉ ghi dòng mới/đổi; xoá dòng không còn trong MediaStore cùng dòng `hash_cache` của nó. Hash vẫn chỉ tính lại khi `(date_modified, size)` đổi (§6). Mọi thay đổi ghi trong một transaction.
+- Dòng có `SIZE` null hoặc ≤ 0, hoặc `DATE_MODIFIED` null bị bỏ qua và đếm vào `skippedCount`; dòng cũ của nó bị xoá khỏi index. `WIDTH/HEIGHT` null ghi 0. Thiếu quyền, lỗi cả truy vấn hoặc huỷ: không ghi gì và báo lỗi lên người gọi, để index không bị xoá sạch. Quyền được kiểm trước khi truy vấn, vì khi mất quyền MediaStore không ném lỗi mà chỉ trả file của chính app (§5.4). Quyền một phần (Android 14): index chỉ giữ các mục app thấy. Mục trong thùng rác hoặc đang `IS_PENDING` không có trong truy vấn mặc định nên bị coi là đã mất; khôi phục từ thùng rác thì phải tính lại hash.
 - Âm thanh (`READ_MEDIA_AUDIO`) chỉ truy vấn khi người dùng chủ động mở danh mục đó; nếu từ chối vẫn dùng được các phần khác.
 
 ### 5.2 StorageStatsProvider
@@ -200,7 +202,7 @@ Mục tiêu (cần đo, đều là `[HYP]`): quét ban đầu 20.000 ảnh ≤ v
 
 - Quét chạy trong foreground service ngắn khi app ra nền để không bị hệ thống dừng; hủy được; lưu điểm tiếp tục theo lô.
 - `hash_version` để đổi thuật toán mà không sai dữ liệu cũ.
-- Xử lý lỗi: file bị xoá giữa lúc quét, thumbnail lỗi, `SecurityException` khi mất quyền → bỏ qua mục và báo tổng số bỏ qua; không bao giờ coi lỗi là "trùng".
+- Xử lý lỗi: file bị xoá giữa lúc quét, thumbnail lỗi, lỗi ở một mục → bỏ qua mục và báo tổng số bỏ qua; không bao giờ coi lỗi là "trùng". Mất quyền hoặc lỗi cả truy vấn thì dừng lần quét, không xoá chỉ mục (§5.1).
 - Không bao giờ xoá khi chưa có xác nhận hệ thống hoặc quyền `MANAGE_MEDIA` đã cấp.
 
 ## 11. Kiểm thử và hiệu chỉnh (kiểm chứng giả thuyết 2 của báo cáo)
