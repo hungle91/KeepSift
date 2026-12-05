@@ -19,16 +19,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get reasonGroupExact => '바이트 단위까지 동일합니다.';
 
   @override
-  String reasonGroupBurst(int count, String duration) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$duration 안에 찍은 사진 $count장.',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String reasonGroupSimilar(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -63,36 +53,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get reasonKeepEarliest => '남길 사진은 가장 오래된 사본입니다.';
 
   @override
-  String durationSeconds(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count초',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String durationMinutes(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count분',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String durationHours(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count시간',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String sizeBytes(String value) {
     return '$value B';
   }
@@ -115,5 +75,35 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String reasonLine(String group, String keeper) {
     return '$group $keeper';
+  }
+
+  @override
+  String reasonGroupBurstSeconds(int count, int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds초',
+    );
+    return '$_temp0 안에 찍은 사진 $count장.';
+  }
+
+  @override
+  String reasonGroupBurstMinutes(int count, int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes분',
+    );
+    return '$_temp0 안에 찍은 사진 $count장.';
+  }
+
+  @override
+  String reasonGroupBurstHours(int count, int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours시간',
+    );
+    return '$_temp0 안에 찍은 사진 $count장.';
   }
 }

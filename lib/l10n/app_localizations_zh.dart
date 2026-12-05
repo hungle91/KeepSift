@@ -19,16 +19,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get reasonGroupExact => '逐字节完全相同。';
 
   @override
-  String reasonGroupBurst(int count, String duration) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$duration内拍摄的 $count 张照片。',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String reasonGroupSimilar(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -63,36 +53,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get reasonKeepEarliest => '保留的照片是最早的副本。';
 
   @override
-  String durationSeconds(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 秒',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String durationMinutes(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 分钟',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String durationHours(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 小时',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String sizeBytes(String value) {
     return '$value B';
   }
@@ -116,6 +76,36 @@ class AppLocalizationsZh extends AppLocalizations {
   String reasonLine(String group, String keeper) {
     return '$group$keeper';
   }
+
+  @override
+  String reasonGroupBurstSeconds(int count, int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds 秒',
+    );
+    return '$_temp0内拍摄的 $count 张照片。';
+  }
+
+  @override
+  String reasonGroupBurstMinutes(int count, int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes 分钟',
+    );
+    return '$_temp0内拍摄的 $count 张照片。';
+  }
+
+  @override
+  String reasonGroupBurstHours(int count, int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours 小时',
+    );
+    return '$_temp0内拍摄的 $count 张照片。';
+  }
 }
 
 /// The translations for Chinese, as used in Taiwan, using the Han script (`zh_Hant_TW`).
@@ -130,16 +120,6 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get reasonGroupExact => '逐位元組完全相同。';
-
-  @override
-  String reasonGroupBurst(int count, String duration) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$duration內拍攝的 $count 張照片。',
-    );
-    return '$_temp0';
-  }
 
   @override
   String reasonGroupSimilar(int count) {
@@ -176,36 +156,6 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   String get reasonKeepEarliest => '保留的照片是最早的副本。';
 
   @override
-  String durationSeconds(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 秒',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String durationMinutes(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 分鐘',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String durationHours(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 小時',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String sizeBytes(String value) {
     return '$value B';
   }
@@ -228,5 +178,35 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   @override
   String reasonLine(String group, String keeper) {
     return '$group$keeper';
+  }
+
+  @override
+  String reasonGroupBurstSeconds(int count, int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds 秒',
+    );
+    return '$_temp0內拍攝的 $count 張照片。';
+  }
+
+  @override
+  String reasonGroupBurstMinutes(int count, int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes 分鐘',
+    );
+    return '$_temp0內拍攝的 $count 張照片。';
+  }
+
+  @override
+  String reasonGroupBurstHours(int count, int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours 小時',
+    );
+    return '$_temp0內拍攝的 $count 張照片。';
   }
 }

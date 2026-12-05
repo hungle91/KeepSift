@@ -19,16 +19,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get reasonGroupExact => 'เหมือนกันทุกไบต์';
 
   @override
-  String reasonGroupBurst(int count, String duration) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count รูปที่ถ่ายภายใน $duration',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String reasonGroupSimilar(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -63,36 +53,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get reasonKeepEarliest => 'รูปที่เก็บไว้เป็นสำเนาที่เก่าที่สุด';
 
   @override
-  String durationSeconds(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count วินาที',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String durationMinutes(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count นาที',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String durationHours(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count ชั่วโมง',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String sizeBytes(String value) {
     return '$value B';
   }
@@ -115,5 +75,35 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String reasonLine(String group, String keeper) {
     return '$group $keeper';
+  }
+
+  @override
+  String reasonGroupBurstSeconds(int count, int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds วินาที',
+    );
+    return '$count รูปที่ถ่ายภายใน $_temp0';
+  }
+
+  @override
+  String reasonGroupBurstMinutes(int count, int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes นาที',
+    );
+    return '$count รูปที่ถ่ายภายใน $_temp0';
+  }
+
+  @override
+  String reasonGroupBurstHours(int count, int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours ชั่วโมง',
+    );
+    return '$count รูปที่ถ่ายภายใน $_temp0';
   }
 }

@@ -3,7 +3,6 @@
   "appTitle": "KeepSift",
   "scanButton": "Scannen",
   "reasonGroupExact": "Byte für Byte identisch.",
-  "reasonGroupBurst": "{count, plural, one{{count} Foto innerhalb von {duration} aufgenommen.} other{{count} Fotos innerhalb von {duration} aufgenommen.}}",
   "reasonGroupSimilar": "{count, plural, one{{count} ähnliches Foto.} other{{count} ähnliche Fotos.}}",
   "reasonKeepFavorite": "Das behaltene Foto ist ein Favorit.",
   "reasonKeepOriginal": "Das behaltene Foto ist das Original in {bucket}.",
@@ -11,12 +10,12 @@
   "reasonKeepSharpest": "Das behaltene Foto ist am schärfsten, {size}.",
   "reasonKeepLargest": "Das behaltene Foto ist am größten, {size}.",
   "reasonKeepEarliest": "Das behaltene Foto ist die älteste Kopie.",
-  "durationSeconds": "{count, plural, one{{count} Sekunde} other{{count} Sekunden}}",
-  "durationMinutes": "{count, plural, one{{count} Minute} other{{count} Minuten}}",
-  "durationHours": "{count, plural, one{{count} Stunde} other{{count} Stunden}}",
   "sizeBytes": "{value} B",
   "sizeKilobytes": "{value} kB",
   "sizeMegabytes": "{value} MB",
   "sizeGigabytes": "{value} GB",
-  "reasonLine": "{group} {keeper}"
+  "reasonLine": "{group} {keeper}",
+  "reasonGroupBurstSeconds": "{count, plural, one{{count} Foto innerhalb von } other{{count} Fotos innerhalb von }}{seconds, plural, one{{seconds} Sekunde} other{{seconds} Sekunden}} aufgenommen.",
+  "reasonGroupBurstMinutes": "{count, plural, one{{count} Foto innerhalb von } other{{count} Fotos innerhalb von }}{minutes, plural, one{{minutes} Minute} other{{minutes} Minuten}} aufgenommen.",
+  "reasonGroupBurstHours": "{count, plural, one{{count} Foto innerhalb von } other{{count} Fotos innerhalb von }}{hours, plural, one{{hours} Stunde} other{{hours} Stunden}} aufgenommen."
 }

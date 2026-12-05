@@ -19,21 +19,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reasonGroupExact => 'متطابقة بايتًا ببايت.';
 
   @override
-  String reasonGroupBurst(int count, String duration) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count صورة التُقطت خلال $duration.',
-      many: '$count صورة التُقطت خلال $duration.',
-      few: '$count صور التُقطت خلال $duration.',
-      two: 'صورتان التُقطتا خلال $duration.',
-      one: 'صورة واحدة التُقطت خلال $duration.',
-      zero: '$count صورة التُقطت خلال $duration.',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String reasonGroupSimilar(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -73,51 +58,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reasonKeepEarliest => 'الصورة المحتفَظ بها هي أقدم نسخة.';
 
   @override
-  String durationSeconds(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count ثانية',
-      many: '$count ثانية',
-      few: '$count ثوانٍ',
-      two: 'ثانيتين',
-      one: 'ثانية واحدة',
-      zero: '$count ثانية',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String durationMinutes(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count دقيقة',
-      many: '$count دقيقة',
-      few: '$count دقائق',
-      two: 'دقيقتين',
-      one: 'دقيقة واحدة',
-      zero: '$count دقيقة',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String durationHours(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count ساعة',
-      many: '$count ساعة',
-      few: '$count ساعات',
-      two: 'ساعتين',
-      one: 'ساعة واحدة',
-      zero: '$count ساعة',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String sizeBytes(String value) {
     return '$value ب';
   }
@@ -140,5 +80,80 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String reasonLine(String group, String keeper) {
     return '$group $keeper';
+  }
+
+  @override
+  String reasonGroupBurstSeconds(int count, int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count صورة التُقطت خلال ',
+      many: '$count صورة التُقطت خلال ',
+      few: '$count صور التُقطت خلال ',
+      two: 'صورتان التُقطتا خلال ',
+      one: 'صورة واحدة التُقطت خلال ',
+      zero: '$count صورة التُقطت خلال ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds ثانية',
+      many: '$seconds ثانية',
+      few: '$seconds ثوانٍ',
+      two: 'ثانيتين',
+      one: 'ثانية واحدة',
+      zero: '$seconds ثانية',
+    );
+    return '$_temp0$_temp1.';
+  }
+
+  @override
+  String reasonGroupBurstMinutes(int count, int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count صورة التُقطت خلال ',
+      many: '$count صورة التُقطت خلال ',
+      few: '$count صور التُقطت خلال ',
+      two: 'صورتان التُقطتا خلال ',
+      one: 'صورة واحدة التُقطت خلال ',
+      zero: '$count صورة التُقطت خلال ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes دقيقة',
+      many: '$minutes دقيقة',
+      few: '$minutes دقائق',
+      two: 'دقيقتين',
+      one: 'دقيقة واحدة',
+      zero: '$minutes دقيقة',
+    );
+    return '$_temp0$_temp1.';
+  }
+
+  @override
+  String reasonGroupBurstHours(int count, int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count صورة التُقطت خلال ',
+      many: '$count صورة التُقطت خلال ',
+      few: '$count صور التُقطت خلال ',
+      two: 'صورتان التُقطتا خلال ',
+      one: 'صورة واحدة التُقطت خلال ',
+      zero: '$count صورة التُقطت خلال ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours ساعة',
+      many: '$hours ساعة',
+      few: '$hours ساعات',
+      two: 'ساعتين',
+      one: 'ساعة واحدة',
+      zero: '$hours ساعة',
+    );
+    return '$_temp0$_temp1.';
   }
 }

@@ -156,12 +156,6 @@ abstract class AppLocalizations {
   /// **'Identical down to the byte.'**
   String get reasonGroupExact;
 
-  /// First sentence of the reason line (§5.3) on a duplicate group card; the keeper sentence follows. Burst group: {count} photos, {duration} from first to last, e.g. "2 seconds". Wraps on the card. Max 70 characters.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, one{{count} photo taken within {duration}.} other{{count} photos taken within {duration}.}}'**
-  String reasonGroupBurst(int count, String duration);
-
   /// First sentence of the reason line (§5.3) on a duplicate group card; the keeper sentence follows. Similar group of {count} photos. Wraps on the card. Max 70 characters.
   ///
   /// In en, this message translates to:
@@ -204,24 +198,6 @@ abstract class AppLocalizations {
   /// **'The kept photo is the oldest copy.'**
   String get reasonKeepEarliest;
 
-  /// Span of a burst group, put into reasonGroupBurst as {duration}. Write the form that fits after the preposition there (accusative in ru, genitive in pl). Max 20 characters.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, one{{count} second} other{{count} seconds}}'**
-  String durationSeconds(int count);
-
-  /// Span of a burst group, put into reasonGroupBurst as {duration}. Write the form that fits after the preposition there (accusative in ru, genitive in pl). Max 20 characters.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, one{{count} minute} other{{count} minutes}}'**
-  String durationMinutes(int count);
-
-  /// Span of a burst group, put into reasonGroupBurst as {duration}. Write the form that fits after the preposition there (accusative in ru, genitive in pl). Max 20 characters.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, one{{count} hour} other{{count} hours}}'**
-  String durationHours(int count);
-
   /// File size with its unit, base 1000 (§16.4). {value} is already formatted for the locale. Bytes. Max 6 characters besides the number.
   ///
   /// In en, this message translates to:
@@ -251,6 +227,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{group} {keeper}'**
   String reasonLine(String group, String keeper);
+
+  /// First sentence of the reason line (§5.3) on a duplicate group card; the keeper sentence follows. Burst group: {count} photos taken within {seconds} seconds from first to last. Wraps on the card. Max 70 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} photo taken within } other{{count} photos taken within }}{seconds, plural, one{{seconds} second} other{{seconds} seconds}}.'**
+  String reasonGroupBurstSeconds(int count, int seconds);
+
+  /// First sentence of the reason line (§5.3) on a duplicate group card; the keeper sentence follows. Burst group: {count} photos taken within {minutes} minutes from first to last. Wraps on the card. Max 70 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} photo taken within } other{{count} photos taken within }}{minutes, plural, one{{minutes} minute} other{{minutes} minutes}}.'**
+  String reasonGroupBurstMinutes(int count, int minutes);
+
+  /// First sentence of the reason line (§5.3) on a duplicate group card; the keeper sentence follows. Burst group: {count} photos taken within {hours} hours from first to last. Wraps on the card. Max 70 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} photo taken within } other{{count} photos taken within }}{hours, plural, one{{hours} hour} other{{hours} hours}}.'**
+  String reasonGroupBurstHours(int count, int hours);
 }
 
 class _AppLocalizationsDelegate

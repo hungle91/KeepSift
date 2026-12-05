@@ -19,19 +19,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get reasonGroupExact => 'Совпадают побайтно.';
 
   @override
-  String reasonGroupBurst(int count, String duration) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count снимка сделано за $duration.',
-      many: '$count снимков сделано за $duration.',
-      few: '$count снимка сделаны за $duration.',
-      one: '$count снимок сделан за $duration.',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String reasonGroupSimilar(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -70,45 +57,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get reasonKeepEarliest => 'Сохраняемый снимок — самая ранняя копия.';
 
   @override
-  String durationSeconds(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count секунды',
-      many: '$count секунд',
-      few: '$count секунды',
-      one: '$count секунду',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String durationMinutes(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count минуты',
-      many: '$count минут',
-      few: '$count минуты',
-      one: '$count минуту',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String durationHours(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count часа',
-      many: '$count часов',
-      few: '$count часа',
-      one: '$count час',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String sizeBytes(String value) {
     return '$value Б';
   }
@@ -131,5 +79,68 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String reasonLine(String group, String keeper) {
     return '$group $keeper';
+  }
+
+  @override
+  String reasonGroupBurstSeconds(int count, int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count снимка сделано за ',
+      many: '$count снимков сделано за ',
+      few: '$count снимка сделаны за ',
+      one: '$count снимок сделан за ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds секунды',
+      many: '$seconds секунд',
+      few: '$seconds секунды',
+      one: '$seconds секунду',
+    );
+    return '$_temp0$_temp1.';
+  }
+
+  @override
+  String reasonGroupBurstMinutes(int count, int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count снимка сделано за ',
+      many: '$count снимков сделано за ',
+      few: '$count снимка сделаны за ',
+      one: '$count снимок сделан за ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes минуты',
+      many: '$minutes минут',
+      few: '$minutes минуты',
+      one: '$minutes минуту',
+    );
+    return '$_temp0$_temp1.';
+  }
+
+  @override
+  String reasonGroupBurstHours(int count, int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count снимка сделано за ',
+      many: '$count снимков сделано за ',
+      few: '$count снимка сделаны за ',
+      one: '$count снимок сделан за ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours часа',
+      many: '$hours часов',
+      few: '$hours часа',
+      one: '$hours час',
+    );
+    return '$_temp0$_temp1.';
   }
 }

@@ -3,7 +3,6 @@
   "appTitle": "KeepSift",
   "scanButton": "Quét",
   "reasonGroupExact": "Giống nhau từng byte.",
-  "reasonGroupBurst": "{count, plural, other{{count} ảnh chụp trong {duration}.}}",
   "reasonGroupSimilar": "{count, plural, other{{count} ảnh tương tự.}}",
   "reasonKeepFavorite": "Ảnh được giữ là ảnh yêu thích.",
   "reasonKeepOriginal": "Giữ bản gốc trong {bucket}.",
@@ -11,12 +10,12 @@
   "reasonKeepSharpest": "Ảnh được giữ nét nhất, {size}.",
   "reasonKeepLargest": "Ảnh được giữ có dung lượng lớn nhất, {size}.",
   "reasonKeepEarliest": "Ảnh được giữ là bản sớm nhất.",
-  "durationSeconds": "{count, plural, other{{count} giây}}",
-  "durationMinutes": "{count, plural, other{{count} phút}}",
-  "durationHours": "{count, plural, other{{count} giờ}}",
   "sizeBytes": "{value} B",
   "sizeKilobytes": "{value} kB",
   "sizeMegabytes": "{value} MB",
   "sizeGigabytes": "{value} GB",
-  "reasonLine": "{group} {keeper}"
+  "reasonLine": "{group} {keeper}",
+  "reasonGroupBurstSeconds": "{count} ảnh chụp trong {seconds, plural, other{{seconds} giây}}.",
+  "reasonGroupBurstMinutes": "{count} ảnh chụp trong {minutes, plural, other{{minutes} phút}}.",
+  "reasonGroupBurstHours": "{count} ảnh chụp trong {hours, plural, other{{hours} giờ}}."
 }

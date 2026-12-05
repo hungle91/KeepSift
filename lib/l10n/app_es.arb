@@ -3,7 +3,6 @@
   "appTitle": "KeepSift",
   "scanButton": "Analizar",
   "reasonGroupExact": "Idénticas byte a byte.",
-  "reasonGroupBurst": "{count, plural, one{{count} foto tomada en {duration}.} many{{count} de fotos tomadas en {duration}.} other{{count} fotos tomadas en {duration}.}}",
   "reasonGroupSimilar": "{count, plural, one{{count} foto similar.} many{{count} de fotos similares.} other{{count} fotos similares.}}",
   "reasonKeepFavorite": "La foto que se conserva es una favorita.",
   "reasonKeepOriginal": "La foto que se conserva es el original en {bucket}.",
@@ -11,12 +10,12 @@
   "reasonKeepSharpest": "La foto que se conserva es la más nítida, {size}.",
   "reasonKeepLargest": "La foto que se conserva es la más grande, {size}.",
   "reasonKeepEarliest": "La foto que se conserva es la copia más antigua.",
-  "durationSeconds": "{count, plural, one{{count} segundo} many{{count} de segundos} other{{count} segundos}}",
-  "durationMinutes": "{count, plural, one{{count} minuto} many{{count} de minutos} other{{count} minutos}}",
-  "durationHours": "{count, plural, one{{count} hora} many{{count} de horas} other{{count} horas}}",
   "sizeBytes": "{value} B",
   "sizeKilobytes": "{value} kB",
   "sizeMegabytes": "{value} MB",
   "sizeGigabytes": "{value} GB",
-  "reasonLine": "{group} {keeper}"
+  "reasonLine": "{group} {keeper}",
+  "reasonGroupBurstSeconds": "{count, plural, one{{count} foto tomada en } many{{count} de fotos tomadas en } other{{count} fotos tomadas en }}{seconds, plural, one{{seconds} segundo} many{{seconds} de segundos} other{{seconds} segundos}}.",
+  "reasonGroupBurstMinutes": "{count, plural, one{{count} foto tomada en } many{{count} de fotos tomadas en } other{{count} fotos tomadas en }}{minutes, plural, one{{minutes} minuto} many{{minutes} de minutos} other{{minutes} minutos}}.",
+  "reasonGroupBurstHours": "{count, plural, one{{count} foto tomada en } many{{count} de fotos tomadas en } other{{count} fotos tomadas en }}{hours, plural, one{{hours} hora} many{{hours} de horas} other{{hours} horas}}."
 }

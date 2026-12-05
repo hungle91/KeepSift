@@ -3,7 +3,6 @@
   "appTitle": "KeepSift",
   "scanButton": "Сканировать",
   "reasonGroupExact": "Совпадают побайтно.",
-  "reasonGroupBurst": "{count, plural, one{{count} снимок сделан за {duration}.} few{{count} снимка сделаны за {duration}.} many{{count} снимков сделано за {duration}.} other{{count} снимка сделано за {duration}.}}",
   "reasonGroupSimilar": "{count, plural, one{{count} похожий снимок.} few{{count} похожих снимка.} many{{count} похожих снимков.} other{{count} похожего снимка.}}",
   "reasonKeepFavorite": "Сохраняемый снимок в избранном.",
   "reasonKeepOriginal": "Сохраняемый снимок — оригинал в папке {bucket}.",
@@ -11,12 +10,12 @@
   "reasonKeepSharpest": "Сохраняемый снимок самый чёткий, {size}.",
   "reasonKeepLargest": "Сохраняемый снимок самый большой, {size}.",
   "reasonKeepEarliest": "Сохраняемый снимок — самая ранняя копия.",
-  "durationSeconds": "{count, plural, one{{count} секунду} few{{count} секунды} many{{count} секунд} other{{count} секунды}}",
-  "durationMinutes": "{count, plural, one{{count} минуту} few{{count} минуты} many{{count} минут} other{{count} минуты}}",
-  "durationHours": "{count, plural, one{{count} час} few{{count} часа} many{{count} часов} other{{count} часа}}",
   "sizeBytes": "{value} Б",
   "sizeKilobytes": "{value} кБ",
   "sizeMegabytes": "{value} МБ",
   "sizeGigabytes": "{value} ГБ",
-  "reasonLine": "{group} {keeper}"
+  "reasonLine": "{group} {keeper}",
+  "reasonGroupBurstSeconds": "{count, plural, one{{count} снимок сделан за } few{{count} снимка сделаны за } many{{count} снимков сделано за } other{{count} снимка сделано за }}{seconds, plural, one{{seconds} секунду} few{{seconds} секунды} many{{seconds} секунд} other{{seconds} секунды}}.",
+  "reasonGroupBurstMinutes": "{count, plural, one{{count} снимок сделан за } few{{count} снимка сделаны за } many{{count} снимков сделано за } other{{count} снимка сделано за }}{minutes, plural, one{{minutes} минуту} few{{minutes} минуты} many{{minutes} минут} other{{minutes} минуты}}.",
+  "reasonGroupBurstHours": "{count, plural, one{{count} снимок сделан за } few{{count} снимка сделаны за } many{{count} снимков сделано за } other{{count} снимка сделано за }}{hours, plural, one{{hours} час} few{{hours} часа} many{{hours} часов} other{{hours} часа}}."
 }

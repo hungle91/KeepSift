@@ -3,7 +3,6 @@
   "appTitle": "[ĶééþŠîƒţ~]",
   "scanButton": "[Šçåñ]",
   "reasonGroupExact": "[Îðéñţîçåļ ðöŵñ ţö ţĥé ƀýţé.~~~~~~~~]",
-  "reasonGroupBurst": "[{count, plural, one{{count} þĥöţö ţåķéñ ŵîţĥîñ {duration}.} other{{count} þĥöţöš ţåķéñ ŵîţĥîñ {duration}.}}~~~~~~]",
   "reasonGroupSimilar": "[{count, plural, one{{count} šîɱîļåŕ þĥöţö.} other{{count} šîɱîļåŕ þĥöţöš.}}~~~~]",
   "reasonKeepFavorite": "[Ţĥé ķéþţ þĥöţö îš å ƒåṽöŕîţé.~~~~~~~~~]",
   "reasonKeepOriginal": "[Ţĥé ķéþţ þĥöţö îš ţĥé öŕîĝîñåļ îñ {bucket}.~~~~~~~~~~~]",
@@ -11,12 +10,12 @@
   "reasonKeepSharpest": "[Ţĥé ķéþţ þĥöţö îš ţĥé šĥåŕþéšţ, {size}.~~~~~~~~~~]",
   "reasonKeepLargest": "[Ţĥé ķéþţ þĥöţö îš ţĥé ļåŕĝéšţ, {size}.~~~~~~~~~~]",
   "reasonKeepEarliest": "[Ţĥé ķéþţ þĥöţö îš ţĥé öļðéšţ çöþý.~~~~~~~~~~]",
-  "durationSeconds": "[{count, plural, one{{count} šéçöñð} other{{count} šéçöñðš}}~]",
-  "durationMinutes": "[{count, plural, one{{count} ɱîñûţé} other{{count} ɱîñûţéš}}~]",
-  "durationHours": "[{count, plural, one{{count} ĥöûŕ} other{{count} ĥöûŕš}}~]",
   "sizeBytes": "[{value} Ɓ]",
   "sizeKilobytes": "[{value} ķƁ]",
   "sizeMegabytes": "[{value} ṀƁ]",
   "sizeGigabytes": "[{value} ĜƁ]",
-  "reasonLine": "[{group} {keeper}]"
+  "reasonLine": "[{group} {keeper}]",
+  "reasonGroupBurstSeconds": "[{count, plural, one{{count} þĥöţö ţåķéñ ŵîţĥîñ } other{{count} þĥöţöš ţåķéñ ŵîţĥîñ }}{seconds, plural, one{{seconds} šéçöñð} other{{seconds} šéçöñðš}}.~~~~~~~~~]",
+  "reasonGroupBurstMinutes": "[{count, plural, one{{count} þĥöţö ţåķéñ ŵîţĥîñ } other{{count} þĥöţöš ţåķéñ ŵîţĥîñ }}{minutes, plural, one{{minutes} ɱîñûţé} other{{minutes} ɱîñûţéš}}.~~~~~~~~~]",
+  "reasonGroupBurstHours": "[{count, plural, one{{count} þĥöţö ţåķéñ ŵîţĥîñ } other{{count} þĥöţöš ţåķéñ ŵîţĥîñ }}{hours, plural, one{{hours} ĥöûŕ} other{{hours} ĥöûŕš}}.~~~~~~~~]"
 }

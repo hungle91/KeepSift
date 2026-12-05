@@ -3,7 +3,6 @@
   "appTitle": "KeepSift",
   "scanButton": "स्कैन करें",
   "reasonGroupExact": "बाइट-दर-बाइट एक जैसी।",
-  "reasonGroupBurst": "{count, plural, one{{count} फ़ोटो {duration} में ली गई।} other{{count} फ़ोटो {duration} में ली गईं।}}",
   "reasonGroupSimilar": "{count, plural, one{{count} मिलती-जुलती फ़ोटो।} other{{count} मिलती-जुलती फ़ोटो।}}",
   "reasonKeepFavorite": "रखी गई फ़ोटो पसंदीदा है।",
   "reasonKeepOriginal": "रखी गई फ़ोटो {bucket} में मौजूद मूल फ़ोटो है।",
@@ -11,12 +10,12 @@
   "reasonKeepSharpest": "रखी गई फ़ोटो सबसे साफ़ है, {size}।",
   "reasonKeepLargest": "रखी गई फ़ोटो सबसे बड़ी है, {size}।",
   "reasonKeepEarliest": "रखी गई फ़ोटो सबसे पुरानी कॉपी है।",
-  "durationSeconds": "{count, plural, one{{count} सेकंड} other{{count} सेकंड}}",
-  "durationMinutes": "{count, plural, one{{count} मिनट} other{{count} मिनट}}",
-  "durationHours": "{count, plural, one{{count} घंटे} other{{count} घंटे}}",
   "sizeBytes": "{value} B",
   "sizeKilobytes": "{value} kB",
   "sizeMegabytes": "{value} MB",
   "sizeGigabytes": "{value} GB",
-  "reasonLine": "{group} {keeper}"
+  "reasonLine": "{group} {keeper}",
+  "reasonGroupBurstSeconds": "{count} फ़ोटो {seconds, plural, one{{seconds} सेकंड} other{{seconds} सेकंड}}{count, plural, one{ में ली गई।} other{ में ली गईं।}}",
+  "reasonGroupBurstMinutes": "{count} फ़ोटो {minutes, plural, one{{minutes} मिनट} other{{minutes} मिनट}}{count, plural, one{ में ली गई।} other{ में ली गईं।}}",
+  "reasonGroupBurstHours": "{count} फ़ोटो {hours, plural, one{{hours} घंटे} other{{hours} घंटे}}{count, plural, one{ में ली गई।} other{ में ली गईं।}}"
 }

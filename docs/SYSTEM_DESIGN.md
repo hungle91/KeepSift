@@ -111,7 +111,7 @@ Hai chế độ quét (`ScanMode`) đều chạy tầng 1; chúng chỉ khác c�
 6. Bước 2 chạy song song bằng pool nhỏ (số lõi − 1). Chỉ luồng gọi ghi DB, theo lô 200 dòng mỗi transaction, và gọi `onProgress`. Huỷ được: signal được truyền vào `loadThumbnail`, các dòng đã xong được ghi, mỗi dòng có đủ ba giá trị hoặc không có.
 
 **GroupBuilder + Recommender (tất định, không AI)**
-`recommend(type, members)` (`core/duplicate/Recommender.kt`) là hàm thuần, không đọc DB. Mỗi thành viên là dòng `media_index` kèm `sharpness` (null nếu tầng 2 chưa tính, như các bản không phải đại diện của nhóm trùng 100%). Hàm trả `keepId`, `reasonCode` và `reasonParams`. Cùng đầu vào, theo bất kỳ thứ tự nào, cho cùng kết quả.
+`recommend(type, members)` (`core/duplicate/Recommender.kt`) là hàm thuần, không đọc DB. Mỗi thành viên là dòng `media_index` kèm `sharpness` (null nếu tầng 2 chưa tính, như các bản không phải đại diện của nhóm trùng 100%). Hàm trả `keepId`, `reason` (enum `ReasonCode`, chuỗi `code` của nó là giá trị lưu vào `dup_group.reason_code` và gửi qua bridge) và `reasonParams`. Cùng đầu vào, theo bất kỳ thứ tự nào, cho cùng kết quả.
 
 - **Chọn ảnh giữ theo thứ bậc, không cộng điểm** `[DECISION]`: điểm cộng có trọng số không giải thích trung thực được (ảnh thắng nhờ dung lượng nhưng lý do lại nói "nét nhất"). Các bước xét lần lượt, mỗi bước giữ lại các ảnh tốt nhất ở bước đó cho bước sau:
   1. Ảnh yêu thích (`is_favorite`).
@@ -134,7 +134,7 @@ Hai chế độ quét (`ScanMode`) đều chạy tầng 1; chúng chỉ khác c�
 | `largest` | 5 | | `reasonKeepLargest{size}` |
 | `earliest` | 6, hoặc không bước nào loại được ảnh | | `reasonKeepEarliest` |
 
-**Lý do** gồm hai câu độc lập, ghép bằng `reasonLine{group, keeper}` (tiếng Nhật, Trung không có dấu cách giữa hai câu). Câu về nhóm: `reasonGroupExact`, `reasonGroupBurst{count, duration}`, `reasonGroupSimilar{count}`. Câu về ảnh giữ theo bảng trên. `reasonText` (`lib/logic/reason_text.dart`) dựng câu; mã lạ thì chỉ có câu về nhóm. `duration` là `seconds` đổi ra giây (< 60), phút (< 3600) hoặc giờ, làm tròn lên, qua `durationSeconds/Minutes/Hours{count}`. `size` định dạng bằng `formatSize` (§16.4). Ví dụ: "3 ảnh chụp trong 2 giây. Ảnh được giữ nét nhất, 4,1 MB."
+**Lý do** gồm hai câu độc lập, ghép bằng `reasonLine{group, keeper}` (tiếng Nhật, Trung không có dấu cách giữa hai câu). Câu về nhóm: `reasonGroupExact`, `reasonGroupSimilar{count}`, và với nhóm chụp liên tiếp một trong `reasonGroupBurstSeconds{count, seconds}`, `reasonGroupBurstMinutes{count, minutes}`, `reasonGroupBurstHours{count, hours}`: `seconds` dưới 60 giữ nguyên, dưới 3600 đổi ra phút, còn lại ra giờ, làm tròn lên. Mỗi đơn vị là một câu trọn vẹn có hai `plural`, để người dịch chia cả câu (số đếm ảnh và thời gian) thay vì ghép một cụm thời gian dịch riêng. Câu về ảnh giữ theo bảng trên. `reasonText` (`lib/logic/reason_text.dart`) dựng câu: mã lạ, hoặc thiếu hay sai tham số của câu ảnh giữ (`bucket`, `size`), thì chỉ có câu về nhóm; thiếu `count` (hay `seconds` với nhóm chụp liên tiếp) thì trả null, không hiện dòng lý do. `size` định dạng bằng `formatSize` (§16.4). Ví dụ: "3 ảnh chụp trong 2 giây. Ảnh được giữ nét nhất, 4,1 MB."
 
 ### 5.4 ActionExecutor
 - **Chuyển thùng rác**: `MediaStore.createTrashRequest(resolver, uris, true)` → `PendingIntent` do Flutter/Activity chạy; hệ thống hiện hộp thoại xác nhận một lần cho cả lô.

@@ -40,7 +40,7 @@ class RecommenderTest {
     fun `a favorite is kept over a sharper, bigger photo`() {
         val r = keep(GroupType.SIMILAR, member(1, width = 8000, sharpness = 500.0, size = 9000), member(2, favorite = true, size = 1234))
 
-        assertEquals(Recommendation(2, "favorite", mapOf("count" to "2", "size" to "1234")), r)
+        assertEquals(Recommendation(2, ReasonCode.FAVORITE, mapOf("count" to "2", "size" to "1234")), r)
     }
 
     @Test
@@ -50,7 +50,7 @@ class RecommenderTest {
         val r = keep(GroupType.SIMILAR, copy, member(2, bucket = "Camera"))
 
         assertEquals(2L, r.keepId)
-        assertEquals("original", r.reasonCode)
+        assertEquals(ReasonCode.ORIGINAL, r.reason)
         assertEquals("Camera", r.reasonParams["bucket"])
         assertEquals("DCIM", keep(GroupType.SIMILAR, copy, member(2, bucket = null)).reasonParams["bucket"])
     }
@@ -59,11 +59,11 @@ class RecommenderTest {
     fun `resolution decides only when the best is at least 10 percent above the runner-up`() {
         val clear = keep(GroupType.SIMILAR, member(1, width = 1100, height = 1000, sharpness = 1.0), member(2, width = 1000, height = 1000, sharpness = 500.0))
         assertEquals(1L, clear.keepId)
-        assertEquals("highest_resolution", clear.reasonCode)
+        assertEquals(ReasonCode.HIGHEST_RESOLUTION, clear.reason)
 
         val close = keep(GroupType.SIMILAR, member(1, width = 1099, height = 1000, sharpness = 1.0), member(2, width = 1000, height = 1000, sharpness = 500.0))
         assertEquals(2L, close.keepId)
-        assertEquals("sharpest", close.reasonCode)
+        assertEquals(ReasonCode.SHARPEST, close.reason)
     }
 
     @Test
@@ -71,16 +71,16 @@ class RecommenderTest {
         val r = keep(GroupType.SIMILAR, member(1, width = 1000), member(2, width = 1000, sharpness = 300.0), member(3, width = 800, sharpness = 900.0))
 
         assertEquals(2L, r.keepId)
-        assertEquals("highest_resolution", r.reasonCode)
+        assertEquals(ReasonCode.HIGHEST_RESOLUTION, r.reason)
     }
 
     @Test
     fun `sharpness decides only above the 10 percent margin, otherwise the largest file is kept`() {
-        assertEquals("sharpest", keep(GroupType.SIMILAR, member(1, sharpness = 110.0), member(2, sharpness = 100.0)).reasonCode)
+        assertEquals(ReasonCode.SHARPEST, keep(GroupType.SIMILAR, member(1, sharpness = 110.0), member(2, sharpness = 100.0)).reason)
 
         val close = keep(GroupType.SIMILAR, member(1, sharpness = 109.0), member(2, sharpness = 100.0, size = 2000))
         assertEquals(2L, close.keepId)
-        assertEquals("largest", close.reasonCode)
+        assertEquals(ReasonCode.LARGEST, close.reason)
     }
 
     @Test
@@ -88,7 +88,7 @@ class RecommenderTest {
         val r = keep(GroupType.SIMILAR, member(1, sharpness = 900.0), member(2, sharpness = null, size = 2000))
 
         assertEquals(2L, r.keepId)
-        assertEquals("largest", r.reasonCode)
+        assertEquals(ReasonCode.LARGEST, r.reason)
     }
 
     @Test
@@ -100,8 +100,8 @@ class RecommenderTest {
     fun `an exact group looks only at favorite, original and earliest`() {
         val r = keep(GroupType.EXACT, member(1, dateTaken = 5, width = 8000, size = 9000, sharpness = null), member(2, dateTaken = 1, sharpness = null))
 
-        assertEquals(Recommendation(2, "earliest", mapOf("count" to "2", "size" to "1000")), r)
-        assertEquals("original", keep(GroupType.EXACT, member(1, path = "Pictures/"), member(2)).reasonCode)
+        assertEquals(Recommendation(2, ReasonCode.EARLIEST, mapOf("count" to "2", "size" to "1000")), r)
+        assertEquals(ReasonCode.ORIGINAL, keep(GroupType.EXACT, member(1, path = "Pictures/"), member(2)).reason)
     }
 
     @Test
@@ -126,12 +126,12 @@ class RecommenderTest {
         val expected = recommend(GroupType.BURST, members)
 
         for (seed in 1..20) assertEquals(expected, recommend(GroupType.BURST, members.shuffled(java.util.Random(seed.toLong()))))
-        assertEquals(Recommendation(2, "highest_resolution", mapOf("count" to "4", "size" to "3000", "seconds" to "1")), expected)
+        assertEquals(Recommendation(2, ReasonCode.HIGHEST_RESOLUTION, mapOf("count" to "4", "size" to "3000", "seconds" to "1")), expected)
     }
 
     @Test
     fun `when nothing differs the earliest taken is kept, undated after dated, then the smallest id`() {
-        assertEquals("earliest", keep(GroupType.SIMILAR, member(1, dateTaken = 50), member(2, dateTaken = 10)).reasonCode)
+        assertEquals(ReasonCode.EARLIEST, keep(GroupType.SIMILAR, member(1, dateTaken = 50), member(2, dateTaken = 10)).reason)
         assertEquals(2L, keep(GroupType.SIMILAR, member(1, dateTaken = 50), member(2, dateTaken = 10)).keepId)
         assertEquals(2L, keep(GroupType.SIMILAR, member(1, dateTaken = null), member(2, dateTaken = 90)).keepId)
         assertEquals(3L, keep(GroupType.SIMILAR, member(5), member(3), member(4)).keepId)

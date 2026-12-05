@@ -3,7 +3,6 @@
   "appTitle": "KeepSift",
   "scanButton": "Scannen",
   "reasonGroupExact": "Byte voor byte identiek.",
-  "reasonGroupBurst": "{count, plural, one{{count} foto genomen binnen {duration}.} other{{count} foto's genomen binnen {duration}.}}",
   "reasonGroupSimilar": "{count, plural, one{{count} vergelijkbare foto.} other{{count} vergelijkbare foto's.}}",
   "reasonKeepFavorite": "De bewaarde foto is een favoriet.",
   "reasonKeepOriginal": "De bewaarde foto is het origineel in {bucket}.",
@@ -11,12 +10,12 @@
   "reasonKeepSharpest": "De bewaarde foto is het scherpst, {size}.",
   "reasonKeepLargest": "De bewaarde foto is het grootst, {size}.",
   "reasonKeepEarliest": "De bewaarde foto is de oudste kopie.",
-  "durationSeconds": "{count, plural, one{{count} seconde} other{{count} seconden}}",
-  "durationMinutes": "{count, plural, one{{count} minuut} other{{count} minuten}}",
-  "durationHours": "{count, plural, one{{count} uur} other{{count} uur}}",
   "sizeBytes": "{value} B",
   "sizeKilobytes": "{value} kB",
   "sizeMegabytes": "{value} MB",
   "sizeGigabytes": "{value} GB",
-  "reasonLine": "{group} {keeper}"
+  "reasonLine": "{group} {keeper}",
+  "reasonGroupBurstSeconds": "{count, plural, one{{count} foto genomen binnen } other{{count} foto's genomen binnen }}{seconds, plural, one{{seconds} seconde} other{{seconds} seconden}}.",
+  "reasonGroupBurstMinutes": "{count, plural, one{{count} foto genomen binnen } other{{count} foto's genomen binnen }}{minutes, plural, one{{minutes} minuut} other{{minutes} minuten}}.",
+  "reasonGroupBurstHours": "{count, plural, one{{count} foto genomen binnen } other{{count} foto's genomen binnen }}{hours, plural, one{{hours} uur} other{{hours} uur}}."
 }

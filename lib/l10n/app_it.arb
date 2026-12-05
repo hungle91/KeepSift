@@ -3,7 +3,6 @@
   "appTitle": "KeepSift",
   "scanButton": "Scansiona",
   "reasonGroupExact": "Identiche byte per byte.",
-  "reasonGroupBurst": "{count, plural, one{{count} foto scattata in {duration}.} many{{count} di foto scattate in {duration}.} other{{count} foto scattate in {duration}.}}",
   "reasonGroupSimilar": "{count, plural, one{{count} foto simile.} many{{count} di foto simili.} other{{count} foto simili.}}",
   "reasonKeepFavorite": "La foto mantenuta è tra i preferiti.",
   "reasonKeepOriginal": "La foto mantenuta è l'originale in {bucket}.",
@@ -11,12 +10,12 @@
   "reasonKeepSharpest": "La foto mantenuta è la più nitida, {size}.",
   "reasonKeepLargest": "La foto mantenuta è la più grande, {size}.",
   "reasonKeepEarliest": "La foto mantenuta è la copia più vecchia.",
-  "durationSeconds": "{count, plural, one{{count} secondo} many{{count} di secondi} other{{count} secondi}}",
-  "durationMinutes": "{count, plural, one{{count} minuto} many{{count} di minuti} other{{count} minuti}}",
-  "durationHours": "{count, plural, one{{count} ora} many{{count} di ore} other{{count} ore}}",
   "sizeBytes": "{value} B",
   "sizeKilobytes": "{value} kB",
   "sizeMegabytes": "{value} MB",
   "sizeGigabytes": "{value} GB",
-  "reasonLine": "{group} {keeper}"
+  "reasonLine": "{group} {keeper}",
+  "reasonGroupBurstSeconds": "{count, plural, one{{count} foto scattata in } many{{count} di foto scattate in } other{{count} foto scattate in }}{seconds, plural, one{{seconds} secondo} many{{seconds} di secondi} other{{seconds} secondi}}.",
+  "reasonGroupBurstMinutes": "{count, plural, one{{count} foto scattata in } many{{count} di foto scattate in } other{{count} foto scattate in }}{minutes, plural, one{{minutes} minuto} many{{minutes} di minuti} other{{minutes} minuti}}.",
+  "reasonGroupBurstHours": "{count, plural, one{{count} foto scattata in } many{{count} di foto scattate in } other{{count} foto scattate in }}{hours, plural, one{{hours} ora} many{{hours} di ore} other{{hours} ore}}."
 }

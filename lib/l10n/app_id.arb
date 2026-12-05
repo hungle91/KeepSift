@@ -3,7 +3,6 @@
   "appTitle": "KeepSift",
   "scanButton": "Pindai",
   "reasonGroupExact": "Identik hingga ke tiap byte.",
-  "reasonGroupBurst": "{count, plural, other{{count} foto diambil dalam {duration}.}}",
   "reasonGroupSimilar": "{count, plural, other{{count} foto serupa.}}",
   "reasonKeepFavorite": "Foto yang disimpan adalah favorit.",
   "reasonKeepOriginal": "Foto yang disimpan adalah foto asli di {bucket}.",
@@ -11,12 +10,12 @@
   "reasonKeepSharpest": "Foto yang disimpan paling tajam, {size}.",
   "reasonKeepLargest": "Foto yang disimpan paling besar, {size}.",
   "reasonKeepEarliest": "Foto yang disimpan adalah salinan paling lama.",
-  "durationSeconds": "{count, plural, other{{count} detik}}",
-  "durationMinutes": "{count, plural, other{{count} menit}}",
-  "durationHours": "{count, plural, other{{count} jam}}",
   "sizeBytes": "{value} B",
   "sizeKilobytes": "{value} kB",
   "sizeMegabytes": "{value} MB",
   "sizeGigabytes": "{value} GB",
-  "reasonLine": "{group} {keeper}"
+  "reasonLine": "{group} {keeper}",
+  "reasonGroupBurstSeconds": "{count} foto diambil dalam {seconds, plural, other{{seconds} detik}}.",
+  "reasonGroupBurstMinutes": "{count} foto diambil dalam {minutes, plural, other{{minutes} menit}}.",
+  "reasonGroupBurstHours": "{count} foto diambil dalam {hours, plural, other{{hours} jam}}."
 }

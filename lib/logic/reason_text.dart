@@ -3,30 +3,56 @@ import 'format_size.dart';
 
 enum ReasonGroup { exact, burst, similar }
 
+/// The reason codes of SYSTEM_DESIGN §5.3; [code] is the string native sends.
+enum ReasonCode {
+  favorite('favorite'),
+  original('original'),
+  highestResolution('highest_resolution'),
+  sharpest('sharpest'),
+  largest('largest'),
+  earliest('earliest');
+
+  const ReasonCode(this.code);
+
+  final String code;
+
+  static ReasonCode? parse(String code) =>
+      values.where((c) => c.code == code).firstOrNull;
+}
+
 /// The reason line for a group (SYSTEM_DESIGN §5.3) from the native reason code and its params.
-String reasonText(
+/// Null when the group sentence cannot be built; the keeper sentence is dropped when its params
+/// are missing, so a code or param from a newer or broken scan never breaks the screen.
+String? reasonText(
   AppLocalizations l10n,
   ReasonGroup group,
   String code,
   Map<String, String> params,
 ) {
-  final count = int.parse(params['count']!);
+  int? number(String key) => int.tryParse(params[key] ?? '');
+  final count = number('count');
+  final seconds = number('seconds');
+  if (count == null || (group == ReasonGroup.burst && seconds == null)) {
+    return null;
+  }
   final groupSentence = switch (group) {
     ReasonGroup.exact => l10n.reasonGroupExact,
-    ReasonGroup.burst => l10n.reasonGroupBurst(
-      count,
-      _duration(l10n, int.parse(params['seconds']!)),
-    ),
+    ReasonGroup.burst => _burst(l10n, count, seconds!),
     ReasonGroup.similar => l10n.reasonGroupSimilar(count),
   };
-  String size() => formatSize(l10n, int.parse(params['size']!));
-  final keeper = switch (code) {
-    'favorite' => l10n.reasonKeepFavorite,
-    'original' => l10n.reasonKeepOriginal(params['bucket']!),
-    'highest_resolution' => l10n.reasonKeepHighestResolution,
-    'sharpest' => l10n.reasonKeepSharpest(size()),
-    'largest' => l10n.reasonKeepLargest(size()),
-    'earliest' => l10n.reasonKeepEarliest,
+  final size = number('size');
+  final bucket = params['bucket'];
+  final keeper = switch (ReasonCode.parse(code)) {
+    ReasonCode.favorite => l10n.reasonKeepFavorite,
+    ReasonCode.original when bucket != null => l10n.reasonKeepOriginal(bucket),
+    ReasonCode.highestResolution => l10n.reasonKeepHighestResolution,
+    ReasonCode.sharpest when size != null => l10n.reasonKeepSharpest(
+      formatSize(l10n, size),
+    ),
+    ReasonCode.largest when size != null => l10n.reasonKeepLargest(
+      formatSize(l10n, size),
+    ),
+    ReasonCode.earliest => l10n.reasonKeepEarliest,
     _ => null,
   };
   return keeper == null
@@ -34,8 +60,10 @@ String reasonText(
       : l10n.reasonLine(groupSentence, keeper);
 }
 
-String _duration(AppLocalizations l10n, int seconds) {
-  if (seconds < 60) return l10n.durationSeconds(seconds);
-  if (seconds < 3600) return l10n.durationMinutes((seconds / 60).ceil());
-  return l10n.durationHours((seconds / 3600).ceil());
+String _burst(AppLocalizations l10n, int count, int seconds) {
+  if (seconds < 60) return l10n.reasonGroupBurstSeconds(count, seconds);
+  if (seconds < 3600) {
+    return l10n.reasonGroupBurstMinutes(count, (seconds / 60).ceil());
+  }
+  return l10n.reasonGroupBurstHours(count, (seconds / 3600).ceil());
 }

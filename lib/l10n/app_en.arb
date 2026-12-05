@@ -13,18 +13,6 @@
   "@reasonGroupExact": {
     "description": "First sentence of the reason line (§5.3) on a duplicate group card; the keeper sentence follows. Exact group: every photo is the same file. Wraps on the card. Max 70 characters."
   },
-  "reasonGroupBurst": "{count, plural, one{{count} photo taken within {duration}.} other{{count} photos taken within {duration}.}}",
-  "@reasonGroupBurst": {
-    "description": "First sentence of the reason line (§5.3) on a duplicate group card; the keeper sentence follows. Burst group: {count} photos, {duration} from first to last, e.g. \"2 seconds\". Wraps on the card. Max 70 characters.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "duration": {
-        "type": "String"
-      }
-    }
-  },
   "reasonGroupSimilar": "{count, plural, one{{count} similar photo.} other{{count} similar photos.}}",
   "@reasonGroupSimilar": {
     "description": "First sentence of the reason line (§5.3) on a duplicate group card; the keeper sentence follows. Similar group of {count} photos. Wraps on the card. Max 70 characters.",
@@ -73,33 +61,6 @@
   "@reasonKeepEarliest": {
     "description": "Second sentence of the reason line (§5.3): why this photo is the keeper. Follows the group sentence. Nothing else sets the photos apart; the keeper was taken or added first. Wraps on the card. Max 70 characters."
   },
-  "durationSeconds": "{count, plural, one{{count} second} other{{count} seconds}}",
-  "@durationSeconds": {
-    "description": "Span of a burst group, put into reasonGroupBurst as {duration}. Write the form that fits after the preposition there (accusative in ru, genitive in pl). Max 20 characters.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "durationMinutes": "{count, plural, one{{count} minute} other{{count} minutes}}",
-  "@durationMinutes": {
-    "description": "Span of a burst group, put into reasonGroupBurst as {duration}. Write the form that fits after the preposition there (accusative in ru, genitive in pl). Max 20 characters.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "durationHours": "{count, plural, one{{count} hour} other{{count} hours}}",
-  "@durationHours": {
-    "description": "Span of a burst group, put into reasonGroupBurst as {duration}. Write the form that fits after the preposition there (accusative in ru, genitive in pl). Max 20 characters.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "sizeBytes": "{value} B",
   "@sizeBytes": {
     "description": "File size with its unit, base 1000 (§16.4). {value} is already formatted for the locale. Bytes. Max 6 characters besides the number.",
@@ -145,6 +106,42 @@
       },
       "keeper": {
         "type": "String"
+      }
+    }
+  },
+  "reasonGroupBurstSeconds": "{count, plural, one{{count} photo taken within } other{{count} photos taken within }}{seconds, plural, one{{seconds} second} other{{seconds} seconds}}.",
+  "@reasonGroupBurstSeconds": {
+    "description": "First sentence of the reason line (§5.3) on a duplicate group card; the keeper sentence follows. Burst group: {count} photos taken within {seconds} seconds from first to last. Wraps on the card. Max 70 characters.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "reasonGroupBurstMinutes": "{count, plural, one{{count} photo taken within } other{{count} photos taken within }}{minutes, plural, one{{minutes} minute} other{{minutes} minutes}}.",
+  "@reasonGroupBurstMinutes": {
+    "description": "First sentence of the reason line (§5.3) on a duplicate group card; the keeper sentence follows. Burst group: {count} photos taken within {minutes} minutes from first to last. Wraps on the card. Max 70 characters.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "reasonGroupBurstHours": "{count, plural, one{{count} photo taken within } other{{count} photos taken within }}{hours, plural, one{{hours} hour} other{{hours} hours}}.",
+  "@reasonGroupBurstHours": {
+    "description": "First sentence of the reason line (§5.3) on a duplicate group card; the keeper sentence follows. Burst group: {count} photos taken within {hours} hours from first to last. Wraps on the card. Max 70 characters.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "int"
       }
     }
   }
