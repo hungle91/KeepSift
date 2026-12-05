@@ -81,6 +81,8 @@ Nhãn: `[REA]` đã xác minh bằng REA trên APK tham khảo · `[HYP]` giả 
 ### 5.2 StorageStatsProvider
 - `StorageStatsManager.getTotalBytes/getFreeBytes(StorageManager.UUID_DEFAULT)` cho tổng/trống (không cần quyền đặc biệt).
 - Danh mục: ảnh/video/âm thanh = tổng `SIZE` từ MediaStore; **"Khác" = đã dùng − tổng danh mục đã biết**, gắn nhãn rõ "Ứng dụng, hệ thống và tệp khác" (không phân rã – không cần `PACKAGE_USAGE_STATS`).
+- `StorageStatsProvider` cộng `SIZE` trực tiếp từ MediaStore trên `VOLUME_EXTERNAL_PRIMARY`, không từ `media_index`. Đã có quyền âm thanh thì cộng luôn (chỉ đọc `SIZE`, khác với lập chỉ mục ở §5.1); chưa có thì `audioBytes` là null. Thiếu quyền ảnh/video hoặc quyền một phần thì tổng chỉ gồm mục app thấy. Mục trong thùng rác và `IS_PENDING` không được cộng nên nằm trong "Khác".
+- "Khác" tính ở Dart (`lib/logic/other_bytes.dart`), chặn dưới ở 0 vì các số đọc ở thời điểm khác nhau; `audioBytes` null thì phần âm thanh nằm trong "Khác".
 
 ### 5.3 DuplicateEngine
 

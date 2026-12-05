@@ -15,7 +15,7 @@ import com.xocami.keepsift.core.db.MediaEntry
 import com.xocami.keepsift.core.db.MediaKind
 
 // Internal storage only, like the UUID_DEFAULT totals; cleaning an SD card frees no phone space (§5.1).
-private const val VOLUME = MediaStore.VOLUME_EXTERNAL_PRIMARY
+internal const val VOLUME = MediaStore.VOLUME_EXTERNAL_PRIMARY
 
 // Never `_data`: MediaStore is addressed by ID only (§9).
 private val PROJECTION = arrayOf(
@@ -53,12 +53,7 @@ class MediaIndexer(private val context: Context, private val db: KeepSiftDatabas
 
     /** Like [refresh], for audio. Call only when the user opens the audio category (§5.1). */
     fun refreshAudio(cancel: CancellationSignal? = null, onProgress: (done: Int, total: Int) -> Unit = { _, _ -> }): Int {
-        val permission = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            Manifest.permission.READ_MEDIA_AUDIO
-        } else {
-            Manifest.permission.READ_EXTERNAL_STORAGE
-        }
-        if (!granted(permission)) throw SecurityException("no audio access")
+        if (!context.hasAudioAccess()) throw SecurityException("no audio access")
         return index(listOf(MediaKind.AUDIO to MediaStore.Audio.Media.getContentUri(VOLUME)), cancel, onProgress)
     }
 
