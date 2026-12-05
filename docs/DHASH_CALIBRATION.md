@@ -112,6 +112,20 @@ Bảng được ghi vào `build/app/reports/dhash-calibration.md`. Không có `-
 | 11 | 0.917 | 0.918 | 0.937 | 0.941 | 0.954 | 0.954 |
 | 12 | 0.920 | 0.921 | 0.940 | 0.944 | 0.956 | 0.953 |
 
+### Độ sáng của ảnh `dark` và các ảnh còn lại
+
+`brightness` (luma trung bình 0–255 của thumbnail mô phỏng, cùng hàm app dùng ở `core/duplicate/Sharpness.kt`), ngưỡng ảnh tối 40:
+
+| seed | `dark` thấp nhất | `dark` cao nhất | ảnh khác thấp nhất | ảnh khác cao nhất | ảnh khác dưới ngưỡng | `dark` từ ngưỡng trở lên |
+| --- | --- | --- | --- | --- | --- | --- |
+| seed1 | 24,1 | 31,0 | 70,3 | 217,3 | 0 | 0 |
+| seed2 | 25,2 | 29,3 | 76,9 | 221,2 | 0 | 0 |
+| seed3 | 23,9 | 30,9 | 57,3 | 220,0 | 0 | 0 |
+| seed4 | 22,8 | 31,7 | 73,3 | 217,1 | 0 | 0 |
+| seed5 | 22,5 | 31,9 | 61,8 | 218,6 | 0 | 0 |
+
+Ngưỡng 40 nằm giữa ảnh tối sáng nhất (31,9) và ảnh thường tối nhất (57,3), tách đúng cả 5 seed. Ảnh tối trong bộ thử do một chiếc đèn chiếm gần hết độ sáng; ảnh đêm thật có thể sáng hơn hoặc tối hơn, nên ngưỡng vẫn là `[HYP]`. Ảnh thường bị loại nhầm chỉ làm mất recall.
+
 ## Kết luận
 
 1. **Không T nào đạt mục tiêu**, kể cả khi chỉ xét precision ≥ 0,99, vì dHash nhóm nhầm hai loại âm khó ở mọi T.
@@ -129,7 +143,7 @@ Bảng được ghi vào `build/app/reports/dhash-calibration.md`. Không có `-
 
 ## Độ nhạy theo cách thu thumbnail
 
-Đã chạy thử một lần bằng area-average, gần với cách giải mã có lấy mẫu của Android hơn bilinear của Java2D. Muốn tái tạo, trong `hashOf` của `DHashCalibrationTest`, thay `drawImage(source, 0, 0, width, height, null)` bằng `drawImage(source.getScaledInstance(width, height, java.awt.Image.SCALE_AREA_AVERAGING), 0, 0, null)`.
+Đã chạy thử một lần bằng area-average, gần với cách giải mã có lấy mẫu của Android hơn bilinear của Java2D. Muốn tái tạo, trong `thumbnailOf` của `DHashCalibrationTest`, thay `drawImage(source, 0, 0, width, height, null)` bằng `drawImage(source.getScaledInstance(width, height, java.awt.Image.SCALE_AREA_AVERAGING), 0, 0, null)`.
 
 Lần chạy này dùng cách chia loại cặp cũ, khi mọi cặp có ảnh `burst` đều tính là cặp chụp liên tiếp. Kết luận không đổi: FP ảnh tối vẫn là 18 và FP same_app là 24 ở T = 6. Recall tăng 1–15 điểm tuỳ loại, ví dụ ở T = 6: `resized` 0,86, `cropped` 0,25, recall tổng 0,43.
 
@@ -139,6 +153,6 @@ Cách `loadThumbnail` thật thu ảnh trên máy vẫn là `[HYP]`, cần đo t
 
 Đã ghi vào SD §5.3:
 
-- **Loại ảnh tối và ảnh chụp màn hình khỏi bước tìm ảnh tương tự.** Hai loại này chỉ được xét ở tầng trùng 100%. Ảnh chụp màn hình được nhận diện như §5.6. Ảnh tối được nhận diện theo độ sáng trung bình của thumbnail; ngưỡng là `[HYP]` vì chưa được đo.
+- **Loại ảnh tối và ảnh chụp màn hình khỏi bước tìm ảnh tương tự.** Hai loại này chỉ được xét ở tầng trùng 100%. Ảnh chụp màn hình được nhận diện như §5.6. Ảnh tối được nhận diện theo độ sáng trung bình của thumbnail: `brightness < 40`, đo ở bảng độ sáng trên, vẫn `[HYP]` vì chỉ là ảnh tổng hợp.
 - **T = 6, W = 30 phút.** "Precision cao" được hiểu là không có FP nào trên ảnh thường ở cả 5 seed, chứ không dùng ngưỡng 0,99 (T = 12). Lý do: nhầm hai ảnh khác nhau có thể dẫn tới xoá nhầm.
 - Cả hai giá trị chỉ mới đo trên ảnh tổng hợp. Cần kiểm lại trên ảnh thật (§11 mục 4).

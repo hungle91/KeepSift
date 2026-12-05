@@ -13,8 +13,8 @@ import org.junit.Assume.assumeTrue
 import org.junit.Test
 
 /**
- * Measures dHash precision/recall on the photo set of tool/gen_testset.dart (§11 items 1–2) and
- * writes the tables of docs/DHASH_CALIBRATION.md to build/app/reports/dhash-calibration.md.
+ * Measures dHash precision/recall and thumbnail brightness on the photo set of tool/gen_testset.dart
+ * (§11 items 1–2) and writes the tables of docs/DHASH_CALIBRATION.md to build/app/reports/dhash-calibration.md.
  * -Pdataset is one set or a folder of sets, one per seed.
  */
 class DHashCalibrationTest {
@@ -25,6 +25,7 @@ class DHashCalibrationTest {
         val variant: String,
         val takenAt: Long,
         val hash: Long,
+        val brightness: Double,
     )
 
     private enum class Positive { RESIZED, REQUALITY, CROPPED, BRIGHTNESS, BURST, SCREENSHOT_NEAR, VARIANT_PAIR, ROTATED }
@@ -39,7 +40,7 @@ class DHashCalibrationTest {
 
     private class Window(val millis: Long, val label: String)
 
-    private class Run(val name: String, val images: Int, val pairs: Int) {
+    private class Run(val name: String, val images: Int, val pairs: Int, val dark: List<Double>, val others: List<Double>) {
         val positives = IntArray(Positive.entries.size)
         val truePositives = Array(WINDOWS.size) { Array(THRESHOLDS) { IntArray(Positive.entries.size) } }
         val falsePositives = Array(WINDOWS.size) { Array(THRESHOLDS) { IntArray(Negative.entries.size) } }
@@ -80,13 +81,18 @@ class DHashCalibrationTest {
         val images =
             rows(File(dir, "images.csv")).map { line ->
                 val (file, width, height, group, variant, takenAt) = line.split(',')
-                Image(file, width.toInt() > height.toInt(), group, variant, takenAt.toLong(), hashOf(File(dir, "images/$file")))
+                val thumb = thumbnailOf(File(dir, "images/$file"))
+                Image(
+                    file, width.toInt() > height.toInt(), group, variant, takenAt.toLong(),
+                    dHash(thumb.argb, thumb.width, thumb.height), brightness(thumb.argb, thumb.width, thumb.height),
+                )
             }
         val index = images.withIndex().associate { (i, image) -> image.file to i }
         val pairs = rows(File(dir, "pairs.csv"))
         assertEquals("pairs.csv must list every pair", images.size * (images.size - 1) / 2, pairs.size)
 
-        val run = Run(dir.name, images.size, pairs.size)
+        val (dark, others) = images.partition { it.variant == "dark" }
+        val run = Run(dir.name, images.size, pairs.size, dark.map { it.brightness }, others.map { it.brightness })
         for (line in pairs) {
             val (fa, fb, same) = line.split(',')
             val a = images[index.getValue(fa)]
@@ -133,7 +139,7 @@ class DHashCalibrationTest {
     }
 
     // Stands in for ContentResolver.loadThumbnail(uri, Size(256, 256)): long side 256, bilinear.
-    private fun hashOf(file: File): Long {
+    private fun thumbnailOf(file: File): Thumbnail {
         val source = ImageIO.read(file) ?: error("cannot decode $file")
         val scale = THUMBNAIL.toDouble() / max(source.width, source.height)
         val width = (source.width * scale).roundToInt()
@@ -144,7 +150,7 @@ class DHashCalibrationTest {
             drawImage(source, 0, 0, width, height, null)
             dispose()
         }
-        return dHash(thumb.getRGB(0, 0, width, height, null, 0, width), width, height)
+        return Thumbnail(thumb.getRGB(0, 0, width, height, null, 0, width), width, height)
     }
 
     private fun render(runs: List<Run>): String = buildString {
@@ -193,6 +199,17 @@ class DHashCalibrationTest {
         appendLine()
         header("T", *windowLabels)
         for (t in 0 until THRESHOLDS) row(t, *WINDOWS.indices.map { w -> fmt(runs.minOf { it.precision(w, t) }) }.toTypedArray())
+        appendLine()
+
+        appendLine("### Brightness of `dark` photos and the rest (dark threshold $DARK_BRIGHTNESS)")
+        appendLine()
+        header("set", "dark min", "dark max", "others min", "others max", "others below threshold", "dark at or above threshold")
+        for (run in runs) {
+            row(
+                run.name, fmt(run.dark.min()), fmt(run.dark.max()), fmt(run.others.min()), fmt(run.others.max()),
+                run.others.count { it < DARK_BRIGHTNESS }, run.dark.count { it >= DARK_BRIGHTNESS },
+            )
+        }
         appendLine()
 
         fun suggestWindow(t: Int): String {
