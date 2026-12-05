@@ -25,6 +25,12 @@ data class MediaEntry(
     @ColumnInfo(name = "is_screenshot") val isScreenshot: Boolean,
 )
 
+/**
+ * Bump when any hash in `hash_cache` changes how it is computed, such as `dHash`. The version covers
+ * the whole row, so every hash of an older row is recomputed (§6).
+ */
+const val HASH_VERSION = 1
+
 /** Each hash is null until the stage that needs it has run. */
 @Entity(tableName = "hash_cache")
 data class HashEntry(

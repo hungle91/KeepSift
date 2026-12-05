@@ -55,7 +55,7 @@ flutter run --dart-define=PSEUDO_LOCALE=true    # debug only: pseudo-locale (§1
 
 ## Current state
 
-Scaffold only. The Pigeon bridge is generated but `MainActivity` registers no implementation, the Scan button is disabled, and each folder under `android/app/src/main/kotlin/com/xocami/keepsift/core/` holds only a README naming its component and design section, except `duplicate/DHash.kt` (the dHash function and its JVM tests), `index/` (`MediaIndexer` for photos, videos and audio, §5.1, not yet called by anything), `stats/` (`StorageStatsProvider`, §5.2, not yet called by anything) and `db/` (the Room database for §6, not yet used by anything; schemas in `android/app/schemas/`).
+Scaffold only. The Pigeon bridge is generated but `MainActivity` registers no implementation, the Scan button is disabled, and each folder under `android/app/src/main/kotlin/com/xocami/keepsift/core/` holds only a README naming its component and design section, except `duplicate/DHash.kt` (the dHash function and its JVM tests), `duplicate/ExactGroupFinder.kt` (stage 1 exact groups, §5.3, not yet called by anything), `index/` (`MediaIndexer` for photos, videos and audio, §5.1, not yet called by anything), `stats/` (`StorageStatsProvider`, §5.2, not yet called by anything) and `db/` (the Room database for §6, not yet used by anything; schemas in `android/app/schemas/`).
 
 ## Architecture
 

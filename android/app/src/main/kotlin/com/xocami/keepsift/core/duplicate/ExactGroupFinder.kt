@@ -1,0 +1,146 @@
+package com.xocami.keepsift.core.duplicate
+
+import android.content.ContentUris
+import android.content.Context
+import android.os.CancellationSignal
+import android.os.ParcelFileDescriptor
+import android.provider.MediaStore
+import com.xocami.keepsift.core.db.HASH_VERSION
+import com.xocami.keepsift.core.db.HashEntry
+import com.xocami.keepsift.core.db.KeepSiftDatabase
+import com.xocami.keepsift.core.db.MediaEntry
+import com.xocami.keepsift.core.db.MediaKind
+import com.xocami.keepsift.core.index.VOLUME
+import java.io.FileNotFoundException
+import java.io.IOException
+import java.nio.ByteBuffer
+import java.nio.channels.FileChannel
+import java.security.MessageDigest
+
+private const val CHUNK = 64 * 1024
+
+/** Exact groups as sorted media ids, and the candidates that could not be read (§5.3 stage 1). */
+data class ExactGroups(val groups: List<List<Long>>, val skipped: Int)
+
+/** Finds byte-identical photos in `media_index` and caches their SHA-1 in `hash_cache` (§5.3 stage 1). */
+class ExactGroupFinder(private val db: KeepSiftDatabase, private val open: (mediaId: Long) -> FileChannel) {
+    constructor(context: Context, db: KeepSiftDatabase) : this(db, { id ->
+        val uri = ContentUris.withAppendedId(MediaStore.Images.Media.getContentUri(VOLUME), id)
+        val fd = context.contentResolver.openFileDescriptor(uri, "r") ?: throw FileNotFoundException("no file for $uri")
+        ParcelFileDescriptor.AutoCloseInputStream(fd).channel
+    })
+
+    /**
+     * Blocking; call off the main thread and after `MediaIndexer.refresh`. Progress counts the quick
+     * hashes still to read. Hashes read before a cancel are kept.
+     */
+    fun find(cancel: CancellationSignal? = null, onProgress: (done: Int, total: Int) -> Unit = { _, _ -> }): ExactGroups {
+        val candidates = db.mediaIndex().all()
+            .filter { it.kind == MediaKind.IMAGE }
+            .groupsOf { Triple(it.size, it.width, it.height) }
+        val cached = db.hashCache().valid(HASH_VERSION).associateBy { it.mediaId }
+        val written = mutableMapOf<Long, HashEntry>()
+        val skipped = mutableSetOf<Long>()
+        val total = candidates.sumOf { group -> group.count { cached[it.mediaId]?.sha1Quick == null } }
+        var done = 0
+
+        fun cachedOrBlank(entry: MediaEntry) = cached[entry.mediaId] ?: HashEntry(
+            mediaId = entry.mediaId,
+            sha1Quick = null,
+            sha1Full = null,
+            dhash = null,
+            sharpness = null,
+            dateModified = entry.dateModified,
+            size = entry.size,
+            hashVersion = HASH_VERSION,
+            computedAt = 0,
+        )
+
+        /** Null, and nothing cached for the item, if any read of it fails. */
+        fun readHashes(entry: MediaEntry, read: (FileChannel) -> HashEntry): HashEntry? {
+            cancel?.throwIfCanceled()
+            return try {
+                open(entry.mediaId).use { channel ->
+                    if (channel.size() != entry.size) throw IOException("size changed since indexing")
+                    read(channel).copy(computedAt = System.currentTimeMillis()).also { written[entry.mediaId] = it }
+                }
+            } catch (e: IOException) {
+                null
+            } catch (e: SecurityException) {
+                null
+            }.also {
+                if (it == null) {
+                    skipped += entry.mediaId
+                    written -= entry.mediaId
+                }
+            }
+        }
+
+        val groups = try {
+            candidates.flatMap { group ->
+                val quick = group.mapNotNull { entry ->
+                    val known = cachedOrBlank(entry)
+                    if (known.sha1Quick != null) return@mapNotNull entry to known
+                    val read = readHashes(entry) { readQuick(it, entry.size, known) }
+                    onProgress(++done, total)
+                    read?.let { entry to it }
+                }
+                quick.groupsOf { it.second.sha1Quick }.flatMap { sameQuick ->
+                    sameQuick.mapNotNull { (entry, known) ->
+                        if (known.sha1Full != null) return@mapNotNull known
+                        readHashes(entry) { readFull(it, entry.size, known) }
+                    }.groupsOf { it.sha1Full }.map { same -> same.map { it.mediaId }.sorted() }
+                }
+            }.sortedBy { it.first() }
+        } finally {
+            db.hashCache().upsert(written.values.toList())
+        }
+        return ExactGroups(groups, skipped.size)
+    }
+}
+
+/** A file of at most two chunks is read whole, so its quick hash is also its full hash. */
+private fun readQuick(channel: FileChannel, size: Long, known: HashEntry): HashEntry {
+    if (size <= 2L * CHUNK) {
+        val full = sha1 { it.update(readAt(channel, 0, size.toInt())) }
+        return known.copy(sha1Quick = full, sha1Full = full)
+    }
+    return known.copy(
+        sha1Quick = sha1 {
+            it.update(readAt(channel, 0, CHUNK))
+            it.update(readAt(channel, size - CHUNK, CHUNK))
+            it.update(ByteBuffer.allocate(Long.SIZE_BYTES).putLong(size).array())
+        },
+    )
+}
+
+private fun readFull(channel: FileChannel, size: Long, known: HashEntry): HashEntry {
+    var read = 0L
+    val full = sha1 { digest ->
+        val buffer = ByteBuffer.allocate(CHUNK)
+        channel.position(0)
+        while (true) {
+            val n = channel.read(buffer)
+            if (n < 0) break
+            read += n
+            buffer.flip()
+            digest.update(buffer)
+            buffer.clear()
+        }
+    }
+    if (read != size) throw IOException("read $read of $size bytes")
+    return known.copy(sha1Full = full)
+}
+
+private fun readAt(channel: FileChannel, position: Long, length: Int): ByteArray {
+    val buffer = ByteBuffer.allocate(length)
+    while (buffer.hasRemaining()) {
+        if (channel.read(buffer, position + buffer.position()) < 0) throw IOException("file shorter than indexed")
+    }
+    return buffer.array()
+}
+
+private fun sha1(feed: (MessageDigest) -> Unit): String =
+    MessageDigest.getInstance("SHA-1").also(feed).digest().joinToString("") { "%02x".format(it) }
+
+private fun <T, K> List<T>.groupsOf(key: (T) -> K): List<List<T>> = groupBy(key).values.filter { it.size >= 2 }

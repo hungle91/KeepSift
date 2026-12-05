@@ -16,7 +16,7 @@ Bảng được ghi vào `build/app/reports/dhash-calibration.md`. Không có `-
 
 ## Cách đo
 
-- Hàm hash là `dHash` trong `core/duplicate/DHash.kt`, cũng là hàm app dùng (`HASH_VERSION = 1`).
+- Hàm hash là `dHash` trong `core/duplicate/DHash.kt`, cũng là hàm app dùng (`HASH_VERSION = 1`, ở `core/db/Entities.kt`).
 - Thumbnail được mô phỏng thay cho `loadThumbnail(uri, Size(256, 256))`: thu ảnh sao cho cạnh dài bằng 256, nội suy bilinear của Java2D.
 - Đo theo cặp. Một cặp được dự đoán "giống" khi thỏa cả ba điều kiện: `|Δtaken_at| ≤ W`, `Hamming ≤ T`, và hai ảnh cùng hướng (so `width > height`). Chưa lọc theo tỉ lệ khung.
 - Các loại cặp dương:

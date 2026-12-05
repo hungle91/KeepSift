@@ -89,9 +89,12 @@ Nhãn: `[REA]` đã xác minh bằng REA trên APK tham khảo · `[HYP]` giả 
 Hai chế độ quét (`ScanMode`) đều chạy tầng 1; chúng chỉ khác cách tạo ứng viên ở tầng 2 (bước 3).
 
 **Tầng 1 – Trùng chính xác**
-1. Nhóm ứng viên theo `(SIZE, WIDTH, HEIGHT)`; nhóm ≥ 2 mới xét.
-2. Hash nhanh (SHA-1 của 64 KB đầu + 64 KB cuối + size) để loại sớm, rồi SHA-1 toàn file để xác nhận.
-3. Kết quả: nhóm "Trùng 100%", an toàn để tự chọn giữ 1.
+`ExactGroupFinder` (`core/duplicate/`) chạy tầng này sau khi `MediaIndexer.refresh` đã cập nhật `media_index`.
+1. Chỉ xét ảnh (`IMAGE`), kể cả ảnh chụp màn hình và ảnh yêu thích. Nhóm ứng viên theo `(SIZE, WIDTH, HEIGHT)`; nhóm ≥ 2 mới xét. `WIDTH/HEIGHT` bằng 0 (MediaStore trả null) là giá trị thường, nên hai bản sao mà chỉ một bản có kích thước sẽ không vào cùng nhóm: mất recall, không bao giờ nhóm sai.
+2. Hash nhanh: SHA-1 của 64 KB đầu + 64 KB cuối + size (8 byte big-endian), để loại sớm. File ≤ 128 KB được đọc một lần, hash nhanh bằng SHA-1 toàn file. Chỉ ảnh trùng hash nhanh mới tính SHA-1 toàn file để xác nhận. Hash lưu dạng hex chữ thường.
+3. Mở file bằng `openFileDescriptor(uri, "r")`. Kích thước file khác `size` trong `media_index`, số byte đọc khác `size`, hoặc lỗi đọc (`IOException`, `SecurityException`): bỏ qua mục, đếm vào số bỏ qua, không ghi cache. Nhóm còn dưới 2 ảnh thì bị loại.
+4. Chạy tuần tự (giới hạn bởi I/O). Tiến trình đếm số hash nhanh cần đọc. Hash đã tính được ghi vào `hash_cache` cả khi bị huỷ.
+5. Kết quả: nhóm "Trùng 100%" (danh sách `media_id` sắp tăng dần), an toàn để tự chọn giữ 1.
 
 **Tầng 2 – Ảnh tương tự**
 1. Với ảnh chưa nằm trong nhóm chính xác, trừ ảnh chụp màn hình (nhận diện như §5.6) và ảnh tối (độ sáng trung bình của ảnh nhỏ dưới một ngưỡng `[HYP]`): lấy ảnh nhỏ bằng `ContentResolver.loadThumbnail(uri, Size(256, 256), …)` (không giải mã ảnh gốc).
@@ -139,6 +142,8 @@ Hai chế độ quét (`ScanMode`) đều chạy tầng 1; chúng chỉ khác c�
 | `cleanup_log` | `id` | `ts`, `action`, `count`, `bytes` | Hiển thị lịch sử và tổng đã giải phóng |
 | `rule` | `id` | `type`, `params_json`, `enabled`, `last_run` | Pro |
 | `compressed` | `media_id` | `size`, `date_modified`, `ts` | Ảnh gốc đã nén và bản nén, để không nén lại; bỏ đánh dấu khi `size/date_modified` đổi. Pro, GĐ 1.5 |
+
+`hash_cache` dùng một `HASH_VERSION` chung cho cả dòng (`core/db/Entities.kt`): đổi cách tính bất kỳ hash nào thì tăng version, mọi hash của dòng cũ được tính lại. Mỗi tầng ghi gộp: dòng còn hiệu lực thì giữ hash của tầng khác và chỉ điền hash còn thiếu; dòng cũ hoặc chưa có thì tạo mới với `date_modified/size` lấy từ `media_index`.
 
 Cài đặt đơn giản (ngưỡng, đã xem onboarding, trạng thái consent, cache Pro) dùng DataStore/SharedPreferences. Không lưu bản sao nội dung ảnh; chỉ lưu `media_id` và số liệu suy ra.
 

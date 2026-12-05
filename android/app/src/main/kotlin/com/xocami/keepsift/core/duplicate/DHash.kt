@@ -5,9 +5,6 @@ import kotlin.math.floor
 import kotlin.math.max
 import kotlin.math.min
 
-/** Bump when [dHash] changes, so `hash_cache` rows from an older version are recomputed (§5.3). */
-const val HASH_VERSION = 1
-
 private const val GRID_W = 9
 private const val GRID_H = 8
 
