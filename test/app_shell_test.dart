@@ -1,5 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:keepsift/l10n/app_localizations.dart';
 import 'package:keepsift/main.dart';
+import 'package:keepsift/ui/app_shell.dart';
 import 'package:keepsift/ui/home_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -63,6 +65,44 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(NavigationBar), findsOneWidget);
     expect(inAppBar('Trash'), findsOneWidget);
+  });
+
+  testWidgets('Back and tab switches keep the scroll position', (tester) async {
+    usePhone(tester);
+    final scroll = ScrollController();
+    addTearDown(scroll.dispose);
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          ...GlobalMaterialLocalizations.delegates,
+        ],
+        home: AppShell(
+          screens: [
+            ListView(
+              controller: scroll,
+              children: const [SizedBox(height: 3000)],
+            ),
+            const Scaffold(),
+            const Scaffold(),
+          ],
+        ),
+      ),
+    );
+    scroll.jumpTo(500);
+
+    Navigator.of(tester.element(find.byType(ListView)))
+        .push(MaterialPageRoute<void>(builder: (_) => const Scaffold()));
+    await tester.pumpAndSettle();
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(scroll.offset, 500);
+
+    await tester.tap(inBar('Trash'));
+    await tester.pumpAndSettle();
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(scroll.offset, 500);
   });
 
   testWidgets('Back on another tab returns to Home first', (tester) async {

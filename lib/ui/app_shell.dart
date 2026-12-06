@@ -8,7 +8,13 @@ import 'trash_screen.dart';
 /// The three top-level tabs (USER_FLOWS §1). Child screens are pushed on the
 /// root Navigator, so they cover the navigation bar.
 class AppShell extends StatefulWidget {
-  const AppShell({super.key});
+  const AppShell({
+    super.key,
+    this.screens = const [HomeScreen(), TrashScreen(), SettingsScreen()],
+  });
+
+  /// One per tab. Replaced only by tests, which need content that scrolls.
+  final List<Widget> screens;
 
   @override
   State<AppShell> createState() => _AppShellState();
@@ -42,7 +48,7 @@ class _AppShellState extends State<AppShell> {
     final content = IndexedStack(
       key: _tabsKey,
       index: _tab,
-      children: const [HomeScreen(), TrashScreen(), SettingsScreen()],
+      children: widget.screens,
     );
 
     // DESIGN_SYSTEM §9.

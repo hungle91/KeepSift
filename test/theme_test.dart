@@ -100,6 +100,35 @@ const dark = [
 ];
 
 void main() {
+  testWidgets('type scale matches DESIGN_TOKENS', (tester) async {
+    await tester.pumpWidget(const KeepSiftApp());
+    final t = Theme.of(tester.element(find.byType(IndexedStack))).textTheme;
+
+    // size, line height, weight, letter spacing
+    for (final (style, size, line, weight, spacing) in [
+      (t.displayLarge, 57, 64, 400, -0.25),
+      (t.displayMedium, 45, 52, 400, 0),
+      (t.displaySmall, 36, 44, 400, 0),
+      (t.headlineLarge, 32, 40, 400, 0),
+      (t.headlineMedium, 28, 36, 400, 0),
+      (t.headlineSmall, 24, 32, 400, 0),
+      (t.titleLarge, 22, 28, 400, 0),
+      (t.titleMedium, 16, 24, 500, 0.15),
+      (t.titleSmall, 14, 20, 500, 0.1),
+      (t.bodyLarge, 16, 24, 400, 0.5),
+      (t.bodyMedium, 14, 20, 400, 0.25),
+      (t.bodySmall, 12, 16, 400, 0.4),
+      (t.labelLarge, 14, 20, 500, 0.1),
+      (t.labelMedium, 12, 16, 500, 0.5),
+      (t.labelSmall, 11, 16, 500, 0.5),
+    ]) {
+      expect(style!.fontSize, size);
+      expect(style.fontSize! * style.height!, closeTo(line, 0.5));
+      expect(style.fontWeight!.value, weight);
+      expect(style.letterSpacing, spacing);
+    }
+  });
+
   for (final (brightness, expected, categories) in [
     (
       Brightness.light,
