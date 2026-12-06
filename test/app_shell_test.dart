@@ -69,6 +69,32 @@ void main() {
     expect(inAppBar('Trash'), findsOneWidget);
   });
 
+  // DESIGN_SYSTEM §8: the framework runs controller animations at 5% length.
+  for (final reduce in [false, true]) {
+    testWidgets(
+      reduce
+          ? 'with reduced motion a child screen opens at once'
+          : 'without reduced motion a child screen slides in',
+      (tester) async {
+        useLocale(tester, const Locale('en'));
+        usePhone(tester);
+        tester.platformDispatcher.accessibilityFeaturesTestValue =
+            FakeAccessibilityFeatures(disableAnimations: reduce);
+        addTearDown(
+          tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
+        );
+        await tester.pumpWidget(const KeepSiftApp());
+
+        Navigator.of(tester.element(inAppBar('KeepSift')))
+            .push(MaterialPageRoute<void>(builder: (_) => const Scaffold()));
+        await tester.pump();
+        // A full transition takes 450ms; reduced, about 23ms.
+        await tester.pump(const Duration(milliseconds: 50));
+        expect(find.byType(NavigationBar), reduce ? findsNothing : findsOne);
+      },
+    );
+  }
+
   testWidgets('Back and tab switches keep the scroll position', (tester) async {
     usePhone(tester);
     final scroll = ScrollController();

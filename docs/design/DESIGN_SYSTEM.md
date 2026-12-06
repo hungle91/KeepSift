@@ -143,6 +143,8 @@ Mỗi màn một `FilledButton`.
 
 Dùng chuyển cảnh mặc định của Material 3. Không thêm trì hoãn hay hiệu ứng "đang dọn". Tắt hiệu ứng khi hệ thống yêu cầu giảm chuyển động.
 
+Khi hệ thống tắt hiệu ứng (`disableAnimations`), Flutter tự chạy mọi `AnimationController` mặc định (chuyển màn, chỉ báo tab, đổi theme) ở 5% thời lượng. Hiệu ứng tự viết dùng `AnimationController` thường, không đặt `AnimationBehavior.preserve`; ngoại lệ là chỉ báo tiến trình lặp. Test: `test/app_shell_test.dart`.
+
 ## 9. Responsive, vùng an toàn, trợ năng
 
 - Dưới 600dp: một cột, `NavigationBar`.
