@@ -22,7 +22,8 @@ import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.math.max
 
-private const val BATCH = 200
+/** Rows written to `hash_cache` at a time, so a killed scan resumes after the last batch (§10). */
+internal const val CACHE_BATCH = 200
 private const val CANCEL_POLL_MS = 50L
 
 /** ARGB pixels of a photo's thumbnail, row by row. */
@@ -99,7 +100,7 @@ class ThumbnailHasher(
                     continue
                 }
                 if (row == null) skipped += id else batch += row
-                if (batch.size == BATCH) {
+                if (batch.size == CACHE_BATCH) {
                     val full = batch.toList()
                     batch.clear()
                     db.hashCache().upsert(full)

@@ -33,8 +33,8 @@ class ExactGroupFinder(private val db: KeepSiftDatabase, private val open: (medi
 
     /**
      * Blocking; call off the main thread and after `MediaIndexer.refresh`. Every quick hash is read
-     * before any full hash, and each step reports `(0, total)` first, then each file read. Hashes read
-     * before a cancel are kept.
+     * before any full hash, and each step reports `(0, total)` first, then each file read. Hashes are
+     * written in batches as they are read, so those read before a cancel or a killed process are kept.
      */
     fun find(
         cancel: CancellationSignal? = null,
@@ -45,17 +45,17 @@ class ExactGroupFinder(private val db: KeepSiftDatabase, private val open: (medi
             .filter { it.kind == MediaKind.IMAGE }
             .groupsOf { Triple(it.size, it.width, it.height) }
         val cached = db.hashCache().valid(HASH_VERSION).associateBy { it.mediaId }
-        val written = mutableMapOf<Long, HashEntry>()
+        val batch = mutableMapOf<Long, HashEntry>()
         val skipped = mutableSetOf<Long>()
         fun cachedOrBlank(entry: MediaEntry) = cached[entry.mediaId] ?: entry.blankHashes()
 
-        /** Null, and nothing cached for the item, if any read of it fails. */
+        /** Null if any read of the item fails; a quick hash already written in an earlier batch stays. */
         fun readHashes(entry: MediaEntry, read: (FileChannel) -> HashEntry): HashEntry? {
             cancel?.throwIfCanceled()
             return try {
                 open(entry.mediaId).use { channel ->
                     if (channel.size() != entry.size) throw IOException("size changed since indexing")
-                    read(channel).copy(computedAt = System.currentTimeMillis()).also { written[entry.mediaId] = it }
+                    read(channel).copy(computedAt = System.currentTimeMillis()).also { batch[entry.mediaId] = it }
                 }
             } catch (e: IOException) {
                 null
@@ -64,7 +64,11 @@ class ExactGroupFinder(private val db: KeepSiftDatabase, private val open: (medi
             }.also {
                 if (it == null) {
                     skipped += entry.mediaId
-                    written -= entry.mediaId
+                    batch -= entry.mediaId
+                }
+                if (batch.size == CACHE_BATCH) {
+                    db.hashCache().upsert(batch.values.toList())
+                    batch.clear()
                 }
             }
         }
@@ -93,7 +97,7 @@ class ExactGroupFinder(private val db: KeepSiftDatabase, private val open: (medi
                 }.groupsOf { it.sha1Full }.map { same -> same.map { it.mediaId }.sorted() }
             }.sortedBy { it.first() }
         } finally {
-            db.hashCache().upsert(written.values.toList())
+            db.hashCache().upsert(batch.values.toList())
         }
         return ExactGroups(groups, skipped)
     }

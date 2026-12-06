@@ -8,6 +8,8 @@ import com.xocami.keepsift.core.DupGroup
 import com.xocami.keepsift.core.GroupType
 import com.xocami.keepsift.core.ScanResult
 import com.xocami.keepsift.core.ScanStage
+import com.xocami.keepsift.core.db.HASH_VERSION
+import com.xocami.keepsift.core.db.HashEntry
 import com.xocami.keepsift.core.db.KeepSiftDatabase
 import com.xocami.keepsift.core.db.MediaEntry
 import com.xocami.keepsift.core.db.MediaKind
@@ -45,6 +47,7 @@ class StandardScanTest {
     private val files = mutableMapOf<Long, ByteArray>()
     private val thumbnails = mutableMapOf<Long, Thumbnail>()
     private val loaded = mutableListOf<Long>()
+    private val opened = mutableListOf<Long>()
     private val badThumbnails = mutableSetOf<Long>()
     private var indexSkipped = mapOf<MediaKind, Int>()
 
@@ -56,7 +59,10 @@ class StandardScanTest {
             library.indices.forEach { onProgress(it + 1, library.size) }
             indexSkipped
         },
-        exact = ExactGroupFinder(db) { id -> channel(files[id] ?: throw FileNotFoundException("$id")) },
+        exact = ExactGroupFinder(db) { id ->
+            opened += id
+            channel(files[id] ?: throw FileNotFoundException("$id"))
+        },
         hasher = ThumbnailHasher(db) { id, _ ->
             synchronized(loaded) { loaded += id }
             if (id in badThumbnails) throw IOException("no thumbnail")
@@ -267,6 +273,32 @@ class StandardScanTest {
 
         assertEquals(first, storedResult(db))
         assertEquals(listOf(listOf(1L, 2L, 3L), listOf(4L, 5L)), run().groups.map { it.memberIds })
+    }
+
+    @Test
+    fun `a scan killed in stage 1 resumes after its written batches and finds the same groups`() {
+        (1L..450L).forEach { photo(it, bytes(1000, seed = (it / 2).toInt())) }
+        var persisted = emptyList<HashEntry>()
+
+        assertThrows(IllegalStateException::class.java) {
+            scan.run(CancellationSignal()) { stage, done, _ ->
+                if (stage == ScanStage.QUICK_HASH && done == 300) {
+                    persisted = db.hashCache().valid(HASH_VERSION)
+                    throw IllegalStateException("process killed")
+                }
+            }
+        }
+        // A killed process writes nothing more: no finally block runs.
+        db.hashCache().delete(library.map { it.mediaId })
+        db.hashCache().upsert(persisted)
+        opened.clear()
+
+        val resumed = run()
+
+        assertEquals(200, persisted.size)
+        assertEquals(250, opened.size)
+        db.hashCache().delete(library.map { it.mediaId })
+        assertEquals(run().withoutIds(), resumed.withoutIds())
     }
 
     @Test

@@ -142,6 +142,20 @@ class ExactGroupFinderTest {
     }
 
     @Test
+    fun `a quick hash written in an earlier batch stays when the confirm read fails`() {
+        image(1, bytes(300_000))
+        image(2, bytes(300_000))
+        image(3, bytes(300_000))
+        (4L..201L).forEach { image(it, bytes(1000, seed = it.toInt())) }
+        opensBeforeError[3] = 1
+
+        assertEquals(ExactGroups(groups = listOf(listOf(1L, 2L)), skipped = setOf(3L)), finder.find())
+        val row = db.hashCache().valid(HASH_VERSION).single { it.mediaId == 3L }
+        assertNotNull(row.sha1Quick)
+        assertEquals(null, row.sha1Full)
+    }
+
+    @Test
     fun `a photo whose size changed since indexing is skipped`() {
         image(1, bytes(300_000))
         image(2, bytes(300_000))
@@ -216,6 +230,17 @@ class ExactGroupFinderTest {
 
         assertEquals(ExactGroups(groups = listOf(listOf(1L, 2L)), skipped = emptySet()), finder.find())
         assertEquals(listOf(2L), opened)
+    }
+
+    @Test
+    fun `hashes are written in batches of 200 as progress goes`() {
+        (1L..450L).forEach { image(it, bytes(1000, seed = it.toInt())) }
+        val rowsAt = mutableMapOf<Int, Int>()
+
+        finder.find(onQuickHash = { done, _ -> if (done in setOf(0, 199, 200, 450)) rowsAt[done] = db.hashCache().valid(HASH_VERSION).size })
+
+        assertEquals(mapOf(0 to 0, 199 to 0, 200 to 200, 450 to 400), rowsAt)
+        assertEquals(450, db.hashCache().valid(HASH_VERSION).size)
     }
 
     @Test
