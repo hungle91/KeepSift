@@ -48,7 +48,7 @@ class _Onboarding extends StatelessWidget {
               child: SingleChildScrollView(
                 padding: const EdgeInsetsDirectional.fromSTEB(
                   Space.s16,
-                  Space.s24,
+                  Space.s8,
                   Space.s16,
                   Space.s16,
                 ),
@@ -69,7 +69,7 @@ class _Onboarding extends StatelessWidget {
                           Text(
                             l10n.onboardingTitle,
                             textAlign: TextAlign.center,
-                            style: theme.textTheme.headlineSmall,
+                            style: theme.textTheme.titleLarge,
                           ),
                         ],
                       ),
