@@ -25,7 +25,7 @@ import com.xocami.keepsift.core.db.GroupType as StoredGroupType
 /** The standard scan: index, exact groups, burst groups, keepers, then the stored result (§4, §5.3). */
 class StandardScan(
     private val db: KeepSiftDatabase,
-    private val refreshIndex: (cancel: CancellationSignal, onProgress: (done: Int, total: Int) -> Unit) -> Int,
+    private val refreshIndex: (cancel: CancellationSignal, onProgress: (done: Int, total: Int) -> Unit) -> Map<MediaKind, Int>,
     private val exact: ExactGroupFinder,
     private val hasher: ThumbnailHasher,
     private val now: () -> Long = System::currentTimeMillis,
@@ -58,7 +58,8 @@ class StandardScan(
 
         val sharpness = db.hashCache().valid(HASH_VERSION).associate { it.mediaId to it.sharpness }
         val groups = scanGroups(exactGroups.groups, bursts, images, sharpness)
-        val skipped = indexSkipped + (exactGroups.skipped + thumbnailSkipped).size
+        // Photos only, like scannedCount: the standard scan does not look at videos.
+        val skipped = (indexSkipped[MediaKind.IMAGE] ?: 0) + (exactGroups.skipped + thumbnailSkipped).size
         db.dupGroups().saveScan(groups, ScanSummaryEntry(completedAt = now(), scannedCount = images.size, skippedCount = skipped))
         return checkNotNull(storedResult(db))
     }

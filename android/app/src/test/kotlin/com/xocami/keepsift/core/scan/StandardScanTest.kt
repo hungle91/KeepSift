@@ -46,7 +46,7 @@ class StandardScanTest {
     private val thumbnails = mutableMapOf<Long, Thumbnail>()
     private val loaded = mutableListOf<Long>()
     private val badThumbnails = mutableSetOf<Long>()
-    private var indexSkipped = 0
+    private var indexSkipped = mapOf<MediaKind, Int>()
 
     private val scan = StandardScan(
         db = db,
@@ -187,7 +187,7 @@ class StandardScanTest {
 
     @Test
     fun `items skipped at any stage are counted once and never grouped`() {
-        indexSkipped = 1
+        indexSkipped = mapOf(MediaKind.IMAGE to 1)
         photo(1, bytes(1000), minutes = 0)
         photo(2, bytes(1000), minutes = 1)
         files.remove(2)
@@ -199,6 +199,15 @@ class StandardScanTest {
         assertEquals(3L, result.skippedCount)
         assertEquals(emptyList<DupGroup>(), result.groups)
         assertFalse(2L in loaded)
+    }
+
+    @Test
+    fun `rows skipped while indexing count only when they are photos`() {
+        indexSkipped = mapOf(MediaKind.IMAGE to 1, MediaKind.VIDEO to 2)
+
+        val result = run()
+
+        assertEquals(1L, result.skippedCount)
     }
 
     @Test

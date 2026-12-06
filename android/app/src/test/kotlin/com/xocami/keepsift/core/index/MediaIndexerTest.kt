@@ -195,15 +195,15 @@ class MediaIndexerTest {
     @Test
     fun refreshIndexesImagesAndVideosAndCountsSkipped() {
         FakeMediaStore.images = cursor(row(1), row(2, size = null))
-        FakeMediaStore.videos = cursor(row(3))
+        FakeMediaStore.videos = cursor(row(3), row(4, size = 0))
         db.mediaIndex().upsert(listOf(entry(2), entry(5)))
         val progress = mutableListOf<Pair<Int, Int>>()
 
         val skipped = indexer().refresh { done, total -> progress += done to total }
 
-        assertEquals(1, skipped)
+        assertEquals(mapOf(MediaKind.IMAGE to 1, MediaKind.VIDEO to 1), skipped)
         assertEquals(setOf(entry(1), entry(3).copy(kind = MediaKind.VIDEO)), db.mediaIndex().all().toSet())
-        assertEquals(listOf(0 to 3, 1 to 3, 2 to 3, 3 to 3), progress)
+        assertEquals(listOf(0 to 4, 1 to 4, 2 to 4, 3 to 4, 4 to 4), progress)
     }
 
     @Test
@@ -268,7 +268,7 @@ class MediaIndexerTest {
         assertThrows(SecurityException::class.java) { indexer.refreshAudio() }
         assertEquals(emptyList<String>(), FakeMediaStore.queried)
 
-        assertEquals(0, indexer.refresh())
+        assertEquals(mapOf(MediaKind.IMAGE to 0, MediaKind.VIDEO to 0), indexer.refresh())
         assertEquals(listOf(entry(1)), db.mediaIndex().all())
     }
 

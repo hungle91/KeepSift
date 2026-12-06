@@ -36,9 +36,12 @@ class MediaIndexer(private val context: Context, private val db: KeepSiftDatabas
     /**
      * Photos and videos. Blocking; call off the main thread. Writes nothing if access is missing, the
      * query fails or [cancel] fires, so a lost permission never empties the index. Progress reports
-     * `(0, total)` once the rows are counted. Returns the number of skipped rows.
+     * `(0, total)` once the rows are counted. Returns the number of skipped rows of each kind.
      */
-    fun refresh(cancel: CancellationSignal? = null, onProgress: (done: Int, total: Int) -> Unit = { _, _ -> }): Int {
+    fun refresh(
+        cancel: CancellationSignal? = null,
+        onProgress: (done: Int, total: Int) -> Unit = { _, _ -> },
+    ): Map<MediaKind, Int> {
         // Without access MediaStore returns only this app's own files instead of throwing.
         if (!hasVisualAccess()) throw SecurityException("no photo and video access")
         return index(
@@ -55,13 +58,14 @@ class MediaIndexer(private val context: Context, private val db: KeepSiftDatabas
     fun refreshAudio(cancel: CancellationSignal? = null, onProgress: (done: Int, total: Int) -> Unit = { _, _ -> }): Int {
         if (!context.hasAudioAccess()) throw SecurityException("no audio access")
         return index(listOf(MediaKind.AUDIO to MediaStore.Audio.Media.getContentUri(VOLUME)), cancel, onProgress)
+            .getValue(MediaKind.AUDIO)
     }
 
     private fun index(
         collections: List<Pair<MediaKind, Uri>>,
         cancel: CancellationSignal?,
         onProgress: (done: Int, total: Int) -> Unit,
-    ): Int {
+    ): Map<MediaKind, Int> {
         val cursors = mutableListOf<Cursor>()
         val rows = try {
             collections.forEach { (_, uri) -> cursors += query(uri, cancel) }
@@ -72,14 +76,13 @@ class MediaIndexer(private val context: Context, private val db: KeepSiftDatabas
                 cancel?.throwIfCanceled()
                 onProgress(++done, total)
             }
-            collections.zip(cursors).flatMap { (collection, cursor) -> readEntries(cursor, collection.first, onRow) }
+            collections.zip(cursors).map { (collection, cursor) -> collection.first to readEntries(cursor, collection.first, onRow) }
         } finally {
             cursors.forEach(Cursor::close)
         }
         cancel?.throwIfCanceled()
-        val entries = rows.filterNotNull()
-        writeIndex(db, collections.mapTo(HashSet()) { it.first }, entries)
-        return rows.size - entries.size
+        writeIndex(db, collections.mapTo(HashSet()) { it.first }, rows.flatMap { it.second.filterNotNull() })
+        return rows.associate { (kind, kindRows) -> kind to kindRows.count { it == null } }
     }
 
     private fun granted(permission: String) =
