@@ -32,4 +32,39 @@ void main() {
       '4,1${nbsp}Mo',
     );
   });
+
+  test('formats en, de, ar and hi at the unit boundaries', () {
+    const sizes = [
+      0,
+      999,
+      1000,
+      4100000,
+      999999999,
+      1000000000,
+      123456700000000,
+    ];
+    // Hindi groups digits as lakh and crore.
+    const expected = {
+      'en': ['0 B', '999 B', '1 kB', '4.1 MB', '1 GB', '1 GB', '123,456.7 GB'],
+      'de': ['0 B', '999 B', '1 kB', '4,1 MB', '1 GB', '1 GB', '123.456,7 GB'],
+      'ar': [
+        '0 ب',
+        '999 ب',
+        '1 ك.ب',
+        '4.1 م.ب',
+        '1 غ.ب',
+        '1 غ.ب',
+        '123,456.7 غ.ب',
+      ],
+      'hi': ['0 B', '999 B', '1 kB', '4.1 MB', '1 GB', '1 GB', '1,23,456.7 GB'],
+    };
+    for (final MapEntry(key: locale, value: texts) in expected.entries) {
+      final l10n = lookupAppLocalizations(Locale(locale));
+      expect(
+        [for (final size in sizes) formatSize(l10n, size)],
+        [for (final text in texts) text.replaceFirst(' ', nbsp)],
+        reason: locale,
+      );
+    }
+  });
 }
