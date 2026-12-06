@@ -16,6 +16,15 @@ class AppLocalizationsPt extends AppLocalizations {
   String get scanButton => 'Analisar';
 
   @override
+  String get navHome => 'Início';
+
+  @override
+  String get navTrash => 'Lixeira';
+
+  @override
+  String get navSettings => 'Configurações';
+
+  @override
   String get reasonGroupExact => 'Idênticas byte a byte.';
 
   @override

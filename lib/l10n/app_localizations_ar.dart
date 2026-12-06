@@ -16,6 +16,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get scanButton => 'فحص';
 
   @override
+  String get navHome => 'الرئيسية';
+
+  @override
+  String get navTrash => 'المهملات';
+
+  @override
+  String get navSettings => 'الإعدادات';
+
+  @override
   String get reasonGroupExact => 'متطابقة بايتًا ببايت.';
 
   @override

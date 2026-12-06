@@ -16,6 +16,15 @@ class AppLocalizationsMs extends AppLocalizations {
   String get scanButton => 'Imbas';
 
   @override
+  String get navHome => 'Utama';
+
+  @override
+  String get navTrash => 'Sampah';
+
+  @override
+  String get navSettings => 'Tetapan';
+
+  @override
   String get reasonGroupExact => 'Sama hingga setiap bait.';
 
   @override

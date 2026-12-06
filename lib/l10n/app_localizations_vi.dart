@@ -16,6 +16,15 @@ class AppLocalizationsVi extends AppLocalizations {
   String get scanButton => 'Quét';
 
   @override
+  String get navHome => 'Trang chủ';
+
+  @override
+  String get navTrash => 'Thùng rác';
+
+  @override
+  String get navSettings => 'Cài đặt';
+
+  @override
   String get reasonGroupExact => 'Giống nhau từng byte.';
 
   @override

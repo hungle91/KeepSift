@@ -9,6 +9,18 @@
   "@scanButton": {
     "description": "Primary button on Home that starts a scan. Max 20 characters."
   },
+  "navHome": "Home",
+  "@navHome": {
+    "description": "Label of the Home tab in the bottom navigation bar. Max 14 characters."
+  },
+  "navTrash": "Trash",
+  "@navTrash": {
+    "description": "Label of the Trash tab in the bottom navigation bar, and the title of that screen. System trash, where deleted files are held. Max 14 characters."
+  },
+  "navSettings": "Settings",
+  "@navSettings": {
+    "description": "Label of the Settings tab in the bottom navigation bar, and the title of that screen. Max 14 characters."
+  },
   "reasonGroupExact": "Identical down to the byte.",
   "@reasonGroupExact": {
     "description": "First sentence of the reason line (§5.3) on a duplicate group card; the keeper sentence follows. Exact group: every photo is the same file. Wraps on the card. Max 70 characters."

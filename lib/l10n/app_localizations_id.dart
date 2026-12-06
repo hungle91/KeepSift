@@ -16,6 +16,15 @@ class AppLocalizationsId extends AppLocalizations {
   String get scanButton => 'Pindai';
 
   @override
+  String get navHome => 'Beranda';
+
+  @override
+  String get navTrash => 'Sampah';
+
+  @override
+  String get navSettings => 'Setelan';
+
+  @override
   String get reasonGroupExact => 'Identik hingga ke tiap byte.';
 
   @override

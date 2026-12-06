@@ -93,9 +93,9 @@ Material Icons (`Icons.*`), cỡ 24dp. Biểu tượng có hướng phải lật
 
 | Ý nghĩa | Biểu tượng |
 |---|---|
-| Trang chủ | `home` / `home_outlined` |
-| Thùng rác | `delete` / `delete_outlined` |
-| Cài đặt | `settings` / `settings_outlined` |
+| Trang chủ | `home` |
+| Thùng rác | `delete` |
+| Cài đặt | `tune` |
 | Ảnh, video, âm thanh | `image`, `videocam`, `audiotrack` |
 | Phần "Khác" | `info_outlined` |
 | Trùng 100%, chụp liên tiếp | `content_copy`, `burst_mode` |

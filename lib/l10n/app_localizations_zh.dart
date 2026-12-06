@@ -16,6 +16,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get scanButton => '扫描';
 
   @override
+  String get navHome => '首页';
+
+  @override
+  String get navTrash => '回收站';
+
+  @override
+  String get navSettings => '设置';
+
+  @override
   String get reasonGroupExact => '逐字节完全相同。';
 
   @override
@@ -117,6 +126,15 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get scanButton => '掃描';
+
+  @override
+  String get navHome => '首頁';
+
+  @override
+  String get navTrash => '垃圾桶';
+
+  @override
+  String get navSettings => '設定';
 
   @override
   String get reasonGroupExact => '逐位元組完全相同。';

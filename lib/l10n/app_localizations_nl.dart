@@ -16,6 +16,15 @@ class AppLocalizationsNl extends AppLocalizations {
   String get scanButton => 'Scannen';
 
   @override
+  String get navHome => 'Home';
+
+  @override
+  String get navTrash => 'Prullenbak';
+
+  @override
+  String get navSettings => 'Instellingen';
+
+  @override
   String get reasonGroupExact => 'Byte voor byte identiek.';
 
   @override

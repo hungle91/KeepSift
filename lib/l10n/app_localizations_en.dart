@@ -16,6 +16,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scanButton => 'Scan';
 
   @override
+  String get navHome => 'Home';
+
+  @override
+  String get navTrash => 'Trash';
+
+  @override
+  String get navSettings => 'Settings';
+
+  @override
   String get reasonGroupExact => 'Identical down to the byte.';
 
   @override
@@ -140,6 +149,15 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
   @override
   String get scanButton => '[Šçåñ]';
+
+  @override
+  String get navHome => '[Ĥöɱé]';
+
+  @override
+  String get navTrash => '[Ţŕåšĥ]';
+
+  @override
+  String get navSettings => '[Šéţţîñĝš~]';
 
   @override
   String get reasonGroupExact => '[Îðéñţîçåļ ðöŵñ ţö ţĥé ƀýţé.~~~~~~~~]';

@@ -16,6 +16,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get scanButton => '스캔';
 
   @override
+  String get navHome => '홈';
+
+  @override
+  String get navTrash => '휴지통';
+
+  @override
+  String get navSettings => '설정';
+
+  @override
   String get reasonGroupExact => '바이트 단위까지 동일합니다.';
 
   @override

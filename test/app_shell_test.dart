@@ -1,0 +1,139 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:keepsift/main.dart';
+import 'package:keepsift/ui/home_screen.dart';
+import 'package:material_ui/material_ui.dart';
+
+Finder inBar(String label) =>
+    find.descendant(of: find.byType(NavigationBar), matching: find.text(label));
+
+Finder inAppBar(String title) =>
+    find.descendant(of: find.byType(AppBar), matching: find.text(title));
+
+void useLocale(WidgetTester tester, Locale locale) {
+  tester.platformDispatcher.localesTestValue = [locale];
+  addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+}
+
+void usePhone(WidgetTester tester) {
+  tester.view.physicalSize = const Size(400, 800);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+}
+
+void main() {
+  testWidgets('three tabs in order, opening on Home', (tester) async {
+    useLocale(tester, const Locale('en'));
+    usePhone(tester);
+    await tester.pumpWidget(const KeepSiftApp());
+
+    final labels = tester
+        .widget<NavigationBar>(find.byType(NavigationBar))
+        .destinations
+        .map((d) => (d as NavigationDestination).label);
+    expect(labels, ['Home', 'Trash', 'Settings']);
+    expect(inAppBar('KeepSift'), findsOneWidget);
+
+    await tester.tap(inBar('Trash'));
+    await tester.pumpAndSettle();
+    expect(inAppBar('Trash'), findsOneWidget);
+    // Home stays alive offstage, which is what keeps its scroll position.
+    expect(find.byType(HomeScreen), findsNothing);
+    expect(find.byType(HomeScreen, skipOffstage: false), findsOneWidget);
+
+    await tester.tap(inBar('Settings'));
+    await tester.pumpAndSettle();
+    expect(inAppBar('Settings'), findsOneWidget);
+  });
+
+  testWidgets('a child screen covers the bar and Back goes up one level', (
+    tester,
+  ) async {
+    useLocale(tester, const Locale('en'));
+    usePhone(tester);
+    await tester.pumpWidget(const KeepSiftApp());
+    await tester.tap(inBar('Trash'));
+    await tester.pumpAndSettle();
+
+    Navigator.of(tester.element(inAppBar('Trash')))
+        .push(MaterialPageRoute<void>(builder: (_) => const Scaffold()));
+    await tester.pumpAndSettle();
+    expect(find.byType(NavigationBar), findsNothing);
+
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.byType(NavigationBar), findsOneWidget);
+    expect(inAppBar('Trash'), findsOneWidget);
+  });
+
+  void useSize(WidgetTester tester, Size size) {
+    tester.view.physicalSize = size;
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+  }
+
+  testWidgets('from 600dp a rail replaces the bar, content up to 640dp', (
+    tester,
+  ) async {
+    useLocale(tester, const Locale('en'));
+    useSize(tester, const Size(1000, 600));
+    await tester.pumpWidget(const KeepSiftApp());
+
+    expect(find.byType(NavigationBar), findsNothing);
+    final content = tester.getRect(find.byType(IndexedStack));
+    final rail = tester.getRect(find.byType(NavigationRail));
+    expect(content.width, 640);
+    expect(content.center.dx, (rail.right + 1000) / 2);
+
+    await tester.tap(find.byIcon(Icons.delete));
+    await tester.pumpAndSettle();
+    expect(inAppBar('Trash'), findsOneWidget);
+
+    // Rotating to a narrow window keeps the tab and its state.
+    final trash = tester.state(find.byType(Scaffold).last);
+    tester.view.physicalSize = const Size(400, 800);
+    await tester.pumpAndSettle();
+    expect(find.byType(NavigationBar), findsOneWidget);
+    expect(inAppBar('Trash'), findsOneWidget);
+    expect(tester.state(find.byType(Scaffold).last), same(trash));
+  });
+
+  testWidgets('in Arabic the rail is on the right', (tester) async {
+    useLocale(tester, const Locale('ar'));
+    useSize(tester, const Size(1000, 600));
+    await tester.pumpWidget(const KeepSiftApp());
+
+    expect(tester.getRect(find.byType(NavigationRail)).right, 1000);
+  });
+
+  testWidgets('the rail fits a short landscape window at 200% text', (
+    tester,
+  ) async {
+    useLocale(tester, const Locale('de'));
+    useSize(tester, const Size(640, 320));
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await tester.pumpWidget(const KeepSiftApp());
+
+    expect(find.byType(NavigationRail), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  // Every language: the labels are the narrowest text in the app.
+  for (final locale in appLocales()) {
+    testWidgets('$locale fits at 200% text on a narrow phone', (tester) async {
+      useLocale(tester, locale);
+      tester.view.physicalSize = const Size(320, 640);
+      tester.view.devicePixelRatio = 1;
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.view.reset);
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+
+      await tester.pumpWidget(const KeepSiftApp());
+      for (var tab = 0; tab < 3; tab++) {
+        await tester.tap(find.byType(NavigationDestination).at(tab));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+      }
+    });
+  }
+}

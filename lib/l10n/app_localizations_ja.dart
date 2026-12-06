@@ -16,6 +16,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get scanButton => 'スキャン';
 
   @override
+  String get navHome => 'ホーム';
+
+  @override
+  String get navTrash => 'ゴミ箱';
+
+  @override
+  String get navSettings => '設定';
+
+  @override
   String get reasonGroupExact => 'バイト単位で同一です。';
 
   @override

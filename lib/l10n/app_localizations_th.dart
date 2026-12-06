@@ -16,6 +16,15 @@ class AppLocalizationsTh extends AppLocalizations {
   String get scanButton => 'สแกน';
 
   @override
+  String get navHome => 'หน้าแรก';
+
+  @override
+  String get navTrash => 'ถังขยะ';
+
+  @override
+  String get navSettings => 'การตั้งค่า';
+
+  @override
   String get reasonGroupExact => 'เหมือนกันทุกไบต์';
 
   @override

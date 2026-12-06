@@ -16,6 +16,15 @@ class AppLocalizationsTr extends AppLocalizations {
   String get scanButton => 'Tara';
 
   @override
+  String get navHome => 'Ana sayfa';
+
+  @override
+  String get navTrash => 'Çöp kutusu';
+
+  @override
+  String get navSettings => 'Ayarlar';
+
+  @override
   String get reasonGroupExact => 'Bayt bayt aynı.';
 
   @override

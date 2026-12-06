@@ -16,6 +16,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get scanButton => 'Сканировать';
 
   @override
+  String get navHome => 'Главная';
+
+  @override
+  String get navTrash => 'Корзина';
+
+  @override
+  String get navSettings => 'Настройки';
+
+  @override
   String get reasonGroupExact => 'Совпадают побайтно.';
 
   @override

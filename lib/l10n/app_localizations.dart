@@ -150,6 +150,24 @@ abstract class AppLocalizations {
   /// **'Scan'**
   String get scanButton;
 
+  /// Label of the Home tab in the bottom navigation bar. Max 14 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get navHome;
+
+  /// Label of the Trash tab in the bottom navigation bar, and the title of that screen. System trash, where deleted files are held. Max 14 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Trash'**
+  String get navTrash;
+
+  /// Label of the Settings tab in the bottom navigation bar, and the title of that screen. Max 14 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get navSettings;
+
   /// First sentence of the reason line (§5.3) on a duplicate group card; the keeper sentence follows. Exact group: every photo is the same file. Wraps on the card. Max 70 characters.
   ///
   /// In en, this message translates to:

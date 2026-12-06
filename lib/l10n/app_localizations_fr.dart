@@ -16,6 +16,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get scanButton => 'Analyser';
 
   @override
+  String get navHome => 'Accueil';
+
+  @override
+  String get navTrash => 'Corbeille';
+
+  @override
+  String get navSettings => 'Paramètres';
+
+  @override
   String get reasonGroupExact => 'Identiques octet par octet.';
 
   @override

@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'l10n/app_localizations.dart';
-import 'ui/home_screen.dart';
+import 'ui/app_shell.dart';
 
 // Debug only: pseudo-locale for spotting clipped and hardcoded text.
 const pseudoLocale = Locale('en', 'XA');
@@ -58,7 +58,7 @@ class KeepSiftApp extends StatelessWidget {
         colorSchemeSeed: Colors.indigo,
         brightness: Brightness.dark,
       ),
-      home: const HomeScreen(),
+      home: const AppShell(),
     );
   }
 }

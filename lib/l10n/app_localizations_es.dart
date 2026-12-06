@@ -16,6 +16,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get scanButton => 'Analizar';
 
   @override
+  String get navHome => 'Inicio';
+
+  @override
+  String get navTrash => 'Papelera';
+
+  @override
+  String get navSettings => 'Ajustes';
+
+  @override
   String get reasonGroupExact => 'Idénticas byte a byte.';
 
   @override

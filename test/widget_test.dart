@@ -18,7 +18,7 @@ void main() {
 
     await tester.pumpWidget(const KeepSiftApp());
 
-    final context = tester.element(find.byType(Scaffold));
+    final context = tester.element(find.byType(IndexedStack));
     expect(Directionality.of(context), TextDirection.rtl);
   });
 

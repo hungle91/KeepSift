@@ -16,6 +16,15 @@ class AppLocalizationsIt extends AppLocalizations {
   String get scanButton => 'Scansiona';
 
   @override
+  String get navHome => 'Home';
+
+  @override
+  String get navTrash => 'Cestino';
+
+  @override
+  String get navSettings => 'Impostazioni';
+
+  @override
   String get reasonGroupExact => 'Identiche byte per byte.';
 
   @override

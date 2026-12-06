@@ -16,6 +16,15 @@ class AppLocalizationsHi extends AppLocalizations {
   String get scanButton => 'स्कैन करें';
 
   @override
+  String get navHome => 'होम';
+
+  @override
+  String get navTrash => 'ट्रैश';
+
+  @override
+  String get navSettings => 'सेटिंग';
+
+  @override
   String get reasonGroupExact => 'बाइट-दर-बाइट एक जैसी।';
 
   @override
