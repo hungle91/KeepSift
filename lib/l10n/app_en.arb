@@ -242,5 +242,79 @@
   "loadingLabel": "Loading",
   "@loadingLabel": {
     "description": "Screen-reader label of the placeholder shown while Home loads. Max 20 characters."
+  },
+  "scanTitle": "Scanning",
+  "@scanTitle": {
+    "description": "App bar title of the scanning screen. Max 20 characters."
+  },
+  "scanPreparing": "Getting ready",
+  "@scanPreparing": {
+    "description": "Heading shown while a scan starts and the amount of work is not known yet. Max 30 characters."
+  },
+  "scanStageIndexing": "Indexing your library",
+  "@scanStageIndexing": {
+    "description": "Scan stage 1 in the stage list: reading the media library. Max 40 characters."
+  },
+  "scanStageQuickHash": "Comparing content",
+  "@scanStageQuickHash": {
+    "description": "Scan stage 2 in the stage list: a quick comparison of file content. Max 40 characters."
+  },
+  "scanStageFullHash": "Confirming identical photos",
+  "@scanStageFullHash": {
+    "description": "Scan stage 3 in the stage list: confirming exact duplicates. Max 40 characters."
+  },
+  "scanStageBurst": "Finding burst shots",
+  "@scanStageBurst": {
+    "description": "Scan stage 4 in the stage list: finding photos taken in quick succession. Max 40 characters."
+  },
+  "scanBackgroundNotify": "You can leave this screen. The scan keeps running and shows in a notification.",
+  "@scanBackgroundNotify": {
+    "description": "Note under the stage list when notifications are available: the scan goes on if the user leaves. Wraps. Max 90 characters."
+  },
+  "scanBackground": "You can leave this screen. The scan keeps running.",
+  "@scanBackground": {
+    "description": "Note under the stage list when notifications are not allowed: the scan goes on if the user leaves. Wraps. Max 60 characters."
+  },
+  "scanNotifyButton": "Show progress in a notification",
+  "@scanNotifyButton": {
+    "description": "Text button that asks the system for notification permission. Max 40 characters."
+  },
+  "scanCancelButton": "Cancel",
+  "@scanCancelButton": {
+    "description": "Button at the bottom of the scanning screen that stops the scan. Max 20 characters."
+  },
+  "scanErrorTitle": "Scan stopped",
+  "@scanErrorTitle": {
+    "description": "Title of the full-screen error when a scan stopped on its own. Max 30 characters."
+  },
+  "scanNoAccessBody": "Photo access was removed. Nothing was deleted.",
+  "@scanNoAccessBody": {
+    "description": "One sentence under the error title: the photo permission was withdrawn during the scan. Wraps. Max 80 characters."
+  },
+  "scanFailedBody": "Something went wrong during the scan. Nothing was deleted.",
+  "@scanFailedBody": {
+    "description": "One sentence under the error title: the scan failed for another reason. Wraps. Max 80 characters."
+  },
+  "scanGrantAccessButton": "Allow access again",
+  "@scanGrantAccessButton": {
+    "description": "Button on the error that opens the system settings to allow photo access again. Max 25 characters."
+  },
+  "scanProgressLabel": "Scan progress",
+  "@scanProgressLabel": {
+    "description": "Screen-reader label of the scan progress bar. Max 30 characters."
+  },
+  "scanProgress": "{done} / {total}",
+  "@scanProgress": {
+    "description": "Items processed out of the total in the current scan stage, e.g. \"1,240 / 3,860\". Numbers are formatted by locale. Max 25 characters.",
+    "placeholders": {
+      "done": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
   }
 }

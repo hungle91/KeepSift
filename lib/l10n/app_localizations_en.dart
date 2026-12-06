@@ -194,6 +194,68 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get loadingLabel => 'Loading';
+
+  @override
+  String get scanTitle => 'Scanning';
+
+  @override
+  String get scanPreparing => 'Getting ready';
+
+  @override
+  String get scanStageIndexing => 'Indexing your library';
+
+  @override
+  String get scanStageQuickHash => 'Comparing content';
+
+  @override
+  String get scanStageFullHash => 'Confirming identical photos';
+
+  @override
+  String get scanStageBurst => 'Finding burst shots';
+
+  @override
+  String get scanBackgroundNotify =>
+      'You can leave this screen. The scan keeps running and shows in a notification.';
+
+  @override
+  String get scanBackground =>
+      'You can leave this screen. The scan keeps running.';
+
+  @override
+  String get scanNotifyButton => 'Show progress in a notification';
+
+  @override
+  String get scanCancelButton => 'Cancel';
+
+  @override
+  String get scanErrorTitle => 'Scan stopped';
+
+  @override
+  String get scanNoAccessBody =>
+      'Photo access was removed. Nothing was deleted.';
+
+  @override
+  String get scanFailedBody =>
+      'Something went wrong during the scan. Nothing was deleted.';
+
+  @override
+  String get scanGrantAccessButton => 'Allow access again';
+
+  @override
+  String get scanProgressLabel => 'Scan progress';
+
+  @override
+  String scanProgress(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$doneString / $totalString';
+  }
 }
 
 /// The translations for English (`en_XA`).
@@ -386,4 +448,66 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
   @override
   String get loadingLabel => '[Ļöåðîñĝ~]';
+
+  @override
+  String get scanTitle => '[Šçåññîñĝ~]';
+
+  @override
+  String get scanPreparing => '[Ĝéţţîñĝ ŕéåðý~~~]';
+
+  @override
+  String get scanStageIndexing => '[Îñðéẋîñĝ ýöûŕ ļîƀŕåŕý~~~~~~]';
+
+  @override
+  String get scanStageQuickHash => '[Çöɱþåŕîñĝ çöñţéñţ~~~~]';
+
+  @override
+  String get scanStageFullHash => '[Çöñƒîŕɱîñĝ îðéñţîçåļ þĥöţöš~~~~~~~~]';
+
+  @override
+  String get scanStageBurst => '[Ƒîñðîñĝ ƀûŕšţ šĥöţš~~~~~]';
+
+  @override
+  String get scanBackgroundNotify =>
+      '[Ýöû çåñ ļéåṽé ţĥîš šçŕééñ. Ţĥé šçåñ ķééþš ŕûññîñĝ åñð šĥöŵš îñ å ñöţîƒîçåţîöñ.~~~~~~~~~~~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get scanBackground =>
+      '[Ýöû çåñ ļéåṽé ţĥîš šçŕééñ. Ţĥé šçåñ ķééþš ŕûññîñĝ.~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get scanNotifyButton => '[Šĥöŵ þŕöĝŕéšš îñ å ñöţîƒîçåţîöñ~~~~~~~~~]';
+
+  @override
+  String get scanCancelButton => '[Çåñçéļ~]';
+
+  @override
+  String get scanErrorTitle => '[Šçåñ šţöþþéð~~~]';
+
+  @override
+  String get scanNoAccessBody =>
+      '[Þĥöţö åççéšš ŵåš ŕéɱöṽéð. Ñöţĥîñĝ ŵåš ðéļéţéð.~~~~~~~~~~~~~~~]';
+
+  @override
+  String get scanFailedBody =>
+      '[Šöɱéţĥîñĝ ŵéñţ ŵŕöñĝ ðûŕîñĝ ţĥé šçåñ. Ñöţĥîñĝ ŵåš ðéļéţéð.~~~~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get scanGrantAccessButton => '[Åļļöŵ åççéšš åĝåîñ~~~~~]';
+
+  @override
+  String get scanProgressLabel => '[Šçåñ þŕöĝŕéšš~~~]';
+
+  @override
+  String scanProgress(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '[$doneString / $totalString]';
+  }
 }

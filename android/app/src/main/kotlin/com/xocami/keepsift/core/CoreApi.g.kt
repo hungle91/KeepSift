@@ -256,6 +256,25 @@ enum class ScanFailure(val raw: Int) {
   }
 }
 
+/**
+ * [notRequired]: Android before 13, where notifications need no permission.
+ * [permanentlyDenied]: the system no longer shows its dialog.
+ */
+enum class NotificationPermission(val raw: Int) {
+  GRANTED(0),
+  DENIED(1),
+  PERMANENTLY_DENIED(2),
+  NOT_REQUIRED(3);
+
+  companion object {
+    private val pigeonValues = values()
+
+    fun ofRaw(raw: Int): NotificationPermission? {
+      return pigeonValues.getOrNull(raw)
+    }
+  }
+}
+
 /** Generated class from Pigeon that represents data sent in messages. */
 data class StorageSummary (
   val totalBytes: Long,
@@ -567,31 +586,36 @@ private open class CoreApiPigeonCodec : StandardMessageCodec() {
         }
       }
       133.toByte() -> {
-        (readValue(buffer) as? List<Any?>)?.let {
-          StorageSummary.fromList(it)
+        (readValue(buffer) as Long?)?.let {
+          NotificationPermission.ofRaw(it.toInt())
         }
       }
       134.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          DupGroup.fromList(it)
+          StorageSummary.fromList(it)
         }
       }
       135.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          ScanProgress.fromList(it)
+          DupGroup.fromList(it)
         }
       }
       136.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          ScanResult.fromList(it)
+          ScanProgress.fromList(it)
         }
       }
       137.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          ScanCancelled.fromList(it)
+          ScanResult.fromList(it)
         }
       }
       138.toByte() -> {
+        (readValue(buffer) as? List<Any?>)?.let {
+          ScanCancelled.fromList(it)
+        }
+      }
+      139.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
           ScanFailed.fromList(it)
         }
@@ -617,28 +641,32 @@ private open class CoreApiPigeonCodec : StandardMessageCodec() {
         stream.write(132)
         writeValue(stream, value.raw.toLong())
       }
-      is StorageSummary -> {
+      is NotificationPermission -> {
         stream.write(133)
-        writeValue(stream, value.toList())
+        writeValue(stream, value.raw.toLong())
       }
-      is DupGroup -> {
+      is StorageSummary -> {
         stream.write(134)
         writeValue(stream, value.toList())
       }
-      is ScanProgress -> {
+      is DupGroup -> {
         stream.write(135)
         writeValue(stream, value.toList())
       }
-      is ScanResult -> {
+      is ScanProgress -> {
         stream.write(136)
         writeValue(stream, value.toList())
       }
-      is ScanCancelled -> {
+      is ScanResult -> {
         stream.write(137)
         writeValue(stream, value.toList())
       }
-      is ScanFailed -> {
+      is ScanCancelled -> {
         stream.write(138)
+        writeValue(stream, value.toList())
+      }
+      is ScanFailed -> {
+        stream.write(139)
         writeValue(stream, value.toList())
       }
       else -> super.writeValue(stream, value)
@@ -795,6 +823,73 @@ interface CoreHostApi {
               }
               reply.reply(wrapped)
             }
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+    }
+  }
+}
+/** Generated interface from Pigeon that represents a handler of messages from Flutter. */
+interface PermissionHostApi {
+  fun notificationPermission(): NotificationPermission
+  suspend fun requestNotificationPermission(): NotificationPermission
+  /** The system settings page of this app. */
+  fun openAppSettings()
+
+  companion object {
+    /** The codec used by PermissionHostApi. */
+    val codec: MessageCodec<Any?> by lazy {
+      CoreApiPigeonCodec()
+    }
+    /** Sets up an instance of `PermissionHostApi` to handle messages through the `binaryMessenger`. */
+    @JvmOverloads
+    fun setUp(binaryMessenger: BinaryMessenger, api: PermissionHostApi?, messageChannelSuffix: String = "") {
+      val separatedMessageChannelSuffix = if (messageChannelSuffix.isNotEmpty()) ".$messageChannelSuffix" else ""
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.keepsift.PermissionHostApi.notificationPermission$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { _, reply ->
+            val wrapped: List<Any?> = try {
+              listOf(api.notificationPermission())
+            } catch (exception: Throwable) {
+              CoreApiPigeonUtils.wrapError(exception)
+            }
+            reply.reply(wrapped)
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.keepsift.PermissionHostApi.requestNotificationPermission$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { _, reply ->
+            CoroutineScope(Dispatchers.Main).launch {
+              val wrapped: List<Any?> = try {
+                listOf(api.requestNotificationPermission())
+              } catch (exception: Throwable) {
+                CoreApiPigeonUtils.wrapError(exception)
+              }
+              reply.reply(wrapped)
+            }
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.keepsift.PermissionHostApi.openAppSettings$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { _, reply ->
+            val wrapped: List<Any?> = try {
+              api.openAppSettings()
+              listOf(null)
+            } catch (exception: Throwable) {
+              CoreApiPigeonUtils.wrapError(exception)
+            }
+            reply.reply(wrapped)
           }
         } else {
           channel.setMessageHandler(null)

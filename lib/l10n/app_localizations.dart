@@ -353,6 +353,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Loading'**
   String get loadingLabel;
+
+  /// App bar title of the scanning screen. Max 20 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanning'**
+  String get scanTitle;
+
+  /// Heading shown while a scan starts and the amount of work is not known yet. Max 30 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting ready'**
+  String get scanPreparing;
+
+  /// Scan stage 1 in the stage list: reading the media library. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Indexing your library'**
+  String get scanStageIndexing;
+
+  /// Scan stage 2 in the stage list: a quick comparison of file content. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Comparing content'**
+  String get scanStageQuickHash;
+
+  /// Scan stage 3 in the stage list: confirming exact duplicates. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirming identical photos'**
+  String get scanStageFullHash;
+
+  /// Scan stage 4 in the stage list: finding photos taken in quick succession. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding burst shots'**
+  String get scanStageBurst;
+
+  /// Note under the stage list when notifications are available: the scan goes on if the user leaves. Wraps. Max 90 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'You can leave this screen. The scan keeps running and shows in a notification.'**
+  String get scanBackgroundNotify;
+
+  /// Note under the stage list when notifications are not allowed: the scan goes on if the user leaves. Wraps. Max 60 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'You can leave this screen. The scan keeps running.'**
+  String get scanBackground;
+
+  /// Text button that asks the system for notification permission. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Show progress in a notification'**
+  String get scanNotifyButton;
+
+  /// Button at the bottom of the scanning screen that stops the scan. Max 20 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get scanCancelButton;
+
+  /// Title of the full-screen error when a scan stopped on its own. Max 30 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan stopped'**
+  String get scanErrorTitle;
+
+  /// One sentence under the error title: the photo permission was withdrawn during the scan. Wraps. Max 80 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo access was removed. Nothing was deleted.'**
+  String get scanNoAccessBody;
+
+  /// One sentence under the error title: the scan failed for another reason. Wraps. Max 80 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong during the scan. Nothing was deleted.'**
+  String get scanFailedBody;
+
+  /// Button on the error that opens the system settings to allow photo access again. Max 25 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow access again'**
+  String get scanGrantAccessButton;
+
+  /// Screen-reader label of the scan progress bar. Max 30 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan progress'**
+  String get scanProgressLabel;
+
+  /// Items processed out of the total in the current scan stage, e.g. "1,240 / 3,860". Numbers are formatted by locale. Max 25 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} / {total}'**
+  String scanProgress(int done, int total);
 }
 
 class _AppLocalizationsDelegate

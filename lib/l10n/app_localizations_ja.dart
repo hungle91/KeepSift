@@ -169,4 +169,62 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get loadingLabel => '読み込み中';
+
+  @override
+  String get scanTitle => 'スキャン中';
+
+  @override
+  String get scanPreparing => '準備中';
+
+  @override
+  String get scanStageIndexing => 'ライブラリをインデックス化';
+
+  @override
+  String get scanStageQuickHash => '内容を比較';
+
+  @override
+  String get scanStageFullHash => '同一の写真を確認';
+
+  @override
+  String get scanStageBurst => '連続撮影を検索';
+
+  @override
+  String get scanBackgroundNotify => 'この画面を離れても大丈夫です。スキャンは続行され、通知に表示されます。';
+
+  @override
+  String get scanBackground => 'この画面を離れても大丈夫です。スキャンは続行されます。';
+
+  @override
+  String get scanNotifyButton => '進捗を通知で表示';
+
+  @override
+  String get scanCancelButton => 'キャンセル';
+
+  @override
+  String get scanErrorTitle => 'スキャンを停止しました';
+
+  @override
+  String get scanNoAccessBody => '写真へのアクセスが取り消されました。何も削除されていません。';
+
+  @override
+  String get scanFailedBody => 'スキャン中にエラーが発生しました。何も削除されていません。';
+
+  @override
+  String get scanGrantAccessButton => 'アクセスを再度許可';
+
+  @override
+  String get scanProgressLabel => 'スキャンの進捗';
+
+  @override
+  String scanProgress(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$doneString / $totalString';
+  }
 }

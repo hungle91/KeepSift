@@ -169,4 +169,62 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get loadingLabel => '로드 중';
+
+  @override
+  String get scanTitle => '검사 중';
+
+  @override
+  String get scanPreparing => '준비 중';
+
+  @override
+  String get scanStageIndexing => '라이브러리 색인 중';
+
+  @override
+  String get scanStageQuickHash => '내용 비교 중';
+
+  @override
+  String get scanStageFullHash => '동일한 사진 확인 중';
+
+  @override
+  String get scanStageBurst => '연속 촬영 사진 찾는 중';
+
+  @override
+  String get scanBackgroundNotify => '이 화면을 나가도 됩니다. 검사는 계속되며 알림에 표시됩니다.';
+
+  @override
+  String get scanBackground => '이 화면을 나가도 됩니다. 검사는 계속됩니다.';
+
+  @override
+  String get scanNotifyButton => '알림에 진행 상황 표시';
+
+  @override
+  String get scanCancelButton => '취소';
+
+  @override
+  String get scanErrorTitle => '검사가 중단되었습니다';
+
+  @override
+  String get scanNoAccessBody => '사진 접근 권한이 해제되었습니다. 삭제된 항목은 없습니다.';
+
+  @override
+  String get scanFailedBody => '검사 중 오류가 발생했습니다. 삭제된 항목은 없습니다.';
+
+  @override
+  String get scanGrantAccessButton => '권한 다시 허용';
+
+  @override
+  String get scanProgressLabel => '검사 진행률';
+
+  @override
+  String scanProgress(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$doneString / $totalString';
+  }
 }

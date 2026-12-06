@@ -202,4 +202,66 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get loadingLabel => 'Chargement';
+
+  @override
+  String get scanTitle => 'Analyse en cours';
+
+  @override
+  String get scanPreparing => 'Préparation';
+
+  @override
+  String get scanStageIndexing => 'Indexation de la photothèque';
+
+  @override
+  String get scanStageQuickHash => 'Comparaison du contenu';
+
+  @override
+  String get scanStageFullHash => 'Confirmation des photos identiques';
+
+  @override
+  String get scanStageBurst => 'Recherche des rafales';
+
+  @override
+  String get scanBackgroundNotify =>
+      'Vous pouvez quitter cet écran. L\'analyse continue et s\'affiche dans une notification.';
+
+  @override
+  String get scanBackground =>
+      'Vous pouvez quitter cet écran. L\'analyse continue.';
+
+  @override
+  String get scanNotifyButton => 'Progression dans une notification';
+
+  @override
+  String get scanCancelButton => 'Annuler';
+
+  @override
+  String get scanErrorTitle => 'Analyse interrompue';
+
+  @override
+  String get scanNoAccessBody =>
+      'L\'accès aux photos a été retiré. Rien n\'a été supprimé.';
+
+  @override
+  String get scanFailedBody =>
+      'Une erreur est survenue pendant l\'analyse. Rien n\'a été supprimé.';
+
+  @override
+  String get scanGrantAccessButton => 'Réautoriser l\'accès';
+
+  @override
+  String get scanProgressLabel => 'Progression de l\'analyse';
+
+  @override
+  String scanProgress(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$doneString / $totalString';
+  }
 }

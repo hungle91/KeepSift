@@ -117,6 +117,21 @@ abstract class CoreHostApi {
   bool deletePermanently(List<int> mediaIds);
 }
 
+/// [notRequired]: Android before 13, where notifications need no permission.
+/// [permanentlyDenied]: the system no longer shows its dialog.
+enum NotificationPermission { granted, denied, permanentlyDenied, notRequired }
+
+@HostApi()
+abstract class PermissionHostApi {
+  NotificationPermission notificationPermission();
+
+  @async
+  NotificationPermission requestNotificationPermission();
+
+  /// The system settings page of this app.
+  void openAppSettings();
+}
+
 @EventChannelApi()
 abstract class CoreEventApi {
   /// A new listener first gets the latest progress of a scan still running.

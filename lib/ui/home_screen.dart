@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -7,7 +9,9 @@ import '../l10n/app_localizations.dart';
 import '../logic/format_size.dart';
 import '../logic/home_view_model.dart';
 import '../logic/other_bytes.dart';
+import '../logic/scan_view_model.dart';
 import 'category_row.dart';
+import 'scan_screen.dart';
 import 'state_view.dart';
 import 'status_banner.dart';
 import 'storage_ruler.dart';
@@ -116,8 +120,14 @@ class _HomeBodyState extends State<_HomeBody> with WidgetsBindingObserver {
                   Space.s16,
                 ),
                 child: FilledButton(
-                  // Disabled until the scan screen exists.
-                  onPressed: null,
+                  onPressed: () {
+                    unawaited(context.read<ScanViewModel>().start());
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const ScanScreen(),
+                      ),
+                    );
+                  },
                   style: FilledButton.styleFrom(
                     minimumSize: const Size.fromHeight(56),
                     textStyle: Theme.of(context).textTheme.titleMedium,

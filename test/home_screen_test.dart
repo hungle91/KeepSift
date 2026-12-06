@@ -33,7 +33,7 @@ final scanButton = find.widgetWithText(FilledButton, 'Scan');
 const bannerText = 'Cannot read device storage. Showing the last numbers.';
 
 void main() {
-  testWidgets('success: figures, ruler label, four rows, disabled Scan', (
+  testWidgets('success: figures, ruler label, four rows, enabled Scan', (
     tester,
   ) async {
     await pumpHome(tester, FakeStorage());
@@ -58,7 +58,7 @@ void main() {
       tester.getSemantics(find.byType(StorageRuler)).label,
       'Photos 42.1 GB, videos 38.7 GB, audio 4.2 GB, other 33.6 GB, free 9.4 GB',
     );
-    expect(tester.widget<FilledButton>(scanButton).onPressed, isNull);
+    expect(tester.widget<FilledButton>(scanButton).onPressed, isNotNull);
     expect(find.text(bannerText), findsNothing);
   });
 

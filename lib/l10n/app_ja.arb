@@ -34,5 +34,21 @@
   "storageErrorTitle": "ストレージを読み取れません",
   "storageErrorBody": "端末のストレージの読み取り中に問題が発生しました。もう一度お試しください。",
   "retryButton": "再試行",
-  "loadingLabel": "読み込み中"
+  "loadingLabel": "読み込み中",
+  "scanTitle": "スキャン中",
+  "scanPreparing": "準備中",
+  "scanStageIndexing": "ライブラリをインデックス化",
+  "scanStageQuickHash": "内容を比較",
+  "scanStageFullHash": "同一の写真を確認",
+  "scanStageBurst": "連続撮影を検索",
+  "scanBackgroundNotify": "この画面を離れても大丈夫です。スキャンは続行され、通知に表示されます。",
+  "scanBackground": "この画面を離れても大丈夫です。スキャンは続行されます。",
+  "scanNotifyButton": "進捗を通知で表示",
+  "scanCancelButton": "キャンセル",
+  "scanErrorTitle": "スキャンを停止しました",
+  "scanNoAccessBody": "写真へのアクセスが取り消されました。何も削除されていません。",
+  "scanFailedBody": "スキャン中にエラーが発生しました。何も削除されていません。",
+  "scanGrantAccessButton": "アクセスを再度許可",
+  "scanProgressLabel": "スキャンの進捗",
+  "scanProgress": "{done} / {total}"
 }

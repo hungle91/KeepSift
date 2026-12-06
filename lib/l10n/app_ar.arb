@@ -34,5 +34,21 @@
   "storageErrorTitle": "تعذّرت قراءة التخزين",
   "storageErrorBody": "حدث خطأ أثناء قراءة مساحة تخزين الهاتف. حاول مرة أخرى.",
   "retryButton": "إعادة المحاولة",
-  "loadingLabel": "جارٍ التحميل"
+  "loadingLabel": "جارٍ التحميل",
+  "scanTitle": "جارٍ الفحص",
+  "scanPreparing": "جارٍ التحضير",
+  "scanStageIndexing": "فهرسة المكتبة",
+  "scanStageQuickHash": "مقارنة المحتوى",
+  "scanStageFullHash": "تأكيد الصور المتطابقة",
+  "scanStageBurst": "البحث عن اللقطات المتتابعة",
+  "scanBackgroundNotify": "يمكنك مغادرة هذه الشاشة. يستمر الفحص ويظهر في الإشعارات.",
+  "scanBackground": "يمكنك مغادرة هذه الشاشة. يستمر الفحص في العمل.",
+  "scanNotifyButton": "عرض التقدّم في الإشعارات",
+  "scanCancelButton": "إلغاء",
+  "scanErrorTitle": "توقف الفحص",
+  "scanNoAccessBody": "تمت إزالة إذن الوصول إلى الصور. لم يُحذف أي شيء.",
+  "scanFailedBody": "حدث خطأ أثناء الفحص. لم يُحذف أي شيء.",
+  "scanGrantAccessButton": "منح الإذن مرة أخرى",
+  "scanProgressLabel": "تقدّم الفحص",
+  "scanProgress": "{done} / {total}"
 }

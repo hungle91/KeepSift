@@ -1,0 +1,297 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+
+import '../data/core_api.g.dart';
+import '../data/permission_repository.dart';
+import '../l10n/app_localizations.dart';
+import '../logic/scan_view_model.dart';
+import 'state_view.dart';
+import 'theme.dart';
+
+/// S03. Back only leaves; the scan belongs to [ScanViewModel] and goes on.
+class ScanScreen extends StatefulWidget {
+  const ScanScreen({super.key});
+
+  @override
+  State<ScanScreen> createState() => _ScanScreenState();
+}
+
+class _ScanScreenState extends State<ScanScreen> {
+  late final ScanViewModel _model;
+  late final PermissionRepository _permissions;
+  late bool _wasRunning;
+  var _cancelling = false;
+  NotificationPermission? _notification;
+
+  @override
+  void initState() {
+    super.initState();
+    _model = context.read<ScanViewModel>();
+    _permissions = context.read<PermissionRepository>();
+    _wasRunning = _model.running;
+    _model.addListener(_onModel);
+    _readNotification();
+  }
+
+  @override
+  void dispose() {
+    _model.removeListener(_onModel);
+    super.dispose();
+  }
+
+  Future<void> _readNotification() async {
+    try {
+      final state = await _permissions.notification();
+      if (mounted) setState(() => _notification = state);
+    } catch (_) {
+      // Unknown: the note promises no notification and the button stays hidden.
+    }
+  }
+
+  void _onModel() {
+    final ended = _wasRunning && !_model.running;
+    _wasRunning = _model.running;
+    if (!ended || _model.failure != null || !mounted) return;
+    // A result and a cancel both leave for S02 until S04 (#44) opens the groups on a result.
+    Navigator.of(context).pop();
+  }
+
+  Future<void> _cancel() async {
+    setState(() => _cancelling = true);
+    try {
+      await _model.cancel();
+    } catch (_) {
+      if (mounted) setState(() => _cancelling = false);
+    }
+  }
+
+  Future<void> _retry() async {
+    setState(() => _cancelling = false);
+    await _model.start();
+  }
+
+  Future<void> _askNotification() async {
+    final state = await _permissions.requestNotification();
+    if (mounted) setState(() => _notification = state);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final failure = context.select<ScanViewModel, ScanFailure?>(
+      (m) => m.failure,
+    );
+    if (failure != null) {
+      final noAccess = failure == ScanFailure.noAccess;
+      return Scaffold(
+        appBar: AppBar(title: Text(l10n.scanTitle)),
+        body: StateView(
+          icon: Icons.warning,
+          title: l10n.scanErrorTitle,
+          body: noAccess ? l10n.scanNoAccessBody : l10n.scanFailedBody,
+          actionLabel: noAccess ? l10n.scanGrantAccessButton : l10n.retryButton,
+          onAction: noAccess ? _permissions.openAppSettings : _retry,
+        ),
+      );
+    }
+    final progress = context.select<ScanViewModel, ScanProgress?>(
+      (m) => m.progress,
+    );
+    final canNotify =
+        _notification == NotificationPermission.granted ||
+        _notification == NotificationPermission.notRequired;
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.scanTitle)),
+      body: Column(
+        children: [
+          Expanded(
+            child: SingleChildScrollView(
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                Space.s16,
+                Space.s8,
+                Space.s16,
+                Space.s16,
+              ),
+              child: progress == null || progress.total <= 0
+                  ? _Preparing(l10n.scanPreparing)
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      spacing: Space.s16,
+                      children: [
+                        _Progress(progress),
+                        _Stages(progress.stage),
+                        Text(
+                          canNotify
+                              ? l10n.scanBackgroundNotify
+                              : l10n.scanBackground,
+                          style: Theme.of(context).textTheme.bodyLarge!
+                              .copyWith(
+                                color: Theme.of(context)
+                                    .colorScheme
+                                    .onSurfaceVariant,
+                              ),
+                        ),
+                        if (_notification == NotificationPermission.denied)
+                          Align(
+                            alignment: AlignmentDirectional.centerStart,
+                            child: TextButton(
+                              onPressed: _askNotification,
+                              child: Text(l10n.scanNotifyButton),
+                            ),
+                          ),
+                      ],
+                    ),
+            ),
+          ),
+          SafeArea(
+            top: false,
+            child: Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                Space.s16,
+                Space.s8,
+                Space.s16,
+                Space.s16,
+              ),
+              child: OutlinedButton(
+                onPressed: _cancelling ? null : _cancel,
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size.fromHeight(56),
+                  textStyle: Theme.of(context).textTheme.titleMedium,
+                ),
+                child: Text(l10n.scanCancelButton),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Total not known yet: a title and an indeterminate bar.
+class _Preparing extends StatelessWidget {
+  const _Preparing(this.title);
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    spacing: Space.s16,
+    children: [
+      Text(title, style: Theme.of(context).textTheme.titleMedium),
+      _Bar(label: title),
+    ],
+  );
+}
+
+class _Progress extends StatelessWidget {
+  const _Progress(this.progress);
+
+  final ScanProgress progress;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: Space.s16,
+      children: [
+        Semantics(
+          header: true,
+          child: Text(
+            l10n.scanProgress(progress.done, progress.total),
+            style: Theme.of(context).textTheme.displaySmall!
+                .copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
+          ),
+        ),
+        _Bar(
+          label: l10n.scanProgressLabel,
+          value: (progress.done / progress.total).clamp(0, 1),
+        ),
+      ],
+    );
+  }
+}
+
+class _Bar extends StatelessWidget {
+  const _Bar({required this.label, this.value});
+
+  final String label;
+
+  /// Null draws the indeterminate bar.
+  final double? value;
+
+  @override
+  Widget build(BuildContext context) => LinearProgressIndicator(
+    value: value,
+    minHeight: 4,
+    borderRadius: BorderRadius.circular(Radii.full),
+    backgroundColor: Theme.of(context).colorScheme.surfaceContainer,
+    semanticsLabel: label,
+    semanticsValue: value == null ? null : '${(value! * 100).round()}%',
+  );
+}
+
+class _Stages extends StatelessWidget {
+  const _Stages(this.current);
+
+  final ScanStage current;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final names = {
+      ScanStage.indexing: l10n.scanStageIndexing,
+      ScanStage.quickHash: l10n.scanStageQuickHash,
+      ScanStage.fullHash: l10n.scanStageFullHash,
+      ScanStage.burst: l10n.scanStageBurst,
+    };
+    return Card(
+      elevation: 0,
+      margin: EdgeInsets.zero,
+      color: theme.colorScheme.surfaceContainerLow,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(Radii.md),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(Space.s16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: Space.s8,
+          children: [
+            for (final stage in ScanStage.values)
+              ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 56),
+                child: Row(
+                  spacing: 12,
+                  children: [
+                    SizedBox.square(
+                      dimension: 24,
+                      child: stage.index < current.index
+                          ? Icon(
+                              Icons.check_circle,
+                              color: theme.colorScheme.primary,
+                            )
+                          : null,
+                    ),
+                    Expanded(
+                      child: Text(
+                        names[stage]!,
+                        style: theme.textTheme.bodyLarge!.copyWith(
+                          fontWeight: stage == current
+                              ? FontWeight.w600
+                              : FontWeight.w400,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}

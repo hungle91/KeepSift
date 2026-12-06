@@ -108,6 +108,10 @@ enum GroupType { exact, burst, similar }
 /// [noAccess]: photo and video access is missing, so the index was left as it was (§5.1).
 enum ScanFailure { noAccess, failed }
 
+/// [notRequired]: Android before 13, where notifications need no permission.
+/// [permanentlyDenied]: the system no longer shows its dialog.
+enum NotificationPermission { granted, denied, permanentlyDenied, notRequired }
+
 class StorageSummary {
   StorageSummary({
     required this.totalBytes,
@@ -464,23 +468,26 @@ class _PigeonCodec extends StandardMessageCodec {
     } else if (value is ScanFailure) {
       buffer.putUint8(132);
       writeValue(buffer, value.index);
-    } else if (value is StorageSummary) {
+    } else if (value is NotificationPermission) {
       buffer.putUint8(133);
-      writeValue(buffer, value.encode());
-    } else if (value is DupGroup) {
+      writeValue(buffer, value.index);
+    } else if (value is StorageSummary) {
       buffer.putUint8(134);
       writeValue(buffer, value.encode());
-    } else if (value is ScanProgress) {
+    } else if (value is DupGroup) {
       buffer.putUint8(135);
       writeValue(buffer, value.encode());
-    } else if (value is ScanResult) {
+    } else if (value is ScanProgress) {
       buffer.putUint8(136);
       writeValue(buffer, value.encode());
-    } else if (value is ScanCancelled) {
+    } else if (value is ScanResult) {
       buffer.putUint8(137);
       writeValue(buffer, value.encode());
-    } else if (value is ScanFailed) {
+    } else if (value is ScanCancelled) {
       buffer.putUint8(138);
+      writeValue(buffer, value.encode());
+    } else if (value is ScanFailed) {
+      buffer.putUint8(139);
       writeValue(buffer, value.encode());
     } else {
       super.writeValue(buffer, value);
@@ -503,16 +510,19 @@ class _PigeonCodec extends StandardMessageCodec {
         final value = readValue(buffer) as int?;
         return value == null ? null : ScanFailure.values[value];
       case 133:
-        return StorageSummary.decode(readValue(buffer)!);
+        final value = readValue(buffer) as int?;
+        return value == null ? null : NotificationPermission.values[value];
       case 134:
-        return DupGroup.decode(readValue(buffer)!);
+        return StorageSummary.decode(readValue(buffer)!);
       case 135:
-        return ScanProgress.decode(readValue(buffer)!);
+        return DupGroup.decode(readValue(buffer)!);
       case 136:
-        return ScanResult.decode(readValue(buffer)!);
+        return ScanProgress.decode(readValue(buffer)!);
       case 137:
-        return ScanCancelled.decode(readValue(buffer)!);
+        return ScanResult.decode(readValue(buffer)!);
       case 138:
+        return ScanCancelled.decode(readValue(buffer)!);
+      case 139:
         return ScanFailed.decode(readValue(buffer)!);
       default:
         return super.readValueOfType(type, buffer);
@@ -676,6 +686,78 @@ class CoreHostApi {
       isNullValid: false,
     );
     return pigeonVar_replyValue! as bool;
+  }
+}
+
+class PermissionHostApi {
+  /// Constructor for [PermissionHostApi]. The [binaryMessenger] named argument is
+  /// available for dependency injection. If it is left null, the default
+  /// BinaryMessenger will be used which routes to the host platform.
+  PermissionHostApi({
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) : pigeonVar_binaryMessenger = binaryMessenger,
+       pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty
+           ? '.$messageChannelSuffix'
+           : '';
+
+  final BinaryMessenger? pigeonVar_binaryMessenger;
+  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
+
+  final String pigeonVar_messageChannelSuffix;
+
+  Future<NotificationPermission> notificationPermission() async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.keepsift.PermissionHostApi.notificationPermission$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
+    return pigeonVar_replyValue! as NotificationPermission;
+  }
+
+  Future<NotificationPermission> requestNotificationPermission() async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.keepsift.PermissionHostApi.requestNotificationPermission$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
+    return pigeonVar_replyValue! as NotificationPermission;
+  }
+
+  /// The system settings page of this app.
+  Future<void> openAppSettings() async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.keepsift.PermissionHostApi.openAppSettings$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
   }
 }
 

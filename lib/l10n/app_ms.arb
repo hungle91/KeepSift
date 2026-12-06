@@ -34,5 +34,21 @@
   "storageErrorTitle": "Storan tidak dapat dibaca",
   "storageErrorBody": "Ralat berlaku semasa membaca storan telefon. Cuba lagi.",
   "retryButton": "Cuba lagi",
-  "loadingLabel": "Memuatkan"
+  "loadingLabel": "Memuatkan",
+  "scanTitle": "Mengimbas",
+  "scanPreparing": "Bersiap",
+  "scanStageIndexing": "Mengindeks pustaka",
+  "scanStageQuickHash": "Membandingkan kandungan",
+  "scanStageFullHash": "Mengesahkan foto yang sama",
+  "scanStageBurst": "Mencari foto berturutan",
+  "scanBackgroundNotify": "Anda boleh tinggalkan skrin ini. Imbasan terus berjalan dan ada dalam pemberitahuan.",
+  "scanBackground": "Anda boleh meninggalkan skrin ini. Imbasan terus berjalan.",
+  "scanNotifyButton": "Tunjukkan kemajuan dalam pemberitahuan",
+  "scanCancelButton": "Batal",
+  "scanErrorTitle": "Imbasan dihentikan",
+  "scanNoAccessBody": "Akses foto telah ditarik balik. Tiada apa yang dipadam.",
+  "scanFailedBody": "Ralat berlaku semasa mengimbas. Tiada apa yang dipadam.",
+  "scanGrantAccessButton": "Benarkan akses semula",
+  "scanProgressLabel": "Kemajuan imbasan",
+  "scanProgress": "{done} / {total}"
 }

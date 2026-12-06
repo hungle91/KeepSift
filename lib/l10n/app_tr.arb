@@ -34,5 +34,21 @@
   "storageErrorTitle": "Depolama okunamadı",
   "storageErrorBody": "Telefon depolama alanı okunurken bir sorun oluştu. Tekrar deneyin.",
   "retryButton": "Tekrar dene",
-  "loadingLabel": "Yükleniyor"
+  "loadingLabel": "Yükleniyor",
+  "scanTitle": "Taranıyor",
+  "scanPreparing": "Hazırlanıyor",
+  "scanStageIndexing": "Kitaplık dizinleniyor",
+  "scanStageQuickHash": "İçerik karşılaştırılıyor",
+  "scanStageFullHash": "Aynı fotoğraflar doğrulanıyor",
+  "scanStageBurst": "Seri çekimler aranıyor",
+  "scanBackgroundNotify": "Bu ekrandan çıkabilirsiniz. Tarama devam eder ve bildirimde görünür.",
+  "scanBackground": "Bu ekrandan çıkabilirsiniz. Tarama devam eder.",
+  "scanNotifyButton": "İlerlemeyi bildirimde göster",
+  "scanCancelButton": "İptal",
+  "scanErrorTitle": "Tarama durdu",
+  "scanNoAccessBody": "Fotoğraf erişimi geri alındı. Hiçbir şey silinmedi.",
+  "scanFailedBody": "Tarama sırasında bir hata oluştu. Hiçbir şey silinmedi.",
+  "scanGrantAccessButton": "Erişime yeniden izin ver",
+  "scanProgressLabel": "Tarama ilerlemesi",
+  "scanProgress": "{done} / {total}"
 }

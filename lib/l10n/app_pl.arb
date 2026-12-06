@@ -34,5 +34,21 @@
   "storageErrorTitle": "Nie można odczytać pamięci",
   "storageErrorBody": "Podczas odczytu pamięci telefonu wystąpił błąd. Spróbuj ponownie.",
   "retryButton": "Spróbuj ponownie",
-  "loadingLabel": "Ładowanie"
+  "loadingLabel": "Ładowanie",
+  "scanTitle": "Skanowanie",
+  "scanPreparing": "Przygotowywanie",
+  "scanStageIndexing": "Indeksowanie biblioteki",
+  "scanStageQuickHash": "Porównywanie zawartości",
+  "scanStageFullHash": "Potwierdzanie identycznych zdjęć",
+  "scanStageBurst": "Szukanie zdjęć seryjnych",
+  "scanBackgroundNotify": "Możesz opuścić ten ekran. Skanowanie trwa dalej i widać je w powiadomieniu.",
+  "scanBackground": "Możesz opuścić ten ekran. Skanowanie trwa dalej.",
+  "scanNotifyButton": "Pokaż postęp w powiadomieniu",
+  "scanCancelButton": "Anuluj",
+  "scanErrorTitle": "Skanowanie zatrzymane",
+  "scanNoAccessBody": "Dostęp do zdjęć został cofnięty. Nic nie zostało usunięte.",
+  "scanFailedBody": "Podczas skanowania wystąpił błąd. Nic nie zostało usunięte.",
+  "scanGrantAccessButton": "Zezwól na dostęp ponownie",
+  "scanProgressLabel": "Postęp skanowania",
+  "scanProgress": "{done} / {total}"
 }

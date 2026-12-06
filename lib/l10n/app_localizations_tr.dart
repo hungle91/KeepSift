@@ -194,4 +194,65 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get loadingLabel => 'Yükleniyor';
+
+  @override
+  String get scanTitle => 'Taranıyor';
+
+  @override
+  String get scanPreparing => 'Hazırlanıyor';
+
+  @override
+  String get scanStageIndexing => 'Kitaplık dizinleniyor';
+
+  @override
+  String get scanStageQuickHash => 'İçerik karşılaştırılıyor';
+
+  @override
+  String get scanStageFullHash => 'Aynı fotoğraflar doğrulanıyor';
+
+  @override
+  String get scanStageBurst => 'Seri çekimler aranıyor';
+
+  @override
+  String get scanBackgroundNotify =>
+      'Bu ekrandan çıkabilirsiniz. Tarama devam eder ve bildirimde görünür.';
+
+  @override
+  String get scanBackground => 'Bu ekrandan çıkabilirsiniz. Tarama devam eder.';
+
+  @override
+  String get scanNotifyButton => 'İlerlemeyi bildirimde göster';
+
+  @override
+  String get scanCancelButton => 'İptal';
+
+  @override
+  String get scanErrorTitle => 'Tarama durdu';
+
+  @override
+  String get scanNoAccessBody =>
+      'Fotoğraf erişimi geri alındı. Hiçbir şey silinmedi.';
+
+  @override
+  String get scanFailedBody =>
+      'Tarama sırasında bir hata oluştu. Hiçbir şey silinmedi.';
+
+  @override
+  String get scanGrantAccessButton => 'Erişime yeniden izin ver';
+
+  @override
+  String get scanProgressLabel => 'Tarama ilerlemesi';
+
+  @override
+  String scanProgress(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$doneString / $totalString';
+  }
 }

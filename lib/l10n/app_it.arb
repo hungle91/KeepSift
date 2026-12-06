@@ -34,5 +34,21 @@
   "storageErrorTitle": "Memoria non leggibile",
   "storageErrorBody": "Errore durante la lettura della memoria del telefono. Riprova.",
   "retryButton": "Riprova",
-  "loadingLabel": "Caricamento"
+  "loadingLabel": "Caricamento",
+  "scanTitle": "Scansione in corso",
+  "scanPreparing": "Preparazione",
+  "scanStageIndexing": "Indicizzazione della libreria",
+  "scanStageQuickHash": "Confronto dei contenuti",
+  "scanStageFullHash": "Conferma delle foto identiche",
+  "scanStageBurst": "Ricerca degli scatti in sequenza",
+  "scanBackgroundNotify": "Puoi lasciare questa schermata. La scansione continua e compare in una notifica.",
+  "scanBackground": "Puoi lasciare questa schermata. La scansione continua.",
+  "scanNotifyButton": "Mostra l'avanzamento in una notifica",
+  "scanCancelButton": "Annulla",
+  "scanErrorTitle": "Scansione interrotta",
+  "scanNoAccessBody": "L'accesso alle foto è stato revocato. Non è stato eliminato nulla.",
+  "scanFailedBody": "Si è verificato un errore durante la scansione. Non è stato eliminato nulla.",
+  "scanGrantAccessButton": "Riconsenti l'accesso",
+  "scanProgressLabel": "Avanzamento della scansione",
+  "scanProgress": "{done} / {total}"
 }

@@ -34,5 +34,21 @@
   "storageErrorTitle": "Stockage illisible",
   "storageErrorBody": "Erreur lors de la lecture du stockage du téléphone. Réessayez.",
   "retryButton": "Réessayer",
-  "loadingLabel": "Chargement"
+  "loadingLabel": "Chargement",
+  "scanTitle": "Analyse en cours",
+  "scanPreparing": "Préparation",
+  "scanStageIndexing": "Indexation de la photothèque",
+  "scanStageQuickHash": "Comparaison du contenu",
+  "scanStageFullHash": "Confirmation des photos identiques",
+  "scanStageBurst": "Recherche des rafales",
+  "scanBackgroundNotify": "Vous pouvez quitter cet écran. L'analyse continue et s'affiche dans une notification.",
+  "scanBackground": "Vous pouvez quitter cet écran. L'analyse continue.",
+  "scanNotifyButton": "Progression dans une notification",
+  "scanCancelButton": "Annuler",
+  "scanErrorTitle": "Analyse interrompue",
+  "scanNoAccessBody": "L'accès aux photos a été retiré. Rien n'a été supprimé.",
+  "scanFailedBody": "Une erreur est survenue pendant l'analyse. Rien n'a été supprimé.",
+  "scanGrantAccessButton": "Réautoriser l'accès",
+  "scanProgressLabel": "Progression de l'analyse",
+  "scanProgress": "{done} / {total}"
 }

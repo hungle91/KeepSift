@@ -34,5 +34,21 @@
   "storageErrorTitle": "स्टोरेज पढ़ा नहीं जा सका",
   "storageErrorBody": "फ़ोन का स्टोरेज पढ़ते समय कुछ गड़बड़ हुई। फिर से कोशिश करें।",
   "retryButton": "फिर से कोशिश करें",
-  "loadingLabel": "लोड हो रहा है"
+  "loadingLabel": "लोड हो रहा है",
+  "scanTitle": "स्कैन हो रहा है",
+  "scanPreparing": "तैयारी हो रही है",
+  "scanStageIndexing": "लाइब्रेरी का इंडेक्स बन रहा है",
+  "scanStageQuickHash": "सामग्री की तुलना",
+  "scanStageFullHash": "एक जैसी फ़ोटो की पुष्टि",
+  "scanStageBurst": "लगातार खींची गई फ़ोटो खोजना",
+  "scanBackgroundNotify": "आप इस स्क्रीन से बाहर जा सकते हैं। स्कैन चलता रहेगा और सूचना में दिखेगा।",
+  "scanBackground": "आप इस स्क्रीन से बाहर जा सकते हैं। स्कैन चलता रहेगा।",
+  "scanNotifyButton": "सूचना में प्रगति दिखाएँ",
+  "scanCancelButton": "रद्द करें",
+  "scanErrorTitle": "स्कैन रुक गया",
+  "scanNoAccessBody": "फ़ोटो देखने की अनुमति हटा दी गई। कुछ भी नहीं हटाया गया।",
+  "scanFailedBody": "स्कैन के दौरान कोई गड़बड़ी हुई। कुछ भी नहीं हटाया गया।",
+  "scanGrantAccessButton": "अनुमति फिर से दें",
+  "scanProgressLabel": "स्कैन की प्रगति",
+  "scanProgress": "{done} / {total}"
 }

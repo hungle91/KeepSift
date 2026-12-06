@@ -34,5 +34,21 @@
   "storageErrorTitle": "อ่านพื้นที่เก็บข้อมูลไม่ได้",
   "storageErrorBody": "เกิดข้อผิดพลาดขณะอ่านพื้นที่เก็บข้อมูลของโทรศัพท์ ลองอีกครั้ง",
   "retryButton": "ลองอีกครั้ง",
-  "loadingLabel": "กำลังโหลด"
+  "loadingLabel": "กำลังโหลด",
+  "scanTitle": "กำลังสแกน",
+  "scanPreparing": "กำลังเตรียม",
+  "scanStageIndexing": "กำลังจัดทำดัชนีคลัง",
+  "scanStageQuickHash": "กำลังเปรียบเทียบเนื้อหา",
+  "scanStageFullHash": "กำลังยืนยันรูปที่ซ้ำกัน",
+  "scanStageBurst": "กำลังค้นหารูปถ่ายต่อเนื่อง",
+  "scanBackgroundNotify": "คุณออกจากหน้าจอนี้ได้ การสแกนยังทำงานต่อและแสดงในการแจ้งเตือน",
+  "scanBackground": "คุณออกจากหน้าจอนี้ได้ การสแกนยังทำงานต่อ",
+  "scanNotifyButton": "แสดงความคืบหน้าในการแจ้งเตือน",
+  "scanCancelButton": "ยกเลิก",
+  "scanErrorTitle": "การสแกนหยุดลง",
+  "scanNoAccessBody": "สิทธิ์เข้าถึงรูปภาพถูกเพิกถอน ไม่มีสิ่งใดถูกลบ",
+  "scanFailedBody": "เกิดข้อผิดพลาดระหว่างสแกน ไม่มีสิ่งใดถูกลบ",
+  "scanGrantAccessButton": "อนุญาตการเข้าถึงอีกครั้ง",
+  "scanProgressLabel": "ความคืบหน้าการสแกน",
+  "scanProgress": "{done} / {total}"
 }

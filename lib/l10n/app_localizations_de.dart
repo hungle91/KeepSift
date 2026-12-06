@@ -194,4 +194,66 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get loadingLabel => 'Wird geladen';
+
+  @override
+  String get scanTitle => 'Wird durchsucht';
+
+  @override
+  String get scanPreparing => 'Wird vorbereitet';
+
+  @override
+  String get scanStageIndexing => 'Bibliothek indizieren';
+
+  @override
+  String get scanStageQuickHash => 'Inhalte vergleichen';
+
+  @override
+  String get scanStageFullHash => 'Identische Fotos bestätigen';
+
+  @override
+  String get scanStageBurst => 'Serienbilder suchen';
+
+  @override
+  String get scanBackgroundNotify =>
+      'Du kannst den Bildschirm verlassen. Die Suche läuft weiter, auch in der Benachrichtigung.';
+
+  @override
+  String get scanBackground =>
+      'Du kannst den Bildschirm verlassen. Die Suche läuft weiter.';
+
+  @override
+  String get scanNotifyButton => 'Fortschritt in Benachrichtigung zeigen';
+
+  @override
+  String get scanCancelButton => 'Abbrechen';
+
+  @override
+  String get scanErrorTitle => 'Suche gestoppt';
+
+  @override
+  String get scanNoAccessBody =>
+      'Der Zugriff auf Fotos wurde entzogen. Es wurde nichts gelöscht.';
+
+  @override
+  String get scanFailedBody =>
+      'Bei der Suche ist ein Fehler aufgetreten. Es wurde nichts gelöscht.';
+
+  @override
+  String get scanGrantAccessButton => 'Zugriff erneut erlauben';
+
+  @override
+  String get scanProgressLabel => 'Fortschritt der Suche';
+
+  @override
+  String scanProgress(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$doneString / $totalString';
+  }
 }

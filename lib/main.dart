@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import 'data/core_api.g.dart';
+import 'data/permission_repository.dart';
 import 'data/scan_repository.dart';
 import 'data/storage_repository.dart';
 import 'l10n/app_localizations.dart';
@@ -43,19 +44,26 @@ void main() {
 }
 
 class KeepSiftApp extends StatelessWidget {
-  const KeepSiftApp({super.key, this.storage});
+  const KeepSiftApp({super.key, this.storage, this.scan, this.permissions});
 
   /// Replaced only by tests.
   final StorageRepository? storage;
+  final ScanRepository? scan;
+  final PermissionRepository? permissions;
 
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
         Provider(create: (_) => storage ?? StorageRepository(CoreHostApi())),
+        Provider(
+          create: (_) =>
+              permissions ?? PermissionRepository(PermissionHostApi()),
+        ),
         // Lazy: created, and the stored result read, by the first screen that needs it.
         ChangeNotifierProvider(
-          create: (_) => ScanViewModel(ScanRepository(CoreHostApi()))..load(),
+          create: (_) =>
+              ScanViewModel(scan ?? ScanRepository(CoreHostApi()))..load(),
         ),
       ],
       child: _app(),

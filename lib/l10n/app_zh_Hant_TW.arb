@@ -34,5 +34,21 @@
   "storageErrorTitle": "無法讀取儲存空間",
   "storageErrorBody": "讀取手機儲存空間時發生錯誤。請再試一次。",
   "retryButton": "重試",
-  "loadingLabel": "載入中"
+  "loadingLabel": "載入中",
+  "scanTitle": "掃描中",
+  "scanPreparing": "準備中",
+  "scanStageIndexing": "正在為相簿建立索引",
+  "scanStageQuickHash": "正在比對內容",
+  "scanStageFullHash": "正在確認相同相片",
+  "scanStageBurst": "正在尋找連拍相片",
+  "scanBackgroundNotify": "你可以離開此畫面。掃描會繼續執行，並顯示在通知中。",
+  "scanBackground": "你可以離開此畫面。掃描會繼續執行。",
+  "scanNotifyButton": "在通知中顯示進度",
+  "scanCancelButton": "取消",
+  "scanErrorTitle": "掃描已停止",
+  "scanNoAccessBody": "相片存取權已被撤銷。未刪除任何內容。",
+  "scanFailedBody": "掃描時發生錯誤。未刪除任何內容。",
+  "scanGrantAccessButton": "重新授予權限",
+  "scanProgressLabel": "掃描進度",
+  "scanProgress": "{done} / {total}"
 }

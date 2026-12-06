@@ -221,4 +221,64 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get loadingLabel => 'جارٍ التحميل';
+
+  @override
+  String get scanTitle => 'جارٍ الفحص';
+
+  @override
+  String get scanPreparing => 'جارٍ التحضير';
+
+  @override
+  String get scanStageIndexing => 'فهرسة المكتبة';
+
+  @override
+  String get scanStageQuickHash => 'مقارنة المحتوى';
+
+  @override
+  String get scanStageFullHash => 'تأكيد الصور المتطابقة';
+
+  @override
+  String get scanStageBurst => 'البحث عن اللقطات المتتابعة';
+
+  @override
+  String get scanBackgroundNotify =>
+      'يمكنك مغادرة هذه الشاشة. يستمر الفحص ويظهر في الإشعارات.';
+
+  @override
+  String get scanBackground => 'يمكنك مغادرة هذه الشاشة. يستمر الفحص في العمل.';
+
+  @override
+  String get scanNotifyButton => 'عرض التقدّم في الإشعارات';
+
+  @override
+  String get scanCancelButton => 'إلغاء';
+
+  @override
+  String get scanErrorTitle => 'توقف الفحص';
+
+  @override
+  String get scanNoAccessBody =>
+      'تمت إزالة إذن الوصول إلى الصور. لم يُحذف أي شيء.';
+
+  @override
+  String get scanFailedBody => 'حدث خطأ أثناء الفحص. لم يُحذف أي شيء.';
+
+  @override
+  String get scanGrantAccessButton => 'منح الإذن مرة أخرى';
+
+  @override
+  String get scanProgressLabel => 'تقدّم الفحص';
+
+  @override
+  String scanProgress(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$doneString / $totalString';
+  }
 }

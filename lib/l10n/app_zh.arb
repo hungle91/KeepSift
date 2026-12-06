@@ -34,5 +34,21 @@
   "storageErrorTitle": "无法读取存储空间",
   "storageErrorBody": "读取手机存储空间时出错。请重试。",
   "retryButton": "重试",
-  "loadingLabel": "正在加载"
+  "loadingLabel": "正在加载",
+  "scanTitle": "正在扫描",
+  "scanPreparing": "正在准备",
+  "scanStageIndexing": "正在为图库建立索引",
+  "scanStageQuickHash": "正在比较内容",
+  "scanStageFullHash": "正在确认相同照片",
+  "scanStageBurst": "正在查找连拍照片",
+  "scanBackgroundNotify": "你可以离开此页面。扫描会继续运行，并显示在通知中。",
+  "scanBackground": "你可以离开此页面。扫描会继续运行。",
+  "scanNotifyButton": "在通知中显示进度",
+  "scanCancelButton": "取消",
+  "scanErrorTitle": "扫描已停止",
+  "scanNoAccessBody": "照片访问权限已被撤销。未删除任何内容。",
+  "scanFailedBody": "扫描时出错。未删除任何内容。",
+  "scanGrantAccessButton": "重新授予权限",
+  "scanProgressLabel": "扫描进度",
+  "scanProgress": "{done} / {total}"
 }

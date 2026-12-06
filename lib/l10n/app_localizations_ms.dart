@@ -173,4 +173,66 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get loadingLabel => 'Memuatkan';
+
+  @override
+  String get scanTitle => 'Mengimbas';
+
+  @override
+  String get scanPreparing => 'Bersiap';
+
+  @override
+  String get scanStageIndexing => 'Mengindeks pustaka';
+
+  @override
+  String get scanStageQuickHash => 'Membandingkan kandungan';
+
+  @override
+  String get scanStageFullHash => 'Mengesahkan foto yang sama';
+
+  @override
+  String get scanStageBurst => 'Mencari foto berturutan';
+
+  @override
+  String get scanBackgroundNotify =>
+      'Anda boleh tinggalkan skrin ini. Imbasan terus berjalan dan ada dalam pemberitahuan.';
+
+  @override
+  String get scanBackground =>
+      'Anda boleh meninggalkan skrin ini. Imbasan terus berjalan.';
+
+  @override
+  String get scanNotifyButton => 'Tunjukkan kemajuan dalam pemberitahuan';
+
+  @override
+  String get scanCancelButton => 'Batal';
+
+  @override
+  String get scanErrorTitle => 'Imbasan dihentikan';
+
+  @override
+  String get scanNoAccessBody =>
+      'Akses foto telah ditarik balik. Tiada apa yang dipadam.';
+
+  @override
+  String get scanFailedBody =>
+      'Ralat berlaku semasa mengimbas. Tiada apa yang dipadam.';
+
+  @override
+  String get scanGrantAccessButton => 'Benarkan akses semula';
+
+  @override
+  String get scanProgressLabel => 'Kemajuan imbasan';
+
+  @override
+  String scanProgress(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$doneString / $totalString';
+  }
 }

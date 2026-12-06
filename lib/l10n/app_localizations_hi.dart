@@ -194,4 +194,66 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get loadingLabel => 'लोड हो रहा है';
+
+  @override
+  String get scanTitle => 'स्कैन हो रहा है';
+
+  @override
+  String get scanPreparing => 'तैयारी हो रही है';
+
+  @override
+  String get scanStageIndexing => 'लाइब्रेरी का इंडेक्स बन रहा है';
+
+  @override
+  String get scanStageQuickHash => 'सामग्री की तुलना';
+
+  @override
+  String get scanStageFullHash => 'एक जैसी फ़ोटो की पुष्टि';
+
+  @override
+  String get scanStageBurst => 'लगातार खींची गई फ़ोटो खोजना';
+
+  @override
+  String get scanBackgroundNotify =>
+      'आप इस स्क्रीन से बाहर जा सकते हैं। स्कैन चलता रहेगा और सूचना में दिखेगा।';
+
+  @override
+  String get scanBackground =>
+      'आप इस स्क्रीन से बाहर जा सकते हैं। स्कैन चलता रहेगा।';
+
+  @override
+  String get scanNotifyButton => 'सूचना में प्रगति दिखाएँ';
+
+  @override
+  String get scanCancelButton => 'रद्द करें';
+
+  @override
+  String get scanErrorTitle => 'स्कैन रुक गया';
+
+  @override
+  String get scanNoAccessBody =>
+      'फ़ोटो देखने की अनुमति हटा दी गई। कुछ भी नहीं हटाया गया।';
+
+  @override
+  String get scanFailedBody =>
+      'स्कैन के दौरान कोई गड़बड़ी हुई। कुछ भी नहीं हटाया गया।';
+
+  @override
+  String get scanGrantAccessButton => 'अनुमति फिर से दें';
+
+  @override
+  String get scanProgressLabel => 'स्कैन की प्रगति';
+
+  @override
+  String scanProgress(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$doneString / $totalString';
+  }
 }

@@ -34,5 +34,21 @@
   "storageErrorTitle": "Не удалось прочитать память",
   "storageErrorBody": "При чтении памяти телефона произошла ошибка. Повторите попытку.",
   "retryButton": "Повторить",
-  "loadingLabel": "Загрузка"
+  "loadingLabel": "Загрузка",
+  "scanTitle": "Сканирование",
+  "scanPreparing": "Подготовка",
+  "scanStageIndexing": "Индексация библиотеки",
+  "scanStageQuickHash": "Сравнение содержимого",
+  "scanStageFullHash": "Подтверждение одинаковых фото",
+  "scanStageBurst": "Поиск серийных снимков",
+  "scanBackgroundNotify": "Можно уйти с этого экрана. Сканирование продолжится, ход будет виден в уведомлении.",
+  "scanBackground": "Можно уйти с этого экрана. Сканирование продолжится.",
+  "scanNotifyButton": "Показывать ход в уведомлении",
+  "scanCancelButton": "Отмена",
+  "scanErrorTitle": "Сканирование остановлено",
+  "scanNoAccessBody": "Доступ к фото отозван. Ничего не удалено.",
+  "scanFailedBody": "При сканировании произошла ошибка. Ничего не удалено.",
+  "scanGrantAccessButton": "Разрешить доступ снова",
+  "scanProgressLabel": "Ход сканирования",
+  "scanProgress": "{done} / {total}"
 }

@@ -34,5 +34,21 @@
   "storageErrorTitle": "Opslag niet leesbaar",
   "storageErrorBody": "Er ging iets mis bij het lezen van de telefoonopslag. Probeer het opnieuw.",
   "retryButton": "Opnieuw proberen",
-  "loadingLabel": "Laden"
+  "loadingLabel": "Laden",
+  "scanTitle": "Bezig met scannen",
+  "scanPreparing": "Voorbereiden",
+  "scanStageIndexing": "Bibliotheek indexeren",
+  "scanStageQuickHash": "Inhoud vergelijken",
+  "scanStageFullHash": "Identieke foto's bevestigen",
+  "scanStageBurst": "Serieopnamen zoeken",
+  "scanBackgroundNotify": "Je kunt dit scherm verlaten. De scan loopt door en verschijnt in een melding.",
+  "scanBackground": "Je kunt dit scherm verlaten. De scan loopt door.",
+  "scanNotifyButton": "Voortgang tonen in een melding",
+  "scanCancelButton": "Annuleren",
+  "scanErrorTitle": "Scan gestopt",
+  "scanNoAccessBody": "De toegang tot foto's is ingetrokken. Er is niets verwijderd.",
+  "scanFailedBody": "Er ging iets mis tijdens het scannen. Er is niets verwijderd.",
+  "scanGrantAccessButton": "Toegang opnieuw toestaan",
+  "scanProgressLabel": "Scanvoortgang",
+  "scanProgress": "{done} / {total}"
 }

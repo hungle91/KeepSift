@@ -171,4 +171,64 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get loadingLabel => 'Đang tải';
+
+  @override
+  String get scanTitle => 'Đang quét';
+
+  @override
+  String get scanPreparing => 'Đang chuẩn bị';
+
+  @override
+  String get scanStageIndexing => 'Lập chỉ mục thư viện';
+
+  @override
+  String get scanStageQuickHash => 'So sánh nội dung';
+
+  @override
+  String get scanStageFullHash => 'Xác nhận ảnh trùng';
+
+  @override
+  String get scanStageBurst => 'Tìm ảnh chụp liên tiếp';
+
+  @override
+  String get scanBackgroundNotify =>
+      'Bạn có thể rời màn hình này. Việc quét vẫn chạy và hiện ở thông báo.';
+
+  @override
+  String get scanBackground =>
+      'Bạn có thể rời màn hình này, việc quét vẫn chạy.';
+
+  @override
+  String get scanNotifyButton => 'Báo tiến trình ở thông báo';
+
+  @override
+  String get scanCancelButton => 'Huỷ';
+
+  @override
+  String get scanErrorTitle => 'Quét bị dừng';
+
+  @override
+  String get scanNoAccessBody => 'Quyền xem ảnh đã bị rút. Chưa có gì bị xoá.';
+
+  @override
+  String get scanFailedBody => 'Quá trình quét gặp lỗi. Chưa có gì bị xoá.';
+
+  @override
+  String get scanGrantAccessButton => 'Cấp lại quyền';
+
+  @override
+  String get scanProgressLabel => 'Tiến trình quét';
+
+  @override
+  String scanProgress(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$doneString / $totalString';
+  }
 }

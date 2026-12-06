@@ -169,6 +169,64 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get loadingLabel => '正在加载';
+
+  @override
+  String get scanTitle => '正在扫描';
+
+  @override
+  String get scanPreparing => '正在准备';
+
+  @override
+  String get scanStageIndexing => '正在为图库建立索引';
+
+  @override
+  String get scanStageQuickHash => '正在比较内容';
+
+  @override
+  String get scanStageFullHash => '正在确认相同照片';
+
+  @override
+  String get scanStageBurst => '正在查找连拍照片';
+
+  @override
+  String get scanBackgroundNotify => '你可以离开此页面。扫描会继续运行，并显示在通知中。';
+
+  @override
+  String get scanBackground => '你可以离开此页面。扫描会继续运行。';
+
+  @override
+  String get scanNotifyButton => '在通知中显示进度';
+
+  @override
+  String get scanCancelButton => '取消';
+
+  @override
+  String get scanErrorTitle => '扫描已停止';
+
+  @override
+  String get scanNoAccessBody => '照片访问权限已被撤销。未删除任何内容。';
+
+  @override
+  String get scanFailedBody => '扫描时出错。未删除任何内容。';
+
+  @override
+  String get scanGrantAccessButton => '重新授予权限';
+
+  @override
+  String get scanProgressLabel => '扫描进度';
+
+  @override
+  String scanProgress(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$doneString / $totalString';
+  }
 }
 
 /// The translations for Chinese, as used in Taiwan, using the Han script (`zh_Hant_TW`).
@@ -335,4 +393,62 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get loadingLabel => '載入中';
+
+  @override
+  String get scanTitle => '掃描中';
+
+  @override
+  String get scanPreparing => '準備中';
+
+  @override
+  String get scanStageIndexing => '正在為相簿建立索引';
+
+  @override
+  String get scanStageQuickHash => '正在比對內容';
+
+  @override
+  String get scanStageFullHash => '正在確認相同相片';
+
+  @override
+  String get scanStageBurst => '正在尋找連拍相片';
+
+  @override
+  String get scanBackgroundNotify => '你可以離開此畫面。掃描會繼續執行，並顯示在通知中。';
+
+  @override
+  String get scanBackground => '你可以離開此畫面。掃描會繼續執行。';
+
+  @override
+  String get scanNotifyButton => '在通知中顯示進度';
+
+  @override
+  String get scanCancelButton => '取消';
+
+  @override
+  String get scanErrorTitle => '掃描已停止';
+
+  @override
+  String get scanNoAccessBody => '相片存取權已被撤銷。未刪除任何內容。';
+
+  @override
+  String get scanFailedBody => '掃描時發生錯誤。未刪除任何內容。';
+
+  @override
+  String get scanGrantAccessButton => '重新授予權限';
+
+  @override
+  String get scanProgressLabel => '掃描進度';
+
+  @override
+  String scanProgress(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$doneString / $totalString';
+  }
 }

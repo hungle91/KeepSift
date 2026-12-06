@@ -201,4 +201,66 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get loadingLabel => 'Carregando';
+
+  @override
+  String get scanTitle => 'Verificando';
+
+  @override
+  String get scanPreparing => 'Preparando';
+
+  @override
+  String get scanStageIndexing => 'Indexando a biblioteca';
+
+  @override
+  String get scanStageQuickHash => 'Comparando conteúdo';
+
+  @override
+  String get scanStageFullHash => 'Confirmando fotos idênticas';
+
+  @override
+  String get scanStageBurst => 'Procurando fotos em sequência';
+
+  @override
+  String get scanBackgroundNotify =>
+      'Você pode sair desta tela. A verificação continua e aparece em uma notificação.';
+
+  @override
+  String get scanBackground =>
+      'Você pode sair desta tela. A verificação continua.';
+
+  @override
+  String get scanNotifyButton => 'Mostrar progresso em uma notificação';
+
+  @override
+  String get scanCancelButton => 'Cancelar';
+
+  @override
+  String get scanErrorTitle => 'Verificação interrompida';
+
+  @override
+  String get scanNoAccessBody =>
+      'O acesso às fotos foi removido. Nada foi excluído.';
+
+  @override
+  String get scanFailedBody =>
+      'Ocorreu um erro durante a verificação. Nada foi excluído.';
+
+  @override
+  String get scanGrantAccessButton => 'Permitir acesso novamente';
+
+  @override
+  String get scanProgressLabel => 'Progresso da verificação';
+
+  @override
+  String scanProgress(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$doneString / $totalString';
+  }
 }

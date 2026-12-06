@@ -34,5 +34,21 @@
   "storageErrorTitle": "No se pudo leer el almacenamiento",
   "storageErrorBody": "Algo falló al leer el almacenamiento del teléfono. Inténtalo de nuevo.",
   "retryButton": "Reintentar",
-  "loadingLabel": "Cargando"
+  "loadingLabel": "Cargando",
+  "scanTitle": "Analizando",
+  "scanPreparing": "Preparando",
+  "scanStageIndexing": "Indexando la biblioteca",
+  "scanStageQuickHash": "Comparando contenido",
+  "scanStageFullHash": "Confirmando fotos idénticas",
+  "scanStageBurst": "Buscando ráfagas",
+  "scanBackgroundNotify": "Puedes salir de esta pantalla. El análisis sigue y aparece en una notificación.",
+  "scanBackground": "Puedes salir de esta pantalla. El análisis sigue en curso.",
+  "scanNotifyButton": "Mostrar el progreso en una notificación",
+  "scanCancelButton": "Cancelar",
+  "scanErrorTitle": "Análisis detenido",
+  "scanNoAccessBody": "Se retiró el acceso a las fotos. No se ha borrado nada.",
+  "scanFailedBody": "Algo falló durante el análisis. No se ha borrado nada.",
+  "scanGrantAccessButton": "Permitir acceso de nuevo",
+  "scanProgressLabel": "Progreso del análisis",
+  "scanProgress": "{done} / {total}"
 }

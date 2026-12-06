@@ -34,5 +34,21 @@
   "storageErrorTitle": "Không đọc được dung lượng",
   "storageErrorBody": "Có lỗi khi đọc dung lượng máy. Hãy thử lại.",
   "retryButton": "Thử lại",
-  "loadingLabel": "Đang tải"
+  "loadingLabel": "Đang tải",
+  "scanTitle": "Đang quét",
+  "scanPreparing": "Đang chuẩn bị",
+  "scanStageIndexing": "Lập chỉ mục thư viện",
+  "scanStageQuickHash": "So sánh nội dung",
+  "scanStageFullHash": "Xác nhận ảnh trùng",
+  "scanStageBurst": "Tìm ảnh chụp liên tiếp",
+  "scanBackgroundNotify": "Bạn có thể rời màn hình này. Việc quét vẫn chạy và hiện ở thông báo.",
+  "scanBackground": "Bạn có thể rời màn hình này, việc quét vẫn chạy.",
+  "scanNotifyButton": "Báo tiến trình ở thông báo",
+  "scanCancelButton": "Huỷ",
+  "scanErrorTitle": "Quét bị dừng",
+  "scanNoAccessBody": "Quyền xem ảnh đã bị rút. Chưa có gì bị xoá.",
+  "scanFailedBody": "Quá trình quét gặp lỗi. Chưa có gì bị xoá.",
+  "scanGrantAccessButton": "Cấp lại quyền",
+  "scanProgressLabel": "Tiến trình quét",
+  "scanProgress": "{done} / {total}"
 }

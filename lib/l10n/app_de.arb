@@ -34,5 +34,21 @@
   "storageErrorTitle": "Speicher nicht lesbar",
   "storageErrorBody": "Beim Lesen des Telefonspeichers ist ein Fehler aufgetreten. Versuche es erneut.",
   "retryButton": "Erneut versuchen",
-  "loadingLabel": "Wird geladen"
+  "loadingLabel": "Wird geladen",
+  "scanTitle": "Wird durchsucht",
+  "scanPreparing": "Wird vorbereitet",
+  "scanStageIndexing": "Bibliothek indizieren",
+  "scanStageQuickHash": "Inhalte vergleichen",
+  "scanStageFullHash": "Identische Fotos bestätigen",
+  "scanStageBurst": "Serienbilder suchen",
+  "scanBackgroundNotify": "Du kannst den Bildschirm verlassen. Die Suche läuft weiter, auch in der Benachrichtigung.",
+  "scanBackground": "Du kannst den Bildschirm verlassen. Die Suche läuft weiter.",
+  "scanNotifyButton": "Fortschritt in Benachrichtigung zeigen",
+  "scanCancelButton": "Abbrechen",
+  "scanErrorTitle": "Suche gestoppt",
+  "scanNoAccessBody": "Der Zugriff auf Fotos wurde entzogen. Es wurde nichts gelöscht.",
+  "scanFailedBody": "Bei der Suche ist ein Fehler aufgetreten. Es wurde nichts gelöscht.",
+  "scanGrantAccessButton": "Zugriff erneut erlauben",
+  "scanProgressLabel": "Fortschritt der Suche",
+  "scanProgress": "{done} / {total}"
 }

@@ -34,5 +34,21 @@
   "storageErrorTitle": "Penyimpanan tidak dapat dibaca",
   "storageErrorBody": "Terjadi kesalahan saat membaca penyimpanan ponsel. Coba lagi.",
   "retryButton": "Coba lagi",
-  "loadingLabel": "Memuat"
+  "loadingLabel": "Memuat",
+  "scanTitle": "Memindai",
+  "scanPreparing": "Bersiap",
+  "scanStageIndexing": "Mengindeks pustaka",
+  "scanStageQuickHash": "Membandingkan isi",
+  "scanStageFullHash": "Memastikan foto identik",
+  "scanStageBurst": "Mencari foto berurutan",
+  "scanBackgroundNotify": "Anda bisa meninggalkan layar ini. Pemindaian tetap berjalan dan tampil di notifikasi.",
+  "scanBackground": "Anda bisa meninggalkan layar ini. Pemindaian tetap berjalan.",
+  "scanNotifyButton": "Tampilkan progres di notifikasi",
+  "scanCancelButton": "Batal",
+  "scanErrorTitle": "Pemindaian dihentikan",
+  "scanNoAccessBody": "Izin akses foto dicabut. Tidak ada yang dihapus.",
+  "scanFailedBody": "Terjadi kesalahan saat memindai. Tidak ada yang dihapus.",
+  "scanGrantAccessButton": "Izinkan akses lagi",
+  "scanProgressLabel": "Progres pemindaian",
+  "scanProgress": "{done} / {total}"
 }
