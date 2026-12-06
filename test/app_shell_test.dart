@@ -65,6 +65,18 @@ void main() {
     expect(inAppBar('Trash'), findsOneWidget);
   });
 
+  testWidgets('Back on another tab returns to Home first', (tester) async {
+    useLocale(tester, const Locale('en'));
+    usePhone(tester);
+    await tester.pumpWidget(const KeepSiftApp());
+    await tester.tap(inBar('Settings'));
+    await tester.pumpAndSettle();
+
+    expect(await tester.binding.handlePopRoute(), isTrue);
+    await tester.pumpAndSettle();
+    expect(inAppBar('KeepSift'), findsOneWidget);
+  });
+
   void useSize(WidgetTester tester, Size size) {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -133,6 +145,18 @@ void main() {
         await tester.tap(find.byType(NavigationDestination).at(tab));
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
+        final bar = tester.getRect(find.byType(NavigationBar));
+        for (final label
+            in find
+                .descendant(
+                  of: find.byType(NavigationBar),
+                  matching: find.byType(Text),
+                )
+                .evaluate()) {
+          final box = label.renderObject! as RenderBox;
+          final rect = box.localToGlobal(Offset.zero) & box.size;
+          expect(bar.expandToInclude(rect), bar);
+        }
       }
     });
   }

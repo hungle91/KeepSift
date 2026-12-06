@@ -22,7 +22,16 @@ class _AppShellState extends State<AppShell> {
   void _select(int tab) => setState(() => _tab = tab);
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => PopScope(
+    // Back goes to Home before it leaves the app (USER_FLOWS §5).
+    canPop: _tab == 0,
+    onPopInvokedWithResult: (didPop, _) {
+      if (!didPop) _select(0);
+    },
+    child: _layout(context),
+  );
+
+  Widget _layout(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final tabs = [
       (Icons.home, l10n.navHome),
@@ -38,9 +47,15 @@ class _AppShellState extends State<AppShell> {
 
     // DESIGN_SYSTEM §9.
     if (MediaQuery.sizeOf(context).width < 600) {
+      // NavigationBar caps label scaling at 1.3 but keeps its 80dp height, which
+      // cuts off a label that wraps; grow it with the text.
+      final scaled = MediaQuery.textScalerOf(context)
+          .clamp(maxScaleFactor: 1.3)
+          .scale(16);
       return Scaffold(
         body: content,
         bottomNavigationBar: NavigationBar(
+          height: scaled > 16 ? 80 + (scaled - 16) * 5 : 80,
           selectedIndex: _tab,
           onDestinationSelected: _select,
           destinations: [

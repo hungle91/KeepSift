@@ -107,3 +107,7 @@ thead th{font-weight:500}
 .widget{background:var(--low);border-radius:28px;padding:16px;display:flex;flex-direction:column;gap:8px}
 .widget b{font-size:28px;line-height:36px;font-weight:400}
 .snack{margin:8px 16px;padding:14px 16px;border-radius:4px;background:var(--os);color:var(--s)}
+.phone.wide{width:844px;height:390px;flex-direction:row}
+.pane{flex:1;min-width:0;max-width:640px;margin:0 auto;display:flex;flex-direction:column}
+nav.rail{flex-direction:column;width:80px;gap:12px;padding-top:8px}
+nav.rail button{flex:none}

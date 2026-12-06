@@ -199,6 +199,7 @@ S17 gồm: Pro và khôi phục mua; Ngôn ngữ (S18, áp dụng ngay); Độ n
 ## 5. Quy tắc quay lại
 
 - Nút Back của hệ thống đi lên đúng một cấp, giữ vị trí cuộn và lựa chọn.
+- Back ở tab Thùng rác hoặc Cài đặt về Trang chủ; Back ở Trang chủ thoát app.
 - Rời S03 không huỷ quét; chỉ nút "Huỷ" mới huỷ.
 - Rời S04 hoặc S07 khi đang chọn: giữ lựa chọn trong phiên, không hỏi lại.
 - Từ S09 bấm Back về Trang chủ, không quay về danh sách đã xoá.

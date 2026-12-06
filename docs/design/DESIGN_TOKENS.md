@@ -1,6 +1,6 @@
 # KeepSift – Design tokens
 
-Ghi lại giao diện app đang dùng tại `main@d17542b` (2026-12-04). Nguồn trong code: `ThemeData(colorSchemeSeed: Colors.indigo)` ở `lib/main.dart`; quy tắc lấy từ [SYSTEM_DESIGN.md](../SYSTEM_DESIGN.md) §7 và §16. Bản xem trực quan (riêng tư): https://claude.ai/artifact/3fpBLFUc1d156oXkZZTFbm
+Ghi lại giao diện app đang dùng tại `main@d17542b` (2026-12-04). Nguồn trong code: `appTheme` ở `lib/ui/theme.dart` (seed `Colors.indigo`); quy tắc lấy từ [SYSTEM_DESIGN.md](../SYSTEM_DESIGN.md) §7 và §16. Bản xem trực quan (riêng tư): https://claude.ai/artifact/3fpBLFUc1d156oXkZZTFbm
 
 ## Nguyên tắc nội dung
 
@@ -71,7 +71,7 @@ Font hệ thống (Roboto; CJK, Thái, Ả Rập, Devanagari dùng font hệ th�
 
 ## Khoảng cách và bo góc
 
-`[DECISION]` Mặc định Material 3 trên lưới 4dp; code chưa khai báo giá trị riêng.
+`[DECISION]` Mặc định Material 3 trên lưới 4dp.
 
 | Token | Giá trị |
 |---|---|
@@ -91,6 +91,7 @@ Font hệ thống (Roboto; CJK, Thái, Ả Rập, Devanagari dùng font hệ th�
 - Một nút chính mỗi màn (`FilledButton`).
 - Màn chọn mục: thanh What-if cố định cuối màn, "Đã chọn N ảnh · X MB" (§7.4).
 - Chưa có component tự viết.
+- Token trong code: `lib/ui/theme.dart` (`appTheme`, `CategoryColors`, `Space`, `Radii`).
 
 ## Đa ngôn ngữ và trợ năng
 

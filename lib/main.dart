@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'l10n/app_localizations.dart';
 import 'ui/app_shell.dart';
+import 'ui/theme.dart';
 
 // Debug only: pseudo-locale for spotting clipped and hardcoded text.
 const pseudoLocale = Locale('en', 'XA');
@@ -53,11 +54,8 @@ class KeepSiftApp extends StatelessWidget {
       supportedLocales: appLocales(),
       localeListResolutionCallback: (locales, supported) =>
           basicLocaleListResolution(_traditionalForHkMo(locales), supported),
-      theme: ThemeData(colorSchemeSeed: Colors.indigo),
-      darkTheme: ThemeData(
-        colorSchemeSeed: Colors.indigo,
-        brightness: Brightness.dark,
-      ),
+      theme: appTheme(Brightness.light),
+      darkTheme: appTheme(Brightness.dark),
       home: const AppShell(),
     );
   }

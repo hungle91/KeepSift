@@ -21,7 +21,7 @@ Tính năng: F03, F10, F11, F12, F13. Mockup: [s02-home.html](prototype/s02-home
 5. Tối đa 2 `SuggestionCard` (C03): kết quả quét (tonal), thùng rác (viền).
 6. Nút "Quét" (filled, 56dp) cố định trên `NavigationBar`.
 
-Nội dung 2–5 cuộn được; nút và thanh điều hướng đứng yên.
+Nội dung 2–5 cuộn được; nút và thanh điều hướng đứng yên. Từ 600dp thanh điều hướng thành `NavigationRail` ở cạnh đầu, nội dung rộng tối đa 640dp (áp dụng cho cả S10, S17).
 
 **Trạng thái**
 
