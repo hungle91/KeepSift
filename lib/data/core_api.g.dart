@@ -112,6 +112,9 @@ enum ScanFailure { noAccess, failed }
 /// [permanentlyDenied]: the system no longer shows its dialog.
 enum NotificationPermission { granted, denied, permanentlyDenied, notRequired }
 
+/// [limited]: Android 14+, the user picked some photos only.
+enum MediaPermission { granted, limited, denied }
+
 class StorageSummary {
   StorageSummary({
     required this.totalBytes,
@@ -471,23 +474,26 @@ class _PigeonCodec extends StandardMessageCodec {
     } else if (value is NotificationPermission) {
       buffer.putUint8(133);
       writeValue(buffer, value.index);
-    } else if (value is StorageSummary) {
+    } else if (value is MediaPermission) {
       buffer.putUint8(134);
-      writeValue(buffer, value.encode());
-    } else if (value is DupGroup) {
+      writeValue(buffer, value.index);
+    } else if (value is StorageSummary) {
       buffer.putUint8(135);
       writeValue(buffer, value.encode());
-    } else if (value is ScanProgress) {
+    } else if (value is DupGroup) {
       buffer.putUint8(136);
       writeValue(buffer, value.encode());
-    } else if (value is ScanResult) {
+    } else if (value is ScanProgress) {
       buffer.putUint8(137);
       writeValue(buffer, value.encode());
-    } else if (value is ScanCancelled) {
+    } else if (value is ScanResult) {
       buffer.putUint8(138);
       writeValue(buffer, value.encode());
-    } else if (value is ScanFailed) {
+    } else if (value is ScanCancelled) {
       buffer.putUint8(139);
+      writeValue(buffer, value.encode());
+    } else if (value is ScanFailed) {
+      buffer.putUint8(140);
       writeValue(buffer, value.encode());
     } else {
       super.writeValue(buffer, value);
@@ -513,16 +519,19 @@ class _PigeonCodec extends StandardMessageCodec {
         final value = readValue(buffer) as int?;
         return value == null ? null : NotificationPermission.values[value];
       case 134:
-        return StorageSummary.decode(readValue(buffer)!);
+        final value = readValue(buffer) as int?;
+        return value == null ? null : MediaPermission.values[value];
       case 135:
-        return DupGroup.decode(readValue(buffer)!);
+        return StorageSummary.decode(readValue(buffer)!);
       case 136:
-        return ScanProgress.decode(readValue(buffer)!);
+        return DupGroup.decode(readValue(buffer)!);
       case 137:
-        return ScanResult.decode(readValue(buffer)!);
+        return ScanProgress.decode(readValue(buffer)!);
       case 138:
-        return ScanCancelled.decode(readValue(buffer)!);
+        return ScanResult.decode(readValue(buffer)!);
       case 139:
+        return ScanCancelled.decode(readValue(buffer)!);
+      case 140:
         return ScanFailed.decode(readValue(buffer)!);
       default:
         return super.readValueOfType(type, buffer);
@@ -725,6 +734,43 @@ class PermissionHostApi {
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
+
+  Future<MediaPermission> mediaPermission() async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.keepsift.PermissionHostApi.mediaPermission$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
+    return pigeonVar_replyValue! as MediaPermission;
+  }
+
+  /// Photos and videos; never audio (§9).
+  Future<MediaPermission> requestMediaPermission() async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.keepsift.PermissionHostApi.requestMediaPermission$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
+    return pigeonVar_replyValue! as MediaPermission;
+  }
 
   Future<NotificationPermission> notificationPermission() async {
     final pigeonVar_channelName =

@@ -292,4 +292,43 @@ class AppLocalizationsAr extends AppLocalizations {
 
     return '$doneString / $totalString';
   }
+
+  @override
+  String get onboardingTitle => 'اعرف سبب امتلاء هاتفك';
+
+  @override
+  String get onboardingPermissionTitle =>
+      'يحتاج إلى الوصول إلى الصور والفيديوهات';
+
+  @override
+  String get onboardingPermissionBody =>
+      'لقياس المساحة والعثور على النسخ المكررة.';
+
+  @override
+  String get onboardingPrivacyTitle => 'صورك لا تغادر هاتفك';
+
+  @override
+  String get onboardingPrivacyBody => 'يتم كل التحليل على الهاتف.';
+
+  @override
+  String get onboardingControlTitle => 'أنت تقرر ما يُحذف';
+
+  @override
+  String get onboardingControlBody => 'لا يُحذف شيء قبل أن تؤكد.';
+
+  @override
+  String get onboardingAnalyticsTitle => 'إرسال بيانات مجهولة';
+
+  @override
+  String get onboardingAnalyticsBody =>
+      'عدد مرات الاستخدام والأخطاء، دون أسماء ملفات أو صور.';
+
+  @override
+  String get onboardingPolicyLink => 'سياسة الخصوصية';
+
+  @override
+  String get onboardingLater => 'لاحقًا';
+
+  @override
+  String get onboardingAllow => 'السماح بالوصول إلى الصور والفيديوهات';
 }

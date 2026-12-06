@@ -53,5 +53,17 @@
   "scanFailedBody": "Terjadi kesalahan saat memindai. Tidak ada yang dihapus.",
   "scanGrantAccessButton": "Izinkan akses lagi",
   "scanProgressLabel": "Progres pemindaian",
-  "scanProgress": "{done} / {total}"
+  "scanProgress": "{done} / {total}",
+  "onboardingTitle": "Lihat mengapa ponsel Anda penuh",
+  "onboardingPermissionTitle": "Perlu akses ke foto dan video",
+  "onboardingPermissionBody": "Untuk mengukur ruang dan menemukan duplikat.",
+  "onboardingPrivacyTitle": "Foto tidak pernah keluar dari ponsel",
+  "onboardingPrivacyBody": "Seluruh analisis berjalan di ponsel.",
+  "onboardingControlTitle": "Anda yang memutuskan apa yang dihapus",
+  "onboardingControlBody": "Tidak ada yang dihapus sebelum Anda konfirmasi.",
+  "onboardingAnalyticsTitle": "Kirim data anonim",
+  "onboardingAnalyticsBody": "Jumlah penggunaan dan kesalahan, tanpa nama file atau foto.",
+  "onboardingPolicyLink": "Kebijakan privasi",
+  "onboardingLater": "Nanti",
+  "onboardingAllow": "Izinkan akses ke foto dan video"
 }

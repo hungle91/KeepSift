@@ -53,5 +53,17 @@
   "scanFailedBody": "Ralat berlaku semasa mengimbas. Tiada apa yang dipadam.",
   "scanGrantAccessButton": "Benarkan akses semula",
   "scanProgressLabel": "Kemajuan imbasan",
-  "scanProgress": "{done} / {total}"
+  "scanProgress": "{done} / {total}",
+  "onboardingTitle": "Lihat mengapa telefon anda penuh",
+  "onboardingPermissionTitle": "Memerlukan akses ke foto dan video",
+  "onboardingPermissionBody": "Untuk mengukur ruang dan mencari pendua.",
+  "onboardingPrivacyTitle": "Foto tidak pernah keluar dari telefon",
+  "onboardingPrivacyBody": "Semua analisis berjalan pada telefon.",
+  "onboardingControlTitle": "Anda yang menentukan apa yang dipadam",
+  "onboardingControlBody": "Tiada apa dipadam sebelum anda mengesahkan.",
+  "onboardingAnalyticsTitle": "Hantar data tanpa nama",
+  "onboardingAnalyticsBody": "Bilangan penggunaan dan ralat, tanpa nama fail atau foto.",
+  "onboardingPolicyLink": "Dasar privasi",
+  "onboardingLater": "Nanti",
+  "onboardingAllow": "Benarkan akses ke foto dan video"
 }

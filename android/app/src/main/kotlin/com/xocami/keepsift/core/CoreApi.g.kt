@@ -275,6 +275,21 @@ enum class NotificationPermission(val raw: Int) {
   }
 }
 
+/** [limited]: Android 14+, the user picked some photos only. */
+enum class MediaPermission(val raw: Int) {
+  GRANTED(0),
+  LIMITED(1),
+  DENIED(2);
+
+  companion object {
+    private val pigeonValues = values()
+
+    fun ofRaw(raw: Int): MediaPermission? {
+      return pigeonValues.getOrNull(raw)
+    }
+  }
+}
+
 /** Generated class from Pigeon that represents data sent in messages. */
 data class StorageSummary (
   val totalBytes: Long,
@@ -591,31 +606,36 @@ private open class CoreApiPigeonCodec : StandardMessageCodec() {
         }
       }
       134.toByte() -> {
-        (readValue(buffer) as? List<Any?>)?.let {
-          StorageSummary.fromList(it)
+        (readValue(buffer) as Long?)?.let {
+          MediaPermission.ofRaw(it.toInt())
         }
       }
       135.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          DupGroup.fromList(it)
+          StorageSummary.fromList(it)
         }
       }
       136.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          ScanProgress.fromList(it)
+          DupGroup.fromList(it)
         }
       }
       137.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          ScanResult.fromList(it)
+          ScanProgress.fromList(it)
         }
       }
       138.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          ScanCancelled.fromList(it)
+          ScanResult.fromList(it)
         }
       }
       139.toByte() -> {
+        (readValue(buffer) as? List<Any?>)?.let {
+          ScanCancelled.fromList(it)
+        }
+      }
+      140.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
           ScanFailed.fromList(it)
         }
@@ -645,28 +665,32 @@ private open class CoreApiPigeonCodec : StandardMessageCodec() {
         stream.write(133)
         writeValue(stream, value.raw.toLong())
       }
-      is StorageSummary -> {
+      is MediaPermission -> {
         stream.write(134)
-        writeValue(stream, value.toList())
+        writeValue(stream, value.raw.toLong())
       }
-      is DupGroup -> {
+      is StorageSummary -> {
         stream.write(135)
         writeValue(stream, value.toList())
       }
-      is ScanProgress -> {
+      is DupGroup -> {
         stream.write(136)
         writeValue(stream, value.toList())
       }
-      is ScanResult -> {
+      is ScanProgress -> {
         stream.write(137)
         writeValue(stream, value.toList())
       }
-      is ScanCancelled -> {
+      is ScanResult -> {
         stream.write(138)
         writeValue(stream, value.toList())
       }
-      is ScanFailed -> {
+      is ScanCancelled -> {
         stream.write(139)
+        writeValue(stream, value.toList())
+      }
+      is ScanFailed -> {
+        stream.write(140)
         writeValue(stream, value.toList())
       }
       else -> super.writeValue(stream, value)
@@ -853,6 +877,9 @@ interface CoreHostApi {
 }
 /** Generated interface from Pigeon that represents a handler of messages from Flutter. */
 interface PermissionHostApi {
+  fun mediaPermission(): MediaPermission
+  /** Photos and videos; never audio (§9). */
+  suspend fun requestMediaPermission(): MediaPermission
   fun notificationPermission(): NotificationPermission
   suspend fun requestNotificationPermission(): NotificationPermission
   /** The system settings page of this app. */
@@ -867,6 +894,38 @@ interface PermissionHostApi {
     @JvmOverloads
     fun setUp(binaryMessenger: BinaryMessenger, api: PermissionHostApi?, messageChannelSuffix: String = "") {
       val separatedMessageChannelSuffix = if (messageChannelSuffix.isNotEmpty()) ".$messageChannelSuffix" else ""
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.keepsift.PermissionHostApi.mediaPermission$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { _, reply ->
+            val wrapped: List<Any?> = try {
+              listOf(api.mediaPermission())
+            } catch (exception: Throwable) {
+              CoreApiPigeonUtils.wrapError(exception)
+            }
+            reply.reply(wrapped)
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.keepsift.PermissionHostApi.requestMediaPermission$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { _, reply ->
+            CoroutineScope(Dispatchers.Main).launch {
+              val wrapped: List<Any?> = try {
+                listOf(api.requestMediaPermission())
+              } catch (exception: Throwable) {
+                CoreApiPigeonUtils.wrapError(exception)
+              }
+              reply.reply(wrapped)
+            }
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
       run {
         val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.keepsift.PermissionHostApi.notificationPermission$separatedMessageChannelSuffix", codec)
         if (api != null) {

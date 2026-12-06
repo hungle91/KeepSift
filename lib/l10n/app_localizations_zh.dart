@@ -238,6 +238,42 @@ class AppLocalizationsZh extends AppLocalizations {
 
     return '$doneString / $totalString';
   }
+
+  @override
+  String get onboardingTitle => '了解手机为什么满了';
+
+  @override
+  String get onboardingPermissionTitle => '需要访问照片和视频';
+
+  @override
+  String get onboardingPermissionBody => '用于测量空间并查找重复项。';
+
+  @override
+  String get onboardingPrivacyTitle => '照片不会离开手机';
+
+  @override
+  String get onboardingPrivacyBody => '所有分析都在手机上运行。';
+
+  @override
+  String get onboardingControlTitle => '删除什么由你决定';
+
+  @override
+  String get onboardingControlBody => '未经你确认，不会删除任何内容。';
+
+  @override
+  String get onboardingAnalyticsTitle => '发送匿名数据';
+
+  @override
+  String get onboardingAnalyticsBody => '仅包含使用次数和错误，不含文件名或照片。';
+
+  @override
+  String get onboardingPolicyLink => '隐私政策';
+
+  @override
+  String get onboardingLater => '稍后';
+
+  @override
+  String get onboardingAllow => '允许访问照片和视频';
 }
 
 /// The translations for Chinese, as used in Taiwan, using the Han script (`zh_Hant_TW`).
@@ -473,4 +509,40 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
     return '$doneString / $totalString';
   }
+
+  @override
+  String get onboardingTitle => '了解手機為什麼滿了';
+
+  @override
+  String get onboardingPermissionTitle => '需要存取相片和影片';
+
+  @override
+  String get onboardingPermissionBody => '用於測量空間並尋找重複項目。';
+
+  @override
+  String get onboardingPrivacyTitle => '相片不會離開手機';
+
+  @override
+  String get onboardingPrivacyBody => '所有分析都在手機上執行。';
+
+  @override
+  String get onboardingControlTitle => '刪除什麼由你決定';
+
+  @override
+  String get onboardingControlBody => '未經你確認，不會刪除任何內容。';
+
+  @override
+  String get onboardingAnalyticsTitle => '傳送匿名資料';
+
+  @override
+  String get onboardingAnalyticsBody => '僅包含使用次數和錯誤，不含檔案名稱或相片。';
+
+  @override
+  String get onboardingPolicyLink => '隱私權政策';
+
+  @override
+  String get onboardingLater => '稍後';
+
+  @override
+  String get onboardingAllow => '允許存取相片和影片';
 }

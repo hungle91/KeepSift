@@ -53,5 +53,17 @@
   "scanFailedBody": "扫描时出错。未删除任何内容。",
   "scanGrantAccessButton": "重新授予权限",
   "scanProgressLabel": "扫描进度",
-  "scanProgress": "{done} / {total}"
+  "scanProgress": "{done} / {total}",
+  "onboardingTitle": "了解手机为什么满了",
+  "onboardingPermissionTitle": "需要访问照片和视频",
+  "onboardingPermissionBody": "用于测量空间并查找重复项。",
+  "onboardingPrivacyTitle": "照片不会离开手机",
+  "onboardingPrivacyBody": "所有分析都在手机上运行。",
+  "onboardingControlTitle": "删除什么由你决定",
+  "onboardingControlBody": "未经你确认，不会删除任何内容。",
+  "onboardingAnalyticsTitle": "发送匿名数据",
+  "onboardingAnalyticsBody": "仅包含使用次数和错误，不含文件名或照片。",
+  "onboardingPolicyLink": "隐私政策",
+  "onboardingLater": "稍后",
+  "onboardingAllow": "允许访问照片和视频"
 }

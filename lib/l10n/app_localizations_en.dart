@@ -267,6 +267,44 @@ class AppLocalizationsEn extends AppLocalizations {
 
     return '$doneString / $totalString';
   }
+
+  @override
+  String get onboardingTitle => 'See why your phone is full';
+
+  @override
+  String get onboardingPermissionTitle => 'Needs access to photos and videos';
+
+  @override
+  String get onboardingPermissionBody =>
+      'To measure space and find duplicates.';
+
+  @override
+  String get onboardingPrivacyTitle => 'Photos never leave your phone';
+
+  @override
+  String get onboardingPrivacyBody => 'All analysis runs on the phone.';
+
+  @override
+  String get onboardingControlTitle => 'You decide what to delete';
+
+  @override
+  String get onboardingControlBody => 'Nothing is deleted until you confirm.';
+
+  @override
+  String get onboardingAnalyticsTitle => 'Send anonymous data';
+
+  @override
+  String get onboardingAnalyticsBody =>
+      'Usage counts and errors, no file names or photos.';
+
+  @override
+  String get onboardingPolicyLink => 'Privacy policy';
+
+  @override
+  String get onboardingLater => 'Later';
+
+  @override
+  String get onboardingAllow => 'Allow access to photos and videos';
 }
 
 /// The translations for English (`en_XA`).
@@ -532,4 +570,46 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
     return '[$doneString / $totalString]';
   }
+
+  @override
+  String get onboardingTitle => '[Šéé ŵĥý ýöûŕ þĥöñé îš ƒûļļ~~~~~~~~]';
+
+  @override
+  String get onboardingPermissionTitle =>
+      '[Ñééðš åççéšš ţö þĥöţöš åñð ṽîðéöš~~~~~~~~~~]';
+
+  @override
+  String get onboardingPermissionBody =>
+      '[Ţö ɱéåšûŕé šþåçé åñð ƒîñð ðûþļîçåţéš.~~~~~~~~~~~]';
+
+  @override
+  String get onboardingPrivacyTitle =>
+      '[Þĥöţöš ñéṽéŕ ļéåṽé ýöûŕ þĥöñé~~~~~~~~~]';
+
+  @override
+  String get onboardingPrivacyBody =>
+      '[Åļļ åñåļýšîš ŕûñš öñ ţĥé þĥöñé.~~~~~~~~~]';
+
+  @override
+  String get onboardingControlTitle => '[Ýöû ðéçîðé ŵĥåţ ţö ðéļéţé~~~~~~~]';
+
+  @override
+  String get onboardingControlBody =>
+      '[Ñöţĥîñĝ îš ðéļéţéð ûñţîļ ýöû çöñƒîŕɱ.~~~~~~~~~~~]';
+
+  @override
+  String get onboardingAnalyticsTitle => '[Šéñð åñöñýɱöûš ðåţå~~~~~]';
+
+  @override
+  String get onboardingAnalyticsBody =>
+      '[Ûšåĝé çöûñţš åñð éŕŕöŕš, ñö ƒîļé ñåɱéš öŕ þĥöţöš.~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get onboardingPolicyLink => '[Þŕîṽåçý þöļîçý~~~]';
+
+  @override
+  String get onboardingLater => '[Ļåţéŕ]';
+
+  @override
+  String get onboardingAllow => '[Åļļöŵ åççéšš ţö þĥöţöš åñð ṽîðéöš~~~~~~~~~~]';
 }

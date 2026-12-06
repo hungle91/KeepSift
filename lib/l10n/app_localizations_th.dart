@@ -242,4 +242,42 @@ class AppLocalizationsTh extends AppLocalizations {
 
     return '$doneString / $totalString';
   }
+
+  @override
+  String get onboardingTitle => 'ดูว่าทำไมโทรศัพท์เต็ม';
+
+  @override
+  String get onboardingPermissionTitle =>
+      'ต้องได้รับสิทธิ์เข้าถึงรูปภาพและวิดีโอ';
+
+  @override
+  String get onboardingPermissionBody => 'เพื่อวัดพื้นที่และหาไฟล์ซ้ำ';
+
+  @override
+  String get onboardingPrivacyTitle => 'รูปภาพไม่ออกจากโทรศัพท์';
+
+  @override
+  String get onboardingPrivacyBody => 'การวิเคราะห์ทั้งหมดทำงานบนโทรศัพท์';
+
+  @override
+  String get onboardingControlTitle => 'คุณเป็นผู้ตัดสินใจว่าจะลบอะไร';
+
+  @override
+  String get onboardingControlBody => 'จะไม่มีอะไรถูกลบจนกว่าคุณจะยืนยัน';
+
+  @override
+  String get onboardingAnalyticsTitle => 'ส่งข้อมูลแบบไม่ระบุตัวตน';
+
+  @override
+  String get onboardingAnalyticsBody =>
+      'จำนวนการใช้งานและข้อผิดพลาด ไม่มีชื่อไฟล์หรือรูปภาพ';
+
+  @override
+  String get onboardingPolicyLink => 'นโยบายความเป็นส่วนตัว';
+
+  @override
+  String get onboardingLater => 'ไว้ทีหลัง';
+
+  @override
+  String get onboardingAllow => 'อนุญาตให้เข้าถึงรูปภาพและวิดีโอ';
 }

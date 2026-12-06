@@ -5,6 +5,8 @@ class PermissionRepository {
 
   final PermissionHostApi _api;
 
+  Future<MediaPermission> requestMedia() => _api.requestMediaPermission();
+
   Future<NotificationPermission> notification() =>
       _api.notificationPermission();
 

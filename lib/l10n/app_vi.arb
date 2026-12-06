@@ -53,5 +53,17 @@
   "scanFailedBody": "Quá trình quét gặp lỗi. Chưa có gì bị xoá.",
   "scanGrantAccessButton": "Cấp lại quyền",
   "scanProgressLabel": "Tiến trình quét",
-  "scanProgress": "{done} / {total}"
+  "scanProgress": "{done} / {total}",
+  "onboardingTitle": "Xem vì sao máy đầy",
+  "onboardingPermissionTitle": "Cần quyền xem ảnh và video",
+  "onboardingPermissionBody": "Để đo dung lượng và tìm ảnh trùng.",
+  "onboardingPrivacyTitle": "Ảnh không rời máy",
+  "onboardingPrivacyBody": "Mọi phân tích chạy trên điện thoại.",
+  "onboardingControlTitle": "Bạn quyết định xoá gì",
+  "onboardingControlBody": "Không có gì bị xoá khi chưa được xác nhận.",
+  "onboardingAnalyticsTitle": "Gửi dữ liệu ẩn danh",
+  "onboardingAnalyticsBody": "Số lần dùng và lỗi, không có tên tệp hay ảnh.",
+  "onboardingPolicyLink": "Chính sách quyền riêng tư",
+  "onboardingLater": "Để sau",
+  "onboardingAllow": "Cho phép xem ảnh và video"
 }

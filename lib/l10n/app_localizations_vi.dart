@@ -242,4 +242,42 @@ class AppLocalizationsVi extends AppLocalizations {
 
     return '$doneString / $totalString';
   }
+
+  @override
+  String get onboardingTitle => 'Xem vì sao máy đầy';
+
+  @override
+  String get onboardingPermissionTitle => 'Cần quyền xem ảnh và video';
+
+  @override
+  String get onboardingPermissionBody => 'Để đo dung lượng và tìm ảnh trùng.';
+
+  @override
+  String get onboardingPrivacyTitle => 'Ảnh không rời máy';
+
+  @override
+  String get onboardingPrivacyBody => 'Mọi phân tích chạy trên điện thoại.';
+
+  @override
+  String get onboardingControlTitle => 'Bạn quyết định xoá gì';
+
+  @override
+  String get onboardingControlBody =>
+      'Không có gì bị xoá khi chưa được xác nhận.';
+
+  @override
+  String get onboardingAnalyticsTitle => 'Gửi dữ liệu ẩn danh';
+
+  @override
+  String get onboardingAnalyticsBody =>
+      'Số lần dùng và lỗi, không có tên tệp hay ảnh.';
+
+  @override
+  String get onboardingPolicyLink => 'Chính sách quyền riêng tư';
+
+  @override
+  String get onboardingLater => 'Để sau';
+
+  @override
+  String get onboardingAllow => 'Cho phép xem ảnh và video';
 }

@@ -53,5 +53,17 @@
   "scanFailedBody": "Une erreur est survenue pendant l'analyse. Rien n'a été supprimé.",
   "scanGrantAccessButton": "Réautoriser l'accès",
   "scanProgressLabel": "Progression de l'analyse",
-  "scanProgress": "{done} / {total}"
+  "scanProgress": "{done} / {total}",
+  "onboardingTitle": "Voyez pourquoi votre téléphone est plein",
+  "onboardingPermissionTitle": "Accès aux photos et vidéos requis",
+  "onboardingPermissionBody": "Pour mesurer l'espace et trouver les doublons.",
+  "onboardingPrivacyTitle": "Les photos restent sur le téléphone",
+  "onboardingPrivacyBody": "Toute l'analyse se fait sur le téléphone.",
+  "onboardingControlTitle": "Vous décidez de ce qui est supprimé",
+  "onboardingControlBody": "Rien n'est supprimé sans votre confirmation.",
+  "onboardingAnalyticsTitle": "Envoyer des données anonymes",
+  "onboardingAnalyticsBody": "Usages et erreurs, sans nom de fichier ni photo.",
+  "onboardingPolicyLink": "Politique de confidentialité",
+  "onboardingLater": "Plus tard",
+  "onboardingAllow": "Autoriser l'accès aux photos et vidéos"
 }

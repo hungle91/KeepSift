@@ -5,7 +5,8 @@ import 'package:pigeon/pigeon.dart';
 @ConfigurePigeon(
   PigeonOptions(
     dartOut: 'lib/data/core_api.g.dart',
-    kotlinOut: 'android/app/src/main/kotlin/com/xocami/keepsift/core/CoreApi.g.kt',
+    kotlinOut:
+        'android/app/src/main/kotlin/com/xocami/keepsift/core/CoreApi.g.kt',
     kotlinOptions: KotlinOptions(package: 'com.xocami.keepsift.core'),
     dartPackageName: 'keepsift',
   ),
@@ -125,8 +126,17 @@ abstract class CoreHostApi {
 /// [permanentlyDenied]: the system no longer shows its dialog.
 enum NotificationPermission { granted, denied, permanentlyDenied, notRequired }
 
+/// [limited]: Android 14+, the user picked some photos only.
+enum MediaPermission { granted, limited, denied }
+
 @HostApi()
 abstract class PermissionHostApi {
+  MediaPermission mediaPermission();
+
+  /// Photos and videos; never audio (§9).
+  @async
+  MediaPermission requestMediaPermission();
+
   NotificationPermission notificationPermission();
 
   @async

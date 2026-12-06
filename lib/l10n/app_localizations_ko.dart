@@ -238,4 +238,40 @@ class AppLocalizationsKo extends AppLocalizations {
 
     return '$doneString / $totalString';
   }
+
+  @override
+  String get onboardingTitle => '휴대폰이 가득 찬 이유 확인하기';
+
+  @override
+  String get onboardingPermissionTitle => '사진 및 동영상 접근 권한이 필요해요';
+
+  @override
+  String get onboardingPermissionBody => '용량을 측정하고 중복을 찾기 위해서예요.';
+
+  @override
+  String get onboardingPrivacyTitle => '사진은 휴대폰 밖으로 나가지 않아요';
+
+  @override
+  String get onboardingPrivacyBody => '모든 분석은 휴대폰에서 실행돼요.';
+
+  @override
+  String get onboardingControlTitle => '삭제할 항목은 직접 결정해요';
+
+  @override
+  String get onboardingControlBody => '확인하기 전에는 아무것도 삭제되지 않아요.';
+
+  @override
+  String get onboardingAnalyticsTitle => '익명 데이터 보내기';
+
+  @override
+  String get onboardingAnalyticsBody => '사용 횟수와 오류만 보내며 파일 이름이나 사진은 포함되지 않아요.';
+
+  @override
+  String get onboardingPolicyLink => '개인정보 처리방침';
+
+  @override
+  String get onboardingLater => '나중에';
+
+  @override
+  String get onboardingAllow => '사진 및 동영상 접근 허용';
 }

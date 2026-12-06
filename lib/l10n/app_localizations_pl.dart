@@ -281,4 +281,43 @@ class AppLocalizationsPl extends AppLocalizations {
 
     return '$doneString / $totalString';
   }
+
+  @override
+  String get onboardingTitle => 'Zobacz, dlaczego telefon jest pełny';
+
+  @override
+  String get onboardingPermissionTitle => 'Potrzebny dostęp do zdjęć i filmów';
+
+  @override
+  String get onboardingPermissionBody =>
+      'Aby zmierzyć miejsce i znaleźć duplikaty.';
+
+  @override
+  String get onboardingPrivacyTitle => 'Zdjęcia nigdy nie opuszczają telefonu';
+
+  @override
+  String get onboardingPrivacyBody => 'Cała analiza działa na telefonie.';
+
+  @override
+  String get onboardingControlTitle => 'Ty decydujesz, co usunąć';
+
+  @override
+  String get onboardingControlBody =>
+      'Nic nie zniknie bez Twojego potwierdzenia.';
+
+  @override
+  String get onboardingAnalyticsTitle => 'Wysyłaj dane anonimowe';
+
+  @override
+  String get onboardingAnalyticsBody =>
+      'Liczba użyć i błędy, bez nazw plików i zdjęć.';
+
+  @override
+  String get onboardingPolicyLink => 'Polityka prywatności';
+
+  @override
+  String get onboardingLater => 'Później';
+
+  @override
+  String get onboardingAllow => 'Zezwól na dostęp do zdjęć i filmów';
 }

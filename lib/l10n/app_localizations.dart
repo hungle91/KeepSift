@@ -467,6 +467,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{done} / {total}'**
   String scanProgress(int done, int total);
+
+  /// Title of the one-time onboarding screen. Wraps, centered. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'See why your phone is full'**
+  String get onboardingTitle;
+
+  /// Bold line of the first card point: why the app needs photo access. Wraps. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs access to photos and videos'**
+  String get onboardingPermissionTitle;
+
+  /// Second line under it. Wraps. Max 50 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'To measure space and find duplicates.'**
+  String get onboardingPermissionBody;
+
+  /// Bold line of the second card point: photos stay on the device. Wraps. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos never leave your phone'**
+  String get onboardingPrivacyTitle;
+
+  /// Second line under it. Wraps. Max 50 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'All analysis runs on the phone.'**
+  String get onboardingPrivacyBody;
+
+  /// Bold line of the third card point: the user decides what is deleted. Wraps. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'You decide what to delete'**
+  String get onboardingControlTitle;
+
+  /// Second line under it. Wraps. Max 50 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is deleted until you confirm.'**
+  String get onboardingControlBody;
+
+  /// Label of the switch for anonymous usage data, off by default. Wraps. Max 30 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Send anonymous data'**
+  String get onboardingAnalyticsTitle;
+
+  /// Line under the switch label. Wraps. Max 60 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Usage counts and errors, no file names or photos.'**
+  String get onboardingAnalyticsBody;
+
+  /// Link to the privacy policy. Max 30 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get onboardingPolicyLink;
+
+  /// Text button that skips the permission and goes to Home. Max 20 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get onboardingLater;
+
+  /// Main button that asks for photo and video access. Wraps. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow access to photos and videos'**
+  String get onboardingAllow;
 }
 
 class _AppLocalizationsDelegate

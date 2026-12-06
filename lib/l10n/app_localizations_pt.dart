@@ -274,4 +274,42 @@ class AppLocalizationsPt extends AppLocalizations {
 
     return '$doneString / $totalString';
   }
+
+  @override
+  String get onboardingTitle => 'Veja por que seu celular está cheio';
+
+  @override
+  String get onboardingPermissionTitle => 'Precisa de acesso a fotos e vídeos';
+
+  @override
+  String get onboardingPermissionBody =>
+      'Para medir o espaço e encontrar duplicatas.';
+
+  @override
+  String get onboardingPrivacyTitle => 'As fotos nunca saem do celular';
+
+  @override
+  String get onboardingPrivacyBody => 'Toda a análise roda no celular.';
+
+  @override
+  String get onboardingControlTitle => 'Você decide o que apagar';
+
+  @override
+  String get onboardingControlBody => 'Nada é apagado sem a sua confirmação.';
+
+  @override
+  String get onboardingAnalyticsTitle => 'Enviar dados anônimos';
+
+  @override
+  String get onboardingAnalyticsBody =>
+      'Número de usos e erros, sem nomes de arquivo nem fotos.';
+
+  @override
+  String get onboardingPolicyLink => 'Política de privacidade';
+
+  @override
+  String get onboardingLater => 'Mais tarde';
+
+  @override
+  String get onboardingAllow => 'Permitir acesso a fotos e vídeos';
 }

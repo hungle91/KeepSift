@@ -53,5 +53,17 @@
   "scanFailedBody": "掃描時發生錯誤。未刪除任何內容。",
   "scanGrantAccessButton": "重新授予權限",
   "scanProgressLabel": "掃描進度",
-  "scanProgress": "{done} / {total}"
+  "scanProgress": "{done} / {total}",
+  "onboardingTitle": "了解手機為什麼滿了",
+  "onboardingPermissionTitle": "需要存取相片和影片",
+  "onboardingPermissionBody": "用於測量空間並尋找重複項目。",
+  "onboardingPrivacyTitle": "相片不會離開手機",
+  "onboardingPrivacyBody": "所有分析都在手機上執行。",
+  "onboardingControlTitle": "刪除什麼由你決定",
+  "onboardingControlBody": "未經你確認，不會刪除任何內容。",
+  "onboardingAnalyticsTitle": "傳送匿名資料",
+  "onboardingAnalyticsBody": "僅包含使用次數和錯誤，不含檔案名稱或相片。",
+  "onboardingPolicyLink": "隱私權政策",
+  "onboardingLater": "稍後",
+  "onboardingAllow": "允許存取相片和影片"
 }

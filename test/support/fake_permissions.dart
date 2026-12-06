@@ -9,7 +9,15 @@ class FakePermissions implements PermissionRepository {
   /// What [requestNotification] leaves [state] as.
   NotificationPermission afterRequest = NotificationPermission.granted;
   var requests = 0;
+  var mediaRequests = 0;
+  MediaPermission afterMediaRequest = MediaPermission.granted;
   var settingsOpened = 0;
+
+  @override
+  Future<MediaPermission> requestMedia() async {
+    mediaRequests++;
+    return afterMediaRequest;
+  }
 
   @override
   Future<NotificationPermission> notification() async => state;

@@ -115,6 +115,7 @@ Tính năng: F01, F02, F04, F74. Mockup: [s01-onboarding.html](prototype/s01-onb
 - **Bố cục:** biểu tượng và tiêu đề; thẻ 3 ý (vì sao cần quyền, ảnh không rời máy, người dùng quyết định xoá gì); công tắc "Gửi dữ liệu ẩn danh" mặc định tắt; liên kết chính sách; cuối màn "Để sau" và "Cho phép xem ảnh và video".
 - **Trạng thái:** một trạng thái. Loading là hộp thoại hệ thống; từ chối thì sang S02 "chưa có quyền"; không có trạng thái rỗng hay lỗi.
 - **Tương tác:** đồng ý quyền, rồi biểu mẫu UMP (EU/UK, giao diện của Google), rồi S02. "Để sau": S02 chưa có quyền.
+- **Lưu trữ** `[DECISION]`: công tắc lưu ngay khi gạt; cờ "đã xem onboarding" chỉ đặt khi bấm một trong hai nút, nên thoát app giữa chừng thì lần sau vẫn hiện S01. Hộp thoại quyền bị từ chối hay lỗi vẫn sang S02. S01 thay S02 làm màn đầu (`pushReplacement`), nên Back từ S02 không về S01. Bước UMP chưa có (chờ issue quảng cáo); URL chính sách là hằng `privacyPolicyUrl` còn là placeholder.
 
 ## S03 – Đang quét
 

@@ -53,5 +53,17 @@
   "scanFailedBody": "Bei der Suche ist ein Fehler aufgetreten. Es wurde nichts gelöscht.",
   "scanGrantAccessButton": "Zugriff erneut erlauben",
   "scanProgressLabel": "Fortschritt der Suche",
-  "scanProgress": "{done} / {total}"
+  "scanProgress": "{done} / {total}",
+  "onboardingTitle": "Sehen, warum Ihr Handy voll ist",
+  "onboardingPermissionTitle": "Zugriff auf Fotos und Videos nötig",
+  "onboardingPermissionBody": "Um Speicher zu messen und Duplikate zu finden.",
+  "onboardingPrivacyTitle": "Fotos verlassen Ihr Handy nie",
+  "onboardingPrivacyBody": "Die gesamte Analyse läuft auf dem Handy.",
+  "onboardingControlTitle": "Sie entscheiden, was gelöscht wird",
+  "onboardingControlBody": "Nichts wird ohne Ihre Bestätigung gelöscht.",
+  "onboardingAnalyticsTitle": "Anonyme Daten senden",
+  "onboardingAnalyticsBody": "Nutzungszahlen und Fehler, keine Dateinamen oder Fotos.",
+  "onboardingPolicyLink": "Datenschutzerklärung",
+  "onboardingLater": "Später",
+  "onboardingAllow": "Zugriff auf Fotos und Videos erlauben"
 }

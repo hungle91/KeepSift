@@ -280,4 +280,43 @@ class AppLocalizationsRu extends AppLocalizations {
 
     return '$doneString / $totalString';
   }
+
+  @override
+  String get onboardingTitle => 'Узнайте, почему телефон заполнен';
+
+  @override
+  String get onboardingPermissionTitle => 'Нужен доступ к фото и видео';
+
+  @override
+  String get onboardingPermissionBody =>
+      'Чтобы измерить место и найти дубликаты.';
+
+  @override
+  String get onboardingPrivacyTitle => 'Фото не покидают телефон';
+
+  @override
+  String get onboardingPrivacyBody => 'Весь анализ выполняется на телефоне.';
+
+  @override
+  String get onboardingControlTitle => 'Вы решаете, что удалить';
+
+  @override
+  String get onboardingControlBody =>
+      'Ничего не удаляется без вашего подтверждения.';
+
+  @override
+  String get onboardingAnalyticsTitle => 'Отправлять анонимные данные';
+
+  @override
+  String get onboardingAnalyticsBody =>
+      'Число запусков и ошибки, без имён файлов и фото.';
+
+  @override
+  String get onboardingPolicyLink => 'Политика конфиденциальности';
+
+  @override
+  String get onboardingLater => 'Позже';
+
+  @override
+  String get onboardingAllow => 'Разрешить доступ к фото и видео';
 }

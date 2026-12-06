@@ -53,5 +53,17 @@
   "scanFailedBody": "Algo falló durante el análisis. No se ha borrado nada.",
   "scanGrantAccessButton": "Permitir acceso de nuevo",
   "scanProgressLabel": "Progreso del análisis",
-  "scanProgress": "{done} / {total}"
+  "scanProgress": "{done} / {total}",
+  "onboardingTitle": "Descubre por qué tu teléfono está lleno",
+  "onboardingPermissionTitle": "Necesita acceso a fotos y vídeos",
+  "onboardingPermissionBody": "Para medir el espacio y encontrar duplicados.",
+  "onboardingPrivacyTitle": "Las fotos nunca salen del teléfono",
+  "onboardingPrivacyBody": "Todo el análisis se hace en el teléfono.",
+  "onboardingControlTitle": "Tú decides qué borrar",
+  "onboardingControlBody": "No se borra nada sin tu confirmación.",
+  "onboardingAnalyticsTitle": "Enviar datos anónimos",
+  "onboardingAnalyticsBody": "Número de usos y errores, sin nombres de archivo ni fotos.",
+  "onboardingPolicyLink": "Política de privacidad",
+  "onboardingLater": "Más tarde",
+  "onboardingAllow": "Permitir acceso a fotos y vídeos"
 }

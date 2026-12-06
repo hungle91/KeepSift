@@ -53,5 +53,17 @@
   "scanFailedBody": "स्कैन के दौरान कोई गड़बड़ी हुई। कुछ भी नहीं हटाया गया।",
   "scanGrantAccessButton": "अनुमति फिर से दें",
   "scanProgressLabel": "स्कैन की प्रगति",
-  "scanProgress": "{done} / {total}"
+  "scanProgress": "{done} / {total}",
+  "onboardingTitle": "जानें आपका फ़ोन क्यों भरा है",
+  "onboardingPermissionTitle": "फ़ोटो और वीडियो की अनुमति चाहिए",
+  "onboardingPermissionBody": "जगह मापने और डुप्लिकेट खोजने के लिए।",
+  "onboardingPrivacyTitle": "फ़ोटो फ़ोन से बाहर नहीं जातीं",
+  "onboardingPrivacyBody": "पूरा विश्लेषण फ़ोन पर ही होता है।",
+  "onboardingControlTitle": "क्या हटाना है, यह आप तय करते हैं",
+  "onboardingControlBody": "आपकी पुष्टि के बिना कुछ भी नहीं हटता।",
+  "onboardingAnalyticsTitle": "अज्ञात डेटा भेजें",
+  "onboardingAnalyticsBody": "उपयोग की गिनती और त्रुटियाँ, फ़ाइल नाम या फ़ोटो नहीं।",
+  "onboardingPolicyLink": "गोपनीयता नीति",
+  "onboardingLater": "बाद में",
+  "onboardingAllow": "फ़ोटो और वीडियो की अनुमति दें"
 }

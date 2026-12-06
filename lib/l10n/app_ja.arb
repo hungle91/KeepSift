@@ -53,5 +53,17 @@
   "scanFailedBody": "スキャン中にエラーが発生しました。何も削除されていません。",
   "scanGrantAccessButton": "アクセスを再度許可",
   "scanProgressLabel": "スキャンの進捗",
-  "scanProgress": "{done} / {total}"
+  "scanProgress": "{done} / {total}",
+  "onboardingTitle": "スマホがいっぱいの理由を確認",
+  "onboardingPermissionTitle": "写真と動画へのアクセスが必要です",
+  "onboardingPermissionBody": "容量を調べ、重複を見つけるために使います。",
+  "onboardingPrivacyTitle": "写真は端末の外に出ません",
+  "onboardingPrivacyBody": "分析はすべて端末内で行います。",
+  "onboardingControlTitle": "削除するものはあなたが決めます",
+  "onboardingControlBody": "確認するまで何も削除されません。",
+  "onboardingAnalyticsTitle": "匿名データを送信",
+  "onboardingAnalyticsBody": "利用回数とエラーのみ。ファイル名や写真は含みません。",
+  "onboardingPolicyLink": "プライバシーポリシー",
+  "onboardingLater": "あとで",
+  "onboardingAllow": "写真と動画へのアクセスを許可"
 }

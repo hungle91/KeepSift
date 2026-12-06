@@ -267,4 +267,44 @@ class AppLocalizationsDe extends AppLocalizations {
 
     return '$doneString / $totalString';
   }
+
+  @override
+  String get onboardingTitle => 'Sehen, warum Ihr Handy voll ist';
+
+  @override
+  String get onboardingPermissionTitle => 'Zugriff auf Fotos und Videos nötig';
+
+  @override
+  String get onboardingPermissionBody =>
+      'Um Speicher zu messen und Duplikate zu finden.';
+
+  @override
+  String get onboardingPrivacyTitle => 'Fotos verlassen Ihr Handy nie';
+
+  @override
+  String get onboardingPrivacyBody =>
+      'Die gesamte Analyse läuft auf dem Handy.';
+
+  @override
+  String get onboardingControlTitle => 'Sie entscheiden, was gelöscht wird';
+
+  @override
+  String get onboardingControlBody =>
+      'Nichts wird ohne Ihre Bestätigung gelöscht.';
+
+  @override
+  String get onboardingAnalyticsTitle => 'Anonyme Daten senden';
+
+  @override
+  String get onboardingAnalyticsBody =>
+      'Nutzungszahlen und Fehler, keine Dateinamen oder Fotos.';
+
+  @override
+  String get onboardingPolicyLink => 'Datenschutzerklärung';
+
+  @override
+  String get onboardingLater => 'Später';
+
+  @override
+  String get onboardingAllow => 'Zugriff auf Fotos und Videos erlauben';
 }

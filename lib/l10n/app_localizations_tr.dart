@@ -266,4 +266,44 @@ class AppLocalizationsTr extends AppLocalizations {
 
     return '$doneString / $totalString';
   }
+
+  @override
+  String get onboardingTitle => 'Telefonunuzun neden dolu olduğunu görün';
+
+  @override
+  String get onboardingPermissionTitle =>
+      'Fotoğraf ve videolara erişim gerekli';
+
+  @override
+  String get onboardingPermissionBody =>
+      'Alanı ölçmek ve kopyaları bulmak için.';
+
+  @override
+  String get onboardingPrivacyTitle => 'Fotoğraflar telefonunuzdan çıkmaz';
+
+  @override
+  String get onboardingPrivacyBody => 'Tüm analiz telefonda çalışır.';
+
+  @override
+  String get onboardingControlTitle =>
+      'Neyin silineceğine siz karar verirsiniz';
+
+  @override
+  String get onboardingControlBody => 'Siz onaylamadan hiçbir şey silinmez.';
+
+  @override
+  String get onboardingAnalyticsTitle => 'Anonim veri gönder';
+
+  @override
+  String get onboardingAnalyticsBody =>
+      'Kullanım sayıları ve hatalar, dosya adı veya fotoğraf yok.';
+
+  @override
+  String get onboardingPolicyLink => 'Gizlilik politikası';
+
+  @override
+  String get onboardingLater => 'Sonra';
+
+  @override
+  String get onboardingAllow => 'Fotoğraf ve videolara erişime izin ver';
 }

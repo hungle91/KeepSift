@@ -53,5 +53,17 @@
   "scanFailedBody": "Si è verificato un errore durante la scansione. Non è stato eliminato nulla.",
   "scanGrantAccessButton": "Riconsenti l'accesso",
   "scanProgressLabel": "Avanzamento della scansione",
-  "scanProgress": "{done} / {total}"
+  "scanProgress": "{done} / {total}",
+  "onboardingTitle": "Scopri perché il telefono è pieno",
+  "onboardingPermissionTitle": "Serve l'accesso a foto e video",
+  "onboardingPermissionBody": "Per misurare lo spazio e trovare i duplicati.",
+  "onboardingPrivacyTitle": "Le foto non lasciano mai il telefono",
+  "onboardingPrivacyBody": "Tutta l'analisi avviene sul telefono.",
+  "onboardingControlTitle": "Decidi tu cosa eliminare",
+  "onboardingControlBody": "Nulla viene eliminato senza la tua conferma.",
+  "onboardingAnalyticsTitle": "Invia dati anonimi",
+  "onboardingAnalyticsBody": "Numero di utilizzi ed errori, senza nomi di file o foto.",
+  "onboardingPolicyLink": "Informativa sulla privacy",
+  "onboardingLater": "Più tardi",
+  "onboardingAllow": "Consenti l'accesso a foto e video"
 }

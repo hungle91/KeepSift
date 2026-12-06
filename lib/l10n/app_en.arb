@@ -347,5 +347,53 @@
         "format": "decimalPattern"
       }
     }
+  },
+  "onboardingTitle": "See why your phone is full",
+  "@onboardingTitle": {
+    "description": "Title of the one-time onboarding screen. Wraps, centered. Max 40 characters."
+  },
+  "onboardingPermissionTitle": "Needs access to photos and videos",
+  "@onboardingPermissionTitle": {
+    "description": "Bold line of the first card point: why the app needs photo access. Wraps. Max 40 characters."
+  },
+  "onboardingPermissionBody": "To measure space and find duplicates.",
+  "@onboardingPermissionBody": {
+    "description": "Second line under it. Wraps. Max 50 characters."
+  },
+  "onboardingPrivacyTitle": "Photos never leave your phone",
+  "@onboardingPrivacyTitle": {
+    "description": "Bold line of the second card point: photos stay on the device. Wraps. Max 40 characters."
+  },
+  "onboardingPrivacyBody": "All analysis runs on the phone.",
+  "@onboardingPrivacyBody": {
+    "description": "Second line under it. Wraps. Max 50 characters."
+  },
+  "onboardingControlTitle": "You decide what to delete",
+  "@onboardingControlTitle": {
+    "description": "Bold line of the third card point: the user decides what is deleted. Wraps. Max 40 characters."
+  },
+  "onboardingControlBody": "Nothing is deleted until you confirm.",
+  "@onboardingControlBody": {
+    "description": "Second line under it. Wraps. Max 50 characters."
+  },
+  "onboardingAnalyticsTitle": "Send anonymous data",
+  "@onboardingAnalyticsTitle": {
+    "description": "Label of the switch for anonymous usage data, off by default. Wraps. Max 30 characters."
+  },
+  "onboardingAnalyticsBody": "Usage counts and errors, no file names or photos.",
+  "@onboardingAnalyticsBody": {
+    "description": "Line under the switch label. Wraps. Max 60 characters."
+  },
+  "onboardingPolicyLink": "Privacy policy",
+  "@onboardingPolicyLink": {
+    "description": "Link to the privacy policy. Max 30 characters."
+  },
+  "onboardingLater": "Later",
+  "@onboardingLater": {
+    "description": "Text button that skips the permission and goes to Home. Max 20 characters."
+  },
+  "onboardingAllow": "Allow access to photos and videos",
+  "@onboardingAllow": {
+    "description": "Main button that asks for photo and video access. Wraps. Max 40 characters."
   }
 }

@@ -275,4 +275,44 @@ class AppLocalizationsFr extends AppLocalizations {
 
     return '$doneString / $totalString';
   }
+
+  @override
+  String get onboardingTitle => 'Voyez pourquoi votre téléphone est plein';
+
+  @override
+  String get onboardingPermissionTitle => 'Accès aux photos et vidéos requis';
+
+  @override
+  String get onboardingPermissionBody =>
+      'Pour mesurer l\'espace et trouver les doublons.';
+
+  @override
+  String get onboardingPrivacyTitle => 'Les photos restent sur le téléphone';
+
+  @override
+  String get onboardingPrivacyBody =>
+      'Toute l\'analyse se fait sur le téléphone.';
+
+  @override
+  String get onboardingControlTitle => 'Vous décidez de ce qui est supprimé';
+
+  @override
+  String get onboardingControlBody =>
+      'Rien n\'est supprimé sans votre confirmation.';
+
+  @override
+  String get onboardingAnalyticsTitle => 'Envoyer des données anonymes';
+
+  @override
+  String get onboardingAnalyticsBody =>
+      'Usages et erreurs, sans nom de fichier ni photo.';
+
+  @override
+  String get onboardingPolicyLink => 'Politique de confidentialité';
+
+  @override
+  String get onboardingLater => 'Plus tard';
+
+  @override
+  String get onboardingAllow => 'Autoriser l\'accès aux photos et vidéos';
 }

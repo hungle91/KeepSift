@@ -246,4 +246,43 @@ class AppLocalizationsId extends AppLocalizations {
 
     return '$doneString / $totalString';
   }
+
+  @override
+  String get onboardingTitle => 'Lihat mengapa ponsel Anda penuh';
+
+  @override
+  String get onboardingPermissionTitle => 'Perlu akses ke foto dan video';
+
+  @override
+  String get onboardingPermissionBody =>
+      'Untuk mengukur ruang dan menemukan duplikat.';
+
+  @override
+  String get onboardingPrivacyTitle => 'Foto tidak pernah keluar dari ponsel';
+
+  @override
+  String get onboardingPrivacyBody => 'Seluruh analisis berjalan di ponsel.';
+
+  @override
+  String get onboardingControlTitle => 'Anda yang memutuskan apa yang dihapus';
+
+  @override
+  String get onboardingControlBody =>
+      'Tidak ada yang dihapus sebelum Anda konfirmasi.';
+
+  @override
+  String get onboardingAnalyticsTitle => 'Kirim data anonim';
+
+  @override
+  String get onboardingAnalyticsBody =>
+      'Jumlah penggunaan dan kesalahan, tanpa nama file atau foto.';
+
+  @override
+  String get onboardingPolicyLink => 'Kebijakan privasi';
+
+  @override
+  String get onboardingLater => 'Nanti';
+
+  @override
+  String get onboardingAllow => 'Izinkan akses ke foto dan video';
 }

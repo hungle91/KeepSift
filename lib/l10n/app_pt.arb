@@ -53,5 +53,17 @@
   "scanFailedBody": "Ocorreu um erro durante a verificação. Nada foi excluído.",
   "scanGrantAccessButton": "Permitir acesso novamente",
   "scanProgressLabel": "Progresso da verificação",
-  "scanProgress": "{done} / {total}"
+  "scanProgress": "{done} / {total}",
+  "onboardingTitle": "Veja por que seu celular está cheio",
+  "onboardingPermissionTitle": "Precisa de acesso a fotos e vídeos",
+  "onboardingPermissionBody": "Para medir o espaço e encontrar duplicatas.",
+  "onboardingPrivacyTitle": "As fotos nunca saem do celular",
+  "onboardingPrivacyBody": "Toda a análise roda no celular.",
+  "onboardingControlTitle": "Você decide o que apagar",
+  "onboardingControlBody": "Nada é apagado sem a sua confirmação.",
+  "onboardingAnalyticsTitle": "Enviar dados anônimos",
+  "onboardingAnalyticsBody": "Número de usos e erros, sem nomes de arquivo nem fotos.",
+  "onboardingPolicyLink": "Política de privacidade",
+  "onboardingLater": "Mais tarde",
+  "onboardingAllow": "Permitir acesso a fotos e vídeos"
 }

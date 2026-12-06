@@ -53,5 +53,17 @@
   "scanFailedBody": "Podczas skanowania wystąpił błąd. Nic nie zostało usunięte.",
   "scanGrantAccessButton": "Zezwól na dostęp ponownie",
   "scanProgressLabel": "Postęp skanowania",
-  "scanProgress": "{done} / {total}"
+  "scanProgress": "{done} / {total}",
+  "onboardingTitle": "Zobacz, dlaczego telefon jest pełny",
+  "onboardingPermissionTitle": "Potrzebny dostęp do zdjęć i filmów",
+  "onboardingPermissionBody": "Aby zmierzyć miejsce i znaleźć duplikaty.",
+  "onboardingPrivacyTitle": "Zdjęcia nigdy nie opuszczają telefonu",
+  "onboardingPrivacyBody": "Cała analiza działa na telefonie.",
+  "onboardingControlTitle": "Ty decydujesz, co usunąć",
+  "onboardingControlBody": "Nic nie zniknie bez Twojego potwierdzenia.",
+  "onboardingAnalyticsTitle": "Wysyłaj dane anonimowe",
+  "onboardingAnalyticsBody": "Liczba użyć i błędy, bez nazw plików i zdjęć.",
+  "onboardingPolicyLink": "Polityka prywatności",
+  "onboardingLater": "Później",
+  "onboardingAllow": "Zezwól na dostęp do zdjęć i filmów"
 }

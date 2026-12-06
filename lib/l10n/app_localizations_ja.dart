@@ -238,4 +238,40 @@ class AppLocalizationsJa extends AppLocalizations {
 
     return '$doneString / $totalString';
   }
+
+  @override
+  String get onboardingTitle => 'スマホがいっぱいの理由を確認';
+
+  @override
+  String get onboardingPermissionTitle => '写真と動画へのアクセスが必要です';
+
+  @override
+  String get onboardingPermissionBody => '容量を調べ、重複を見つけるために使います。';
+
+  @override
+  String get onboardingPrivacyTitle => '写真は端末の外に出ません';
+
+  @override
+  String get onboardingPrivacyBody => '分析はすべて端末内で行います。';
+
+  @override
+  String get onboardingControlTitle => '削除するものはあなたが決めます';
+
+  @override
+  String get onboardingControlBody => '確認するまで何も削除されません。';
+
+  @override
+  String get onboardingAnalyticsTitle => '匿名データを送信';
+
+  @override
+  String get onboardingAnalyticsBody => '利用回数とエラーのみ。ファイル名や写真は含みません。';
+
+  @override
+  String get onboardingPolicyLink => 'プライバシーポリシー';
+
+  @override
+  String get onboardingLater => 'あとで';
+
+  @override
+  String get onboardingAllow => '写真と動画へのアクセスを許可';
 }

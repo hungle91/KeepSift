@@ -53,5 +53,17 @@
   "scanFailedBody": "حدث خطأ أثناء الفحص. لم يُحذف أي شيء.",
   "scanGrantAccessButton": "منح الإذن مرة أخرى",
   "scanProgressLabel": "تقدّم الفحص",
-  "scanProgress": "{done} / {total}"
+  "scanProgress": "{done} / {total}",
+  "onboardingTitle": "اعرف سبب امتلاء هاتفك",
+  "onboardingPermissionTitle": "يحتاج إلى الوصول إلى الصور والفيديوهات",
+  "onboardingPermissionBody": "لقياس المساحة والعثور على النسخ المكررة.",
+  "onboardingPrivacyTitle": "صورك لا تغادر هاتفك",
+  "onboardingPrivacyBody": "يتم كل التحليل على الهاتف.",
+  "onboardingControlTitle": "أنت تقرر ما يُحذف",
+  "onboardingControlBody": "لا يُحذف شيء قبل أن تؤكد.",
+  "onboardingAnalyticsTitle": "إرسال بيانات مجهولة",
+  "onboardingAnalyticsBody": "عدد مرات الاستخدام والأخطاء، دون أسماء ملفات أو صور.",
+  "onboardingPolicyLink": "سياسة الخصوصية",
+  "onboardingLater": "لاحقًا",
+  "onboardingAllow": "السماح بالوصول إلى الصور والفيديوهات"
 }

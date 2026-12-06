@@ -1,14 +1,17 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'data/core_api.g.dart';
 import 'data/permission_repository.dart';
 import 'data/scan_repository.dart';
+import 'data/settings_repository.dart';
 import 'data/storage_repository.dart';
 import 'l10n/app_localizations.dart';
 import 'logic/scan_view_model.dart';
 import 'ui/app_shell.dart';
+import 'ui/onboarding_screen.dart';
 import 'ui/theme.dart';
 
 // Debug only: pseudo-locale for spotting clipped and hardcoded text.
@@ -39,17 +42,28 @@ List<Locale>? _traditionalForHkMo(List<Locale>? preferred) {
     );
 }
 
-void main() {
-  runApp(const KeepSiftApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final settings = SettingsRepository(await SharedPreferences.getInstance());
+  runApp(KeepSiftApp(settings: settings));
 }
 
 class KeepSiftApp extends StatelessWidget {
-  const KeepSiftApp({super.key, this.storage, this.scan, this.permissions});
+  const KeepSiftApp({
+    super.key,
+    this.storage,
+    this.scan,
+    this.permissions,
+    this.settings,
+  });
 
   /// Replaced only by tests.
   final StorageRepository? storage;
   final ScanRepository? scan;
   final PermissionRepository? permissions;
+
+  /// Null skips onboarding: only tests leave it out.
+  final SettingsRepository? settings;
 
   @override
   Widget build(BuildContext context) {
@@ -60,6 +74,7 @@ class KeepSiftApp extends StatelessWidget {
           create: (_) =>
               permissions ?? PermissionRepository(PermissionHostApi()),
         ),
+        if (settings != null) Provider.value(value: settings!),
         // Lazy: created, and the stored result read, by the first screen that needs it.
         ChangeNotifierProvider(
           create: (_) =>
@@ -85,7 +100,9 @@ class KeepSiftApp extends StatelessWidget {
           basicLocaleListResolution(_traditionalForHkMo(locales), supported),
       theme: appTheme(Brightness.light),
       darkTheme: appTheme(Brightness.dark),
-      home: const AppShell(),
+      home: settings?.onboardingSeen ?? true
+          ? const AppShell()
+          : const OnboardingScreen(),
     );
   }
 }

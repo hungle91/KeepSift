@@ -267,4 +267,44 @@ class AppLocalizationsNl extends AppLocalizations {
 
     return '$doneString / $totalString';
   }
+
+  @override
+  String get onboardingTitle => 'Zie waarom je telefoon vol is';
+
+  @override
+  String get onboardingPermissionTitle =>
+      'Toegang tot foto\'s en video\'s nodig';
+
+  @override
+  String get onboardingPermissionBody =>
+      'Om ruimte te meten en dubbele bestanden te vinden.';
+
+  @override
+  String get onboardingPrivacyTitle => 'Foto\'s verlaten je telefoon nooit';
+
+  @override
+  String get onboardingPrivacyBody => 'Alle analyse gebeurt op de telefoon.';
+
+  @override
+  String get onboardingControlTitle => 'Jij bepaalt wat er wordt verwijderd';
+
+  @override
+  String get onboardingControlBody =>
+      'Er wordt niets verwijderd zonder jouw bevestiging.';
+
+  @override
+  String get onboardingAnalyticsTitle => 'Anonieme gegevens verzenden';
+
+  @override
+  String get onboardingAnalyticsBody =>
+      'Aantal keer gebruik en fouten, geen bestandsnamen of foto\'s.';
+
+  @override
+  String get onboardingPolicyLink => 'Privacybeleid';
+
+  @override
+  String get onboardingLater => 'Later';
+
+  @override
+  String get onboardingAllow => 'Toegang tot foto\'s en video\'s toestaan';
 }

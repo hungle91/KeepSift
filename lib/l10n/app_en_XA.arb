@@ -53,5 +53,17 @@
   "scanFailedBody": "[Šöɱéţĥîñĝ ŵéñţ ŵŕöñĝ ðûŕîñĝ ţĥé šçåñ. Ñöţĥîñĝ ŵåš ðéļéţéð.~~~~~~~~~~~~~~~~~~~]",
   "scanGrantAccessButton": "[Åļļöŵ åççéšš åĝåîñ~~~~~]",
   "scanProgressLabel": "[Šçåñ þŕöĝŕéšš~~~]",
-  "scanProgress": "[{done} / {total}]"
+  "scanProgress": "[{done} / {total}]",
+  "onboardingTitle": "[Šéé ŵĥý ýöûŕ þĥöñé îš ƒûļļ~~~~~~~~]",
+  "onboardingPermissionTitle": "[Ñééðš åççéšš ţö þĥöţöš åñð ṽîðéöš~~~~~~~~~~]",
+  "onboardingPermissionBody": "[Ţö ɱéåšûŕé šþåçé åñð ƒîñð ðûþļîçåţéš.~~~~~~~~~~~]",
+  "onboardingPrivacyTitle": "[Þĥöţöš ñéṽéŕ ļéåṽé ýöûŕ þĥöñé~~~~~~~~~]",
+  "onboardingPrivacyBody": "[Åļļ åñåļýšîš ŕûñš öñ ţĥé þĥöñé.~~~~~~~~~]",
+  "onboardingControlTitle": "[Ýöû ðéçîðé ŵĥåţ ţö ðéļéţé~~~~~~~]",
+  "onboardingControlBody": "[Ñöţĥîñĝ îš ðéļéţéð ûñţîļ ýöû çöñƒîŕɱ.~~~~~~~~~~~]",
+  "onboardingAnalyticsTitle": "[Šéñð åñöñýɱöûš ðåţå~~~~~]",
+  "onboardingAnalyticsBody": "[Ûšåĝé çöûñţš åñð éŕŕöŕš, ñö ƒîļé ñåɱéš öŕ þĥöţöš.~~~~~~~~~~~~~~~~]",
+  "onboardingPolicyLink": "[Þŕîṽåçý þöļîçý~~~]",
+  "onboardingLater": "[Ļåţéŕ]",
+  "onboardingAllow": "[Åļļöŵ åççéšš ţö þĥöţöš åñð ṽîðéöš~~~~~~~~~~]"
 }

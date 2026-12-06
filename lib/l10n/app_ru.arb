@@ -53,5 +53,17 @@
   "scanFailedBody": "При сканировании произошла ошибка. Ничего не удалено.",
   "scanGrantAccessButton": "Разрешить доступ снова",
   "scanProgressLabel": "Ход сканирования",
-  "scanProgress": "{done} / {total}"
+  "scanProgress": "{done} / {total}",
+  "onboardingTitle": "Узнайте, почему телефон заполнен",
+  "onboardingPermissionTitle": "Нужен доступ к фото и видео",
+  "onboardingPermissionBody": "Чтобы измерить место и найти дубликаты.",
+  "onboardingPrivacyTitle": "Фото не покидают телефон",
+  "onboardingPrivacyBody": "Весь анализ выполняется на телефоне.",
+  "onboardingControlTitle": "Вы решаете, что удалить",
+  "onboardingControlBody": "Ничего не удаляется без вашего подтверждения.",
+  "onboardingAnalyticsTitle": "Отправлять анонимные данные",
+  "onboardingAnalyticsBody": "Число запусков и ошибки, без имён файлов и фото.",
+  "onboardingPolicyLink": "Политика конфиденциальности",
+  "onboardingLater": "Позже",
+  "onboardingAllow": "Разрешить доступ к фото и видео"
 }

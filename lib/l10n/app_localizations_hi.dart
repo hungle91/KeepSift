@@ -267,4 +267,41 @@ class AppLocalizationsHi extends AppLocalizations {
 
     return '$doneString / $totalString';
   }
+
+  @override
+  String get onboardingTitle => 'जानें आपका फ़ोन क्यों भरा है';
+
+  @override
+  String get onboardingPermissionTitle => 'फ़ोटो और वीडियो की अनुमति चाहिए';
+
+  @override
+  String get onboardingPermissionBody => 'जगह मापने और डुप्लिकेट खोजने के लिए।';
+
+  @override
+  String get onboardingPrivacyTitle => 'फ़ोटो फ़ोन से बाहर नहीं जातीं';
+
+  @override
+  String get onboardingPrivacyBody => 'पूरा विश्लेषण फ़ोन पर ही होता है।';
+
+  @override
+  String get onboardingControlTitle => 'क्या हटाना है, यह आप तय करते हैं';
+
+  @override
+  String get onboardingControlBody => 'आपकी पुष्टि के बिना कुछ भी नहीं हटता।';
+
+  @override
+  String get onboardingAnalyticsTitle => 'अज्ञात डेटा भेजें';
+
+  @override
+  String get onboardingAnalyticsBody =>
+      'उपयोग की गिनती और त्रुटियाँ, फ़ाइल नाम या फ़ोटो नहीं।';
+
+  @override
+  String get onboardingPolicyLink => 'गोपनीयता नीति';
+
+  @override
+  String get onboardingLater => 'बाद में';
+
+  @override
+  String get onboardingAllow => 'फ़ोटो और वीडियो की अनुमति दें';
 }

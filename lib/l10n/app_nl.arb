@@ -53,5 +53,17 @@
   "scanFailedBody": "Er ging iets mis tijdens het scannen. Er is niets verwijderd.",
   "scanGrantAccessButton": "Toegang opnieuw toestaan",
   "scanProgressLabel": "Scanvoortgang",
-  "scanProgress": "{done} / {total}"
+  "scanProgress": "{done} / {total}",
+  "onboardingTitle": "Zie waarom je telefoon vol is",
+  "onboardingPermissionTitle": "Toegang tot foto's en video's nodig",
+  "onboardingPermissionBody": "Om ruimte te meten en dubbele bestanden te vinden.",
+  "onboardingPrivacyTitle": "Foto's verlaten je telefoon nooit",
+  "onboardingPrivacyBody": "Alle analyse gebeurt op de telefoon.",
+  "onboardingControlTitle": "Jij bepaalt wat er wordt verwijderd",
+  "onboardingControlBody": "Er wordt niets verwijderd zonder jouw bevestiging.",
+  "onboardingAnalyticsTitle": "Anonieme gegevens verzenden",
+  "onboardingAnalyticsBody": "Aantal keer gebruik en fouten, geen bestandsnamen of foto's.",
+  "onboardingPolicyLink": "Privacybeleid",
+  "onboardingLater": "Later",
+  "onboardingAllow": "Toegang tot foto's en video's toestaan"
 }

@@ -53,5 +53,17 @@
   "scanFailedBody": "Tarama sırasında bir hata oluştu. Hiçbir şey silinmedi.",
   "scanGrantAccessButton": "Erişime yeniden izin ver",
   "scanProgressLabel": "Tarama ilerlemesi",
-  "scanProgress": "{done} / {total}"
+  "scanProgress": "{done} / {total}",
+  "onboardingTitle": "Telefonunuzun neden dolu olduğunu görün",
+  "onboardingPermissionTitle": "Fotoğraf ve videolara erişim gerekli",
+  "onboardingPermissionBody": "Alanı ölçmek ve kopyaları bulmak için.",
+  "onboardingPrivacyTitle": "Fotoğraflar telefonunuzdan çıkmaz",
+  "onboardingPrivacyBody": "Tüm analiz telefonda çalışır.",
+  "onboardingControlTitle": "Neyin silineceğine siz karar verirsiniz",
+  "onboardingControlBody": "Siz onaylamadan hiçbir şey silinmez.",
+  "onboardingAnalyticsTitle": "Anonim veri gönder",
+  "onboardingAnalyticsBody": "Kullanım sayıları ve hatalar, dosya adı veya fotoğraf yok.",
+  "onboardingPolicyLink": "Gizlilik politikası",
+  "onboardingLater": "Sonra",
+  "onboardingAllow": "Fotoğraf ve videolara erişime izin ver"
 }

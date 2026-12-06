@@ -53,5 +53,17 @@
   "scanFailedBody": "เกิดข้อผิดพลาดระหว่างสแกน ไม่มีสิ่งใดถูกลบ",
   "scanGrantAccessButton": "อนุญาตการเข้าถึงอีกครั้ง",
   "scanProgressLabel": "ความคืบหน้าการสแกน",
-  "scanProgress": "{done} / {total}"
+  "scanProgress": "{done} / {total}",
+  "onboardingTitle": "ดูว่าทำไมโทรศัพท์เต็ม",
+  "onboardingPermissionTitle": "ต้องได้รับสิทธิ์เข้าถึงรูปภาพและวิดีโอ",
+  "onboardingPermissionBody": "เพื่อวัดพื้นที่และหาไฟล์ซ้ำ",
+  "onboardingPrivacyTitle": "รูปภาพไม่ออกจากโทรศัพท์",
+  "onboardingPrivacyBody": "การวิเคราะห์ทั้งหมดทำงานบนโทรศัพท์",
+  "onboardingControlTitle": "คุณเป็นผู้ตัดสินใจว่าจะลบอะไร",
+  "onboardingControlBody": "จะไม่มีอะไรถูกลบจนกว่าคุณจะยืนยัน",
+  "onboardingAnalyticsTitle": "ส่งข้อมูลแบบไม่ระบุตัวตน",
+  "onboardingAnalyticsBody": "จำนวนการใช้งานและข้อผิดพลาด ไม่มีชื่อไฟล์หรือรูปภาพ",
+  "onboardingPolicyLink": "นโยบายความเป็นส่วนตัว",
+  "onboardingLater": "ไว้ทีหลัง",
+  "onboardingAllow": "อนุญาตให้เข้าถึงรูปภาพและวิดีโอ"
 }
