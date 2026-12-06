@@ -13,7 +13,13 @@ import 'package:pigeon/pigeon.dart';
 /// Both modes include exact matching (§5.3).
 enum ScanMode { standard, fullLibrary }
 
-enum ScanStage { indexing, exactMatch, similarMatch, grouping }
+/// The stages of a standard scan, in order, as S03 lists them (§5.3).
+enum ScanStage { indexing, quickHash, fullHash, burst }
+
+enum GroupType { exact, burst, similar }
+
+/// [noAccess]: photo and video access is missing, so the index was left as it was (§5.1).
+enum ScanFailure { noAccess, failed }
 
 class StorageSummary {
   StorageSummary(
@@ -35,7 +41,7 @@ class StorageSummary {
 class DupGroup {
   DupGroup(
     this.groupId,
-    this.exact,
+    this.type,
     this.memberIds,
     this.keepId,
     this.reasonCode,
@@ -43,7 +49,7 @@ class DupGroup {
     this.bytesReclaimable,
   );
   int groupId;
-  bool exact;
+  GroupType type;
   List<int> memberIds;
   int keepId;
   String reasonCode;
@@ -51,6 +57,7 @@ class DupGroup {
   int bytesReclaimable;
 }
 
+/// Each scan ends with exactly one [ScanResult], [ScanCancelled] or [ScanFailed].
 sealed class ScanEvent {}
 
 class ScanProgress extends ScanEvent {
@@ -60,11 +67,27 @@ class ScanProgress extends ScanEvent {
   int total;
 }
 
+/// [groups] sorted by [DupGroup.bytesReclaimable], largest first; no item is in two groups.
 class ScanResult extends ScanEvent {
-  ScanResult(this.groups, this.bytesReclaimable, this.skippedCount);
+  ScanResult(
+    this.groups,
+    this.bytesReclaimable,
+    this.scannedCount,
+    this.skippedCount,
+  );
   List<DupGroup> groups;
   int bytesReclaimable;
+
+  /// Photos in the index when the scan ran.
+  int scannedCount;
   int skippedCount;
+}
+
+class ScanCancelled extends ScanEvent {}
+
+class ScanFailed extends ScanEvent {
+  ScanFailed(this.reason);
+  ScanFailure reason;
 }
 
 @HostApi()
@@ -72,9 +95,16 @@ abstract class CoreHostApi {
   @async
   StorageSummary getStorageSummary();
 
+  /// Throws `busy` while the previous scan has not stopped.
   void startScan(ScanMode mode);
 
+  /// Returns at once; the scan ends with [ScanCancelled].
   void cancelScan();
+
+  /// The last finished scan, or null if none has finished. Groups with a
+  /// member gone from the index are left out.
+  @async
+  ScanResult? lastResult();
 
   /// False when the user dismisses the system confirmation dialog.
   @async
@@ -89,5 +119,6 @@ abstract class CoreHostApi {
 
 @EventChannelApi()
 abstract class CoreEventApi {
+  /// A new listener first gets the latest progress of a scan still running.
   ScanEvent scanEvents();
 }

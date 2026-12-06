@@ -3,8 +3,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import 'data/core_api.g.dart';
+import 'data/scan_repository.dart';
 import 'data/storage_repository.dart';
 import 'l10n/app_localizations.dart';
+import 'logic/scan_view_model.dart';
 import 'ui/app_shell.dart';
 import 'ui/theme.dart';
 
@@ -48,8 +50,14 @@ class KeepSiftApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Provider(
-      create: (_) => storage ?? StorageRepository(CoreHostApi()),
+    return MultiProvider(
+      providers: [
+        Provider(create: (_) => storage ?? StorageRepository(CoreHostApi())),
+        // Lazy: created, and the stored result read, by the first screen that needs it.
+        ChangeNotifierProvider(
+          create: (_) => ScanViewModel(ScanRepository(CoreHostApi()))..load(),
+        ),
+      ],
       child: _app(),
     );
   }

@@ -1,0 +1,111 @@
+package com.xocami.keepsift.core.scan
+
+import android.content.Context
+import android.os.CancellationSignal
+import android.os.Handler
+import android.os.Looper
+import android.os.OperationCanceledException
+import android.os.SystemClock
+import android.util.Log
+import com.xocami.keepsift.core.FlutterError
+import com.xocami.keepsift.core.PigeonEventSink
+import com.xocami.keepsift.core.ScanCancelled
+import com.xocami.keepsift.core.ScanEvent
+import com.xocami.keepsift.core.ScanEventsStreamHandler
+import com.xocami.keepsift.core.ScanFailed
+import com.xocami.keepsift.core.ScanFailure
+import com.xocami.keepsift.core.ScanProgress
+import com.xocami.keepsift.core.ScanResult
+import com.xocami.keepsift.core.ScanStage
+import com.xocami.keepsift.core.db.KeepSiftDatabase
+import java.util.concurrent.Executor
+import java.util.concurrent.Executors
+
+private const val PROGRESS_INTERVAL_MS = 100L
+
+/**
+ * Runs one scan at a time for the whole process and streams it to Flutter (§4). Every scan ends with
+ * exactly one [ScanResult], [ScanCancelled] or [ScanFailed]. Call everything on the main thread.
+ */
+class Scanner(
+    private val scan: (cancel: CancellationSignal, onProgress: (stage: ScanStage, done: Int, total: Int) -> Unit) -> ScanResult,
+    private val stored: () -> ScanResult?,
+    private val worker: Executor = Executors.newSingleThreadExecutor(),
+    private val now: () -> Long = SystemClock::elapsedRealtime,
+) : ScanEventsStreamHandler() {
+    private val main = Handler(Looper.getMainLooper())
+    private var running: CancellationSignal? = null
+    private var latest: ScanProgress? = null
+    private var sink: PigeonEventSink<ScanEvent>? = null
+
+    /** Throws `busy` while the previous scan, cancelled or not, has not ended. */
+    fun start() {
+        if (running != null) throw FlutterError("busy", "The previous scan has not ended", null)
+        val cancel = CancellationSignal().also { running = it }
+        worker.execute {
+            var sentStage: ScanStage? = null
+            var sentAt = 0L
+            val end = try {
+                scan(cancel) { stage, done, total ->
+                    val at = now()
+                    if (stage != sentStage || done == 0 || done >= total || at - sentAt >= PROGRESS_INTERVAL_MS) {
+                        sentStage = stage
+                        sentAt = at
+                        val progress = ScanProgress(stage, done.toLong(), total.toLong())
+                        main.post { send(progress) }
+                    }
+                }
+            } catch (e: OperationCanceledException) {
+                ScanCancelled()
+            } catch (e: SecurityException) {
+                ScanFailed(ScanFailure.NO_ACCESS)
+            } catch (e: Throwable) {
+                // Throwable: an error from a hashing thread must still end the scan for Flutter.
+                Log.e(TAG, "scan failed", e)
+                ScanFailed(ScanFailure.FAILED)
+            }
+            main.post {
+                running = null
+                latest = null
+                sink?.success(end)
+            }
+        }
+    }
+
+    fun cancel() {
+        running?.cancel()
+    }
+
+    /** Blocking; call off the main thread. */
+    fun lastResult(): ScanResult? = stored()
+
+    override fun onListen(p0: Any?, sink: PigeonEventSink<ScanEvent>) {
+        this.sink = sink
+        latest?.let(sink::success)
+    }
+
+    override fun onCancel(p0: Any?) {
+        sink = null
+    }
+
+    private fun send(progress: ScanProgress) {
+        latest = progress
+        sink?.success(progress)
+    }
+
+    companion object {
+        private const val TAG = "Scanner"
+
+        @Volatile
+        private var instance: Scanner? = null
+
+        /** One per process, so a scan outlives the activity that started it. */
+        fun get(context: Context): Scanner = instance ?: synchronized(this) {
+            instance ?: run {
+                val app = context.applicationContext
+                val db = KeepSiftDatabase.open(app)
+                Scanner(StandardScan(app, db)::run, { storedResult(db) })
+            }.also { instance = it }
+        }
+    }
+}

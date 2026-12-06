@@ -35,8 +35,8 @@ private val PROJECTION = arrayOf(
 class MediaIndexer(private val context: Context, private val db: KeepSiftDatabase) {
     /**
      * Photos and videos. Blocking; call off the main thread. Writes nothing if access is missing, the
-     * query fails or [cancel] fires, so a lost permission never empties the index. Returns the number
-     * of skipped rows.
+     * query fails or [cancel] fires, so a lost permission never empties the index. Progress reports
+     * `(0, total)` once the rows are counted. Returns the number of skipped rows.
      */
     fun refresh(cancel: CancellationSignal? = null, onProgress: (done: Int, total: Int) -> Unit = { _, _ -> }): Int {
         // Without access MediaStore returns only this app's own files instead of throwing.
@@ -67,6 +67,7 @@ class MediaIndexer(private val context: Context, private val db: KeepSiftDatabas
             collections.forEach { (_, uri) -> cursors += query(uri, cancel) }
             val total = cursors.sumOf { it.count }
             var done = 0
+            onProgress(0, total)
             val onRow = {
                 cancel?.throwIfCanceled()
                 onProgress(++done, total)

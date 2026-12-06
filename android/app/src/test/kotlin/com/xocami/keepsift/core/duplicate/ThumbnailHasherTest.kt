@@ -73,7 +73,7 @@ class ThumbnailHasherTest {
     fun `stores dHash, sharpness and brightness from the thumbnail`() {
         photos(1L..1L)
 
-        assertEquals(0, hasher.hash(listOf(1)))
+        assertEquals(emptySet<Long>(), hasher.hash(listOf(1)))
 
         val row = rows().getValue(1)
         assertEquals(-1L, row.dhash)
@@ -117,7 +117,7 @@ class ThumbnailHasherTest {
         thumbnails[2] = { throw IOException("no thumbnail") }
         thumbnails[3] = { Thumbnail(IntArray(0), 0, 0) }
 
-        assertEquals(2, hasher.hash(listOf(1, 2, 3)))
+        assertEquals(setOf(2L, 3L), hasher.hash(listOf(1, 2, 3)))
         assertEquals(setOf(1L), rows().keys)
     }
 
@@ -155,7 +155,7 @@ class ThumbnailHasherTest {
         thumbnails.clear()
         loaded.clear()
 
-        assertEquals(0, hasher.hash((1L..50L).toList()))
+        assertEquals(emptySet<Long>(), hasher.hash((1L..50L).toList()))
         assertEquals((6L..50L).toSet(), loaded.toSet())
     }
 
@@ -166,10 +166,10 @@ class ThumbnailHasherTest {
 
         hasher.hash((1L..450L).toList()) { done, total ->
             assertEquals(450, total)
-            if (done in setOf(199, 200, 450)) rowsAt[done] = rows().size
+            if (done in setOf(0, 199, 200, 450)) rowsAt[done] = rows().size
         }
 
-        assertEquals(mapOf(199 to 0, 200 to 200, 450 to 400), rowsAt)
+        assertEquals(mapOf(0 to 0, 199 to 0, 200 to 200, 450 to 400), rowsAt)
         assertEquals(450, rows().size)
     }
 }

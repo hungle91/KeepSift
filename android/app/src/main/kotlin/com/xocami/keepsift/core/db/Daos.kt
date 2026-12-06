@@ -46,7 +46,8 @@ interface HashCacheDao {
 
 @Dao
 interface DupGroupDao {
-    @Query("SELECT * FROM dup_group ORDER BY bytes_reclaimable DESC")
+    /** Ties keep the order the groups were inserted in. */
+    @Query("SELECT * FROM dup_group ORDER BY bytes_reclaimable DESC, group_id")
     fun all(): List<DupGroupEntry>
 
     @Query("DELETE FROM dup_group")
@@ -59,6 +60,18 @@ interface DupGroupDao {
     fun replaceAll(groups: List<DupGroupEntry>) {
         clear()
         insert(groups)
+    }
+
+    @Query("SELECT * FROM scan_summary WHERE id = 0")
+    fun summary(): ScanSummaryEntry?
+
+    @Upsert
+    fun upsertSummary(summary: ScanSummaryEntry)
+
+    @Transaction
+    fun saveScan(groups: List<DupGroupEntry>, summary: ScanSummaryEntry) {
+        replaceAll(groups)
+        upsertSummary(summary)
     }
 }
 

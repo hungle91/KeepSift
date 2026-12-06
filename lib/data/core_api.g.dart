@@ -100,7 +100,13 @@ int _deepHash(Object? value) {
 /// Both modes include exact matching (§5.3).
 enum ScanMode { standard, fullLibrary }
 
-enum ScanStage { indexing, exactMatch, similarMatch, grouping }
+/// The stages of a standard scan, in order, as S03 lists them (§5.3).
+enum ScanStage { indexing, quickHash, fullHash, burst }
+
+enum GroupType { exact, burst, similar }
+
+/// [noAccess]: photo and video access is missing, so the index was left as it was (§5.1).
+enum ScanFailure { noAccess, failed }
 
 class StorageSummary {
   StorageSummary({
@@ -170,7 +176,7 @@ class StorageSummary {
 class DupGroup {
   DupGroup({
     required this.groupId,
-    required this.exact,
+    required this.type,
     required this.memberIds,
     required this.keepId,
     required this.reasonCode,
@@ -180,7 +186,7 @@ class DupGroup {
 
   int groupId;
 
-  bool exact;
+  GroupType type;
 
   List<int> memberIds;
 
@@ -195,7 +201,7 @@ class DupGroup {
   List<Object?> _toList() {
     return <Object?>[
       groupId,
-      exact,
+      type,
       memberIds,
       keepId,
       reasonCode,
@@ -212,7 +218,7 @@ class DupGroup {
     result as List<Object?>;
     return DupGroup(
       groupId: result[0]! as int,
-      exact: result[1]! as bool,
+      type: result[1]! as GroupType,
       memberIds: (result[2]! as List<Object?>).cast<int>(),
       keepId: result[3]! as int,
       reasonCode: result[4]! as String,
@@ -232,7 +238,7 @@ class DupGroup {
       return true;
     }
     return _deepEquals(groupId, other.groupId) &&
-        _deepEquals(exact, other.exact) &&
+        _deepEquals(type, other.type) &&
         _deepEquals(memberIds, other.memberIds) &&
         _deepEquals(keepId, other.keepId) &&
         _deepEquals(reasonCode, other.reasonCode) &&
@@ -246,10 +252,11 @@ class DupGroup {
 
   @override
   String toString() {
-    return 'DupGroup(groupId: $groupId, exact: $exact, memberIds: $memberIds, keepId: $keepId, reasonCode: $reasonCode, reasonParams: $reasonParams, bytesReclaimable: $bytesReclaimable)';
+    return 'DupGroup(groupId: $groupId, type: $type, memberIds: $memberIds, keepId: $keepId, reasonCode: $reasonCode, reasonParams: $reasonParams, bytesReclaimable: $bytesReclaimable)';
   }
 }
 
+/// Each scan ends with exactly one [ScanResult], [ScanCancelled] or [ScanFailed].
 sealed class ScanEvent {}
 
 class ScanProgress extends ScanEvent {
@@ -302,10 +309,12 @@ class ScanProgress extends ScanEvent {
   }
 }
 
+/// [groups] sorted by [DupGroup.bytesReclaimable], largest first; no item is in two groups.
 class ScanResult extends ScanEvent {
   ScanResult({
     required this.groups,
     required this.bytesReclaimable,
+    required this.scannedCount,
     required this.skippedCount,
   });
 
@@ -313,10 +322,13 @@ class ScanResult extends ScanEvent {
 
   int bytesReclaimable;
 
+  /// Photos in the index when the scan ran.
+  int scannedCount;
+
   int skippedCount;
 
   List<Object?> _toList() {
-    return <Object?>[groups, bytesReclaimable, skippedCount];
+    return <Object?>[groups, bytesReclaimable, scannedCount, skippedCount];
   }
 
   Object encode() {
@@ -328,7 +340,8 @@ class ScanResult extends ScanEvent {
     return ScanResult(
       groups: (result[0]! as List<Object?>).cast<DupGroup>(),
       bytesReclaimable: result[1]! as int,
-      skippedCount: result[2]! as int,
+      scannedCount: result[2]! as int,
+      skippedCount: result[3]! as int,
     );
   }
 
@@ -343,6 +356,7 @@ class ScanResult extends ScanEvent {
     }
     return _deepEquals(groups, other.groups) &&
         _deepEquals(bytesReclaimable, other.bytesReclaimable) &&
+        _deepEquals(scannedCount, other.scannedCount) &&
         _deepEquals(skippedCount, other.skippedCount);
   }
 
@@ -352,7 +366,82 @@ class ScanResult extends ScanEvent {
 
   @override
   String toString() {
-    return 'ScanResult(groups: $groups, bytesReclaimable: $bytesReclaimable, skippedCount: $skippedCount)';
+    return 'ScanResult(groups: $groups, bytesReclaimable: $bytesReclaimable, scannedCount: $scannedCount, skippedCount: $skippedCount)';
+  }
+}
+
+class ScanCancelled extends ScanEvent {
+  ScanCancelled();
+
+  List<Object?> _toList() {
+    return <Object?>[];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static ScanCancelled decode(Object result) {
+    result as List<Object?>;
+    return ScanCancelled();
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! ScanCancelled || other.runtimeType != runtimeType) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'ScanCancelled()';
+  }
+}
+
+class ScanFailed extends ScanEvent {
+  ScanFailed({required this.reason});
+
+  ScanFailure reason;
+
+  List<Object?> _toList() {
+    return <Object?>[reason];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static ScanFailed decode(Object result) {
+    result as List<Object?>;
+    return ScanFailed(reason: result[0]! as ScanFailure);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! ScanFailed || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(reason, other.reason);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'ScanFailed(reason: $reason)';
   }
 }
 
@@ -369,17 +458,29 @@ class _PigeonCodec extends StandardMessageCodec {
     } else if (value is ScanStage) {
       buffer.putUint8(130);
       writeValue(buffer, value.index);
-    } else if (value is StorageSummary) {
+    } else if (value is GroupType) {
       buffer.putUint8(131);
-      writeValue(buffer, value.encode());
-    } else if (value is DupGroup) {
+      writeValue(buffer, value.index);
+    } else if (value is ScanFailure) {
       buffer.putUint8(132);
-      writeValue(buffer, value.encode());
-    } else if (value is ScanProgress) {
+      writeValue(buffer, value.index);
+    } else if (value is StorageSummary) {
       buffer.putUint8(133);
       writeValue(buffer, value.encode());
-    } else if (value is ScanResult) {
+    } else if (value is DupGroup) {
       buffer.putUint8(134);
+      writeValue(buffer, value.encode());
+    } else if (value is ScanProgress) {
+      buffer.putUint8(135);
+      writeValue(buffer, value.encode());
+    } else if (value is ScanResult) {
+      buffer.putUint8(136);
+      writeValue(buffer, value.encode());
+    } else if (value is ScanCancelled) {
+      buffer.putUint8(137);
+      writeValue(buffer, value.encode());
+    } else if (value is ScanFailed) {
+      buffer.putUint8(138);
       writeValue(buffer, value.encode());
     } else {
       super.writeValue(buffer, value);
@@ -396,13 +497,23 @@ class _PigeonCodec extends StandardMessageCodec {
         final value = readValue(buffer) as int?;
         return value == null ? null : ScanStage.values[value];
       case 131:
-        return StorageSummary.decode(readValue(buffer)!);
+        final value = readValue(buffer) as int?;
+        return value == null ? null : GroupType.values[value];
       case 132:
-        return DupGroup.decode(readValue(buffer)!);
+        final value = readValue(buffer) as int?;
+        return value == null ? null : ScanFailure.values[value];
       case 133:
-        return ScanProgress.decode(readValue(buffer)!);
+        return StorageSummary.decode(readValue(buffer)!);
       case 134:
+        return DupGroup.decode(readValue(buffer)!);
+      case 135:
+        return ScanProgress.decode(readValue(buffer)!);
+      case 136:
         return ScanResult.decode(readValue(buffer)!);
+      case 137:
+        return ScanCancelled.decode(readValue(buffer)!);
+      case 138:
+        return ScanFailed.decode(readValue(buffer)!);
       default:
         return super.readValueOfType(type, buffer);
     }
@@ -448,6 +559,7 @@ class CoreHostApi {
     return pigeonVar_replyValue! as StorageSummary;
   }
 
+  /// Throws `busy` while the previous scan has not stopped.
   Future<void> startScan(ScanMode mode) async {
     final pigeonVar_channelName =
         'dev.flutter.pigeon.keepsift.CoreHostApi.startScan$pigeonVar_messageChannelSuffix';
@@ -467,6 +579,7 @@ class CoreHostApi {
     );
   }
 
+  /// Returns at once; the scan ends with [ScanCancelled].
   Future<void> cancelScan() async {
     final pigeonVar_channelName =
         'dev.flutter.pigeon.keepsift.CoreHostApi.cancelScan$pigeonVar_messageChannelSuffix';
@@ -482,6 +595,26 @@ class CoreHostApi {
       pigeonVar_channelName,
       isNullValid: true,
     );
+  }
+
+  /// The last finished scan, or null if none has finished. Groups with a
+  /// member gone from the index are left out.
+  Future<ScanResult?> lastResult() async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.keepsift.CoreHostApi.lastResult$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
+    return pigeonVar_replyValue as ScanResult?;
   }
 
   /// False when the user dismisses the system confirmation dialog.
@@ -546,6 +679,8 @@ class CoreHostApi {
   }
 }
 
+/// A new listener first gets the latest progress of a scan still running.
+///
 /// Returns a broadcast [Stream] of events from the `scanEvents` event channel.
 ///
 /// Each call to this method creates a new [EventChannel], so it should

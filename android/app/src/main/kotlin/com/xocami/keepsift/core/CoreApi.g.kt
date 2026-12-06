@@ -212,16 +212,45 @@ enum class ScanMode(val raw: Int) {
   }
 }
 
+/** The stages of a standard scan, in order, as S03 lists them (§5.3). */
 enum class ScanStage(val raw: Int) {
   INDEXING(0),
-  EXACT_MATCH(1),
-  SIMILAR_MATCH(2),
-  GROUPING(3);
+  QUICK_HASH(1),
+  FULL_HASH(2),
+  BURST(3);
 
   companion object {
     private val pigeonValues = values()
 
     fun ofRaw(raw: Int): ScanStage? {
+      return pigeonValues.getOrNull(raw)
+    }
+  }
+}
+
+enum class GroupType(val raw: Int) {
+  EXACT(0),
+  BURST(1),
+  SIMILAR(2);
+
+  companion object {
+    private val pigeonValues = values()
+
+    fun ofRaw(raw: Int): GroupType? {
+      return pigeonValues.getOrNull(raw)
+    }
+  }
+}
+
+/** [noAccess]: photo and video access is missing, so the index was left as it was (§5.1). */
+enum class ScanFailure(val raw: Int) {
+  NO_ACCESS(0),
+  FAILED(1);
+
+  companion object {
+    private val pigeonValues = values()
+
+    fun ofRaw(raw: Int): ScanFailure? {
       return pigeonValues.getOrNull(raw)
     }
   }
@@ -284,7 +313,7 @@ data class StorageSummary (
 /** Generated class from Pigeon that represents data sent in messages. */
 data class DupGroup (
   val groupId: Long,
-  val exact: Boolean,
+  val type: GroupType,
   val memberIds: List<Long>,
   val keepId: Long,
   val reasonCode: String,
@@ -295,19 +324,19 @@ data class DupGroup (
   companion object {
     fun fromList(pigeonVar_list: List<Any?>): DupGroup {
       val groupId = pigeonVar_list[0] as Long
-      val exact = pigeonVar_list[1] as Boolean
+      val type = pigeonVar_list[1] as GroupType
       val memberIds = pigeonVar_list[2] as List<Long>
       val keepId = pigeonVar_list[3] as Long
       val reasonCode = pigeonVar_list[4] as String
       val reasonParams = pigeonVar_list[5] as Map<String, String>
       val bytesReclaimable = pigeonVar_list[6] as Long
-      return DupGroup(groupId, exact, memberIds, keepId, reasonCode, reasonParams, bytesReclaimable)
+      return DupGroup(groupId, type, memberIds, keepId, reasonCode, reasonParams, bytesReclaimable)
     }
   }
   fun toList(): List<Any?> {
     return listOf(
       groupId,
-      exact,
+      type,
       memberIds,
       keepId,
       reasonCode,
@@ -323,13 +352,13 @@ data class DupGroup (
       return true
     }
     val other = other as DupGroup
-    return CoreApiPigeonUtils.deepEquals(this.groupId, other.groupId) && CoreApiPigeonUtils.deepEquals(this.exact, other.exact) && CoreApiPigeonUtils.deepEquals(this.memberIds, other.memberIds) && CoreApiPigeonUtils.deepEquals(this.keepId, other.keepId) && CoreApiPigeonUtils.deepEquals(this.reasonCode, other.reasonCode) && CoreApiPigeonUtils.deepEquals(this.reasonParams, other.reasonParams) && CoreApiPigeonUtils.deepEquals(this.bytesReclaimable, other.bytesReclaimable)
+    return CoreApiPigeonUtils.deepEquals(this.groupId, other.groupId) && CoreApiPigeonUtils.deepEquals(this.type, other.type) && CoreApiPigeonUtils.deepEquals(this.memberIds, other.memberIds) && CoreApiPigeonUtils.deepEquals(this.keepId, other.keepId) && CoreApiPigeonUtils.deepEquals(this.reasonCode, other.reasonCode) && CoreApiPigeonUtils.deepEquals(this.reasonParams, other.reasonParams) && CoreApiPigeonUtils.deepEquals(this.bytesReclaimable, other.bytesReclaimable)
   }
 
   override fun hashCode(): Int {
     var result = javaClass.hashCode()
     result = 31 * result + CoreApiPigeonUtils.deepHash(this.groupId)
-    result = 31 * result + CoreApiPigeonUtils.deepHash(this.exact)
+    result = 31 * result + CoreApiPigeonUtils.deepHash(this.type)
     result = 31 * result + CoreApiPigeonUtils.deepHash(this.memberIds)
     result = 31 * result + CoreApiPigeonUtils.deepHash(this.keepId)
     result = 31 * result + CoreApiPigeonUtils.deepHash(this.reasonCode)
@@ -338,11 +367,13 @@ data class DupGroup (
     return result
   }
   override fun toString(): String {
-    return "DupGroup(groupId=$groupId, exact=$exact, memberIds=$memberIds, keepId=$keepId, reasonCode=$reasonCode, reasonParams=$reasonParams, bytesReclaimable=$bytesReclaimable)"
+    return "DupGroup(groupId=$groupId, type=$type, memberIds=$memberIds, keepId=$keepId, reasonCode=$reasonCode, reasonParams=$reasonParams, bytesReclaimable=$bytesReclaimable)"
   }
 }
 
 /**
+ * Each scan ends with exactly one [ScanResult], [ScanCancelled] or [ScanFailed].
+ *
  * Generated class from Pigeon that represents data sent in messages.
  * This class should not be extended by any user class outside of the generated file.
  */
@@ -392,10 +423,16 @@ data class ScanProgress (
   }
 }
 
-/** Generated class from Pigeon that represents data sent in messages. */
+/**
+ * [groups] sorted by [DupGroup.bytesReclaimable], largest first; no item is in two groups.
+ *
+ * Generated class from Pigeon that represents data sent in messages.
+ */
 data class ScanResult (
   val groups: List<DupGroup>,
   val bytesReclaimable: Long,
+  /** Photos in the index when the scan ran. */
+  val scannedCount: Long,
   val skippedCount: Long
 ) : ScanEvent()
  {
@@ -403,14 +440,16 @@ data class ScanResult (
     fun fromList(pigeonVar_list: List<Any?>): ScanResult {
       val groups = pigeonVar_list[0] as List<DupGroup>
       val bytesReclaimable = pigeonVar_list[1] as Long
-      val skippedCount = pigeonVar_list[2] as Long
-      return ScanResult(groups, bytesReclaimable, skippedCount)
+      val scannedCount = pigeonVar_list[2] as Long
+      val skippedCount = pigeonVar_list[3] as Long
+      return ScanResult(groups, bytesReclaimable, scannedCount, skippedCount)
     }
   }
   fun toList(): List<Any?> {
     return listOf(
       groups,
       bytesReclaimable,
+      scannedCount,
       skippedCount,
     )
   }
@@ -422,18 +461,86 @@ data class ScanResult (
       return true
     }
     val other = other as ScanResult
-    return CoreApiPigeonUtils.deepEquals(this.groups, other.groups) && CoreApiPigeonUtils.deepEquals(this.bytesReclaimable, other.bytesReclaimable) && CoreApiPigeonUtils.deepEquals(this.skippedCount, other.skippedCount)
+    return CoreApiPigeonUtils.deepEquals(this.groups, other.groups) && CoreApiPigeonUtils.deepEquals(this.bytesReclaimable, other.bytesReclaimable) && CoreApiPigeonUtils.deepEquals(this.scannedCount, other.scannedCount) && CoreApiPigeonUtils.deepEquals(this.skippedCount, other.skippedCount)
   }
 
   override fun hashCode(): Int {
     var result = javaClass.hashCode()
     result = 31 * result + CoreApiPigeonUtils.deepHash(this.groups)
     result = 31 * result + CoreApiPigeonUtils.deepHash(this.bytesReclaimable)
+    result = 31 * result + CoreApiPigeonUtils.deepHash(this.scannedCount)
     result = 31 * result + CoreApiPigeonUtils.deepHash(this.skippedCount)
     return result
   }
   override fun toString(): String {
-    return "ScanResult(groups=$groups, bytesReclaimable=$bytesReclaimable, skippedCount=$skippedCount)"
+    return "ScanResult(groups=$groups, bytesReclaimable=$bytesReclaimable, scannedCount=$scannedCount, skippedCount=$skippedCount)"
+  }
+}
+
+/** Generated class from Pigeon that represents data sent in messages. */
+class ScanCancelled  : ScanEvent() {
+  companion object {
+    fun fromList(pigeonVar_list: List<Any?>): ScanCancelled {
+      return ScanCancelled()
+    }
+  }
+  fun toList(): List<Any?> {
+    return listOf(
+    )
+  }
+  override fun equals(other: Any?): Boolean {
+    if (other == null || other.javaClass != javaClass) {
+      return false
+    }
+    if (this === other) {
+      return true
+    }
+    return true
+  }
+
+  override fun hashCode(): Int {
+    var result = javaClass.hashCode()
+    return result
+  }
+  override fun toString(): String {
+    return "ScanCancelled()"
+  }
+}
+
+/** Generated class from Pigeon that represents data sent in messages. */
+data class ScanFailed (
+  val reason: ScanFailure
+) : ScanEvent()
+ {
+  companion object {
+    fun fromList(pigeonVar_list: List<Any?>): ScanFailed {
+      val reason = pigeonVar_list[0] as ScanFailure
+      return ScanFailed(reason)
+    }
+  }
+  fun toList(): List<Any?> {
+    return listOf(
+      reason,
+    )
+  }
+  override fun equals(other: Any?): Boolean {
+    if (other == null || other.javaClass != javaClass) {
+      return false
+    }
+    if (this === other) {
+      return true
+    }
+    val other = other as ScanFailed
+    return CoreApiPigeonUtils.deepEquals(this.reason, other.reason)
+  }
+
+  override fun hashCode(): Int {
+    var result = javaClass.hashCode()
+    result = 31 * result + CoreApiPigeonUtils.deepHash(this.reason)
+    return result
+  }
+  override fun toString(): String {
+    return "ScanFailed(reason=$reason)"
   }
 }
 private open class CoreApiPigeonCodec : StandardMessageCodec() {
@@ -450,23 +557,43 @@ private open class CoreApiPigeonCodec : StandardMessageCodec() {
         }
       }
       131.toByte() -> {
-        (readValue(buffer) as? List<Any?>)?.let {
-          StorageSummary.fromList(it)
+        (readValue(buffer) as Long?)?.let {
+          GroupType.ofRaw(it.toInt())
         }
       }
       132.toByte() -> {
-        (readValue(buffer) as? List<Any?>)?.let {
-          DupGroup.fromList(it)
+        (readValue(buffer) as Long?)?.let {
+          ScanFailure.ofRaw(it.toInt())
         }
       }
       133.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          ScanProgress.fromList(it)
+          StorageSummary.fromList(it)
         }
       }
       134.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
+          DupGroup.fromList(it)
+        }
+      }
+      135.toByte() -> {
+        (readValue(buffer) as? List<Any?>)?.let {
+          ScanProgress.fromList(it)
+        }
+      }
+      136.toByte() -> {
+        (readValue(buffer) as? List<Any?>)?.let {
           ScanResult.fromList(it)
+        }
+      }
+      137.toByte() -> {
+        (readValue(buffer) as? List<Any?>)?.let {
+          ScanCancelled.fromList(it)
+        }
+      }
+      138.toByte() -> {
+        (readValue(buffer) as? List<Any?>)?.let {
+          ScanFailed.fromList(it)
         }
       }
       else -> super.readValueOfType(type, buffer)
@@ -482,20 +609,36 @@ private open class CoreApiPigeonCodec : StandardMessageCodec() {
         stream.write(130)
         writeValue(stream, value.raw.toLong())
       }
-      is StorageSummary -> {
+      is GroupType -> {
         stream.write(131)
-        writeValue(stream, value.toList())
+        writeValue(stream, value.raw.toLong())
       }
-      is DupGroup -> {
+      is ScanFailure -> {
         stream.write(132)
-        writeValue(stream, value.toList())
+        writeValue(stream, value.raw.toLong())
       }
-      is ScanProgress -> {
+      is StorageSummary -> {
         stream.write(133)
         writeValue(stream, value.toList())
       }
-      is ScanResult -> {
+      is DupGroup -> {
         stream.write(134)
+        writeValue(stream, value.toList())
+      }
+      is ScanProgress -> {
+        stream.write(135)
+        writeValue(stream, value.toList())
+      }
+      is ScanResult -> {
+        stream.write(136)
+        writeValue(stream, value.toList())
+      }
+      is ScanCancelled -> {
+        stream.write(137)
+        writeValue(stream, value.toList())
+      }
+      is ScanFailed -> {
+        stream.write(138)
         writeValue(stream, value.toList())
       }
       else -> super.writeValue(stream, value)
@@ -509,8 +652,15 @@ val CoreApiPigeonMethodCodec = StandardMethodCodec(CoreApiPigeonCodec())
 /** Generated interface from Pigeon that represents a handler of messages from Flutter. */
 interface CoreHostApi {
   suspend fun getStorageSummary(): StorageSummary
+  /** Throws `busy` while the previous scan has not stopped. */
   fun startScan(mode: ScanMode)
+  /** Returns at once; the scan ends with [ScanCancelled]. */
   fun cancelScan()
+  /**
+   * The last finished scan, or null if none has finished. Groups with a
+   * member gone from the index are left out.
+   */
+  suspend fun lastResult(): ScanResult?
   /** False when the user dismisses the system confirmation dialog. */
   suspend fun trash(mediaIds: List<Long>): Boolean
   suspend fun restore(mediaIds: List<Long>): Boolean
@@ -571,6 +721,23 @@ interface CoreHostApi {
               CoreApiPigeonUtils.wrapError(exception)
             }
             reply.reply(wrapped)
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.keepsift.CoreHostApi.lastResult$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { _, reply ->
+            CoroutineScope(Dispatchers.Main).launch {
+              val wrapped: List<Any?> = try {
+                listOf(api.lastResult())
+              } catch (exception: Throwable) {
+                CoreApiPigeonUtils.wrapError(exception)
+              }
+              reply.reply(wrapped)
+            }
           }
         } else {
           channel.setMessageHandler(null)

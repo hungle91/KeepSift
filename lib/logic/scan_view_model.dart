@@ -1,0 +1,99 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+
+import '../data/core_api.g.dart';
+import '../data/scan_repository.dart';
+
+/// The scan S02, S03 and S04 share (SYSTEM_DESIGN §4). A run ends only on
+/// the scan's own end event, so a cancel or a scan started elsewhere is
+/// followed as native reports it.
+class ScanViewModel extends ChangeNotifier {
+  ScanViewModel(this._repository) {
+    _events = _repository.events.listen(
+      _onEvent,
+      onError: (Object _) {
+        if (running) _end(ScanFailure.failed);
+      },
+    );
+  }
+
+  final ScanRepository _repository;
+  late final StreamSubscription<ScanEvent> _events;
+  var _disposed = false;
+
+  /// The last finished scan; null if none has finished or it is not known yet.
+  ScanResult? result;
+
+  /// Whether [result] is known; a failed read leaves it unknown rather than
+  /// showing figures that may be wrong.
+  var resultLoaded = false;
+
+  var running = false;
+
+  ScanProgress? progress;
+  ScanFailure? failure;
+
+  Future<void> load() async {
+    final ScanResult? stored;
+    try {
+      stored = await _repository.lastResult();
+    } catch (_) {
+      return;
+    }
+    if (resultLoaded) return;
+    result = stored;
+    resultLoaded = true;
+    _notify();
+  }
+
+  Future<void> start() async {
+    if (running) return;
+    running = true;
+    progress = null;
+    failure = null;
+    _notify();
+    try {
+      await _repository.start();
+    } catch (_) {
+      _end(ScanFailure.failed);
+    }
+  }
+
+  Future<void> cancel() => _repository.cancel();
+
+  void _onEvent(ScanEvent event) {
+    switch (event) {
+      case ScanProgress():
+        running = true;
+        progress = event;
+        _notify();
+      case ScanResult():
+        result = event;
+        resultLoaded = true;
+        _end(null);
+      case ScanCancelled():
+        _end(null);
+      case ScanFailed(:final reason):
+        _end(reason);
+    }
+  }
+
+  void _end(ScanFailure? reason) {
+    running = false;
+    progress = null;
+    failure = reason;
+    _notify();
+  }
+
+  void _notify() {
+    if (!_disposed) notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    _events.cancel();
+    super.dispose();
+  }
+}

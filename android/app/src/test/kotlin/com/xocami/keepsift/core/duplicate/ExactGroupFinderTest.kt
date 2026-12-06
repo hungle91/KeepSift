@@ -82,7 +82,7 @@ class ExactGroupFinderTest {
         image(1, bytes(1000))
         image(2, bytes(1000))
 
-        assertEquals(ExactGroups(groups = listOf(listOf(1L, 2L)), skipped = 0), finder.find())
+        assertEquals(ExactGroups(groups = listOf(listOf(1L, 2L)), skipped = emptySet()), finder.find())
     }
 
     @Test
@@ -91,7 +91,7 @@ class ExactGroupFinderTest {
         image(1, bytes(300_000))
         image(2, bytes(300_000, seed = 1))
 
-        assertEquals(ExactGroups(groups = listOf(listOf(1L, 3L)), skipped = 0), finder.find())
+        assertEquals(ExactGroups(groups = listOf(listOf(1L, 3L)), skipped = emptySet()), finder.find())
     }
 
     @Test
@@ -99,7 +99,7 @@ class ExactGroupFinderTest {
         image(1, bytes(1000))
         image(2, bytes(1000, seed = 1))
 
-        assertEquals(ExactGroups(groups = emptyList(), skipped = 0), finder.find())
+        assertEquals(ExactGroups(groups = emptyList(), skipped = emptySet()), finder.find())
     }
 
     @Test
@@ -107,7 +107,7 @@ class ExactGroupFinderTest {
         image(1, bytes(300_000))
         image(2, bytes(300_000).also { it[150_000] = (it[150_000] + 1).toByte() })
 
-        assertEquals(ExactGroups(groups = emptyList(), skipped = 0), finder.find())
+        assertEquals(ExactGroups(groups = emptyList(), skipped = emptySet()), finder.find())
     }
 
     @Test
@@ -116,7 +116,7 @@ class ExactGroupFinderTest {
         image(2, bytes(1000), width = 3000, height = 4000)
         image(3, bytes(1000), kind = MediaKind.VIDEO)
 
-        assertEquals(ExactGroups(groups = emptyList(), skipped = 0), finder.find())
+        assertEquals(ExactGroups(groups = emptyList(), skipped = emptySet()), finder.find())
         assertEquals(emptyList<Long>(), opened)
     }
 
@@ -127,7 +127,7 @@ class ExactGroupFinderTest {
         image(3, bytes(1000))
         files.getValue(3).delete()
 
-        assertEquals(ExactGroups(groups = listOf(listOf(1L, 2L)), skipped = 1), finder.find())
+        assertEquals(ExactGroups(groups = listOf(listOf(1L, 2L)), skipped = setOf(3L)), finder.find())
     }
 
     @Test
@@ -137,7 +137,7 @@ class ExactGroupFinderTest {
         image(3, bytes(300_000))
         opensBeforeError[3] = 1
 
-        assertEquals(ExactGroups(groups = listOf(listOf(1L, 2L)), skipped = 1), finder.find())
+        assertEquals(ExactGroups(groups = listOf(listOf(1L, 2L)), skipped = setOf(3L)), finder.find())
         assertEquals(listOf(1L, 2L), db.hashCache().valid(HASH_VERSION).map { it.mediaId }.sorted())
     }
 
@@ -147,7 +147,7 @@ class ExactGroupFinderTest {
         image(2, bytes(300_000))
         files.getValue(2).appendBytes(bytes(10))
 
-        assertEquals(ExactGroups(groups = emptyList(), skipped = 1), finder.find())
+        assertEquals(ExactGroups(groups = emptyList(), skipped = setOf(2L)), finder.find())
     }
 
     @Test
@@ -157,7 +157,7 @@ class ExactGroupFinderTest {
         finder.find()
         opened.clear()
 
-        assertEquals(ExactGroups(groups = listOf(listOf(1L, 2L)), skipped = 0), finder.find())
+        assertEquals(ExactGroups(groups = listOf(listOf(1L, 2L)), skipped = emptySet()), finder.find())
         assertEquals(emptyList<Long>(), opened)
     }
 
@@ -169,7 +169,7 @@ class ExactGroupFinderTest {
         image(2, bytes(1000, seed = 1), dateModified = 11)
         opened.clear()
 
-        assertEquals(ExactGroups(groups = emptyList(), skipped = 0), finder.find())
+        assertEquals(ExactGroups(groups = emptyList(), skipped = emptySet()), finder.find())
         assertEquals(listOf(2L), opened)
     }
 
@@ -195,7 +195,7 @@ class ExactGroupFinderTest {
         val stale = HashEntry(1, "old", "old", dhash = 42, sharpness = 1.5, brightness = 90.0, dateModified = 10, size = 1000, HASH_VERSION, 0)
         db.hashCache().upsert(listOf(stale))
 
-        assertEquals(ExactGroups(groups = listOf(listOf(1L, 2L)), skipped = 0), finder.find())
+        assertEquals(ExactGroups(groups = listOf(listOf(1L, 2L)), skipped = emptySet()), finder.find())
 
         val row = db.hashCache().valid(HASH_VERSION).single { it.mediaId == 1L }
         assertEquals(11L, row.dateModified)
@@ -210,23 +210,37 @@ class ExactGroupFinderTest {
         val cancel = CancellationSignal()
 
         assertThrows(OperationCanceledException::class.java) {
-            finder.find(cancel) { done, _ -> if (done == 1) cancel.cancel() }
+            finder.find(cancel, onQuickHash = { done, _ -> if (done == 1) cancel.cancel() })
         }
         opened.clear()
 
-        assertEquals(ExactGroups(groups = listOf(listOf(1L, 2L)), skipped = 0), finder.find())
+        assertEquals(ExactGroups(groups = listOf(listOf(1L, 2L)), skipped = emptySet()), finder.find())
         assertEquals(listOf(2L), opened)
     }
 
     @Test
-    fun `progress counts the quick hashes to read`() {
-        image(1, bytes(1000))
-        image(2, bytes(1000))
-        image(3, bytes(2000))
-        val progress = mutableListOf<Pair<Int, Int>>()
+    fun `progress counts the quick hashes, then the full hashes to read`() {
+        image(1, bytes(300_000))
+        image(2, bytes(300_000))
+        image(3, bytes(300_000, seed = 1))
+        image(4, bytes(2000))
+        val quick = mutableListOf<Pair<Int, Int>>()
+        val full = mutableListOf<Pair<Int, Int>>()
 
-        finder.find { done, total -> progress += done to total }
+        finder.find(onQuickHash = { done, total -> quick += done to total }, onFullHash = { done, total -> full += done to total })
 
-        assertEquals(listOf(1 to 2, 2 to 2), progress)
+        assertEquals(listOf(0 to 3, 1 to 3, 2 to 3, 3 to 3), quick)
+        assertEquals(listOf(0 to 2, 1 to 2, 2 to 2), full)
+    }
+
+    @Test
+    fun `nothing to read still reports each step as done`() {
+        val quick = mutableListOf<Pair<Int, Int>>()
+        val full = mutableListOf<Pair<Int, Int>>()
+
+        finder.find(onQuickHash = { done, total -> quick += done to total }, onFullHash = { done, total -> full += done to total })
+
+        assertEquals(listOf(0 to 0), quick)
+        assertEquals(listOf(0 to 0), full)
     }
 }

@@ -72,6 +72,15 @@ data class DupGroupEntry(
     @ColumnInfo(name = "bytes_reclaimable") val bytesReclaimable: Long,
 )
 
+/** The one row describing the last finished scan; with `dup_group` it is that scan's result. */
+@Entity(tableName = "scan_summary")
+data class ScanSummaryEntry(
+    @PrimaryKey val id: Int = 0,
+    @ColumnInfo(name = "completed_at") val completedAt: Long,
+    @ColumnInfo(name = "scanned_count") val scannedCount: Int,
+    @ColumnInfo(name = "skipped_count") val skippedCount: Int,
+)
+
 @Entity(tableName = "cleanup_log")
 data class CleanupEntry(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,

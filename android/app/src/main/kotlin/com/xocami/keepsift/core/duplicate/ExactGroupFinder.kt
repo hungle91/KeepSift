@@ -21,7 +21,7 @@ import java.security.MessageDigest
 private const val CHUNK = 64 * 1024
 
 /** Exact groups as sorted media ids, and the candidates that could not be read (§5.3 stage 1). */
-data class ExactGroups(val groups: List<List<Long>>, val skipped: Int)
+data class ExactGroups(val groups: List<List<Long>>, val skipped: Set<Long>)
 
 /** Finds byte-identical photos in `media_index` and caches their SHA-1 in `hash_cache` (§5.3 stage 1). */
 class ExactGroupFinder(private val db: KeepSiftDatabase, private val open: (mediaId: Long) -> FileChannel) {
@@ -32,19 +32,21 @@ class ExactGroupFinder(private val db: KeepSiftDatabase, private val open: (medi
     })
 
     /**
-     * Blocking; call off the main thread and after `MediaIndexer.refresh`. Progress counts the quick
-     * hashes still to read. Hashes read before a cancel are kept.
+     * Blocking; call off the main thread and after `MediaIndexer.refresh`. Every quick hash is read
+     * before any full hash, and each step reports `(0, total)` first, then each file read. Hashes read
+     * before a cancel are kept.
      */
-    fun find(cancel: CancellationSignal? = null, onProgress: (done: Int, total: Int) -> Unit = { _, _ -> }): ExactGroups {
+    fun find(
+        cancel: CancellationSignal? = null,
+        onQuickHash: (done: Int, total: Int) -> Unit = { _, _ -> },
+        onFullHash: (done: Int, total: Int) -> Unit = { _, _ -> },
+    ): ExactGroups {
         val candidates = db.mediaIndex().all()
             .filter { it.kind == MediaKind.IMAGE }
             .groupsOf { Triple(it.size, it.width, it.height) }
         val cached = db.hashCache().valid(HASH_VERSION).associateBy { it.mediaId }
         val written = mutableMapOf<Long, HashEntry>()
         val skipped = mutableSetOf<Long>()
-        val total = candidates.sumOf { group -> group.count { cached[it.mediaId]?.sha1Quick == null } }
-        var done = 0
-
         fun cachedOrBlank(entry: MediaEntry) = cached[entry.mediaId] ?: entry.blankHashes()
 
         /** Null, and nothing cached for the item, if any read of it fails. */
@@ -68,25 +70,32 @@ class ExactGroupFinder(private val db: KeepSiftDatabase, private val open: (medi
         }
 
         val groups = try {
-            candidates.flatMap { group ->
-                val quick = group.mapNotNull { entry ->
+            val quickTotal = candidates.sumOf { group -> group.count { cached[it.mediaId]?.sha1Quick == null } }
+            var quickDone = 0
+            onQuickHash(0, quickTotal)
+            val sameQuick = candidates.flatMap { group ->
+                group.mapNotNull { entry ->
                     val known = cachedOrBlank(entry)
                     if (known.sha1Quick != null) return@mapNotNull entry to known
                     val read = readHashes(entry) { readQuick(it, entry.size, known) }
-                    onProgress(++done, total)
+                    onQuickHash(++quickDone, quickTotal)
                     read?.let { entry to it }
-                }
-                quick.groupsOf { it.second.sha1Quick }.flatMap { sameQuick ->
-                    sameQuick.mapNotNull { (entry, known) ->
-                        if (known.sha1Full != null) return@mapNotNull known
-                        readHashes(entry) { readFull(it, entry.size, known) }
-                    }.groupsOf { it.sha1Full }.map { same -> same.map { it.mediaId }.sorted() }
-                }
+                }.groupsOf { it.second.sha1Quick }
+            }
+
+            val fullTotal = sameQuick.sumOf { group -> group.count { it.second.sha1Full == null } }
+            var fullDone = 0
+            onFullHash(0, fullTotal)
+            sameQuick.flatMap { group ->
+                group.mapNotNull { (entry, known) ->
+                    if (known.sha1Full != null) return@mapNotNull known
+                    readHashes(entry) { readFull(it, entry.size, known) }.also { onFullHash(++fullDone, fullTotal) }
+                }.groupsOf { it.sha1Full }.map { same -> same.map { it.mediaId }.sorted() }
             }.sortedBy { it.first() }
         } finally {
             db.hashCache().upsert(written.values.toList())
         }
-        return ExactGroups(groups, skipped.size)
+        return ExactGroups(groups, skipped)
     }
 }
 

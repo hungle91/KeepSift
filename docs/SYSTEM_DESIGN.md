@@ -60,14 +60,20 @@ Nhãn: `[REA]` đã xác minh bằng REA trên APK tham khảo · `[HYP]` giả 
 │ ActionExecutor: createTrashRequest / createDeleteRequest / restore         │
 │ CompressEngine (Pro): ImageDecoder → JPEG → MediaStore.insert + EXIF       │
 │ RuleWorker (Pro): WorkManager periodic                                    │
-│ Room DB: media_index · hash_cache · dup_group · cleanup_log · rule         │
+│ Scanner: một lần quét mỗi tiến trình → StandardScan → scanEvents           │
+│ Room DB: media_index · hash_cache · dup_group · scan_summary ·             │
+│          cleanup_log · rule                                                │
 └───────────────────────────────────────────────────────────────────────────┘
         Play Billing · AdMob/UMP · Firebase (qua plugin Flutter)
 ```
 
 **Phân lớp (UI → Logic → Data).** UI chỉ hiển thị trạng thái; ViewModel giữ trạng thái và gọi repository; repository che toàn bộ cầu nối native. Lõi native không biết gì về UI.
 
-**Luồng dữ liệu một lần quét.** UI gọi `startScan(mode)` → native phát stream `ScanProgress{stage, done, total}` và cuối cùng `ScanResult{groups, bytesReclaimable}` → repository lưu vào bộ nhớ và Room → ViewModel cập nhật UI. Hủy quét bằng `cancelScan()`. `mode` là `standard` (Quét chuẩn, Free: trùng 100% + chụp liên tiếp) hoặc `fullLibrary` (Quét toàn thư viện, Pro: trùng 100% + ảnh tương tự trên toàn thư viện).
+**Luồng dữ liệu một lần quét.** UI gọi `startScan(mode)` → `Scanner` (`core/scan/`, một đối tượng cho cả tiến trình để lần quét sống lâu hơn Activity) chạy `StandardScan` trên luồng riêng và phát qua `scanEvents` các `ScanProgress{stage, done, total}`, rồi đúng một sự kiện kết thúc: `ScanResult{groups, bytesReclaimable, scannedCount, skippedCount}`, `ScanCancelled` hoặc `ScanFailed{reason}` (`noAccess`: thiếu quyền ảnh/video, chỉ mục giữ nguyên; `failed`: lỗi khác). Native ghi kết quả vào Room (`dup_group` và `scan_summary` trong một transaction) trước khi phát `ScanResult`; các nhóm sắp theo dung lượng lấy lại được giảm dần, bằng nhau thì theo id đầu tiên. `lastResult()` đọc lại lần quét xong gần nhất khi mở app: null là chưa quét lần nào; nhóm có thành viên không còn trong `media_index` bị bỏ để không hiện số cũ. `ScanRepository` che cầu nối; `ScanViewModel` (một cho cả app, ở gốc cây widget) chỉ coi lần quét đã kết thúc khi nhận sự kiện kết thúc, nên theo được cả lần quét bị huỷ từ nơi khác.
+
+- Giai đoạn (`ScanStage`, đúng thứ tự S03): `indexing`, `quickHash` (hash nhanh), `fullHash` (SHA-1 toàn file), `burst` (ảnh nhỏ cho chụp liên tiếp). Gộp nhóm, chọn ảnh giữ và ghi DB nhanh nên không có giai đoạn riêng. Mỗi giai đoạn phát `(stage, 0, total)` khi bắt đầu, kể cả khi `total = 0` vì mọi thứ đã có trong cache, tối đa một lần mỗi 100 ms trong giai đoạn, và `(stage, total, total)` khi xong. Trước sự kiện đầu tiên S03 hiện "Đang chuẩn bị". Người nghe mới nhận ngay tiến trình gần nhất của lần quét đang chạy.
+- `cancelScan()` trả về ngay; lần quét kết thúc bằng `ScanCancelled`. Huỷ hay lỗi không đổi `dup_group` và `scan_summary`; hash đã tính vẫn ở lại `hash_cache`; `media_index` chỉ đổi nếu bước lập chỉ mục đã xong. `startScan` khi lần trước chưa kết thúc báo lỗi `busy`; `ScanRepository` coi lỗi này như đã bắt đầu, vì sự kiện của lần quét đang chạy vẫn tới.
+- `mode` là `standard` (Quét chuẩn, Free: trùng 100% + chụp liên tiếp) hoặc `fullLibrary` (Quét toàn thư viện, Pro: trùng 100% + ảnh tương tự trên toàn thư viện; chưa làm, báo lỗi `unimplemented`).
 
 ## 5. Thành phần native chi tiết
 
@@ -93,11 +99,11 @@ Hai chế độ quét (`ScanMode`) đều chạy tầng 1; chúng chỉ khác c�
 1. Chỉ xét ảnh (`IMAGE`), kể cả ảnh chụp màn hình và ảnh yêu thích. Nhóm ứng viên theo `(SIZE, WIDTH, HEIGHT)`; nhóm ≥ 2 mới xét. `WIDTH/HEIGHT` bằng 0 (MediaStore trả null) là giá trị thường, nên hai bản sao mà chỉ một bản có kích thước sẽ không vào cùng nhóm: mất recall, không bao giờ nhóm sai.
 2. Hash nhanh: SHA-1 của 64 KB đầu + 64 KB cuối + size (8 byte big-endian), để loại sớm. File ≤ 128 KB được đọc một lần, hash nhanh bằng SHA-1 toàn file. Chỉ ảnh trùng hash nhanh mới tính SHA-1 toàn file để xác nhận. Hash lưu dạng hex chữ thường.
 3. Mở file bằng `openFileDescriptor(uri, "r")`. Kích thước file khác `size` trong `media_index`, số byte đọc khác `size`, hoặc lỗi đọc (`IOException`, `SecurityException`): bỏ qua mục, đếm vào số bỏ qua, không ghi cache. Nhóm còn dưới 2 ảnh thì bị loại.
-4. Chạy tuần tự (giới hạn bởi I/O). Tiến trình đếm số hash nhanh cần đọc. Hash đã tính được ghi vào `hash_cache` cả khi bị huỷ.
+4. Chạy tuần tự (giới hạn bởi I/O). Mọi hash nhanh được tính trước SHA-1 toàn file; tiến trình báo riêng hai bước (`quickHash`, `fullHash`), mỗi bước đếm số file cần đọc. Kết quả trả về tập id bị bỏ qua. Hash đã tính được ghi vào `hash_cache` cả khi bị huỷ.
 5. Kết quả: nhóm "Trùng 100%" (danh sách `media_id` sắp tăng dần), an toàn để tự chọn giữ 1.
 
 **Tầng 2 – Ảnh tương tự**
-1. Ảnh được xét: `IMAGE`, trừ ảnh chụp màn hình (nhận diện như §5.6); mỗi nhóm trùng 100% chỉ giữ một đại diện (id nhỏ nhất), vì các bản giống từng byte cho cùng ảnh nhỏ, và loại cả nhóm thì bản sao A' làm A không bao giờ ghép được với ảnh chụp liên tiếp B. Không lọc theo `DATE_TAKEN` ở bước này (ảnh không có `DATE_TAKEN` vẫn cần cho quét toàn thư viện). Người gọi chọn danh sách này. Lấy ảnh nhỏ bằng `ContentResolver.loadThumbnail(uri, Size(256, 256), signal)` (không giải mã ảnh gốc). Ảnh tối chỉ biết được sau khi có ảnh nhỏ, nên được loại ở bước 4 bằng `brightness` dưới một ngưỡng `[HYP]` (việc của #24, đo bằng phân bố độ sáng ảnh `dark` trong `DHashCalibrationTest`).
+1. Ảnh được xét: `IMAGE`, trừ ảnh chụp màn hình (nhận diện như §5.6); mỗi nhóm trùng 100% chỉ giữ một đại diện (id nhỏ nhất), vì các bản giống từng byte cho cùng ảnh nhỏ, và loại cả nhóm thì bản sao A' làm A không bao giờ ghép được với ảnh chụp liên tiếp B. Không lọc theo `DATE_TAKEN` ở bước này (ảnh không có `DATE_TAKEN` vẫn cần cho quét toàn thư viện). Người gọi chọn danh sách này: Quét chuẩn chỉ đưa vào ảnh có `DATE_TAKEN`, `WIDTH` và `HEIGHT` khác 0, không bị bỏ qua ở tầng 1, và có ít nhất một ảnh như vậy chụp cách ≤ W, vì ảnh khác không thể vào nhóm chụp liên tiếp nên không cần ảnh nhỏ (`burstCandidates`, `core/scan/StandardScan.kt`). Lấy ảnh nhỏ bằng `ContentResolver.loadThumbnail(uri, Size(256, 256), signal)` (không giải mã ảnh gốc). Ảnh tối chỉ biết được sau khi có ảnh nhỏ, nên được loại ở bước 4 bằng `brightness` dưới một ngưỡng `[HYP]` (việc của #24, đo bằng phân bố độ sáng ảnh `dark` trong `DHashCalibrationTest`).
 2. `ThumbnailHasher` (`core/duplicate/`) tính từ cùng một mảng pixel của ảnh nhỏ và lưu vào `hash_cache` kèm `hash_version`:
    - **dHash 64-bit** (lưới xám 9×8, so sánh pixel liền kề). Hàm `dHash` (`core/duplicate/DHash.kt`) tự thu ảnh về 9×8 bằng trung bình vùng, để app và công cụ hiệu chỉnh trên JVM cho cùng một hash.
    - **Độ nét** `sharpness` (`Sharpness.kt`): luma như `dHash`, thu về cạnh dài 128 px bằng trung bình vùng, phương sai Laplacian 4 lân cận trên các pixel bên trong. Chỉ so trong một nhóm nên không có đơn vị.
@@ -107,7 +113,7 @@ Hai chế độ quét (`ScanMode`) đều chạy tầng 1; chúng chỉ khác c�
    - **Quét chuẩn** (`standard`, Free), tìm nhóm chụp liên tiếp (`BurstGroupFinder`): sắp theo `DATE_TAKEN`; chỉ so sánh các cặp cách nhau ≤ W → O(n·k). Ảnh không có `DATE_TAKEN` không được xét ở chế độ này.
    - **Quét toàn thư viện** (`fullLibrary`, Pro), tìm nhóm ảnh tương tự: BK-tree theo khoảng cách Hamming trên toàn bộ ảnh.
 4. Điều kiện nhóm (`SimilarGroups.kt`, dùng chung cho hai chế độ): Hamming ≤ T; cùng hướng theo `sign(WIDTH − HEIGHT)` của `media_index`, ảnh vuông chỉ ghép với ảnh vuông; tỉ lệ khung `max(r1, r2) / min(r1, r2) ≤ 1,1` `[DECISION]` (4:3 không ghép với 3:2 hay 16:9). Ảnh có `WIDTH` hoặc `HEIGHT` bằng 0, chưa có đủ giá trị tầng 2, hoặc tối (`brightness < 40`, `[HYP]`: trên bộ ảnh thử ảnh tối sáng nhất là 31,9, ảnh thường tối nhất là 57,3, xem [DHASH_CALIBRATION.md](DHASH_CALIBRATION.md)) không được ghép và không tính là bỏ qua. `WIDTH/HEIGHT` của MediaStore không tính EXIF orientation, nhưng hai ảnh lệch hướng như vậy gần như không có dHash gần nhau, nên chỉ mất recall. `T`, `W` là hằng cấu hình, hiệu chỉnh bằng bộ ảnh thử (§11, [DHASH_CALIBRATION.md](DHASH_CALIBRATION.md)): **T=6, W=30 phút**, T lớn nhất không nhầm cặp ảnh thường nào trên 5 seed. Ảnh tối cùng cảnh và ảnh chụp màn hình cùng app trùng hash ở mọi T, nên bị loại khỏi tầng 2 (ảnh chụp màn hình ở bước 1, ảnh tối theo `brightness` dưới ngưỡng `[HYP]` ở bước này) và chỉ được xét ở tầng 1. Hai giá trị mới chỉ đo trên ảnh tổng hợp; cần kiểm lại trên ảnh thật (§11 mục 4). Ngưỡng lỏng (CleanMax dùng 10/64 với aHash `[REA]`) là nguyên nhân nhầm ảnh tối/ảnh chụp màn hình.
-5. Gộp nhóm bằng liên kết thành phần, xét các cặp theo Hamming tăng dần rồi theo id (tất định, liên kết mạnh vào trước). Hai cụm chỉ gộp khi nhóm sau khi gộp có ≤ 30 ảnh và mọi cặp trong nhóm có Hamming ≤ 2T, cùng hướng và tỉ lệ khung gần nhau như bước 4, để cắt "chuỗi" ảnh khác dần nhau và không để một ảnh ở giữa kéo 4:3 và 3:2 vào chung nhóm `[DECISION]`. Kết quả: nhóm từ 2 ảnh, `media_id` sắp tăng dần, các nhóm sắp theo id đầu tiên. Đại diện của một nhóm trùng 100% có thể nằm thêm trong một nhóm chụp liên tiếp; việc gộp hai loại nhóm để không đề xuất xoá mọi bản của một ảnh do bước gộp nhóm của lần quét (#26) quyết.
+5. Gộp nhóm bằng liên kết thành phần, xét các cặp theo Hamming tăng dần rồi theo id (tất định, liên kết mạnh vào trước). Hai cụm chỉ gộp khi nhóm sau khi gộp có ≤ 30 ảnh và mọi cặp trong nhóm có Hamming ≤ 2T, cùng hướng và tỉ lệ khung gần nhau như bước 4, để cắt "chuỗi" ảnh khác dần nhau và không để một ảnh ở giữa kéo 4:3 và 3:2 vào chung nhóm `[DECISION]`. Kết quả: nhóm từ 2 ảnh, `media_id` sắp tăng dần, các nhóm sắp theo id đầu tiên. Đại diện của một nhóm trùng 100% có thể nằm thêm trong một nhóm chụp liên tiếp. Khi đó cả nhóm trùng 100% được nhập vào nhóm chụp liên tiếp đó (loại `burst`, không chọn sẵn) và các bản sao dùng `sharpness` của đại diện, để mỗi mục thuộc tối đa một nhóm: không ảnh nào vừa là ảnh giữ ở nhóm này vừa bị đề xuất xoá ở nhóm khác, và dung lượng lấy lại được không bị đếm hai lần `[DECISION]` (`scanGroups`, `core/scan/StandardScan.kt`). Nhóm gộp có thể quá 30 ảnh vì cộng thêm bản sao, và tham số `count` của lý do tính cả bản sao.
 6. Bước 2 chạy song song bằng pool nhỏ (số lõi − 1). Chỉ luồng gọi ghi DB, theo lô 200 dòng mỗi transaction, và gọi `onProgress`. Huỷ được: signal được truyền vào `loadThumbnail`, các dòng đã xong được ghi, mỗi dòng có đủ ba giá trị hoặc không có.
 
 **GroupBuilder + Recommender (tất định, không AI)**
@@ -164,7 +170,8 @@ Hai chế độ quét (`ScanMode`) đều chạy tầng 1; chúng chỉ khác c�
 |---|---|---|---|
 | `media_index` | `media_id` | `kind`, `size`, `width`, `height`, `date_taken`, `date_modified`, `bucket`, `relative_path`, `is_favorite`, `is_screenshot` | Bản sao tối thiểu của MediaStore để quét tăng dần |
 | `hash_cache` | `media_id` | `sha1_quick?`, `sha1_full?`, `dhash?`, `sharpness?`, `brightness?`, `date_modified`, `size`, `hash_version`, `computed_at` | `date_modified/size` là của file lúc tính hash; vô hiệu khi khác `media_index` hoặc `hash_version` đổi. Giá trị hash để trống đến khi tầng cần nó chạy |
-| `dup_group` | `group_id` | `type(exact/burst/similar)`, `member_ids`, `keep_id`, `reason_code`, `reason_params`, `bytes_reclaimable` | Có thể tính lại; lưu để mở app nhanh |
+| `dup_group` | `group_id` | `type(exact/burst/similar)`, `member_ids`, `keep_id`, `reason_code`, `reason_params`, `bytes_reclaimable` | Có thể tính lại; lưu để mở app nhanh. Đọc theo `bytes_reclaimable` giảm dần, rồi `group_id` |
+| `scan_summary` | `id` (luôn 0) | `completed_at`, `scanned_count`, `skipped_count` | Lần quét xong gần nhất. Ghi cùng transaction với `dup_group`, nên hai bảng luôn là kết quả của cùng một lần quét; không có dòng là chưa quét lần nào |
 | `cleanup_log` | `id` | `ts`, `action`, `count`, `bytes` | Hiển thị lịch sử và tổng đã giải phóng |
 | `rule` | `id` | `type`, `params_json`, `enabled`, `last_run` | Pro |
 | `compressed` | `media_id` | `size`, `date_modified`, `ts` | Ảnh gốc đã nén và bản nén, để không nén lại; bỏ đánh dấu khi `size/date_modified` đổi. Pro, GĐ 1.5 |
@@ -173,7 +180,7 @@ Hai chế độ quét (`ScanMode`) đều chạy tầng 1; chúng chỉ khác c�
 
 Cài đặt đơn giản (ngưỡng, đã xem onboarding, trạng thái consent, cache Pro) dùng DataStore/SharedPreferences. Không lưu bản sao nội dung ảnh; chỉ lưu `media_id` và số liệu suy ra.
 
-File DB nằm trong `noBackupFilesDir` nên Auto Backup không đưa hash ra khỏi máy (§9). Schema xuất ở `android/app/schemas/`, commit cùng code; đổi schema thì tăng version và viết migration. Đang ở version 2 (thêm `brightness`, `@AutoMigration` từ 1). Hai bảng `rule`, `compressed` chưa tạo.
+File DB nằm trong `noBackupFilesDir` nên Auto Backup không đưa hash ra khỏi máy (§9). Schema xuất ở `android/app/schemas/`, commit cùng code; đổi schema thì tăng version và viết migration. Đang ở version 3 (v2 thêm `brightness`, v3 thêm `scan_summary`, đều bằng `@AutoMigration`). Hai bảng `rule`, `compressed` chưa tạo.
 
 ## 7. Luồng người dùng chính
 
@@ -237,7 +244,7 @@ Mục tiêu (cần đo, đều là `[HYP]`): quét ban đầu 20.000 ảnh ≤ v
 
 - Quét chạy trong foreground service ngắn khi app ra nền để không bị hệ thống dừng; hủy được; lưu điểm tiếp tục theo lô.
 - `hash_version` để đổi thuật toán mà không sai dữ liệu cũ.
-- Xử lý lỗi: file bị xoá giữa lúc quét, thumbnail lỗi, lỗi ở một mục → bỏ qua mục và báo tổng số bỏ qua; không bao giờ coi lỗi là "trùng". Mất quyền hoặc lỗi cả truy vấn thì dừng lần quét, không xoá chỉ mục (§5.1).
+- Xử lý lỗi: file bị xoá giữa lúc quét, thumbnail lỗi, lỗi ở một mục → bỏ qua mục và báo tổng số bỏ qua; không bao giờ coi lỗi là "trùng". `skippedCount` = số dòng bỏ qua khi lập chỉ mục + số mục khác nhau bị bỏ qua ở tầng 1 hoặc tầng 2; mục bị bỏ qua ở tầng 1 không được đưa vào tầng 2. Mất quyền hoặc lỗi cả truy vấn thì dừng lần quét, không xoá chỉ mục (§5.1).
 - Không bao giờ xoá khi chưa có xác nhận hệ thống hoặc quyền `MANAGE_MEDIA` đã cấp.
 
 ## 11. Kiểm thử và hiệu chỉnh (kiểm chứng giả thuyết 2 của báo cáo)

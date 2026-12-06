@@ -28,9 +28,9 @@ class Converters {
 }
 
 @Database(
-    entities = [MediaEntry::class, HashEntry::class, DupGroupEntry::class, CleanupEntry::class],
-    version = 2,
-    autoMigrations = [AutoMigration(from = 1, to = 2)],
+    entities = [MediaEntry::class, HashEntry::class, DupGroupEntry::class, ScanSummaryEntry::class, CleanupEntry::class],
+    version = 3,
+    autoMigrations = [AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3)],
 )
 @TypeConverters(Converters::class)
 abstract class KeepSiftDatabase : RoomDatabase() {

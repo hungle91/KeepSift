@@ -47,10 +47,10 @@ class ThumbnailHasher(
 
     /**
      * Blocking; call off the main thread. [ids] are the photos stage 2 compares, chosen by the caller
-     * (§5.3); ids not in `media_index` are ignored. Returns the number of skipped photos. Rows are
-     * written whole, in batches, and those finished before a cancel are kept.
+     * (§5.3); ids not in `media_index` are ignored. Returns the skipped ids. Progress reports
+     * `(0, total)` first. Rows are written whole, in batches, and those finished before a cancel are kept.
      */
-    fun hash(ids: List<Long>, cancel: CancellationSignal? = null, onProgress: (done: Int, total: Int) -> Unit = { _, _ -> }): Int {
+    fun hash(ids: List<Long>, cancel: CancellationSignal? = null, onProgress: (done: Int, total: Int) -> Unit = { _, _ -> }): Set<Long> {
         val index = db.mediaIndex().all().associateBy { it.mediaId }
         val cached = db.hashCache().valid(HASH_VERSION).associateBy { it.mediaId }
         val todo = ids.distinct().mapNotNull { index[it] }.filter { cached[it.mediaId]?.hasStage2() != true }
@@ -64,9 +64,9 @@ class ThumbnailHasher(
         }
 
         val pool = Executors.newFixedThreadPool(max(1, Runtime.getRuntime().availableProcessors() - 1))
-        val results = ExecutorCompletionService<HashEntry?>(pool)
+        val results = ExecutorCompletionService<Pair<Long, HashEntry?>>(pool)
         val batch = mutableListOf<HashEntry>()
-        var skipped = 0
+        val skipped = mutableSetOf<Long>()
         var failure: Throwable? = null
         try {
             todo.forEach { entry ->
@@ -76,7 +76,7 @@ class ThumbnailHasher(
                         running += signal
                         try {
                             if (stopped.get()) signal.cancel()
-                            read(entry, cached[entry.mediaId] ?: entry.blankHashes(), signal)
+                            entry.mediaId to read(entry, cached[entry.mediaId] ?: entry.blankHashes(), signal)
                         } finally {
                             running -= signal
                         }
@@ -85,19 +85,20 @@ class ThumbnailHasher(
             }
             var taken = 0
             var done = 0
+            onProgress(0, todo.size)
             while (taken < todo.size) {
                 // Polled: a listener would replace the one the caller may have set on [cancel].
                 if (cancel?.isCanceled == true) stopAll()
                 val result = results.poll(CANCEL_POLL_MS, TimeUnit.MILLISECONDS) ?: continue
                 taken++
-                val row = try {
+                val (id, row) = try {
                     result.get()
                 } catch (e: ExecutionException) {
                     if (e.cause !is OperationCanceledException) failure = failure ?: e.cause
                     stopAll()
                     continue
                 }
-                if (row == null) skipped++ else batch += row
+                if (row == null) skipped += id else batch += row
                 if (batch.size == BATCH) {
                     val full = batch.toList()
                     batch.clear()

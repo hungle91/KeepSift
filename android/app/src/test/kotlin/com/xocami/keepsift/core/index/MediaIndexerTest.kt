@@ -203,7 +203,7 @@ class MediaIndexerTest {
 
         assertEquals(1, skipped)
         assertEquals(setOf(entry(1), entry(3).copy(kind = MediaKind.VIDEO)), db.mediaIndex().all().toSet())
-        assertEquals(listOf(1 to 3, 2 to 3, 3 to 3), progress)
+        assertEquals(listOf(0 to 3, 1 to 3, 2 to 3, 3 to 3), progress)
     }
 
     @Test
