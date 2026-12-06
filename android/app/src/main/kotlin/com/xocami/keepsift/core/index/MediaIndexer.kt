@@ -1,15 +1,13 @@
 package com.xocami.keepsift.core.index
 
-import android.Manifest
 import android.content.Context
-import android.content.pm.PackageManager
 import android.database.Cursor
 import android.net.Uri
-import android.os.Build
 import android.os.CancellationSignal
 import android.provider.BaseColumns
 import android.provider.MediaStore
 import android.provider.MediaStore.MediaColumns
+import com.xocami.keepsift.core.MediaPermission
 import com.xocami.keepsift.core.db.KeepSiftDatabase
 import com.xocami.keepsift.core.db.MediaEntry
 import com.xocami.keepsift.core.db.MediaKind
@@ -43,7 +41,7 @@ class MediaIndexer(private val context: Context, private val db: KeepSiftDatabas
         onProgress: (done: Int, total: Int) -> Unit = { _, _ -> },
     ): Map<MediaKind, Int> {
         // Without access MediaStore returns only this app's own files instead of throwing.
-        if (!hasVisualAccess()) throw SecurityException("no photo and video access")
+        if (context.visualAccess() == MediaPermission.DENIED) throw SecurityException("no photo and video access")
         return index(
             listOf(
                 MediaKind.IMAGE to MediaStore.Images.Media.getContentUri(VOLUME),
@@ -83,20 +81,6 @@ class MediaIndexer(private val context: Context, private val db: KeepSiftDatabas
         cancel?.throwIfCanceled()
         writeIndex(db, collections.mapTo(HashSet()) { it.first }, rows.flatMap { it.second.filterNotNull() })
         return rows.associate { (kind, kindRows) -> kind to kindRows.count { it == null } }
-    }
-
-    private fun granted(permission: String) =
-        context.checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED
-
-    private fun hasVisualAccess(): Boolean {
-        val full = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            granted(Manifest.permission.READ_MEDIA_IMAGES) && granted(Manifest.permission.READ_MEDIA_VIDEO)
-        } else {
-            granted(Manifest.permission.READ_EXTERNAL_STORAGE)
-        }
-        return full ||
-            Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE &&
-            granted(Manifest.permission.READ_MEDIA_VISUAL_USER_SELECTED)
     }
 
     private fun query(collection: Uri, cancel: CancellationSignal?): Cursor =

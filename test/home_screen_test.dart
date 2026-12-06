@@ -7,6 +7,7 @@ import 'package:keepsift/ui/storage_ruler.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'support/fake_storage.dart';
+import 'support/lifecycle.dart';
 
 Future<void> pumpHome(
   WidgetTester tester,
@@ -24,8 +25,7 @@ Future<void> pumpHome(
 }
 
 Future<void> resume(WidgetTester tester) async {
-  tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
-  tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+  leaveAndResume(tester);
   await tester.pump();
 }
 

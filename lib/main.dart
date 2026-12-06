@@ -9,6 +9,7 @@ import 'data/scan_repository.dart';
 import 'data/settings_repository.dart';
 import 'data/storage_repository.dart';
 import 'l10n/app_localizations.dart';
+import 'logic/media_permission_view_model.dart';
 import 'logic/scan_view_model.dart';
 import 'ui/app_shell.dart';
 import 'ui/onboarding_screen.dart';
@@ -75,6 +76,11 @@ class KeepSiftApp extends StatelessWidget {
               permissions ?? PermissionRepository(PermissionHostApi()),
         ),
         if (settings != null) Provider.value(value: settings!),
+        ChangeNotifierProvider(
+          create: (context) =>
+              MediaPermissionViewModel(context.read<PermissionRepository>())
+                ..refresh(),
+        ),
         // Lazy: created, and the stored result read, by the first screen that needs it.
         ChangeNotifierProvider(
           create: (_) =>

@@ -113,7 +113,8 @@ enum ScanFailure { noAccess, failed }
 enum NotificationPermission { granted, denied, permanentlyDenied, notRequired }
 
 /// [limited]: Android 14+, the user picked some photos only.
-enum MediaPermission { granted, limited, denied }
+/// [permanentlyDenied]: the system no longer shows its dialog.
+enum MediaPermission { granted, limited, denied, permanentlyDenied }
 
 class StorageSummary {
   StorageSummary({

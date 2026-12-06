@@ -1,0 +1,78 @@
+package com.xocami.keepsift.core
+
+import android.Manifest
+import android.app.Activity
+import android.app.Application
+import androidx.test.core.app.ApplicationProvider
+import org.junit.Assert.assertEquals
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.Robolectric
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+
+private const val IMAGES = Manifest.permission.READ_MEDIA_IMAGES
+private const val VIDEO = Manifest.permission.READ_MEDIA_VIDEO
+private const val SELECTED = Manifest.permission.READ_MEDIA_VISUAL_USER_SELECTED
+
+@RunWith(RobolectricTestRunner::class)
+class PermissionHostApiImplTest {
+    private val app = ApplicationProvider.getApplicationContext<Application>()
+    private val activity = Robolectric.buildActivity(Activity::class.java).setup().get()
+    private val api = PermissionHostApiImpl(activity)
+
+    private fun grant(vararg permissions: String) = shadowOf(app).grantPermissions(*permissions)
+
+    private fun deny(vararg permissions: String) = shadowOf(app).denyPermissions(*permissions)
+
+    private fun rationale(show: Boolean) =
+        shadowOf(app.packageManager).setShouldShowRequestPermissionRationale(IMAGES, show)
+
+    @Test
+    @Config(sdk = [34])
+    fun `no rationale before any refusal is a plain denial`() {
+        assertEquals(MediaPermission.DENIED, api.mediaPermission())
+    }
+
+    @Test
+    @Config(sdk = [34])
+    fun `rationale gone after a refusal means the dialog is gone`() {
+        rationale(true)
+        assertEquals(MediaPermission.DENIED, api.mediaPermission())
+        rationale(false)
+        assertEquals(MediaPermission.PERMANENTLY_DENIED, api.mediaPermission())
+        assertEquals(MediaPermission.PERMANENTLY_DENIED, PermissionHostApiImpl(activity).mediaPermission())
+    }
+
+    @Test
+    @Config(sdk = [34])
+    fun `limited access is never permanently denied`() {
+        rationale(true)
+        api.mediaPermission()
+        rationale(false)
+        grant(SELECTED)
+        assertEquals(MediaPermission.LIMITED, api.mediaPermission())
+    }
+
+    @Test
+    @Config(sdk = [34])
+    fun `access granted in settings forgets the refusal`() {
+        rationale(true)
+        api.mediaPermission()
+        rationale(false)
+        grant(IMAGES, VIDEO)
+        assertEquals(MediaPermission.GRANTED, api.mediaPermission())
+        deny(IMAGES, VIDEO)
+        assertEquals(MediaPermission.DENIED, api.mediaPermission())
+    }
+
+    @Test
+    @Config(sdk = [30])
+    fun `Android 11 asks the rationale of external storage`() {
+        shadowOf(app.packageManager).setShouldShowRequestPermissionRationale(Manifest.permission.READ_EXTERNAL_STORAGE, true)
+        api.mediaPermission()
+        shadowOf(app.packageManager).setShouldShowRequestPermissionRationale(Manifest.permission.READ_EXTERNAL_STORAGE, false)
+        assertEquals(MediaPermission.PERMANENTLY_DENIED, api.mediaPermission())
+    }
+}

@@ -8,6 +8,8 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
+import com.xocami.keepsift.core.index.visualAccess
+import com.xocami.keepsift.core.index.visualPermissions
 import kotlinx.coroutines.CompletableDeferred
 
 class PermissionHostApiImpl(private val activity: Activity) : PermissionHostApi {
@@ -15,29 +17,19 @@ class PermissionHostApiImpl(private val activity: Activity) : PermissionHostApi 
     private var pending: CompletableDeferred<NotificationPermission>? = null
     private var pendingMedia: CompletableDeferred<MediaPermission>? = null
 
-    private fun granted(permission: String) = activity.checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED
-
-    private fun mediaPermissions(): Array<String> = when {
-        Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE -> arrayOf(
-            Manifest.permission.READ_MEDIA_IMAGES,
-            Manifest.permission.READ_MEDIA_VIDEO,
-            Manifest.permission.READ_MEDIA_VISUAL_USER_SELECTED,
-        )
-        Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU -> arrayOf(
-            Manifest.permission.READ_MEDIA_IMAGES,
-            Manifest.permission.READ_MEDIA_VIDEO,
-        )
-        else -> arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE)
-    }
-
     override fun mediaPermission(): MediaPermission {
-        val all = mediaPermissions()
-        val full = if (all.size == 3) all.take(2) else all.toList()
-        return when {
-            full.all(::granted) -> MediaPermission.GRANTED
-            all.size == 3 && granted(all[2]) -> MediaPermission.LIMITED
-            else -> MediaPermission.DENIED
+        val state = activity.visualAccess()
+        if (state != MediaPermission.DENIED) {
+            prefs.edit().remove(MEDIA_REFUSED).apply()
+            return state
         }
+        // The system asks for a rationale from the first refusal until the last, after which its dialog is gone too.
+        // A dismissed first dialog leaves no rationale either, so only a rationale seen before means the dialog is gone.
+        if (activity.shouldShowRequestPermissionRationale(visualPermissions().first())) {
+            prefs.edit().putBoolean(MEDIA_REFUSED, true).apply()
+            return MediaPermission.DENIED
+        }
+        return if (prefs.getBoolean(MEDIA_REFUSED, false)) MediaPermission.PERMANENTLY_DENIED else MediaPermission.DENIED
     }
 
     override suspend fun requestMediaPermission(): MediaPermission {
@@ -45,7 +37,7 @@ class PermissionHostApiImpl(private val activity: Activity) : PermissionHostApi 
         if (state == MediaPermission.GRANTED || pendingMedia != null) return state
         val result = CompletableDeferred<MediaPermission>()
         pendingMedia = result
-        activity.requestPermissions(mediaPermissions(), MEDIA_REQUEST_CODE)
+        activity.requestPermissions(visualPermissions(), MEDIA_REQUEST_CODE)
         return result.await()
     }
 
@@ -92,5 +84,6 @@ class PermissionHostApiImpl(private val activity: Activity) : PermissionHostApi 
         const val MEDIA_REQUEST_CODE = 4302
         const val PREFS = "permissions"
         const val ASKED = "notification_asked"
+        const val MEDIA_REFUSED = "media_refused"
     }
 }

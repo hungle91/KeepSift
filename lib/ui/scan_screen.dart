@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../data/core_api.g.dart';
 import '../data/permission_repository.dart';
 import '../l10n/app_localizations.dart';
+import '../logic/media_permission_view_model.dart';
 import '../logic/scan_view_model.dart';
 import 'state_view.dart';
 import 'theme.dart';
@@ -99,7 +100,9 @@ class _ScanScreenState extends State<ScanScreen> {
           title: l10n.scanErrorTitle,
           body: noAccess ? l10n.scanNoAccessBody : l10n.scanFailedBody,
           actionLabel: noAccess ? l10n.scanGrantAccessButton : l10n.retryButton,
-          onAction: noAccess ? _permissions.openAppSettings : _retry,
+          onAction: noAccess
+              ? context.read<MediaPermissionViewModel>().grant
+              : _retry,
         ),
       );
     }

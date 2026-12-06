@@ -5,6 +5,7 @@ import 'package:keepsift/ui/scan_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'support/fake_permissions.dart';
+import 'support/lifecycle.dart';
 import 'support/fake_scan.dart';
 import 'support/fake_storage.dart';
 
@@ -243,7 +244,7 @@ void main() {
     expect(find.text('1 / 10'), findsOneWidget);
   });
 
-  testWidgets('access withdrawn: says so, nothing deleted, opens settings', (
+  testWidgets('access withdrawn: says so, nothing deleted, asks again', (
     tester,
   ) async {
     final scan = FakeScanRepository();
@@ -259,7 +260,20 @@ void main() {
     expect(cancelButton, findsNothing);
 
     await tester.tap(find.text('Allow access again'));
+    expect(permissions.mediaRequests, 1);
+    expect(permissions.settingsOpened, 0);
+  });
+
+  testWidgets('access withdrawn for good: opens settings', (tester) async {
+    final scan = FakeScanRepository();
+    final permissions = FakePermissions()
+      ..mediaState = MediaPermission.permanentlyDenied;
+    await openScan(tester, scan, permissions);
+    await emit(tester, scan, ScanFailed(reason: ScanFailure.noAccess));
+
+    await tester.tap(find.text('Allow access again'));
     expect(permissions.settingsOpened, 1);
+    expect(permissions.mediaRequests, 0);
   });
 
   testWidgets('other failure: Try again starts the scan once more', (
@@ -327,8 +341,7 @@ void main() {
     expect(scan.openRequest, isFalse);
 
     scan.openRequest = true;
-    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
-    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    leaveAndResume(tester);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
     expect(scanScreens, findsOneWidget);

@@ -13,6 +13,8 @@
         android:maxSdkVersion="32" />
     <application
         android:localeConfig="@xml/locales_config"
+        android:fullBackupContent="@xml/backup_rules"
+        android:dataExtractionRules="@xml/data_extraction_rules"
         android:label="KeepSift"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">

@@ -9,14 +9,27 @@ class FakePermissions implements PermissionRepository {
   /// What [requestNotification] leaves [state] as.
   NotificationPermission afterRequest = NotificationPermission.granted;
   var requests = 0;
+  MediaPermission mediaState = MediaPermission.denied;
   var mediaRequests = 0;
+
+  /// What [requestMedia] leaves [mediaState] as.
   MediaPermission afterMediaRequest = MediaPermission.granted;
   var settingsOpened = 0;
 
+  /// Media reads and requests throw, as a broken bridge would.
+  var failReads = false;
+
+  @override
+  Future<MediaPermission> media() async {
+    if (failReads) throw StateError('bridge');
+    return mediaState;
+  }
+
   @override
   Future<MediaPermission> requestMedia() async {
+    if (failReads) throw StateError('bridge');
     mediaRequests++;
-    return afterMediaRequest;
+    return mediaState = afterMediaRequest;
   }
 
   @override

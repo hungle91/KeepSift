@@ -1,16 +1,16 @@
 import 'package:flutter/foundation.dart';
 
-import '../data/permission_repository.dart';
 import '../data/settings_repository.dart';
+import 'media_permission_view_model.dart';
 
 /// S01. Either button ends onboarding; a refused or failed permission request
 /// leads to S02 without access like "Later" does.
 class OnboardingViewModel extends ChangeNotifier {
-  OnboardingViewModel(this._settings, this._permissions)
+  OnboardingViewModel(this._settings, this._access)
     : analytics = _settings.analyticsEnabled;
 
   final SettingsRepository _settings;
-  final PermissionRepository _permissions;
+  final MediaPermissionViewModel _access;
 
   bool analytics;
   bool busy = false;
@@ -25,13 +25,8 @@ class OnboardingViewModel extends ChangeNotifier {
     if (busy) return;
     busy = true;
     notifyListeners();
-    if (requestAccess) {
-      try {
-        await _permissions.requestMedia();
-      } catch (_) {
-        // Same as a refusal: S02 shows the state without access.
-      }
-    }
+    // A failed request is a refusal: S02 shows the state without access.
+    if (requestAccess) await _access.grant();
     try {
       await _settings.markOnboardingSeen();
     } catch (_) {

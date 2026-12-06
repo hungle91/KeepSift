@@ -275,11 +275,15 @@ enum class NotificationPermission(val raw: Int) {
   }
 }
 
-/** [limited]: Android 14+, the user picked some photos only. */
+/**
+ * [limited]: Android 14+, the user picked some photos only.
+ * [permanentlyDenied]: the system no longer shows its dialog.
+ */
 enum class MediaPermission(val raw: Int) {
   GRANTED(0),
   LIMITED(1),
-  DENIED(2);
+  DENIED(2),
+  PERMANENTLY_DENIED(3);
 
   companion object {
     private val pigeonValues = values()

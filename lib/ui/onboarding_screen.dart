@@ -2,10 +2,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../data/permission_repository.dart';
 import '../data/privacy_policy.dart';
 import '../data/settings_repository.dart';
 import '../l10n/app_localizations.dart';
+import '../logic/media_permission_view_model.dart';
 import '../logic/onboarding_view_model.dart';
 import 'app_shell.dart';
 import 'theme.dart';
@@ -18,7 +18,7 @@ class OnboardingScreen extends StatelessWidget {
   Widget build(BuildContext context) => ChangeNotifierProvider(
     create: (context) => OnboardingViewModel(
       context.read<SettingsRepository>(),
-      context.read<PermissionRepository>(),
+      context.read<MediaPermissionViewModel>(),
     ),
     child: const _Onboarding(),
   );

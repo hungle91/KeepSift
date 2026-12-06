@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11: permission flags describe this device's grants, so a restored copy would be wrong. -->
+<full-backup-content>
+    <exclude domain="sharedpref" path="permissions.xml" />
+</full-backup-content>
