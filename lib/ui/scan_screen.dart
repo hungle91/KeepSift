@@ -28,6 +28,7 @@ class ScanScreen extends StatefulWidget {
 
 class _ScanScreenState extends State<ScanScreen> {
   late final ScanViewModel _model;
+  late final MediaPermissionViewModel _access;
   late final PermissionRepository _permissions;
   late bool _wasRunning;
   var _cancelling = false;
@@ -37,6 +38,7 @@ class _ScanScreenState extends State<ScanScreen> {
   void initState() {
     super.initState();
     _model = context.read<ScanViewModel>();
+    _access = context.read<MediaPermissionViewModel>()..addListener(_onAccess);
     _permissions = context.read<PermissionRepository>();
     _wasRunning = _model.running;
     _model.addListener(_onModel);
@@ -46,6 +48,7 @@ class _ScanScreenState extends State<ScanScreen> {
   @override
   void dispose() {
     _model.removeListener(_onModel);
+    _access.removeListener(_onAccess);
     super.dispose();
   }
 
@@ -55,6 +58,16 @@ class _ScanScreenState extends State<ScanScreen> {
       if (mounted) setState(() => _notification = state);
     } catch (_) {
       // Unknown: the note promises no notification and the button stays hidden.
+    }
+  }
+
+  // Access back, from the dialog or from settings: carry on with the scan the user asked for.
+  void _onAccess() {
+    final state = _access.state;
+    if (_model.failure == ScanFailure.noAccess &&
+        (state == MediaPermission.granted ||
+            state == MediaPermission.limited)) {
+      _retry();
     }
   }
 
@@ -100,9 +113,7 @@ class _ScanScreenState extends State<ScanScreen> {
           title: l10n.scanErrorTitle,
           body: noAccess ? l10n.scanNoAccessBody : l10n.scanFailedBody,
           actionLabel: noAccess ? l10n.scanGrantAccessButton : l10n.retryButton,
-          onAction: noAccess
-              ? context.read<MediaPermissionViewModel>().grant
-              : _retry,
+          onAction: noAccess ? _access.grant : _retry,
         ),
       );
     }

@@ -19,12 +19,10 @@ class PermissionHostApiImpl(private val activity: Activity) : PermissionHostApi 
 
     override fun mediaPermission(): MediaPermission {
         val state = activity.visualAccess()
-        if (state != MediaPermission.DENIED) {
-            prefs.edit().remove(MEDIA_REFUSED).apply()
-            return state
-        }
+        if (state != MediaPermission.DENIED) return state
         // The system asks for a rationale from the first refusal until the last, after which its dialog is gone too.
         // A dismissed first dialog leaves no rationale either, so only a rationale seen before means the dialog is gone.
+        // The flag outlives a later grant: a dialog that may still show is better answered by settings than not at all.
         if (activity.shouldShowRequestPermissionRationale(visualPermissions().first())) {
             prefs.edit().putBoolean(MEDIA_REFUSED, true).apply()
             return MediaPermission.DENIED

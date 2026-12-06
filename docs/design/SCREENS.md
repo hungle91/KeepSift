@@ -122,7 +122,7 @@ Tính năng: F01, F02, F04, F74. Mockup: [s01-onboarding.html](prototype/s01-onb
 Tính năng: F20, F21, F22. Mockup: [s03-scanning.html](prototype/s03-scanning.html).
 
 - **Bố cục:** số đã xử lý, thanh tiến trình, danh sách 4 giai đoạn (`ScanProgress`, C09), chú thích quét tiếp khi rời màn, nút "Huỷ".
-- **Trạng thái:** loading là thanh bất định kèm "Đang chuẩn bị" khi chưa biết tổng; số và thanh theo giai đoạn đang chạy, về 0 khi sang giai đoạn sau. Lỗi dùng `StateView`, nói rõ nguyên nhân và chưa xoá gì: mất quyền xem ảnh có "Cấp lại quyền" (hộp thoại quyền của hệ thống, hoặc cài đặt của app khi hệ thống không hiện hộp thoại nữa), lỗi khác có "Thử lại". Thành công tự chuyển sang S04; rỗng nằm ở S04.
+- **Trạng thái:** loading là thanh bất định kèm "Đang chuẩn bị" khi chưa biết tổng; số và thanh theo giai đoạn đang chạy, về 0 khi sang giai đoạn sau. Lỗi dùng `StateView`, nói rõ nguyên nhân và chưa xoá gì: mất quyền xem ảnh có "Cấp lại quyền" (hộp thoại quyền của hệ thống, hoặc cài đặt của app khi hệ thống không hiện hộp thoại nữa); có lại quyền, kể cả giới hạn, thì quét tự chạy lại, lỗi khác có "Thử lại". Thành công tự chuyển sang S04; rỗng nằm ở S04.
 - **Tương tác:** "Huỷ" vô hiệu ngay, rồi về S02 khi native báo đã dừng. Back chỉ rời màn, quét vẫn chạy (N01). Chú thích nhắc "thông báo" chỉ khi đã có quyền hoặc Android dưới 13.
 - **Quyền thông báo** (Android 13+) `[DECISION]`: chưa có quyền thì không hứa thông báo; nút "Báo tiến trình ở thông báo" mở hộp thoại hệ thống. Không hỏi tự động, không chặn quét. Từ chối thì giữ nguyên màn; bị từ chối hẳn thì ẩn nút.
 - **Quét toàn thư viện** (F26, GĐ 1.5): cùng màn, ba giai đoạn riêng.

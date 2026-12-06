@@ -276,6 +276,57 @@ void main() {
     expect(permissions.mediaRequests, 0);
   });
 
+  testWidgets('access granted again from the dialog: the scan starts again', (
+    tester,
+  ) async {
+    final scan = FakeScanRepository();
+    final permissions = FakePermissions()
+      ..afterMediaRequest = MediaPermission.limited;
+    await openScan(tester, scan, permissions);
+    await emit(tester, scan, ScanFailed(reason: ScanFailure.noAccess));
+
+    await tester.tap(find.text('Allow access again'));
+    await tester.pump();
+
+    expect(scan.starts, 2);
+    expect(find.text('Allow access again'), findsNothing);
+  });
+
+  testWidgets('access granted again in settings: the scan starts on return', (
+    tester,
+  ) async {
+    final scan = FakeScanRepository();
+    final permissions = FakePermissions()
+      ..mediaState = MediaPermission.permanentlyDenied;
+    await openScan(tester, scan, permissions);
+    await emit(tester, scan, ScanFailed(reason: ScanFailure.noAccess));
+    await tester.tap(find.text('Allow access again'));
+    await tester.pump();
+    expect(scan.starts, 1);
+
+    permissions.mediaState = MediaPermission.granted;
+    leaveAndResume(tester);
+    await tester.pump();
+
+    expect(scan.starts, 2);
+  });
+
+  testWidgets('refused again: the error stays and nothing starts', (
+    tester,
+  ) async {
+    final scan = FakeScanRepository();
+    final permissions = FakePermissions()
+      ..afterMediaRequest = MediaPermission.denied;
+    await openScan(tester, scan, permissions);
+    await emit(tester, scan, ScanFailed(reason: ScanFailure.noAccess));
+
+    await tester.tap(find.text('Allow access again'));
+    await tester.pump();
+
+    expect(scan.starts, 1);
+    expect(find.text('Allow access again'), findsOneWidget);
+  });
+
   testWidgets('other failure: Try again starts the scan once more', (
     tester,
   ) async {

@@ -57,13 +57,15 @@ class PermissionHostApiImplTest {
 
     @Test
     @Config(sdk = [34])
-    fun `access granted in settings forgets the refusal`() {
+    fun `a refusal is remembered after a grant`() {
         rationale(true)
         api.mediaPermission()
         rationale(false)
         grant(IMAGES, VIDEO)
         assertEquals(MediaPermission.GRANTED, api.mediaPermission())
         deny(IMAGES, VIDEO)
+        assertEquals(MediaPermission.PERMANENTLY_DENIED, api.mediaPermission())
+        rationale(true)
         assertEquals(MediaPermission.DENIED, api.mediaPermission())
     }
 
