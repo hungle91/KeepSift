@@ -207,6 +207,17 @@ class AppLocalizationsMs extends AppLocalizations {
   String get scanCancelButton => 'Batal';
 
   @override
+  String get scanNotificationTitle => 'Mengimbas foto';
+
+  @override
+  String scanNotificationProgress(String stage, String done, String total) {
+    return '$stage · $done / $total';
+  }
+
+  @override
+  String get scanNotificationChannel => 'Kemajuan imbasan';
+
+  @override
   String get scanErrorTitle => 'Imbasan dihentikan';
 
   @override

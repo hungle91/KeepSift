@@ -6,7 +6,11 @@ import com.xocami.keepsift.core.stats.StorageStatsProvider
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-class CoreHostApiImpl(context: Context, private val scanner: Scanner) : CoreHostApi {
+class CoreHostApiImpl(
+    context: Context,
+    private val scanner: Scanner,
+    private val takeOpenRequest: () -> Boolean,
+) : CoreHostApi {
     private val stats = StorageStatsProvider(context)
 
     // Pigeon calls on the main thread; the provider blocks.
@@ -18,6 +22,8 @@ class CoreHostApiImpl(context: Context, private val scanner: Scanner) : CoreHost
     }
 
     override fun cancelScan() = scanner.cancel()
+
+    override fun takeOpenScanRequest() = takeOpenRequest() && scanner.isRunning
 
     override suspend fun lastResult(): ScanResult? = withContext(Dispatchers.IO) { scanner.lastResult() }
 

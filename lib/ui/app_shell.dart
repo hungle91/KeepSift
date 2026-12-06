@@ -1,7 +1,12 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 import '../l10n/app_localizations.dart';
+import '../logic/scan_view_model.dart';
 import 'home_screen.dart';
+import 'scan_screen.dart';
 import 'settings_screen.dart';
 import 'trash_screen.dart';
 
@@ -20,10 +25,43 @@ class AppShell extends StatefulWidget {
   State<AppShell> createState() => _AppShellState();
 }
 
-class _AppShellState extends State<AppShell> {
+class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
   var _tab = 0;
   // Keeps tab state when the window crosses the rail breakpoint.
   final _tabsKey = GlobalKey();
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _openScanIfAsked());
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _openScanIfAsked();
+  }
+
+  /// A tap on the scan notification (N01) opens S03, unless it is on top already.
+  Future<void> _openScanIfAsked() async {
+    if (!await context.read<ScanViewModel>().takeOpenRequest() || !mounted) {
+      return;
+    }
+    final navigator = Navigator.of(context);
+    var scanOnTop = false;
+    // Reads the top route; returning true pops nothing.
+    navigator.popUntil((route) {
+      scanOnTop = ScanScreen.isPage(route);
+      return true;
+    });
+    if (!scanOnTop) unawaited(navigator.push(ScanScreen.page()));
+  }
 
   void _select(int tab) => setState(() => _tab = tab);
 

@@ -33,6 +33,9 @@ class FakeScanRepository implements ScanRepository {
   var starts = 0;
   var cancels = 0;
 
+  /// What the next [takeOpenRequest] returns; it then reads false.
+  var openRequest = false;
+
   void emit(ScanEvent event) => _events.add(event);
 
   @override
@@ -46,6 +49,13 @@ class FakeScanRepository implements ScanRepository {
 
   @override
   Future<void> cancel() async => cancels++;
+
+  @override
+  Future<bool> takeOpenRequest() async {
+    final request = openRequest;
+    openRequest = false;
+    return request;
+  }
 
   @override
   Future<ScanResult?> lastResult() async {

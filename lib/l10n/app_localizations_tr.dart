@@ -227,6 +227,17 @@ class AppLocalizationsTr extends AppLocalizations {
   String get scanCancelButton => 'İptal';
 
   @override
+  String get scanNotificationTitle => 'Fotoğraflar taranıyor';
+
+  @override
+  String scanNotificationProgress(String stage, String done, String total) {
+    return '$stage · $done / $total';
+  }
+
+  @override
+  String get scanNotificationChannel => 'Tarama ilerlemesi';
+
+  @override
   String get scanErrorTitle => 'Tarama durdu';
 
   @override

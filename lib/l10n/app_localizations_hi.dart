@@ -228,6 +228,17 @@ class AppLocalizationsHi extends AppLocalizations {
   String get scanCancelButton => 'रद्द करें';
 
   @override
+  String get scanNotificationTitle => 'फ़ोटो स्कैन हो रही हैं';
+
+  @override
+  String scanNotificationProgress(String stage, String done, String total) {
+    return '$stage · $done / $total';
+  }
+
+  @override
+  String get scanNotificationChannel => 'स्कैन की प्रगति';
+
+  @override
   String get scanErrorTitle => 'स्कैन रुक गया';
 
   @override

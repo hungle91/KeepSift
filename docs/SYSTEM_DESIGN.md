@@ -230,6 +230,7 @@ Quy tắc ads: không hiển thị khi đang quét/xoá, không ở màn xin quy
 | `READ_EXTERNAL_STORAGE` (`maxSdkVersion=32`) | quét media trên Android 11–12 | Các bản này không có `READ_MEDIA_*` |
 | `ACCESS_MEDIA_LOCATION` | – | **Không xin** (không cần vị trí EXIF cho quét) |
 | `POST_NOTIFICATIONS` | thông báo quy tắc tự dọn, nhắc hằng tháng, tiến trình quét | Xin khi bật quy tắc hoặc nhắc hằng tháng; khi quét chỉ xin nếu người dùng bấm nút ở màn quét, không chặn quét `[DECISION]`. Chưa cấp thì quét vẫn chạy, thông báo tiến trình không hiện trong khay `[HYP]` |
+| `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_DATA_SYNC` | giữ quét chạy khi app ra nền (§10) | Loại `dataSync` ("local file processing"); `shortService` chỉ khoảng 3 phút, `mediaProcessing` chỉ có từ API 35. Phải khai loại service trên Play Console |
 | `MANAGE_MEDIA` | quy tắc tự dọn không hộp thoại | Tuỳ chọn, người dùng tự cấp; `[HYP]` kiểm chứng |
 | `INTERNET`, `ACCESS_NETWORK_STATE`, `AD_ID` | ads/billing/analytics | Khai báo trong Data safety |
 
@@ -242,7 +243,7 @@ Mục tiêu (cần đo, đều là `[HYP]`): quét ban đầu 20.000 ảnh ≤ v
 
 Đo `loadThumbnail` 256 px, 1.000 ảnh JPEG 12 MP tổng hợp không có thumbnail EXIF, **chỉ trên emulator** (API 37, 4 lõi; máy tầm trung chưa đo, mục tiêu vẫn là `[HYP]`): lần đầu 62 ms/ảnh với 1 luồng và 27 ms/ảnh với 3 luồng; khi thumbnail đã có sẵn là 12 và 6 ms/ảnh; RAM app 33–47 MB, không tăng theo số ảnh. Nếu ngoại suy tuyến tính, 20.000 ảnh lần đầu mất khoảng 9 phút (3 luồng; 1 luồng khoảng 21 phút) chỉ riêng thumbnail trên emulator này. Bộ nhớ tiến trình MediaProvider chưa đo đỉnh. Chi tiết: [THUMBNAIL_BENCHMARK.md](THUMBNAIL_BENCHMARK.md).
 
-- Quét chạy trong foreground service ngắn khi app ra nền để không bị hệ thống dừng; hủy được; lưu điểm tiếp tục theo lô.
+- Quét chạy trong foreground service `dataSync` (`ScanService`) từ lúc bắt đầu tới khi kết thúc, kể cả khi app đang mở, vì từ Android 12 app ở nền không bật được foreground service. `Scanner` bật và tắt nó qua `ScanForeground`; N01 hiện giai đoạn, số đã xử lý và nút Huỷ, cập nhật tối đa 1 lần/giây. Không bật được service thì quét vẫn chạy. Android 15 hết thời lượng `dataSync` trong ngày thì huỷ quét (`onTimeout`). Lưu điểm tiếp tục theo lô: chưa làm.
 - `hash_version` để đổi thuật toán mà không sai dữ liệu cũ.
 - Xử lý lỗi: file bị xoá giữa lúc quét, thumbnail lỗi, lỗi ở một mục → bỏ qua mục và báo tổng số bỏ qua; không bao giờ coi lỗi là "trùng". `skippedCount` = số dòng ảnh bỏ qua khi lập chỉ mục (dòng video không tính, như `scannedCount` chỉ đếm ảnh) + số mục khác nhau bị bỏ qua ở tầng 1 hoặc tầng 2; mục bị bỏ qua ở tầng 1 không được đưa vào tầng 2. Mất quyền hoặc lỗi cả truy vấn thì dừng lần quét, không xoá chỉ mục (§5.1).
 - Không bao giờ xoá khi chưa có xác nhận hệ thống hoặc quyền `MANAGE_MEDIA` đã cấp.
@@ -295,7 +296,7 @@ Chỉ sự kiện cần ra quyết định: `scan_started/completed(mode, count,
 | Google Play từ chối/siết quyền ảnh-video | Không phát hành được | Chuẩn bị giải trình, chế độ giới hạn, thử photo picker làm phương án dự phòng |
 | `MANAGE_MEDIA` và liệt kê thùng rác không như dự kiến | Quy tắc tự dọn kém tiện | Kiểm chứng ở giai đoạn 0; luôn có phương án xác nhận qua thông báo |
 | Nhầm ảnh khác nhau là trùng | Xoá nhầm | Ngưỡng ưu tiên precision, thùng rác, so sánh cạnh nhau, không tự chọn nhóm "tương tự" khi độ tin cậy thấp |
-| Quét chậm/ngốn pin | Gỡ app | Quét tăng dần, thumbnail, foreground service ngắn, benchmark |
+| Quét chậm/ngốn pin | Gỡ app | Quét tăng dần, thumbnail, foreground service khi quét, benchmark |
 | Cạnh tranh miễn phí (Google Photos, Files by Google) | Khó thu hút | Khác biệt ở minh bạch + What-if + lý do + mua đứt; kiểm chứng bằng bản beta |
 | Số liệu thị trường/doanh thu chưa xác minh | Quyết định sai | Chỉ dùng sau khi có dữ liệu thật; bản nháp ý tưởng đã đánh dấu chưa kiểm chứng |
 | Tên KeepSift chưa tra đủ cơ sở dữ liệu nhãn hiệu (§15.1) | Phải đổi tên | Tra WIPO, USPTO, EUIPO, Cục SHTT trước khi phát hành |
@@ -366,7 +367,7 @@ Riêng `zh-HK` và `zh-MO`, Flutter mặc định chọn giản thể, lệch v�
 
 - **Flutter**: `l10n.yaml` + `flutter gen_l10n`; `app_en.arb` là nguồn, mỗi khoá có `@mô tả` (ngữ cảnh, nơi hiển thị, giới hạn độ dài) và khai báo kiểu cho placeholder. Không hardcode chuỗi trong widget.
 - **Chuỗi sinh từ logic**: lõi native chỉ trả **mã lý do + tham số** (ví dụ `sharpest` với `{count, size, seconds}`), Flutter ghép chuỗi qua ARB. Nhờ vậy lý do đề xuất xoá (§5.3) dịch được mà native không chứa văn bản.
-- **Native (Kotlin)**: chỉ phần chạy không có Flutter engine, như thông báo của `RuleWorker` (khoảng 5–8 chuỗi) và chuỗi hộp thoại hệ thống do app tự đặt. Lưu trong `res/values*/strings.xml`, **sinh tự động từ một tập con ARB** bằng script để không có hai nguồn sự thật. Đánh dấu khoá bằng `"x-native": true` trong `@khoá` của `app_en.arb`, rồi chạy `dart run tool/gen_native_strings.dart`. Kotlin truyền tham số theo thứ tự `placeholders` khai báo ở `en`; kiểu `int` thành `%d`, còn lại `%s` (giá trị đã định dạng sẵn). Chỉ hỗ trợ một `plural` mỗi chuỗi, không hỗ trợ `select`, `date`, `time`, và dùng `one`/`two` thay cho `=1`/`=2`.
+- **Native (Kotlin)**: chỉ phần chạy không có Flutter engine, như thông báo quét N01, thông báo của `RuleWorker` (khoảng 5–8 chuỗi) và chuỗi hộp thoại hệ thống do app tự đặt. Lưu trong `res/values*/strings.xml`, **sinh tự động từ một tập con ARB** bằng script để không có hai nguồn sự thật. Đánh dấu khoá bằng `"x-native": true` trong `@khoá` của `app_en.arb`, rồi chạy `dart run tool/gen_native_strings.dart`. Kotlin truyền tham số theo thứ tự `placeholders` khai báo ở `en`; kiểu `int` thành `%d`, còn lại `%s` (giá trị đã định dạng sẵn). Chỉ hỗ trợ một `plural` mỗi chuỗi, không hỗ trợ `select`, `date`, `time`, và dùng `one`/`two` thay cho `=1`/`=2`.
 - Chuỗi số nhiều bằng cú pháp ICU `plural` trong ARB; mỗi ngôn ngữ phải có đủ dạng số nhiều bắt buộc theo cột cuối bảng §16.1 (CI kiểm tra).
 - Không ghép câu bằng cách nối chuỗi; truyền cả câu có placeholder để dịch đúng thứ tự từ.
 

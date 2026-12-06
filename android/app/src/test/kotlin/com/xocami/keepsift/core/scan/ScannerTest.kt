@@ -13,6 +13,8 @@ import com.xocami.keepsift.core.ScanResult
 import com.xocami.keepsift.core.ScanStage
 import io.flutter.plugin.common.EventChannel
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -33,9 +35,25 @@ class ScannerTest {
     /** The scan body: gets the cancel signal and a progress callback taking the time of each report. */
     private var body: (CancellationSignal, (ScanStage, Int, Int, Long) -> Unit) -> ScanResult = { _, _ -> result }
 
+    /** What the scanner asked of the foreground service, in order. */
+    private val foreground = mutableListOf<Any>()
+
     private val scanner = Scanner(
         scan = { cancel, onProgress -> body(cancel) { stage, done, total, at -> clock = at; onProgress(stage, done, total) } },
         stored = { null },
+        foreground = object : ScanForeground {
+            override fun start() {
+                foreground += "start"
+            }
+
+            override fun update(progress: ScanProgress) {
+                foreground += progress
+            }
+
+            override fun stop() {
+                foreground += "stop"
+            }
+        },
         worker = Executor { tasks += it },
         now = { clock },
     )
@@ -151,5 +169,53 @@ class ScannerTest {
         val afterEnd = mutableListOf<ScanEvent>()
         scanner.onListen(null, PigeonEventSink(Sink(afterEnd)))
         assertEquals(emptyList<ScanEvent>(), afterEnd)
+    }
+
+    @Test
+    fun `the foreground starts with the scan, follows the progress sent, and stops once at each end`() {
+        body = { _, report ->
+            report(ScanStage.INDEXING, 0, 2, 0)
+            report(ScanStage.INDEXING, 1, 2, 50)
+            report(ScanStage.INDEXING, 2, 2, 60)
+            result
+        }
+        scanner.start()
+        assertTrue(scanner.isRunning)
+        assertEquals(listOf<Any>("start"), foreground)
+        finishScan()
+
+        body = { cancel, _ ->
+            cancel.throwIfCanceled()
+            result
+        }
+        scanner.start()
+        scanner.cancel()
+        finishScan()
+
+        body = { _, _ -> throw IllegalStateException("query returned null") }
+        scanner.start()
+        finishScan()
+
+        val expected = listOf<Any>(
+            "start", progress(ScanStage.INDEXING, 0, 2), progress(ScanStage.INDEXING, 2, 2), "stop",
+            "start", "stop",
+            "start", "stop",
+        )
+        assertEquals(expected, foreground)
+        assertFalse(scanner.isRunning)
+    }
+
+    @Test
+    fun `progress shows the latest report of a running scan, and null once it has ended`() {
+        body = { _, report ->
+            report(ScanStage.BURST, 1, 2, 0)
+            shadowOf(Looper.getMainLooper()).idle()
+            assertEquals(progress(ScanStage.BURST, 1, 2), scanner.progress)
+            result
+        }
+        scanner.start()
+        finishScan()
+
+        assertNull(scanner.progress)
     }
 }

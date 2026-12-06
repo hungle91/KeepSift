@@ -12,6 +12,15 @@ import 'theme.dart';
 class ScanScreen extends StatefulWidget {
   const ScanScreen({super.key});
 
+  static const _route = 'scan';
+
+  static Route<void> page() => MaterialPageRoute(
+    settings: const RouteSettings(name: _route),
+    builder: (_) => const ScanScreen(),
+  );
+
+  static bool isPage(Route<dynamic> route) => route.settings.name == _route;
+
   @override
   State<ScanScreen> createState() => _ScanScreenState();
 }

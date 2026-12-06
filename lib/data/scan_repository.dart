@@ -20,5 +20,7 @@ class ScanRepository {
 
   Future<void> cancel() => _api.cancelScan();
 
+  Future<bool> takeOpenRequest() => _api.takeOpenScanRequest();
+
   Future<ScanResult?> lastResult() => _api.lastResult();
 }

@@ -62,6 +62,19 @@ class ScanViewModel extends ChangeNotifier {
 
   Future<void> cancel() => _repository.cancel();
 
+  /// Whether the user tapped the scan notification (N01) to open S03. The scan
+  /// is then running, and its end event is still to come.
+  Future<bool> takeOpenRequest() async {
+    try {
+      if (!await _repository.takeOpenRequest()) return false;
+    } catch (_) {
+      return false;
+    }
+    running = true;
+    _notify();
+    return true;
+  }
+
   void _onEvent(ScanEvent event) {
     switch (event) {
       case ScanProgress():

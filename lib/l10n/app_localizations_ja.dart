@@ -201,6 +201,17 @@ class AppLocalizationsJa extends AppLocalizations {
   String get scanCancelButton => 'キャンセル';
 
   @override
+  String get scanNotificationTitle => '写真をスキャン中';
+
+  @override
+  String scanNotificationProgress(String stage, String done, String total) {
+    return '$stage · $done / $total';
+  }
+
+  @override
+  String get scanNotificationChannel => 'スキャンの進捗';
+
+  @override
   String get scanErrorTitle => 'スキャンを停止しました';
 
   @override

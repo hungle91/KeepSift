@@ -37,6 +37,11 @@ android {
         }
     }
 
+    // Robolectric reads the generated strings and drawables.
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+    }
+
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.

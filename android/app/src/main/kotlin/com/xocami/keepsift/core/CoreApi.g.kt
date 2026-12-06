@@ -685,6 +685,11 @@ interface CoreHostApi {
   /** Returns at once; the scan ends with [ScanCancelled]. */
   fun cancelScan()
   /**
+   * True once after a tap on the scan notification (N01), and only while the
+   * scan still runs, so its end event is still to come.
+   */
+  fun takeOpenScanRequest(): Boolean
+  /**
    * The last finished scan, or null if none has finished. Groups with a
    * member gone from the index are left out.
    */
@@ -745,6 +750,21 @@ interface CoreHostApi {
             val wrapped: List<Any?> = try {
               api.cancelScan()
               listOf(null)
+            } catch (exception: Throwable) {
+              CoreApiPigeonUtils.wrapError(exception)
+            }
+            reply.reply(wrapped)
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.keepsift.CoreHostApi.takeOpenScanRequest$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { _, reply ->
+            val wrapped: List<Any?> = try {
+              listOf(api.takeOpenScanRequest())
             } catch (exception: Throwable) {
               CoreApiPigeonUtils.wrapError(exception)
             }

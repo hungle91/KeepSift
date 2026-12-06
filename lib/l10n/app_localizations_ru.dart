@@ -242,6 +242,17 @@ class AppLocalizationsRu extends AppLocalizations {
   String get scanCancelButton => 'Отмена';
 
   @override
+  String get scanNotificationTitle => 'Сканирование фото';
+
+  @override
+  String scanNotificationProgress(String stage, String done, String total) {
+    return '$stage · $done / $total';
+  }
+
+  @override
+  String get scanNotificationChannel => 'Ход сканирования';
+
+  @override
   String get scanErrorTitle => 'Сканирование остановлено';
 
   @override

@@ -23,6 +23,13 @@ import java.util.concurrent.Executors
 
 private const val PROGRESS_INTERVAL_MS = 100L
 
+/** Keeps the process alive while a scan runs and shows it in N01 (§10). Called on the main thread. */
+interface ScanForeground {
+    fun start()
+    fun update(progress: ScanProgress)
+    fun stop()
+}
+
 /**
  * Runs one scan at a time for the whole process and streams it to Flutter (§4). Every scan ends with
  * exactly one [ScanResult], [ScanCancelled] or [ScanFailed]. Call everything on the main thread.
@@ -30,6 +37,7 @@ private const val PROGRESS_INTERVAL_MS = 100L
 class Scanner(
     private val scan: (cancel: CancellationSignal, onProgress: (stage: ScanStage, done: Int, total: Int) -> Unit) -> ScanResult,
     private val stored: () -> ScanResult?,
+    private val foreground: ScanForeground,
     private val worker: Executor = Executors.newSingleThreadExecutor(),
     private val now: () -> Long = SystemClock::elapsedRealtime,
 ) : ScanEventsStreamHandler() {
@@ -38,10 +46,16 @@ class Scanner(
     private var latest: ScanProgress? = null
     private var sink: PigeonEventSink<ScanEvent>? = null
 
+    val isRunning get() = running != null
+
+    /** The latest progress of the running scan; null before the first report and after the end. */
+    val progress get() = latest
+
     /** Throws `busy` while the previous scan, cancelled or not, has not ended. */
     fun start() {
         if (running != null) throw FlutterError("busy", "The previous scan has not ended", null)
         val cancel = CancellationSignal().also { running = it }
+        foreground.start()
         worker.execute {
             var sentStage: ScanStage? = null
             var sentAt = 0L
@@ -67,6 +81,7 @@ class Scanner(
             main.post {
                 running = null
                 latest = null
+                foreground.stop()
                 sink?.success(end)
             }
         }
@@ -90,21 +105,23 @@ class Scanner(
 
     private fun send(progress: ScanProgress) {
         latest = progress
+        foreground.update(progress)
         sink?.success(progress)
     }
 
     companion object {
         private const val TAG = "Scanner"
 
+        /** Set directly only by tests. */
         @Volatile
-        private var instance: Scanner? = null
+        internal var instance: Scanner? = null
 
         /** One per process, so a scan outlives the activity that started it. */
         fun get(context: Context): Scanner = instance ?: synchronized(this) {
             instance ?: run {
                 val app = context.applicationContext
                 val db = KeepSiftDatabase.open(app)
-                Scanner(StandardScan(app, db)::run, { storedResult(db) })
+                Scanner(StandardScan(app, db)::run, { storedResult(db) }, ScanNotification(app))
             }.also { instance = it }
         }
     }

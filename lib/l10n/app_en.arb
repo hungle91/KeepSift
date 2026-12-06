@@ -253,19 +253,23 @@
   },
   "scanStageIndexing": "Indexing your library",
   "@scanStageIndexing": {
-    "description": "Scan stage 1 in the stage list: reading the media library. Max 40 characters."
+    "description": "Scan stage 1 in the stage list on the scanning screen and in the scan notification: reading the media library. Max 40 characters.",
+    "x-native": true
   },
   "scanStageQuickHash": "Comparing content",
   "@scanStageQuickHash": {
-    "description": "Scan stage 2 in the stage list: a quick comparison of file content. Max 40 characters."
+    "description": "Scan stage 2 in the stage list on the scanning screen and in the scan notification: a quick comparison of file content. Max 40 characters.",
+    "x-native": true
   },
   "scanStageFullHash": "Confirming identical photos",
   "@scanStageFullHash": {
-    "description": "Scan stage 3 in the stage list: confirming exact duplicates. Max 40 characters."
+    "description": "Scan stage 3 in the stage list on the scanning screen and in the scan notification: confirming exact duplicates. Max 40 characters.",
+    "x-native": true
   },
   "scanStageBurst": "Finding burst shots",
   "@scanStageBurst": {
-    "description": "Scan stage 4 in the stage list: finding photos taken in quick succession. Max 40 characters."
+    "description": "Scan stage 4 in the stage list on the scanning screen and in the scan notification: finding photos taken in quick succession. Max 40 characters.",
+    "x-native": true
   },
   "scanBackgroundNotify": "You can leave this screen. The scan keeps running and shows in a notification.",
   "@scanBackgroundNotify": {
@@ -281,7 +285,34 @@
   },
   "scanCancelButton": "Cancel",
   "@scanCancelButton": {
-    "description": "Button at the bottom of the scanning screen that stops the scan. Max 20 characters."
+    "description": "Button that stops the scan, at the bottom of the scanning screen and on the scan notification. Max 20 characters.",
+    "x-native": true
+  },
+  "scanNotificationTitle": "Scanning photos",
+  "@scanNotificationTitle": {
+    "description": "Title of the notification shown while a scan runs (N01). Max 40 characters.",
+    "x-native": true
+  },
+  "scanNotificationProgress": "{stage} · {done} / {total}",
+  "@scanNotificationProgress": {
+    "description": "Text of the scan notification: the current stage name, then items processed out of the total, e.g. \"Comparing content · 1,240 / 3,860\". Numbers are formatted by locale. Max 60 characters.",
+    "x-native": true,
+    "placeholders": {
+      "stage": {
+        "type": "String"
+      },
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "scanNotificationChannel": "Scan progress",
+  "@scanNotificationChannel": {
+    "description": "Name of the notification channel for scan progress, shown in the system notification settings. Max 40 characters.",
+    "x-native": true
   },
   "scanErrorTitle": "Scan stopped",
   "@scanErrorTitle": {

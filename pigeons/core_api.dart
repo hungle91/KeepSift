@@ -101,6 +101,10 @@ abstract class CoreHostApi {
   /// Returns at once; the scan ends with [ScanCancelled].
   void cancelScan();
 
+  /// True once after a tap on the scan notification (N01), and only while the
+  /// scan still runs, so its end event is still to come.
+  bool takeOpenScanRequest();
+
   /// The last finished scan, or null if none has finished. Groups with a
   /// member gone from the index are left out.
   @async

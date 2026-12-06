@@ -240,7 +240,7 @@ Tính năng: F21, F63, F81. Mockup: [n01-notifications.html](prototype/n01-notif
 
 | Mã | Khi nào | Nút | Chạm thông báo |
 |---|---|---|---|
-| N01 | Đang quét khi app ở nền, đã có quyền thông báo | Huỷ | S03 |
+| N01 | Suốt lúc quét, kể cả khi app đang mở (foreground service, SD §10), đã có quyền thông báo | Huỷ | S03 (không mở chồng nếu S03 đang ở trên cùng) |
 | N02 đã dọn | Quy tắc chạy, có `MANAGE_MEDIA` | Hoàn tác | S10 |
 | N02 chờ xác nhận | Quy tắc chạy, không có quyền | Xem lại | Danh sách xem lại (S14) |
 | N03 (GĐ 2) | Nhắc hằng tháng | Mở | S02 |

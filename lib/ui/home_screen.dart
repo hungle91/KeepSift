@@ -122,11 +122,7 @@ class _HomeBodyState extends State<_HomeBody> with WidgetsBindingObserver {
                 child: FilledButton(
                   onPressed: () {
                     unawaited(context.read<ScanViewModel>().start());
-                    Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => const ScanScreen(),
-                      ),
-                    );
+                    Navigator.of(context).push(ScanScreen.page());
                   },
                   style: FilledButton.styleFrom(
                     minimumSize: const Size.fromHeight(56),

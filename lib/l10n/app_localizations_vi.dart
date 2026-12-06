@@ -205,6 +205,17 @@ class AppLocalizationsVi extends AppLocalizations {
   String get scanCancelButton => 'Huỷ';
 
   @override
+  String get scanNotificationTitle => 'Đang quét ảnh';
+
+  @override
+  String scanNotificationProgress(String stage, String done, String total) {
+    return '$stage · $done / $total';
+  }
+
+  @override
+  String get scanNotificationChannel => 'Tiến trình quét';
+
+  @override
   String get scanErrorTitle => 'Quét bị dừng';
 
   @override

@@ -1,9 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:keepsift/l10n/app_localizations.dart';
+import 'package:keepsift/logic/scan_view_model.dart';
 import 'package:keepsift/main.dart';
 import 'package:keepsift/ui/app_shell.dart';
 import 'package:keepsift/ui/home_screen.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+
+import 'support/fake_scan.dart';
 
 Finder inBar(String label) =>
     find.descendant(of: find.byType(NavigationBar), matching: find.text(label));
@@ -100,20 +104,23 @@ void main() {
     final scroll = ScrollController();
     addTearDown(scroll.dispose);
     await tester.pumpWidget(
-      MaterialApp(
-        localizationsDelegates: const [
-          AppLocalizations.delegate,
-          ...GlobalMaterialLocalizations.delegates,
-        ],
-        home: AppShell(
-          screens: [
-            ListView(
-              controller: scroll,
-              children: const [SizedBox(height: 3000)],
-            ),
-            const Scaffold(),
-            const Scaffold(),
+      ChangeNotifierProvider(
+        create: (_) => ScanViewModel(FakeScanRepository()),
+        child: MaterialApp(
+          localizationsDelegates: const [
+            AppLocalizations.delegate,
+            ...GlobalMaterialLocalizations.delegates,
           ],
+          home: AppShell(
+            screens: [
+              ListView(
+                controller: scroll,
+                children: const [SizedBox(height: 3000)],
+              ),
+              const Scaffold(),
+              const Scaffold(),
+            ],
+          ),
         ),
       ),
     );

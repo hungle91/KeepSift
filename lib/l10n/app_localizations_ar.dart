@@ -254,6 +254,17 @@ class AppLocalizationsAr extends AppLocalizations {
   String get scanCancelButton => 'إلغاء';
 
   @override
+  String get scanNotificationTitle => 'جارٍ فحص الصور';
+
+  @override
+  String scanNotificationProgress(String stage, String done, String total) {
+    return '$stage · $done / $total';
+  }
+
+  @override
+  String get scanNotificationChannel => 'تقدّم الفحص';
+
+  @override
   String get scanErrorTitle => 'توقف الفحص';
 
   @override

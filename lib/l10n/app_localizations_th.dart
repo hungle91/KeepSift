@@ -204,6 +204,17 @@ class AppLocalizationsTh extends AppLocalizations {
   String get scanCancelButton => 'ยกเลิก';
 
   @override
+  String get scanNotificationTitle => 'กำลังสแกนรูปภาพ';
+
+  @override
+  String scanNotificationProgress(String stage, String done, String total) {
+    return '$stage · $done / $total';
+  }
+
+  @override
+  String get scanNotificationChannel => 'ความคืบหน้าการสแกน';
+
+  @override
   String get scanErrorTitle => 'การสแกนหยุดลง';
 
   @override

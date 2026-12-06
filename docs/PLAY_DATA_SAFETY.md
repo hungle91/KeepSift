@@ -12,11 +12,12 @@ Soạn ngày 2026-12-05 cho issue #14. Nguồn: SYSTEM_DESIGN.md §7.1, §9, §1
 | `READ_MEDIA_VISUAL_USER_SELECTED` (API 34+) | chế độ giới hạn | Có |
 | `READ_MEDIA_AUDIO` | danh mục âm thanh, chỉ xin khi mở | Có |
 | `READ_EXTERNAL_STORAGE` (`maxSdkVersion=32`) | như trên, cho Android 11–12 | Có |
-| `POST_NOTIFICATIONS` | quy tắc tự dọn, nhắc hằng tháng, tiến trình quét | Chưa |
+| `POST_NOTIFICATIONS` | quy tắc tự dọn, nhắc hằng tháng, tiến trình quét | Có |
+| `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_DATA_SYNC` | quét tiếp khi app ra nền (SD §10), xem mục 5 | Có |
 | `MANAGE_MEDIA` | quy tắc tự dọn không hộp thoại, tuỳ chọn `[HYP]` | Chưa |
 | `INTERNET`, `ACCESS_NETWORK_STATE`, `AD_ID` | ads, billing, analytics | Chưa (chỉ `INTERNET` ở debug/profile) |
 
-Thư viện Play Billing dự kiến tự thêm `com.android.vending.BILLING` `[HYP]`. Foreground service khi quét ở nền (SD §10) có thể cần `FOREGROUND_SERVICE*` và khai báo riêng trên Play; WorkManager cũng gộp thêm quyền của nó. Cả hai chưa xác minh `[HYP]`.
+Thư viện Play Billing dự kiến tự thêm `com.android.vending.BILLING` `[HYP]`. WorkManager cũng gộp thêm quyền của nó, chưa xác minh `[HYP]`.
 
 Không xin: `ACCESS_MEDIA_LOCATION`, `MANAGE_EXTERNAL_STORAGE`, `QUERY_ALL_PACKAGES`, `PACKAGE_USAGE_STATS`, Accessibility, Notification Listener, vị trí, danh bạ, tài khoản.
 
@@ -97,10 +98,20 @@ Việc phải làm khi tích hợp SDK:
 - Có chính sách quyền riêng tư công khai (bản tiếng Anh bắt buộc, SD §16.6), mở được từ S01 và S17, khớp với form.
 - Form phải nộp cho cả closed, open và production; chỉ internal testing được miễn.
 
+## 5. Khai báo foreground service
+
+App target Android 14+ nên Play Console bắt khai từng loại foreground service (App content > Foreground service permissions).
+
+- **Loại:** `dataSync`, một service duy nhất `ScanService`.
+- **Trường hợp dùng (bản tiếng Anh để nộp):** "Local file processing. While the user's own photo scan runs, KeepSift hashes and compares photos on the device to find duplicates. The scan starts only when the user taps Scan, shows its progress in an ongoing notification with a Cancel button, and stops when the scan ends. Nothing is uploaded."
+- **Video:** bấm Quét trên S02, ra màn hình chính, kéo khay thông báo thấy N01 có tiến trình, bấm Huỷ trên N01, mở lại app thấy quét đã dừng.
+- Service chỉ chạy khi người dùng bấm Quét; không có quét ngầm định kỳ bằng service này (quy tắc tự dọn dùng WorkManager).
+
 ## Nguồn
 
 - [Chính sách quyền hạn chế, gồm Photo and Video permissions](https://support.google.com/googleplay/android-developer/answer/14115180)
 - [Data safety](https://support.google.com/googleplay/android-developer/answer/10787469)
+- [Foreground service types: dataSync](https://developer.android.com/develop/background-work/services/fgs/service-types#data-sync)
 - [AdMob: Play data disclosure](https://developers.google.com/admob/android/privacy/play-data-disclosure)
 - [UMP: Play data disclosure](https://developers.google.com/admob/ump/android/play-data-disclosure)
 - [Firebase: Play data disclosure](https://firebase.google.com/docs/android/play-data-disclosure)

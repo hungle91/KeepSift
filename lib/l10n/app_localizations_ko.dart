@@ -201,6 +201,17 @@ class AppLocalizationsKo extends AppLocalizations {
   String get scanCancelButton => '취소';
 
   @override
+  String get scanNotificationTitle => '사진 검사 중';
+
+  @override
+  String scanNotificationProgress(String stage, String done, String total) {
+    return '$stage · $done / $total';
+  }
+
+  @override
+  String get scanNotificationChannel => '검사 진행률';
+
+  @override
   String get scanErrorTitle => '검사가 중단되었습니다';
 
   @override

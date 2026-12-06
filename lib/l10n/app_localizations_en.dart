@@ -228,6 +228,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scanCancelButton => 'Cancel';
 
   @override
+  String get scanNotificationTitle => 'Scanning photos';
+
+  @override
+  String scanNotificationProgress(String stage, String done, String total) {
+    return '$stage · $done / $total';
+  }
+
+  @override
+  String get scanNotificationChannel => 'Scan progress';
+
+  @override
   String get scanErrorTitle => 'Scan stopped';
 
   @override
@@ -480,6 +491,17 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
   @override
   String get scanCancelButton => '[Çåñçéļ~]';
+
+  @override
+  String get scanNotificationTitle => '[Šçåññîñĝ þĥöţöš~~~~]';
+
+  @override
+  String scanNotificationProgress(String stage, String done, String total) {
+    return '[$stage · $done / $total~]';
+  }
+
+  @override
+  String get scanNotificationChannel => '[Šçåñ þŕöĝŕéšš~~~]';
 
   @override
   String get scanErrorTitle => '[Šçåñ šţöþþéð~~~]';

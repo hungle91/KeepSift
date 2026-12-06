@@ -94,8 +94,8 @@ Chế độ giới hạn: S02 và S04 có dải thông báo kèm nút "Cho phép
 flowchart TD
   A[S02: bấm Quét] --> B["S03: tiến trình thật theo giai đoạn"]
   B -->|Huỷ| A
-  B -->|Rời màn hoặc ra nền| N["Quét tiếp (N01 nếu đã có quyền thông báo), S02 hiện thẻ tiến trình"]
-  N --> B
+  B -->|Rời màn hoặc ra nền| N["Quét tiếp (N01 hiện suốt lúc quét nếu đã có quyền thông báo), S02 hiện thẻ tiến trình"]
+  N -->|Chạm N01 hoặc mở lại S03| B
   B -->|Không tìm thấy nhóm nào| Z[S04 trạng thái rỗng]
   B -->|Xong| C["S04: nhóm sắp theo dung lượng<br/>chỉ chọn sẵn nhóm trùng 100%"]
   C --> D[S05: ảnh nên giữ và lý do] --> E[S06: so sánh]

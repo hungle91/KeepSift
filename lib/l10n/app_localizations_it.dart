@@ -235,6 +235,17 @@ class AppLocalizationsIt extends AppLocalizations {
   String get scanCancelButton => 'Annulla';
 
   @override
+  String get scanNotificationTitle => 'Scansione delle foto';
+
+  @override
+  String scanNotificationProgress(String stage, String done, String total) {
+    return '$stage · $done / $total';
+  }
+
+  @override
+  String get scanNotificationChannel => 'Avanzamento della scansione';
+
+  @override
   String get scanErrorTitle => 'Scansione interrotta';
 
   @override

@@ -201,6 +201,17 @@ class AppLocalizationsZh extends AppLocalizations {
   String get scanCancelButton => '取消';
 
   @override
+  String get scanNotificationTitle => '正在扫描照片';
+
+  @override
+  String scanNotificationProgress(String stage, String done, String total) {
+    return '$stage · $done / $total';
+  }
+
+  @override
+  String get scanNotificationChannel => '扫描进度';
+
+  @override
   String get scanErrorTitle => '扫描已停止';
 
   @override
@@ -423,6 +434,17 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get scanCancelButton => '取消';
+
+  @override
+  String get scanNotificationTitle => '正在掃描相片';
+
+  @override
+  String scanNotificationProgress(String stage, String done, String total) {
+    return '$stage · $done / $total';
+  }
+
+  @override
+  String get scanNotificationChannel => '掃描進度';
 
   @override
   String get scanErrorTitle => '掃描已停止';

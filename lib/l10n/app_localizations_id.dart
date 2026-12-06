@@ -207,6 +207,17 @@ class AppLocalizationsId extends AppLocalizations {
   String get scanCancelButton => 'Batal';
 
   @override
+  String get scanNotificationTitle => 'Memindai foto';
+
+  @override
+  String scanNotificationProgress(String stage, String done, String total) {
+    return '$stage · $done / $total';
+  }
+
+  @override
+  String get scanNotificationChannel => 'Progres pemindaian';
+
+  @override
   String get scanErrorTitle => 'Pemindaian dihentikan';
 
   @override

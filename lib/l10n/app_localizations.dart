@@ -366,25 +366,25 @@ abstract class AppLocalizations {
   /// **'Getting ready'**
   String get scanPreparing;
 
-  /// Scan stage 1 in the stage list: reading the media library. Max 40 characters.
+  /// Scan stage 1 in the stage list on the scanning screen and in the scan notification: reading the media library. Max 40 characters.
   ///
   /// In en, this message translates to:
   /// **'Indexing your library'**
   String get scanStageIndexing;
 
-  /// Scan stage 2 in the stage list: a quick comparison of file content. Max 40 characters.
+  /// Scan stage 2 in the stage list on the scanning screen and in the scan notification: a quick comparison of file content. Max 40 characters.
   ///
   /// In en, this message translates to:
   /// **'Comparing content'**
   String get scanStageQuickHash;
 
-  /// Scan stage 3 in the stage list: confirming exact duplicates. Max 40 characters.
+  /// Scan stage 3 in the stage list on the scanning screen and in the scan notification: confirming exact duplicates. Max 40 characters.
   ///
   /// In en, this message translates to:
   /// **'Confirming identical photos'**
   String get scanStageFullHash;
 
-  /// Scan stage 4 in the stage list: finding photos taken in quick succession. Max 40 characters.
+  /// Scan stage 4 in the stage list on the scanning screen and in the scan notification: finding photos taken in quick succession. Max 40 characters.
   ///
   /// In en, this message translates to:
   /// **'Finding burst shots'**
@@ -408,11 +408,29 @@ abstract class AppLocalizations {
   /// **'Show progress in a notification'**
   String get scanNotifyButton;
 
-  /// Button at the bottom of the scanning screen that stops the scan. Max 20 characters.
+  /// Button that stops the scan, at the bottom of the scanning screen and on the scan notification. Max 20 characters.
   ///
   /// In en, this message translates to:
   /// **'Cancel'**
   String get scanCancelButton;
+
+  /// Title of the notification shown while a scan runs (N01). Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanning photos'**
+  String get scanNotificationTitle;
+
+  /// Text of the scan notification: the current stage name, then items processed out of the total, e.g. "Comparing content · 1,240 / 3,860". Numbers are formatted by locale. Max 60 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{stage} · {done} / {total}'**
+  String scanNotificationProgress(String stage, String done, String total);
+
+  /// Name of the notification channel for scan progress, shown in the system notification settings. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan progress'**
+  String get scanNotificationChannel;
 
   /// Title of the full-screen error when a scan stopped on its own. Max 30 characters.
   ///

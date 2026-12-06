@@ -607,6 +607,26 @@ class CoreHostApi {
     );
   }
 
+  /// True once after a tap on the scan notification (N01), and only while the
+  /// scan still runs, so its end event is still to come.
+  Future<bool> takeOpenScanRequest() async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.keepsift.CoreHostApi.takeOpenScanRequest$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
+    return pigeonVar_replyValue! as bool;
+  }
+
   /// The last finished scan, or null if none has finished. Groups with a
   /// member gone from the index are left out.
   Future<ScanResult?> lastResult() async {

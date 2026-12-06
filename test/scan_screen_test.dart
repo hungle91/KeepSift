@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:keepsift/data/core_api.g.dart';
 import 'package:keepsift/main.dart';
+import 'package:keepsift/ui/scan_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'support/fake_permissions.dart';
@@ -302,5 +303,38 @@ void main() {
     );
     expect(tester.takeException(), isNull);
     expect(find.byType(OutlinedButton), findsOneWidget);
+  });
+
+  testWidgets('tapping N01 opens S03 once, and S03 follows the running scan', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(400, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final scan = FakeScanRepository()..openRequest = true;
+    await tester.pumpWidget(
+      KeepSiftApp(
+        storage: FakeStorage(),
+        scan: scan,
+        permissions: FakePermissions(),
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+
+    final scanScreens = find.byType(ScanScreen, skipOffstage: false);
+    expect(scanScreens, findsOneWidget);
+    expect(scan.openRequest, isFalse);
+
+    scan.openRequest = true;
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(scanScreens, findsOneWidget);
+
+    await emit(tester, scan, sampleResult());
+    expect(scanScreens, findsNothing);
+    expect(scan.starts, 0);
   });
 }
