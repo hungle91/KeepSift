@@ -150,19 +150,19 @@ abstract class AppLocalizations {
   /// **'Scan'**
   String get scanButton;
 
-  /// Label of the Home tab in the bottom navigation bar. Max 14 characters.
+  /// Label of the Home tab in the navigation bar (bottom on phones, side rail on wide screens). Max 14 characters.
   ///
   /// In en, this message translates to:
   /// **'Home'**
   String get navHome;
 
-  /// Label of the Trash tab in the bottom navigation bar, and the title of that screen. System trash, where deleted files are held. Max 14 characters.
+  /// Label of the Trash tab in the navigation bar (bottom on phones, side rail on wide screens), and the title of that screen. System trash, where deleted files are held. Max 14 characters.
   ///
   /// In en, this message translates to:
   /// **'Trash'**
   String get navTrash;
 
-  /// Label of the Settings tab in the bottom navigation bar, and the title of that screen. Max 14 characters.
+  /// Label of the Settings tab in the navigation bar (bottom on phones, side rail on wide screens), and the title of that screen. Max 14 characters.
   ///
   /// In en, this message translates to:
   /// **'Settings'**

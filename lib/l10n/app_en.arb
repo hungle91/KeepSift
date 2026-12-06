@@ -11,15 +11,15 @@
   },
   "navHome": "Home",
   "@navHome": {
-    "description": "Label of the Home tab in the bottom navigation bar. Max 14 characters."
+    "description": "Label of the Home tab in the navigation bar (bottom on phones, side rail on wide screens). Max 14 characters."
   },
   "navTrash": "Trash",
   "@navTrash": {
-    "description": "Label of the Trash tab in the bottom navigation bar, and the title of that screen. System trash, where deleted files are held. Max 14 characters."
+    "description": "Label of the Trash tab in the navigation bar (bottom on phones, side rail on wide screens), and the title of that screen. System trash, where deleted files are held. Max 14 characters."
   },
   "navSettings": "Settings",
   "@navSettings": {
-    "description": "Label of the Settings tab in the bottom navigation bar, and the title of that screen. Max 14 characters."
+    "description": "Label of the Settings tab in the navigation bar (bottom on phones, side rail on wide screens), and the title of that screen. Max 14 characters."
   },
   "reasonGroupExact": "Identical down to the byte.",
   "@reasonGroupExact": {

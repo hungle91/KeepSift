@@ -71,12 +71,18 @@ class _AppShellState extends State<AppShell> {
         ),
       );
     }
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    final theme = Theme.of(context);
     return Scaffold(
       body: Row(
         children: [
           NavigationRail(
             scrollable: true,
             labelType: NavigationRailLabelType.all,
+            // The M3 rail default is onSurface; the bar and mockup use onSurfaceVariant.
+            unselectedLabelTextStyle: theme.textTheme.labelMedium!.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
             selectedIndex: _tab,
             onDestinationSelected: _select,
             destinations: [
@@ -85,10 +91,16 @@ class _AppShellState extends State<AppShell> {
             ],
           ),
           Expanded(
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 640),
-                child: content,
+            // The rail already pads the start inset.
+            child: MediaQuery.removePadding(
+              context: context,
+              removeLeft: !rtl,
+              removeRight: rtl,
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 640),
+                  child: content,
+                ),
               ),
             ),
           ),

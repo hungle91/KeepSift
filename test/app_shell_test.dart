@@ -16,11 +16,13 @@ void useLocale(WidgetTester tester, Locale locale) {
   addTearDown(tester.platformDispatcher.clearLocalesTestValue);
 }
 
-void usePhone(WidgetTester tester) {
-  tester.view.physicalSize = const Size(400, 800);
+void useSize(WidgetTester tester, Size size) {
+  tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
 }
+
+void usePhone(WidgetTester tester) => useSize(tester, const Size(400, 800));
 
 void main() {
   testWidgets('three tabs in order, opening on Home', (tester) async {
@@ -117,12 +119,6 @@ void main() {
     expect(inAppBar('KeepSift'), findsOneWidget);
   });
 
-  void useSize(WidgetTester tester, Size size) {
-    tester.view.physicalSize = size;
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.reset);
-  }
-
   testWidgets('from 600dp a rail replaces the bar, content up to 640dp', (
     tester,
   ) async {
@@ -149,6 +145,44 @@ void main() {
     expect(tester.state(find.byType(Scaffold).last), same(trash));
   });
 
+  testWidgets('rail labels use the bar colors', (tester) async {
+    useLocale(tester, const Locale('en'));
+    useSize(tester, const Size(1000, 600));
+    await tester.pumpWidget(const KeepSiftApp());
+
+    final colors = Theme.of(tester.element(find.text('Home'))).colorScheme;
+    Color? color(String label) => tester
+        .widget<RichText>(
+          find.descendant(
+            of: find.text(label),
+            matching: find.byType(RichText),
+          ),
+        )
+        .text
+        .style
+        ?.color;
+    expect(color('Home'), colors.onSurface);
+    expect(color('Trash'), colors.onSurfaceVariant);
+  });
+
+  for (final (locale, start) in const [
+    (Locale('en'), EdgeInsets.only(left: 48)),
+    (Locale('ar'), EdgeInsets.only(right: 48)),
+  ]) {
+    testWidgets('$locale: only the rail takes the start inset', (tester) async {
+      useLocale(tester, locale);
+      useSize(tester, const Size(1000, 600));
+      tester.view.padding = FakeViewPadding(
+        left: start.left,
+        right: start.right,
+      );
+      await tester.pumpWidget(const KeepSiftApp());
+
+      final content = tester.element(find.byType(IndexedStack));
+      expect(MediaQuery.paddingOf(content), EdgeInsets.zero);
+    });
+  }
+
   testWidgets('in Arabic the rail is on the right', (tester) async {
     useLocale(tester, const Locale('ar'));
     useSize(tester, const Size(1000, 600));
@@ -174,10 +208,8 @@ void main() {
   for (final locale in appLocales()) {
     testWidgets('$locale fits at 200% text on a narrow phone', (tester) async {
       useLocale(tester, locale);
-      tester.view.physicalSize = const Size(320, 640);
-      tester.view.devicePixelRatio = 1;
+      useSize(tester, const Size(320, 640));
       tester.platformDispatcher.textScaleFactorTestValue = 2;
-      addTearDown(tester.view.reset);
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
 
       await tester.pumpWidget(const KeepSiftApp());
