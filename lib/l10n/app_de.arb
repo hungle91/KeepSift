@@ -20,5 +20,19 @@
   "reasonLine": "{group} {keeper}",
   "reasonGroupBurstSeconds": "{count, plural, one{{count} Foto innerhalb von } other{{count} Fotos innerhalb von }}{seconds, plural, one{{seconds} Sekunde} other{{seconds} Sekunden}} aufgenommen.",
   "reasonGroupBurstMinutes": "{count, plural, one{{count} Foto innerhalb von } other{{count} Fotos innerhalb von }}{minutes, plural, one{{minutes} Minute} other{{minutes} Minuten}} aufgenommen.",
-  "reasonGroupBurstHours": "{count, plural, one{{count} Foto innerhalb von } other{{count} Fotos innerhalb von }}{hours, plural, one{{hours} Stunde} other{{hours} Stunden}} aufgenommen."
+  "reasonGroupBurstHours": "{count, plural, one{{count} Foto innerhalb von } other{{count} Fotos innerhalb von }}{hours, plural, one{{hours} Stunde} other{{hours} Stunden}} aufgenommen.",
+  "storageFree": "{size} frei",
+  "storageUsed": "{used} von {total} belegt",
+  "categoryImages": "Fotos",
+  "categoryVideos": "Videos",
+  "categoryAudio": "Audio",
+  "categoryOther": "Apps, System und Sonstiges",
+  "categoryNoPermission": "Nicht erlaubt",
+  "rulerLabel": "Fotos {images}, Videos {videos}, Audio {audio}, Sonstiges {other}, frei {free}",
+  "rulerAudioNotMeasured": "nicht gemessen",
+  "storageErrorBanner": "Speicher nicht lesbar. Letzte Werte werden angezeigt.",
+  "storageErrorTitle": "Speicher nicht lesbar",
+  "storageErrorBody": "Beim Lesen des Telefonspeichers ist ein Fehler aufgetreten. Versuche es erneut.",
+  "retryButton": "Erneut versuchen",
+  "loadingLabel": "Wird geladen"
 }

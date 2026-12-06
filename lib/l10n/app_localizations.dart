@@ -263,6 +263,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{{count} photo taken within } other{{count} photos taken within }}{hours, plural, one{{hours} hour} other{{hours} hours}}.'**
   String reasonGroupBurstHours(int count, int hours);
+
+  /// Big number at the top of Home: how much storage is free. {size} is already formatted with its unit, e.g. "9.4 GB". Max 30 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} free'**
+  String storageFree(String size);
+
+  /// Line under the big number on Home: used storage out of total. {used} and {total} are already formatted with their units, e.g. "118.6 GB". Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{used} used of {total}'**
+  String storageUsed(String used, String total);
+
+  /// Name of the photos category row on Home. Max 20 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get categoryImages;
+
+  /// Name of the videos category row on Home. Max 20 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Videos'**
+  String get categoryVideos;
+
+  /// Name of the audio category row on Home. Max 20 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio'**
+  String get categoryAudio;
+
+  /// Name of the fourth category row on Home: used space that photos, videos and audio do not account for. Wraps. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Apps, system and other'**
+  String get categoryOther;
+
+  /// Replaces the size on the audio row of Home when the user has not granted audio access. Max 20 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Not allowed'**
+  String get categoryNoPermission;
+
+  /// Screen-reader label of the storage bar on Home, reading every category size. The sizes are already formatted with their units. {audio} is a size or the phrase for "not measured".
+  ///
+  /// In en, this message translates to:
+  /// **'Photos {images}, videos {videos}, audio {audio}, other {other}, free {free}'**
+  String rulerLabel(
+    String images,
+    String videos,
+    String audio,
+    String other,
+    String free,
+  );
+
+  /// Replaces the audio size in the storage bar's screen-reader label when audio access is not granted. Max 20 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'not measured'**
+  String get rulerAudioNotMeasured;
+
+  /// Banner on Home when reading the storage figures failed but an earlier reading is still shown. A Try again button follows it. Wraps. Max 70 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot read device storage. Showing the last numbers.'**
+  String get storageErrorBanner;
+
+  /// Title of the full-screen error on Home when reading the storage figures failed and there is nothing earlier to show. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot read storage'**
+  String get storageErrorTitle;
+
+  /// One sentence under the title of the full-screen error on Home. Wraps. Max 80 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong while reading the phone storage. Try again.'**
+  String get storageErrorBody;
+
+  /// Button that repeats a failed action. Max 20 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get retryButton;
+
+  /// Screen-reader label of the placeholder shown while Home loads. Max 20 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get loadingLabel;
 }
 
 class _AppLocalizationsDelegate

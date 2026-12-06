@@ -20,5 +20,19 @@
   "reasonLine": "{group} {keeper}",
   "reasonGroupBurstSeconds": "{count} foto diambil dalam {seconds, plural, other{{seconds} detik}}.",
   "reasonGroupBurstMinutes": "{count} foto diambil dalam {minutes, plural, other{{minutes} menit}}.",
-  "reasonGroupBurstHours": "{count} foto diambil dalam {hours, plural, other{{hours} jam}}."
+  "reasonGroupBurstHours": "{count} foto diambil dalam {hours, plural, other{{hours} jam}}.",
+  "storageFree": "{size} kosong",
+  "storageUsed": "{used} terpakai dari {total}",
+  "categoryImages": "Foto",
+  "categoryVideos": "Video",
+  "categoryAudio": "Audio",
+  "categoryOther": "Aplikasi, sistem, dan lainnya",
+  "categoryNoPermission": "Belum diizinkan",
+  "rulerLabel": "Foto {images}, video {videos}, audio {audio}, lainnya {other}, kosong {free}",
+  "rulerAudioNotMeasured": "belum diukur",
+  "storageErrorBanner": "Penyimpanan tidak dapat dibaca. Menampilkan angka terakhir.",
+  "storageErrorTitle": "Penyimpanan tidak dapat dibaca",
+  "storageErrorBody": "Terjadi kesalahan saat membaca penyimpanan ponsel. Coba lagi.",
+  "retryButton": "Coba lagi",
+  "loadingLabel": "Memuat"
 }

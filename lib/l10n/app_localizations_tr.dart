@@ -138,4 +138,60 @@ class AppLocalizationsTr extends AppLocalizations {
     );
     return '$_temp0 $_temp1 içinde çekildi.';
   }
+
+  @override
+  String storageFree(String size) {
+    return '$size boş';
+  }
+
+  @override
+  String storageUsed(String used, String total) {
+    return '$total içinde $used kullanılıyor';
+  }
+
+  @override
+  String get categoryImages => 'Fotoğraflar';
+
+  @override
+  String get categoryVideos => 'Videolar';
+
+  @override
+  String get categoryAudio => 'Ses';
+
+  @override
+  String get categoryOther => 'Uygulamalar, sistem ve diğer';
+
+  @override
+  String get categoryNoPermission => 'İzin verilmedi';
+
+  @override
+  String rulerLabel(
+    String images,
+    String videos,
+    String audio,
+    String other,
+    String free,
+  ) {
+    return 'Fotoğraflar $images, videolar $videos, ses $audio, diğer $other, boş $free';
+  }
+
+  @override
+  String get rulerAudioNotMeasured => 'ölçülmedi';
+
+  @override
+  String get storageErrorBanner =>
+      'Depolama alanı okunamadı. Son değerler gösteriliyor.';
+
+  @override
+  String get storageErrorTitle => 'Depolama okunamadı';
+
+  @override
+  String get storageErrorBody =>
+      'Telefon depolama alanı okunurken bir sorun oluştu. Tekrar deneyin.';
+
+  @override
+  String get retryButton => 'Tekrar dene';
+
+  @override
+  String get loadingLabel => 'Yükleniyor';
 }

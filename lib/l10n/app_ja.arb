@@ -20,5 +20,19 @@
   "reasonLine": "{group}{keeper}",
   "reasonGroupBurstSeconds": "{seconds, plural, other{{seconds}秒}}以内に撮影された{count}枚の写真。",
   "reasonGroupBurstMinutes": "{minutes, plural, other{{minutes}分}}以内に撮影された{count}枚の写真。",
-  "reasonGroupBurstHours": "{hours, plural, other{{hours}時間}}以内に撮影された{count}枚の写真。"
+  "reasonGroupBurstHours": "{hours, plural, other{{hours}時間}}以内に撮影された{count}枚の写真。",
+  "storageFree": "空き {size}",
+  "storageUsed": "{total}中 {used} 使用",
+  "categoryImages": "写真",
+  "categoryVideos": "動画",
+  "categoryAudio": "音声",
+  "categoryOther": "アプリ、システム、その他",
+  "categoryNoPermission": "許可されていません",
+  "rulerLabel": "写真 {images}、動画 {videos}、音声 {audio}、その他 {other}、空き {free}",
+  "rulerAudioNotMeasured": "未計測",
+  "storageErrorBanner": "ストレージを読み取れませんでした。前回の数値を表示しています。",
+  "storageErrorTitle": "ストレージを読み取れません",
+  "storageErrorBody": "端末のストレージの読み取り中に問題が発生しました。もう一度お試しください。",
+  "retryButton": "再試行",
+  "loadingLabel": "読み込み中"
 }

@@ -20,5 +20,19 @@
   "reasonLine": "{group}{keeper}",
   "reasonGroupBurstSeconds": "{seconds, plural, other{{seconds} 秒}}内拍摄的 {count} 张照片。",
   "reasonGroupBurstMinutes": "{minutes, plural, other{{minutes} 分钟}}内拍摄的 {count} 张照片。",
-  "reasonGroupBurstHours": "{hours, plural, other{{hours} 小时}}内拍摄的 {count} 张照片。"
+  "reasonGroupBurstHours": "{hours, plural, other{{hours} 小时}}内拍摄的 {count} 张照片。",
+  "storageFree": "可用 {size}",
+  "storageUsed": "已用 {used}，共 {total}",
+  "categoryImages": "照片",
+  "categoryVideos": "视频",
+  "categoryAudio": "音频",
+  "categoryOther": "应用、系统和其他",
+  "categoryNoPermission": "未授权",
+  "rulerLabel": "照片 {images}，视频 {videos}，音频 {audio}，其他 {other}，可用 {free}",
+  "rulerAudioNotMeasured": "未测量",
+  "storageErrorBanner": "无法读取存储空间。正在显示上次的数据。",
+  "storageErrorTitle": "无法读取存储空间",
+  "storageErrorBody": "读取手机存储空间时出错。请重试。",
+  "retryButton": "重试",
+  "loadingLabel": "正在加载"
 }

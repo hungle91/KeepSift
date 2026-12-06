@@ -20,5 +20,19 @@
   "reasonLine": "{group} {keeper}",
   "reasonGroupBurstSeconds": "{count, plural, one{{count} fotoğraf} other{{count} fotoğraf}} {seconds, plural, one{{seconds} saniye} other{{seconds} saniye}} içinde çekildi.",
   "reasonGroupBurstMinutes": "{count, plural, one{{count} fotoğraf} other{{count} fotoğraf}} {minutes, plural, one{{minutes} dakika} other{{minutes} dakika}} içinde çekildi.",
-  "reasonGroupBurstHours": "{count, plural, one{{count} fotoğraf} other{{count} fotoğraf}} {hours, plural, one{{hours} saat} other{{hours} saat}} içinde çekildi."
+  "reasonGroupBurstHours": "{count, plural, one{{count} fotoğraf} other{{count} fotoğraf}} {hours, plural, one{{hours} saat} other{{hours} saat}} içinde çekildi.",
+  "storageFree": "{size} boş",
+  "storageUsed": "{total} içinde {used} kullanılıyor",
+  "categoryImages": "Fotoğraflar",
+  "categoryVideos": "Videolar",
+  "categoryAudio": "Ses",
+  "categoryOther": "Uygulamalar, sistem ve diğer",
+  "categoryNoPermission": "İzin verilmedi",
+  "rulerLabel": "Fotoğraflar {images}, videolar {videos}, ses {audio}, diğer {other}, boş {free}",
+  "rulerAudioNotMeasured": "ölçülmedi",
+  "storageErrorBanner": "Depolama alanı okunamadı. Son değerler gösteriliyor.",
+  "storageErrorTitle": "Depolama okunamadı",
+  "storageErrorBody": "Telefon depolama alanı okunurken bir sorun oluştu. Tekrar deneyin.",
+  "retryButton": "Tekrar dene",
+  "loadingLabel": "Yükleniyor"
 }

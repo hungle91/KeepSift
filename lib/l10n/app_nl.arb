@@ -20,5 +20,19 @@
   "reasonLine": "{group} {keeper}",
   "reasonGroupBurstSeconds": "{count, plural, one{{count} foto genomen binnen } other{{count} foto's genomen binnen }}{seconds, plural, one{{seconds} seconde} other{{seconds} seconden}}.",
   "reasonGroupBurstMinutes": "{count, plural, one{{count} foto genomen binnen } other{{count} foto's genomen binnen }}{minutes, plural, one{{minutes} minuut} other{{minutes} minuten}}.",
-  "reasonGroupBurstHours": "{count, plural, one{{count} foto genomen binnen } other{{count} foto's genomen binnen }}{hours, plural, one{{hours} uur} other{{hours} uur}}."
+  "reasonGroupBurstHours": "{count, plural, one{{count} foto genomen binnen } other{{count} foto's genomen binnen }}{hours, plural, one{{hours} uur} other{{hours} uur}}.",
+  "storageFree": "{size} vrij",
+  "storageUsed": "{used} gebruikt van {total}",
+  "categoryImages": "Foto’s",
+  "categoryVideos": "Video’s",
+  "categoryAudio": "Audio",
+  "categoryOther": "Apps, systeem en overig",
+  "categoryNoPermission": "Niet toegestaan",
+  "rulerLabel": "Foto’s {images}, video’s {videos}, audio {audio}, overig {other}, vrij {free}",
+  "rulerAudioNotMeasured": "niet gemeten",
+  "storageErrorBanner": "Opslag kan niet worden gelezen. De laatste cijfers worden getoond.",
+  "storageErrorTitle": "Opslag niet leesbaar",
+  "storageErrorBody": "Er ging iets mis bij het lezen van de telefoonopslag. Probeer het opnieuw.",
+  "retryButton": "Opnieuw proberen",
+  "loadingLabel": "Laden"
 }

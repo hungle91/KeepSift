@@ -152,4 +152,60 @@ class AppLocalizationsRu extends AppLocalizations {
     );
     return '$_temp0$_temp1.';
   }
+
+  @override
+  String storageFree(String size) {
+    return 'Свободно $size';
+  }
+
+  @override
+  String storageUsed(String used, String total) {
+    return 'Занято $used из $total';
+  }
+
+  @override
+  String get categoryImages => 'Фото';
+
+  @override
+  String get categoryVideos => 'Видео';
+
+  @override
+  String get categoryAudio => 'Аудио';
+
+  @override
+  String get categoryOther => 'Приложения, система и другое';
+
+  @override
+  String get categoryNoPermission => 'Нет разрешения';
+
+  @override
+  String rulerLabel(
+    String images,
+    String videos,
+    String audio,
+    String other,
+    String free,
+  ) {
+    return 'Фото $images, видео $videos, аудио $audio, другое $other, свободно $free';
+  }
+
+  @override
+  String get rulerAudioNotMeasured => 'не измерено';
+
+  @override
+  String get storageErrorBanner =>
+      'Не удалось прочитать данные о памяти. Показаны последние значения.';
+
+  @override
+  String get storageErrorTitle => 'Не удалось прочитать память';
+
+  @override
+  String get storageErrorBody =>
+      'При чтении памяти телефона произошла ошибка. Повторите попытку.';
+
+  @override
+  String get retryButton => 'Повторить';
+
+  @override
+  String get loadingLabel => 'Загрузка';
 }

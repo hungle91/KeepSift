@@ -146,4 +146,60 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0$_temp1.';
   }
+
+  @override
+  String storageFree(String size) {
+    return '$size libres';
+  }
+
+  @override
+  String storageUsed(String used, String total) {
+    return '$used utilisés sur $total';
+  }
+
+  @override
+  String get categoryImages => 'Photos';
+
+  @override
+  String get categoryVideos => 'Vidéos';
+
+  @override
+  String get categoryAudio => 'Audio';
+
+  @override
+  String get categoryOther => 'Applis, système et autres';
+
+  @override
+  String get categoryNoPermission => 'Non autorisé';
+
+  @override
+  String rulerLabel(
+    String images,
+    String videos,
+    String audio,
+    String other,
+    String free,
+  ) {
+    return 'Photos $images, vidéos $videos, audio $audio, autres $other, libre $free';
+  }
+
+  @override
+  String get rulerAudioNotMeasured => 'non mesuré';
+
+  @override
+  String get storageErrorBanner =>
+      'Impossible de lire le stockage. Affichage des derniers chiffres.';
+
+  @override
+  String get storageErrorTitle => 'Stockage illisible';
+
+  @override
+  String get storageErrorBody =>
+      'Erreur lors de la lecture du stockage du téléphone. Réessayez.';
+
+  @override
+  String get retryButton => 'Réessayer';
+
+  @override
+  String get loadingLabel => 'Chargement';
 }

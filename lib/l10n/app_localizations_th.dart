@@ -115,4 +115,60 @@ class AppLocalizationsTh extends AppLocalizations {
     );
     return '$count รูปที่ถ่ายภายใน $_temp0';
   }
+
+  @override
+  String storageFree(String size) {
+    return 'ว่าง $size';
+  }
+
+  @override
+  String storageUsed(String used, String total) {
+    return 'ใช้ไป $used จาก $total';
+  }
+
+  @override
+  String get categoryImages => 'รูปภาพ';
+
+  @override
+  String get categoryVideos => 'วิดีโอ';
+
+  @override
+  String get categoryAudio => 'เสียง';
+
+  @override
+  String get categoryOther => 'แอป ระบบ และอื่น ๆ';
+
+  @override
+  String get categoryNoPermission => 'ยังไม่ได้รับอนุญาต';
+
+  @override
+  String rulerLabel(
+    String images,
+    String videos,
+    String audio,
+    String other,
+    String free,
+  ) {
+    return 'รูปภาพ $images, วิดีโอ $videos, เสียง $audio, อื่น ๆ $other, ว่าง $free';
+  }
+
+  @override
+  String get rulerAudioNotMeasured => 'ยังไม่ได้วัด';
+
+  @override
+  String get storageErrorBanner =>
+      'อ่านพื้นที่เก็บข้อมูลไม่ได้ กำลังแสดงตัวเลขครั้งก่อน';
+
+  @override
+  String get storageErrorTitle => 'อ่านพื้นที่เก็บข้อมูลไม่ได้';
+
+  @override
+  String get storageErrorBody =>
+      'เกิดข้อผิดพลาดขณะอ่านพื้นที่เก็บข้อมูลของโทรศัพท์ ลองอีกครั้ง';
+
+  @override
+  String get retryButton => 'ลองอีกครั้ง';
+
+  @override
+  String get loadingLabel => 'กำลังโหลด';
 }

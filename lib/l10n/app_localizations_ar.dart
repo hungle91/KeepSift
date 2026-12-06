@@ -165,4 +165,60 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0$_temp1.';
   }
+
+  @override
+  String storageFree(String size) {
+    return 'متاح $size';
+  }
+
+  @override
+  String storageUsed(String used, String total) {
+    return 'المستخدم $used من $total';
+  }
+
+  @override
+  String get categoryImages => 'الصور';
+
+  @override
+  String get categoryVideos => 'الفيديو';
+
+  @override
+  String get categoryAudio => 'الصوت';
+
+  @override
+  String get categoryOther => 'التطبيقات والنظام وأخرى';
+
+  @override
+  String get categoryNoPermission => 'لم يتم منح الإذن';
+
+  @override
+  String rulerLabel(
+    String images,
+    String videos,
+    String audio,
+    String other,
+    String free,
+  ) {
+    return 'الصور $images، الفيديو $videos، الصوت $audio، أخرى $other، متاح $free';
+  }
+
+  @override
+  String get rulerAudioNotMeasured => 'غير مقاس';
+
+  @override
+  String get storageErrorBanner =>
+      'تعذّرت قراءة مساحة التخزين. يتم عرض الأرقام السابقة.';
+
+  @override
+  String get storageErrorTitle => 'تعذّرت قراءة التخزين';
+
+  @override
+  String get storageErrorBody =>
+      'حدث خطأ أثناء قراءة مساحة تخزين الهاتف. حاول مرة أخرى.';
+
+  @override
+  String get retryButton => 'إعادة المحاولة';
+
+  @override
+  String get loadingLabel => 'جارٍ التحميل';
 }

@@ -20,5 +20,19 @@
   "reasonLine": "{group} {keeper}",
   "reasonGroupBurstSeconds": "{count} ảnh chụp trong {seconds, plural, other{{seconds} giây}}.",
   "reasonGroupBurstMinutes": "{count} ảnh chụp trong {minutes, plural, other{{minutes} phút}}.",
-  "reasonGroupBurstHours": "{count} ảnh chụp trong {hours, plural, other{{hours} giờ}}."
+  "reasonGroupBurstHours": "{count} ảnh chụp trong {hours, plural, other{{hours} giờ}}.",
+  "storageFree": "Còn trống {size}",
+  "storageUsed": "Đã dùng {used} trong {total}",
+  "categoryImages": "Ảnh",
+  "categoryVideos": "Video",
+  "categoryAudio": "Âm thanh",
+  "categoryOther": "Ứng dụng, hệ thống, khác",
+  "categoryNoPermission": "Chưa cấp quyền",
+  "rulerLabel": "Ảnh {images}, video {videos}, âm thanh {audio}, khác {other}, trống {free}",
+  "rulerAudioNotMeasured": "chưa đo",
+  "storageErrorBanner": "Không đọc được dung lượng máy. Đang hiện số liệu lần trước.",
+  "storageErrorTitle": "Không đọc được dung lượng",
+  "storageErrorBody": "Có lỗi khi đọc dung lượng máy. Hãy thử lại.",
+  "retryButton": "Thử lại",
+  "loadingLabel": "Đang tải"
 }

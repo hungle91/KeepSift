@@ -116,4 +116,59 @@ class AppLocalizationsVi extends AppLocalizations {
     );
     return '$count ảnh chụp trong $_temp0.';
   }
+
+  @override
+  String storageFree(String size) {
+    return 'Còn trống $size';
+  }
+
+  @override
+  String storageUsed(String used, String total) {
+    return 'Đã dùng $used trong $total';
+  }
+
+  @override
+  String get categoryImages => 'Ảnh';
+
+  @override
+  String get categoryVideos => 'Video';
+
+  @override
+  String get categoryAudio => 'Âm thanh';
+
+  @override
+  String get categoryOther => 'Ứng dụng, hệ thống, khác';
+
+  @override
+  String get categoryNoPermission => 'Chưa cấp quyền';
+
+  @override
+  String rulerLabel(
+    String images,
+    String videos,
+    String audio,
+    String other,
+    String free,
+  ) {
+    return 'Ảnh $images, video $videos, âm thanh $audio, khác $other, trống $free';
+  }
+
+  @override
+  String get rulerAudioNotMeasured => 'chưa đo';
+
+  @override
+  String get storageErrorBanner =>
+      'Không đọc được dung lượng máy. Đang hiện số liệu lần trước.';
+
+  @override
+  String get storageErrorTitle => 'Không đọc được dung lượng';
+
+  @override
+  String get storageErrorBody => 'Có lỗi khi đọc dung lượng máy. Hãy thử lại.';
+
+  @override
+  String get retryButton => 'Thử lại';
+
+  @override
+  String get loadingLabel => 'Đang tải';
 }

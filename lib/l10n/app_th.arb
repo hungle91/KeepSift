@@ -20,5 +20,19 @@
   "reasonLine": "{group} {keeper}",
   "reasonGroupBurstSeconds": "{count} รูปที่ถ่ายภายใน {seconds, plural, other{{seconds} วินาที}}",
   "reasonGroupBurstMinutes": "{count} รูปที่ถ่ายภายใน {minutes, plural, other{{minutes} นาที}}",
-  "reasonGroupBurstHours": "{count} รูปที่ถ่ายภายใน {hours, plural, other{{hours} ชั่วโมง}}"
+  "reasonGroupBurstHours": "{count} รูปที่ถ่ายภายใน {hours, plural, other{{hours} ชั่วโมง}}",
+  "storageFree": "ว่าง {size}",
+  "storageUsed": "ใช้ไป {used} จาก {total}",
+  "categoryImages": "รูปภาพ",
+  "categoryVideos": "วิดีโอ",
+  "categoryAudio": "เสียง",
+  "categoryOther": "แอป ระบบ และอื่น ๆ",
+  "categoryNoPermission": "ยังไม่ได้รับอนุญาต",
+  "rulerLabel": "รูปภาพ {images}, วิดีโอ {videos}, เสียง {audio}, อื่น ๆ {other}, ว่าง {free}",
+  "rulerAudioNotMeasured": "ยังไม่ได้วัด",
+  "storageErrorBanner": "อ่านพื้นที่เก็บข้อมูลไม่ได้ กำลังแสดงตัวเลขครั้งก่อน",
+  "storageErrorTitle": "อ่านพื้นที่เก็บข้อมูลไม่ได้",
+  "storageErrorBody": "เกิดข้อผิดพลาดขณะอ่านพื้นที่เก็บข้อมูลของโทรศัพท์ ลองอีกครั้ง",
+  "retryButton": "ลองอีกครั้ง",
+  "loadingLabel": "กำลังโหลด"
 }

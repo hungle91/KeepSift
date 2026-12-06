@@ -20,5 +20,19 @@
   "reasonLine": "{group} {keeper}",
   "reasonGroupBurstSeconds": "{count, plural, one{{count} zdjęcie zrobione w ciągu } few{{count} zdjęcia zrobione w ciągu } many{{count} zdjęć zrobionych w ciągu } other{{count} zdjęcia zrobione w ciągu }}{seconds, plural, one{{seconds} sekundy} few{{seconds} sekund} many{{seconds} sekund} other{{seconds} sekundy}}.",
   "reasonGroupBurstMinutes": "{count, plural, one{{count} zdjęcie zrobione w ciągu } few{{count} zdjęcia zrobione w ciągu } many{{count} zdjęć zrobionych w ciągu } other{{count} zdjęcia zrobione w ciągu }}{minutes, plural, one{{minutes} minuty} few{{minutes} minut} many{{minutes} minut} other{{minutes} minuty}}.",
-  "reasonGroupBurstHours": "{count, plural, one{{count} zdjęcie zrobione w ciągu } few{{count} zdjęcia zrobione w ciągu } many{{count} zdjęć zrobionych w ciągu } other{{count} zdjęcia zrobione w ciągu }}{hours, plural, one{{hours} godziny} few{{hours} godzin} many{{hours} godzin} other{{hours} godziny}}."
+  "reasonGroupBurstHours": "{count, plural, one{{count} zdjęcie zrobione w ciągu } few{{count} zdjęcia zrobione w ciągu } many{{count} zdjęć zrobionych w ciągu } other{{count} zdjęcia zrobione w ciągu }}{hours, plural, one{{hours} godziny} few{{hours} godzin} many{{hours} godzin} other{{hours} godziny}}.",
+  "storageFree": "Wolne: {size}",
+  "storageUsed": "Zajęte {used} z {total}",
+  "categoryImages": "Zdjęcia",
+  "categoryVideos": "Filmy",
+  "categoryAudio": "Dźwięk",
+  "categoryOther": "Aplikacje, system i inne",
+  "categoryNoPermission": "Brak uprawnień",
+  "rulerLabel": "Zdjęcia {images}, filmy {videos}, dźwięk {audio}, inne {other}, wolne {free}",
+  "rulerAudioNotMeasured": "niezmierzone",
+  "storageErrorBanner": "Nie można odczytać pamięci. Pokazano ostatnie wartości.",
+  "storageErrorTitle": "Nie można odczytać pamięci",
+  "storageErrorBody": "Podczas odczytu pamięci telefonu wystąpił błąd. Spróbuj ponownie.",
+  "retryButton": "Spróbuj ponownie",
+  "loadingLabel": "Ładowanie"
 }

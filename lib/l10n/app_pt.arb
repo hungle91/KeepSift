@@ -20,5 +20,19 @@
   "reasonLine": "{group} {keeper}",
   "reasonGroupBurstSeconds": "{count, plural, one{{count} foto tirada em } many{{count} de fotos tiradas em } other{{count} fotos tiradas em }}{seconds, plural, one{{seconds} segundo} many{{seconds} de segundos} other{{seconds} segundos}}.",
   "reasonGroupBurstMinutes": "{count, plural, one{{count} foto tirada em } many{{count} de fotos tiradas em } other{{count} fotos tiradas em }}{minutes, plural, one{{minutes} minuto} many{{minutes} de minutos} other{{minutes} minutos}}.",
-  "reasonGroupBurstHours": "{count, plural, one{{count} foto tirada em } many{{count} de fotos tiradas em } other{{count} fotos tiradas em }}{hours, plural, one{{hours} hora} many{{hours} de horas} other{{hours} horas}}."
+  "reasonGroupBurstHours": "{count, plural, one{{count} foto tirada em } many{{count} de fotos tiradas em } other{{count} fotos tiradas em }}{hours, plural, one{{hours} hora} many{{hours} de horas} other{{hours} horas}}.",
+  "storageFree": "{size} livres",
+  "storageUsed": "{used} usados de {total}",
+  "categoryImages": "Fotos",
+  "categoryVideos": "Vídeos",
+  "categoryAudio": "Áudio",
+  "categoryOther": "Apps, sistema e outros",
+  "categoryNoPermission": "Sem permissão",
+  "rulerLabel": "Fotos {images}, vídeos {videos}, áudio {audio}, outros {other}, livre {free}",
+  "rulerAudioNotMeasured": "não medido",
+  "storageErrorBanner": "Não foi possível ler o armazenamento. Mostrando os últimos valores.",
+  "storageErrorTitle": "Armazenamento ilegível",
+  "storageErrorBody": "Ocorreu um erro ao ler o armazenamento do telefone. Tente novamente.",
+  "retryButton": "Tentar novamente",
+  "loadingLabel": "Carregando"
 }

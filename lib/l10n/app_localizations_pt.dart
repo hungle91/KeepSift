@@ -145,4 +145,60 @@ class AppLocalizationsPt extends AppLocalizations {
     );
     return '$_temp0$_temp1.';
   }
+
+  @override
+  String storageFree(String size) {
+    return '$size livres';
+  }
+
+  @override
+  String storageUsed(String used, String total) {
+    return '$used usados de $total';
+  }
+
+  @override
+  String get categoryImages => 'Fotos';
+
+  @override
+  String get categoryVideos => 'Vídeos';
+
+  @override
+  String get categoryAudio => 'Áudio';
+
+  @override
+  String get categoryOther => 'Apps, sistema e outros';
+
+  @override
+  String get categoryNoPermission => 'Sem permissão';
+
+  @override
+  String rulerLabel(
+    String images,
+    String videos,
+    String audio,
+    String other,
+    String free,
+  ) {
+    return 'Fotos $images, vídeos $videos, áudio $audio, outros $other, livre $free';
+  }
+
+  @override
+  String get rulerAudioNotMeasured => 'não medido';
+
+  @override
+  String get storageErrorBanner =>
+      'Não foi possível ler o armazenamento. Mostrando os últimos valores.';
+
+  @override
+  String get storageErrorTitle => 'Armazenamento ilegível';
+
+  @override
+  String get storageErrorBody =>
+      'Ocorreu um erro ao ler o armazenamento do telefone. Tente novamente.';
+
+  @override
+  String get retryButton => 'Tentar novamente';
+
+  @override
+  String get loadingLabel => 'Carregando';
 }

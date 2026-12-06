@@ -145,4 +145,60 @@ class AppLocalizationsIt extends AppLocalizations {
     );
     return '$_temp0$_temp1.';
   }
+
+  @override
+  String storageFree(String size) {
+    return '$size liberi';
+  }
+
+  @override
+  String storageUsed(String used, String total) {
+    return '$used usati su $total';
+  }
+
+  @override
+  String get categoryImages => 'Foto';
+
+  @override
+  String get categoryVideos => 'Video';
+
+  @override
+  String get categoryAudio => 'Audio';
+
+  @override
+  String get categoryOther => 'App, sistema e altro';
+
+  @override
+  String get categoryNoPermission => 'Non consentito';
+
+  @override
+  String rulerLabel(
+    String images,
+    String videos,
+    String audio,
+    String other,
+    String free,
+  ) {
+    return 'Foto $images, video $videos, audio $audio, altro $other, liberi $free';
+  }
+
+  @override
+  String get rulerAudioNotMeasured => 'non misurato';
+
+  @override
+  String get storageErrorBanner =>
+      'Impossibile leggere la memoria. Vengono mostrati gli ultimi valori.';
+
+  @override
+  String get storageErrorTitle => 'Memoria non leggibile';
+
+  @override
+  String get storageErrorBody =>
+      'Errore durante la lettura della memoria del telefono. Riprova.';
+
+  @override
+  String get retryButton => 'Riprova';
+
+  @override
+  String get loadingLabel => 'Caricamento';
 }

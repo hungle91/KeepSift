@@ -138,4 +138,60 @@ class AppLocalizationsNl extends AppLocalizations {
     );
     return '$_temp0$_temp1.';
   }
+
+  @override
+  String storageFree(String size) {
+    return '$size vrij';
+  }
+
+  @override
+  String storageUsed(String used, String total) {
+    return '$used gebruikt van $total';
+  }
+
+  @override
+  String get categoryImages => 'Foto’s';
+
+  @override
+  String get categoryVideos => 'Video’s';
+
+  @override
+  String get categoryAudio => 'Audio';
+
+  @override
+  String get categoryOther => 'Apps, systeem en overig';
+
+  @override
+  String get categoryNoPermission => 'Niet toegestaan';
+
+  @override
+  String rulerLabel(
+    String images,
+    String videos,
+    String audio,
+    String other,
+    String free,
+  ) {
+    return 'Foto’s $images, video’s $videos, audio $audio, overig $other, vrij $free';
+  }
+
+  @override
+  String get rulerAudioNotMeasured => 'niet gemeten';
+
+  @override
+  String get storageErrorBanner =>
+      'Opslag kan niet worden gelezen. De laatste cijfers worden getoond.';
+
+  @override
+  String get storageErrorTitle => 'Opslag niet leesbaar';
+
+  @override
+  String get storageErrorBody =>
+      'Er ging iets mis bij het lezen van de telefoonopslag. Probeer het opnieuw.';
+
+  @override
+  String get retryButton => 'Opnieuw proberen';
+
+  @override
+  String get loadingLabel => 'Laden';
 }

@@ -2,12 +2,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:keepsift/main.dart';
 
+import 'support/fake_storage.dart';
+
 void main() {
   testWidgets('unsupported locale falls back to English', (tester) async {
     tester.platformDispatcher.localesTestValue = const [Locale('sw')];
     addTearDown(tester.platformDispatcher.clearLocalesTestValue);
 
-    await tester.pumpWidget(const KeepSiftApp());
+    await tester.pumpWidget(KeepSiftApp(storage: FakeStorage()));
+    await tester.pump();
 
     expect(find.text('Scan'), findsOneWidget);
   });
@@ -16,7 +19,8 @@ void main() {
     tester.platformDispatcher.localesTestValue = const [Locale('ar')];
     addTearDown(tester.platformDispatcher.clearLocalesTestValue);
 
-    await tester.pumpWidget(const KeepSiftApp());
+    await tester.pumpWidget(KeepSiftApp(storage: FakeStorage()));
+    await tester.pump();
 
     final context = tester.element(find.byType(IndexedStack));
     expect(Directionality.of(context), TextDirection.rtl);
@@ -26,7 +30,8 @@ void main() {
     tester.platformDispatcher.localesTestValue = const [Locale('en', 'XA')];
     addTearDown(tester.platformDispatcher.clearLocalesTestValue);
 
-    await tester.pumpWidget(const KeepSiftApp());
+    await tester.pumpWidget(KeepSiftApp(storage: FakeStorage()));
+    await tester.pump();
 
     expect(find.text('[Šçåñ]'), findsOneWidget);
   });
@@ -51,7 +56,8 @@ void main() {
       tester.platformDispatcher.localesTestValue = [device];
       addTearDown(tester.platformDispatcher.clearLocalesTestValue);
 
-      await tester.pumpWidget(const KeepSiftApp());
+      await tester.pumpWidget(KeepSiftApp(storage: FakeStorage()));
+      await tester.pump();
 
       expect(find.text(text), findsOneWidget);
     });
@@ -66,7 +72,8 @@ void main() {
     ];
     addTearDown(tester.platformDispatcher.clearLocalesTestValue);
 
-    await tester.pumpWidget(const KeepSiftApp());
+    await tester.pumpWidget(KeepSiftApp(storage: FakeStorage()));
+    await tester.pump();
 
     expect(find.text('扫描'), findsOneWidget);
   });

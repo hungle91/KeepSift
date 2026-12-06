@@ -20,5 +20,19 @@
   "reasonLine": "{group} {keeper}",
   "reasonGroupBurstSeconds": "{count} फ़ोटो {seconds, plural, one{{seconds} सेकंड} other{{seconds} सेकंड}}{count, plural, one{ में ली गई।} other{ में ली गईं।}}",
   "reasonGroupBurstMinutes": "{count} फ़ोटो {minutes, plural, one{{minutes} मिनट} other{{minutes} मिनट}}{count, plural, one{ में ली गई।} other{ में ली गईं।}}",
-  "reasonGroupBurstHours": "{count} फ़ोटो {hours, plural, one{{hours} घंटे} other{{hours} घंटे}}{count, plural, one{ में ली गई।} other{ में ली गईं।}}"
+  "reasonGroupBurstHours": "{count} फ़ोटो {hours, plural, one{{hours} घंटे} other{{hours} घंटे}}{count, plural, one{ में ली गई।} other{ में ली गईं।}}",
+  "storageFree": "{size} खाली",
+  "storageUsed": "{total} में से {used} उपयोग में",
+  "categoryImages": "फ़ोटो",
+  "categoryVideos": "वीडियो",
+  "categoryAudio": "ऑडियो",
+  "categoryOther": "ऐप्स, सिस्टम और अन्य",
+  "categoryNoPermission": "अनुमति नहीं दी गई",
+  "rulerLabel": "फ़ोटो {images}, वीडियो {videos}, ऑडियो {audio}, अन्य {other}, खाली {free}",
+  "rulerAudioNotMeasured": "मापा नहीं गया",
+  "storageErrorBanner": "स्टोरेज पढ़ा नहीं जा सका। पिछली संख्याएँ दिखाई जा रही हैं।",
+  "storageErrorTitle": "स्टोरेज पढ़ा नहीं जा सका",
+  "storageErrorBody": "फ़ोन का स्टोरेज पढ़ते समय कुछ गड़बड़ हुई। फिर से कोशिश करें।",
+  "retryButton": "फिर से कोशिश करें",
+  "loadingLabel": "लोड हो रहा है"
 }

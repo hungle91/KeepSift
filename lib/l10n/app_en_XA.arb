@@ -20,5 +20,19 @@
   "reasonLine": "[{group} {keeper}]",
   "reasonGroupBurstSeconds": "[{count, plural, one{{count} þĥöţö ţåķéñ ŵîţĥîñ } other{{count} þĥöţöš ţåķéñ ŵîţĥîñ }}{seconds, plural, one{{seconds} šéçöñð} other{{seconds} šéçöñðš}}.~~~~~~~~~]",
   "reasonGroupBurstMinutes": "[{count, plural, one{{count} þĥöţö ţåķéñ ŵîţĥîñ } other{{count} þĥöţöš ţåķéñ ŵîţĥîñ }}{minutes, plural, one{{minutes} ɱîñûţé} other{{minutes} ɱîñûţéš}}.~~~~~~~~~]",
-  "reasonGroupBurstHours": "[{count, plural, one{{count} þĥöţö ţåķéñ ŵîţĥîñ } other{{count} þĥöţöš ţåķéñ ŵîţĥîñ }}{hours, plural, one{{hours} ĥöûŕ} other{{hours} ĥöûŕš}}.~~~~~~~~]"
+  "reasonGroupBurstHours": "[{count, plural, one{{count} þĥöţö ţåķéñ ŵîţĥîñ } other{{count} þĥöţöš ţåķéñ ŵîţĥîñ }}{hours, plural, one{{hours} ĥöûŕ} other{{hours} ĥöûŕš}}.~~~~~~~~]",
+  "storageFree": "[{size} ƒŕéé]",
+  "storageUsed": "[{used} ûšéð öƒ {total}~~]",
+  "categoryImages": "[Þĥöţöš~]",
+  "categoryVideos": "[Ṽîðéöš~]",
+  "categoryAudio": "[Åûðîö]",
+  "categoryOther": "[Åþþš, šýšţéɱ åñð öţĥéŕ~~~~~~]",
+  "categoryNoPermission": "[Ñöţ åļļöŵéð~~]",
+  "rulerLabel": "[Þĥöţöš {images}, ṽîðéöš {videos}, åûðîö {audio}, öţĥéŕ {other}, ƒŕéé {free}~~~~~~~~~~~~]",
+  "rulerAudioNotMeasured": "[ñöţ ɱéåšûŕéð~~~]",
+  "storageErrorBanner": "[Çåññöţ ŕéåð ðéṽîçé šţöŕåĝé. Šĥöŵîñĝ ţĥé ļåšţ ñûɱƀéŕš.~~~~~~~~~~~~~~~~~]",
+  "storageErrorTitle": "[Çåññöţ ŕéåð šţöŕåĝé~~~~~]",
+  "storageErrorBody": "[Šöɱéţĥîñĝ ŵéñţ ŵŕöñĝ ŵĥîļé ŕéåðîñĝ ţĥé þĥöñé šţöŕåĝé. Ţŕý åĝåîñ.~~~~~~~~~~~~~~~~~~~~~]",
+  "retryButton": "[Ţŕý åĝåîñ~~]",
+  "loadingLabel": "[Ļöåðîñĝ~]"
 }

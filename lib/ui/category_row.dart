@@ -1,0 +1,65 @@
+import 'package:material_ui/material_ui.dart';
+
+import 'theme.dart';
+
+/// C02. Not tappable until its target screen exists.
+class CategoryRow extends StatelessWidget {
+  const CategoryRow({
+    super.key,
+    required this.color,
+    required this.label,
+    required this.value,
+    this.info = false,
+  });
+
+  final Color color;
+  final String label;
+  final String value;
+
+  /// The "Other" row: an info icon instead of the arrow.
+  final bool info;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 56),
+      child: Padding(
+        padding: const EdgeInsetsDirectional.symmetric(
+          horizontal: Space.s16,
+          vertical: Space.s4,
+        ),
+        child: Row(
+          spacing: 12,
+          children: [
+            DecoratedBox(
+              decoration: BoxDecoration(
+                color: color,
+                borderRadius: BorderRadius.circular(Radii.xs),
+              ),
+              child: const SizedBox.square(dimension: 12),
+            ),
+            Expanded(
+              flex: 3,
+              child: Text(label, style: theme.textTheme.bodyLarge),
+            ),
+            Expanded(
+              flex: 2,
+              child: Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: Text(
+                  value,
+                  textAlign: TextAlign.end,
+                  style: theme.textTheme.bodyLarge!.copyWith(
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
+                ),
+              ),
+            ),
+            Icon(info ? Icons.info_outlined : Icons.chevron_right),
+          ],
+        ),
+      ),
+    );
+  }
+}

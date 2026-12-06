@@ -117,4 +117,60 @@ class AppLocalizationsId extends AppLocalizations {
     );
     return '$count foto diambil dalam $_temp0.';
   }
+
+  @override
+  String storageFree(String size) {
+    return '$size kosong';
+  }
+
+  @override
+  String storageUsed(String used, String total) {
+    return '$used terpakai dari $total';
+  }
+
+  @override
+  String get categoryImages => 'Foto';
+
+  @override
+  String get categoryVideos => 'Video';
+
+  @override
+  String get categoryAudio => 'Audio';
+
+  @override
+  String get categoryOther => 'Aplikasi, sistem, dan lainnya';
+
+  @override
+  String get categoryNoPermission => 'Belum diizinkan';
+
+  @override
+  String rulerLabel(
+    String images,
+    String videos,
+    String audio,
+    String other,
+    String free,
+  ) {
+    return 'Foto $images, video $videos, audio $audio, lainnya $other, kosong $free';
+  }
+
+  @override
+  String get rulerAudioNotMeasured => 'belum diukur';
+
+  @override
+  String get storageErrorBanner =>
+      'Penyimpanan tidak dapat dibaca. Menampilkan angka terakhir.';
+
+  @override
+  String get storageErrorTitle => 'Penyimpanan tidak dapat dibaca';
+
+  @override
+  String get storageErrorBody =>
+      'Terjadi kesalahan saat membaca penyimpanan ponsel. Coba lagi.';
+
+  @override
+  String get retryButton => 'Coba lagi';
+
+  @override
+  String get loadingLabel => 'Memuat';
 }

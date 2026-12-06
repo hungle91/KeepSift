@@ -21,7 +21,9 @@ Tính năng: F03, F10, F11, F12, F13. Mockup: [s02-home.html](prototype/s02-home
 5. Tối đa 2 `SuggestionCard` (C03): kết quả quét (tonal), thùng rác (viền).
 6. Nút "Quét" (filled, 56dp) cố định trên `NavigationBar`.
 
-Nội dung 2–5 cuộn được; nút và thanh điều hướng đứng yên. Từ 600dp thanh điều hướng thành `NavigationRail` ở cạnh đầu, nội dung rộng tối đa 640dp (áp dụng cho cả S10, S17).
+Nội dung 2–5 cuộn được; nút và thanh điều hướng đứng yên.
+
+Số liệu đọc khi mở màn, khi bấm "Thử lại" và khi app trở lại foreground; số liệu lần trước chỉ giữ trong bộ nhớ, và vẫn hiện trong lúc đọc lại. Hàng danh mục chưa mở màn nào cho đến khi S07 và S08 xong; nút Quét vô hiệu cho đến khi S03 xong. Từ 600dp thanh điều hướng thành `NavigationRail` ở cạnh đầu, nội dung rộng tối đa 640dp (áp dụng cho cả S10, S17).
 
 **Trạng thái**
 
@@ -29,12 +31,12 @@ Nội dung 2–5 cuộn được; nút và thanh điều hướng đứng yên. 
 |---|---|
 | Thành công | Như trên |
 | Rỗng (chưa quét) | Thẻ "Chưa quét lần nào" thay các thẻ gợi ý. Thẻ thùng rác ẩn khi thùng rác trống |
-| Loading | Khung xám theo bố cục, giữ nút Quét ẩn đến khi biết quyền |
+| Loading | Khung xám theo bố cục, chỉ hiện sau 1 giây; giữ nút Quét ẩn đến khi biết quyền |
 | Đang quét | Thẻ tiến trình trên cùng; nút đổi thành "Xem tiến trình" |
 | Chưa có quyền | Vẫn hiện tổng và dung lượng trống; `StateView` kèm "Cấp quyền" thay danh mục và nút Quét |
 | Quyền giới hạn | Banner kèm "Cho phép tất cả" |
 | Chưa có quyền âm thanh | Hàng âm thanh ghi "Chưa cấp quyền", kèm chú thích phần này đang tính vào "Khác" |
-| Lỗi | Banner kèm "Thử lại", giữ số liệu lần trước |
+| Lỗi | Banner kèm "Thử lại", giữ số liệu lần trước. Chưa có số liệu lần trước (lần đọc đầu lỗi): `StateView` thay nội dung và nút Quét, "Thử lại" là nút filled duy nhất |
 | Offline | Không đổi |
 
 **Tương tác**

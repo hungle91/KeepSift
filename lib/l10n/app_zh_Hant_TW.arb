@@ -20,5 +20,19 @@
   "reasonLine": "{group}{keeper}",
   "reasonGroupBurstSeconds": "{seconds, plural, other{{seconds} 秒}}內拍攝的 {count} 張照片。",
   "reasonGroupBurstMinutes": "{minutes, plural, other{{minutes} 分鐘}}內拍攝的 {count} 張照片。",
-  "reasonGroupBurstHours": "{hours, plural, other{{hours} 小時}}內拍攝的 {count} 張照片。"
+  "reasonGroupBurstHours": "{hours, plural, other{{hours} 小時}}內拍攝的 {count} 張照片。",
+  "storageFree": "可用 {size}",
+  "storageUsed": "已使用 {used}，共 {total}",
+  "categoryImages": "相片",
+  "categoryVideos": "影片",
+  "categoryAudio": "音訊",
+  "categoryOther": "應用程式、系統及其他",
+  "categoryNoPermission": "未授權",
+  "rulerLabel": "相片 {images}，影片 {videos}，音訊 {audio}，其他 {other}，可用 {free}",
+  "rulerAudioNotMeasured": "未測量",
+  "storageErrorBanner": "無法讀取儲存空間。正在顯示上次的數據。",
+  "storageErrorTitle": "無法讀取儲存空間",
+  "storageErrorBody": "讀取手機儲存空間時發生錯誤。請再試一次。",
+  "retryButton": "重試",
+  "loadingLabel": "載入中"
 }

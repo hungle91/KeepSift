@@ -20,5 +20,19 @@
   "reasonLine": "{group} {keeper}",
   "reasonGroupBurstSeconds": "{count, plural, one{{count} foto scattata in } many{{count} di foto scattate in } other{{count} foto scattate in }}{seconds, plural, one{{seconds} secondo} many{{seconds} di secondi} other{{seconds} secondi}}.",
   "reasonGroupBurstMinutes": "{count, plural, one{{count} foto scattata in } many{{count} di foto scattate in } other{{count} foto scattate in }}{minutes, plural, one{{minutes} minuto} many{{minutes} di minuti} other{{minutes} minuti}}.",
-  "reasonGroupBurstHours": "{count, plural, one{{count} foto scattata in } many{{count} di foto scattate in } other{{count} foto scattate in }}{hours, plural, one{{hours} ora} many{{hours} di ore} other{{hours} ore}}."
+  "reasonGroupBurstHours": "{count, plural, one{{count} foto scattata in } many{{count} di foto scattate in } other{{count} foto scattate in }}{hours, plural, one{{hours} ora} many{{hours} di ore} other{{hours} ore}}.",
+  "storageFree": "{size} liberi",
+  "storageUsed": "{used} usati su {total}",
+  "categoryImages": "Foto",
+  "categoryVideos": "Video",
+  "categoryAudio": "Audio",
+  "categoryOther": "App, sistema e altro",
+  "categoryNoPermission": "Non consentito",
+  "rulerLabel": "Foto {images}, video {videos}, audio {audio}, altro {other}, liberi {free}",
+  "rulerAudioNotMeasured": "non misurato",
+  "storageErrorBanner": "Impossibile leggere la memoria. Vengono mostrati gli ultimi valori.",
+  "storageErrorTitle": "Memoria non leggibile",
+  "storageErrorBody": "Errore durante la lettura della memoria del telefono. Riprova.",
+  "retryButton": "Riprova",
+  "loadingLabel": "Caricamento"
 }

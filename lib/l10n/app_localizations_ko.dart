@@ -115,4 +115,58 @@ class AppLocalizationsKo extends AppLocalizations {
     );
     return '$_temp0 안에 찍은 사진 $count장.';
   }
+
+  @override
+  String storageFree(String size) {
+    return '$size 남음';
+  }
+
+  @override
+  String storageUsed(String used, String total) {
+    return '$total 중 $used 사용';
+  }
+
+  @override
+  String get categoryImages => '사진';
+
+  @override
+  String get categoryVideos => '동영상';
+
+  @override
+  String get categoryAudio => '오디오';
+
+  @override
+  String get categoryOther => '앱, 시스템 및 기타';
+
+  @override
+  String get categoryNoPermission => '권한 없음';
+
+  @override
+  String rulerLabel(
+    String images,
+    String videos,
+    String audio,
+    String other,
+    String free,
+  ) {
+    return '사진 $images, 동영상 $videos, 오디오 $audio, 기타 $other, 남음 $free';
+  }
+
+  @override
+  String get rulerAudioNotMeasured => '측정 안 됨';
+
+  @override
+  String get storageErrorBanner => '저장 공간을 읽을 수 없습니다. 이전 수치를 표시하고 있습니다.';
+
+  @override
+  String get storageErrorTitle => '저장 공간을 읽을 수 없음';
+
+  @override
+  String get storageErrorBody => '휴대전화 저장 공간을 읽는 중 문제가 발생했습니다. 다시 시도해 주세요.';
+
+  @override
+  String get retryButton => '다시 시도';
+
+  @override
+  String get loadingLabel => '로드 중';
 }

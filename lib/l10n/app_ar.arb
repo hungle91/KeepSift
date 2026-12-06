@@ -20,5 +20,19 @@
   "reasonLine": "{group} {keeper}",
   "reasonGroupBurstSeconds": "{count, plural, zero{{count} صورة التُقطت خلال } one{صورة واحدة التُقطت خلال } two{صورتان التُقطتا خلال } few{{count} صور التُقطت خلال } many{{count} صورة التُقطت خلال } other{{count} صورة التُقطت خلال }}{seconds, plural, zero{{seconds} ثانية} one{ثانية واحدة} two{ثانيتين} few{{seconds} ثوانٍ} many{{seconds} ثانية} other{{seconds} ثانية}}.",
   "reasonGroupBurstMinutes": "{count, plural, zero{{count} صورة التُقطت خلال } one{صورة واحدة التُقطت خلال } two{صورتان التُقطتا خلال } few{{count} صور التُقطت خلال } many{{count} صورة التُقطت خلال } other{{count} صورة التُقطت خلال }}{minutes, plural, zero{{minutes} دقيقة} one{دقيقة واحدة} two{دقيقتين} few{{minutes} دقائق} many{{minutes} دقيقة} other{{minutes} دقيقة}}.",
-  "reasonGroupBurstHours": "{count, plural, zero{{count} صورة التُقطت خلال } one{صورة واحدة التُقطت خلال } two{صورتان التُقطتا خلال } few{{count} صور التُقطت خلال } many{{count} صورة التُقطت خلال } other{{count} صورة التُقطت خلال }}{hours, plural, zero{{hours} ساعة} one{ساعة واحدة} two{ساعتين} few{{hours} ساعات} many{{hours} ساعة} other{{hours} ساعة}}."
+  "reasonGroupBurstHours": "{count, plural, zero{{count} صورة التُقطت خلال } one{صورة واحدة التُقطت خلال } two{صورتان التُقطتا خلال } few{{count} صور التُقطت خلال } many{{count} صورة التُقطت خلال } other{{count} صورة التُقطت خلال }}{hours, plural, zero{{hours} ساعة} one{ساعة واحدة} two{ساعتين} few{{hours} ساعات} many{{hours} ساعة} other{{hours} ساعة}}.",
+  "storageFree": "متاح {size}",
+  "storageUsed": "المستخدم {used} من {total}",
+  "categoryImages": "الصور",
+  "categoryVideos": "الفيديو",
+  "categoryAudio": "الصوت",
+  "categoryOther": "التطبيقات والنظام وأخرى",
+  "categoryNoPermission": "لم يتم منح الإذن",
+  "rulerLabel": "الصور {images}، الفيديو {videos}، الصوت {audio}، أخرى {other}، متاح {free}",
+  "rulerAudioNotMeasured": "غير مقاس",
+  "storageErrorBanner": "تعذّرت قراءة مساحة التخزين. يتم عرض الأرقام السابقة.",
+  "storageErrorTitle": "تعذّرت قراءة التخزين",
+  "storageErrorBody": "حدث خطأ أثناء قراءة مساحة تخزين الهاتف. حاول مرة أخرى.",
+  "retryButton": "إعادة المحاولة",
+  "loadingLabel": "جارٍ التحميل"
 }

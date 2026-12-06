@@ -138,6 +138,62 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0$_temp1.';
   }
+
+  @override
+  String storageFree(String size) {
+    return '$size free';
+  }
+
+  @override
+  String storageUsed(String used, String total) {
+    return '$used used of $total';
+  }
+
+  @override
+  String get categoryImages => 'Photos';
+
+  @override
+  String get categoryVideos => 'Videos';
+
+  @override
+  String get categoryAudio => 'Audio';
+
+  @override
+  String get categoryOther => 'Apps, system and other';
+
+  @override
+  String get categoryNoPermission => 'Not allowed';
+
+  @override
+  String rulerLabel(
+    String images,
+    String videos,
+    String audio,
+    String other,
+    String free,
+  ) {
+    return 'Photos $images, videos $videos, audio $audio, other $other, free $free';
+  }
+
+  @override
+  String get rulerAudioNotMeasured => 'not measured';
+
+  @override
+  String get storageErrorBanner =>
+      'Cannot read device storage. Showing the last numbers.';
+
+  @override
+  String get storageErrorTitle => 'Cannot read storage';
+
+  @override
+  String get storageErrorBody =>
+      'Something went wrong while reading the phone storage. Try again.';
+
+  @override
+  String get retryButton => 'Try again';
+
+  @override
+  String get loadingLabel => 'Loading';
 }
 
 /// The translations for English (`en_XA`).
@@ -274,4 +330,60 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
     );
     return '[$_temp0$_temp1.~~~~~~~~]';
   }
+
+  @override
+  String storageFree(String size) {
+    return '[$size ƒŕéé]';
+  }
+
+  @override
+  String storageUsed(String used, String total) {
+    return '[$used ûšéð öƒ $total~~]';
+  }
+
+  @override
+  String get categoryImages => '[Þĥöţöš~]';
+
+  @override
+  String get categoryVideos => '[Ṽîðéöš~]';
+
+  @override
+  String get categoryAudio => '[Åûðîö]';
+
+  @override
+  String get categoryOther => '[Åþþš, šýšţéɱ åñð öţĥéŕ~~~~~~]';
+
+  @override
+  String get categoryNoPermission => '[Ñöţ åļļöŵéð~~]';
+
+  @override
+  String rulerLabel(
+    String images,
+    String videos,
+    String audio,
+    String other,
+    String free,
+  ) {
+    return '[Þĥöţöš $images, ṽîðéöš $videos, åûðîö $audio, öţĥéŕ $other, ƒŕéé $free~~~~~~~~~~~~]';
+  }
+
+  @override
+  String get rulerAudioNotMeasured => '[ñöţ ɱéåšûŕéð~~~]';
+
+  @override
+  String get storageErrorBanner =>
+      '[Çåññöţ ŕéåð ðéṽîçé šţöŕåĝé. Šĥöŵîñĝ ţĥé ļåšţ ñûɱƀéŕš.~~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get storageErrorTitle => '[Çåññöţ ŕéåð šţöŕåĝé~~~~~]';
+
+  @override
+  String get storageErrorBody =>
+      '[Šöɱéţĥîñĝ ŵéñţ ŵŕöñĝ ŵĥîļé ŕéåðîñĝ ţĥé þĥöñé šţöŕåĝé. Ţŕý åĝåîñ.~~~~~~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get retryButton => '[Ţŕý åĝåîñ~~]';
+
+  @override
+  String get loadingLabel => '[Ļöåðîñĝ~]';
 }

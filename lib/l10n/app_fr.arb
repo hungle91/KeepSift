@@ -20,5 +20,19 @@
   "reasonLine": "{group} {keeper}",
   "reasonGroupBurstSeconds": "{count, plural, one{{count} photo prise en } many{{count} de photos prises en } other{{count} photos prises en }}{seconds, plural, one{{seconds} seconde} many{{seconds} de secondes} other{{seconds} secondes}}.",
   "reasonGroupBurstMinutes": "{count, plural, one{{count} photo prise en } many{{count} de photos prises en } other{{count} photos prises en }}{minutes, plural, one{{minutes} minute} many{{minutes} de minutes} other{{minutes} minutes}}.",
-  "reasonGroupBurstHours": "{count, plural, one{{count} photo prise en } many{{count} de photos prises en } other{{count} photos prises en }}{hours, plural, one{{hours} heure} many{{hours} d'heures} other{{hours} heures}}."
+  "reasonGroupBurstHours": "{count, plural, one{{count} photo prise en } many{{count} de photos prises en } other{{count} photos prises en }}{hours, plural, one{{hours} heure} many{{hours} d'heures} other{{hours} heures}}.",
+  "storageFree": "{size} libres",
+  "storageUsed": "{used} utilisés sur {total}",
+  "categoryImages": "Photos",
+  "categoryVideos": "Vidéos",
+  "categoryAudio": "Audio",
+  "categoryOther": "Applis, système et autres",
+  "categoryNoPermission": "Non autorisé",
+  "rulerLabel": "Photos {images}, vidéos {videos}, audio {audio}, autres {other}, libre {free}",
+  "rulerAudioNotMeasured": "non mesuré",
+  "storageErrorBanner": "Impossible de lire le stockage. Affichage des derniers chiffres.",
+  "storageErrorTitle": "Stockage illisible",
+  "storageErrorBody": "Erreur lors de la lecture du stockage du téléphone. Réessayez.",
+  "retryButton": "Réessayer",
+  "loadingLabel": "Chargement"
 }

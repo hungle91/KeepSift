@@ -20,5 +20,19 @@
   "reasonLine": "{group} {keeper}",
   "reasonGroupBurstSeconds": "{count, plural, one{{count} foto tomada en } many{{count} de fotos tomadas en } other{{count} fotos tomadas en }}{seconds, plural, one{{seconds} segundo} many{{seconds} de segundos} other{{seconds} segundos}}.",
   "reasonGroupBurstMinutes": "{count, plural, one{{count} foto tomada en } many{{count} de fotos tomadas en } other{{count} fotos tomadas en }}{minutes, plural, one{{minutes} minuto} many{{minutes} de minutos} other{{minutes} minutos}}.",
-  "reasonGroupBurstHours": "{count, plural, one{{count} foto tomada en } many{{count} de fotos tomadas en } other{{count} fotos tomadas en }}{hours, plural, one{{hours} hora} many{{hours} de horas} other{{hours} horas}}."
+  "reasonGroupBurstHours": "{count, plural, one{{count} foto tomada en } many{{count} de fotos tomadas en } other{{count} fotos tomadas en }}{hours, plural, one{{hours} hora} many{{hours} de horas} other{{hours} horas}}.",
+  "storageFree": "{size} libres",
+  "storageUsed": "{used} usados de {total}",
+  "categoryImages": "Fotos",
+  "categoryVideos": "Vídeos",
+  "categoryAudio": "Audio",
+  "categoryOther": "Apps, sistema y otros",
+  "categoryNoPermission": "Sin permiso",
+  "rulerLabel": "Fotos {images}, vídeos {videos}, audio {audio}, otros {other}, libre {free}",
+  "rulerAudioNotMeasured": "sin medir",
+  "storageErrorBanner": "No se pudo leer el almacenamiento. Se muestran las últimas cifras.",
+  "storageErrorTitle": "No se pudo leer el almacenamiento",
+  "storageErrorBody": "Algo falló al leer el almacenamiento del teléfono. Inténtalo de nuevo.",
+  "retryButton": "Reintentar",
+  "loadingLabel": "Cargando"
 }

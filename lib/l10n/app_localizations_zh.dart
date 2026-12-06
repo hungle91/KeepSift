@@ -115,6 +115,60 @@ class AppLocalizationsZh extends AppLocalizations {
     );
     return '$_temp0内拍摄的 $count 张照片。';
   }
+
+  @override
+  String storageFree(String size) {
+    return '可用 $size';
+  }
+
+  @override
+  String storageUsed(String used, String total) {
+    return '已用 $used，共 $total';
+  }
+
+  @override
+  String get categoryImages => '照片';
+
+  @override
+  String get categoryVideos => '视频';
+
+  @override
+  String get categoryAudio => '音频';
+
+  @override
+  String get categoryOther => '应用、系统和其他';
+
+  @override
+  String get categoryNoPermission => '未授权';
+
+  @override
+  String rulerLabel(
+    String images,
+    String videos,
+    String audio,
+    String other,
+    String free,
+  ) {
+    return '照片 $images，视频 $videos，音频 $audio，其他 $other，可用 $free';
+  }
+
+  @override
+  String get rulerAudioNotMeasured => '未测量';
+
+  @override
+  String get storageErrorBanner => '无法读取存储空间。正在显示上次的数据。';
+
+  @override
+  String get storageErrorTitle => '无法读取存储空间';
+
+  @override
+  String get storageErrorBody => '读取手机存储空间时出错。请重试。';
+
+  @override
+  String get retryButton => '重试';
+
+  @override
+  String get loadingLabel => '正在加载';
 }
 
 /// The translations for Chinese, as used in Taiwan, using the Han script (`zh_Hant_TW`).
@@ -227,4 +281,58 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
     );
     return '$_temp0內拍攝的 $count 張照片。';
   }
+
+  @override
+  String storageFree(String size) {
+    return '可用 $size';
+  }
+
+  @override
+  String storageUsed(String used, String total) {
+    return '已使用 $used，共 $total';
+  }
+
+  @override
+  String get categoryImages => '相片';
+
+  @override
+  String get categoryVideos => '影片';
+
+  @override
+  String get categoryAudio => '音訊';
+
+  @override
+  String get categoryOther => '應用程式、系統及其他';
+
+  @override
+  String get categoryNoPermission => '未授權';
+
+  @override
+  String rulerLabel(
+    String images,
+    String videos,
+    String audio,
+    String other,
+    String free,
+  ) {
+    return '相片 $images，影片 $videos，音訊 $audio，其他 $other，可用 $free';
+  }
+
+  @override
+  String get rulerAudioNotMeasured => '未測量';
+
+  @override
+  String get storageErrorBanner => '無法讀取儲存空間。正在顯示上次的數據。';
+
+  @override
+  String get storageErrorTitle => '無法讀取儲存空間';
+
+  @override
+  String get storageErrorBody => '讀取手機儲存空間時發生錯誤。請再試一次。';
+
+  @override
+  String get retryButton => '重試';
+
+  @override
+  String get loadingLabel => '載入中';
 }

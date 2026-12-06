@@ -115,4 +115,58 @@ class AppLocalizationsJa extends AppLocalizations {
     );
     return '$_temp0以内に撮影された$count枚の写真。';
   }
+
+  @override
+  String storageFree(String size) {
+    return '空き $size';
+  }
+
+  @override
+  String storageUsed(String used, String total) {
+    return '$total中 $used 使用';
+  }
+
+  @override
+  String get categoryImages => '写真';
+
+  @override
+  String get categoryVideos => '動画';
+
+  @override
+  String get categoryAudio => '音声';
+
+  @override
+  String get categoryOther => 'アプリ、システム、その他';
+
+  @override
+  String get categoryNoPermission => '許可されていません';
+
+  @override
+  String rulerLabel(
+    String images,
+    String videos,
+    String audio,
+    String other,
+    String free,
+  ) {
+    return '写真 $images、動画 $videos、音声 $audio、その他 $other、空き $free';
+  }
+
+  @override
+  String get rulerAudioNotMeasured => '未計測';
+
+  @override
+  String get storageErrorBanner => 'ストレージを読み取れませんでした。前回の数値を表示しています。';
+
+  @override
+  String get storageErrorTitle => 'ストレージを読み取れません';
+
+  @override
+  String get storageErrorBody => '端末のストレージの読み取り中に問題が発生しました。もう一度お試しください。';
+
+  @override
+  String get retryButton => '再試行';
+
+  @override
+  String get loadingLabel => '読み込み中';
 }

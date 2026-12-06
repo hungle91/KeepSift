@@ -138,4 +138,60 @@ class AppLocalizationsHi extends AppLocalizations {
     );
     return '$count फ़ोटो $_temp0$_temp1';
   }
+
+  @override
+  String storageFree(String size) {
+    return '$size खाली';
+  }
+
+  @override
+  String storageUsed(String used, String total) {
+    return '$total में से $used उपयोग में';
+  }
+
+  @override
+  String get categoryImages => 'फ़ोटो';
+
+  @override
+  String get categoryVideos => 'वीडियो';
+
+  @override
+  String get categoryAudio => 'ऑडियो';
+
+  @override
+  String get categoryOther => 'ऐप्स, सिस्टम और अन्य';
+
+  @override
+  String get categoryNoPermission => 'अनुमति नहीं दी गई';
+
+  @override
+  String rulerLabel(
+    String images,
+    String videos,
+    String audio,
+    String other,
+    String free,
+  ) {
+    return 'फ़ोटो $images, वीडियो $videos, ऑडियो $audio, अन्य $other, खाली $free';
+  }
+
+  @override
+  String get rulerAudioNotMeasured => 'मापा नहीं गया';
+
+  @override
+  String get storageErrorBanner =>
+      'स्टोरेज पढ़ा नहीं जा सका। पिछली संख्याएँ दिखाई जा रही हैं।';
+
+  @override
+  String get storageErrorTitle => 'स्टोरेज पढ़ा नहीं जा सका';
+
+  @override
+  String get storageErrorBody =>
+      'फ़ोन का स्टोरेज पढ़ते समय कुछ गड़बड़ हुई। फिर से कोशिश करें।';
+
+  @override
+  String get retryButton => 'फिर से कोशिश करें';
+
+  @override
+  String get loadingLabel => 'लोड हो रहा है';
 }

@@ -156,5 +156,91 @@
         "type": "int"
       }
     }
+  },
+  "storageFree": "{size} free",
+  "@storageFree": {
+    "description": "Big number at the top of Home: how much storage is free. {size} is already formatted with its unit, e.g. \"9.4 GB\". Max 30 characters.",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "storageUsed": "{used} used of {total}",
+  "@storageUsed": {
+    "description": "Line under the big number on Home: used storage out of total. {used} and {total} are already formatted with their units, e.g. \"118.6 GB\". Max 40 characters.",
+    "placeholders": {
+      "used": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryImages": "Photos",
+  "@categoryImages": {
+    "description": "Name of the photos category row on Home. Max 20 characters."
+  },
+  "categoryVideos": "Videos",
+  "@categoryVideos": {
+    "description": "Name of the videos category row on Home. Max 20 characters."
+  },
+  "categoryAudio": "Audio",
+  "@categoryAudio": {
+    "description": "Name of the audio category row on Home. Max 20 characters."
+  },
+  "categoryOther": "Apps, system and other",
+  "@categoryOther": {
+    "description": "Name of the fourth category row on Home: used space that photos, videos and audio do not account for. Wraps. Max 40 characters."
+  },
+  "categoryNoPermission": "Not allowed",
+  "@categoryNoPermission": {
+    "description": "Replaces the size on the audio row of Home when the user has not granted audio access. Max 20 characters."
+  },
+  "rulerLabel": "Photos {images}, videos {videos}, audio {audio}, other {other}, free {free}",
+  "@rulerLabel": {
+    "description": "Screen-reader label of the storage bar on Home, reading every category size. The sizes are already formatted with their units. {audio} is a size or the phrase for \"not measured\".",
+    "placeholders": {
+      "images": {
+        "type": "String"
+      },
+      "videos": {
+        "type": "String"
+      },
+      "audio": {
+        "type": "String"
+      },
+      "other": {
+        "type": "String"
+      },
+      "free": {
+        "type": "String"
+      }
+    }
+  },
+  "rulerAudioNotMeasured": "not measured",
+  "@rulerAudioNotMeasured": {
+    "description": "Replaces the audio size in the storage bar's screen-reader label when audio access is not granted. Max 20 characters."
+  },
+  "storageErrorBanner": "Cannot read device storage. Showing the last numbers.",
+  "@storageErrorBanner": {
+    "description": "Banner on Home when reading the storage figures failed but an earlier reading is still shown. A Try again button follows it. Wraps. Max 70 characters."
+  },
+  "storageErrorTitle": "Cannot read storage",
+  "@storageErrorTitle": {
+    "description": "Title of the full-screen error on Home when reading the storage figures failed and there is nothing earlier to show. Max 40 characters."
+  },
+  "storageErrorBody": "Something went wrong while reading the phone storage. Try again.",
+  "@storageErrorBody": {
+    "description": "One sentence under the title of the full-screen error on Home. Wraps. Max 80 characters."
+  },
+  "retryButton": "Try again",
+  "@retryButton": {
+    "description": "Button that repeats a failed action. Max 20 characters."
+  },
+  "loadingLabel": "Loading",
+  "@loadingLabel": {
+    "description": "Screen-reader label of the placeholder shown while Home loads. Max 20 characters."
   }
 }

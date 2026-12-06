@@ -1,6 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
+import 'data/core_api.g.dart';
+import 'data/storage_repository.dart';
 import 'l10n/app_localizations.dart';
 import 'ui/app_shell.dart';
 import 'ui/theme.dart';
@@ -38,10 +41,20 @@ void main() {
 }
 
 class KeepSiftApp extends StatelessWidget {
-  const KeepSiftApp({super.key});
+  const KeepSiftApp({super.key, this.storage});
+
+  /// Replaced only by tests.
+  final StorageRepository? storage;
 
   @override
   Widget build(BuildContext context) {
+    return Provider(
+      create: (_) => storage ?? StorageRepository(CoreHostApi()),
+      child: _app(),
+    );
+  }
+
+  Widget _app() {
     return MaterialApp(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       // Not AppLocalizations.localizationsDelegates: gen_l10n still lists the SDK's

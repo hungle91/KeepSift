@@ -1,18 +1,286 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
+import '../data/core_api.g.dart';
+import '../data/storage_repository.dart';
 import '../l10n/app_localizations.dart';
+import '../logic/format_size.dart';
+import '../logic/home_view_model.dart';
+import '../logic/other_bytes.dart';
+import 'category_row.dart';
+import 'state_view.dart';
+import 'status_banner.dart';
+import 'storage_ruler.dart';
+import 'theme.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
   @override
+  Widget build(BuildContext context) => ChangeNotifierProvider(
+    create: (context) =>
+        HomeViewModel(context.read<StorageRepository>())..load(),
+    child: const _HomeBody(),
+  );
+}
+
+class _HomeBody extends StatefulWidget {
+  const _HomeBody();
+
+  @override
+  State<_HomeBody> createState() => _HomeBodyState();
+}
+
+class _HomeBodyState extends State<_HomeBody> with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      context.read<HomeViewModel>().load();
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final model = context.watch<HomeViewModel>();
+    final summary = model.summary;
+    // With no figures at all the retry button is the screen's one filled button.
+    final noFigures = summary == null && model.failed;
     return Scaffold(
       appBar: AppBar(title: Text(l10n.appTitle)),
-      body: Center(
-        // Disabled until the native scan is implemented.
-        child: FilledButton(onPressed: null, child: Text(l10n.scanButton)),
+      body: Column(
+        children: [
+          Expanded(
+            child: CustomScrollView(
+              slivers: [
+                if (summary != null)
+                  SliverPadding(
+                    padding: const EdgeInsetsDirectional.fromSTEB(
+                      Space.s16,
+                      Space.s8,
+                      Space.s16,
+                      Space.s16,
+                    ),
+                    sliver: SliverList.list(
+                      children: [
+                        if (model.failed) ...[
+                          StatusBanner(
+                            message: l10n.storageErrorBanner,
+                            actionLabel: l10n.retryButton,
+                            onAction: model.load,
+                          ),
+                          const SizedBox(height: Space.s16),
+                        ],
+                        _Figures(summary),
+                        const SizedBox(height: Space.s16),
+                        _Categories(summary),
+                      ],
+                    ),
+                  )
+                else if (noFigures)
+                  SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: StateView(
+                      icon: Icons.error,
+                      title: l10n.storageErrorTitle,
+                      body: l10n.storageErrorBody,
+                      actionLabel: l10n.retryButton,
+                      onAction: model.load,
+                    ),
+                  )
+                else
+                  const SliverToBoxAdapter(child: _Skeleton()),
+              ],
+            ),
+          ),
+          if (summary != null)
+            SafeArea(
+              top: false,
+              child: Padding(
+                padding: const EdgeInsetsDirectional.fromSTEB(
+                  Space.s16,
+                  Space.s8,
+                  Space.s16,
+                  Space.s16,
+                ),
+                child: FilledButton(
+                  // Disabled until the scan screen exists.
+                  onPressed: null,
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size.fromHeight(56),
+                    textStyle: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  child: Text(l10n.scanButton),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Figures extends StatelessWidget {
+  const _Figures(this.summary);
+
+  final StorageSummary summary;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final colors = theme.extension<CategoryColors>()!;
+    String size(int bytes) => formatSize(l10n, bytes);
+    final audio = summary.audioBytes;
+    final other = otherBytes(summary);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Semantics(
+          header: true,
+          child: Text(
+            l10n.storageFree(size(summary.freeBytes)),
+            style: theme.textTheme.displaySmall!.copyWith(
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+          ),
+        ),
+        Text(
+          l10n.storageUsed(
+            size(summary.totalBytes - summary.freeBytes),
+            size(summary.totalBytes),
+          ),
+          style: theme.textTheme.bodyMedium!.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+        ),
+        const SizedBox(height: 12),
+        StorageRuler(
+          label: l10n.rulerLabel(
+            size(summary.imageBytes),
+            size(summary.videoBytes),
+            audio == null ? l10n.rulerAudioNotMeasured : size(audio),
+            size(other),
+            size(summary.freeBytes),
+          ),
+          segments: [
+            RulerSegment(summary.imageBytes, colors.image),
+            RulerSegment(summary.videoBytes, colors.video),
+            RulerSegment(audio ?? 0, colors.audio),
+            RulerSegment(other, colors.other),
+            RulerSegment(summary.freeBytes, colors.free),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class _Categories extends StatelessWidget {
+  const _Categories(this.summary);
+
+  final StorageSummary summary;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final colors = Theme.of(context).extension<CategoryColors>()!;
+    final audio = summary.audioBytes;
+    return Card(
+      elevation: 0,
+      margin: EdgeInsets.zero,
+      color: Theme.of(context).colorScheme.surfaceContainerLow,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(Radii.md),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: Space.s4),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            CategoryRow(
+              color: colors.image,
+              label: l10n.categoryImages,
+              value: formatSize(l10n, summary.imageBytes),
+            ),
+            CategoryRow(
+              color: colors.video,
+              label: l10n.categoryVideos,
+              value: formatSize(l10n, summary.videoBytes),
+            ),
+            CategoryRow(
+              color: colors.audio,
+              label: l10n.categoryAudio,
+              value: audio == null
+                  ? l10n.categoryNoPermission
+                  : formatSize(l10n, audio),
+            ),
+            CategoryRow(
+              color: colors.other,
+              label: l10n.categoryOther,
+              value: formatSize(l10n, otherBytes(summary)),
+              info: true,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Grey blocks laid out like the content. Appears only after a second, so a
+/// quick read never flashes it.
+class _Skeleton extends StatelessWidget {
+  const _Skeleton();
+
+  @override
+  Widget build(BuildContext context) {
+    final color = Theme.of(context).colorScheme.surfaceContainerHigh;
+    Widget block(double height, [double? fraction]) => FractionallySizedBox(
+      widthFactor: fraction ?? 1,
+      alignment: AlignmentDirectional.centerStart,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: color,
+          borderRadius: BorderRadius.circular(Radii.md),
+        ),
+        child: SizedBox(height: height),
+      ),
+    );
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(seconds: 1),
+      builder: (context, t, child) => t < 1 ? const SizedBox() : child!,
+      child: Padding(
+        padding: const EdgeInsetsDirectional.fromSTEB(
+          Space.s16,
+          Space.s8,
+          Space.s16,
+          Space.s16,
+        ),
+        child: Semantics(
+          label: AppLocalizations.of(context).loadingLabel,
+          container: true,
+          child: ExcludeSemantics(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: Space.s16,
+              children: [block(44, 0.7), block(16), block(232), block(76)],
+            ),
+          ),
+        ),
       ),
     );
   }
