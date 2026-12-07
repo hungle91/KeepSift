@@ -17,6 +17,12 @@ interface MediaIndexDao {
     @Query("SELECT * FROM media_index")
     fun all(): List<MediaEntry>
 
+    @Query("SELECT * FROM media_index WHERE media_id IN (:mediaIds)")
+    fun byIdsChunk(mediaIds: List<Long>): List<MediaEntry>
+
+    @Transaction
+    fun byIds(mediaIds: List<Long>): List<MediaEntry> = mediaIds.chunked(MAX_BOUND_IDS).flatMap(::byIdsChunk)
+
     @Query("DELETE FROM media_index WHERE media_id IN (:mediaIds)")
     fun deleteChunk(mediaIds: List<Long>)
 

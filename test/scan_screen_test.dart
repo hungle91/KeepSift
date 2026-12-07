@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'support/fake_permissions.dart';
 import 'support/lifecycle.dart';
+import 'support/fake_media.dart';
 import 'support/fake_scan.dart';
 import 'support/fake_storage.dart';
 
@@ -32,7 +33,12 @@ Future<void> openScan(
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
-    KeepSiftApp(storage: FakeStorage(), scan: scan, permissions: permissions),
+    KeepSiftApp(
+      storage: FakeStorage(),
+      scan: scan,
+      media: FakeMediaRepository(),
+      permissions: permissions,
+    ),
   );
   await tester.pump();
   await tester.tap(find.byType(FilledButton));
@@ -206,10 +212,11 @@ void main() {
 
     await emit(tester, scan, ScanCancelled());
     expect(find.text('Scanning'), findsNothing);
+    expect(find.text('Scan results'), findsNothing);
     expect(scanButton, findsOneWidget);
   });
 
-  testWidgets('a result leaves the screen', (tester) async {
+  testWidgets('a result opens S04 in place of the screen', (tester) async {
     final scan = FakeScanRepository();
     await openScan(tester, scan, FakePermissions());
     await emit(
@@ -220,6 +227,10 @@ void main() {
     await emit(tester, scan, sampleResult());
 
     expect(find.text('Scanning'), findsNothing);
+    expect(find.text('Scan results'), findsOneWidget);
+
+    await tester.pageBack();
+    await tester.pump(const Duration(milliseconds: 500));
     expect(scanButton, findsOneWidget);
   });
 

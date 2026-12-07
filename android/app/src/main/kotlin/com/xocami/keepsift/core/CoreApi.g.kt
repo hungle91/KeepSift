@@ -410,6 +410,74 @@ data class DupGroup (
 }
 
 /**
+ * A photo as the index shows it now. [uri] is the `content://` address, for the viewer
+ * and the system dialogs; Dart cannot draw it, so it asks [CoreHostApi.thumbnail].
+ *
+ * Generated class from Pigeon that represents data sent in messages.
+ */
+data class MediaItem (
+  val id: Long,
+  val uri: String,
+  val sizeBytes: Long,
+  /** When the photo was taken; the file's modified time if it has no taken time. */
+  val dateMillis: Long,
+  /** Null when MediaStore has no folder name. */
+  val folder: String? = null,
+  val width: Long,
+  val height: Long
+)
+ {
+  companion object {
+    fun fromList(pigeonVar_list: List<Any?>): MediaItem {
+      val id = pigeonVar_list[0] as Long
+      val uri = pigeonVar_list[1] as String
+      val sizeBytes = pigeonVar_list[2] as Long
+      val dateMillis = pigeonVar_list[3] as Long
+      val folder = pigeonVar_list[4] as String?
+      val width = pigeonVar_list[5] as Long
+      val height = pigeonVar_list[6] as Long
+      return MediaItem(id, uri, sizeBytes, dateMillis, folder, width, height)
+    }
+  }
+  fun toList(): List<Any?> {
+    return listOf(
+      id,
+      uri,
+      sizeBytes,
+      dateMillis,
+      folder,
+      width,
+      height,
+    )
+  }
+  override fun equals(other: Any?): Boolean {
+    if (other == null || other.javaClass != javaClass) {
+      return false
+    }
+    if (this === other) {
+      return true
+    }
+    val other = other as MediaItem
+    return CoreApiPigeonUtils.deepEquals(this.id, other.id) && CoreApiPigeonUtils.deepEquals(this.uri, other.uri) && CoreApiPigeonUtils.deepEquals(this.sizeBytes, other.sizeBytes) && CoreApiPigeonUtils.deepEquals(this.dateMillis, other.dateMillis) && CoreApiPigeonUtils.deepEquals(this.folder, other.folder) && CoreApiPigeonUtils.deepEquals(this.width, other.width) && CoreApiPigeonUtils.deepEquals(this.height, other.height)
+  }
+
+  override fun hashCode(): Int {
+    var result = javaClass.hashCode()
+    result = 31 * result + CoreApiPigeonUtils.deepHash(this.id)
+    result = 31 * result + CoreApiPigeonUtils.deepHash(this.uri)
+    result = 31 * result + CoreApiPigeonUtils.deepHash(this.sizeBytes)
+    result = 31 * result + CoreApiPigeonUtils.deepHash(this.dateMillis)
+    result = 31 * result + CoreApiPigeonUtils.deepHash(this.folder)
+    result = 31 * result + CoreApiPigeonUtils.deepHash(this.width)
+    result = 31 * result + CoreApiPigeonUtils.deepHash(this.height)
+    return result
+  }
+  override fun toString(): String {
+    return "MediaItem(id=$id, uri=$uri, sizeBytes=$sizeBytes, dateMillis=$dateMillis, folder=$folder, width=$width, height=$height)"
+  }
+}
+
+/**
  * Each scan ends with exactly one [ScanResult], [ScanCancelled] or [ScanFailed].
  *
  * Generated class from Pigeon that represents data sent in messages.
@@ -626,20 +694,25 @@ private open class CoreApiPigeonCodec : StandardMessageCodec() {
       }
       137.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          ScanProgress.fromList(it)
+          MediaItem.fromList(it)
         }
       }
       138.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          ScanResult.fromList(it)
+          ScanProgress.fromList(it)
         }
       }
       139.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          ScanCancelled.fromList(it)
+          ScanResult.fromList(it)
         }
       }
       140.toByte() -> {
+        (readValue(buffer) as? List<Any?>)?.let {
+          ScanCancelled.fromList(it)
+        }
+      }
+      141.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
           ScanFailed.fromList(it)
         }
@@ -681,20 +754,24 @@ private open class CoreApiPigeonCodec : StandardMessageCodec() {
         stream.write(136)
         writeValue(stream, value.toList())
       }
-      is ScanProgress -> {
+      is MediaItem -> {
         stream.write(137)
         writeValue(stream, value.toList())
       }
-      is ScanResult -> {
+      is ScanProgress -> {
         stream.write(138)
         writeValue(stream, value.toList())
       }
-      is ScanCancelled -> {
+      is ScanResult -> {
         stream.write(139)
         writeValue(stream, value.toList())
       }
-      is ScanFailed -> {
+      is ScanCancelled -> {
         stream.write(140)
+        writeValue(stream, value.toList())
+      }
+      is ScanFailed -> {
+        stream.write(141)
         writeValue(stream, value.toList())
       }
       else -> super.writeValue(stream, value)
@@ -722,6 +799,10 @@ interface CoreHostApi {
    * member gone from the index are left out.
    */
   suspend fun lastResult(): ScanResult?
+  /** The indexed photos among [ids], in no fixed order; an id no longer in the index is left out. */
+  suspend fun mediaItems(ids: List<Long>): List<MediaItem>
+  /** A JPEG of at most [size] px a side, or null when the system cannot make one. */
+  suspend fun thumbnail(mediaId: Long, size: Long): ByteArray?
   /** False when the user dismisses the system confirmation dialog. */
   suspend fun trash(mediaIds: List<Long>): Boolean
   suspend fun restore(mediaIds: List<Long>): Boolean
@@ -809,6 +890,45 @@ interface CoreHostApi {
             CoroutineScope(Dispatchers.Main).launch {
               val wrapped: List<Any?> = try {
                 listOf(api.lastResult())
+              } catch (exception: Throwable) {
+                CoreApiPigeonUtils.wrapError(exception)
+              }
+              reply.reply(wrapped)
+            }
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.keepsift.CoreHostApi.mediaItems$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { message, reply ->
+            val args = message as List<Any?>
+            val idsArg = args[0] as List<Long>
+            CoroutineScope(Dispatchers.Main).launch {
+              val wrapped: List<Any?> = try {
+                listOf(api.mediaItems(idsArg))
+              } catch (exception: Throwable) {
+                CoreApiPigeonUtils.wrapError(exception)
+              }
+              reply.reply(wrapped)
+            }
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.keepsift.CoreHostApi.thumbnail$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { message, reply ->
+            val args = message as List<Any?>
+            val mediaIdArg = args[0] as Long
+            val sizeArg = args[1] as Long
+            CoroutineScope(Dispatchers.Main).launch {
+              val wrapped: List<Any?> = try {
+                listOf(api.thumbnail(mediaIdArg, sizeArg))
               } catch (exception: Throwable) {
                 CoreApiPigeonUtils.wrapError(exception)
               }

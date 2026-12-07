@@ -43,8 +43,16 @@ abstract class KeepSiftDatabase : RoomDatabase() {
     abstract fun cleanupLog(): CleanupLogDao
 
     companion object {
+        @Volatile
+        private var shared: KeepSiftDatabase? = null
+
+        /** The one instance of the process, shared by the scan and the bridge. */
+        fun get(context: Context): KeepSiftDatabase = shared ?: synchronized(this) {
+            shared ?: open(context).also { shared = it }
+        }
+
         /** Call once per process and share the instance. */
-        fun open(context: Context): KeepSiftDatabase = Room.databaseBuilder(
+        private fun open(context: Context): KeepSiftDatabase = Room.databaseBuilder(
             context.applicationContext,
             KeepSiftDatabase::class.java,
             // Outside Auto Backup: hashes must never leave the device (§9).

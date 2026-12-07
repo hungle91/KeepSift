@@ -4,12 +4,14 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'data/core_api.g.dart';
+import 'data/media_repository.dart';
 import 'data/permission_repository.dart';
 import 'data/scan_repository.dart';
 import 'data/settings_repository.dart';
 import 'data/storage_repository.dart';
 import 'l10n/app_localizations.dart';
 import 'logic/media_permission_view_model.dart';
+import 'logic/results_view_model.dart';
 import 'logic/scan_view_model.dart';
 import 'ui/app_shell.dart';
 import 'ui/onboarding_screen.dart';
@@ -54,6 +56,7 @@ class KeepSiftApp extends StatelessWidget {
     super.key,
     this.storage,
     this.scan,
+    this.media,
     this.permissions,
     this.settings,
   });
@@ -61,6 +64,7 @@ class KeepSiftApp extends StatelessWidget {
   /// Replaced only by tests.
   final StorageRepository? storage;
   final ScanRepository? scan;
+  final MediaRepository? media;
   final PermissionRepository? permissions;
 
   /// Null skips onboarding: only tests leave it out.
@@ -71,6 +75,7 @@ class KeepSiftApp extends StatelessWidget {
     return MultiProvider(
       providers: [
         Provider(create: (_) => storage ?? StorageRepository(CoreHostApi())),
+        Provider(create: (_) => media ?? MediaRepository(CoreHostApi())),
         Provider(
           create: (_) =>
               permissions ?? PermissionRepository(PermissionHostApi()),
@@ -85,6 +90,13 @@ class KeepSiftApp extends StatelessWidget {
         ChangeNotifierProvider(
           create: (_) =>
               ScanViewModel(scan ?? ScanRepository(CoreHostApi()))..load(),
+        ),
+        // Lazy: created by S04 on first open; S05 and S07 share its selection.
+        ChangeNotifierProvider(
+          create: (context) => ResultsViewModel(
+            context.read<ScanViewModel>(),
+            context.read<MediaRepository>(),
+          ),
         ),
       ],
       child: _app(),

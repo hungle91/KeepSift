@@ -339,4 +339,161 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get limitedAccessAllowAll => 'सभी की अनुमति दें';
+
+  @override
+  String get resultsTitle => 'स्कैन के नतीजे';
+
+  @override
+  String resultsGroups(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count समूहों से खाली हो सकते हैं',
+      one: '$count समूह से खाली हो सकते हैं',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsSkipped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count न पढ़े जा सकने वाले आइटम छोड़े गए',
+      one: '$count न पढ़ा जा सकने वाला आइटम छोड़ा गया',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsScanned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count फ़ोटो देखी गईं',
+      one: '$count फ़ोटो देखी गई',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsJoin(String first, String second) {
+    return '$first · $second';
+  }
+
+  @override
+  String get filterLabel => 'समूह फ़िल्टर करें';
+
+  @override
+  String get filterAll => 'सभी';
+
+  @override
+  String get filterExact => '100% एक जैसी';
+
+  @override
+  String get filterBurst => 'लगातार खींची गई';
+
+  @override
+  String groupTitleExact(String size) {
+    return '100% एक जैसी · $size खाली होंगे';
+  }
+
+  @override
+  String groupTitleBurst(String size) {
+    return 'लगातार खींची गई · $size खाली होंगे';
+  }
+
+  @override
+  String get groupSelectLabel => 'रखी जाने वाली फ़ोटो छोड़कर सभी चुनें';
+
+  @override
+  String get thumbKeep => 'रखें';
+
+  @override
+  String thumbLabel(int position, String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'kept': 'फ़ोटो $position, रखी जाएगी, चुनी नहीं गई',
+      'selected': 'फ़ोटो $position, चुनी गई',
+      'other': 'फ़ोटो $position, चुनी नहीं गई',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String thumbMoreLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count और फ़ोटो दिखाएँ',
+      one: '$count और फ़ोटो दिखाएँ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get resultsEmptyTitle => 'कोई डुप्लिकेट फ़ोटो नहीं मिली';
+
+  @override
+  String get resultsHomeButton => 'होम पर वापस जाएँ';
+
+  @override
+  String get resultsErrorBody =>
+      'स्कैन का नतीजा पढ़ा नहीं जा सका। कुछ भी नहीं हटाया गया।';
+
+  @override
+  String get resultsRescanButton => 'फिर से स्कैन करें';
+
+  @override
+  String get resultsFilterEmptyExact => 'कोई एक जैसा समूह नहीं बचा';
+
+  @override
+  String get resultsFilterEmptyBurst =>
+      'लगातार खींची गई फ़ोटो का कोई समूह नहीं बचा';
+
+  @override
+  String get resultsFilterEmptyBody => 'बाकी समूह अभी भी हैं।';
+
+  @override
+  String get resultsShowAll => 'सभी दिखाएँ';
+
+  @override
+  String whatIfSelected(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count फ़ोटो चुनी गईं',
+      one: '$count फ़ोटो चुनी गई',
+    );
+    return '$_temp0 · $size';
+  }
+
+  @override
+  String whatIfTrashNote(String size) {
+    return 'ट्रैश में $size तब तक जगह घेरे रहते हैं, जब तक आप उन्हें हमेशा के लिए नहीं हटाते।';
+  }
+
+  @override
+  String get whatIfTrashButton => 'ट्रैश में भेजें · 30 दिन में वापस लाएँ';
+
+  @override
+  String whatIfDeleteButton(String size) {
+    return 'हमेशा के लिए हटाएँ · अभी $size खाली करें';
+  }
+
+  @override
+  String whatIfCleanButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count फ़ोटो साफ़ करें',
+      one: '$count फ़ोटो साफ़ करें',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get whatIfBarLabel => 'चुनी गई फ़ोटो';
+
+  @override
+  String get whatIfClose => 'बंद करें';
 }

@@ -356,4 +356,173 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get limitedAccessAllowAll => 'Разрешить все';
+
+  @override
+  String get resultsTitle => 'Результаты сканирования';
+
+  @override
+  String resultsGroups(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'можно освободить из $count группы',
+      many: 'можно освободить из $count групп',
+      few: 'можно освободить из $count групп',
+      one: 'можно освободить из $count группы',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsSkipped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'пропущено $count нечитаемого элемента',
+      many: 'пропущено $count нечитаемых элементов',
+      few: 'пропущено $count нечитаемых элемента',
+      one: 'пропущен $count нечитаемый элемент',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsScanned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Просмотрено $count снимка',
+      many: 'Просмотрено $count снимков',
+      few: 'Просмотрено $count снимка',
+      one: 'Просмотрен $count снимок',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsJoin(String first, String second) {
+    return '$first · $second';
+  }
+
+  @override
+  String get filterLabel => 'Фильтр групп';
+
+  @override
+  String get filterAll => 'Все';
+
+  @override
+  String get filterExact => '100% одинаковые';
+
+  @override
+  String get filterBurst => 'Серийные снимки';
+
+  @override
+  String groupTitleExact(String size) {
+    return '100% одинаковые · освободит $size';
+  }
+
+  @override
+  String groupTitleBurst(String size) {
+    return 'Серийные снимки · освободит $size';
+  }
+
+  @override
+  String get groupSelectLabel => 'Выбрать все снимки, кроме сохраняемого';
+
+  @override
+  String get thumbKeep => 'Оставить';
+
+  @override
+  String thumbLabel(int position, String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'kept': 'Снимок $position, остаётся, не выбран',
+      'selected': 'Снимок $position, выбран',
+      'other': 'Снимок $position, не выбран',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String thumbMoreLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Показать ещё $count снимка',
+      many: 'Показать ещё $count снимков',
+      few: 'Показать ещё $count снимка',
+      one: 'Показать ещё $count снимок',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get resultsEmptyTitle => 'Дубликаты снимков не найдены';
+
+  @override
+  String get resultsHomeButton => 'Назад на главную';
+
+  @override
+  String get resultsErrorBody =>
+      'Не удалось прочитать результат сканирования. Ничего не удалено.';
+
+  @override
+  String get resultsRescanButton => 'Сканировать снова';
+
+  @override
+  String get resultsFilterEmptyExact => 'Больше нет одинаковых групп';
+
+  @override
+  String get resultsFilterEmptyBurst => 'Больше нет групп серийных снимков';
+
+  @override
+  String get resultsFilterEmptyBody => 'Остальные группы на месте.';
+
+  @override
+  String get resultsShowAll => 'Показать все';
+
+  @override
+  String whatIfSelected(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Выбрано $count снимка',
+      many: 'Выбрано $count снимков',
+      few: 'Выбрано $count снимка',
+      one: 'Выбран $count снимок',
+    );
+    return '$_temp0 · $size';
+  }
+
+  @override
+  String whatIfTrashNote(String size) {
+    return 'В корзине $size продолжают занимать место, пока вы не удалите их насовсем.';
+  }
+
+  @override
+  String get whatIfTrashButton =>
+      'Переместить в корзину · отмена в течение 30 дней';
+
+  @override
+  String whatIfDeleteButton(String size) {
+    return 'Удалить насовсем · сразу освободить $size';
+  }
+
+  @override
+  String whatIfCleanButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Очистить $count снимка',
+      many: 'Очистить $count снимков',
+      few: 'Очистить $count снимка',
+      one: 'Очистить $count снимок',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get whatIfBarLabel => 'Выбранные снимки';
+
+  @override
+  String get whatIfClose => 'Закрыть';
 }

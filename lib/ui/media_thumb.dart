@@ -1,0 +1,199 @@
+import 'dart:typed_data';
+
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+
+import '../data/media_repository.dart';
+import '../l10n/app_localizations.dart';
+import 'theme.dart';
+
+const _tile = 104.0;
+
+/// C06. Selection shows as a check and a thicker border, never by color alone.
+class MediaThumb extends StatelessWidget {
+  const MediaThumb({
+    super.key,
+    required this.mediaId,
+    required this.label,
+    required this.onTap,
+    this.keep = false,
+    this.selected = false,
+  });
+
+  final int mediaId;
+  final String label;
+  final VoidCallback onTap;
+  final bool keep;
+  final bool selected;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return _Tile(
+      label: label,
+      onTap: onTap,
+      selected: selected,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          _Image(mediaId),
+          if (keep)
+            PositionedDirectional(
+              start: Space.s4,
+              bottom: Space.s4,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: scheme.tertiaryContainer,
+                  borderRadius: BorderRadius.circular(Radii.sm),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: Space.s8,
+                    vertical: 2,
+                  ),
+                  child: Text(
+                    AppLocalizations.of(context).thumbKeep,
+                    style: Theme.of(context).textTheme.labelMedium!
+                        .copyWith(color: scheme.onTertiaryContainer),
+                  ),
+                ),
+              ),
+            ),
+          if (selected)
+            PositionedDirectional(
+              end: Space.s4,
+              top: Space.s4,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: scheme.primary,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(Icons.check, size: 16, color: scheme.onPrimary),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The last tile of a group card: "+N" photos more, which opens the group.
+class MoreThumb extends StatelessWidget {
+  const MoreThumb({
+    super.key,
+    required this.count,
+    required this.label,
+    required this.onTap,
+  });
+
+  final int count;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return _Tile(
+      label: label,
+      onTap: onTap,
+      selected: false,
+      child: Center(
+        child: Text(
+          '+$count',
+          style: theme.textTheme.titleLarge!.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Tile extends StatelessWidget {
+  const _Tile({
+    required this.label,
+    required this.onTap,
+    required this.selected,
+    required this.child,
+  });
+
+  final String label;
+  final VoidCallback onTap;
+  final bool selected;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final radius = BorderRadius.circular(Radii.sm);
+    return Semantics(
+      button: true,
+      label: label,
+      excludeSemantics: true,
+      onTap: onTap,
+      child: SizedBox.square(
+        dimension: _tile,
+        child: Material(
+          color: scheme.surfaceContainerHigh,
+          borderRadius: radius,
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            child: Ink(
+              decoration: BoxDecoration(
+                borderRadius: radius,
+                border: Border.all(
+                  color: selected ? scheme.primary : scheme.outlineVariant,
+                  width: selected ? 3 : 1,
+                ),
+              ),
+              child: child,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Image extends StatefulWidget {
+  const _Image(this.mediaId);
+
+  final int mediaId;
+
+  @override
+  State<_Image> createState() => _ImageState();
+}
+
+class _ImageState extends State<_Image> {
+  late Future<Uint8List?> _bytes;
+
+  @override
+  void initState() {
+    super.initState();
+    _bytes = context.read<MediaRepository>().thumbnail(widget.mediaId);
+  }
+
+  @override
+  void didUpdateWidget(_Image old) {
+    super.didUpdateWidget(old);
+    if (old.mediaId != widget.mediaId) {
+      _bytes = context.read<MediaRepository>().thumbnail(widget.mediaId);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<Uint8List?>(
+    future: _bytes,
+    builder: (context, snapshot) {
+      final bytes = snapshot.data;
+      if (bytes == null) return const SizedBox();
+      return Image.memory(
+        bytes,
+        fit: BoxFit.cover,
+        gaplessPlayback: true,
+        excludeFromSemantics: true,
+      );
+    },
+  );
+}

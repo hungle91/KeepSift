@@ -23,7 +23,7 @@ Tính năng: F03, F10, F11, F12, F13. Mockup: [s02-home.html](prototype/s02-home
 
 Nội dung 2–5 cuộn được; nút và thanh điều hướng đứng yên.
 
-Thẻ kết quả đọc từ kết quả quét đã lưu (số nhóm và dung lượng lấy lại được), phụ đề "Kết quả lần quét gần nhất" vì kết quả chưa có thời điểm quét `[DECISION]`. Chưa biết kết quả (đang đọc hay đọc lỗi) thì không hiện thẻ; lần quét không có nhóm nào hiện thẻ "Không có ảnh trùng" (không bấm được); thẻ chưa mở S04 cho đến khi S04 xong. Số liệu đọc khi mở màn, khi bấm "Thử lại" và khi app trở lại foreground; số liệu lần trước chỉ giữ trong bộ nhớ, và vẫn hiện trong lúc đọc lại. Hàng danh mục chưa mở màn nào cho đến khi S07 và S08 xong; nút Quét vô hiệu cho đến khi S03 xong. Từ 600dp thanh điều hướng thành `NavigationRail` ở cạnh đầu, nội dung rộng tối đa 640dp (áp dụng cho cả S10, S17).
+Thẻ kết quả đọc từ kết quả quét đã lưu (số nhóm và dung lượng lấy lại được), phụ đề "Kết quả lần quét gần nhất" vì kết quả chưa có thời điểm quét `[DECISION]`. Chưa biết kết quả (đang đọc hay đọc lỗi) thì không hiện thẻ; lần quét không có nhóm nào hiện thẻ "Không có ảnh trùng" (không bấm được); thẻ có nhóm mở S04. Số liệu đọc khi mở màn, khi bấm "Thử lại" và khi app trở lại foreground; số liệu lần trước chỉ giữ trong bộ nhớ, và vẫn hiện trong lúc đọc lại. Hàng danh mục chưa mở màn nào cho đến khi S07 và S08 xong; nút Quét vô hiệu cho đến khi S03 xong. Từ 600dp thanh điều hướng thành `NavigationRail` ở cạnh đầu, nội dung rộng tối đa 640dp (áp dụng cho cả S10, S17).
 
 **Trạng thái**
 
@@ -75,11 +75,15 @@ Tính năng: F03, F23, F24, F25, F30, F31, F32, F34, F40, F41, F53. Mockup: [s04
 
 **Tương tác**
 
-- Ô chọn của thẻ: chọn hoặc bỏ mọi ảnh trừ ảnh "Giữ" (một chạm).
+- Ô chọn của thẻ: chọn hoặc bỏ mọi ảnh trừ ảnh "Giữ" (một chạm). Ô có hai trạng thái: đánh dấu khi mọi ảnh trừ ảnh "Giữ" đang được chọn, còn lại bỏ dấu; trạng thái "chọn một phần" chưa vẽ cho đến khi S05 cho chọn từng ảnh `[DECISION]`.
 - Chạm thẻ: S05 (đổi ảnh giữ, chọn từng ảnh). Chạm ảnh: S06.
 - Nhóm nhiều hơn 3 ảnh: hiện 2 ảnh, ô thứ ba ghi "+N", mở S05.
 - Hai nút xoá mở thẳng hộp thoại hệ thống. Đồng ý thì sang S09; huỷ thì ở lại, giữ lựa chọn.
 - "Tìm ảnh tương tự toàn thư viện" (F26, GĐ 1.5): dưới số lớn; Free ghi thêm "Pro" và mở S16; Pro chạy quét riêng qua S03 rồi mở danh sách "Ảnh tương tự", không chọn sẵn. Bản MVP không có nút này.
+- Dòng phụ dưới số lớn bỏ phần "bỏ qua N mục" khi không có mục nào bị bỏ qua. Nhóm "tương tự" (chỉ của quét toàn thư viện) không hiện ở màn này `[DECISION]`. Khi bộ lọc không còn nhóm, số lớn ẩn như mockup.
+- `AdSlot` (C11) chưa dựng cho đến khi có quảng cáo và UMP, nên danh sách chưa chèn khối nào; mockup giữ nguyên làm hình đích `[DECISION]`. Hai nút của `WhatIfBar` vô hiệu cho đến khi #49 và #50 xong.
+- Nhóm có một ảnh không còn trong chỉ mục (đã xoá ngoài app) bị bỏ cả nhóm khỏi danh sách và khỏi số tổng, không báo gì `[DECISION]`.
+- S05 và S06 chưa có: chạm thẻ hoặc ô "+N" và chạm ảnh mở màn trống với đúng tham số (id nhóm, id ảnh) cho đến khi #46 và #47 xong.
 - Đổi bộ lọc giữ nguyên lựa chọn; `WhatIfBar` luôn tính cả mục đang bị ẩn `[DECISION]`.
 - Bộ lọc không còn nhóm: thông báo và "Xem tất cả".
 

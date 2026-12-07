@@ -349,4 +349,169 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get limitedAccessAllowAll => 'Consenti tutte';
+
+  @override
+  String get resultsTitle => 'Risultati della scansione';
+
+  @override
+  String resultsGroups(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'possono essere liberati da $count gruppi',
+      many: 'possono essere liberati da $count di gruppi',
+      one: 'possono essere liberati da $count gruppo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsSkipped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count elementi illeggibili saltati',
+      many: '$count di elementi illeggibili saltati',
+      one: '$count elemento illeggibile saltato',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsScanned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count foto esaminate',
+      many: '$count di foto esaminate',
+      one: '$count foto esaminata',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsJoin(String first, String second) {
+    return '$first · $second';
+  }
+
+  @override
+  String get filterLabel => 'Filtra i gruppi';
+
+  @override
+  String get filterAll => 'Tutti';
+
+  @override
+  String get filterExact => 'Identiche al 100%';
+
+  @override
+  String get filterBurst => 'Scatti in sequenza';
+
+  @override
+  String groupTitleExact(String size) {
+    return 'Identiche al 100% · libera $size';
+  }
+
+  @override
+  String groupTitleBurst(String size) {
+    return 'Sequenza · libera $size';
+  }
+
+  @override
+  String get groupSelectLabel =>
+      'Seleziona tutte le foto tranne quella da tenere';
+
+  @override
+  String get thumbKeep => 'Tieni';
+
+  @override
+  String thumbLabel(int position, String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'kept': 'Foto $position, da tenere, non selezionata',
+      'selected': 'Foto $position, selezionata',
+      'other': 'Foto $position, non selezionata',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String thumbMoreLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mostra $count foto in più',
+      many: 'Mostra $count di foto in più',
+      one: 'Mostra $count foto in più',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get resultsEmptyTitle => 'Nessuna foto duplicata trovata';
+
+  @override
+  String get resultsHomeButton => 'Torna alla Home';
+
+  @override
+  String get resultsErrorBody =>
+      'Impossibile leggere il risultato della scansione. Non è stato eliminato nulla.';
+
+  @override
+  String get resultsRescanButton => 'Scansiona di nuovo';
+
+  @override
+  String get resultsFilterEmptyExact => 'Nessun gruppo identico rimasto';
+
+  @override
+  String get resultsFilterEmptyBurst =>
+      'Nessun gruppo di scatti in sequenza rimasto';
+
+  @override
+  String get resultsFilterEmptyBody => 'Gli altri gruppi ci sono ancora.';
+
+  @override
+  String get resultsShowAll => 'Mostra tutti';
+
+  @override
+  String whatIfSelected(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count foto selezionate',
+      many: '$count di foto selezionate',
+      one: '$count foto selezionata',
+    );
+    return '$_temp0 · $size';
+  }
+
+  @override
+  String whatIfTrashNote(String size) {
+    return 'Nel cestino, $size occupano ancora spazio finché non li elimini definitivamente.';
+  }
+
+  @override
+  String get whatIfTrashButton =>
+      'Sposta nel cestino · annulla entro 30 giorni';
+
+  @override
+  String whatIfDeleteButton(String size) {
+    return 'Elimina definitivamente · libera $size subito';
+  }
+
+  @override
+  String whatIfCleanButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Pulisci $count foto',
+      many: 'Pulisci $count di foto',
+      one: 'Pulisci $count foto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get whatIfBarLabel => 'Foto selezionate';
+
+  @override
+  String get whatIfClose => 'Chiudi';
 }

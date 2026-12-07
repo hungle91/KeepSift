@@ -120,7 +120,7 @@ class Scanner(
         fun get(context: Context): Scanner = instance ?: synchronized(this) {
             instance ?: run {
                 val app = context.applicationContext
-                val db = KeepSiftDatabase.open(app)
+                val db = KeepSiftDatabase.get(app)
                 Scanner(StandardScan(app, db)::run, { storedResult(db) }, ScanNotification(app))
             }.also { instance = it }
         }

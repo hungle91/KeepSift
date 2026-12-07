@@ -306,4 +306,153 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get limitedAccessAllowAll => '모두 허용';
+
+  @override
+  String get resultsTitle => '검사 결과';
+
+  @override
+  String resultsGroups(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '그룹 $count개에서 확보할 수 있음',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsSkipped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '읽을 수 없는 항목 $count개 건너뜀',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsScanned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '사진 $count장 확인함',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsJoin(String first, String second) {
+    return '$first · $second';
+  }
+
+  @override
+  String get filterLabel => '그룹 필터';
+
+  @override
+  String get filterAll => '전체';
+
+  @override
+  String get filterExact => '100% 동일';
+
+  @override
+  String get filterBurst => '연속 촬영';
+
+  @override
+  String groupTitleExact(String size) {
+    return '100% 동일 · $size 확보';
+  }
+
+  @override
+  String groupTitleBurst(String size) {
+    return '연속 촬영 · $size 확보';
+  }
+
+  @override
+  String get groupSelectLabel => '남길 사진을 제외하고 모두 선택';
+
+  @override
+  String get thumbKeep => '유지';
+
+  @override
+  String thumbLabel(int position, String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'kept': '사진 $position, 유지, 선택 안 됨',
+      'selected': '사진 $position, 선택됨',
+      'other': '사진 $position, 선택 안 됨',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String thumbMoreLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '사진 $count장 더 보기',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get resultsEmptyTitle => '중복 사진을 찾지 못했습니다';
+
+  @override
+  String get resultsHomeButton => '홈으로 돌아가기';
+
+  @override
+  String get resultsErrorBody => '검사 결과를 읽을 수 없습니다. 삭제된 항목은 없습니다.';
+
+  @override
+  String get resultsRescanButton => '다시 검사';
+
+  @override
+  String get resultsFilterEmptyExact => '100% 동일 그룹이 더 없습니다';
+
+  @override
+  String get resultsFilterEmptyBurst => '연속 촬영 그룹이 더 없습니다';
+
+  @override
+  String get resultsFilterEmptyBody => '다른 그룹은 그대로 있습니다.';
+
+  @override
+  String get resultsShowAll => '모두 보기';
+
+  @override
+  String whatIfSelected(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '사진 $count장 선택됨',
+    );
+    return '$_temp0 · $size';
+  }
+
+  @override
+  String whatIfTrashNote(String size) {
+    return '휴지통에서는 완전히 삭제하기 전까지 $size이(가) 계속 공간을 차지합니다.';
+  }
+
+  @override
+  String get whatIfTrashButton => '휴지통으로 이동 · 30일 안에 되돌리기';
+
+  @override
+  String whatIfDeleteButton(String size) {
+    return '완전히 삭제 · 지금 $size 확보';
+  }
+
+  @override
+  String whatIfCleanButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '사진 $count장 정리',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get whatIfBarLabel => '선택한 사진';
+
+  @override
+  String get whatIfClose => '닫기';
 }

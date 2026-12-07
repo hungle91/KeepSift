@@ -29,6 +29,9 @@ class ScanViewModel extends ChangeNotifier {
   /// showing figures that may be wrong.
   var resultLoaded = false;
 
+  /// The last read of the stored result threw; [load] tries again.
+  var loadFailed = false;
+
   var running = false;
 
   ScanProgress? progress;
@@ -39,11 +42,16 @@ class ScanViewModel extends ChangeNotifier {
     try {
       stored = await _repository.lastResult();
     } catch (_) {
+      if (!resultLoaded) {
+        loadFailed = true;
+        _notify();
+      }
       return;
     }
     if (resultLoaded) return;
     result = stored;
     resultLoaded = true;
+    loadFailed = false;
     _notify();
   }
 
@@ -84,6 +92,7 @@ class ScanViewModel extends ChangeNotifier {
       case ScanResult():
         result = event;
         resultLoaded = true;
+        loadFailed = false;
         _end(null);
       case ScanCancelled():
         _end(null);

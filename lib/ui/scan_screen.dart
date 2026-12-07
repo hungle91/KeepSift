@@ -6,6 +6,7 @@ import '../data/permission_repository.dart';
 import '../l10n/app_localizations.dart';
 import '../logic/media_permission_view_model.dart';
 import '../logic/scan_view_model.dart';
+import 'results_screen.dart';
 import 'state_view.dart';
 import 'theme.dart';
 
@@ -31,6 +32,7 @@ class _ScanScreenState extends State<ScanScreen> {
   late final MediaPermissionViewModel _access;
   late final PermissionRepository _permissions;
   late bool _wasRunning;
+  late final ScanResult? _resultAtOpen;
   var _cancelling = false;
   NotificationPermission? _notification;
 
@@ -41,6 +43,7 @@ class _ScanScreenState extends State<ScanScreen> {
     _access = context.read<MediaPermissionViewModel>()..addListener(_onAccess);
     _permissions = context.read<PermissionRepository>();
     _wasRunning = _model.running;
+    _resultAtOpen = _model.result;
     _model.addListener(_onModel);
     _readNotification();
   }
@@ -75,8 +78,13 @@ class _ScanScreenState extends State<ScanScreen> {
     final ended = _wasRunning && !_model.running;
     _wasRunning = _model.running;
     if (!ended || _model.failure != null || !mounted) return;
-    // A result and a cancel both leave for S02 until S04 (#44) opens the groups on a result.
-    Navigator.of(context).pop();
+    final navigator = Navigator.of(context);
+    // A cancel goes back to S02; a result takes S03's place, so Back from S04 reaches S02.
+    if (_cancelling || identical(_model.result, _resultAtOpen)) {
+      navigator.pop();
+    } else {
+      navigator.pushReplacement(ResultsScreen.page());
+    }
   }
 
   Future<void> _cancel() async {

@@ -314,4 +314,153 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get limitedAccessAllowAll => 'อนุญาตทั้งหมด';
+
+  @override
+  String get resultsTitle => 'ผลการสแกน';
+
+  @override
+  String resultsGroups(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ได้พื้นที่คืนจาก $count กลุ่ม',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsSkipped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ข้ามรายการที่อ่านไม่ได้ $count รายการ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsScanned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ตรวจดูรูป $count รูป',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsJoin(String first, String second) {
+    return '$first · $second';
+  }
+
+  @override
+  String get filterLabel => 'กรองกลุ่ม';
+
+  @override
+  String get filterAll => 'ทั้งหมด';
+
+  @override
+  String get filterExact => 'เหมือนกัน 100%';
+
+  @override
+  String get filterBurst => 'ถ่ายต่อเนื่อง';
+
+  @override
+  String groupTitleExact(String size) {
+    return 'เหมือนกัน 100% · ได้คืน $size';
+  }
+
+  @override
+  String groupTitleBurst(String size) {
+    return 'ถ่ายต่อเนื่อง · ได้คืน $size';
+  }
+
+  @override
+  String get groupSelectLabel => 'เลือกรูปทั้งหมดยกเว้นรูปที่เก็บไว้';
+
+  @override
+  String get thumbKeep => 'เก็บไว้';
+
+  @override
+  String thumbLabel(int position, String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'kept': 'รูปที่ $position เก็บไว้ ยังไม่ได้เลือก',
+      'selected': 'รูปที่ $position เลือกแล้ว',
+      'other': 'รูปที่ $position ยังไม่ได้เลือก',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String thumbMoreLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ดูอีก $count รูป',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get resultsEmptyTitle => 'ไม่พบรูปซ้ำ';
+
+  @override
+  String get resultsHomeButton => 'กลับหน้าแรก';
+
+  @override
+  String get resultsErrorBody => 'อ่านผลการสแกนไม่ได้ ยังไม่มีอะไรถูกลบ';
+
+  @override
+  String get resultsRescanButton => 'สแกนอีกครั้ง';
+
+  @override
+  String get resultsFilterEmptyExact => 'ไม่เหลือกลุ่มที่เหมือนกัน 100%';
+
+  @override
+  String get resultsFilterEmptyBurst => 'ไม่เหลือกลุ่มถ่ายต่อเนื่อง';
+
+  @override
+  String get resultsFilterEmptyBody => 'กลุ่มอื่นยังอยู่';
+
+  @override
+  String get resultsShowAll => 'แสดงทั้งหมด';
+
+  @override
+  String whatIfSelected(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'เลือกไว้ $count รูป',
+    );
+    return '$_temp0 · $size';
+  }
+
+  @override
+  String whatIfTrashNote(String size) {
+    return 'ในถังขยะ $size ยังใช้พื้นที่อยู่จนกว่าจะลบถาวร';
+  }
+
+  @override
+  String get whatIfTrashButton => 'ย้ายไปถังขยะ · เลิกทำได้ใน 30 วัน';
+
+  @override
+  String whatIfDeleteButton(String size) {
+    return 'ลบถาวร · ได้คืน $size ทันที';
+  }
+
+  @override
+  String whatIfCleanButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ล้าง $count รูป',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get whatIfBarLabel => 'รูปที่เลือก';
+
+  @override
+  String get whatIfClose => 'ปิด';
 }

@@ -340,6 +340,162 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get limitedAccessAllowAll => 'Allow all';
+
+  @override
+  String get resultsTitle => 'Scan results';
+
+  @override
+  String resultsGroups(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'can be freed from $count groups',
+      one: 'can be freed from $count group',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsSkipped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count unreadable items skipped',
+      one: '$count unreadable item skipped',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsScanned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Looked at $count photos',
+      one: 'Looked at $count photo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsJoin(String first, String second) {
+    return '$first · $second';
+  }
+
+  @override
+  String get filterLabel => 'Filter groups';
+
+  @override
+  String get filterAll => 'All';
+
+  @override
+  String get filterExact => '100% identical';
+
+  @override
+  String get filterBurst => 'Burst';
+
+  @override
+  String groupTitleExact(String size) {
+    return '100% identical · frees $size';
+  }
+
+  @override
+  String groupTitleBurst(String size) {
+    return 'Burst · frees $size';
+  }
+
+  @override
+  String get groupSelectLabel => 'Select all photos except the kept one';
+
+  @override
+  String get thumbKeep => 'Keep';
+
+  @override
+  String thumbLabel(int position, String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'kept': 'Photo $position, kept, not selected',
+      'selected': 'Photo $position, selected',
+      'other': 'Photo $position, not selected',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String thumbMoreLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Show $count more photos',
+      one: 'Show $count more photo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get resultsEmptyTitle => 'No duplicate photos found';
+
+  @override
+  String get resultsHomeButton => 'Back to Home';
+
+  @override
+  String get resultsErrorBody =>
+      'Could not read the scan result. Nothing was deleted.';
+
+  @override
+  String get resultsRescanButton => 'Scan again';
+
+  @override
+  String get resultsFilterEmptyExact => 'No identical groups left';
+
+  @override
+  String get resultsFilterEmptyBurst => 'No burst groups left';
+
+  @override
+  String get resultsFilterEmptyBody => 'The other groups are still there.';
+
+  @override
+  String get resultsShowAll => 'Show all';
+
+  @override
+  String whatIfSelected(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos selected',
+      one: '$count photo selected',
+    );
+    return '$_temp0 · $size';
+  }
+
+  @override
+  String whatIfTrashNote(String size) {
+    return 'In the trash, $size still takes up space until you delete it for good.';
+  }
+
+  @override
+  String get whatIfTrashButton => 'Move to trash · undo within 30 days';
+
+  @override
+  String whatIfDeleteButton(String size) {
+    return 'Delete for good · free $size now';
+  }
+
+  @override
+  String whatIfCleanButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Clean up $count photos',
+      one: 'Clean up $count photo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get whatIfBarLabel => 'Selected photos';
+
+  @override
+  String get whatIfClose => 'Close';
 }
 
 /// The translations for English (`en_XA`).
@@ -682,4 +838,163 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
   @override
   String get limitedAccessAllowAll => '[Åļļöŵ åļļ~~]';
+
+  @override
+  String get resultsTitle => '[Šçåñ ŕéšûļţš~~~]';
+
+  @override
+  String resultsGroups(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'çåñ ƀé ƒŕééð ƒŕöɱ $count ĝŕöûþš',
+      one: 'çåñ ƀé ƒŕééð ƒŕöɱ $count ĝŕöûþ',
+    );
+    return '[$_temp0~~~~~~~]';
+  }
+
+  @override
+  String resultsSkipped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ûñŕéåðåƀļé îţéɱš šķîþþéð',
+      one: '$count ûñŕéåðåƀļé îţéɱ šķîþþéð',
+    );
+    return '[$_temp0~~~~~~~]';
+  }
+
+  @override
+  String resultsScanned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ļööķéð åţ $count þĥöţöš',
+      one: 'Ļööķéð åţ $count þĥöţö',
+    );
+    return '[$_temp0~~~~]';
+  }
+
+  @override
+  String resultsJoin(String first, String second) {
+    return '[$first · $second]';
+  }
+
+  @override
+  String get filterLabel => '[Ƒîļţéŕ ĝŕöûþš~~~]';
+
+  @override
+  String get filterAll => '[Åļļ]';
+
+  @override
+  String get filterExact => '[100% îðéñţîçåļ~~~]';
+
+  @override
+  String get filterBurst => '[Ɓûŕšţ]';
+
+  @override
+  String groupTitleExact(String size) {
+    return '[100% îðéñţîçåļ · ƒŕééš $size~~~~~~~]';
+  }
+
+  @override
+  String groupTitleBurst(String size) {
+    return '[Ɓûŕšţ · ƒŕééš $size~~~]';
+  }
+
+  @override
+  String get groupSelectLabel =>
+      '[Šéļéçţ åļļ þĥöţöš éẋçéþţ ţĥé ķéþţ öñé~~~~~~~~~~~]';
+
+  @override
+  String get thumbKeep => '[Ķééþ]';
+
+  @override
+  String thumbLabel(int position, String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'kept': 'Þĥöţö $position, ķéþţ, ñöţ šéļéçţéð',
+      'selected': 'Þĥöţö $position, šéļéçţéð',
+      'other': 'Þĥöţö $position, ñöţ šéļéçţéð',
+    });
+    return '[$_temp0~~~~~~~~]';
+  }
+
+  @override
+  String thumbMoreLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Šĥöŵ $count ɱöŕé þĥöţöš',
+      one: 'Šĥöŵ $count ɱöŕé þĥöţö',
+    );
+    return '[$_temp0~~~~]';
+  }
+
+  @override
+  String get resultsEmptyTitle => '[Ñö ðûþļîçåţé þĥöţöš ƒöûñð~~~~~~~]';
+
+  @override
+  String get resultsHomeButton => '[Ɓåçķ ţö Ĥöɱé~~~]';
+
+  @override
+  String get resultsErrorBody =>
+      '[Çöûļð ñöţ ŕéåð ţĥé šçåñ ŕéšûļţ. Ñöţĥîñĝ ŵåš ðéļéţéð.~~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get resultsRescanButton => '[Šçåñ åĝåîñ~~]';
+
+  @override
+  String get resultsFilterEmptyExact => '[Ñö îðéñţîçåļ ĝŕöûþš ļéƒţ~~~~~~~]';
+
+  @override
+  String get resultsFilterEmptyBurst => '[Ñö ƀûŕšţ ĝŕöûþš ļéƒţ~~~~~]';
+
+  @override
+  String get resultsFilterEmptyBody =>
+      '[Ţĥé öţĥéŕ ĝŕöûþš åŕé šţîļļ ţĥéŕé.~~~~~~~~~~]';
+
+  @override
+  String get resultsShowAll => '[Šĥöŵ åļļ~]';
+
+  @override
+  String whatIfSelected(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count þĥöţöš šéļéçţéð',
+      one: '$count þĥöţö šéļéçţéð',
+    );
+    return '[$_temp0 · $size~~~~~]';
+  }
+
+  @override
+  String whatIfTrashNote(String size) {
+    return '[Îñ ţĥé ţŕåšĥ, $size šţîļļ ţåķéš ûþ šþåçé ûñţîļ ýöû ðéļéţé îţ ƒöŕ ĝööð.~~~~~~~~~~~~~~~~~~~~~]';
+  }
+
+  @override
+  String get whatIfTrashButton =>
+      '[Ṁöṽé ţö ţŕåšĥ · ûñðö ŵîţĥîñ 30 ðåýš~~~~~~~~~~~]';
+
+  @override
+  String whatIfDeleteButton(String size) {
+    return '[Ðéļéţé ƒöŕ ĝööð · ƒŕéé $size ñöŵ~~~~~~~~]';
+  }
+
+  @override
+  String whatIfCleanButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Çļéåñ ûþ $count þĥöţöš',
+      one: 'Çļéåñ ûþ $count þĥöţö',
+    );
+    return '[$_temp0~~~~]';
+  }
+
+  @override
+  String get whatIfBarLabel => '[Šéļéçţéð þĥöţöš~~~~]';
+
+  @override
+  String get whatIfClose => '[Çļöšé]';
 }

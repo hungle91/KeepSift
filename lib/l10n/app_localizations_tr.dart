@@ -341,4 +341,160 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get limitedAccessAllowAll => 'Tümüne izin ver';
+
+  @override
+  String get resultsTitle => 'Tarama sonuçları';
+
+  @override
+  String resultsGroups(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gruptan kazanılabilir',
+      one: '$count gruptan kazanılabilir',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsSkipped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count okunamayan öğe atlandı',
+      one: '$count okunamayan öğe atlandı',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsScanned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fotoğrafa bakıldı',
+      one: '$count fotoğrafa bakıldı',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsJoin(String first, String second) {
+    return '$first · $second';
+  }
+
+  @override
+  String get filterLabel => 'Grupları filtrele';
+
+  @override
+  String get filterAll => 'Tümü';
+
+  @override
+  String get filterExact => '%100 aynı';
+
+  @override
+  String get filterBurst => 'Seri çekimler';
+
+  @override
+  String groupTitleExact(String size) {
+    return '%100 aynı · $size boşaltır';
+  }
+
+  @override
+  String groupTitleBurst(String size) {
+    return 'Seri çekim · $size boşaltır';
+  }
+
+  @override
+  String get groupSelectLabel => 'Saklanan hariç tüm fotoğrafları seç';
+
+  @override
+  String get thumbKeep => 'Sakla';
+
+  @override
+  String thumbLabel(int position, String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'kept': 'Fotoğraf $position, saklanacak, seçili değil',
+      'selected': 'Fotoğraf $position, seçili',
+      'other': 'Fotoğraf $position, seçili değil',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String thumbMoreLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fotoğraf daha göster',
+      one: '$count fotoğraf daha göster',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get resultsEmptyTitle => 'Yinelenen fotoğraf bulunamadı';
+
+  @override
+  String get resultsHomeButton => 'Ana sayfaya dön';
+
+  @override
+  String get resultsErrorBody =>
+      'Tarama sonucu okunamadı. Hiçbir şey silinmedi.';
+
+  @override
+  String get resultsRescanButton => 'Yeniden tara';
+
+  @override
+  String get resultsFilterEmptyExact => 'Aynı grup kalmadı';
+
+  @override
+  String get resultsFilterEmptyBurst => 'Seri çekim grubu kalmadı';
+
+  @override
+  String get resultsFilterEmptyBody => 'Diğer gruplar hâlâ duruyor.';
+
+  @override
+  String get resultsShowAll => 'Tümünü göster';
+
+  @override
+  String whatIfSelected(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fotoğraf seçildi',
+      one: '$count fotoğraf seçildi',
+    );
+    return '$_temp0 · $size';
+  }
+
+  @override
+  String whatIfTrashNote(String size) {
+    return 'Çöp kutusunda $size, kalıcı olarak silene kadar yer kaplamaya devam eder.';
+  }
+
+  @override
+  String get whatIfTrashButton => 'Çöp kutusuna taşı · 30 gün içinde geri al';
+
+  @override
+  String whatIfDeleteButton(String size) {
+    return 'Kalıcı olarak sil · hemen $size boşalt';
+  }
+
+  @override
+  String whatIfCleanButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fotoğrafı temizle',
+      one: '$count fotoğrafı temizle',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get whatIfBarLabel => 'Seçilen fotoğraflar';
+
+  @override
+  String get whatIfClose => 'Kapat';
 }

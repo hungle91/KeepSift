@@ -13,7 +13,9 @@ import '../logic/other_bytes.dart';
 import '../logic/scan_view_model.dart';
 import 'category_row.dart';
 import 'limited_access_banner.dart';
+import 'results_screen.dart';
 import 'scan_screen.dart';
+import 'skeleton.dart';
 import 'state_view.dart';
 import 'status_banner.dart';
 import 'storage_ruler.dart';
@@ -110,7 +112,9 @@ class _HomeBodyState extends State<_HomeBody> with WidgetsBindingObserver {
                     ),
                   )
                 else
-                  const SliverToBoxAdapter(child: _Skeleton()),
+                  const SliverToBoxAdapter(
+                    child: Skeleton([(44, 0.7), (16, 1), (232, 1), (76, 1)]),
+                  ),
               ],
             ),
           ),
@@ -286,6 +290,7 @@ class _ScanSuggestion extends StatelessWidget {
           formatSize(l10n, result.bytesReclaimable),
         ),
         body: l10n.suggestionDuplicatesBody,
+        onTap: () => Navigator.of(context).push(ResultsScreen.page()),
       );
     } else if (result != null) {
       card = _InfoCard(l10n.noDuplicatesTitle, l10n.noDuplicatesBody);
@@ -331,52 +336,6 @@ class _InfoCard extends StatelessWidget {
               ),
             ),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-/// Grey blocks laid out like the content. Appears only after a second, so a
-/// quick read never flashes it.
-class _Skeleton extends StatelessWidget {
-  const _Skeleton();
-
-  @override
-  Widget build(BuildContext context) {
-    final color = Theme.of(context).colorScheme.surfaceContainerHigh;
-    Widget block(double height, [double? fraction]) => FractionallySizedBox(
-      widthFactor: fraction ?? 1,
-      alignment: AlignmentDirectional.centerStart,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: color,
-          borderRadius: BorderRadius.circular(Radii.md),
-        ),
-        child: SizedBox(height: height),
-      ),
-    );
-    return TweenAnimationBuilder<double>(
-      tween: Tween(begin: 0, end: 1),
-      duration: const Duration(seconds: 1),
-      builder: (context, t, child) => t < 1 ? const SizedBox() : child!,
-      child: Padding(
-        padding: const EdgeInsetsDirectional.fromSTEB(
-          Space.s16,
-          Space.s8,
-          Space.s16,
-          Space.s16,
-        ),
-        child: Semantics(
-          label: AppLocalizations.of(context).loadingLabel,
-          container: true,
-          child: ExcludeSemantics(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: Space.s16,
-              children: [block(44, 0.7), block(16), block(232), block(76)],
-            ),
-          ),
         ),
       ),
     );

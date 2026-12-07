@@ -305,4 +305,153 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get limitedAccessAllowAll => 'すべて許可';
+
+  @override
+  String get resultsTitle => 'スキャン結果';
+
+  @override
+  String resultsGroups(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count グループから解放できます',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsSkipped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '読み取れない項目 $count 件をスキップしました',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsScanned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 枚の写真を確認しました',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsJoin(String first, String second) {
+    return '$first · $second';
+  }
+
+  @override
+  String get filterLabel => 'グループを絞り込む';
+
+  @override
+  String get filterAll => 'すべて';
+
+  @override
+  String get filterExact => '100% 同一';
+
+  @override
+  String get filterBurst => '連続撮影';
+
+  @override
+  String groupTitleExact(String size) {
+    return '100% 同一 · $size 解放';
+  }
+
+  @override
+  String groupTitleBurst(String size) {
+    return '連続撮影 · $size 解放';
+  }
+
+  @override
+  String get groupSelectLabel => '残す写真以外をすべて選択';
+
+  @override
+  String get thumbKeep => '残す';
+
+  @override
+  String thumbLabel(int position, String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'kept': '写真 $position、残す、未選択',
+      'selected': '写真 $position、選択済み',
+      'other': '写真 $position、未選択',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String thumbMoreLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'さらに $count 枚を表示',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get resultsEmptyTitle => '重複する写真は見つかりませんでした';
+
+  @override
+  String get resultsHomeButton => 'ホームに戻る';
+
+  @override
+  String get resultsErrorBody => 'スキャン結果を読み込めませんでした。何も削除されていません。';
+
+  @override
+  String get resultsRescanButton => 'もう一度スキャン';
+
+  @override
+  String get resultsFilterEmptyExact => '100% 同一のグループはもうありません';
+
+  @override
+  String get resultsFilterEmptyBurst => '連続撮影のグループはもうありません';
+
+  @override
+  String get resultsFilterEmptyBody => 'ほかのグループは残っています。';
+
+  @override
+  String get resultsShowAll => 'すべて表示';
+
+  @override
+  String whatIfSelected(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 枚を選択中',
+    );
+    return '$_temp0 · $size';
+  }
+
+  @override
+  String whatIfTrashNote(String size) {
+    return 'ゴミ箱に入れても、完全に削除するまで $size の容量は空きません。';
+  }
+
+  @override
+  String get whatIfTrashButton => 'ゴミ箱へ移動 · 30日以内に元に戻せます';
+
+  @override
+  String whatIfDeleteButton(String size) {
+    return '完全に削除 · $size をすぐに解放';
+  }
+
+  @override
+  String whatIfCleanButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 枚を整理',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get whatIfBarLabel => '選択した写真';
+
+  @override
+  String get whatIfClose => '閉じる';
 }
