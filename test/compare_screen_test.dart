@@ -138,6 +138,12 @@ void main() {
     expect(find.widgetWithText(OutlinedButton, 'Back'), findsOneWidget);
   });
 
+  testWidgets('kept photo unreadable: one full-screen error', (tester) async {
+    await open(tester, [1, 2, 3], loadable: {2, 3});
+    expect(find.text('Can’t open the photo'), findsOneWidget);
+    expect(find.byType(PageView), findsNothing);
+  });
+
   testWidgets('Arabic at 200% text lays out without overflow', (tester) async {
     await open(tester, [1, 2, 3], locale: const Locale('ar'), textScale: 2);
     expect(tester.takeException(), isNull);

@@ -34,6 +34,7 @@ class CompareScreen extends StatefulWidget {
 class _CompareScreenState extends State<CompareScreen> {
   late final PageController _pages;
   late int _page;
+  late final Future<Uint8List?> _first;
 
   bool get _compare => widget.items.length > 1;
 
@@ -44,6 +45,7 @@ class _CompareScreenState extends State<CompareScreen> {
         ? (widget.initial - 1).clamp(0, widget.items.length - 2)
         : 0;
     _pages = PageController(initialPage: _page);
+    _first = context.read<MediaRepository>().photo(widget.items.first.id);
   }
 
   @override
@@ -71,65 +73,90 @@ class _CompareScreenState extends State<CompareScreen> {
               : l10n.compareTitleSingle,
         ),
       ),
-      body: SafeArea(
-        child: Column(
-          children: [
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsetsDirectional.fromSTEB(
-                  Space.s16,
-                  Space.s8,
-                  Space.s16,
-                  Space.s16,
-                ),
-                child: Column(
-                  spacing: Space.s16,
-                  children: [
-                    if (_compare)
-                      Expanded(child: _Photo(items.first, keep: true)),
-                    Expanded(
-                      child: PageView.builder(
-                        controller: _pages,
-                        itemCount: others.length,
-                        onPageChanged: (i) => setState(() => _page = i),
-                        itemBuilder: (_, i) =>
-                            _Photo(others[i], showTime: _compare),
-                      ),
+      body: FutureBuilder<Uint8List?>(
+        future: _first,
+        builder: (context, first) {
+          if (first.connectionState == ConnectionState.done &&
+              first.data == null) {
+            return StateView(
+              icon: Icons.warning,
+              title: l10n.compareErrorTitle,
+              body: l10n.compareErrorBody,
+              actionLabel: l10n.compareBack,
+              outlinedAction: true,
+              onAction: () => Navigator.of(context).pop(),
+            );
+          }
+          return SafeArea(
+            child: Column(
+              children: [
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsetsDirectional.fromSTEB(
+                      Space.s16,
+                      Space.s8,
+                      Space.s16,
+                      Space.s16,
                     ),
-                  ],
+                    child: Column(
+                      spacing: Space.s16,
+                      children: [
+                        if (_compare)
+                          Expanded(
+                            child: _Photo(
+                              items.first,
+                              keep: true,
+                              bytes: _first,
+                            ),
+                          ),
+                        Expanded(
+                          child: PageView.builder(
+                            controller: _pages,
+                            itemCount: others.length,
+                            onPageChanged: (i) => setState(() => _page = i),
+                            itemBuilder: (_, i) => _Photo(
+                              others[i],
+                              showTime: _compare,
+                              bytes: _compare ? null : _first,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
-              ),
+                if (_compare)
+                  Padding(
+                    padding: const EdgeInsetsDirectional.fromSTEB(
+                      Space.s16,
+                      Space.s8,
+                      Space.s16,
+                      Space.s16,
+                    ),
+                    child: Row(
+                      spacing: Space.s8,
+                      children: [
+                        Expanded(
+                          child: TextButton(
+                            onPressed: _page > 0 ? () => _step(-1) : null,
+                            child: Text(l10n.comparePrevious),
+                          ),
+                        ),
+                        Expanded(
+                          child: TextButton(
+                            onPressed: _page < others.length - 1
+                                ? () => _step(1)
+                                : null,
+                            child: Text(l10n.compareNext),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+              ],
             ),
-            if (_compare)
-              Padding(
-                padding: const EdgeInsetsDirectional.fromSTEB(
-                  Space.s16,
-                  Space.s8,
-                  Space.s16,
-                  Space.s16,
-                ),
-                child: Row(
-                  spacing: Space.s8,
-                  children: [
-                    Expanded(
-                      child: TextButton(
-                        onPressed: _page > 0 ? () => _step(-1) : null,
-                        child: Text(l10n.comparePrevious),
-                      ),
-                    ),
-                    Expanded(
-                      child: TextButton(
-                        onPressed: _page < others.length - 1
-                            ? () => _step(1)
-                            : null,
-                        child: Text(l10n.compareNext),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-          ],
-        ),
+          );
+        },
       ),
     );
   }
@@ -137,13 +164,21 @@ class _CompareScreenState extends State<CompareScreen> {
 
 /// A zoomable photo with its details underneath.
 class _Photo extends StatefulWidget {
-  const _Photo(this.item, {this.keep = false, this.showTime = true});
+  const _Photo(
+    this.item, {
+    this.keep = false,
+    this.showTime = true,
+    this.bytes,
+  });
 
   final MediaItem item;
   final bool keep;
 
   /// A photo compared by time of day; a lone photo shows its date.
   final bool showTime;
+
+  /// Already requested by the screen, which needs the result itself.
+  final Future<Uint8List?>? bytes;
 
   @override
   State<_Photo> createState() => _PhotoState();
@@ -157,11 +192,20 @@ class _PhotoState extends State<_Photo> {
   @override
   void initState() {
     super.initState();
-    _bytes = context.read<MediaRepository>().photo(widget.item.id);
+    _bytes = _load();
     _zoom.addListener(() {
       final zoomed = _zoom.value.getMaxScaleOnAxis() > 1;
       if (zoomed != _zoomed) setState(() => _zoomed = zoomed);
     });
+  }
+
+  Future<Uint8List?> _load() =>
+      widget.bytes ?? context.read<MediaRepository>().photo(widget.item.id);
+
+  @override
+  void didUpdateWidget(_Photo old) {
+    super.didUpdateWidget(old);
+    if (old.item.id != widget.item.id) _bytes = _load();
   }
 
   @override
@@ -223,11 +267,17 @@ class _PhotoState extends State<_Photo> {
                           transformationController: _zoom,
                           maxScale: 5,
                           panEnabled: _zoomed,
-                          child: Image.memory(
-                            bytes,
-                            fit: BoxFit.contain,
-                            gaplessPlayback: true,
-                            excludeFromSemantics: true,
+                          child: Semantics(
+                            image: true,
+                            label: widget.keep
+                                ? l10n.thumbKeep
+                                : l10n.compareTitleSingle,
+                            child: Image.memory(
+                              bytes,
+                              fit: BoxFit.contain,
+                              gaplessPlayback: true,
+                              excludeFromSemantics: true,
+                            ),
                           ),
                         ),
                         if (widget.keep)
