@@ -171,5 +171,12 @@
   "trashErrorTitle": "Không đọc được thùng rác",
   "trashErrorBody": "Chưa có gì bị thay đổi.",
   "trashNoAccessTitle": "Chưa cho phép xem ảnh và video",
-  "trashNoAccessBody": "Cho phép để thấy các mục trong thùng rác và dung lượng chúng đang giữ."
+  "trashNoAccessBody": "Cho phép để thấy các mục trong thùng rác và dung lượng chúng đang giữ.",
+  "trashSelectAll": "Chọn tất cả",
+  "trashSelected": "{count, plural, other{Đã chọn {count} mục}} · {size}",
+  "trashBarLabel": "Mục đã chọn",
+  "trashRestoreButton": "Khôi phục",
+  "trashActionsButton": "Xoá hoặc khôi phục",
+  "trashDeleted": "{count, plural, other{Đã xoá vĩnh viễn {count} mục}} · giải phóng {size}",
+  "trashDeleteFailed": "Không xoá được. Danh sách đã được đọc lại."
 }

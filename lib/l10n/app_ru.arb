@@ -171,5 +171,12 @@
   "trashErrorTitle": "Не удалось прочитать корзину",
   "trashErrorBody": "Ничего не изменилось.",
   "trashNoAccessTitle": "Нет доступа к фото и видео",
-  "trashNoAccessBody": "Разрешите доступ, чтобы увидеть содержимое корзины и занятое место."
+  "trashNoAccessBody": "Разрешите доступ, чтобы увидеть содержимое корзины и занятое место.",
+  "trashSelectAll": "Выбрать все",
+  "trashSelected": "{count, plural, one{Выбран {count} элемент} few{Выбрано {count} элемента} many{Выбрано {count} элементов} other{Выбрано {count} элемента}} · {size}",
+  "trashBarLabel": "Выбранные элементы",
+  "trashRestoreButton": "Восстановить",
+  "trashActionsButton": "Удалить или восстановить",
+  "trashDeleted": "{count, plural, one{{count} элемент удалён навсегда} few{{count} элемента удалены навсегда} many{{count} элементов удалены навсегда} other{{count} элемента удалены навсегда}} · освобождено {size}",
+  "trashDeleteFailed": "Не удалось удалить. Список прочитан заново."
 }

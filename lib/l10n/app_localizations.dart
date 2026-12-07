@@ -1067,7 +1067,7 @@ abstract class AppLocalizations {
   /// **'{free} free of {total}.'**
   String cleanupDeletedFree(String free, String total);
 
-  /// Title of the cleanup result screen when some items could not be deleted permanently: {done} deleted, {left} still in place. Wraps. Max 50 characters.
+  /// Title of the cleanup result screen, and short message at the bottom of the Trash tab, when some items could not be deleted permanently: {done} deleted, {left} still in place. Wraps. Max 50 characters.
   ///
   /// In en, this message translates to:
   /// **'{done, plural, one{Deleted {done} item, } other{Deleted {done} items, }}{left, plural, one{{left} left} other{{left} left}}'**
@@ -1097,19 +1097,19 @@ abstract class AppLocalizations {
   /// **'Restoring'**
   String get cleanupRestoring;
 
-  /// Short message at the bottom of the scan result screen after an undo brought {count} items back from the trash. Max 60 characters.
+  /// Short message at the bottom of the scan result screen after an undo, or of the Trash tab after a restore, brought {count} items back from the trash. Max 60 characters.
   ///
   /// In en, this message translates to:
   /// **'{count, plural, one{Restored {count} item} other{Restored {count} items}}'**
   String cleanupRestored(int count);
 
-  /// Short message at the bottom of the scan result screen after an undo when some items stayed in the trash: {done} restored, {left} still in the trash. Max 80 characters.
+  /// Short message at the bottom of the scan result screen after an undo, or of the Trash tab after a restore, when some items stayed in the trash: {done} restored, {left} still in the trash. Max 80 characters.
   ///
   /// In en, this message translates to:
   /// **'{done, plural, one{Restored {done} item, } other{Restored {done} items, }}{left, plural, one{{left} still in the trash} other{{left} still in the trash}}'**
   String cleanupRestorePartial(int done, int left);
 
-  /// Short message on the cleanup result screen when an undo failed before anything came back from the trash. Max 80 characters.
+  /// Short message on the cleanup result screen when an undo, or on the Trash tab when a restore, failed before anything came back from the trash. Max 80 characters.
   ///
   /// In en, this message translates to:
   /// **'Couldn\'t restore. The items are still in the trash.'**
@@ -1180,6 +1180,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Allow access to see what is in the trash and how much space it holds.'**
   String get trashNoAccessBody;
+
+  /// Row with a checkbox above the list on the Trash tab: selects every item in the trash, or clears the selection once all are selected. Max 30 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Select all'**
+  String get trashSelectAll;
+
+  /// Total line of the bar at the bottom of the Trash tab: how many photos and videos in the trash are selected and the space they take, {size} already formatted. Wraps. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} item selected} other{{count} items selected}} · {size}'**
+  String trashSelected(int count, String size);
+
+  /// Screen-reader label of the selection bar on the Trash tab. Max 30 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected items'**
+  String get trashBarLabel;
+
+  /// Main button of the selection bar on the Trash tab: moves the selected items out of the trash, back to where they were. Max 30 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get trashRestoreButton;
+
+  /// Button of the compact selection bar on the Trash tab for very large text; it opens a sheet with the two actions, delete for good and restore. Wraps. Max 30 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete or restore'**
+  String get trashActionsButton;
+
+  /// Short message at the bottom of the Trash tab after {count} items were deleted for good from the trash, and the space that freed, {size} already formatted. Max 70 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Deleted {count} item permanently} other{Deleted {count} items permanently}} · freed {size}'**
+  String trashDeleted(int count, String size);
+
+  /// Short message at the bottom of the Trash tab when deleting for good failed. It must not say that nothing was deleted: some items may be gone, so the list was read again from the system. Max 80 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t delete. The list has been read again.'**
+  String get trashDeleteFailed;
 }
 
 class _AppLocalizationsDelegate

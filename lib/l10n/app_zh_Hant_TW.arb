@@ -171,5 +171,12 @@
   "trashErrorTitle": "無法讀取垃圾桶",
   "trashErrorBody": "沒有任何變更。",
   "trashNoAccessTitle": "尚未允許存取相片和影片",
-  "trashNoAccessBody": "允許存取後即可查看垃圾桶中的內容及其佔用的空間。"
+  "trashNoAccessBody": "允許存取後即可查看垃圾桶中的內容及其佔用的空間。",
+  "trashSelectAll": "全選",
+  "trashSelected": "{count, plural, other{已選 {count} 個項目}} · {size}",
+  "trashBarLabel": "已選項目",
+  "trashRestoreButton": "復原",
+  "trashActionsButton": "刪除或復原",
+  "trashDeleted": "{count, plural, other{已永久刪除 {count} 個項目}} · 已釋出 {size}",
+  "trashDeleteFailed": "無法刪除。清單已重新讀取。"
 }

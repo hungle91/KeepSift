@@ -171,5 +171,12 @@
   "trashErrorTitle": "อ่านถังขยะไม่ได้",
   "trashErrorBody": "ยังไม่มีอะไรเปลี่ยนแปลง",
   "trashNoAccessTitle": "ยังไม่ได้อนุญาตให้เข้าถึงรูปภาพและวิดีโอ",
-  "trashNoAccessBody": "อนุญาตเพื่อดูว่ามีอะไรในถังขยะและใช้พื้นที่เท่าใด"
+  "trashNoAccessBody": "อนุญาตเพื่อดูว่ามีอะไรในถังขยะและใช้พื้นที่เท่าใด",
+  "trashSelectAll": "เลือกทั้งหมด",
+  "trashSelected": "{count, plural, other{เลือกไว้ {count} รายการ}} · {size}",
+  "trashBarLabel": "รายการที่เลือก",
+  "trashRestoreButton": "กู้คืน",
+  "trashActionsButton": "ลบหรือกู้คืน",
+  "trashDeleted": "{count, plural, other{ลบ {count} รายการถาวรแล้ว}} · เพิ่มพื้นที่ว่าง {size}",
+  "trashDeleteFailed": "ลบไม่ได้ อ่านรายการใหม่แล้ว"
 }

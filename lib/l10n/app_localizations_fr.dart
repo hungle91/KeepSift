@@ -900,4 +900,44 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get trashNoAccessBody =>
       'Autorisez l’accès pour voir le contenu de la corbeille et l’espace occupé.';
+
+  @override
+  String get trashSelectAll => 'Tout sélectionner';
+
+  @override
+  String trashSelected(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count éléments sélectionnés',
+      many: '$count d’éléments sélectionnés',
+      one: '$count élément sélectionné',
+    );
+    return '$_temp0 · $size';
+  }
+
+  @override
+  String get trashBarLabel => 'Éléments sélectionnés';
+
+  @override
+  String get trashRestoreButton => 'Restaurer';
+
+  @override
+  String get trashActionsButton => 'Supprimer ou restaurer';
+
+  @override
+  String trashDeleted(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count éléments supprimés définitivement',
+      many: '$count d’éléments supprimés définitivement',
+      one: '$count élément supprimé définitivement',
+    );
+    return '$_temp0 · $size libérés';
+  }
+
+  @override
+  String get trashDeleteFailed =>
+      'Suppression impossible. La liste a été relue.';
 }

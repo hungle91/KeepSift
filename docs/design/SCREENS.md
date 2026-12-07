@@ -188,12 +188,23 @@ Tính năng: F43, F44, F45. Mockup: [s10-trash.html](prototype/s10-trash.html).
 - **Tương tác:** cả hai hành động mở hộp thoại hệ thống; huỷ thì giữ lựa chọn.
 - **Đã dựng (#52)** `[DECISION]`:
   - Danh sách là mọi ảnh và video app đọc được trong thùng rác hệ thống (FEATURE_MATRIX Q7). Mục chuyển vào sau cùng đứng đầu: `DATE_EXPIRES` giảm dần, trùng thì theo id, mục không có hạn xuống cuối. Tổng "đang giữ" là tổng dung lượng các mục đó.
-  - Mỗi hàng có ảnh nhỏ 56 dp (lỗi thì hiện biểu tượng), tên tệp, dung lượng và "còn N ngày". Số ngày được làm tròn lên và thấp nhất là 1; mục không có hạn chỉ hiện dung lượng. Không có tên thì hiện "Ảnh" hoặc "Video". Chạm hàng không làm gì.
+  - Mỗi hàng có ảnh nhỏ 56 dp (lỗi thì hiện biểu tượng), tên tệp, dung lượng và "còn N ngày". Số ngày được làm tròn lên và thấp nhất là 1; mục không có hạn chỉ hiện dung lượng. Không có tên thì hiện "Ảnh" hoặc "Video".
   - Đọc lại khi tab được mở, mỗi lần chọn lại tab, khi app trở lại trong lúc tab đang hiện, và khi quyền ảnh đổi. Chỉ lần đọc đầu hiện khung xám; đọc lại lỗi thì giữ danh sách cũ, không báo gì. Không có kéo để làm mới.
   - Chưa cho phép xem ảnh: `StateView` "Chưa cho phép xem ảnh và video" với nút "Cấp quyền", không có danh sách hay tổng. Khi đó MediaStore chỉ trả tệp do KeepSift tạo ra, không có ảnh người dùng đã chuyển vào, nên danh sách và tổng sẽ sai. Quyền giới hạn: `LimitedAccessBanner` trên danh sách, và cả ở trạng thái rỗng.
   - Chỉ đọc bộ nhớ trong, như số liệu S02 và chỉ mục (§5.1): thùng rác trên thẻ nhớ không chiếm chỗ của máy.
   - "Lịch sử dọn" mở S11, hiện chỉ có app bar (#55).
-- **Hiện trạng:** chưa có ô chọn, "Chọn tất cả" và thanh hành động (#53), dù mockup đã vẽ.
+- **Đã dựng (#53)** `[DECISION]`:
+  - Chọn: chạm cả hàng để đổi ô chọn; trình đọc màn hình đọc tên, chi tiết và ô chọn là một mục. "Chọn tất cả" hiện mỗi khi danh sách có mục, chỉ đánh dấu khi mọi mục được chọn, và bấm khi đã chọn hết thì bỏ hết.
+  - Lựa chọn nằm ở gốc app nên chuyển tab vẫn giữ. Mỗi lần đọc lại, mục đã rời thùng rác bị bỏ khỏi lựa chọn; mục mới không tự được chọn, kể cả sau "Chọn tất cả", để không mục nào bị xoá khi người dùng chưa thấy.
+  - Thanh hành động là `WhatIfBar` (C04) biến thể thùng rác: "Đã chọn N mục · X", "Xoá vĩnh viễn · giải phóng ngay X", "Khôi phục"; không có dòng "vẫn chiếm chỗ". Chữ rất lớn: còn dòng tổng và nút "Xoá hoặc khôi phục" mở sheet chứa hai nút; bấm một nút thì sheet đóng trước khi hộp thoại mở.
+  - Không có hộp xác nhận của app; hộp thoại hệ thống là bước xác nhận, như S04. Trên 2000 mục thì mỗi lô 2000 một hộp thoại (§5.4). Trong lúc hộp thoại mở hoặc các lô đang chạy, ô chọn và hai nút bị khoá.
+  - Kết quả báo bằng `SnackBar`, không mở S09 và không có "Hoàn tác":
+    - Xong hết: "Đã khôi phục N mục", hoặc "Đã xoá vĩnh viễn N mục · giải phóng X" (X do native trả về, là số ghi vào `cleanup_log`).
+    - Một phần: "Đã khôi phục N mục, M mục vẫn ở thùng rác", hoặc "Đã xoá N mục, còn M mục". Mục chưa xong vẫn được chọn.
+    - Chưa mục nào xong: "Không khôi phục được. Các mục vẫn ở thùng rác.", hoặc "Không xoá được. Danh sách đã được đọc lại." Câu sau không nói "chưa xoá gì" vì lô bị lỗi có thể đã xoá (§5.4).
+    - Huỷ hộp thoại đầu: không báo gì, giữ lựa chọn. Huỷ ở lô sau: dừng, chỉ báo số đã xong, mục chưa làm vẫn được chọn. Lô bị lỗi cũng dừng các lô sau nó.
+  - Trước hộp thoại đầu, thùng rác được đọc lại: mục app khác đã khôi phục từ lần đọc trước không bị hỏi. Đọc lỗi thì không mở hộp thoại và báo như "chưa mục nào xong". Sau mỗi thao tác, danh sách và tổng được đọc lại từ hệ thống.
+  - Ảnh hưởng tới S04 và S02: sau khi khôi phục, S04 đọc lại kết quả quét đã lưu (nhóm của ảnh vừa khôi phục quay lại nếu chưa có lần quét mới), nên ảnh giữ và lựa chọn người dùng đã đổi ở S04 trở về mặc định. Sau khi xoá vĩnh viễn, mục đã xoá chỉ bị bỏ khỏi các nhóm, lựa chọn ở S04 giữ nguyên.
 
 ## S11 – Lịch sử dọn
 

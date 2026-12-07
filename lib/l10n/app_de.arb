@@ -171,5 +171,12 @@
   "trashErrorTitle": "Papierkorb konnte nicht gelesen werden",
   "trashErrorBody": "Es wurde nichts geändert.",
   "trashNoAccessTitle": "Kein Zugriff auf Fotos und Videos",
-  "trashNoAccessBody": "Erlaube den Zugriff, um den Inhalt des Papierkorbs und seinen Speicherplatz zu sehen."
+  "trashNoAccessBody": "Erlaube den Zugriff, um den Inhalt des Papierkorbs und seinen Speicherplatz zu sehen.",
+  "trashSelectAll": "Alle auswählen",
+  "trashSelected": "{count, plural, one{{count} Element ausgewählt} other{{count} Elemente ausgewählt}} · {size}",
+  "trashBarLabel": "Ausgewählte Elemente",
+  "trashRestoreButton": "Wiederherstellen",
+  "trashActionsButton": "Löschen oder wiederherstellen",
+  "trashDeleted": "{count, plural, one{{count} Element endgültig gelöscht} other{{count} Elemente endgültig gelöscht}} · {size} freigegeben",
+  "trashDeleteFailed": "Löschen fehlgeschlagen. Die Liste wurde neu geladen."
 }

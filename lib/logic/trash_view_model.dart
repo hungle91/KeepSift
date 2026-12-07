@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 
 import '../data/cleanup_repository.dart';
 import '../data/core_api.g.dart';
+import 'cleanup_view_model.dart';
 import 'media_permission_view_model.dart';
 
 enum TrashStatus { loading, failed, empty, ready }
@@ -16,6 +17,11 @@ int daysLeft(int expiresAtMillis, DateTime now) => max(
   ((expiresAtMillis - now.millisecondsSinceEpoch) / Duration.millisecondsPerDay)
       .ceil(),
 );
+
+/// What a restore or delete of the selection did: [doneBytes] as native
+/// counted them, and how many items [failed], refused by the system or in a
+/// batch that threw.
+typedef TrashOutcome = ({List<int> doneIds, int doneBytes, int failed});
 
 /// What the system trash holds (SCREENS S10). At the app root so the trash card
 /// on S02 (#54) can share the total.
@@ -37,6 +43,95 @@ class TrashViewModel extends ChangeNotifier {
   List<TrashItem> get items => _items ?? const [];
 
   int get heldBytes => items.fold(0, (sum, i) => sum + i.sizeBytes);
+
+  /// What the user picked to restore or delete. A read drops the ids that
+  /// left the trash and never adds one, so nothing unseen is ever selected.
+  final _selected = <int>{};
+
+  bool isSelected(int id) => _selected.contains(id);
+
+  int get selectedCount => _selected.length;
+
+  int get selectedBytes => items
+      .where((i) => _selected.contains(i.id))
+      .fold(0, (sum, i) => sum + i.sizeBytes);
+
+  bool get allSelected => items.isNotEmpty && _selected.length == items.length;
+
+  /// A restore or delete runs, perhaps with its dialog open: the selection is
+  /// what the dialogs ask for, so it holds still.
+  var busy = false;
+
+  void toggle(int id) {
+    if (busy) return;
+    if (!_selected.remove(id)) _selected.add(id);
+    _notify();
+  }
+
+  /// Out of the trash, one system dialog per batch (SYSTEM_DESIGN §5.4).
+  Future<TrashOutcome> restoreSelected() => _act(_repository.restore);
+
+  /// Deleted for good, as [restoreSelected].
+  Future<TrashOutcome> deleteSelected() => _act(_repository.deletePermanently);
+
+  /// A dismissed dialog or a batch that throws ends the run. What was done
+  /// leaves the selection; the rest stays picked for another try.
+  Future<TrashOutcome> _act(
+    Future<CleanupOutcome?> Function(List<int> ids) run,
+  ) async {
+    final doneIds = <int>[];
+    var doneBytes = 0;
+    var failed = 0;
+    if (busy) return (doneIds: doneIds, doneBytes: 0, failed: 0);
+    busy = true;
+    _notify();
+    // As listed, so the dialogs follow the order on screen.
+    var ids = [
+      for (final item in items)
+        if (_selected.contains(item.id)) item.id,
+    ];
+    try {
+      // What another app restored since the last read is in the library
+      // again, and a delete would take it from there for good.
+      final inTrash = {
+        for (final item in await _repository.trashItems()) item.id,
+      };
+      ids = ids.where(inTrash.contains).toList();
+    } catch (_) {
+      failed = ids.length;
+      ids = const [];
+    }
+    for (final batch in CleanupViewModel.batchesOf(ids)) {
+      final CleanupOutcome? outcome;
+      try {
+        outcome = await run(batch);
+      } catch (_) {
+        failed += batch.length;
+        break;
+      }
+      if (outcome == null) break;
+      doneIds.addAll(outcome.doneIds);
+      doneBytes += outcome.doneBytes;
+      failed += outcome.failedIds.length;
+    }
+    _selected.removeAll(doneIds);
+    busy = false;
+    // A read begun while a dialog was open may predate what it did.
+    await _reading;
+    await refresh();
+    return (doneIds: doneIds, doneBytes: doneBytes, failed: failed);
+  }
+
+  /// Picks every item, or none once all are picked.
+  void toggleAll() {
+    if (busy) return;
+    if (allSelected) {
+      _selected.clear();
+    } else {
+      _selected.addAll(items.map((i) => i.id));
+    }
+    _notify();
+  }
 
   TrashStatus get status => switch (_items) {
     null => _failed ? TrashStatus.failed : TrashStatus.loading,
@@ -65,6 +160,7 @@ class TrashViewModel extends ChangeNotifier {
             _ => a.id.compareTo(b.id),
           },
         );
+      _selected.retainAll(items.map((i) => i.id));
     } catch (_) {
       _failed = _items == null;
     }

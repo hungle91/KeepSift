@@ -23,8 +23,7 @@ class MediaItems(private val db: KeepSiftDatabase, private val resolver: Content
 
     /** Null when the photo or video is gone or the system cannot make a thumbnail. */
     fun thumbnail(id: Long, size: Int, video: Boolean): ByteArray? = try {
-        val uri = if (video) ContentUris.withAppendedId(VIDEOS, id) else uriOf(id)
-        val bitmap = resolver.loadThumbnail(uri, Size(size, size), null)
+        val bitmap = resolver.loadThumbnail(uriOf(id, video), Size(size, size), null)
         ByteArrayOutputStream().also { bitmap.compress(Bitmap.CompressFormat.JPEG, THUMBNAIL_QUALITY, it) }.toByteArray()
     } catch (e: IOException) {
         null
@@ -47,7 +46,7 @@ class MediaItems(private val db: KeepSiftDatabase, private val resolver: Content
             FileColumns.DISPLAY_NAME,
         )
         // Null would read as an empty trash, so it fails instead.
-        return checkNotNull(resolver.query(MediaStore.Files.getContentUri(VOLUME), columns, args, null)) {
+        return checkNotNull(resolver.query(FILES, columns, args, null)) {
             "MediaStore query returned null"
         }.use {
             buildList {
@@ -69,9 +68,11 @@ class MediaItems(private val db: KeepSiftDatabase, private val resolver: Content
 
 internal val IMAGES: Uri = MediaStore.Images.Media.getContentUri(VOLUME)
 
-private val VIDEOS: Uri = MediaStore.Video.Media.getContentUri(VOLUME)
+internal val VIDEOS: Uri = MediaStore.Video.Media.getContentUri(VOLUME)
 
-internal fun uriOf(id: Long): Uri = ContentUris.withAppendedId(IMAGES, id)
+internal val FILES: Uri = MediaStore.Files.getContentUri(VOLUME)
+
+internal fun uriOf(id: Long, video: Boolean = false): Uri = ContentUris.withAppendedId(if (video) VIDEOS else IMAGES, id)
 
 internal fun MediaEntry.toItem() = MediaItem(
     id = mediaId,

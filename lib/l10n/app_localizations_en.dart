@@ -860,6 +860,44 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get trashNoAccessBody =>
       'Allow access to see what is in the trash and how much space it holds.';
+
+  @override
+  String get trashSelectAll => 'Select all';
+
+  @override
+  String trashSelected(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items selected',
+      one: '$count item selected',
+    );
+    return '$_temp0 · $size';
+  }
+
+  @override
+  String get trashBarLabel => 'Selected items';
+
+  @override
+  String get trashRestoreButton => 'Restore';
+
+  @override
+  String get trashActionsButton => 'Delete or restore';
+
+  @override
+  String trashDeleted(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Deleted $count items permanently',
+      one: 'Deleted $count item permanently',
+    );
+    return '$_temp0 · freed $size';
+  }
+
+  @override
+  String get trashDeleteFailed =>
+      'Couldn\'t delete. The list has been read again.';
 }
 
 /// The translations for English (`en_XA`).
@@ -1728,4 +1766,42 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
   @override
   String get trashNoAccessBody =>
       '[Åļļöŵ åççéšš ţö šéé ŵĥåţ îš îñ ţĥé ţŕåšĥ åñð ĥöŵ ɱûçĥ šþåçé îţ ĥöļðš.~~~~~~~~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get trashSelectAll => '[Šéļéçţ åļļ~~]';
+
+  @override
+  String trashSelected(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count îţéɱš šéļéçţéð',
+      one: '$count îţéɱ šéļéçţéð',
+    );
+    return '[$_temp0 · $size~~~~~]';
+  }
+
+  @override
+  String get trashBarLabel => '[Šéļéçţéð îţéɱš~~~]';
+
+  @override
+  String get trashRestoreButton => '[Ŕéšţöŕé~]';
+
+  @override
+  String get trashActionsButton => '[Ðéļéţé öŕ ŕéšţöŕé~~~~]';
+
+  @override
+  String trashDeleted(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ðéļéţéð $count îţéɱš þéŕɱåñéñţļý',
+      one: 'Ðéļéţéð $count îţéɱ þéŕɱåñéñţļý',
+    );
+    return '[$_temp0 · ƒŕééð $size~~~~~~~~~~~]';
+  }
+
+  @override
+  String get trashDeleteFailed =>
+      '[Çöûļðñ\'ţ ðéļéţé. Ţĥé ļîšţ ĥåš ƀééñ ŕéåð åĝåîñ.~~~~~~~~~~~~~~~]';
 }

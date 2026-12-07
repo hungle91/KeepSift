@@ -894,4 +894,44 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get trashNoAccessBody =>
       'Permite el acceso para ver qué hay en la papelera y cuánto espacio ocupa.';
+
+  @override
+  String get trashSelectAll => 'Seleccionar todo';
+
+  @override
+  String trashSelected(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count elementos seleccionados',
+      many: '$count de elementos seleccionados',
+      one: '$count elemento seleccionado',
+    );
+    return '$_temp0 · $size';
+  }
+
+  @override
+  String get trashBarLabel => 'Elementos seleccionados';
+
+  @override
+  String get trashRestoreButton => 'Restaurar';
+
+  @override
+  String get trashActionsButton => 'Eliminar o restaurar';
+
+  @override
+  String trashDeleted(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count elementos eliminados definitivamente',
+      many: '$count de elementos eliminados definitivamente',
+      one: '$count elemento eliminado definitivamente',
+    );
+    return '$_temp0 · $size liberados';
+  }
+
+  @override
+  String get trashDeleteFailed =>
+      'No se pudo eliminar. La lista se ha vuelto a leer.';
 }

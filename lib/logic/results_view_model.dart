@@ -221,6 +221,18 @@ class ResultsViewModel extends ChangeNotifier {
     removeItems(gone.toList());
   }
 
+  /// After a restore on S10, which has no snapshot: native put the groups of
+  /// the restored photos back in the stored result, so S04 reads it as a new
+  /// one. The kept photos and the selection the user set go.
+  Future<void> reload() async {
+    final before = _scan.result;
+    await _scan.refresh();
+    // A failed read keeps the last result: nothing new to show.
+    if (identical(before, _scan.result)) return;
+    _source = _scan.result;
+    await _read(_source);
+  }
+
   /// After [ResultsStatus.failed]: reads the result again.
   void retry() {
     if (_scan.loadFailed) {

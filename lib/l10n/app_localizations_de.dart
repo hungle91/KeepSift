@@ -869,4 +869,42 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get trashNoAccessBody =>
       'Erlaube den Zugriff, um den Inhalt des Papierkorbs und seinen Speicherplatz zu sehen.';
+
+  @override
+  String get trashSelectAll => 'Alle auswählen';
+
+  @override
+  String trashSelected(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Elemente ausgewählt',
+      one: '$count Element ausgewählt',
+    );
+    return '$_temp0 · $size';
+  }
+
+  @override
+  String get trashBarLabel => 'Ausgewählte Elemente';
+
+  @override
+  String get trashRestoreButton => 'Wiederherstellen';
+
+  @override
+  String get trashActionsButton => 'Löschen oder wiederherstellen';
+
+  @override
+  String trashDeleted(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Elemente endgültig gelöscht',
+      one: '$count Element endgültig gelöscht',
+    );
+    return '$_temp0 · $size freigegeben';
+  }
+
+  @override
+  String get trashDeleteFailed =>
+      'Löschen fehlgeschlagen. Die Liste wurde neu geladen.';
 }

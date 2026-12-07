@@ -114,9 +114,8 @@ class ForgetTest {
         db.mediaIndex().upsert(listOf(media(1, 100), media(2, 200), media(3, 300), media(4, 400)))
         db.dupGroups().insert(listOf(group(listOf(1, 2, 3), 500), group(listOf(4, 5), 50)))
 
-        val bytes = forget(db, removed = listOf(2, 5), done = listOf(2), CleanupAction.TRASH, ts = 77).bytes
+        forget(db, removed = listOf(2, 5), done = 1, bytes = 200, CleanupAction.TRASH, ts = 77)
 
-        assertEquals(200L, bytes)
         assertEquals(listOf(1L, 3L, 4L), db.mediaIndex().all().map { it.mediaId }.sorted())
         val left = db.dupGroups().all().single()
         assertEquals(listOf(1L, 3L), left.memberIds)
@@ -128,8 +127,19 @@ class ForgetTest {
     fun `nothing moved writes no log line`() {
         db.mediaIndex().upsert(listOf(media(1, 100)))
 
-        assertEquals(0L, forget(db, removed = listOf(1), done = emptyList(), CleanupAction.TRASH, ts = 77).bytes)
+        forget(db, removed = listOf(1), done = 0, bytes = 0, CleanupAction.TRASH, ts = 77)
+
         assertEquals(emptyList<CleanupEntry>(), db.cleanupLog().all())
+    }
+
+    @Test
+    fun `media the index no longer has is logged with the bytes MediaStore gave`() {
+        forget(db, removed = listOf(8, 9), done = 2, bytes = 640, CleanupAction.DELETE_PERMANENTLY, ts = 77)
+
+        assertEquals(
+            listOf(CleanupEntry(id = 1, ts = 77, action = CleanupAction.DELETE_PERMANENTLY, count = 2, bytes = 640)),
+            db.cleanupLog().all(),
+        )
     }
 
     private fun scanned(at: Long) = db.dupGroups().upsertSummary(ScanSummaryEntry(completedAt = at, scannedCount = 4, skippedCount = 0))
@@ -139,11 +149,10 @@ class ForgetTest {
         db.mediaIndex().upsert(listOf(media(1, 100), media(2, 200), media(3, 300), media(4, 400)))
         db.dupGroups().insert(listOf(group(listOf(1, 2, 3), 500), group(listOf(4, 1), 100)))
         scanned(at = 5)
-        val trashed = forget(db, removed = listOf(2, 3), done = listOf(2, 3), CleanupAction.TRASH, ts = 77)
+        val trashed = forget(db, removed = listOf(2, 3), done = 2, bytes = 500, CleanupAction.TRASH, ts = 77)
 
-        val restored = reinstate(db, back = listOf(media(2, 200)), logged = listOf(2), ts = 88, trashed.removals)
+        val left = reinstate(db, back = listOf(media(2, 200)), logged = 1, bytes = 200, ts = 88, trashed)
 
-        assertEquals(200L, restored.bytes)
         assertEquals(listOf(1L, 2L, 4L), db.mediaIndex().all().map { it.mediaId }.sorted())
         assertEquals(
             listOf(listOf(1L, 2L) to 200L, listOf(4L, 1L) to 100L),
@@ -151,7 +160,7 @@ class ForgetTest {
         )
         assertEquals(mapOf("count" to "2"), db.dupGroups().all().first().reasonParams)
         assertEquals(CleanupEntry(id = 2, ts = 88, action = CleanupAction.RESTORE, count = 1, bytes = 200), db.cleanupLog().all().first())
-        assertEquals(mapOf(3L to 300L), restored.removals!!.sizes)
+        assertEquals(mapOf(3L to 300L), left!!.sizes)
     }
 
     @Test
@@ -159,14 +168,14 @@ class ForgetTest {
         db.mediaIndex().upsert(listOf(media(1, 100), media(2, 200)))
         db.dupGroups().insert(listOf(group(listOf(1, 2), 200)))
         scanned(at = 5)
-        val trashed = forget(db, removed = listOf(2), done = listOf(2), CleanupAction.TRASH, ts = 77)
+        val trashed = forget(db, removed = listOf(2), done = 1, bytes = 200, CleanupAction.TRASH, ts = 77)
         scanned(at = 6)
 
-        val restored = reinstate(db, back = listOf(media(2, 200)), logged = listOf(2), ts = 88, trashed.removals)
+        val left = reinstate(db, back = listOf(media(2, 200)), logged = 1, bytes = 200, ts = 88, trashed)
 
         assertEquals(listOf(1L, 2L), db.mediaIndex().all().map { it.mediaId }.sorted())
         assertEquals(emptyList<DupGroupEntry>(), db.dupGroups().all())
-        assertEquals(null, restored.removals)
+        assertEquals(null, left)
     }
 
     @Test
@@ -174,17 +183,39 @@ class ForgetTest {
         db.mediaIndex().upsert(listOf(media(1, 100), media(2, 200), media(3, 300)))
         db.dupGroups().insert(listOf(group(listOf(1, 2, 3), 500)))
         scanned(at = 5)
-        val first = forget(db, removed = listOf(2), done = listOf(2), CleanupAction.DELETE_PERMANENTLY, ts = 77)
-        val second = forget(db, removed = listOf(1), done = listOf(1), CleanupAction.TRASH, ts = 78, first.removals)
+        val first = forget(db, removed = listOf(2), done = 1, bytes = 200, CleanupAction.DELETE_PERMANENTLY, ts = 77)
+        val second = forget(db, removed = listOf(1), done = 1, bytes = 100, CleanupAction.TRASH, ts = 78, first)
 
-        reinstate(db, back = listOf(media(1, 100)), logged = listOf(1), ts = 88, second.removals)
+        reinstate(db, back = listOf(media(1, 100)), logged = 1, bytes = 100, ts = 88, second)
 
         assertEquals(listOf(listOf(1L, 3L) to 300L), db.dupGroups().all().map { it.memberIds to it.bytesReclaimable })
     }
 
     @Test
+    fun `a photo deleted from the trash keeps the size it left its group with`() {
+        db.mediaIndex().upsert(listOf(media(1, 100), media(2, 200), media(3, 300)))
+        db.dupGroups().insert(listOf(group(listOf(1, 2, 3), 500)))
+        scanned(at = 5)
+        val trashed = forget(db, removed = listOf(2, 3), done = 2, bytes = 500, CleanupAction.TRASH, ts = 77)
+        // 2 is in the trash, so no longer indexed.
+        val deleted = forget(db, removed = listOf(2), done = 1, bytes = 200, CleanupAction.DELETE_PERMANENTLY, ts = 78, trashed)
+
+        reinstate(db, back = listOf(media(3, 300)), logged = 1, bytes = 300, ts = 88, deleted)
+
+        assertEquals(listOf(listOf(1L, 3L) to 300L), db.dupGroups().all().map { it.memberIds to it.bytesReclaimable })
+    }
+
+    @Test
+    fun `a restored video is logged with the bytes MediaStore gave`() {
+        reinstate(db, back = listOf(media(7, 640).copy(kind = MediaKind.VIDEO)), logged = 1, bytes = 640, ts = 88, removals = null)
+
+        assertEquals(listOf(MediaKind.VIDEO), db.mediaIndex().all().map { it.kind })
+        assertEquals(listOf(CleanupEntry(id = 1, ts = 88, action = CleanupAction.RESTORE, count = 1, bytes = 640)), db.cleanupLog().all())
+    }
+
+    @Test
     fun `a photo restored by hand is indexed but not logged`() {
-        reinstate(db, back = listOf(media(1, 100)), logged = emptyList(), ts = 88, removals = null)
+        reinstate(db, back = listOf(media(1, 100)), logged = 0, bytes = 0, ts = 88, removals = null)
 
         assertEquals(listOf(1L), db.mediaIndex().all().map { it.mediaId })
         assertEquals(emptyList<CleanupEntry>(), db.cleanupLog().all())

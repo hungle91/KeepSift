@@ -869,4 +869,42 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get trashNoAccessBody =>
       'Geef toegang om te zien wat er in de prullenbak staat en hoeveel ruimte het inneemt.';
+
+  @override
+  String get trashSelectAll => 'Alles selecteren';
+
+  @override
+  String trashSelected(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items geselecteerd',
+      one: '$count item geselecteerd',
+    );
+    return '$_temp0 · $size';
+  }
+
+  @override
+  String get trashBarLabel => 'Geselecteerde items';
+
+  @override
+  String get trashRestoreButton => 'Terugzetten';
+
+  @override
+  String get trashActionsButton => 'Verwijderen of terugzetten';
+
+  @override
+  String trashDeleted(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items definitief verwijderd',
+      one: '$count item definitief verwijderd',
+    );
+    return '$_temp0 · $size vrijgemaakt';
+  }
+
+  @override
+  String get trashDeleteFailed =>
+      'Verwijderen is mislukt. De lijst is opnieuw geladen.';
 }

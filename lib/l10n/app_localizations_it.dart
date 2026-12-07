@@ -899,4 +899,44 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get trashNoAccessBody =>
       'Consenti l’accesso per vedere cosa c’è nel cestino e quanto spazio occupa.';
+
+  @override
+  String get trashSelectAll => 'Seleziona tutto';
+
+  @override
+  String trashSelected(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count elementi selezionati',
+      many: '$count di elementi selezionati',
+      one: '$count elemento selezionato',
+    );
+    return '$_temp0 · $size';
+  }
+
+  @override
+  String get trashBarLabel => 'Elementi selezionati';
+
+  @override
+  String get trashRestoreButton => 'Ripristina';
+
+  @override
+  String get trashActionsButton => 'Elimina o ripristina';
+
+  @override
+  String trashDeleted(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count elementi eliminati definitivamente',
+      many: '$count di elementi eliminati definitivamente',
+      one: '$count elemento eliminato definitivamente',
+    );
+    return '$_temp0 · $size liberati';
+  }
+
+  @override
+  String get trashDeleteFailed =>
+      'Impossibile eliminare. L’elenco è stato riletto.';
 }

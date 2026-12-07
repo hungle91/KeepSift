@@ -793,4 +793,39 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get trashNoAccessBody => 'アクセスを許可すると、ゴミ箱の中身と使用容量を確認できます。';
+
+  @override
+  String get trashSelectAll => 'すべて選択';
+
+  @override
+  String trashSelected(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 件を選択中',
+    );
+    return '$_temp0 · $size';
+  }
+
+  @override
+  String get trashBarLabel => '選択した項目';
+
+  @override
+  String get trashRestoreButton => '復元';
+
+  @override
+  String get trashActionsButton => '削除または復元';
+
+  @override
+  String trashDeleted(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 件を完全に削除しました',
+    );
+    return '$_temp0 · $size を解放';
+  }
+
+  @override
+  String get trashDeleteFailed => '削除できませんでした。リストを読み込み直しました。';
 }

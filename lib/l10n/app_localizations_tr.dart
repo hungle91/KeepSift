@@ -863,4 +863,41 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get trashNoAccessBody =>
       'Çöp kutusunda ne olduğunu ve ne kadar yer kapladığını görmek için erişime izin ver.';
+
+  @override
+  String get trashSelectAll => 'Tümünü seç';
+
+  @override
+  String trashSelected(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count öğe seçildi',
+      one: '$count öğe seçildi',
+    );
+    return '$_temp0 · $size';
+  }
+
+  @override
+  String get trashBarLabel => 'Seçilen öğeler';
+
+  @override
+  String get trashRestoreButton => 'Geri yükle';
+
+  @override
+  String get trashActionsButton => 'Sil veya geri yükle';
+
+  @override
+  String trashDeleted(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count öğe kalıcı olarak silindi',
+      one: '$count öğe kalıcı olarak silindi',
+    );
+    return '$_temp0 · $size boşaltıldı';
+  }
+
+  @override
+  String get trashDeleteFailed => 'Silinemedi. Liste yeniden okundu.';
 }

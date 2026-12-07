@@ -171,5 +171,12 @@
   "trashErrorTitle": "No se pudo leer la papelera",
   "trashErrorBody": "No se ha cambiado nada.",
   "trashNoAccessTitle": "Sin acceso a fotos y vídeos",
-  "trashNoAccessBody": "Permite el acceso para ver qué hay en la papelera y cuánto espacio ocupa."
+  "trashNoAccessBody": "Permite el acceso para ver qué hay en la papelera y cuánto espacio ocupa.",
+  "trashSelectAll": "Seleccionar todo",
+  "trashSelected": "{count, plural, one{{count} elemento seleccionado} many{{count} de elementos seleccionados} other{{count} elementos seleccionados}} · {size}",
+  "trashBarLabel": "Elementos seleccionados",
+  "trashRestoreButton": "Restaurar",
+  "trashActionsButton": "Eliminar o restaurar",
+  "trashDeleted": "{count, plural, one{{count} elemento eliminado definitivamente} many{{count} de elementos eliminados definitivamente} other{{count} elementos eliminados definitivamente}} · {size} liberados",
+  "trashDeleteFailed": "No se pudo eliminar. La lista se ha vuelto a leer."
 }

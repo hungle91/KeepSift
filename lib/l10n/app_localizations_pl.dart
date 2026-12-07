@@ -921,4 +921,46 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get trashNoAccessBody =>
       'Zezwól na dostęp, aby zobaczyć zawartość kosza i zajmowane miejsce.';
+
+  @override
+  String get trashSelectAll => 'Zaznacz wszystko';
+
+  @override
+  String trashSelected(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Wybrano $count elementu',
+      many: 'Wybrano $count elementów',
+      few: 'Wybrano $count elementy',
+      one: 'Wybrano $count element',
+    );
+    return '$_temp0 · $size';
+  }
+
+  @override
+  String get trashBarLabel => 'Zaznaczone elementy';
+
+  @override
+  String get trashRestoreButton => 'Przywróć';
+
+  @override
+  String get trashActionsButton => 'Usuń lub przywróć';
+
+  @override
+  String trashDeleted(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Trwale usunięto $count elementu',
+      many: 'Trwale usunięto $count elementów',
+      few: 'Trwale usunięto $count elementy',
+      one: 'Trwale usunięto $count element',
+    );
+    return '$_temp0 · zwolniono $size';
+  }
+
+  @override
+  String get trashDeleteFailed =>
+      'Nie udało się usunąć. Lista została odczytana ponownie.';
 }

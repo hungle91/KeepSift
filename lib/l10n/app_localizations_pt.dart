@@ -895,4 +895,44 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get trashNoAccessBody =>
       'Permita o acesso para ver o que está na lixeira e quanto espaço ocupa.';
+
+  @override
+  String get trashSelectAll => 'Selecionar tudo';
+
+  @override
+  String trashSelected(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count itens selecionados',
+      many: '$count de itens selecionados',
+      one: '$count item selecionado',
+    );
+    return '$_temp0 · $size';
+  }
+
+  @override
+  String get trashBarLabel => 'Itens selecionados';
+
+  @override
+  String get trashRestoreButton => 'Restaurar';
+
+  @override
+  String get trashActionsButton => 'Excluir ou restaurar';
+
+  @override
+  String trashDeleted(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count itens excluídos permanentemente',
+      many: '$count de itens excluídos permanentemente',
+      one: '$count item excluído permanentemente',
+    );
+    return '$_temp0 · $size liberados';
+  }
+
+  @override
+  String get trashDeleteFailed =>
+      'Não foi possível excluir. A lista foi lida novamente.';
 }

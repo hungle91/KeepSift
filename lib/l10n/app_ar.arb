@@ -171,5 +171,12 @@
   "trashErrorTitle": "تعذّرت قراءة المهملات",
   "trashErrorBody": "لم يتغيّر شيء.",
   "trashNoAccessTitle": "الوصول إلى الصور والفيديو غير مسموح",
-  "trashNoAccessBody": "اسمح بالوصول لرؤية ما في المهملات والمساحة التي تشغلها."
+  "trashNoAccessBody": "اسمح بالوصول لرؤية ما في المهملات والمساحة التي تشغلها.",
+  "trashSelectAll": "تحديد الكل",
+  "trashSelected": "{count, plural, zero{{count} عنصر محدد} one{عنصر واحد محدد} two{عنصران محددان} few{{count} عناصر محددة} many{{count} عنصرًا محددًا} other{{count} عنصر محدد}} · {size}",
+  "trashBarLabel": "العناصر المحددة",
+  "trashRestoreButton": "استعادة",
+  "trashActionsButton": "حذف أو استعادة",
+  "trashDeleted": "{count, plural, zero{تم حذف {count} عنصر نهائيًا} one{تم حذف عنصر واحد نهائيًا} two{تم حذف عنصرين نهائيًا} few{تم حذف {count} عناصر نهائيًا} many{تم حذف {count} عنصرًا نهائيًا} other{تم حذف {count} عنصر نهائيًا}} · تم تحرير {size}",
+  "trashDeleteFailed": "تعذّر الحذف. تمت قراءة القائمة من جديد."
 }

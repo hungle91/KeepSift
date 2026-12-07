@@ -171,5 +171,12 @@
   "trashErrorTitle": "Kan de prullenbak niet lezen",
   "trashErrorBody": "Er is niets gewijzigd.",
   "trashNoAccessTitle": "Geen toegang tot foto’s en video’s",
-  "trashNoAccessBody": "Geef toegang om te zien wat er in de prullenbak staat en hoeveel ruimte het inneemt."
+  "trashNoAccessBody": "Geef toegang om te zien wat er in de prullenbak staat en hoeveel ruimte het inneemt.",
+  "trashSelectAll": "Alles selecteren",
+  "trashSelected": "{count, plural, one{{count} item geselecteerd} other{{count} items geselecteerd}} · {size}",
+  "trashBarLabel": "Geselecteerde items",
+  "trashRestoreButton": "Terugzetten",
+  "trashActionsButton": "Verwijderen of terugzetten",
+  "trashDeleted": "{count, plural, one{{count} item definitief verwijderd} other{{count} items definitief verwijderd}} · {size} vrijgemaakt",
+  "trashDeleteFailed": "Verwijderen is mislukt. De lijst is opnieuw geladen."
 }

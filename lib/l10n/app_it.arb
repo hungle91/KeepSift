@@ -171,5 +171,12 @@
   "trashErrorTitle": "Impossibile leggere il cestino",
   "trashErrorBody": "Non è cambiato nulla.",
   "trashNoAccessTitle": "Accesso a foto e video non consentito",
-  "trashNoAccessBody": "Consenti l’accesso per vedere cosa c’è nel cestino e quanto spazio occupa."
+  "trashNoAccessBody": "Consenti l’accesso per vedere cosa c’è nel cestino e quanto spazio occupa.",
+  "trashSelectAll": "Seleziona tutto",
+  "trashSelected": "{count, plural, one{{count} elemento selezionato} many{{count} di elementi selezionati} other{{count} elementi selezionati}} · {size}",
+  "trashBarLabel": "Elementi selezionati",
+  "trashRestoreButton": "Ripristina",
+  "trashActionsButton": "Elimina o ripristina",
+  "trashDeleted": "{count, plural, one{{count} elemento eliminato definitivamente} many{{count} di elementi eliminati definitivamente} other{{count} elementi eliminati definitivamente}} · {size} liberati",
+  "trashDeleteFailed": "Impossibile eliminare. L’elenco è stato riletto."
 }

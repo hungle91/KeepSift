@@ -918,4 +918,45 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get trashNoAccessBody =>
       'Разрешите доступ, чтобы увидеть содержимое корзины и занятое место.';
+
+  @override
+  String get trashSelectAll => 'Выбрать все';
+
+  @override
+  String trashSelected(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Выбрано $count элемента',
+      many: 'Выбрано $count элементов',
+      few: 'Выбрано $count элемента',
+      one: 'Выбран $count элемент',
+    );
+    return '$_temp0 · $size';
+  }
+
+  @override
+  String get trashBarLabel => 'Выбранные элементы';
+
+  @override
+  String get trashRestoreButton => 'Восстановить';
+
+  @override
+  String get trashActionsButton => 'Удалить или восстановить';
+
+  @override
+  String trashDeleted(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count элемента удалены навсегда',
+      many: '$count элементов удалены навсегда',
+      few: '$count элемента удалены навсегда',
+      one: '$count элемент удалён навсегда',
+    );
+    return '$_temp0 · освобождено $size';
+  }
+
+  @override
+  String get trashDeleteFailed => 'Не удалось удалить. Список прочитан заново.';
 }

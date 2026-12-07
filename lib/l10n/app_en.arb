@@ -949,7 +949,7 @@
   },
   "cleanupDeletePartialTitle": "{done, plural, one{Deleted {done} item, } other{Deleted {done} items, }}{left, plural, one{{left} left} other{{left} left}}",
   "@cleanupDeletePartialTitle": {
-    "description": "Title of the cleanup result screen when some items could not be deleted permanently: {done} deleted, {left} still in place. Wraps. Max 50 characters.",
+    "description": "Title of the cleanup result screen, and short message at the bottom of the Trash tab, when some items could not be deleted permanently: {done} deleted, {left} still in place. Wraps. Max 50 characters.",
     "placeholders": {
       "done": {
         "type": "int"
@@ -982,7 +982,7 @@
   },
   "cleanupRestored": "{count, plural, one{Restored {count} item} other{Restored {count} items}}",
   "@cleanupRestored": {
-    "description": "Short message at the bottom of the scan result screen after an undo brought {count} items back from the trash. Max 60 characters.",
+    "description": "Short message at the bottom of the scan result screen after an undo, or of the Trash tab after a restore, brought {count} items back from the trash. Max 60 characters.",
     "placeholders": {
       "count": {
         "type": "int"
@@ -991,7 +991,7 @@
   },
   "cleanupRestorePartial": "{done, plural, one{Restored {done} item, } other{Restored {done} items, }}{left, plural, one{{left} still in the trash} other{{left} still in the trash}}",
   "@cleanupRestorePartial": {
-    "description": "Short message at the bottom of the scan result screen after an undo when some items stayed in the trash: {done} restored, {left} still in the trash. Max 80 characters.",
+    "description": "Short message at the bottom of the scan result screen after an undo, or of the Trash tab after a restore, when some items stayed in the trash: {done} restored, {left} still in the trash. Max 80 characters.",
     "placeholders": {
       "done": {
         "type": "int"
@@ -1003,7 +1003,7 @@
   },
   "cleanupRestoreFailed": "Couldn't restore. The items are still in the trash.",
   "@cleanupRestoreFailed": {
-    "description": "Short message on the cleanup result screen when an undo failed before anything came back from the trash. Max 80 characters."
+    "description": "Short message on the cleanup result screen when an undo, or on the Trash tab when a restore, failed before anything came back from the trash. Max 80 characters."
   },
   "trashHeldNote": "held in the trash, still taking up space. The system deletes it permanently after 30 days at most.",
   "@trashHeldNote": {
@@ -1056,5 +1056,49 @@
   "trashNoAccessBody": "Allow access to see what is in the trash and how much space it holds.",
   "@trashNoAccessBody": {
     "description": "Sentence under that title: allowing access shows what the trash holds and how much space it takes. An Allow access button follows. Wraps, centered. Max 100 characters."
+  },
+  "trashSelectAll": "Select all",
+  "@trashSelectAll": {
+    "description": "Row with a checkbox above the list on the Trash tab: selects every item in the trash, or clears the selection once all are selected. Max 30 characters."
+  },
+  "trashSelected": "{count, plural, one{{count} item selected} other{{count} items selected}} · {size}",
+  "@trashSelected": {
+    "description": "Total line of the bar at the bottom of the Trash tab: how many photos and videos in the trash are selected and the space they take, {size} already formatted. Wraps. Max 40 characters.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "trashBarLabel": "Selected items",
+  "@trashBarLabel": {
+    "description": "Screen-reader label of the selection bar on the Trash tab. Max 30 characters."
+  },
+  "trashRestoreButton": "Restore",
+  "@trashRestoreButton": {
+    "description": "Main button of the selection bar on the Trash tab: moves the selected items out of the trash, back to where they were. Max 30 characters."
+  },
+  "trashActionsButton": "Delete or restore",
+  "@trashActionsButton": {
+    "description": "Button of the compact selection bar on the Trash tab for very large text; it opens a sheet with the two actions, delete for good and restore. Wraps. Max 30 characters."
+  },
+  "trashDeleted": "{count, plural, one{Deleted {count} item permanently} other{Deleted {count} items permanently}} · freed {size}",
+  "@trashDeleted": {
+    "description": "Short message at the bottom of the Trash tab after {count} items were deleted for good from the trash, and the space that freed, {size} already formatted. Max 70 characters.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "trashDeleteFailed": "Couldn't delete. The list has been read again.",
+  "@trashDeleteFailed": {
+    "description": "Short message at the bottom of the Trash tab when deleting for good failed. It must not say that nothing was deleted: some items may be gone, so the list was read again from the system. Max 80 characters."
   }
 }

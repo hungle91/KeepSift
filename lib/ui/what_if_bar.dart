@@ -13,15 +13,28 @@ class WhatIfBar extends StatefulWidget {
     super.key,
     required this.count,
     required this.bytes,
-    this.onTrash,
+    Future<void> Function()? onTrash,
     this.onDelete,
-  });
+  }) : onMain = onTrash,
+       inTrash = false;
+
+  /// S10: the selection is in the trash already, so the main action restores
+  /// it and no note says it would still take space.
+  const WhatIfBar.inTrash({
+    super.key,
+    required this.count,
+    required this.bytes,
+    Future<void> Function()? onRestore,
+    this.onDelete,
+  }) : onMain = onRestore,
+       inTrash = true;
 
   final int count;
   final int bytes;
+  final bool inTrash;
 
   /// Each runs until the system dialog is answered.
-  final Future<void> Function()? onTrash;
+  final Future<void> Function()? onMain;
   final Future<void> Function()? onDelete;
 
   @override
@@ -59,12 +72,22 @@ class _WhatIfBarState extends State<WhatIfBar> {
         builder: (_, busy, _) => _Actions(
           count: widget.count,
           bytes: widget.bytes,
-          onTrash: _guard(busy, widget.onTrash),
-          onDelete: _guard(busy, widget.onDelete),
+          inTrash: widget.inTrash,
+          onMain: _closing(onClose, _guard(busy, widget.onMain)),
+          onDelete: _closing(onClose, _guard(busy, widget.onDelete)),
           closeLabel: closeLabel,
           onClose: onClose,
         ),
       );
+
+  // S10 has no S09 to replace the sheet, so an action there closes it first.
+  VoidCallback? _closing(VoidCallback? close, VoidCallback? action) =>
+      close == null || action == null || !widget.inTrash
+      ? action
+      : () {
+          close();
+          action();
+        };
 
   // Measures the full bar after layout; it stays laid out, off screen, while the
   // compact one shows, so the bar comes back when the text shrinks.
@@ -84,7 +107,7 @@ class _WhatIfBarState extends State<WhatIfBar> {
     return Semantics(
       container: true,
       liveRegion: true,
-      label: l10n.whatIfBarLabel,
+      label: widget.inTrash ? l10n.trashBarLabel : l10n.whatIfBarLabel,
       child: Material(
         color: Theme.of(context).colorScheme.surfaceContainer,
         child: SafeArea(
@@ -104,10 +127,14 @@ class _WhatIfBarState extends State<WhatIfBar> {
                     spacing: Space.s8,
                     children: [
                       Offstage(child: full),
-                      _Total(widget.count, widget.bytes),
+                      _Total(widget.count, widget.bytes, widget.inTrash),
                       FilledButton(
                         onPressed: _openSheet,
-                        child: Text(l10n.whatIfCleanButton(widget.count)),
+                        child: Text(
+                          widget.inTrash
+                              ? l10n.trashActionsButton
+                              : l10n.whatIfCleanButton(widget.count),
+                        ),
                       ),
                     ],
                   )
@@ -144,16 +171,20 @@ class _WhatIfBarState extends State<WhatIfBar> {
 }
 
 class _Total extends StatelessWidget {
-  const _Total(this.count, this.bytes);
+  const _Total(this.count, this.bytes, this.inTrash);
 
   final int count;
   final int bytes;
+  final bool inTrash;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final size = formatSize(l10n, bytes);
     return Text(
-      l10n.whatIfSelected(count, formatSize(l10n, bytes)),
+      inTrash
+          ? l10n.trashSelected(count, size)
+          : l10n.whatIfSelected(count, size),
       style: Theme.of(context).textTheme.titleMedium!
           .copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
     );
@@ -165,7 +196,8 @@ class _Actions extends StatelessWidget {
   const _Actions({
     required this.count,
     required this.bytes,
-    required this.onTrash,
+    required this.inTrash,
+    required this.onMain,
     required this.onDelete,
     this.closeLabel,
     this.onClose,
@@ -173,7 +205,8 @@ class _Actions extends StatelessWidget {
 
   final int count;
   final int bytes;
-  final VoidCallback? onTrash;
+  final bool inTrash;
+  final VoidCallback? onMain;
   final VoidCallback? onDelete;
   final String? closeLabel;
   final VoidCallback? onClose;
@@ -188,13 +221,14 @@ class _Actions extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: Space.s8,
       children: [
-        _Total(count, bytes),
-        Text(
-          l10n.whatIfTrashNote(size),
-          style: theme.textTheme.bodyMedium!.copyWith(
-            color: theme.colorScheme.onSurfaceVariant,
+        _Total(count, bytes, inTrash),
+        if (!inTrash)
+          Text(
+            l10n.whatIfTrashNote(size),
+            style: theme.textTheme.bodyMedium!.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
           ),
-        ),
         TextButton(
           onPressed: onDelete,
           style: TextButton.styleFrom(
@@ -207,9 +241,12 @@ class _Actions extends StatelessWidget {
           ),
         ),
         FilledButton(
-          onPressed: onTrash,
+          onPressed: onMain,
           style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
-          child: Text(l10n.whatIfTrashButton, textAlign: TextAlign.center),
+          child: Text(
+            inTrash ? l10n.trashRestoreButton : l10n.whatIfTrashButton,
+            textAlign: TextAlign.center,
+          ),
         ),
         if (onClose != null)
           TextButton(onPressed: onClose, child: Text(closeLabel!)),

@@ -861,4 +861,41 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get trashNoAccessBody =>
       'ट्रैश में क्या है और वह कितनी जगह ले रहा है, यह देखने के लिए अनुमति दें।';
+
+  @override
+  String get trashSelectAll => 'सभी चुनें';
+
+  @override
+  String trashSelected(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count आइटम चुने गए',
+      one: '$count आइटम चुना गया',
+    );
+    return '$_temp0 · $size';
+  }
+
+  @override
+  String get trashBarLabel => 'चुने गए आइटम';
+
+  @override
+  String get trashRestoreButton => 'वापस लाएँ';
+
+  @override
+  String get trashActionsButton => 'मिटाएँ या वापस लाएँ';
+
+  @override
+  String trashDeleted(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count आइटम हमेशा के लिए मिटाए गए',
+      one: '$count आइटम हमेशा के लिए मिटाया गया',
+    );
+    return '$_temp0 · $size खाली हुआ';
+  }
+
+  @override
+  String get trashDeleteFailed => 'मिटाया नहीं जा सका। सूची दोबारा पढ़ी गई है।';
 }

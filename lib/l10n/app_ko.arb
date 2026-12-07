@@ -171,5 +171,12 @@
   "trashErrorTitle": "휴지통을 읽지 못함",
   "trashErrorBody": "변경된 내용이 없습니다.",
   "trashNoAccessTitle": "사진 및 동영상 접근이 꺼져 있음",
-  "trashNoAccessBody": "접근을 허용하면 휴지통에 있는 항목과 차지하는 공간을 볼 수 있습니다."
+  "trashNoAccessBody": "접근을 허용하면 휴지통에 있는 항목과 차지하는 공간을 볼 수 있습니다.",
+  "trashSelectAll": "모두 선택",
+  "trashSelected": "{count, plural, other{항목 {count}개 선택됨}} · {size}",
+  "trashBarLabel": "선택한 항목",
+  "trashRestoreButton": "복원",
+  "trashActionsButton": "삭제 또는 복원",
+  "trashDeleted": "{count, plural, other{항목 {count}개를 영구 삭제함}} · {size} 확보",
+  "trashDeleteFailed": "삭제하지 못했습니다. 목록을 다시 불러왔습니다."
 }

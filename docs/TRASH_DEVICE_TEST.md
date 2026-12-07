@@ -40,7 +40,7 @@ Mỗi máy làm đủ các bước sau, và chụp màn hình hộp thoại:
 
 Thời gian `after Nms` trong log gồm cả lúc người bấm, không phải thời gian hệ thống xử lý.
 
-Chưa thử ở đâu: Android 11, restore lô 2001, delete lô 500, thao tác trên ảnh do app khác tạo.
+Chưa thử ở đâu: Android 11, restore lô 2001, delete lô 500. Thao tác trên video và trên ảnh do app khác tạo: xem phần #53.
 
 ## Liệt kê thùng rác (#10)
 
@@ -63,12 +63,43 @@ Thêm vào các bước trên:
 | `RELATIVE_PATH` | Đổi thành `.trash-storage/<đường dẫn cũ>` | Không đổi | chưa thử |
 | Quyền một phần | chưa thử | chưa thử | chưa thử |
 | `DISPLAY_NAME` có tiền tố `.trashed-` (S10 bỏ đi) | chưa thử | chưa thử | chưa thử |
-| `loadThumbnail` cho ảnh trong thùng rác | chưa thử | chưa thử | chưa thử |
-| `loadThumbnail` cho video trong thùng rác | chưa thử | chưa thử | chưa thử |
+| `loadThumbnail` cho ảnh trong thùng rác | Được (PNG do shell tạo, #53) | chưa thử | chưa thử |
+| `loadThumbnail` cho video trong thùng rác | Không ra ảnh, S10 hiện biểu tượng (#53). Video thử dài 2 giây quay bằng `screenrecord`; chưa tách được lỗi do thùng rác hay do video | chưa thử | chưa thử |
 
 "App khác" trên emulator là `adb shell` (đặt `is_trashed=1` cho ảnh do shell tạo). Trên Xiaomi là Google Photos và Thư viện Xiaomi thật: ảnh A (1 806 839 byte) chuyển bằng Google Photos và ảnh B (1 786 395 byte) bằng Thư viện, nhận ra bằng `size` và giờ trong `expires`. Cả hai mang `OWNER_PACKAGE_NAME` = `com.android.camera`: cột này là app tạo tệp, không phải app đã chuyển vào thùng rác, nên không biết được mục nào do app nào chuyển. Chưa thử: quyền một phần, âm thanh, thẻ nhớ.
 
 Lọc mục trong thùng rác theo thư mục cũ bằng `RELATIVE_PATH` sẽ bỏ sót trên Android 17, vì đường dẫn đã đổi.
+
+## Khôi phục và xoá từ S10 (#53)
+
+Thử trên màn S10 thật của bản debug, không qua `TrashProbeActivity`. Emulator `Pixel_10_Pro`, Android 17 (API 37), ngày 2026-12-07.
+
+Cách tạo mục thử, đều do `adb shell` tạo nên chủ sở hữu là `com.android.shell`, tức "app khác":
+
+```
+adb shell screenrecord --time-limit 2 /sdcard/Movies/ks_other_a.mp4
+adb shell screencap -p /sdcard/Pictures/ks_other_a.png
+adb shell content query --uri content://media/external_primary/file --projection _id:_display_name:media_type:owner_package_name --where "_display_name LIKE 'ks_other%'"
+adb shell content update --uri content://media/external_primary/video/media/<id> --bind is_trashed:i:1
+adb shell content update --uri content://media/external_primary/images/media/<id> --bind is_trashed:i:1
+```
+
+Trên Git Bash đặt `MSYS_NO_PATHCONV=1` trước, nếu không `/sdcard/...` bị đổi thành đường dẫn Windows. Cấp quyền bằng `adb shell pm grant com.xocami.keepsift android.permission.READ_MEDIA_IMAGES` và `READ_MEDIA_VIDEO`. Đọc `cleanup_log` bằng cách chép `no_backup/keepsift.db` (cùng `-wal`, `-shm`) ra qua `adb exec-out run-as com.xocami.keepsift cat`.
+
+Hai video (29 053 byte mỗi cái) và hai ảnh PNG (1 761 785 byte mỗi cái) trong thùng rác; mỗi thao tác chọn một video và một ảnh.
+
+| Mục | Emulator `Pixel_10_Pro`, Android 17 (API 37) | Xiaomi 13T, Android 16 | Android 11 |
+|---|---|---|---|
+| Hộp thoại khôi phục, video lẫn ảnh | "Allow KeepSift to move 2 items out of trash?", Deny / Allow | chưa thử | chưa thử |
+| Hộp thoại xoá, video lẫn ảnh | "Allow KeepSift to delete 2 items?", Deny / Allow | chưa thử | chưa thử |
+| Từ chối | Không đổi gì, lựa chọn giữ nguyên, không có `SnackBar` | chưa thử | chưa thử |
+| Khôi phục, đồng ý | Cả hai ra khỏi thùng rác (`is_trashed=0`); danh sách và tổng cập nhật; `SnackBar` "Restored 2 items" | chưa thử | chưa thử |
+| `media_index` sau khôi phục | Có cả hai, loại `VIDEO` và `IMAGE` | chưa thử | chưa thử |
+| `cleanup_log` sau khôi phục | `RESTORE`, 2 mục, 1 790 838 byte (đúng tổng `SIZE`) | chưa thử | chưa thử |
+| Xoá vĩnh viễn, đồng ý | Cả hai mất; S10 về trạng thái rỗng; `SnackBar` "Deleted 2 items permanently · freed 1.8 MB" | chưa thử | chưa thử |
+| `cleanup_log` sau xoá | `DELETE_PERMANENTLY`, 2 mục, 1 790 838 byte, dù hai mục chưa từng nằm trong `media_index` | chưa thử | chưa thử |
+
+Chưa thử: lô trên 2000 mục từ S10, kết quả một phần, quyền một phần, mục do Google Photos hay thư viện của hãng chuyển vào, và mọi thứ trên máy thật.
 
 ## Cách xử lý đề xuất
 

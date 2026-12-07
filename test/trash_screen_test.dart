@@ -3,10 +3,12 @@ import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:keepsift/data/core_api.g.dart';
 import 'package:keepsift/l10n/app_localizations.dart';
+import 'package:keepsift/logic/cleanup_view_model.dart';
 import 'package:keepsift/logic/format_size.dart';
 import 'package:keepsift/main.dart';
 import 'package:keepsift/ui/history_screen.dart';
 import 'package:keepsift/ui/skeleton.dart';
+import 'package:keepsift/ui/what_if_bar.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'support/fake_cleanup.dart';
@@ -43,6 +45,7 @@ Future<void> openTrash(
   WidgetTester tester, {
   FakeCleanupRepository? cleanup,
   FakePermissions? permissions,
+  FakeScanRepository? scan,
   Locale locale = const Locale('en'),
   double textScale = 1,
   Size size = const Size(400, 900),
@@ -57,7 +60,7 @@ Future<void> openTrash(
   await tester.pumpWidget(
     KeepSiftApp(
       storage: FakeStorage(),
-      scan: FakeScanRepository(),
+      scan: scan ?? FakeScanRepository(),
       media: FakeMediaRepository(),
       permissions: permissions ?? FakePermissions(),
       cleanup: cleanup ?? FakeCleanupRepository(),
@@ -207,6 +210,307 @@ void main() {
 
     expect(find.text(en.limitedAccessBanner), findsOneWidget);
     expect(find.text('The trash is empty'), findsOneWidget);
+  });
+
+  group('selecting', () {
+    const picked = 646200000;
+
+    // Listed as IMG_2041.jpg (2), VID_0302.mp4 (3), Screenshot_88.png (1).
+    final screenshot = trashed(
+      1,
+      size: 1300000,
+      days: 2,
+      name: 'Screenshot_88.png',
+    );
+    final video = trashed(
+      3,
+      size: 640000000,
+      days: 20,
+      video: true,
+      name: 'VID_0302.mp4',
+    );
+    FakeCleanupRepository three() => FakeCleanupRepository()
+      ..trashContents = [
+        screenshot,
+        trashed(2, size: 6200000, days: 26, name: 'IMG_2041.jpg'),
+        video,
+      ];
+
+    int checked(WidgetTester tester) => tester
+        .widgetList<Checkbox>(find.byType(Checkbox))
+        .where((box) => box.value!)
+        .length;
+
+    final restore = find.widgetWithText(FilledButton, 'Restore');
+    final delete = find.widgetWithText(
+      TextButton,
+      'Delete for good · free ${formatSize(en, picked)} now',
+    );
+
+    /// Opens the tab and picks the photo and the video.
+    Future<void> pickTwo(
+      WidgetTester tester,
+      FakeCleanupRepository cleanup, {
+      FakeScanRepository? scan,
+    }) async {
+      await openTrash(tester, cleanup: cleanup, scan: scan);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('IMG_2041.jpg'));
+      await tester.tap(find.text('VID_0302.mp4'));
+      await tester.pump();
+    }
+
+    testWidgets('no bar until a row is tapped; then the count, the size and '
+        'both actions', (tester) async {
+      await openTrash(tester, cleanup: three());
+      await tester.pumpAndSettle();
+      expect(find.byType(WhatIfBar), findsNothing);
+
+      await tester.tap(find.text('IMG_2041.jpg'));
+      await tester.tap(find.text('VID_0302.mp4'));
+      await tester.pump();
+
+      expect(
+        find.text('2 items selected · ${formatSize(en, picked)}'),
+        findsOneWidget,
+      );
+      expect(restore, findsOneWidget);
+      expect(delete, findsOneWidget);
+      expect(checked(tester), 2);
+
+      await tester.tap(find.text('IMG_2041.jpg'));
+      await tester.pump();
+      expect(find.textContaining('1 item selected'), findsOneWidget);
+    });
+
+    testWidgets('Select all picks every item, and clears once all are picked', (
+      tester,
+    ) async {
+      await openTrash(tester, cleanup: three());
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Select all'));
+      await tester.pump();
+      // The three rows and Select all itself.
+      expect(checked(tester), 4);
+      expect(find.textContaining('3 items selected'), findsOneWidget);
+
+      await tester.tap(find.text('Select all'));
+      await tester.pump();
+      expect(checked(tester), 0);
+      expect(find.byType(WhatIfBar), findsNothing);
+    });
+
+    testWidgets('Restore says how many came back and updates the total', (
+      tester,
+    ) async {
+      final cleanup = three();
+      await pickTwo(tester, cleanup);
+
+      await tester.tap(restore);
+      await tester.pumpAndSettle();
+
+      expect(cleanup.restoreCalls, [
+        [2, 3],
+      ]);
+      expect(find.text('Restored 2 items'), findsOneWidget);
+      expect(find.text(formatSize(en, 1300000)), findsOneWidget);
+      expect(find.text('IMG_2041.jpg'), findsNothing);
+      expect(find.byType(WhatIfBar), findsNothing);
+      expect(find.text('Select all'), findsOneWidget);
+    });
+
+    testWidgets('a dismissed dialog keeps the selection and says nothing', (
+      tester,
+    ) async {
+      final cleanup = three()..restoreAnswers.add(null);
+      await pickTwo(tester, cleanup);
+
+      await tester.tap(restore);
+      await tester.pumpAndSettle();
+
+      expect(find.byType(SnackBar), findsNothing);
+      expect(find.textContaining('2 items selected'), findsOneWidget);
+      expect(checked(tester), 2);
+    });
+
+    testWidgets('Delete for good says how much it freed', (tester) async {
+      final cleanup = three()
+        ..answers.add(
+          CleanupOutcome(doneIds: [2, 3], failedIds: [], doneBytes: picked),
+        );
+      await pickTwo(tester, cleanup);
+
+      await tester.tap(delete);
+      await tester.pumpAndSettle();
+
+      expect(cleanup.actions, [CleanupAction.deletePermanently]);
+      expect(cleanup.calls, [
+        [2, 3],
+      ]);
+      expect(
+        find.text(
+          'Deleted 2 items permanently · freed ${formatSize(en, picked)}',
+        ),
+        findsOneWidget,
+      );
+      expect(find.byType(WhatIfBar), findsNothing);
+    });
+
+    testWidgets('items the system left stay selected, and the message counts '
+        'them', (tester) async {
+      final cleanup = three()
+        ..restoreAnswers.add(
+          CleanupOutcome(doneIds: [2], failedIds: [3], doneBytes: 6200000),
+        );
+      await pickTwo(tester, cleanup);
+
+      await tester.tap(restore);
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text('Restored 1 item, 1 still in the trash'),
+        findsOneWidget,
+      );
+      expect(find.textContaining('1 item selected'), findsOneWidget);
+    });
+
+    testWidgets('a delete that leaves some says how many are left', (
+      tester,
+    ) async {
+      final cleanup = three()
+        ..answers.add(
+          CleanupOutcome(doneIds: [2], failedIds: [3], doneBytes: 6200000),
+        );
+      await pickTwo(tester, cleanup);
+
+      await tester.tap(delete);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Deleted 1 item, 1 left'), findsOneWidget);
+    });
+
+    testWidgets('a failed delete does not claim that nothing was deleted', (
+      tester,
+    ) async {
+      final cleanup = three()..answers.add(Exception('bridge'));
+      await pickTwo(tester, cleanup);
+
+      await tester.tap(delete);
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text("Couldn't delete. The list has been read again."),
+        findsOneWidget,
+      );
+      expect(find.textContaining('2 items selected'), findsOneWidget);
+    });
+
+    testWidgets('a failed restore says the items are still in the trash', (
+      tester,
+    ) async {
+      final cleanup = three()..restoreAnswers.add(Exception('bridge'));
+      await pickTwo(tester, cleanup);
+
+      await tester.tap(restore);
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text("Couldn't restore. The items are still in the trash."),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('rows and actions are locked while the dialog is open', (
+      tester,
+    ) async {
+      final dialog = Completer<CleanupOutcome?>();
+      final cleanup = three()..restoreAnswers.add(dialog.future);
+      await pickTwo(tester, cleanup);
+
+      await tester.tap(restore);
+      await tester.pump();
+      await tester.tap(find.text('Screenshot_88.png'));
+      await tester.tap(find.text('Select all'));
+      await tester.tap(delete);
+      await tester.pump();
+
+      expect(find.textContaining('2 items selected'), findsOneWidget);
+      expect(cleanup.calls, isEmpty);
+
+      dialog.complete(null);
+      await tester.pumpAndSettle();
+    });
+
+    for (final (name, tap) in [('restore', restore), ('delete', delete)]) {
+      testWidgets('after a $name Home reads the scan result again', (
+        tester,
+      ) async {
+        final scan = FakeScanRepository();
+        final cleanup = three();
+        await pickTwo(tester, cleanup, scan: scan);
+        scan.stored = sampleResult();
+
+        await tester.tap(tap);
+        await tester.pumpAndSettle();
+        await tester.tap(inBar('Home'));
+        await tester.pumpAndSettle();
+
+        expect(find.text('Not scanned yet'), findsNothing);
+      });
+    }
+
+    testWidgets('very large text: the bar shrinks to a button and a sheet, '
+        'which closes when an action starts', (tester) async {
+      final cleanup = three()..restoreAnswers.add(null);
+      await openTrash(
+        tester,
+        cleanup: cleanup,
+        textScale: 2,
+        size: const Size(360, 640),
+      );
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(find.text('IMG_2041.jpg'), 200);
+      await tester.pump();
+      await tester.tap(find.text('IMG_2041.jpg'));
+      await tester.pumpAndSettle();
+
+      final open = find.widgetWithText(FilledButton, 'Delete or restore');
+      expect(open, findsOneWidget);
+      expect(restore, findsNothing);
+
+      await tester.tap(open);
+      await tester.pumpAndSettle();
+      expect(find.text('Close'), findsOneWidget);
+
+      await tester.tap(restore);
+      await tester.pumpAndSettle();
+      expect(cleanup.restoreCalls, [
+        [2],
+      ]);
+      expect(find.text('Close'), findsNothing);
+      expect(open, findsOneWidget);
+    });
+
+    testWidgets('Arabic at 200% text with a selection: no exception', (
+      tester,
+    ) async {
+      await openTrash(
+        tester,
+        locale: const Locale('ar'),
+        textScale: 2,
+        size: const Size(360, 640),
+        cleanup: three(),
+      );
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(find.text('IMG_2041.jpg'), 200);
+      await tester.pump();
+      await tester.tap(find.text('IMG_2041.jpg'));
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      expect(find.byType(WhatIfBar), findsOneWidget);
+    });
   });
 
   testWidgets('Arabic at 200% text: right to left, no exception', (

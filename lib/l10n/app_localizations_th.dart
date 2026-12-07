@@ -811,4 +811,39 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get trashNoAccessBody =>
       'อนุญาตเพื่อดูว่ามีอะไรในถังขยะและใช้พื้นที่เท่าใด';
+
+  @override
+  String get trashSelectAll => 'เลือกทั้งหมด';
+
+  @override
+  String trashSelected(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'เลือกไว้ $count รายการ',
+    );
+    return '$_temp0 · $size';
+  }
+
+  @override
+  String get trashBarLabel => 'รายการที่เลือก';
+
+  @override
+  String get trashRestoreButton => 'กู้คืน';
+
+  @override
+  String get trashActionsButton => 'ลบหรือกู้คืน';
+
+  @override
+  String trashDeleted(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ลบ $count รายการถาวรแล้ว',
+    );
+    return '$_temp0 · เพิ่มพื้นที่ว่าง $size';
+  }
+
+  @override
+  String get trashDeleteFailed => 'ลบไม่ได้ อ่านรายการใหม่แล้ว';
 }

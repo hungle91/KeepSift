@@ -171,5 +171,12 @@
   "trashErrorTitle": "Nie udało się odczytać kosza",
   "trashErrorBody": "Nic nie zostało zmienione.",
   "trashNoAccessTitle": "Brak dostępu do zdjęć i filmów",
-  "trashNoAccessBody": "Zezwól na dostęp, aby zobaczyć zawartość kosza i zajmowane miejsce."
+  "trashNoAccessBody": "Zezwól na dostęp, aby zobaczyć zawartość kosza i zajmowane miejsce.",
+  "trashSelectAll": "Zaznacz wszystko",
+  "trashSelected": "{count, plural, one{Wybrano {count} element} few{Wybrano {count} elementy} many{Wybrano {count} elementów} other{Wybrano {count} elementu}} · {size}",
+  "trashBarLabel": "Zaznaczone elementy",
+  "trashRestoreButton": "Przywróć",
+  "trashActionsButton": "Usuń lub przywróć",
+  "trashDeleted": "{count, plural, one{Trwale usunięto {count} element} few{Trwale usunięto {count} elementy} many{Trwale usunięto {count} elementów} other{Trwale usunięto {count} elementu}} · zwolniono {size}",
+  "trashDeleteFailed": "Nie udało się usunąć. Lista została odczytana ponownie."
 }

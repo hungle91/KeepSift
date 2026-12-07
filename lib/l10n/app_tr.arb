@@ -171,5 +171,12 @@
   "trashErrorTitle": "Çöp kutusu okunamadı",
   "trashErrorBody": "Hiçbir şey değişmedi.",
   "trashNoAccessTitle": "Fotoğraf ve video erişimi kapalı",
-  "trashNoAccessBody": "Çöp kutusunda ne olduğunu ve ne kadar yer kapladığını görmek için erişime izin ver."
+  "trashNoAccessBody": "Çöp kutusunda ne olduğunu ve ne kadar yer kapladığını görmek için erişime izin ver.",
+  "trashSelectAll": "Tümünü seç",
+  "trashSelected": "{count, plural, one{{count} öğe seçildi} other{{count} öğe seçildi}} · {size}",
+  "trashBarLabel": "Seçilen öğeler",
+  "trashRestoreButton": "Geri yükle",
+  "trashActionsButton": "Sil veya geri yükle",
+  "trashDeleted": "{count, plural, one{{count} öğe kalıcı olarak silindi} other{{count} öğe kalıcı olarak silindi}} · {size} boşaltıldı",
+  "trashDeleteFailed": "Silinemedi. Liste yeniden okundu."
 }

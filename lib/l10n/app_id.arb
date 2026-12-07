@@ -171,5 +171,12 @@
   "trashErrorTitle": "Tidak dapat membaca sampah",
   "trashErrorBody": "Tidak ada yang berubah.",
   "trashNoAccessTitle": "Akses foto dan video nonaktif",
-  "trashNoAccessBody": "Izinkan akses untuk melihat isi sampah dan ruang yang dipakainya."
+  "trashNoAccessBody": "Izinkan akses untuk melihat isi sampah dan ruang yang dipakainya.",
+  "trashSelectAll": "Pilih semua",
+  "trashSelected": "{count, plural, other{{count} item dipilih}} · {size}",
+  "trashBarLabel": "Item dipilih",
+  "trashRestoreButton": "Pulihkan",
+  "trashActionsButton": "Hapus atau pulihkan",
+  "trashDeleted": "{count, plural, other{{count} item dihapus permanen}} · {size} dibebaskan",
+  "trashDeleteFailed": "Tidak dapat menghapus. Daftar telah dibaca ulang."
 }

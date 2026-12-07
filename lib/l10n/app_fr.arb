@@ -171,5 +171,12 @@
   "trashErrorTitle": "Impossible de lire la corbeille",
   "trashErrorBody": "Rien n’a été modifié.",
   "trashNoAccessTitle": "Accès aux photos et vidéos désactivé",
-  "trashNoAccessBody": "Autorisez l’accès pour voir le contenu de la corbeille et l’espace occupé."
+  "trashNoAccessBody": "Autorisez l’accès pour voir le contenu de la corbeille et l’espace occupé.",
+  "trashSelectAll": "Tout sélectionner",
+  "trashSelected": "{count, plural, one{{count} élément sélectionné} many{{count} d’éléments sélectionnés} other{{count} éléments sélectionnés}} · {size}",
+  "trashBarLabel": "Éléments sélectionnés",
+  "trashRestoreButton": "Restaurer",
+  "trashActionsButton": "Supprimer ou restaurer",
+  "trashDeleted": "{count, plural, one{{count} élément supprimé définitivement} many{{count} d’éléments supprimés définitivement} other{{count} éléments supprimés définitivement}} · {size} libérés",
+  "trashDeleteFailed": "Suppression impossible. La liste a été relue."
 }

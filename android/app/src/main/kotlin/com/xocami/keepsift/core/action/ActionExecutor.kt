@@ -3,8 +3,10 @@ package com.xocami.keepsift.core.action
 import android.app.Activity
 import android.app.PendingIntent
 import android.content.ContentResolver
+import android.net.Uri
 import android.os.Bundle
 import android.provider.MediaStore
+import android.provider.MediaStore.Files.FileColumns
 import android.provider.MediaStore.MediaColumns
 import com.xocami.keepsift.core.CleanupOutcome
 import com.xocami.keepsift.core.FlutterError
@@ -12,8 +14,10 @@ import com.xocami.keepsift.core.db.CleanupAction
 import com.xocami.keepsift.core.db.KeepSiftDatabase
 import com.xocami.keepsift.core.db.MediaEntry
 import com.xocami.keepsift.core.db.MediaKind
+import com.xocami.keepsift.core.index.FILES
 import com.xocami.keepsift.core.index.IMAGES
 import com.xocami.keepsift.core.index.PROJECTION
+import com.xocami.keepsift.core.index.VIDEOS
 import com.xocami.keepsift.core.index.readEntries
 import com.xocami.keepsift.core.index.uriOf
 import kotlinx.coroutines.CompletableDeferred
@@ -23,6 +27,9 @@ import kotlinx.coroutines.withContext
 // SQLite on Android 11 rejects a statement with more than 999 bound values.
 private const val MAX_BOUND_IDS = 999
 private const val REQUEST_CODE = 4401
+
+/** A photo or video MediaStore still has: in the trash or not, and the bytes it takes. */
+private data class Stored(val trashed: Boolean, val video: Boolean, val size: Long)
 
 /** What an agreed dialog did: [done] by the action, [failed] still where they were. */
 internal data class Settled(val done: List<Long>, val failed: List<Long>)
@@ -43,8 +50,8 @@ internal fun CleanupAction.settle(asked: List<Long>, trashed: Map<Long, Boolean>
 }
 
 /**
- * Moves media to the system trash, deletes it or restores it, through the system confirmation dialog, then records
- * what it did (§5.4). One dialog at a time; call on the main thread.
+ * Moves photos and videos to the system trash, deletes them or restores them, through the system confirmation
+ * dialog, then records what it did (§5.4). One dialog at a time; call on the main thread.
  */
 class ActionExecutor(private val activity: Activity, private val db: KeepSiftDatabase) {
     private val resolver = activity.contentResolver
@@ -70,35 +77,37 @@ class ActionExecutor(private val activity: Activity, private val db: KeepSiftDat
         if (busy) throw FlutterError("busy", "A cleanup dialog is already open", null)
         busy = true
         try {
-            val before = withContext(Dispatchers.IO) { trashed(ids) }
-            val asked = action.asks(ids, before)
-            if (asked.isNotEmpty() && !confirm(request(action, asked))) return null
-            val (done, failed) = action.settle(asked, withContext(Dispatchers.IO) { trashed(asked) })
+            val before = withContext(Dispatchers.IO) { stored(ids) }
+            val asked = action.asks(ids, before.mapValues { it.value.trashed })
+            if (asked.isNotEmpty() && !confirm(request(action, asked.map { uriOf(it, before.getValue(it).video) }))) return null
+            val after = withContext(Dispatchers.IO) { stored(asked) }
+            val (done, failed) = action.settle(asked, after.mapValues { it.value.trashed })
+            // From MediaStore, not the index: what is in the trash is no longer indexed.
+            val bytes = done.sumOf { before.getValue(it).size }
             val now = System.currentTimeMillis()
             if (action == CleanupAction.RESTORE) {
-                val back = ids.filter { before[it] == false } + done
-                val change = withContext(Dispatchers.IO) { reinstate(db, entries(back), done, now, removals) }
-                removals = change.removals
-                return CleanupOutcome(back, failed, change.bytes)
+                val back = ids.filter { before[it]?.trashed == false } + done
+                val (videos, photos) = back.partition { before.getValue(it).video }
+                removals = withContext(Dispatchers.IO) {
+                    val entries = entries(photos, MediaKind.IMAGE) + entries(videos, MediaKind.VIDEO)
+                    reinstate(db, entries, done.size, bytes, now, removals)
+                }
+                return CleanupOutcome(back, failed, bytes)
             }
             val failedSet = failed.toSet()
-            val change = withContext(Dispatchers.IO) {
-                forget(db, ids.filterNot(failedSet::contains), done, action, now, removals)
+            removals = withContext(Dispatchers.IO) {
+                forget(db, ids.filterNot(failedSet::contains), done.size, bytes, action, now, removals)
             }
-            removals = change.removals
-            return CleanupOutcome(done, failed, change.bytes)
+            return CleanupOutcome(done, failed, bytes)
         } finally {
             busy = false
         }
     }
 
-    private fun request(action: CleanupAction, ids: List<Long>): PendingIntent {
-        val uris = ids.map(::uriOf)
-        return when (action) {
-            CleanupAction.TRASH -> MediaStore.createTrashRequest(resolver, uris, true)
-            CleanupAction.DELETE_PERMANENTLY -> MediaStore.createDeleteRequest(resolver, uris)
-            CleanupAction.RESTORE -> MediaStore.createTrashRequest(resolver, uris, false)
-        }
+    private fun request(action: CleanupAction, uris: List<Uri>): PendingIntent = when (action) {
+        CleanupAction.TRASH -> MediaStore.createTrashRequest(resolver, uris, true)
+        CleanupAction.DELETE_PERMANENTLY -> MediaStore.createDeleteRequest(resolver, uris)
+        CleanupAction.RESTORE -> MediaStore.createTrashRequest(resolver, uris, false)
     }
 
     /** From [Activity.onActivityResult]; false when the request is not ours. */
@@ -121,27 +130,33 @@ class ActionExecutor(private val activity: Activity, private val db: KeepSiftDat
         return result.await()
     }
 
-    /** The index rows of [ids], read again from MediaStore; an id it cannot index is left out. */
-    private fun entries(ids: List<Long>): List<MediaEntry> = ids.chunked(MAX_BOUND_IDS).flatMap { chunk ->
+    /** The index rows of [ids], all of [kind], read again from MediaStore; an id it cannot index is left out. */
+    private fun entries(ids: List<Long>, kind: MediaKind): List<MediaEntry> = ids.chunked(MAX_BOUND_IDS).flatMap { chunk ->
         val selection = "${MediaColumns._ID} IN (${chunk.joinToString(",") { "?" }})"
-        checkNotNull(resolver.query(IMAGES, PROJECTION, selection, chunk.map(Long::toString).toTypedArray(), null)) {
+        val collection = if (kind == MediaKind.VIDEO) VIDEOS else IMAGES
+        checkNotNull(resolver.query(collection, PROJECTION, selection, chunk.map(Long::toString).toTypedArray(), null)) {
             "MediaStore query returned null"
-        }.use { readEntries(it, MediaKind.IMAGE).filterNotNull() }
+        }.use { readEntries(it, kind).filterNotNull() }
     }
 
-    /** Each of [ids] MediaStore still has, and whether it is in the trash. */
-    private fun trashed(ids: List<Long>): Map<Long, Boolean> = buildMap {
+    /** Each photo and video of [ids] MediaStore still has, in the trash or not. */
+    private fun stored(ids: List<Long>): Map<Long, Stored> = buildMap {
         for (chunk in ids.chunked(MAX_BOUND_IDS)) {
             val args = Bundle().apply {
-                putString(ContentResolver.QUERY_ARG_SQL_SELECTION, "${MediaColumns._ID} IN (${chunk.joinToString(",") { "?" }})")
+                putString(
+                    ContentResolver.QUERY_ARG_SQL_SELECTION,
+                    "${FileColumns._ID} IN (${chunk.joinToString(",") { "?" }}) AND " +
+                        "${FileColumns.MEDIA_TYPE} IN (${FileColumns.MEDIA_TYPE_IMAGE}, ${FileColumns.MEDIA_TYPE_VIDEO})",
+                )
                 putStringArray(ContentResolver.QUERY_ARG_SQL_SELECTION_ARGS, chunk.map(Long::toString).toTypedArray())
                 putInt(MediaStore.QUERY_ARG_MATCH_TRASHED, MediaStore.MATCH_INCLUDE)
             }
+            val columns = arrayOf(FileColumns._ID, FileColumns.IS_TRASHED, FileColumns.MEDIA_TYPE, FileColumns.SIZE)
             // Null would read as "all gone" and drop them from the result, so it fails instead.
-            checkNotNull(resolver.query(IMAGES, arrayOf(MediaColumns._ID, MediaColumns.IS_TRASHED), args, null)) {
-                "MediaStore query returned null"
-            }.use {
-                while (it.moveToNext()) put(it.getLong(0), it.getInt(1) == 1)
+            checkNotNull(resolver.query(FILES, columns, args, null)) { "MediaStore query returned null" }.use {
+                while (it.moveToNext()) {
+                    put(it.getLong(0), Stored(it.getInt(1) == 1, it.getInt(2) == FileColumns.MEDIA_TYPE_VIDEO, it.getLong(3)))
+                }
             }
         }
     }

@@ -171,5 +171,12 @@
   "trashErrorTitle": "无法读取回收站",
   "trashErrorBody": "没有任何更改。",
   "trashNoAccessTitle": "未允许访问照片和视频",
-  "trashNoAccessBody": "允许访问后即可查看回收站中的内容及其占用的空间。"
+  "trashNoAccessBody": "允许访问后即可查看回收站中的内容及其占用的空间。",
+  "trashSelectAll": "全选",
+  "trashSelected": "{count, plural, other{已选 {count} 项}} · {size}",
+  "trashBarLabel": "已选项目",
+  "trashRestoreButton": "恢复",
+  "trashActionsButton": "删除或恢复",
+  "trashDeleted": "{count, plural, other{已永久删除 {count} 项}} · 已释放 {size}",
+  "trashDeleteFailed": "无法删除。列表已重新读取。"
 }

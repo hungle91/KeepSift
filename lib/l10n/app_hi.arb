@@ -171,5 +171,12 @@
   "trashErrorTitle": "ट्रैश पढ़ा नहीं जा सका",
   "trashErrorBody": "कुछ भी नहीं बदला गया।",
   "trashNoAccessTitle": "फ़ोटो और वीडियो की अनुमति नहीं है",
-  "trashNoAccessBody": "ट्रैश में क्या है और वह कितनी जगह ले रहा है, यह देखने के लिए अनुमति दें।"
+  "trashNoAccessBody": "ट्रैश में क्या है और वह कितनी जगह ले रहा है, यह देखने के लिए अनुमति दें।",
+  "trashSelectAll": "सभी चुनें",
+  "trashSelected": "{count, plural, one{{count} आइटम चुना गया} other{{count} आइटम चुने गए}} · {size}",
+  "trashBarLabel": "चुने गए आइटम",
+  "trashRestoreButton": "वापस लाएँ",
+  "trashActionsButton": "मिटाएँ या वापस लाएँ",
+  "trashDeleted": "{count, plural, one{{count} आइटम हमेशा के लिए मिटाया गया} other{{count} आइटम हमेशा के लिए मिटाए गए}} · {size} खाली हुआ",
+  "trashDeleteFailed": "मिटाया नहीं जा सका। सूची दोबारा पढ़ी गई है।"
 }

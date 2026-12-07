@@ -821,4 +821,40 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get trashNoAccessBody =>
       'Izinkan akses untuk melihat isi sampah dan ruang yang dipakainya.';
+
+  @override
+  String get trashSelectAll => 'Pilih semua';
+
+  @override
+  String trashSelected(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count item dipilih',
+    );
+    return '$_temp0 · $size';
+  }
+
+  @override
+  String get trashBarLabel => 'Item dipilih';
+
+  @override
+  String get trashRestoreButton => 'Pulihkan';
+
+  @override
+  String get trashActionsButton => 'Hapus atau pulihkan';
+
+  @override
+  String trashDeleted(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count item dihapus permanen',
+    );
+    return '$_temp0 · $size dibebaskan';
+  }
+
+  @override
+  String get trashDeleteFailed =>
+      'Tidak dapat menghapus. Daftar telah dibaca ulang.';
 }

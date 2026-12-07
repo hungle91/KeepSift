@@ -795,4 +795,39 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get trashNoAccessBody => '접근을 허용하면 휴지통에 있는 항목과 차지하는 공간을 볼 수 있습니다.';
+
+  @override
+  String get trashSelectAll => '모두 선택';
+
+  @override
+  String trashSelected(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '항목 $count개 선택됨',
+    );
+    return '$_temp0 · $size';
+  }
+
+  @override
+  String get trashBarLabel => '선택한 항목';
+
+  @override
+  String get trashRestoreButton => '복원';
+
+  @override
+  String get trashActionsButton => '삭제 또는 복원';
+
+  @override
+  String trashDeleted(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '항목 $count개를 영구 삭제함',
+    );
+    return '$_temp0 · $size 확보';
+  }
+
+  @override
+  String get trashDeleteFailed => '삭제하지 못했습니다. 목록을 다시 불러왔습니다.';
 }

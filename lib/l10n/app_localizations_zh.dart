@@ -793,6 +793,41 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get trashNoAccessBody => '允许访问后即可查看回收站中的内容及其占用的空间。';
+
+  @override
+  String get trashSelectAll => '全选';
+
+  @override
+  String trashSelected(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已选 $count 项',
+    );
+    return '$_temp0 · $size';
+  }
+
+  @override
+  String get trashBarLabel => '已选项目';
+
+  @override
+  String get trashRestoreButton => '恢复';
+
+  @override
+  String get trashActionsButton => '删除或恢复';
+
+  @override
+  String trashDeleted(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已永久删除 $count 项',
+    );
+    return '$_temp0 · 已释放 $size';
+  }
+
+  @override
+  String get trashDeleteFailed => '无法删除。列表已重新读取。';
 }
 
 /// The translations for Chinese, as used in Taiwan, using the Han script (`zh_Hant_TW`).
@@ -1583,4 +1618,39 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get trashNoAccessBody => '允許存取後即可查看垃圾桶中的內容及其佔用的空間。';
+
+  @override
+  String get trashSelectAll => '全選';
+
+  @override
+  String trashSelected(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已選 $count 個項目',
+    );
+    return '$_temp0 · $size';
+  }
+
+  @override
+  String get trashBarLabel => '已選項目';
+
+  @override
+  String get trashRestoreButton => '復原';
+
+  @override
+  String get trashActionsButton => '刪除或復原';
+
+  @override
+  String trashDeleted(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已永久刪除 $count 個項目',
+    );
+    return '$_temp0 · 已釋出 $size';
+  }
+
+  @override
+  String get trashDeleteFailed => '無法刪除。清單已重新讀取。';
 }

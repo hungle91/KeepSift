@@ -478,6 +478,34 @@ void main() {
       expect(model.selectedIds..sort(), [1, 3, 4, 10]);
     });
 
+    test(
+      'a restore from the trash tab reads the stored result and starts afresh',
+      () async {
+        model.removeItems([7]);
+        model.setKeeper(model.groupById(2)!, 5);
+        model.toggle(4);
+        await settle();
+        // Native put the group of 7 back.
+        scanRepository.stored = withBurstOfThree();
+
+        await model.reload();
+
+        expect(model.groups.map((g) => g.id), [1, 2, 3]);
+        expect(model.groupById(2)!.keeper.id, 4);
+        expect(model.selectedIds..sort(), [1, 3, 7]);
+        expect(scan.result!.groups, hasLength(3));
+      },
+    );
+
+    test('a restore whose re-read fails keeps what the user set', () async {
+      model.setKeeper(model.groupById(2)!, 5);
+      scanRepository.stored = Exception('bridge');
+
+      await model.reload();
+
+      expect(model.groupById(2)!.keeper.id, 5);
+    });
+
     test('an undo after a newer scan result keeps that result', () async {
       final before = model.snapshot();
       model.removeItems([7]);

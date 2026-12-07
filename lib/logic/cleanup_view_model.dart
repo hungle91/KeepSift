@@ -73,7 +73,7 @@ class CleanupViewModel extends ChangeNotifier {
   Future<CleanupStart> start(List<int> ids) async {
     busy = true;
     _notify();
-    final batches = _batches(ids);
+    final batches = batchesOf(ids);
     for (var i = 0; i < batches.length; i++) {
       final CleanupOutcome? outcome;
       try {
@@ -131,7 +131,7 @@ class CleanupViewModel extends ChangeNotifier {
     if (busy || failedIds.isEmpty) return;
     busy = true;
     _notify();
-    for (final batch in _batches([...failedIds])) {
+    for (final batch in batchesOf([...failedIds])) {
       try {
         final outcome = await _run(batch);
         if (outcome == null) break;
@@ -156,7 +156,7 @@ class CleanupViewModel extends ChangeNotifier {
     _notify();
     final restored = <int>{};
     final left = <int>[];
-    final batches = _batches(doneIds);
+    final batches = batchesOf(doneIds);
     for (var i = 0; i < batches.length; i++) {
       final CleanupOutcome? outcome;
       try {
@@ -215,7 +215,7 @@ class CleanupViewModel extends ChangeNotifier {
     CleanupAction.deletePermanently => _repository.deletePermanently(batch),
   };
 
-  static List<List<int>> _batches(List<int> ids) => [
+  static List<List<int>> batchesOf(List<int> ids) => [
     for (var i = 0; i < ids.length; i += batchSize)
       ids.sublist(i, min(i + batchSize, ids.length)),
   ];

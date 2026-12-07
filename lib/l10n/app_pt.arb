@@ -171,5 +171,12 @@
   "trashErrorTitle": "Não foi possível ler a lixeira",
   "trashErrorBody": "Nada foi alterado.",
   "trashNoAccessTitle": "Acesso a fotos e vídeos desativado",
-  "trashNoAccessBody": "Permita o acesso para ver o que está na lixeira e quanto espaço ocupa."
+  "trashNoAccessBody": "Permita o acesso para ver o que está na lixeira e quanto espaço ocupa.",
+  "trashSelectAll": "Selecionar tudo",
+  "trashSelected": "{count, plural, one{{count} item selecionado} many{{count} de itens selecionados} other{{count} itens selecionados}} · {size}",
+  "trashBarLabel": "Itens selecionados",
+  "trashRestoreButton": "Restaurar",
+  "trashActionsButton": "Excluir ou restaurar",
+  "trashDeleted": "{count, plural, one{{count} item excluído permanentemente} many{{count} de itens excluídos permanentemente} other{{count} itens excluídos permanentemente}} · {size} liberados",
+  "trashDeleteFailed": "Não foi possível excluir. A lista foi lida novamente."
 }

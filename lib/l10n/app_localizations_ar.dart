@@ -968,4 +968,49 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get trashNoAccessBody =>
       'اسمح بالوصول لرؤية ما في المهملات والمساحة التي تشغلها.';
+
+  @override
+  String get trashSelectAll => 'تحديد الكل';
+
+  @override
+  String trashSelected(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عنصر محدد',
+      many: '$count عنصرًا محددًا',
+      few: '$count عناصر محددة',
+      two: 'عنصران محددان',
+      one: 'عنصر واحد محدد',
+      zero: '$count عنصر محدد',
+    );
+    return '$_temp0 · $size';
+  }
+
+  @override
+  String get trashBarLabel => 'العناصر المحددة';
+
+  @override
+  String get trashRestoreButton => 'استعادة';
+
+  @override
+  String get trashActionsButton => 'حذف أو استعادة';
+
+  @override
+  String trashDeleted(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تم حذف $count عنصر نهائيًا',
+      many: 'تم حذف $count عنصرًا نهائيًا',
+      few: 'تم حذف $count عناصر نهائيًا',
+      two: 'تم حذف عنصرين نهائيًا',
+      one: 'تم حذف عنصر واحد نهائيًا',
+      zero: 'تم حذف $count عنصر نهائيًا',
+    );
+    return '$_temp0 · تم تحرير $size';
+  }
+
+  @override
+  String get trashDeleteFailed => 'تعذّر الحذف. تمت قراءة القائمة من جديد.';
 }

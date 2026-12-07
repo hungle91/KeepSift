@@ -49,9 +49,23 @@ class FakeCleanupRepository implements CleanupRepository {
     final answer = restoreCalls.length <= restoreAnswers.length
         ? restoreAnswers[restoreCalls.length - 1]
         : moved(ids);
+    return _leaveTrash(answer);
+  }
+
+  /// A listed trash loses the ids an outcome took out of it.
+  Future<CleanupOutcome?> _leaveTrash(Object? answer) async {
     if (answer is Exception) throw answer;
-    if (answer is Future<CleanupOutcome?>) return answer;
-    return answer as CleanupOutcome?;
+    final outcome = answer is Future<CleanupOutcome?>
+        ? await answer
+        : answer as CleanupOutcome?;
+    final listed = trashContents;
+    if (outcome != null && listed is List<TrashItem>) {
+      trashContents = [
+        for (final item in listed)
+          if (!outcome.doneIds.contains(item.id)) item,
+      ];
+    }
+    return outcome;
   }
 
   Future<CleanupOutcome?> _answer(CleanupAction action, List<int> ids) async {
@@ -60,8 +74,6 @@ class FakeCleanupRepository implements CleanupRepository {
     final answer = calls.length <= answers.length
         ? answers[calls.length - 1]
         : moved(ids);
-    if (answer is Exception) throw answer;
-    if (answer is Future<CleanupOutcome?>) return answer;
-    return answer as CleanupOutcome?;
+    return _leaveTrash(answer);
   }
 }
