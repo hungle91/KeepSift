@@ -157,9 +157,8 @@ class _HomeBodyState extends State<_HomeBody> with WidgetsBindingObserver {
                 ),
                 child: FilledButton(
                   onPressed: () {
-                    if (!scanning) {
-                      unawaited(context.read<ScanViewModel>().start());
-                    }
+                    final scan = context.read<ScanViewModel>();
+                    if (!scan.running) unawaited(scan.start());
                     Navigator.of(context).push(ScanScreen.page());
                   },
                   style: FilledButton.styleFrom(
@@ -339,40 +338,43 @@ class _ScanningCard extends StatelessWidget {
     final number = NumberFormat.decimalPattern(l10n.localeName).format;
     return Padding(
       padding: const EdgeInsets.only(bottom: Space.s16),
-      child: Card(
-        elevation: 0,
-        margin: EdgeInsets.zero,
-        color: theme.colorScheme.surfaceContainerLow,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(Radii.md),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(Space.s16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: Space.s8,
-            children: [
-              Text(l10n.scanTitle, style: theme.textTheme.titleMedium),
-              Text(
-                known
-                    ? l10n.scanNotificationProgress(
-                        scanStageName(l10n, progress.stage),
-                        number(progress.done),
-                        number(progress.total),
-                      )
-                    : l10n.scanPreparing,
-                style: theme.textTheme.bodyMedium!.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                  fontFeatures: const [FontFeature.tabularFigures()],
+      child: Semantics(
+        liveRegion: true,
+        child: Card(
+          elevation: 0,
+          margin: EdgeInsets.zero,
+          color: theme.colorScheme.surfaceContainerLow,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(Radii.md),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(Space.s16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: Space.s8,
+              children: [
+                Text(l10n.scanTitle, style: theme.textTheme.titleMedium),
+                Text(
+                  known
+                      ? l10n.scanNotificationProgress(
+                          scanStageName(l10n, progress.stage),
+                          number(progress.done),
+                          number(progress.total),
+                        )
+                      : l10n.scanPreparing,
+                  style: theme.textTheme.bodyMedium!.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
                 ),
-              ),
-              ScanBar(
-                label: l10n.scanProgressLabel,
-                value: known
-                    ? (progress.done / progress.total).clamp(0, 1)
-                    : null,
-              ),
-            ],
+                ScanBar(
+                  label: l10n.scanProgressLabel,
+                  value: known
+                      ? (progress.done / progress.total).clamp(0, 1)
+                      : null,
+                ),
+              ],
+            ),
           ),
         ),
       ),

@@ -17,6 +17,7 @@ Future<FakeScanRepository> pumpHome(
   Locale locale = const Locale('en'),
   double textScale = 1,
   ScanResult? stored,
+  bool openRequest = false,
 }) async {
   tester.platformDispatcher.localesTestValue = [locale];
   addTearDown(tester.platformDispatcher.clearLocalesTestValue);
@@ -25,7 +26,7 @@ Future<FakeScanRepository> pumpHome(
   tester.view.physicalSize = const Size(400, 800);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  final scan = FakeScanRepository(stored: stored);
+  final scan = FakeScanRepository(stored: stored)..openRequest = openRequest;
   await tester.pumpWidget(
     KeepSiftApp(
       storage: FakeStorage(),
@@ -65,6 +66,21 @@ Future<void> startAndLeave(WidgetTester tester, FakeScanRepository scan) async {
 }
 
 void main() {
+  testWidgets('opened from the notification: getting ready, View progress', (
+    tester,
+  ) async {
+    final scan = await pumpHome(tester, openRequest: true);
+    await tester.pump(const Duration(milliseconds: 500));
+    tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump(const Duration(milliseconds: 500));
+
+    expect(find.text('Getting ready'), findsOneWidget);
+    expect(viewProgress, findsOneWidget);
+    expect(scan.starts, 0);
+  });
+
   testWidgets('scan running: card on top shows real progress, button changes', (
     tester,
   ) async {
