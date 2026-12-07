@@ -25,22 +25,22 @@ Mỗi máy làm đủ các bước sau, và chụp màn hình hộp thoại:
 
 ## Kết quả thao tác (#9)
 
-| Mục | Emulator Google `sdk_gphone16k_x86_64`, Android 17 (API 37) | Hãng 1 | Hãng 2 |
+| Mục | Emulator Google `sdk_gphone16k_x86_64`, Android 17 (API 37) | Xiaomi 13T `2306EPN60G`, Android 16 (API 36) | Hãng 2 |
 |---|---|---|---|
 | Hộp thoại trash | "Allow KeepSift to move N photos to trash?", Deny / Allow | chưa thử | chưa thử |
 | Hộp thoại restore | "Allow KeepSift to move N photos out of trash?" | chưa thử | chưa thử |
 | Hộp thoại delete | "Allow KeepSift to delete N photos?" | chưa thử | chưa thử |
-| Đồng ý | `RESULT_OK` | chưa thử | chưa thử |
+| Đồng ý | `RESULT_OK` | `RESULT_OK` (trash) | chưa thử |
 | Từ chối | `RESULT_CANCELED`, số mục thường không đổi | chưa thử | chưa thử |
 | Nút Back | Hộp thoại không đóng (mới thử một lần, với trash) | chưa thử | chưa thử |
-| Trash / restore | 3, 500, 2000: được | chưa thử | chưa thử |
+| Trash / restore | 3, 500, 2000: được | Trash 3: được; restore chưa thử | chưa thử |
 | Delete | 3, 2000, 1: được (chưa thử 500) | chưa thử | chưa thử |
 | Lô 2001 | `createTrashRequest` và `createDeleteRequest` ném `IllegalArgumentException: URI list restricted to 2000 per request` | chưa thử | chưa thử |
-| Thùng rác khi không có quyền ảnh | Thấy ảnh app đã chuyển vào, và restore được (xem phần #10) | chưa thử | chưa thử |
+| Thùng rác khi không có quyền ảnh | Thấy ảnh app đã chuyển vào, và restore được (xem phần #10) | Thấy ảnh app đã chuyển vào (xem phần #10) | chưa thử |
 
 Thời gian `after Nms` trong log gồm cả lúc người bấm, không phải thời gian hệ thống xử lý.
 
-Chưa thử ở đâu: Android 11, restore lô 2001, delete lô 500, thùng rác của app thư viện, thao tác trên ảnh do app khác tạo.
+Chưa thử ở đâu: Android 11, restore lô 2001, delete lô 500, thao tác trên ảnh do app khác tạo.
 
 ## Liệt kê thùng rác (#10)
 
@@ -50,20 +50,22 @@ Thêm vào các bước trên:
 - Chuyển một ảnh vào thùng rác bằng Google Photos và ảnh kia bằng app thư viện của hãng. Ghi lại giờ chuyển và dung lượng để đối chiếu với `id`, `size` trong log (tên tệp bị ẩn).
 - Bấm `List trash` khi chưa cho quyền ảnh, rồi cho quyền ảnh và video (Cài đặt > Ứng dụng > KeepSift > Quyền) và bấm lại. Giờ trong `expires` là UTC. Thử cả "Cho phép một phần" (Android 14 trở lên).
 
-| Mục trong thùng rác | Emulator Android 17 | Hãng 1 | Hãng 2 |
+| Mục trong thùng rác | Emulator Android 17 | Xiaomi 13T `2306EPN60G`, Android 16 (API 36) | Hãng 2 |
 |---|---|---|---|
-| App chuyển vào, không có quyền | Thấy; chủ sở hữu là app | chưa thử | chưa thử |
-| App khác chuyển vào, không có quyền | Không thấy | chưa thử | chưa thử |
-| App khác chuyển vào, có quyền ảnh và video | Thấy; chủ sở hữu `com.android.shell` | chưa thử | chưa thử |
-| App chuyển vào trước khi gỡ cài đặt | Có quyền thì thấy, `OWNER_PACKAGE_NAME` = null | chưa thử | chưa thử |
-| Google Photos chuyển vào | chưa thử | chưa thử | chưa thử |
-| Thư viện của hãng chuyển vào | chưa thử | chưa thử | chưa thử |
-| `DATE_EXPIRES` | Đọc được, 30 ngày sau lúc chuyển vào | chưa thử | chưa thử |
-| `RELATIVE_PATH` | Đổi thành `.trash-storage/<đường dẫn cũ>` | chưa thử | chưa thử |
+| App chuyển vào, không có quyền | Thấy; chủ sở hữu là app | Thấy; chủ sở hữu là app | chưa thử |
+| App khác chuyển vào, không có quyền | Không thấy | Không thấy | chưa thử |
+| App khác chuyển vào, có quyền ảnh và video | Thấy; chủ sở hữu `com.android.shell` | Thấy cả 113 mục (475 MB) | chưa thử |
+| App chuyển vào trước khi gỡ cài đặt | Có quyền thì thấy, `OWNER_PACKAGE_NAME` = null | Có quyền thì thấy, `OWNER_PACKAGE_NAME` = null | chưa thử |
+| Google Photos chuyển vào | chưa thử | Thấy khi có quyền | chưa thử |
+| Thư viện của hãng chuyển vào | chưa thử | Thấy khi có quyền (Thư viện Xiaomi dùng thùng rác hệ thống) | chưa thử |
+| Video | chưa thử | Thấy (`video/mp4`) | chưa thử |
+| `DATE_EXPIRES` | Đọc được, 30 ngày sau lúc chuyển vào | Đọc được, 30 ngày sau lúc chuyển vào; mục quá hạn đã bị hệ thống xoá khi đọc lại 2 ngày sau | chưa thử |
+| `RELATIVE_PATH` | Đổi thành `.trash-storage/<đường dẫn cũ>` | Không đổi | chưa thử |
+| Quyền một phần | chưa thử | chưa thử | chưa thử |
 
-"App khác" ở đây là `adb shell` (đặt `is_trashed=1` cho ảnh do shell tạo), chỉ thay tạm cho Google Photos và Thư viện hãng. Chưa thử: quyền một phần, video, âm thanh, thẻ nhớ.
+"App khác" trên emulator là `adb shell` (đặt `is_trashed=1` cho ảnh do shell tạo). Trên Xiaomi là Google Photos và Thư viện Xiaomi thật: ảnh A (1 806 839 byte) chuyển bằng Google Photos và ảnh B (1 786 395 byte) bằng Thư viện, nhận ra bằng `size` và giờ trong `expires`. Cả hai mang `OWNER_PACKAGE_NAME` = `com.android.camera`: cột này là app tạo tệp, không phải app đã chuyển vào thùng rác, nên không biết được mục nào do app nào chuyển. Chưa thử: quyền một phần, âm thanh, thẻ nhớ.
 
-Lọc mục trong thùng rác theo thư mục cũ bằng `RELATIVE_PATH` sẽ bỏ sót, vì đường dẫn đã đổi.
+Lọc mục trong thùng rác theo thư mục cũ bằng `RELATIVE_PATH` sẽ bỏ sót trên Android 17, vì đường dẫn đã đổi.
 
 ## Cách xử lý đề xuất
 

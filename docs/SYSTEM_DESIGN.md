@@ -147,7 +147,7 @@ Hai chế độ quét (`ScanMode`) đều chạy tầng 1; chúng chỉ khác c�
 - **Chuyển thùng rác**: `MediaStore.createTrashRequest(resolver, uris, true)` → `PendingIntent` do Flutter/Activity chạy; hệ thống hiện hộp thoại xác nhận một lần cho cả lô.
 - **Xoá vĩnh viễn ngay**: `createDeleteRequest`.
 - **Khôi phục**: `createTrashRequest(..., false)`.
-- Đọc danh sách thùng rác bằng truy vấn với `QUERY_ARG_MATCH_TRASHED` (chỉ thấy mục app có quyền xem; **kiểm tra trên thiết bị thật** `[HYP]`). Emulator Android 17: không có quyền ảnh chỉ thấy mục của app; có quyền thấy cả mục của app khác (mới thử bằng `adb shell`, chưa thử Google Photos hay thư viện hãng); đọc được `DATE_EXPIRES`; `RELATIVE_PATH` đổi thành `.trash-storage/...`.
+- Đọc danh sách thùng rác bằng truy vấn với `QUERY_ARG_MATCH_TRASHED`; chỉ thấy mục app có quyền xem. Đã thử (#10) trên emulator Android 17 và Xiaomi 13T Android 16: không có quyền ảnh chỉ thấy mục của app; có quyền ảnh và video thấy cả mục Google Photos và Thư viện Xiaomi chuyển vào; đọc được `DATE_EXPIRES` (30 ngày). `OWNER_PACKAGE_NAME` là app tạo tệp, không phải app đã chuyển. `RELATIVE_PATH` đổi thành `.trash-storage/...` trên Android 17, không đổi trên Android 16. Quyền một phần và hãng khác chưa thử `[HYP]`.
 - Ghi `cleanup_log(ts, action, count, bytes)` sau khi người dùng xác nhận.
 - Mỗi yêu cầu tối đa **2000 URI**, quá số này ném `IllegalArgumentException` (đo trên emulator Android 17, máy hãng chưa thử). `[DECISION]` Chia lô 2000, mỗi lô một hộp thoại. Người dùng huỷ (`RESULT_CANCELED`): giữ nguyên lựa chọn, không ghi log cho lô bị huỷ và dừng các lô sau. Kết quả từng máy: [TRASH_DEVICE_TEST.md](TRASH_DEVICE_TEST.md).
 - **Chuyển thùng rác đã làm** (#49), chỉ cho ảnh (`MediaStore.Images`):
