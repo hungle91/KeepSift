@@ -478,6 +478,57 @@ data class MediaItem (
 }
 
 /**
+ * What one system dialog did (§5.4). An id the system no longer had, or had
+ * already moved, is in neither list.
+ *
+ * Generated class from Pigeon that represents data sent in messages.
+ */
+data class CleanupOutcome (
+  val doneIds: List<Long>,
+  /** Still where they were after the user agreed. */
+  val failedIds: List<Long>,
+  val doneBytes: Long
+)
+ {
+  companion object {
+    fun fromList(pigeonVar_list: List<Any?>): CleanupOutcome {
+      val doneIds = pigeonVar_list[0] as List<Long>
+      val failedIds = pigeonVar_list[1] as List<Long>
+      val doneBytes = pigeonVar_list[2] as Long
+      return CleanupOutcome(doneIds, failedIds, doneBytes)
+    }
+  }
+  fun toList(): List<Any?> {
+    return listOf(
+      doneIds,
+      failedIds,
+      doneBytes,
+    )
+  }
+  override fun equals(other: Any?): Boolean {
+    if (other == null || other.javaClass != javaClass) {
+      return false
+    }
+    if (this === other) {
+      return true
+    }
+    val other = other as CleanupOutcome
+    return CoreApiPigeonUtils.deepEquals(this.doneIds, other.doneIds) && CoreApiPigeonUtils.deepEquals(this.failedIds, other.failedIds) && CoreApiPigeonUtils.deepEquals(this.doneBytes, other.doneBytes)
+  }
+
+  override fun hashCode(): Int {
+    var result = javaClass.hashCode()
+    result = 31 * result + CoreApiPigeonUtils.deepHash(this.doneIds)
+    result = 31 * result + CoreApiPigeonUtils.deepHash(this.failedIds)
+    result = 31 * result + CoreApiPigeonUtils.deepHash(this.doneBytes)
+    return result
+  }
+  override fun toString(): String {
+    return "CleanupOutcome(doneIds=$doneIds, failedIds=$failedIds, doneBytes=$doneBytes)"
+  }
+}
+
+/**
  * Each scan ends with exactly one [ScanResult], [ScanCancelled] or [ScanFailed].
  *
  * Generated class from Pigeon that represents data sent in messages.
@@ -699,20 +750,25 @@ private open class CoreApiPigeonCodec : StandardMessageCodec() {
       }
       138.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          ScanProgress.fromList(it)
+          CleanupOutcome.fromList(it)
         }
       }
       139.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          ScanResult.fromList(it)
+          ScanProgress.fromList(it)
         }
       }
       140.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          ScanCancelled.fromList(it)
+          ScanResult.fromList(it)
         }
       }
       141.toByte() -> {
+        (readValue(buffer) as? List<Any?>)?.let {
+          ScanCancelled.fromList(it)
+        }
+      }
+      142.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
           ScanFailed.fromList(it)
         }
@@ -758,20 +814,24 @@ private open class CoreApiPigeonCodec : StandardMessageCodec() {
         stream.write(137)
         writeValue(stream, value.toList())
       }
-      is ScanProgress -> {
+      is CleanupOutcome -> {
         stream.write(138)
         writeValue(stream, value.toList())
       }
-      is ScanResult -> {
+      is ScanProgress -> {
         stream.write(139)
         writeValue(stream, value.toList())
       }
-      is ScanCancelled -> {
+      is ScanResult -> {
         stream.write(140)
         writeValue(stream, value.toList())
       }
-      is ScanFailed -> {
+      is ScanCancelled -> {
         stream.write(141)
+        writeValue(stream, value.toList())
+      }
+      is ScanFailed -> {
+        stream.write(142)
         writeValue(stream, value.toList())
       }
       else -> super.writeValue(stream, value)
@@ -803,10 +863,14 @@ interface CoreHostApi {
   suspend fun mediaItems(ids: List<Long>): List<MediaItem>
   /** A JPEG of at most [size] px a side, or null when the system cannot make one. */
   suspend fun thumbnail(mediaId: Long, size: Long): ByteArray?
-  /** False when the user dismisses the system confirmation dialog. */
-  suspend fun trash(mediaIds: List<Long>): Boolean
-  suspend fun restore(mediaIds: List<Long>): Boolean
-  suspend fun deletePermanently(mediaIds: List<Long>): Boolean
+  /**
+   * One system dialog for at most 2000 ids; null when the user dismisses it.
+   * Opens no dialog when none of [mediaIds] is left to move. Drops the moved
+   * and the vanished ids from the stored result.
+   */
+  suspend fun trash(mediaIds: List<Long>): CleanupOutcome?
+  suspend fun restore(mediaIds: List<Long>): CleanupOutcome?
+  suspend fun deletePermanently(mediaIds: List<Long>): CleanupOutcome?
 
   companion object {
     /** The codec used by CoreHostApi. */

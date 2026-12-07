@@ -3,6 +3,7 @@ package com.xocami.keepsift.core.index
 import android.content.ContentResolver
 import android.content.ContentUris
 import android.graphics.Bitmap
+import android.net.Uri
 import android.provider.MediaStore
 import android.util.Size
 import com.xocami.keepsift.core.MediaItem
@@ -26,7 +27,9 @@ class MediaItems(private val db: KeepSiftDatabase, private val resolver: Content
     }
 }
 
-private fun uriOf(id: Long) = ContentUris.withAppendedId(MediaStore.Images.Media.getContentUri(VOLUME), id)
+internal val IMAGES: Uri = MediaStore.Images.Media.getContentUri(VOLUME)
+
+internal fun uriOf(id: Long): Uri = ContentUris.withAppendedId(IMAGES, id)
 
 internal fun MediaEntry.toItem() = MediaItem(
     id = mediaId,

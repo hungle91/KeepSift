@@ -609,4 +609,73 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get compareKeepLower => '아래 사진을 대신 유지';
+
+  @override
+  String cleanupTrashedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '항목 $count개를 휴지통으로 이동함',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupTrashedBody => '휴지통을 비우거나 최대 30일이 지나기 전까지는 공간이 늘지 않습니다.';
+
+  @override
+  String cleanupPartialTitle(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done개 이동, ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left개 남음',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String cleanupPartialBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '항목 $count개를 이동하지 못해 원래 위치에 있습니다.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupFreedNow => '바로 확보됨';
+
+  @override
+  String get cleanupHeldInTrash => '휴지통에 보관 중';
+
+  @override
+  String get cleanupEmptyTrashButton => '휴지통 비우기';
+
+  @override
+  String get cleanupUndoButton => '실행취소';
+
+  @override
+  String cleanupRetryButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count개 다시 시도',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupDoneButton => '완료';
+
+  @override
+  String get cleanupTrashing => '휴지통으로 이동하는 중';
+
+  @override
+  String get cleanupTrashFailed => '휴지통으로 이동한 항목이 없습니다. 다시 시도하세요.';
 }

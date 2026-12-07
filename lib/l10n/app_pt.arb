@@ -138,5 +138,17 @@
   "groupEmptyButton": "Voltar aos resultados",
   "groupErrorTitle": "Não foi possível ler este grupo",
   "groupErrorBody": "Nada foi apagado.",
-  "compareKeepLower": "Manter a foto de baixo no lugar"
+  "compareKeepLower": "Manter a foto de baixo no lugar",
+  "cleanupTrashedTitle": "{count, plural, one{{count} item movido para a lixeira} many{{count} de itens movidos para a lixeira} other{{count} itens movidos para a lixeira}}",
+  "cleanupTrashedBody": "Nenhum espaço é liberado até você esvaziar a lixeira, ou em até 30 dias.",
+  "cleanupPartialTitle": "{done, plural, one{{done} item movido, } many{{done} de itens movidos, } other{{done} itens movidos, }}{left, plural, one{resta {left}} many{restam {left}} other{restam {left}}}",
+  "cleanupPartialBody": "{count, plural, one{{count} item não pôde ser movido e continua no mesmo lugar.} many{{count} de itens não puderam ser movidos e continuam no mesmo lugar.} other{{count} itens não puderam ser movidos e continuam no mesmo lugar.}}",
+  "cleanupFreedNow": "Liberado agora",
+  "cleanupHeldInTrash": "Ocupado na lixeira",
+  "cleanupEmptyTrashButton": "Esvaziar a lixeira",
+  "cleanupUndoButton": "Desfazer",
+  "cleanupRetryButton": "{count, plural, one{Tentar {count} item de novo} many{Tentar {count} de itens de novo} other{Tentar {count} itens de novo}}",
+  "cleanupDoneButton": "Concluído",
+  "cleanupTrashing": "Movendo para a lixeira",
+  "cleanupTrashFailed": "Nada foi movido para a lixeira. Tente novamente."
 }

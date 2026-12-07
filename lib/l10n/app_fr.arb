@@ -138,5 +138,17 @@
   "groupEmptyButton": "Retour aux résultats",
   "groupErrorTitle": "Impossible de lire ce groupe",
   "groupErrorBody": "Rien n’a été supprimé.",
-  "compareKeepLower": "Garder la photo du bas à la place"
+  "compareKeepLower": "Garder la photo du bas à la place",
+  "cleanupTrashedTitle": "{count, plural, one{{count} élément mis à la corbeille} many{{count} d’éléments mis à la corbeille} other{{count} éléments mis à la corbeille}}",
+  "cleanupTrashedBody": "Aucun espace n’est libéré avant que vous vidiez la corbeille, ou au plus tard après 30 jours.",
+  "cleanupPartialTitle": "{done, plural, one{{done} élément déplacé, } many{{done} d’éléments déplacés, } other{{done} éléments déplacés, }}{left, plural, one{{left} restant} many{{left} restants} other{{left} restants}}",
+  "cleanupPartialBody": "{count, plural, one{{count} élément n’a pas pu être déplacé et reste à sa place.} many{{count} d’éléments n’ont pas pu être déplacés et restent à leur place.} other{{count} éléments n’ont pas pu être déplacés et restent à leur place.}}",
+  "cleanupFreedNow": "Libéré maintenant",
+  "cleanupHeldInTrash": "Occupé dans la corbeille",
+  "cleanupEmptyTrashButton": "Vider la corbeille",
+  "cleanupUndoButton": "Annuler",
+  "cleanupRetryButton": "{count, plural, one{Réessayer {count} élément} many{Réessayer {count} d’éléments} other{Réessayer {count} éléments}}",
+  "cleanupDoneButton": "Terminé",
+  "cleanupTrashing": "Mise à la corbeille",
+  "cleanupTrashFailed": "Rien n’a été mis à la corbeille. Réessayez."
 }

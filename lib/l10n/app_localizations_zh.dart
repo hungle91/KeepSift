@@ -607,6 +607,75 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get compareKeepLower => '改为保留下面的照片';
+
+  @override
+  String cleanupTrashedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已将 $count 项移至回收站',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupTrashedBody => '清空回收站前，或最长 30 天内，可用空间不会增加。';
+
+  @override
+  String cleanupPartialTitle(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '已移动 $done 项，',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '还剩 $left 项',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String cleanupPartialBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 项无法移动，仍在原处。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupFreedNow => '已立即释放';
+
+  @override
+  String get cleanupHeldInTrash => '回收站中占用';
+
+  @override
+  String get cleanupEmptyTrashButton => '清空回收站';
+
+  @override
+  String get cleanupUndoButton => '撤销';
+
+  @override
+  String cleanupRetryButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '重试 $count 项',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupDoneButton => '完成';
+
+  @override
+  String get cleanupTrashing => '正在移至回收站';
+
+  @override
+  String get cleanupTrashFailed => '未将任何内容移至回收站。请重试。';
 }
 
 /// The translations for Chinese, as used in Taiwan, using the Han script (`zh_Hant_TW`).
@@ -1211,4 +1280,73 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get compareKeepLower => '改為保留下面的照片';
+
+  @override
+  String cleanupTrashedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已將 $count 個項目移至垃圾桶',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupTrashedBody => '清空垃圾桶前，或最長 30 天內，可用空間不會增加。';
+
+  @override
+  String cleanupPartialTitle(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '已移動 $done 個項目，',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '還剩 $left 個',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String cleanupPartialBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 個項目無法移動，仍在原處。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupFreedNow => '已立即釋出';
+
+  @override
+  String get cleanupHeldInTrash => '垃圾桶中佔用';
+
+  @override
+  String get cleanupEmptyTrashButton => '清空垃圾桶';
+
+  @override
+  String get cleanupUndoButton => '復原';
+
+  @override
+  String cleanupRetryButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '重試 $count 個項目',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupDoneButton => '完成';
+
+  @override
+  String get cleanupTrashing => '正在移至垃圾桶';
+
+  @override
+  String get cleanupTrashFailed => '未將任何項目移至垃圾桶。請再試一次。';
 }

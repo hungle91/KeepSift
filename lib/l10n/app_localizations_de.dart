@@ -659,4 +659,82 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get compareKeepLower => 'Untere Foto stattdessen behalten';
+
+  @override
+  String cleanupTrashedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Elemente in den Papierkorb verschoben',
+      one: '$count Element in den Papierkorb verschoben',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupTrashedBody =>
+      'Es wird erst Speicher frei, wenn du den Papierkorb leerst, spätestens nach 30 Tagen.';
+
+  @override
+  String cleanupPartialTitle(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done Elemente verschoben, ',
+      one: '$done Element verschoben, ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left übrig',
+      one: '$left übrig',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String cleanupPartialBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Elemente konnten nicht verschoben werden und sind noch am alten Ort.',
+      one:
+          '$count Element konnte nicht verschoben werden und ist noch am alten Ort.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupFreedNow => 'Sofort frei';
+
+  @override
+  String get cleanupHeldInTrash => 'Im Papierkorb belegt';
+
+  @override
+  String get cleanupEmptyTrashButton => 'Papierkorb leeren';
+
+  @override
+  String get cleanupUndoButton => 'Rückgängig';
+
+  @override
+  String cleanupRetryButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Elemente erneut versuchen',
+      one: '$count Element erneut versuchen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupDoneButton => 'Fertig';
+
+  @override
+  String get cleanupTrashing => 'Wird in den Papierkorb verschoben';
+
+  @override
+  String get cleanupTrashFailed =>
+      'Es wurde nichts in den Papierkorb verschoben. Versuch es noch einmal.';
 }

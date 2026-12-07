@@ -138,5 +138,17 @@
   "groupEmptyButton": "Torna ai risultati",
   "groupErrorTitle": "Impossibile leggere questo gruppo",
   "groupErrorBody": "Non è stato eliminato nulla.",
-  "compareKeepLower": "Tieni la foto in basso"
+  "compareKeepLower": "Tieni la foto in basso",
+  "cleanupTrashedTitle": "{count, plural, one{{count} elemento spostato nel cestino} many{{count} di elementi spostati nel cestino} other{{count} elementi spostati nel cestino}}",
+  "cleanupTrashedBody": "Lo spazio non si libera finché non svuoti il cestino, o al massimo dopo 30 giorni.",
+  "cleanupPartialTitle": "{done, plural, one{{done} elemento spostato, } many{{done} di elementi spostati, } other{{done} elementi spostati, }}{left, plural, one{ne resta {left}} many{ne restano {left}} other{ne restano {left}}}",
+  "cleanupPartialBody": "{count, plural, one{{count} elemento non è stato spostato ed è ancora al suo posto.} many{{count} di elementi non sono stati spostati e sono ancora al loro posto.} other{{count} elementi non sono stati spostati e sono ancora al loro posto.}}",
+  "cleanupFreedNow": "Liberato subito",
+  "cleanupHeldInTrash": "Occupato nel cestino",
+  "cleanupEmptyTrashButton": "Svuota il cestino",
+  "cleanupUndoButton": "Annulla",
+  "cleanupRetryButton": "{count, plural, one{Riprova {count} elemento} many{Riprova {count} di elementi} other{Riprova {count} elementi}}",
+  "cleanupDoneButton": "Fine",
+  "cleanupTrashing": "Spostamento nel cestino",
+  "cleanupTrashFailed": "Nessun elemento spostato nel cestino. Riprova."
 }

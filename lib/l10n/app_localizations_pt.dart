@@ -673,4 +673,86 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get compareKeepLower => 'Manter a foto de baixo no lugar';
+
+  @override
+  String cleanupTrashedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count itens movidos para a lixeira',
+      many: '$count de itens movidos para a lixeira',
+      one: '$count item movido para a lixeira',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupTrashedBody =>
+      'Nenhum espaço é liberado até você esvaziar a lixeira, ou em até 30 dias.';
+
+  @override
+  String cleanupPartialTitle(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done itens movidos, ',
+      many: '$done de itens movidos, ',
+      one: '$done item movido, ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: 'restam $left',
+      many: 'restam $left',
+      one: 'resta $left',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String cleanupPartialBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count itens não puderam ser movidos e continuam no mesmo lugar.',
+      many:
+          '$count de itens não puderam ser movidos e continuam no mesmo lugar.',
+      one: '$count item não pôde ser movido e continua no mesmo lugar.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupFreedNow => 'Liberado agora';
+
+  @override
+  String get cleanupHeldInTrash => 'Ocupado na lixeira';
+
+  @override
+  String get cleanupEmptyTrashButton => 'Esvaziar a lixeira';
+
+  @override
+  String get cleanupUndoButton => 'Desfazer';
+
+  @override
+  String cleanupRetryButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Tentar $count itens de novo',
+      many: 'Tentar $count de itens de novo',
+      one: 'Tentar $count item de novo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupDoneButton => 'Concluído';
+
+  @override
+  String get cleanupTrashing => 'Movendo para a lixeira';
+
+  @override
+  String get cleanupTrashFailed =>
+      'Nada foi movido para a lixeira. Tente novamente.';
 }

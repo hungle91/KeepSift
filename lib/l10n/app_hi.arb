@@ -138,5 +138,17 @@
   "groupEmptyButton": "नतीजों पर वापस",
   "groupErrorTitle": "यह समूह पढ़ा नहीं जा सका",
   "groupErrorBody": "कुछ भी नहीं हटाया गया।",
-  "compareKeepLower": "इसकी जगह नीचे वाली फ़ोटो रखें"
+  "compareKeepLower": "इसकी जगह नीचे वाली फ़ोटो रखें",
+  "cleanupTrashedTitle": "{count, plural, one{{count} आइटम ट्रैश में भेजा गया} other{{count} आइटम ट्रैश में भेजे गए}}",
+  "cleanupTrashedBody": "जब तक आप ट्रैश खाली नहीं करते या ज़्यादा से ज़्यादा 30 दिन नहीं बीतते, तब तक जगह खाली नहीं होगी।",
+  "cleanupPartialTitle": "{done, plural, one{{done} आइटम भेजा गया, } other{{done} आइटम भेजे गए, }}{left, plural, one{{left} बाकी} other{{left} बाकी}}",
+  "cleanupPartialBody": "{count, plural, one{{count} आइटम नहीं भेजा जा सका और अपनी जगह पर ही है।} other{{count} आइटम नहीं भेजे जा सके और अपनी जगह पर ही हैं।}}",
+  "cleanupFreedNow": "अभी खाली हुई जगह",
+  "cleanupHeldInTrash": "ट्रैश में रखी जगह",
+  "cleanupEmptyTrashButton": "ट्रैश खाली करें",
+  "cleanupUndoButton": "पहले जैसा करें",
+  "cleanupRetryButton": "{count, plural, one{{count} आइटम फिर से आज़माएँ} other{{count} आइटम फिर से आज़माएँ}}",
+  "cleanupDoneButton": "हो गया",
+  "cleanupTrashing": "ट्रैश में भेजा जा रहा है",
+  "cleanupTrashFailed": "ट्रैश में कुछ भी नहीं भेजा गया। फिर से कोशिश करें।"
 }

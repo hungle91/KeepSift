@@ -138,5 +138,17 @@
   "groupEmptyButton": "Sonuçlara dön",
   "groupErrorTitle": "Bu grup okunamadı",
   "groupErrorBody": "Hiçbir şey silinmedi.",
-  "compareKeepLower": "Bunun yerine alttaki fotoğrafı tut"
+  "compareKeepLower": "Bunun yerine alttaki fotoğrafı tut",
+  "cleanupTrashedTitle": "{count, plural, one{{count} öğe çöp kutusuna taşındı} other{{count} öğe çöp kutusuna taşındı}}",
+  "cleanupTrashedBody": "Çöp kutusunu boşaltana ya da en fazla 30 gün geçene kadar yer açılmaz.",
+  "cleanupPartialTitle": "{done, plural, one{{done} öğe taşındı, } other{{done} öğe taşındı, }}{left, plural, one{{left} öğe kaldı} other{{left} öğe kaldı}}",
+  "cleanupPartialBody": "{count, plural, one{{count} öğe taşınamadı ve hâlâ eski yerinde.} other{{count} öğe taşınamadı ve hâlâ eski yerinde.}}",
+  "cleanupFreedNow": "Hemen boşaltılan",
+  "cleanupHeldInTrash": "Çöp kutusunda tutulan",
+  "cleanupEmptyTrashButton": "Çöp kutusunu boşalt",
+  "cleanupUndoButton": "Geri al",
+  "cleanupRetryButton": "{count, plural, one{{count} öğeyi tekrar dene} other{{count} öğeyi tekrar dene}}",
+  "cleanupDoneButton": "Bitti",
+  "cleanupTrashing": "Çöp kutusuna taşınıyor",
+  "cleanupTrashFailed": "Çöp kutusuna hiçbir şey taşınmadı. Tekrar dene."
 }

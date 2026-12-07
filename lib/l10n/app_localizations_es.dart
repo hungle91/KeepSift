@@ -675,4 +675,85 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get compareKeepLower => 'Conservar la foto de abajo';
+
+  @override
+  String cleanupTrashedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count elementos movidos a la papelera',
+      many: '$count de elementos movidos a la papelera',
+      one: '$count elemento movido a la papelera',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupTrashedBody =>
+      'No se libera espacio hasta que vacíes la papelera, o como máximo en 30 días.';
+
+  @override
+  String cleanupPartialTitle(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done elementos movidos, ',
+      many: '$done de elementos movidos, ',
+      one: '$done elemento movido, ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: 'quedan $left',
+      many: 'quedan $left',
+      one: 'queda $left',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String cleanupPartialBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count elementos no se pudieron mover y siguen en su sitio.',
+      many: '$count de elementos no se pudieron mover y siguen en su sitio.',
+      one: '$count elemento no se pudo mover y sigue en su sitio.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupFreedNow => 'Liberado ya';
+
+  @override
+  String get cleanupHeldInTrash => 'Ocupado en la papelera';
+
+  @override
+  String get cleanupEmptyTrashButton => 'Vaciar la papelera';
+
+  @override
+  String get cleanupUndoButton => 'Deshacer';
+
+  @override
+  String cleanupRetryButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Reintentar $count elementos',
+      many: 'Reintentar $count de elementos',
+      one: 'Reintentar $count elemento',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupDoneButton => 'Listo';
+
+  @override
+  String get cleanupTrashing => 'Moviendo a la papelera';
+
+  @override
+  String get cleanupTrashFailed =>
+      'No se movió nada a la papelera. Inténtalo de nuevo.';
 }

@@ -659,4 +659,82 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get compareKeepLower => 'Onderste foto bewaren in plaats daarvan';
+
+  @override
+  String cleanupTrashedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items naar de prullenbak verplaatst',
+      one: '$count item naar de prullenbak verplaatst',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupTrashedBody =>
+      'Er komt pas ruimte vrij als je de prullenbak leegt, of uiterlijk na 30 dagen.';
+
+  @override
+  String cleanupPartialTitle(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done items verplaatst, ',
+      one: '$done item verplaatst, ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: 'nog $left over',
+      one: 'nog $left over',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String cleanupPartialBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count items konden niet worden verplaatst en staan nog op dezelfde plek.',
+      one:
+          '$count item kon niet worden verplaatst en staat nog op dezelfde plek.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupFreedNow => 'Nu vrijgemaakt';
+
+  @override
+  String get cleanupHeldInTrash => 'Bezet in prullenbak';
+
+  @override
+  String get cleanupEmptyTrashButton => 'Prullenbak legen';
+
+  @override
+  String get cleanupUndoButton => 'Ongedaan maken';
+
+  @override
+  String cleanupRetryButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items opnieuw proberen',
+      one: '$count item opnieuw proberen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupDoneButton => 'Klaar';
+
+  @override
+  String get cleanupTrashing => 'Naar prullenbak verplaatsen';
+
+  @override
+  String get cleanupTrashFailed =>
+      'Er is niets naar de prullenbak verplaatst. Probeer het opnieuw.';
 }

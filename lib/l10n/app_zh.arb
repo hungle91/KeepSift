@@ -138,5 +138,17 @@
   "groupEmptyButton": "返回结果",
   "groupErrorTitle": "无法读取这个组",
   "groupErrorBody": "没有删除任何内容。",
-  "compareKeepLower": "改为保留下面的照片"
+  "compareKeepLower": "改为保留下面的照片",
+  "cleanupTrashedTitle": "{count, plural, other{已将 {count} 项移至回收站}}",
+  "cleanupTrashedBody": "清空回收站前，或最长 30 天内，可用空间不会增加。",
+  "cleanupPartialTitle": "{done, plural, other{已移动 {done} 项，}}{left, plural, other{还剩 {left} 项}}",
+  "cleanupPartialBody": "{count, plural, other{{count} 项无法移动，仍在原处。}}",
+  "cleanupFreedNow": "已立即释放",
+  "cleanupHeldInTrash": "回收站中占用",
+  "cleanupEmptyTrashButton": "清空回收站",
+  "cleanupUndoButton": "撤销",
+  "cleanupRetryButton": "{count, plural, other{重试 {count} 项}}",
+  "cleanupDoneButton": "完成",
+  "cleanupTrashing": "正在移至回收站",
+  "cleanupTrashFailed": "未将任何内容移至回收站。请重试。"
 }

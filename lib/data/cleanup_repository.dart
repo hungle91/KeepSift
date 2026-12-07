@@ -1,0 +1,11 @@
+import 'core_api.g.dart';
+
+/// Moves media through the system confirmation dialog (SYSTEM_DESIGN §5.4).
+class CleanupRepository {
+  CleanupRepository(this._api);
+
+  final CoreHostApi _api;
+
+  /// One dialog for at most [CoreHostApi.trash]'s limit; null when dismissed.
+  Future<CleanupOutcome?> trash(List<int> ids) => _api.trash(ids);
+}

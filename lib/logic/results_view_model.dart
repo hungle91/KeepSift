@@ -28,7 +28,7 @@ class ResultGroup {
   /// The kept photo first, then the rest in the order native sent them.
   final List<MediaItem> items;
   final String reasonCode;
-  final Map<String, String> reasonParams;
+  Map<String, String> reasonParams;
   int bytesReclaimable;
 
   /// True once the user picked another keeper: the reason code then describes
@@ -42,9 +42,25 @@ class ResultGroup {
     items
       ..remove(item)
       ..insert(0, item);
-    bytesReclaimable = removable.fold(0, (sum, i) => sum + i.sizeBytes);
+    _sumRemovable();
     keeperChanged = true;
   }
+
+  /// Removes [gone]; false when the group should go: one photo left, or the
+  /// kept one gone.
+  bool _survives(Set<int> gone) {
+    if (gone.contains(keeper.id)) return false;
+    items.removeWhere((i) => gone.contains(i.id));
+    if (items.length < 2) return false;
+    _sumRemovable();
+    if (reasonParams.containsKey('count')) {
+      reasonParams = {...reasonParams, 'count': '${items.length}'};
+    }
+    return true;
+  }
+
+  void _sumRemovable() =>
+      bytesReclaimable = removable.fold(0, (sum, i) => sum + i.sizeBytes);
 }
 
 /// What S04 shows and what the user has picked there (SCREENS S04). Lives above the
@@ -60,7 +76,7 @@ class ResultsViewModel extends ChangeNotifier {
   var _disposed = false;
 
   ScanResult? _source;
-  var _sourceKnown = false;
+  var _seenScans = 0;
   var _reading = false;
   var _readFailed = false;
   var _seenLoaded = false;
@@ -101,6 +117,8 @@ class ResultsViewModel extends ChangeNotifier {
   int get skippedCount => _source?.skippedCount ?? 0;
 
   int get selectedCount => _selected.length;
+
+  List<int> get selectedIds => [..._selected];
 
   int get selectedBytes => what_if.selectedBytes(_sizesOfSelected());
 
@@ -152,6 +170,20 @@ class ResultsViewModel extends ChangeNotifier {
     _notify();
   }
 
+  /// Drops [ids] that left the library in a cleanup. The kept photos the user
+  /// picked and the rest of the selection stay; S02 reads the shrunk result.
+  void removeItems(List<int> ids) {
+    final gone = ids.toSet();
+    _groups = [
+      for (final g in _groups)
+        if (g._survives(gone)) g,
+    ];
+    _keepers = {for (final g in _groups) g.keeper.id};
+    _selected.removeAll(gone);
+    _notify();
+    unawaited(_scan.refresh());
+  }
+
   /// After [ResultsStatus.failed]: reads the result again.
   void retry() {
     if (_scan.loadFailed) {
@@ -173,9 +205,8 @@ class ResultsViewModel extends ChangeNotifier {
         _scan.loadFailed != _seenLoadFailed;
     _seenLoaded = _scan.resultLoaded;
     _seenLoadFailed = _scan.loadFailed;
-    if (_scan.resultLoaded &&
-        (!_sourceKnown || !identical(_scan.result, _source))) {
-      _sourceKnown = true;
+    if (_scan.resultLoaded && _scan.resultScans != _seenScans) {
+      _seenScans = _scan.resultScans;
       _source = _scan.result;
       _read(_source);
     } else if (changed) {

@@ -81,7 +81,7 @@ Tính năng: F03, F23, F24, F25, F30, F31, F32, F34, F40, F41, F53. Mockup: [s04
 - Hai nút xoá mở thẳng hộp thoại hệ thống. Đồng ý thì sang S09; huỷ thì ở lại, giữ lựa chọn.
 - "Tìm ảnh tương tự toàn thư viện" (F26, GĐ 1.5): dưới số lớn; Free ghi thêm "Pro" và mở S16; Pro chạy quét riêng qua S03 rồi mở danh sách "Ảnh tương tự", không chọn sẵn. Bản MVP không có nút này.
 - Dòng phụ dưới số lớn bỏ phần "bỏ qua N mục" khi không có mục nào bị bỏ qua. Nhóm "tương tự" (chỉ của quét toàn thư viện) không hiện ở màn này `[DECISION]`. Khi bộ lọc không còn nhóm, số lớn ẩn như mockup.
-- `AdSlot` (C11) chưa dựng cho đến khi có quảng cáo và UMP, nên danh sách chưa chèn khối nào; mockup giữ nguyên làm hình đích `[DECISION]`. Hai nút của `WhatIfBar` vô hiệu cho đến khi #49 và #50 xong.
+- `AdSlot` (C11) chưa dựng cho đến khi có quảng cáo và UMP, nên danh sách chưa chèn khối nào; mockup giữ nguyên làm hình đích `[DECISION]`. Nút xoá vĩnh viễn của `WhatIfBar` vô hiệu cho đến khi #50 xong. Trong lúc hộp thoại hệ thống đang mở, cả hai nút vô hiệu.
 - Nhóm có một ảnh không còn trong chỉ mục (đã xoá ngoài app) bị bỏ cả nhóm khỏi danh sách và khỏi số tổng, không báo gì `[DECISION]`.
 - Chạm thẻ hoặc ô "+N" mở S05 với id nhóm. Chạm ảnh mở S06 với các ảnh của nhóm, ảnh giữ đầu tiên.
 - Đổi bộ lọc giữ nguyên lựa chọn; `WhatIfBar` luôn tính cả mục đang bị ẩn `[DECISION]`.
@@ -111,6 +111,10 @@ Tính năng: F42, F44, F54. Mockup: [s09-cleanup-result.html](prototype/s09-clea
 - "Hoàn tác": hộp thoại hệ thống khôi phục, rồi về S04.
 - "Dọn thùng rác": S10.
 - Nút Back của hệ thống: về S02, không quảng cáo.
+- S09 mở khi người dùng đồng ý hộp thoại đầu tiên và thay mọi màn trên S02, nên Back không về danh sách cũ. Loading là thanh bất định, chỉ hiện khi còn lô sau (lựa chọn trên 2000 mục, §5.4).
+- Lỗi một phần gồm mục hệ thống không chuyển được và các lô sau bị huỷ. "Thử lại N mục" mở lại hộp thoại cho đúng các mục đó; số liệu cộng dồn, hết lỗi thì sang trạng thái thành công, huỷ thì giữ nguyên.
+- Chuỗi dùng "mục" thay cho "ảnh" vì S07 và S13 dùng lại màn này `[DECISION]`.
+- Hiện trạng (#49): "Hoàn tác" hiện nhưng vô hiệu đến #51; "Xong" chưa có interstitial (#69); "Dọn thùng rác" mở tab Thùng rác, chưa có nội dung (#52).
 
 ## S01 – Onboarding
 

@@ -854,5 +854,76 @@
   "compareKeepLower": "Keep the lower photo instead",
   "@compareKeepLower": {
     "description": "Outlined button under the compare screen: make the lower photo the kept one, replacing the upper. Max 40 characters."
+  },
+  "cleanupTrashedTitle": "{count, plural, one{Moved {count} item to the trash} other{Moved {count} items to the trash}}",
+  "@cleanupTrashedTitle": {
+    "description": "Title of the cleanup result screen after {count} items went to the trash. Wraps. Max 50 characters.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cleanupTrashedBody": "No space is freed until you empty the trash, or after 30 days at most.",
+  "@cleanupTrashedBody": {
+    "description": "Line under the title of the cleanup result screen: items in the trash still use space, so the phone has no more free space until the trash is emptied or the system removes them after at most 30 days. Wraps. Max 100 characters."
+  },
+  "cleanupPartialTitle": "{done, plural, one{Moved {done} item, } other{Moved {done} items, }}{left, plural, one{{left} left} other{{left} left}}",
+  "@cleanupPartialTitle": {
+    "description": "Title of the cleanup result screen when some items could not be moved: {done} moved, {left} still in place. Wraps. Max 50 characters.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "left": {
+        "type": "int"
+      }
+    }
+  },
+  "cleanupPartialBody": "{count, plural, one{{count} item could not be moved and is still where it was.} other{{count} items could not be moved and are still where they were.}}",
+  "@cleanupPartialBody": {
+    "description": "Line under the title when {count} items could not be moved to the trash; they were not touched. Wraps. Max 100 characters.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cleanupFreedNow": "Freed now",
+  "@cleanupFreedNow": {
+    "description": "Label under a size on the cleanup result screen: space freed at once. Moving to the trash frees nothing, so it reads 0 MB there. Max 30 characters."
+  },
+  "cleanupHeldInTrash": "Held in the trash",
+  "@cleanupHeldInTrash": {
+    "description": "Label under a size on the cleanup result screen: space the moved items still take in the trash. Max 30 characters."
+  },
+  "cleanupEmptyTrashButton": "Empty the trash",
+  "@cleanupEmptyTrashButton": {
+    "description": "Text button on the cleanup result screen: opens the Trash tab. Max 30 characters."
+  },
+  "cleanupUndoButton": "Undo",
+  "@cleanupUndoButton": {
+    "description": "Button on the cleanup result screen: puts back the items just moved to the trash. Max 20 characters."
+  },
+  "cleanupRetryButton": "{count, plural, one{Retry {count} item} other{Retry {count} items}}",
+  "@cleanupRetryButton": {
+    "description": "Button on the cleanup result screen: tries again to move the {count} items that could not be moved. Max 30 characters.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cleanupDoneButton": "Done",
+  "@cleanupDoneButton": {
+    "description": "Main button at the bottom of the cleanup result screen: back to Home. Max 20 characters."
+  },
+  "cleanupTrashing": "Moving to the trash",
+  "@cleanupTrashing": {
+    "description": "Shown with a progress bar while items are being moved to the trash. Max 40 characters."
+  },
+  "cleanupTrashFailed": "Nothing was moved to the trash. Try again.",
+  "@cleanupTrashFailed": {
+    "description": "Short message at the bottom of the scan result or group screen when moving to the trash failed before anything moved. Max 80 characters."
   }
 }

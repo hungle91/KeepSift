@@ -138,5 +138,17 @@
   "groupEmptyButton": "Volver a los resultados",
   "groupErrorTitle": "No se puede leer este grupo",
   "groupErrorBody": "No se ha borrado nada.",
-  "compareKeepLower": "Conservar la foto de abajo"
+  "compareKeepLower": "Conservar la foto de abajo",
+  "cleanupTrashedTitle": "{count, plural, one{{count} elemento movido a la papelera} many{{count} de elementos movidos a la papelera} other{{count} elementos movidos a la papelera}}",
+  "cleanupTrashedBody": "No se libera espacio hasta que vacíes la papelera, o como máximo en 30 días.",
+  "cleanupPartialTitle": "{done, plural, one{{done} elemento movido, } many{{done} de elementos movidos, } other{{done} elementos movidos, }}{left, plural, one{queda {left}} many{quedan {left}} other{quedan {left}}}",
+  "cleanupPartialBody": "{count, plural, one{{count} elemento no se pudo mover y sigue en su sitio.} many{{count} de elementos no se pudieron mover y siguen en su sitio.} other{{count} elementos no se pudieron mover y siguen en su sitio.}}",
+  "cleanupFreedNow": "Liberado ya",
+  "cleanupHeldInTrash": "Ocupado en la papelera",
+  "cleanupEmptyTrashButton": "Vaciar la papelera",
+  "cleanupUndoButton": "Deshacer",
+  "cleanupRetryButton": "{count, plural, one{Reintentar {count} elemento} many{Reintentar {count} de elementos} other{Reintentar {count} elementos}}",
+  "cleanupDoneButton": "Listo",
+  "cleanupTrashing": "Moviendo a la papelera",
+  "cleanupTrashFailed": "No se movió nada a la papelera. Inténtalo de nuevo."
 }

@@ -14,6 +14,7 @@ import 'package:keepsift/ui/suggestion_card.dart';
 import 'package:keepsift/ui/what_if_bar.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'support/fake_cleanup.dart';
 import 'support/fake_media.dart';
 import 'support/fake_permissions.dart';
 import 'support/fake_scan.dart';
@@ -68,6 +69,7 @@ Future<void> openResults(
   Object? stored,
   FakeMediaRepository? media,
   FakePermissions? permissions,
+  FakeCleanupRepository? cleanup,
   Locale locale = const Locale('en'),
   double textScale = 1,
   Size size = const Size(400, 2400),
@@ -85,6 +87,7 @@ Future<void> openResults(
       scan: FakeScanRepository(stored: stored ?? threeGroups()),
       media: media ?? mediaFor(10),
       permissions: permissions ?? FakePermissions(),
+      cleanup: cleanup ?? FakeCleanupRepository(),
     ),
   );
   await tester.pump();
@@ -204,7 +207,7 @@ void main() {
     expect(tester.getBottomLeft(find.byType(WhatIfBar)).dy, 2400);
   });
 
-  testWidgets('the bar has both actions, off until delete exists', (
+  testWidgets('the bar has both actions, delete off until it exists', (
     tester,
   ) async {
     await openResults(tester);
@@ -214,7 +217,18 @@ void main() {
       'Move to trash · undo within 30 days',
     );
     expect(trash, findsOneWidget);
-    expect(tester.widget<FilledButton>(trash).onPressed, isNull);
+    expect(tester.widget<FilledButton>(trash).onPressed, isNotNull);
+    expect(
+      tester
+          .widget<TextButton>(
+            find.ancestor(
+              of: find.textContaining('Delete for good'),
+              matching: find.byType(TextButton),
+            ),
+          )
+          .onPressed,
+      isNull,
+    );
     expect(find.textContaining('Delete for good'), findsOneWidget);
     expect(find.textContaining('still takes up space'), findsOneWidget);
   });

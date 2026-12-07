@@ -676,4 +676,87 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get compareKeepLower => 'Tieni la foto in basso';
+
+  @override
+  String cleanupTrashedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count elementi spostati nel cestino',
+      many: '$count di elementi spostati nel cestino',
+      one: '$count elemento spostato nel cestino',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupTrashedBody =>
+      'Lo spazio non si libera finché non svuoti il cestino, o al massimo dopo 30 giorni.';
+
+  @override
+  String cleanupPartialTitle(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done elementi spostati, ',
+      many: '$done di elementi spostati, ',
+      one: '$done elemento spostato, ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: 'ne restano $left',
+      many: 'ne restano $left',
+      one: 'ne resta $left',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String cleanupPartialBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count elementi non sono stati spostati e sono ancora al loro posto.',
+      many:
+          '$count di elementi non sono stati spostati e sono ancora al loro posto.',
+      one: '$count elemento non è stato spostato ed è ancora al suo posto.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupFreedNow => 'Liberato subito';
+
+  @override
+  String get cleanupHeldInTrash => 'Occupato nel cestino';
+
+  @override
+  String get cleanupEmptyTrashButton => 'Svuota il cestino';
+
+  @override
+  String get cleanupUndoButton => 'Annulla';
+
+  @override
+  String cleanupRetryButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Riprova $count elementi',
+      many: 'Riprova $count di elementi',
+      one: 'Riprova $count elemento',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupDoneButton => 'Fine';
+
+  @override
+  String get cleanupTrashing => 'Spostamento nel cestino';
+
+  @override
+  String get cleanupTrashFailed =>
+      'Nessun elemento spostato nel cestino. Riprova.';
 }

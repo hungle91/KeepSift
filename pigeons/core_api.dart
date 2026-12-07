@@ -83,6 +83,17 @@ class MediaItem {
   int height;
 }
 
+/// What one system dialog did (§5.4). An id the system no longer had, or had
+/// already moved, is in neither list.
+class CleanupOutcome {
+  CleanupOutcome(this.doneIds, this.failedIds, this.doneBytes);
+  List<int> doneIds;
+
+  /// Still where they were after the user agreed.
+  List<int> failedIds;
+  int doneBytes;
+}
+
 /// Each scan ends with exactly one [ScanResult], [ScanCancelled] or [ScanFailed].
 sealed class ScanEvent {}
 
@@ -144,15 +155,17 @@ abstract class CoreHostApi {
   @async
   Uint8List? thumbnail(int mediaId, int size);
 
-  /// False when the user dismisses the system confirmation dialog.
+  /// One system dialog for at most 2000 ids; null when the user dismisses it.
+  /// Opens no dialog when none of [mediaIds] is left to move. Drops the moved
+  /// and the vanished ids from the stored result.
   @async
-  bool trash(List<int> mediaIds);
+  CleanupOutcome? trash(List<int> mediaIds);
 
   @async
-  bool restore(List<int> mediaIds);
+  CleanupOutcome? restore(List<int> mediaIds);
 
   @async
-  bool deletePermanently(List<int> mediaIds);
+  CleanupOutcome? deletePermanently(List<int> mediaIds);
 }
 
 /// [notRequired]: Android before 13, where notifications need no permission.

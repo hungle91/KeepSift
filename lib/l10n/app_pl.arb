@@ -138,5 +138,17 @@
   "groupEmptyButton": "Wróć do wyników",
   "groupErrorTitle": "Nie można odczytać tej grupy",
   "groupErrorBody": "Nic nie zostało usunięte.",
-  "compareKeepLower": "Zachowaj dolne zdjęcie zamiast tego"
+  "compareKeepLower": "Zachowaj dolne zdjęcie zamiast tego",
+  "cleanupTrashedTitle": "{count, plural, one{Przeniesiono {count} element do kosza} few{Przeniesiono {count} elementy do kosza} many{Przeniesiono {count} elementów do kosza} other{Przeniesiono {count} elementu do kosza}}",
+  "cleanupTrashedBody": "Miejsce nie zwolni się, dopóki nie opróżnisz kosza albo nie minie najwyżej 30 dni.",
+  "cleanupPartialTitle": "{done, plural, one{Przeniesiono {done} element, } few{Przeniesiono {done} elementy, } many{Przeniesiono {done} elementów, } other{Przeniesiono {done} elementu, }}{left, plural, one{został {left}} few{zostały {left}} many{zostało {left}} other{zostało {left}}}",
+  "cleanupPartialBody": "{count, plural, one{{count} elementu nie udało się przenieść i jest nadal na miejscu.} few{{count} elementów nie udało się przenieść i są nadal na miejscu.} many{{count} elementów nie udało się przenieść i są nadal na miejscu.} other{{count} elementu nie udało się przenieść i są nadal na miejscu.}}",
+  "cleanupFreedNow": "Zwolnione od razu",
+  "cleanupHeldInTrash": "Zajęte w koszu",
+  "cleanupEmptyTrashButton": "Opróżnij kosz",
+  "cleanupUndoButton": "Cofnij",
+  "cleanupRetryButton": "{count, plural, one{Ponów {count} element} few{Ponów {count} elementy} many{Ponów {count} elementów} other{Ponów {count} elementu}}",
+  "cleanupDoneButton": "Gotowe",
+  "cleanupTrashing": "Przenoszenie do kosza",
+  "cleanupTrashFailed": "Nic nie zostało przeniesione do kosza. Spróbuj ponownie."
 }

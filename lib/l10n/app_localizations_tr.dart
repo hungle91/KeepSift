@@ -657,4 +657,80 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get compareKeepLower => 'Bunun yerine alttaki fotoğrafı tut';
+
+  @override
+  String cleanupTrashedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count öğe çöp kutusuna taşındı',
+      one: '$count öğe çöp kutusuna taşındı',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupTrashedBody =>
+      'Çöp kutusunu boşaltana ya da en fazla 30 gün geçene kadar yer açılmaz.';
+
+  @override
+  String cleanupPartialTitle(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done öğe taşındı, ',
+      one: '$done öğe taşındı, ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left öğe kaldı',
+      one: '$left öğe kaldı',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String cleanupPartialBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count öğe taşınamadı ve hâlâ eski yerinde.',
+      one: '$count öğe taşınamadı ve hâlâ eski yerinde.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupFreedNow => 'Hemen boşaltılan';
+
+  @override
+  String get cleanupHeldInTrash => 'Çöp kutusunda tutulan';
+
+  @override
+  String get cleanupEmptyTrashButton => 'Çöp kutusunu boşalt';
+
+  @override
+  String get cleanupUndoButton => 'Geri al';
+
+  @override
+  String cleanupRetryButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count öğeyi tekrar dene',
+      one: '$count öğeyi tekrar dene',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupDoneButton => 'Bitti';
+
+  @override
+  String get cleanupTrashing => 'Çöp kutusuna taşınıyor';
+
+  @override
+  String get cleanupTrashFailed =>
+      'Çöp kutusuna hiçbir şey taşınmadı. Tekrar dene.';
 }

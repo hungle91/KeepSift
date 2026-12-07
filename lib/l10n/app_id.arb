@@ -138,5 +138,17 @@
   "groupEmptyButton": "Kembali ke hasil",
   "groupErrorTitle": "Grup ini tidak bisa dibaca",
   "groupErrorBody": "Tidak ada yang dihapus.",
-  "compareKeepLower": "Simpan foto bawah sebagai gantinya"
+  "compareKeepLower": "Simpan foto bawah sebagai gantinya",
+  "cleanupTrashedTitle": "{count, plural, other{{count} item dipindahkan ke sampah}}",
+  "cleanupTrashedBody": "Ruang belum bertambah sampai Anda mengosongkan sampah, atau paling lama 30 hari.",
+  "cleanupPartialTitle": "{done, plural, other{{done} item dipindahkan, }}{left, plural, other{tersisa {left}}}",
+  "cleanupPartialBody": "{count, plural, other{{count} item tidak dapat dipindahkan dan masih di tempat semula.}}",
+  "cleanupFreedNow": "Langsung dibebaskan",
+  "cleanupHeldInTrash": "Ditahan di sampah",
+  "cleanupEmptyTrashButton": "Kosongkan sampah",
+  "cleanupUndoButton": "Urungkan",
+  "cleanupRetryButton": "{count, plural, other{Coba lagi {count} item}}",
+  "cleanupDoneButton": "Selesai",
+  "cleanupTrashing": "Memindahkan ke sampah",
+  "cleanupTrashFailed": "Tidak ada yang dipindahkan ke sampah. Coba lagi."
 }

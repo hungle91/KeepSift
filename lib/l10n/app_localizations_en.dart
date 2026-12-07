@@ -655,6 +655,81 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get compareKeepLower => 'Keep the lower photo instead';
+
+  @override
+  String cleanupTrashedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Moved $count items to the trash',
+      one: 'Moved $count item to the trash',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupTrashedBody =>
+      'No space is freed until you empty the trash, or after 30 days at most.';
+
+  @override
+  String cleanupPartialTitle(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: 'Moved $done items, ',
+      one: 'Moved $done item, ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left left',
+      one: '$left left',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String cleanupPartialBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items could not be moved and are still where they were.',
+      one: '$count item could not be moved and is still where it was.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupFreedNow => 'Freed now';
+
+  @override
+  String get cleanupHeldInTrash => 'Held in the trash';
+
+  @override
+  String get cleanupEmptyTrashButton => 'Empty the trash';
+
+  @override
+  String get cleanupUndoButton => 'Undo';
+
+  @override
+  String cleanupRetryButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Retry $count items',
+      one: 'Retry $count item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupDoneButton => 'Done';
+
+  @override
+  String get cleanupTrashing => 'Moving to the trash';
+
+  @override
+  String get cleanupTrashFailed => 'Nothing was moved to the trash. Try again.';
 }
 
 /// The translations for English (`en_XA`).
@@ -1317,4 +1392,80 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
   @override
   String get compareKeepLower => '[Ķééþ ţĥé ļöŵéŕ þĥöţö îñšţéåð~~~~~~~~]';
+
+  @override
+  String cleanupTrashedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ṁöṽéð $count îţéɱš ţö ţĥé ţŕåšĥ',
+      one: 'Ṁöṽéð $count îţéɱ ţö ţĥé ţŕåšĥ',
+    );
+    return '[$_temp0~~~~~~~]';
+  }
+
+  @override
+  String get cleanupTrashedBody =>
+      '[Ñö šþåçé îš ƒŕééð ûñţîļ ýöû éɱþţý ţĥé ţŕåšĥ, öŕ åƒţéŕ 30 ðåýš åţ ɱöšţ.~~~~~~~~~~~~~~~~~~~~~~~]';
+
+  @override
+  String cleanupPartialTitle(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: 'Ṁöṽéð $done îţéɱš, ',
+      one: 'Ṁöṽéð $done îţéɱ, ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left ļéƒţ',
+      one: '$left ļéƒţ',
+    );
+    return '[$_temp0$_temp1~~~~~]';
+  }
+
+  @override
+  String cleanupPartialBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count îţéɱš çöûļð ñöţ ƀé ɱöṽéð åñð åŕé šţîļļ ŵĥéŕé ţĥéý ŵéŕé.',
+      one: '$count îţéɱ çöûļð ñöţ ƀé ɱöṽéð åñð îš šţîļļ ŵĥéŕé îţ ŵåš.',
+    );
+    return '[$_temp0~~~~~~~~~~~~~~~~~~]';
+  }
+
+  @override
+  String get cleanupFreedNow => '[Ƒŕééð ñöŵ~~]';
+
+  @override
+  String get cleanupHeldInTrash => '[Ĥéļð îñ ţĥé ţŕåšĥ~~~~]';
+
+  @override
+  String get cleanupEmptyTrashButton => '[Éɱþţý ţĥé ţŕåšĥ~~~~]';
+
+  @override
+  String get cleanupUndoButton => '[Ûñðö]';
+
+  @override
+  String cleanupRetryButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ŕéţŕý $count îţéɱš',
+      one: 'Ŕéţŕý $count îţéɱ',
+    );
+    return '[$_temp0~~~]';
+  }
+
+  @override
+  String get cleanupDoneButton => '[Ðöñé]';
+
+  @override
+  String get cleanupTrashing => '[Ṁöṽîñĝ ţö ţĥé ţŕåšĥ~~~~~]';
+
+  @override
+  String get cleanupTrashFailed =>
+      '[Ñöţĥîñĝ ŵåš ɱöṽéð ţö ţĥé ţŕåšĥ. Ţŕý åĝåîñ.~~~~~~~~~~~~~]';
 }

@@ -689,4 +689,90 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get compareKeepLower => 'Zachowaj dolne zdjęcie zamiast tego';
+
+  @override
+  String cleanupTrashedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Przeniesiono $count elementu do kosza',
+      many: 'Przeniesiono $count elementów do kosza',
+      few: 'Przeniesiono $count elementy do kosza',
+      one: 'Przeniesiono $count element do kosza',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupTrashedBody =>
+      'Miejsce nie zwolni się, dopóki nie opróżnisz kosza albo nie minie najwyżej 30 dni.';
+
+  @override
+  String cleanupPartialTitle(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: 'Przeniesiono $done elementu, ',
+      many: 'Przeniesiono $done elementów, ',
+      few: 'Przeniesiono $done elementy, ',
+      one: 'Przeniesiono $done element, ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: 'zostało $left',
+      many: 'zostało $left',
+      few: 'zostały $left',
+      one: 'został $left',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String cleanupPartialBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count elementu nie udało się przenieść i są nadal na miejscu.',
+      many: '$count elementów nie udało się przenieść i są nadal na miejscu.',
+      few: '$count elementów nie udało się przenieść i są nadal na miejscu.',
+      one: '$count elementu nie udało się przenieść i jest nadal na miejscu.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupFreedNow => 'Zwolnione od razu';
+
+  @override
+  String get cleanupHeldInTrash => 'Zajęte w koszu';
+
+  @override
+  String get cleanupEmptyTrashButton => 'Opróżnij kosz';
+
+  @override
+  String get cleanupUndoButton => 'Cofnij';
+
+  @override
+  String cleanupRetryButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ponów $count elementu',
+      many: 'Ponów $count elementów',
+      few: 'Ponów $count elementy',
+      one: 'Ponów $count element',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupDoneButton => 'Gotowe';
+
+  @override
+  String get cleanupTrashing => 'Przenoszenie do kosza';
+
+  @override
+  String get cleanupTrashFailed =>
+      'Nic nie zostało przeniesione do kosza. Spróbuj ponownie.';
 }

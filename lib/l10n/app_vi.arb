@@ -138,5 +138,17 @@
   "groupEmptyButton": "Về kết quả",
   "groupErrorTitle": "Không đọc được nhóm này",
   "groupErrorBody": "Chưa có gì bị xoá.",
-  "compareKeepLower": "Giữ ảnh dưới thay thế"
+  "compareKeepLower": "Giữ ảnh dưới thay thế",
+  "cleanupTrashedTitle": "{count, plural, other{Đã chuyển {count} mục vào thùng rác}}",
+  "cleanupTrashedBody": "Máy chưa trống thêm cho đến khi dọn thùng rác hoặc sau tối đa 30 ngày.",
+  "cleanupPartialTitle": "{done, plural, other{Đã chuyển {done} mục, }}{left, plural, other{còn {left} mục}}",
+  "cleanupPartialBody": "{count, plural, other{{count} mục không chuyển được và vẫn ở chỗ cũ.}}",
+  "cleanupFreedNow": "Đã giải phóng ngay",
+  "cleanupHeldInTrash": "Đang giữ trong thùng rác",
+  "cleanupEmptyTrashButton": "Dọn thùng rác",
+  "cleanupUndoButton": "Hoàn tác",
+  "cleanupRetryButton": "{count, plural, other{Thử lại {count} mục}}",
+  "cleanupDoneButton": "Xong",
+  "cleanupTrashing": "Đang chuyển vào thùng rác",
+  "cleanupTrashFailed": "Chưa chuyển mục nào vào thùng rác. Hãy thử lại."
 }

@@ -686,4 +686,90 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get compareKeepLower => 'Оставить нижнее фото вместо этого';
+
+  @override
+  String cleanupTrashedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count элемента перемещены в корзину',
+      many: '$count элементов перемещены в корзину',
+      few: '$count элемента перемещены в корзину',
+      one: '$count элемент перемещён в корзину',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupTrashedBody =>
+      'Место не освободится, пока вы не очистите корзину или не пройдёт до 30 дней.';
+
+  @override
+  String cleanupPartialTitle(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: 'Перемещено $done элемента, ',
+      many: 'Перемещено $done элементов, ',
+      few: 'Перемещено $done элемента, ',
+      one: 'Перемещён $done элемент, ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: 'осталось $left',
+      many: 'осталось $left',
+      few: 'осталось $left',
+      one: 'остался $left',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String cleanupPartialBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count элемента не удалось переместить, они остались на месте.',
+      many: '$count элементов не удалось переместить, они остались на месте.',
+      few: '$count элемента не удалось переместить, они остались на месте.',
+      one: '$count элемент не удалось переместить, он остался на месте.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupFreedNow => 'Освобождено сразу';
+
+  @override
+  String get cleanupHeldInTrash => 'Занято в корзине';
+
+  @override
+  String get cleanupEmptyTrashButton => 'Очистить корзину';
+
+  @override
+  String get cleanupUndoButton => 'Отменить';
+
+  @override
+  String cleanupRetryButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Повторить для $count элемента',
+      many: 'Повторить для $count элементов',
+      few: 'Повторить для $count элементов',
+      one: 'Повторить для $count элемента',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupDoneButton => 'Готово';
+
+  @override
+  String get cleanupTrashing => 'Перемещение в корзину';
+
+  @override
+  String get cleanupTrashFailed =>
+      'Ничего не перемещено в корзину. Повторите попытку.';
 }

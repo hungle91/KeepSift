@@ -138,5 +138,17 @@
   "groupEmptyButton": "結果に戻る",
   "groupErrorTitle": "このグループを読み込めません",
   "groupErrorBody": "何も削除されていません。",
-  "compareKeepLower": "下の写真を残す"
+  "compareKeepLower": "下の写真を残す",
+  "cleanupTrashedTitle": "{count, plural, other{{count} 件をゴミ箱に移動しました}}",
+  "cleanupTrashedBody": "ゴミ箱を空にするか、最長 30 日たつまで、空き容量は増えません。",
+  "cleanupPartialTitle": "{done, plural, other{{done} 件を移動、}}{left, plural, other{残り {left} 件}}",
+  "cleanupPartialBody": "{count, plural, other{{count} 件は移動できず、元の場所に残っています。}}",
+  "cleanupFreedNow": "すぐに解放",
+  "cleanupHeldInTrash": "ゴミ箱で保持中",
+  "cleanupEmptyTrashButton": "ゴミ箱を空にする",
+  "cleanupUndoButton": "元に戻す",
+  "cleanupRetryButton": "{count, plural, other{{count} 件を再試行}}",
+  "cleanupDoneButton": "完了",
+  "cleanupTrashing": "ゴミ箱に移動しています",
+  "cleanupTrashFailed": "ゴミ箱に移動したものはありません。もう一度お試しください。"
 }

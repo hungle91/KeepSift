@@ -185,4 +185,42 @@ void main() {
       expect(notified, 3);
     });
   });
+
+  group('refresh', () {
+    test('reads the stored result again', () async {
+      repository.stored = sampleResult();
+      await model.load();
+      final shrunk = sampleResult(skipped: 3);
+      repository.stored = shrunk;
+
+      await model.refresh();
+
+      expect(model.result, same(shrunk));
+    });
+
+    test('keeps the result a scan gave', () async {
+      repository.stored = sampleResult();
+      await model.load();
+      final scans = model.resultScans;
+
+      await model.refresh();
+      expect(model.resultScans, scans);
+
+      repository.emit(sampleResult());
+      await pumpEventQueue();
+      expect(model.resultScans, scans + 1);
+    });
+
+    test('a failed read keeps the last result', () async {
+      final stored = sampleResult();
+      repository.stored = stored;
+      await model.load();
+      repository.stored = PlatformException(code: 'channel-error');
+
+      await model.refresh();
+
+      expect(model.result, same(stored));
+      expect(model.loadFailed, isFalse);
+    });
+  });
 }

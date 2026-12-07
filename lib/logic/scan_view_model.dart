@@ -32,6 +32,10 @@ class ScanViewModel extends ChangeNotifier {
   /// The last read of the stored result threw; [load] tries again.
   var loadFailed = false;
 
+  /// Counts the results a load or a scan gave; [refresh] keeps it, so S04
+  /// knows the same scan from a new one.
+  var resultScans = 0;
+
   var running = false;
 
   ScanProgress? progress;
@@ -50,8 +54,20 @@ class ScanViewModel extends ChangeNotifier {
     }
     if (resultLoaded) return;
     result = stored;
+    resultScans++;
     resultLoaded = true;
     loadFailed = false;
+    _notify();
+  }
+
+  /// Reads the stored result again after a cleanup shrank it; a failed read
+  /// keeps the last one.
+  Future<void> refresh() async {
+    try {
+      result = await _repository.lastResult();
+    } catch (_) {
+      return;
+    }
     _notify();
   }
 
@@ -91,6 +107,7 @@ class ScanViewModel extends ChangeNotifier {
         _notify();
       case ScanResult():
         result = event;
+        resultScans++;
         resultLoaded = true;
         loadFailed = false;
         _end(null);

@@ -138,5 +138,17 @@
   "groupEmptyButton": "العودة إلى النتائج",
   "groupErrorTitle": "تعذّرت قراءة هذه المجموعة",
   "groupErrorBody": "لم يُحذف شيء.",
-  "compareKeepLower": "احتفظ بالصورة السفلية بدلاً منها"
+  "compareKeepLower": "احتفظ بالصورة السفلية بدلاً منها",
+  "cleanupTrashedTitle": "{count, plural, zero{تم نقل {count} عنصر إلى المهملات} one{تم نقل عنصر واحد إلى المهملات} two{تم نقل عنصرين إلى المهملات} few{تم نقل {count} عناصر إلى المهملات} many{تم نقل {count} عنصرًا إلى المهملات} other{تم نقل {count} عنصر إلى المهملات}}",
+  "cleanupTrashedBody": "لن تتوفر مساحة إضافية حتى تُفرغ المهملات أو تمر 30 يومًا على الأكثر.",
+  "cleanupPartialTitle": "{done, plural, zero{تم نقل {done} عنصر، } one{تم نقل عنصر واحد، } two{تم نقل عنصرين، } few{تم نقل {done} عناصر، } many{تم نقل {done} عنصرًا، } other{تم نقل {done} عنصر، }}{left, plural, zero{وبقي {left}} one{وبقي عنصر واحد} two{وبقي عنصران} few{وبقيت {left} عناصر} many{وبقي {left} عنصرًا} other{وبقي {left} عنصر}}",
+  "cleanupPartialBody": "{count, plural, zero{تعذّر نقل {count} عنصر وما زال في مكانه.} one{تعذّر نقل عنصر واحد وما زال في مكانه.} two{تعذّر نقل عنصرين وما زالا في مكانهما.} few{تعذّر نقل {count} عناصر وما زالت في مكانها.} many{تعذّر نقل {count} عنصرًا وما زالت في مكانها.} other{تعذّر نقل {count} عنصر وما زالت في مكانها.}}",
+  "cleanupFreedNow": "تم تحريرها الآن",
+  "cleanupHeldInTrash": "محفوظة في المهملات",
+  "cleanupEmptyTrashButton": "إفراغ المهملات",
+  "cleanupUndoButton": "تراجع",
+  "cleanupRetryButton": "{count, plural, zero{إعادة محاولة {count} عنصر} one{إعادة محاولة عنصر واحد} two{إعادة محاولة عنصرين} few{إعادة محاولة {count} عناصر} many{إعادة محاولة {count} عنصرًا} other{إعادة محاولة {count} عنصر}}",
+  "cleanupDoneButton": "تم",
+  "cleanupTrashing": "جارٍ النقل إلى المهملات",
+  "cleanupTrashFailed": "لم يتم نقل أي شيء إلى المهملات. أعد المحاولة."
 }

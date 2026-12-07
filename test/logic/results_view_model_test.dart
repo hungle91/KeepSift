@@ -383,4 +383,79 @@ void main() {
       expect(model.visibleGroups, isEmpty);
     });
   });
+
+  group('after a cleanup', () {
+    // Burst [4,5] grows a third photo here, so one can leave and the group stay.
+    ScanResult withBurstOfThree() => ScanResult(
+      groups: [
+        dup(1, GroupType.exact, [1, 2, 3], keep: 2, reclaimable: 400),
+        dup(2, GroupType.burst, [4, 5, 10], reclaimable: 1500),
+        dup(3, GroupType.exact, [6, 7], reclaimable: 700),
+      ],
+      bytesReclaimable: 2600,
+      scannedCount: 50,
+      skippedCount: 0,
+    );
+
+    setUp(() async {
+      media.known[10] = sampleItem(10, size: 1000);
+      scanRepository.stored = withBurstOfThree();
+      await scan.load();
+      await settle();
+    });
+
+    test('the moved photos leave their groups and the selection', () {
+      model.toggle(5);
+
+      model.removeItems([1, 5]);
+
+      final burst = model.groupById(2)!;
+      expect(burst.items.map((i) => i.id), [4, 10]);
+      expect(burst.bytesReclaimable, 1000);
+      expect(burst.reasonParams['count'], '2');
+      expect(model.isSelected(1), isFalse);
+      expect(model.isSelected(3), isTrue);
+      expect(model.selectedCount, 2);
+    });
+
+    test('a group left with one photo goes', () {
+      model.removeItems([7]);
+
+      expect(model.groupById(3), isNull);
+      expect(model.groups.map((g) => g.id), [1, 2]);
+      expect(model.bytesReclaimable, 400 + 1500);
+    });
+
+    test('a kept photo the user picked stays kept', () {
+      model.setKeeper(model.groupById(2)!, 5);
+      model.toggle(4);
+
+      model.removeItems([4]);
+
+      final burst = model.groupById(2)!;
+      expect(burst.keeper.id, 5);
+      expect(burst.items.map((i) => i.id), [5, 10]);
+      expect(burst.keeperChanged, isTrue);
+    });
+
+    test('the stored result is read again without starting afresh', () async {
+      model.toggleGroup(model.groupById(1)!);
+      scanRepository.stored = ScanResult(
+        groups: [
+          dup(2, GroupType.burst, [4, 5, 10], reclaimable: 1500),
+        ],
+        bytesReclaimable: 1500,
+        scannedCount: 50,
+        skippedCount: 0,
+      );
+
+      model.removeItems([7]);
+      await settle();
+
+      expect(scan.result!.groups, hasLength(1));
+      expect(model.isSelected(1), isFalse);
+      expect(model.groups.map((g) => g.id), [1, 2]);
+      expect(media.itemCalls, 1);
+    });
+  });
 }

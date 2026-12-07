@@ -677,4 +677,87 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get compareKeepLower => 'Garder la photo du bas à la place';
+
+  @override
+  String cleanupTrashedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count éléments mis à la corbeille',
+      many: '$count d’éléments mis à la corbeille',
+      one: '$count élément mis à la corbeille',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupTrashedBody =>
+      'Aucun espace n’est libéré avant que vous vidiez la corbeille, ou au plus tard après 30 jours.';
+
+  @override
+  String cleanupPartialTitle(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done éléments déplacés, ',
+      many: '$done d’éléments déplacés, ',
+      one: '$done élément déplacé, ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left restants',
+      many: '$left restants',
+      one: '$left restant',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String cleanupPartialBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count éléments n’ont pas pu être déplacés et restent à leur place.',
+      many:
+          '$count d’éléments n’ont pas pu être déplacés et restent à leur place.',
+      one: '$count élément n’a pas pu être déplacé et reste à sa place.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupFreedNow => 'Libéré maintenant';
+
+  @override
+  String get cleanupHeldInTrash => 'Occupé dans la corbeille';
+
+  @override
+  String get cleanupEmptyTrashButton => 'Vider la corbeille';
+
+  @override
+  String get cleanupUndoButton => 'Annuler';
+
+  @override
+  String cleanupRetryButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Réessayer $count éléments',
+      many: 'Réessayer $count d’éléments',
+      one: 'Réessayer $count élément',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupDoneButton => 'Terminé';
+
+  @override
+  String get cleanupTrashing => 'Mise à la corbeille';
+
+  @override
+  String get cleanupTrashFailed =>
+      'Rien n’a été mis à la corbeille. Réessayez.';
 }

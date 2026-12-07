@@ -982,6 +982,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Keep the lower photo instead'**
   String get compareKeepLower;
+
+  /// Title of the cleanup result screen after {count} items went to the trash. Wraps. Max 50 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Moved {count} item to the trash} other{Moved {count} items to the trash}}'**
+  String cleanupTrashedTitle(int count);
+
+  /// Line under the title of the cleanup result screen: items in the trash still use space, so the phone has no more free space until the trash is emptied or the system removes them after at most 30 days. Wraps. Max 100 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'No space is freed until you empty the trash, or after 30 days at most.'**
+  String get cleanupTrashedBody;
+
+  /// Title of the cleanup result screen when some items could not be moved: {done} moved, {left} still in place. Wraps. Max 50 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{done, plural, one{Moved {done} item, } other{Moved {done} items, }}{left, plural, one{{left} left} other{{left} left}}'**
+  String cleanupPartialTitle(int done, int left);
+
+  /// Line under the title when {count} items could not be moved to the trash; they were not touched. Wraps. Max 100 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} item could not be moved and is still where it was.} other{{count} items could not be moved and are still where they were.}}'**
+  String cleanupPartialBody(int count);
+
+  /// Label under a size on the cleanup result screen: space freed at once. Moving to the trash frees nothing, so it reads 0 MB there. Max 30 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Freed now'**
+  String get cleanupFreedNow;
+
+  /// Label under a size on the cleanup result screen: space the moved items still take in the trash. Max 30 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Held in the trash'**
+  String get cleanupHeldInTrash;
+
+  /// Text button on the cleanup result screen: opens the Trash tab. Max 30 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty the trash'**
+  String get cleanupEmptyTrashButton;
+
+  /// Button on the cleanup result screen: puts back the items just moved to the trash. Max 20 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get cleanupUndoButton;
+
+  /// Button on the cleanup result screen: tries again to move the {count} items that could not be moved. Max 30 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Retry {count} item} other{Retry {count} items}}'**
+  String cleanupRetryButton(int count);
+
+  /// Main button at the bottom of the cleanup result screen: back to Home. Max 20 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get cleanupDoneButton;
+
+  /// Shown with a progress bar while items are being moved to the trash. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Moving to the trash'**
+  String get cleanupTrashing;
+
+  /// Short message at the bottom of the scan result or group screen when moving to the trash failed before anything moved. Max 80 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was moved to the trash. Try again.'**
+  String get cleanupTrashFailed;
 }
 
 class _AppLocalizationsDelegate

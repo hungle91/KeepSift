@@ -138,5 +138,17 @@
   "groupEmptyButton": "결과로 돌아가기",
   "groupErrorTitle": "이 그룹을 읽을 수 없습니다",
   "groupErrorBody": "삭제된 항목은 없습니다.",
-  "compareKeepLower": "아래 사진을 대신 유지"
+  "compareKeepLower": "아래 사진을 대신 유지",
+  "cleanupTrashedTitle": "{count, plural, other{항목 {count}개를 휴지통으로 이동함}}",
+  "cleanupTrashedBody": "휴지통을 비우거나 최대 30일이 지나기 전까지는 공간이 늘지 않습니다.",
+  "cleanupPartialTitle": "{done, plural, other{{done}개 이동, }}{left, plural, other{{left}개 남음}}",
+  "cleanupPartialBody": "{count, plural, other{항목 {count}개를 이동하지 못해 원래 위치에 있습니다.}}",
+  "cleanupFreedNow": "바로 확보됨",
+  "cleanupHeldInTrash": "휴지통에 보관 중",
+  "cleanupEmptyTrashButton": "휴지통 비우기",
+  "cleanupUndoButton": "실행취소",
+  "cleanupRetryButton": "{count, plural, other{{count}개 다시 시도}}",
+  "cleanupDoneButton": "완료",
+  "cleanupTrashing": "휴지통으로 이동하는 중",
+  "cleanupTrashFailed": "휴지통으로 이동한 항목이 없습니다. 다시 시도하세요."
 }

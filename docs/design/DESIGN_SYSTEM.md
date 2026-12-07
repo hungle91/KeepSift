@@ -125,7 +125,7 @@ Mỗi màn một `FilledButton`.
 | C07 | `ReasonLine` | Biểu tượng và câu lý do từ `reasonCode` | Chuỗi dựng từ ARB, không nối chuỗi | S04, S05, S09, S11 |
 | C08 | `StateView` | Biểu tượng, tiêu đề, một câu, tối đa một nút | Dùng cho rỗng, lỗi, offline, thiếu quyền | Mọi màn |
 | C09 | `ScanProgress` | Tên giai đoạn, thanh tiến trình, số đã xử lý, nút Huỷ | Tiến trình thật; không biết tổng thì dùng thanh bất định | S03, S13 |
-| C10 | `ResultSummary` | "Đã giải phóng ngay" và "Chờ trong thùng rác" | Hai số tách riêng; không cộng gộp | S09 |
+| C10 | `ResultSummary` | "Đã giải phóng ngay" và "Đang giữ trong thùng rác" | Hai số tách riêng; không cộng gộp. Chữ trên 150% thì xếp dọc | S09 |
 | C11 | `AdSlot` | Banner quảng cáo có nhãn | Giữ sẵn chiều cao; nằm trong danh sách, xa nút xoá; ẩn với Pro và khi không tải được | S04 |
 
 ## 7. Trạng thái

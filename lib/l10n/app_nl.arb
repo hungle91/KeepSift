@@ -138,5 +138,17 @@
   "groupEmptyButton": "Terug naar resultaten",
   "groupErrorTitle": "Deze groep is niet te lezen",
   "groupErrorBody": "Er is niets verwijderd.",
-  "compareKeepLower": "Onderste foto bewaren in plaats daarvan"
+  "compareKeepLower": "Onderste foto bewaren in plaats daarvan",
+  "cleanupTrashedTitle": "{count, plural, one{{count} item naar de prullenbak verplaatst} other{{count} items naar de prullenbak verplaatst}}",
+  "cleanupTrashedBody": "Er komt pas ruimte vrij als je de prullenbak leegt, of uiterlijk na 30 dagen.",
+  "cleanupPartialTitle": "{done, plural, one{{done} item verplaatst, } other{{done} items verplaatst, }}{left, plural, one{nog {left} over} other{nog {left} over}}",
+  "cleanupPartialBody": "{count, plural, one{{count} item kon niet worden verplaatst en staat nog op dezelfde plek.} other{{count} items konden niet worden verplaatst en staan nog op dezelfde plek.}}",
+  "cleanupFreedNow": "Nu vrijgemaakt",
+  "cleanupHeldInTrash": "Bezet in prullenbak",
+  "cleanupEmptyTrashButton": "Prullenbak legen",
+  "cleanupUndoButton": "Ongedaan maken",
+  "cleanupRetryButton": "{count, plural, one{{count} item opnieuw proberen} other{{count} items opnieuw proberen}}",
+  "cleanupDoneButton": "Klaar",
+  "cleanupTrashing": "Naar prullenbak verplaatsen",
+  "cleanupTrashFailed": "Er is niets naar de prullenbak verplaatst. Probeer het opnieuw."
 }

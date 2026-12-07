@@ -138,5 +138,17 @@
   "groupEmptyButton": "[Ɓåçķ ţö ŕéšûļţš~~~~]",
   "groupErrorTitle": "[Çåñ’ţ ŕéåð ţĥîš ĝŕöûþ~~~~~~]",
   "groupErrorBody": "[Ñöţĥîñĝ ŵåš ðéļéţéð.~~~~~]",
-  "compareKeepLower": "[Ķééþ ţĥé ļöŵéŕ þĥöţö îñšţéåð~~~~~~~~]"
+  "compareKeepLower": "[Ķééþ ţĥé ļöŵéŕ þĥöţö îñšţéåð~~~~~~~~]",
+  "cleanupTrashedTitle": "[{count, plural, one{Ṁöṽéð {count} îţéɱ ţö ţĥé ţŕåšĥ} other{Ṁöṽéð {count} îţéɱš ţö ţĥé ţŕåšĥ}}~~~~~~~]",
+  "cleanupTrashedBody": "[Ñö šþåçé îš ƒŕééð ûñţîļ ýöû éɱþţý ţĥé ţŕåšĥ, öŕ åƒţéŕ 30 ðåýš åţ ɱöšţ.~~~~~~~~~~~~~~~~~~~~~~~]",
+  "cleanupPartialTitle": "[{done, plural, one{Ṁöṽéð {done} îţéɱ, } other{Ṁöṽéð {done} îţéɱš, }}{left, plural, one{{left} ļéƒţ} other{{left} ļéƒţ}}~~~~~]",
+  "cleanupPartialBody": "[{count, plural, one{{count} îţéɱ çöûļð ñöţ ƀé ɱöṽéð åñð îš šţîļļ ŵĥéŕé îţ ŵåš.} other{{count} îţéɱš çöûļð ñöţ ƀé ɱöṽéð åñð åŕé šţîļļ ŵĥéŕé ţĥéý ŵéŕé.}}~~~~~~~~~~~~~~~~~~]",
+  "cleanupFreedNow": "[Ƒŕééð ñöŵ~~]",
+  "cleanupHeldInTrash": "[Ĥéļð îñ ţĥé ţŕåšĥ~~~~]",
+  "cleanupEmptyTrashButton": "[Éɱþţý ţĥé ţŕåšĥ~~~~]",
+  "cleanupUndoButton": "[Ûñðö]",
+  "cleanupRetryButton": "[{count, plural, one{Ŕéţŕý {count} îţéɱ} other{Ŕéţŕý {count} îţéɱš}}~~~]",
+  "cleanupDoneButton": "[Ðöñé]",
+  "cleanupTrashing": "[Ṁöṽîñĝ ţö ţĥé ţŕåšĥ~~~~~]",
+  "cleanupTrashFailed": "[Ñöţĥîñĝ ŵåš ɱöṽéð ţö ţĥé ţŕåšĥ. Ţŕý åĝåîñ.~~~~~~~~~~~~~]"
 }

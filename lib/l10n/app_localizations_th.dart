@@ -621,4 +621,74 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get compareKeepLower => 'เก็บรูปด้านล่างแทน';
+
+  @override
+  String cleanupTrashedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ย้าย $count รายการไปถังขยะแล้ว',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupTrashedBody =>
+      'พื้นที่จะยังไม่ว่างเพิ่มจนกว่าจะล้างถังขยะ หรือครบ 30 วันเป็นอย่างช้า';
+
+  @override
+  String cleanupPartialTitle(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: 'ย้ายแล้ว $done รายการ ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: 'เหลือ $left รายการ',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String cleanupPartialBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ย้าย $count รายการไม่ได้ และยังอยู่ที่เดิม',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupFreedNow => 'ได้คืนทันที';
+
+  @override
+  String get cleanupHeldInTrash => 'ค้างอยู่ในถังขยะ';
+
+  @override
+  String get cleanupEmptyTrashButton => 'ล้างถังขยะ';
+
+  @override
+  String get cleanupUndoButton => 'เลิกทำ';
+
+  @override
+  String cleanupRetryButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ลองอีกครั้ง $count รายการ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupDoneButton => 'เสร็จ';
+
+  @override
+  String get cleanupTrashing => 'กำลังย้ายไปถังขยะ';
+
+  @override
+  String get cleanupTrashFailed => 'ยังไม่ได้ย้ายรายการใดไปถังขยะ ลองอีกครั้ง';
 }

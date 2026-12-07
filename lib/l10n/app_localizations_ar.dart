@@ -710,4 +710,100 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get compareKeepLower => 'احتفظ بالصورة السفلية بدلاً منها';
+
+  @override
+  String cleanupTrashedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تم نقل $count عنصر إلى المهملات',
+      many: 'تم نقل $count عنصرًا إلى المهملات',
+      few: 'تم نقل $count عناصر إلى المهملات',
+      two: 'تم نقل عنصرين إلى المهملات',
+      one: 'تم نقل عنصر واحد إلى المهملات',
+      zero: 'تم نقل $count عنصر إلى المهملات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupTrashedBody =>
+      'لن تتوفر مساحة إضافية حتى تُفرغ المهملات أو تمر 30 يومًا على الأكثر.';
+
+  @override
+  String cleanupPartialTitle(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: 'تم نقل $done عنصر، ',
+      many: 'تم نقل $done عنصرًا، ',
+      few: 'تم نقل $done عناصر، ',
+      two: 'تم نقل عنصرين، ',
+      one: 'تم نقل عنصر واحد، ',
+      zero: 'تم نقل $done عنصر، ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: 'وبقي $left عنصر',
+      many: 'وبقي $left عنصرًا',
+      few: 'وبقيت $left عناصر',
+      two: 'وبقي عنصران',
+      one: 'وبقي عنصر واحد',
+      zero: 'وبقي $left',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String cleanupPartialBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تعذّر نقل $count عنصر وما زالت في مكانها.',
+      many: 'تعذّر نقل $count عنصرًا وما زالت في مكانها.',
+      few: 'تعذّر نقل $count عناصر وما زالت في مكانها.',
+      two: 'تعذّر نقل عنصرين وما زالا في مكانهما.',
+      one: 'تعذّر نقل عنصر واحد وما زال في مكانه.',
+      zero: 'تعذّر نقل $count عنصر وما زال في مكانه.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupFreedNow => 'تم تحريرها الآن';
+
+  @override
+  String get cleanupHeldInTrash => 'محفوظة في المهملات';
+
+  @override
+  String get cleanupEmptyTrashButton => 'إفراغ المهملات';
+
+  @override
+  String get cleanupUndoButton => 'تراجع';
+
+  @override
+  String cleanupRetryButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'إعادة محاولة $count عنصر',
+      many: 'إعادة محاولة $count عنصرًا',
+      few: 'إعادة محاولة $count عناصر',
+      two: 'إعادة محاولة عنصرين',
+      one: 'إعادة محاولة عنصر واحد',
+      zero: 'إعادة محاولة $count عنصر',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupDoneButton => 'تم';
+
+  @override
+  String get cleanupTrashing => 'جارٍ النقل إلى المهملات';
+
+  @override
+  String get cleanupTrashFailed =>
+      'لم يتم نقل أي شيء إلى المهملات. أعد المحاولة.';
 }

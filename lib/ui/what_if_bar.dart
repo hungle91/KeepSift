@@ -7,7 +7,7 @@ import 'theme.dart';
 
 /// C04. Fixed at the bottom while something is selected. A bar taller than half the
 /// screen shrinks to the total and one button that opens the same content in a sheet.
-/// The two actions stay off until trash and delete exist.
+/// Both actions are off while [onTrash] runs; delete stays off until it exists.
 class WhatIfBar extends StatefulWidget {
   const WhatIfBar({
     super.key,
@@ -19,7 +19,9 @@ class WhatIfBar extends StatefulWidget {
 
   final int count;
   final int bytes;
-  final VoidCallback? onTrash;
+
+  /// Runs until the system dialog is answered.
+  final Future<void> Function()? onTrash;
   final VoidCallback? onDelete;
 
   @override
@@ -29,6 +31,37 @@ class WhatIfBar extends StatefulWidget {
 class _WhatIfBarState extends State<WhatIfBar> {
   final _fullKey = GlobalKey();
   var _compact = false;
+  final _busy = ValueNotifier(false);
+
+  @override
+  void dispose() {
+    _busy.dispose();
+    super.dispose();
+  }
+
+  Future<void> _trash() async {
+    _busy.value = true;
+    try {
+      await widget.onTrash!();
+    } finally {
+      // Gone once S09 has replaced the screen.
+      if (mounted) _busy.value = false;
+    }
+  }
+
+  Widget _actions({Key? key, String? closeLabel, VoidCallback? onClose}) =>
+      ValueListenableBuilder(
+        key: key,
+        valueListenable: _busy,
+        builder: (_, busy, _) => _Actions(
+          count: widget.count,
+          bytes: widget.bytes,
+          onTrash: busy || widget.onTrash == null ? null : _trash,
+          onDelete: busy ? null : widget.onDelete,
+          closeLabel: closeLabel,
+          onClose: onClose,
+        ),
+      );
 
   // Measures the full bar after layout; it stays laid out, off screen, while the
   // compact one shows, so the bar comes back when the text shrinks.
@@ -44,13 +77,7 @@ class _WhatIfBarState extends State<WhatIfBar> {
     final l10n = AppLocalizations.of(context);
     final height = MediaQuery.sizeOf(context).height;
     SchedulerBinding.instance.addPostFrameCallback((_) => _measure(height));
-    final full = _Actions(
-      key: _fullKey,
-      count: widget.count,
-      bytes: widget.bytes,
-      onTrash: widget.onTrash,
-      onDelete: widget.onDelete,
-    );
+    final full = _actions(key: _fullKey);
     return Semantics(
       container: true,
       liveRegion: true,
@@ -104,11 +131,7 @@ class _WhatIfBarState extends State<WhatIfBar> {
           Space.s16,
           Space.s16,
         ),
-        child: _Actions(
-          count: widget.count,
-          bytes: widget.bytes,
-          onTrash: widget.onTrash,
-          onDelete: widget.onDelete,
+        child: _actions(
           closeLabel: l10n.whatIfClose,
           onClose: () => Navigator.of(context).pop(),
         ),
@@ -137,7 +160,6 @@ class _Total extends StatelessWidget {
 /// The total, the note and the two actions; the main action is last.
 class _Actions extends StatelessWidget {
   const _Actions({
-    super.key,
     required this.count,
     required this.bytes,
     required this.onTrash,

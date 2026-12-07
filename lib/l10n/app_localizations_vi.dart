@@ -623,4 +623,75 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get compareKeepLower => 'Giữ ảnh dưới thay thế';
+
+  @override
+  String cleanupTrashedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Đã chuyển $count mục vào thùng rác',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupTrashedBody =>
+      'Máy chưa trống thêm cho đến khi dọn thùng rác hoặc sau tối đa 30 ngày.';
+
+  @override
+  String cleanupPartialTitle(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: 'Đã chuyển $done mục, ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: 'còn $left mục',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String cleanupPartialBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mục không chuyển được và vẫn ở chỗ cũ.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupFreedNow => 'Đã giải phóng ngay';
+
+  @override
+  String get cleanupHeldInTrash => 'Đang giữ trong thùng rác';
+
+  @override
+  String get cleanupEmptyTrashButton => 'Dọn thùng rác';
+
+  @override
+  String get cleanupUndoButton => 'Hoàn tác';
+
+  @override
+  String cleanupRetryButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Thử lại $count mục',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupDoneButton => 'Xong';
+
+  @override
+  String get cleanupTrashing => 'Đang chuyển vào thùng rác';
+
+  @override
+  String get cleanupTrashFailed =>
+      'Chưa chuyển mục nào vào thùng rác. Hãy thử lại.';
 }

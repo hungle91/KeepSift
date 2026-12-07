@@ -138,5 +138,17 @@
   "groupEmptyButton": "К результатам",
   "groupErrorTitle": "Не удалось прочитать группу",
   "groupErrorBody": "Ничего не удалено.",
-  "compareKeepLower": "Оставить нижнее фото вместо этого"
+  "compareKeepLower": "Оставить нижнее фото вместо этого",
+  "cleanupTrashedTitle": "{count, plural, one{{count} элемент перемещён в корзину} few{{count} элемента перемещены в корзину} many{{count} элементов перемещены в корзину} other{{count} элемента перемещены в корзину}}",
+  "cleanupTrashedBody": "Место не освободится, пока вы не очистите корзину или не пройдёт до 30 дней.",
+  "cleanupPartialTitle": "{done, plural, one{Перемещён {done} элемент, } few{Перемещено {done} элемента, } many{Перемещено {done} элементов, } other{Перемещено {done} элемента, }}{left, plural, one{остался {left}} few{осталось {left}} many{осталось {left}} other{осталось {left}}}",
+  "cleanupPartialBody": "{count, plural, one{{count} элемент не удалось переместить, он остался на месте.} few{{count} элемента не удалось переместить, они остались на месте.} many{{count} элементов не удалось переместить, они остались на месте.} other{{count} элемента не удалось переместить, они остались на месте.}}",
+  "cleanupFreedNow": "Освобождено сразу",
+  "cleanupHeldInTrash": "Занято в корзине",
+  "cleanupEmptyTrashButton": "Очистить корзину",
+  "cleanupUndoButton": "Отменить",
+  "cleanupRetryButton": "{count, plural, one{Повторить для {count} элемента} few{Повторить для {count} элементов} many{Повторить для {count} элементов} other{Повторить для {count} элемента}}",
+  "cleanupDoneButton": "Готово",
+  "cleanupTrashing": "Перемещение в корзину",
+  "cleanupTrashFailed": "Ничего не перемещено в корзину. Повторите попытку."
 }

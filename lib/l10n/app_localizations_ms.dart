@@ -627,4 +627,75 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get compareKeepLower => 'Simpan foto bawah sebagai ganti';
+
+  @override
+  String cleanupTrashedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count item dialihkan ke sampah',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupTrashedBody =>
+      'Ruang belum bertambah sehingga anda mengosongkan sampah, atau selewat-lewatnya 30 hari.';
+
+  @override
+  String cleanupPartialTitle(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done item dialihkan, ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: 'tinggal $left',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String cleanupPartialBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count item tidak dapat dialihkan dan masih di tempat asal.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupFreedNow => 'Dibebaskan serta-merta';
+
+  @override
+  String get cleanupHeldInTrash => 'Ditahan dalam sampah';
+
+  @override
+  String get cleanupEmptyTrashButton => 'Kosongkan sampah';
+
+  @override
+  String get cleanupUndoButton => 'Buat asal';
+
+  @override
+  String cleanupRetryButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Cuba lagi $count item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupDoneButton => 'Selesai';
+
+  @override
+  String get cleanupTrashing => 'Mengalihkan ke sampah';
+
+  @override
+  String get cleanupTrashFailed =>
+      'Tiada apa yang dialihkan ke sampah. Cuba lagi.';
 }

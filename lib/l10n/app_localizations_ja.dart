@@ -607,4 +607,73 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get compareKeepLower => '下の写真を残す';
+
+  @override
+  String cleanupTrashedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 件をゴミ箱に移動しました',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupTrashedBody => 'ゴミ箱を空にするか、最長 30 日たつまで、空き容量は増えません。';
+
+  @override
+  String cleanupPartialTitle(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done 件を移動、',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '残り $left 件',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String cleanupPartialBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 件は移動できず、元の場所に残っています。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupFreedNow => 'すぐに解放';
+
+  @override
+  String get cleanupHeldInTrash => 'ゴミ箱で保持中';
+
+  @override
+  String get cleanupEmptyTrashButton => 'ゴミ箱を空にする';
+
+  @override
+  String get cleanupUndoButton => '元に戻す';
+
+  @override
+  String cleanupRetryButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 件を再試行',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupDoneButton => '完了';
+
+  @override
+  String get cleanupTrashing => 'ゴミ箱に移動しています';
+
+  @override
+  String get cleanupTrashFailed => 'ゴミ箱に移動したものはありません。もう一度お試しください。';
 }

@@ -1,0 +1,259 @@
+import 'dart:async';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:keepsift/data/core_api.g.dart';
+import 'package:keepsift/ui/cleanup_screen.dart';
+import 'package:keepsift/ui/dup_group_card.dart';
+import 'package:keepsift/ui/result_summary.dart';
+import 'package:keepsift/ui/results_screen.dart';
+import 'package:keepsift/ui/scan_screen.dart';
+import 'package:keepsift/ui/suggestion_card.dart';
+import 'package:keepsift/ui/what_if_bar.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'results_screen_test.dart' show mediaFor, openResults;
+import 'support/fake_cleanup.dart';
+
+final trashButton = find.widgetWithText(
+  FilledButton,
+  'Move to trash · undo within 30 days',
+);
+
+/// The selection on S04 at open: the exact groups but their kept photos.
+const preselected = [2, 3, 4, 5, 10];
+
+Future<void> trash(WidgetTester tester) async {
+  await tester.tap(trashButton);
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 500));
+  await tester.pump(const Duration(milliseconds: 500));
+}
+
+void main() {
+  testWidgets('a dismissed dialog stays on S04 with the selection', (
+    tester,
+  ) async {
+    final cleanup = FakeCleanupRepository()..answers.add(null);
+    await openResults(tester, cleanup: cleanup);
+
+    await trash(tester);
+
+    expect(cleanup.calls.single.toSet(), preselected.toSet());
+    expect(find.byType(ResultsScreen), findsOneWidget);
+    expect(find.byType(CleanupScreen), findsNothing);
+    expect(find.textContaining('5 photos selected'), findsOneWidget);
+  });
+
+  testWidgets('an error before any dialog says nothing moved', (tester) async {
+    final cleanup = FakeCleanupRepository()
+      ..answers.add(Exception('SecurityException'));
+    await openResults(tester, cleanup: cleanup);
+
+    await trash(tester);
+
+    expect(
+      find.text('Nothing was moved to the trash. Try again.'),
+      findsOneWidget,
+    );
+    expect(find.byType(ResultsScreen), findsOneWidget);
+  });
+
+  testWidgets('the actions are off while the dialog is open', (tester) async {
+    final dialog = Completer<CleanupOutcome?>();
+    final cleanup = FakeCleanupRepository()..answers.add(dialog.future);
+    await openResults(tester, cleanup: cleanup);
+
+    await tester.tap(trashButton);
+    await tester.pump();
+
+    expect(tester.widget<FilledButton>(trashButton).onPressed, isNull);
+
+    dialog.complete(null);
+    await tester.pump();
+    expect(tester.widget<FilledButton>(trashButton).onPressed, isNotNull);
+  });
+
+  group('agreed', () {
+    Future<void> agree(WidgetTester tester) async {
+      await openResults(tester, cleanup: FakeCleanupRepository());
+      await trash(tester);
+    }
+
+    testWidgets('S09 says the items wait in the trash', (tester) async {
+      await agree(tester);
+
+      expect(find.byType(CleanupScreen), findsOneWidget);
+      expect(find.text('Moved 5 items to the trash'), findsOneWidget);
+      expect(
+        find.text(
+          'No space is freed until you empty the trash, or after 30 days at most.',
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('Freed now'), findsOneWidget);
+      expect(find.text('Held in the trash'), findsOneWidget);
+      expect(find.textContaining('500'), findsOneWidget);
+      final undo = find.widgetWithText(OutlinedButton, 'Undo');
+      expect(tester.widget<OutlinedButton>(undo).onPressed, isNull);
+      expect(
+        find.widgetWithText(TextButton, 'Empty the trash'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('back goes to Home, not to the results', (tester) async {
+      await agree(tester);
+
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+
+      expect(find.byType(CleanupScreen), findsNothing);
+      expect(find.byType(ResultsScreen), findsNothing);
+      expect(find.byType(NavigationBar), findsOneWidget);
+    });
+
+    testWidgets('Done goes to Home and the results lose the moved photos', (
+      tester,
+    ) async {
+      await agree(tester);
+
+      await tester.tap(find.text('Done'));
+      await tester.pumpAndSettle();
+      expect(find.byType(ResultsScreen), findsNothing);
+
+      await tester.tap(find.byType(SuggestionCard));
+      await tester.pumpAndSettle();
+
+      // Both exact groups are down to their kept photo; only the burst is left.
+      expect(find.byType(DupGroupCard), findsOneWidget);
+      expect(find.textContaining('photos selected'), findsNothing);
+    });
+
+    testWidgets('Empty the trash opens the Trash tab', (tester) async {
+      await agree(tester);
+
+      await tester.tap(find.text('Empty the trash'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(CleanupScreen), findsNothing);
+      expect(
+        tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+        1,
+      );
+    });
+  });
+
+  testWidgets('partial failure offers a retry that adds up', (tester) async {
+    final cleanup = FakeCleanupRepository()
+      ..answers.add(
+        CleanupOutcome(doneIds: [2, 3], failedIds: [4, 5, 10], doneBytes: 200),
+      );
+    await openResults(tester, cleanup: cleanup);
+    await trash(tester);
+
+    expect(find.text('Moved 2 items, 3 left'), findsOneWidget);
+    expect(
+      find.text('3 items could not be moved and are still where they were.'),
+      findsOneWidget,
+    );
+    expect(find.byIcon(Icons.warning), findsOneWidget);
+    final undo = find.widgetWithText(TextButton, 'Undo');
+    expect(tester.widget<TextButton>(undo).onPressed, isNull);
+
+    await tester.tap(find.text('Retry 3 items'));
+    await tester.pump();
+
+    expect(cleanup.calls.last, [4, 5, 10]);
+    expect(find.text('Moved 5 items to the trash'), findsOneWidget);
+    expect(find.textContaining('500'), findsOneWidget);
+  });
+
+  testWidgets('loading while later batches run', (tester) async {
+    // One exact group of 2002: 2001 selected, so two dialogs.
+    final ids = List.generate(2002, (i) => i + 1);
+    final second = Completer<CleanupOutcome?>();
+    final cleanup = FakeCleanupRepository()
+      ..answers.addAll([moved(ids.sublist(1, 2001)), second.future]);
+    await openResults(
+      tester,
+      stored: ScanResult(
+        groups: [
+          DupGroup(
+            groupId: 1,
+            type: GroupType.exact,
+            memberIds: ids,
+            keepId: 1,
+            reasonCode: 'earliest',
+            reasonParams: {'count': '2002'},
+            bytesReclaimable: 2001000000,
+          ),
+        ],
+        bytesReclaimable: 2001000000,
+        scannedCount: 2002,
+        skippedCount: 0,
+      ),
+      media: mediaFor(2002),
+      cleanup: cleanup,
+    );
+
+    await trash(tester);
+
+    expect(find.text('Moving to the trash'), findsOneWidget);
+    expect(find.byType(ScanBar), findsOneWidget);
+    expect(find.text('Done'), findsNothing);
+
+    await tester.binding.handlePopRoute();
+    await tester.pump();
+    expect(find.text('Moving to the trash'), findsOneWidget);
+
+    second.complete(moved([2002]));
+    await tester.pump();
+
+    expect(find.text('Moved 2001 items to the trash'), findsOneWidget);
+  });
+
+  testWidgets('Arabic at 200% text: right to left, sizes stacked', (
+    tester,
+  ) async {
+    await openResults(
+      tester,
+      cleanup: FakeCleanupRepository(),
+      locale: const Locale('ar'),
+      textScale: 2,
+      size: const Size(360, 640),
+    );
+    await tester.pumpAndSettle();
+    // The compact bar: its one button opens the sheet with both actions.
+    await tester.tap(
+      find.descendant(
+        of: find.byType(WhatIfBar),
+        matching: find.byType(FilledButton),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final trashAr = find.descendant(
+      of: find.byType(FilledButton),
+      matching: find.textContaining('المهملات'),
+    );
+    await tester.ensureVisible(trashAr);
+    await tester.pumpAndSettle();
+    await tester.tap(trashAr);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump(const Duration(milliseconds: 500));
+
+    expect(tester.takeException(), isNull);
+    expect(find.byType(CleanupScreen), findsOneWidget);
+    expect(
+      Directionality.of(tester.element(find.byType(ResultSummary))),
+      TextDirection.rtl,
+    );
+    expect(
+      find.descendant(
+        of: find.byType(ResultSummary),
+        matching: find.byType(Row),
+      ),
+      findsNothing,
+    );
+  });
+}

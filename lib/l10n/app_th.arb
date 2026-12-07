@@ -138,5 +138,17 @@
   "groupEmptyButton": "กลับไปที่ผลลัพธ์",
   "groupErrorTitle": "อ่านกลุ่มนี้ไม่ได้",
   "groupErrorBody": "ยังไม่มีอะไรถูกลบ",
-  "compareKeepLower": "เก็บรูปด้านล่างแทน"
+  "compareKeepLower": "เก็บรูปด้านล่างแทน",
+  "cleanupTrashedTitle": "{count, plural, other{ย้าย {count} รายการไปถังขยะแล้ว}}",
+  "cleanupTrashedBody": "พื้นที่จะยังไม่ว่างเพิ่มจนกว่าจะล้างถังขยะ หรือครบ 30 วันเป็นอย่างช้า",
+  "cleanupPartialTitle": "{done, plural, other{ย้ายแล้ว {done} รายการ }}{left, plural, other{เหลือ {left} รายการ}}",
+  "cleanupPartialBody": "{count, plural, other{ย้าย {count} รายการไม่ได้ และยังอยู่ที่เดิม}}",
+  "cleanupFreedNow": "ได้คืนทันที",
+  "cleanupHeldInTrash": "ค้างอยู่ในถังขยะ",
+  "cleanupEmptyTrashButton": "ล้างถังขยะ",
+  "cleanupUndoButton": "เลิกทำ",
+  "cleanupRetryButton": "{count, plural, other{ลองอีกครั้ง {count} รายการ}}",
+  "cleanupDoneButton": "เสร็จ",
+  "cleanupTrashing": "กำลังย้ายไปถังขยะ",
+  "cleanupTrashFailed": "ยังไม่ได้ย้ายรายการใดไปถังขยะ ลองอีกครั้ง"
 }

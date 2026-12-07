@@ -342,6 +342,63 @@ class MediaItem {
   }
 }
 
+/// What one system dialog did (§5.4). An id the system no longer had, or had
+/// already moved, is in neither list.
+class CleanupOutcome {
+  CleanupOutcome({
+    required this.doneIds,
+    required this.failedIds,
+    required this.doneBytes,
+  });
+
+  List<int> doneIds;
+
+  /// Still where they were after the user agreed.
+  List<int> failedIds;
+
+  int doneBytes;
+
+  List<Object?> _toList() {
+    return <Object?>[doneIds, failedIds, doneBytes];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static CleanupOutcome decode(Object result) {
+    result as List<Object?>;
+    return CleanupOutcome(
+      doneIds: (result[0]! as List<Object?>).cast<int>(),
+      failedIds: (result[1]! as List<Object?>).cast<int>(),
+      doneBytes: result[2]! as int,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! CleanupOutcome || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(doneIds, other.doneIds) &&
+        _deepEquals(failedIds, other.failedIds) &&
+        _deepEquals(doneBytes, other.doneBytes);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'CleanupOutcome(doneIds: $doneIds, failedIds: $failedIds, doneBytes: $doneBytes)';
+  }
+}
+
 /// Each scan ends with exactly one [ScanResult], [ScanCancelled] or [ScanFailed].
 sealed class ScanEvent {}
 
@@ -565,17 +622,20 @@ class _PigeonCodec extends StandardMessageCodec {
     } else if (value is MediaItem) {
       buffer.putUint8(137);
       writeValue(buffer, value.encode());
-    } else if (value is ScanProgress) {
+    } else if (value is CleanupOutcome) {
       buffer.putUint8(138);
       writeValue(buffer, value.encode());
-    } else if (value is ScanResult) {
+    } else if (value is ScanProgress) {
       buffer.putUint8(139);
       writeValue(buffer, value.encode());
-    } else if (value is ScanCancelled) {
+    } else if (value is ScanResult) {
       buffer.putUint8(140);
       writeValue(buffer, value.encode());
-    } else if (value is ScanFailed) {
+    } else if (value is ScanCancelled) {
       buffer.putUint8(141);
+      writeValue(buffer, value.encode());
+    } else if (value is ScanFailed) {
+      buffer.putUint8(142);
       writeValue(buffer, value.encode());
     } else {
       super.writeValue(buffer, value);
@@ -610,12 +670,14 @@ class _PigeonCodec extends StandardMessageCodec {
       case 137:
         return MediaItem.decode(readValue(buffer)!);
       case 138:
-        return ScanProgress.decode(readValue(buffer)!);
+        return CleanupOutcome.decode(readValue(buffer)!);
       case 139:
-        return ScanResult.decode(readValue(buffer)!);
+        return ScanProgress.decode(readValue(buffer)!);
       case 140:
-        return ScanCancelled.decode(readValue(buffer)!);
+        return ScanResult.decode(readValue(buffer)!);
       case 141:
+        return ScanCancelled.decode(readValue(buffer)!);
+      case 142:
         return ScanFailed.decode(readValue(buffer)!);
       default:
         return super.readValueOfType(type, buffer);
@@ -782,8 +844,10 @@ class CoreHostApi {
     return pigeonVar_replyValue as Uint8List?;
   }
 
-  /// False when the user dismisses the system confirmation dialog.
-  Future<bool> trash(List<int> mediaIds) async {
+  /// One system dialog for at most 2000 ids; null when the user dismisses it.
+  /// Opens no dialog when none of [mediaIds] is left to move. Drops the moved
+  /// and the vanished ids from the stored result.
+  Future<CleanupOutcome?> trash(List<int> mediaIds) async {
     final pigeonVar_channelName =
         'dev.flutter.pigeon.keepsift.CoreHostApi.trash$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
@@ -798,12 +862,12 @@ class CoreHostApi {
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
       pigeonVar_replyList,
       pigeonVar_channelName,
-      isNullValid: false,
+      isNullValid: true,
     );
-    return pigeonVar_replyValue! as bool;
+    return pigeonVar_replyValue as CleanupOutcome?;
   }
 
-  Future<bool> restore(List<int> mediaIds) async {
+  Future<CleanupOutcome?> restore(List<int> mediaIds) async {
     final pigeonVar_channelName =
         'dev.flutter.pigeon.keepsift.CoreHostApi.restore$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
@@ -818,12 +882,12 @@ class CoreHostApi {
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
       pigeonVar_replyList,
       pigeonVar_channelName,
-      isNullValid: false,
+      isNullValid: true,
     );
-    return pigeonVar_replyValue! as bool;
+    return pigeonVar_replyValue as CleanupOutcome?;
   }
 
-  Future<bool> deletePermanently(List<int> mediaIds) async {
+  Future<CleanupOutcome?> deletePermanently(List<int> mediaIds) async {
     final pigeonVar_channelName =
         'dev.flutter.pigeon.keepsift.CoreHostApi.deletePermanently$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
@@ -838,9 +902,9 @@ class CoreHostApi {
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
       pigeonVar_replyList,
       pigeonVar_channelName,
-      isNullValid: false,
+      isNullValid: true,
     );
-    return pigeonVar_replyValue! as bool;
+    return pigeonVar_replyValue as CleanupOutcome?;
   }
 }
 

@@ -1,6 +1,7 @@
 package com.xocami.keepsift.core
 
 import android.content.Context
+import com.xocami.keepsift.core.action.ActionExecutor
 import com.xocami.keepsift.core.db.KeepSiftDatabase
 import com.xocami.keepsift.core.index.MediaItems
 import com.xocami.keepsift.core.scan.Scanner
@@ -11,6 +12,7 @@ import kotlinx.coroutines.withContext
 class CoreHostApiImpl(
     context: Context,
     private val scanner: Scanner,
+    private val actions: ActionExecutor,
     private val takeOpenRequest: () -> Boolean,
 ) : CoreHostApi {
     private val stats = StorageStatsProvider(context)
@@ -35,11 +37,11 @@ class CoreHostApiImpl(
     override suspend fun thumbnail(mediaId: Long, size: Long): ByteArray? =
         withContext(Dispatchers.IO) { media.thumbnail(mediaId, size.toInt()) }
 
-    override suspend fun trash(mediaIds: List<Long>): Boolean = unimplemented()
+    override suspend fun trash(mediaIds: List<Long>): CleanupOutcome? = actions.trash(mediaIds)
 
-    override suspend fun restore(mediaIds: List<Long>): Boolean = unimplemented()
+    override suspend fun restore(mediaIds: List<Long>): CleanupOutcome? = unimplemented()
 
-    override suspend fun deletePermanently(mediaIds: List<Long>): Boolean = unimplemented()
+    override suspend fun deletePermanently(mediaIds: List<Long>): CleanupOutcome? = unimplemented()
 
     private fun unimplemented(): Nothing = throw FlutterError("unimplemented", "Not implemented yet", null)
 }

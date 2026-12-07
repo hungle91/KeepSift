@@ -16,17 +16,25 @@ class AppShell extends StatefulWidget {
   const AppShell({
     super.key,
     this.screens = const [HomeScreen(), TrashScreen(), SettingsScreen()],
+    this.initialTab = 0,
   });
+
+  static const trashTab = 1;
+
+  /// A fresh shell on [tab], for a screen above Home that leaves to another tab.
+  static Route<void> page({required int tab}) =>
+      MaterialPageRoute(builder: (_) => AppShell(initialTab: tab));
 
   /// One per tab. Replaced only by tests, which need content that scrolls.
   final List<Widget> screens;
+  final int initialTab;
 
   @override
   State<AppShell> createState() => _AppShellState();
 }
 
 class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
-  var _tab = 0;
+  late var _tab = widget.initialTab;
   // Keeps tab state when the window crosses the rail breakpoint.
   final _tabsKey = GlobalKey();
 

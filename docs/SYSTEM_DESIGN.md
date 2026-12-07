@@ -150,6 +150,18 @@ Hai chế độ quét (`ScanMode`) đều chạy tầng 1; chúng chỉ khác c�
 - Đọc danh sách thùng rác bằng truy vấn với `QUERY_ARG_MATCH_TRASHED` (chỉ thấy mục app có quyền xem; **kiểm tra trên thiết bị thật** `[HYP]`). Emulator Android 17: không có quyền ảnh chỉ thấy mục của app; có quyền thấy cả mục của app khác (mới thử bằng `adb shell`, chưa thử Google Photos hay thư viện hãng); đọc được `DATE_EXPIRES`; `RELATIVE_PATH` đổi thành `.trash-storage/...`.
 - Ghi `cleanup_log(ts, action, count, bytes)` sau khi người dùng xác nhận.
 - Mỗi yêu cầu tối đa **2000 URI**, quá số này ném `IllegalArgumentException` (đo trên emulator Android 17, máy hãng chưa thử). `[DECISION]` Chia lô 2000, mỗi lô một hộp thoại. Người dùng huỷ (`RESULT_CANCELED`): giữ nguyên lựa chọn, không ghi log cho lô bị huỷ và dừng các lô sau. Kết quả từng máy: [TRASH_DEVICE_TEST.md](TRASH_DEVICE_TEST.md).
+- **Chuyển thùng rác đã làm** (#49), chỉ cho ảnh (`MediaStore.Images`):
+  - Dart chia lô: `CleanupViewModel` (`lib/logic/`) gọi `CoreHostApi.trash` cho từng lô 2000 id. Mỗi lần gọi `ActionExecutor` (`core/action/`) mở đúng một hộp thoại qua `startIntentSenderForResult`, và `MainActivity` chuyển `onActivityResult` về nó.
+  - Trước hộp thoại, native truy vấn `MATCH_INCLUDE`. Mục đã mất hoặc đã ở thùng rác bị bỏ ra, không báo; không còn mục nào thì không mở hộp thoại.
+  - Hộp thoại trả lời cho cả lô, nên sau `RESULT_OK` native đọc lại `IS_TRASHED` từng mục. Kết quả là `CleanupOutcome`: `doneIds` (đã vào thùng rác), `failedIds` (vẫn ở chỗ cũ), `doneBytes`. `null` là người dùng huỷ.
+  - Trong một transaction (`forget`, `core/action/CleanupStore.kt`), mục đã chuyển và mục đã mất bị xoá khỏi `media_index`, `hash_cache` và `dup_group`, như lần quét sau sẽ làm. Nhóm còn dưới 2 ảnh, hoặc mất ảnh giữ, bị bỏ; nhóm còn lại tính lại `bytes_reclaimable` và tham số `count` của lý do. Lô có mục đã chuyển ghi một dòng `cleanup_log` `TRASH`, `bytes` lấy từ `media_index`.
+  - Huỷ hoặc lỗi ở hộp thoại đầu: ở lại S04, giữ lựa chọn; lỗi thì có `SnackBar`. Đồng ý lô đầu thì mở S09. Lô sau bị huỷ thì nó và các lô còn lại tính là không chuyển được; lô sau lỗi thì chỉ lô đó.
+  - Rủi ro chấp nhận `[HYP]`:
+    - Process bị tắt khi hộp thoại đang mở: mục có thể đã vào thùng rác mà app không biết. Không có dòng log; lần quét sau bỏ các mục đó.
+    - Chuyển vào thùng rác khi đang quét không bị chặn. Nếu bản quét ghi đè `dup_group`, `lastResult` bỏ các nhóm có ảnh đã mất khỏi `media_index`, nên có thể mất vài nhóm đến lần quét sau.
+    - Ảnh giữ người dùng đổi ở S05 không lưu xuống DB. Nếu ảnh giữ gốc bị chuyển, nhóm vẫn hiện ở S04 trong phiên, nhưng thẻ S02 (đọc lại từ DB) và S04 sau khi mở lại app không còn nhóm đó.
+    - Lỗi native sau khi người dùng đã đồng ý (đọc lại `IS_TRASHED` hay transaction `forget` hỏng) vẫn báo như lỗi trước hộp thoại: S04 báo chưa chuyển mục nào, dù có thể đã chuyển. Mục vẫn khôi phục được từ thùng rác; lần quét sau sửa kết quả.
+    - Lô được đồng ý mà không mục nào chuyển được không ghi `cleanup_log`, vì dòng log không mục nào không có gì để hiện ở S11 `[DECISION]`.
 
 ### 5.5 CompressEngine (Pro, giai đoạn 1.5)
 - Đọc ảnh bằng `ImageDecoder`, thu nhỏ theo preset (An toàn/Cân bằng/Tối đa), nén JPEG, **giữ EXIF** (`ExifInterface`), ghi bản mới vào `Pictures/KeepSift/` bằng `MediaStore.insert` (`IS_PENDING`).

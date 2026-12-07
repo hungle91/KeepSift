@@ -655,4 +655,80 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get compareKeepLower => 'इसकी जगह नीचे वाली फ़ोटो रखें';
+
+  @override
+  String cleanupTrashedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count आइटम ट्रैश में भेजे गए',
+      one: '$count आइटम ट्रैश में भेजा गया',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupTrashedBody =>
+      'जब तक आप ट्रैश खाली नहीं करते या ज़्यादा से ज़्यादा 30 दिन नहीं बीतते, तब तक जगह खाली नहीं होगी।';
+
+  @override
+  String cleanupPartialTitle(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done आइटम भेजे गए, ',
+      one: '$done आइटम भेजा गया, ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left बाकी',
+      one: '$left बाकी',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String cleanupPartialBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count आइटम नहीं भेजे जा सके और अपनी जगह पर ही हैं।',
+      one: '$count आइटम नहीं भेजा जा सका और अपनी जगह पर ही है।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupFreedNow => 'अभी खाली हुई जगह';
+
+  @override
+  String get cleanupHeldInTrash => 'ट्रैश में रखी जगह';
+
+  @override
+  String get cleanupEmptyTrashButton => 'ट्रैश खाली करें';
+
+  @override
+  String get cleanupUndoButton => 'पहले जैसा करें';
+
+  @override
+  String cleanupRetryButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count आइटम फिर से आज़माएँ',
+      one: '$count आइटम फिर से आज़माएँ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupDoneButton => 'हो गया';
+
+  @override
+  String get cleanupTrashing => 'ट्रैश में भेजा जा रहा है';
+
+  @override
+  String get cleanupTrashFailed =>
+      'ट्रैश में कुछ भी नहीं भेजा गया। फिर से कोशिश करें।';
 }

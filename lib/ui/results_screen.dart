@@ -7,6 +7,7 @@ import '../l10n/app_localizations.dart';
 import '../logic/format_size.dart';
 import '../logic/results_view_model.dart';
 import '../logic/scan_view_model.dart';
+import 'cleanup_screen.dart';
 import 'compare_screen.dart';
 import 'dup_group_card.dart';
 import 'group_screen.dart';
@@ -154,7 +155,11 @@ class _Results extends StatelessWidget {
           ),
         ),
         if (model.selectedCount > 0)
-          WhatIfBar(count: model.selectedCount, bytes: model.selectedBytes),
+          WhatIfBar(
+            count: model.selectedCount,
+            bytes: model.selectedBytes,
+            onTrash: () => trashSelection(context),
+          ),
       ],
     );
   }
