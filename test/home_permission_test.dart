@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:keepsift/data/core_api.g.dart';
 import 'package:keepsift/main.dart';
@@ -38,7 +40,30 @@ Future<void> pumpHome(
   await tester.pump();
 }
 
+class _PendingPermissions extends FakePermissions {
+  @override
+  Future<MediaPermission> media() => Completer<MediaPermission>().future;
+}
+
 void main() {
+  testWidgets('access not known yet: no Scan button, categories stay', (
+    tester,
+  ) async {
+    await pumpHome(tester, _PendingPermissions());
+
+    expect(find.widgetWithText(FilledButton, 'Scan'), findsNothing);
+    expect(find.text('Photos'), findsOneWidget);
+  });
+
+  testWidgets('access read failed: Allow shows instead of Scan', (
+    tester,
+  ) async {
+    await pumpHome(tester, FakePermissions()..failReads = true);
+
+    expect(find.text(noAccessTitle), findsOneWidget);
+    expect(find.widgetWithText(FilledButton, 'Scan'), findsNothing);
+  });
+
   for (final state in [
     MediaPermission.denied,
     MediaPermission.permanentlyDenied,

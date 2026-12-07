@@ -31,7 +31,7 @@ Thẻ kết quả đọc từ kết quả quét đã lưu (số nhóm và dung l
 |---|---|
 | Thành công | Như trên |
 | Rỗng (chưa quét) | Thẻ "Chưa quét lần nào" thay các thẻ gợi ý; quét xong mà không có nhóm thì thẻ "Không có ảnh trùng". Thẻ thùng rác ẩn khi thùng rác trống |
-| Loading | Khung xám theo bố cục, chỉ hiện sau 1 giây; giữ nút Quét ẩn đến khi biết quyền |
+| Loading | Khung xám theo bố cục, chỉ hiện sau 1 giây; giữ nút Quét ẩn đến khi biết quyền; đọc quyền lỗi lần đầu thì tính là chưa có quyền `[DECISION]` |
 | Đang quét | Thẻ tiến trình trên cùng; nút đổi thành "Xem tiến trình" |
 | Chưa có quyền | Vẫn hiện tổng và dung lượng trống; `StateView` kèm "Cấp quyền" thay danh mục và nút Quét |
 | Quyền giới hạn | Banner kèm "Cho phép tất cả": mở hộp thoại hệ thống; khi hệ thống chỉ còn đưa bộ chọn ảnh (Android 14+, sau lần thứ hai người dùng không chọn "Cho phép tất cả") thì mở trang cài đặt của app `[DECISION]` |

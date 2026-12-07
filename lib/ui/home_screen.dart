@@ -150,7 +150,7 @@ class _HomeBodyState extends State<_HomeBody> with WidgetsBindingObserver {
               ],
             ),
           ),
-          if (summary != null && !noAccess)
+          if (summary != null && access != null && !noAccess)
             SafeArea(
               top: false,
               child: Padding(

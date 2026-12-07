@@ -14,7 +14,8 @@ class MediaPermissionViewModel extends ChangeNotifier {
   late final AppLifecycleListener _lifecycle;
   var _disposed = false;
 
-  /// Null until read; a failed read keeps the last state.
+  /// Null until read; a failed read keeps the last state, or is denied when
+  /// there is none.
   MediaPermission? state;
 
   Future<void> refresh() => _update(_permissions.media);
@@ -42,6 +43,10 @@ class MediaPermissionViewModel extends ChangeNotifier {
     try {
       next = await read();
     } catch (_) {
+      // No state yet: "denied" lets S02 offer "Allow" instead of waiting forever.
+      if (_disposed || state != null) return;
+      state = MediaPermission.denied;
+      notifyListeners();
       return;
     }
     if (_disposed || next == state) return;
