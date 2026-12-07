@@ -336,7 +336,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get neverScannedBody =>
-      'Lancez une analyse pour trouver les photos en double et les rafales. Les photos ne quittent jamais votre appareil.';
+      'Lancez une analyse pour trouver les doublons et les rafales. Les photos ne quittent jamais votre appareil.';
 
   @override
   String get noDuplicatesTitle => 'Aucun doublon trouvé';
@@ -347,7 +347,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get limitedAccessBanner =>
-      'Vous n\'avez autorisé que certaines photos. Les chiffres et les résultats de l\'analyse sont incomplets.';
+      'Vous n\'avez autorisé que certaines photos. Les chiffres et les résultats sont incomplets.';
 
   @override
   String get limitedAccessAllowAll => 'Tout autoriser';
