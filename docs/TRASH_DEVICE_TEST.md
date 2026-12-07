@@ -64,7 +64,7 @@ Thêm vào các bước trên:
 | Quyền một phần | chưa thử | chưa thử | chưa thử |
 | `DISPLAY_NAME` có tiền tố `.trashed-` (S10 bỏ đi) | chưa thử | chưa thử | chưa thử |
 | `loadThumbnail` cho ảnh trong thùng rác | Được (PNG do shell tạo, #53) | chưa thử | chưa thử |
-| `loadThumbnail` cho video trong thùng rác | Không ra ảnh, S10 hiện biểu tượng (#53). Video thử dài 2 giây quay bằng `screenrecord`; chưa tách được lỗi do thùng rác hay do video | chưa thử | chưa thử |
+| `loadThumbnail` cho video trong thùng rác | Được với video thật (3,3 giây, 965 kB, quay bằng `screenrecord` lúc màn hình đang cuộn), cả qua S10 lẫn `content read .../video/media/<id>/thumbnail`. Video quay màn hình tĩnh có `duration=0` thì không ra ảnh kể cả khi chưa vào thùng rác: MediaStore ném `NullPointerException` trong `ThumbnailUtils.createVideoThumbnail`; S10 hiện biểu tượng (#53) | chưa thử | chưa thử |
 
 "App khác" trên emulator là `adb shell` (đặt `is_trashed=1` cho ảnh do shell tạo). Trên Xiaomi là Google Photos và Thư viện Xiaomi thật: ảnh A (1 806 839 byte) chuyển bằng Google Photos và ảnh B (1 786 395 byte) bằng Thư viện, nhận ra bằng `size` và giờ trong `expires`. Cả hai mang `OWNER_PACKAGE_NAME` = `com.android.camera`: cột này là app tạo tệp, không phải app đã chuyển vào thùng rác, nên không biết được mục nào do app nào chuyển. Chưa thử: quyền một phần, âm thanh, thẻ nhớ.
 
