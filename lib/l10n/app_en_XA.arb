@@ -65,5 +65,9 @@
   "onboardingAnalyticsBody": "[Ûšåĝé çöûñţš åñð éŕŕöŕš, ñö ƒîļé ñåɱéš öŕ þĥöţöš.~~~~~~~~~~~~~~~~]",
   "onboardingPolicyLink": "[Þŕîṽåçý þöļîçý~~~]",
   "onboardingLater": "[Ļåţéŕ]",
-  "onboardingAllow": "[Åļļöŵ åççéšš ţö þĥöţöš åñð ṽîðéöš~~~~~~~~~~]"
+  "onboardingAllow": "[Åļļöŵ åççéšš ţö þĥöţöš åñð ṽîðéöš~~~~~~~~~~]",
+  "suggestionDuplicatesTitle": "[{count, plural, one{{count} ðûþļîçåţé þĥöţö ĝŕöûþ · {size}} other{{count} ðûþļîçåţé þĥöţö ĝŕöûþš · {size}}}~~~~~~~~]",
+  "suggestionDuplicatesBody": "[Ƒŕöɱ ţĥé ļåšţ šçåñ~~~~~]",
+  "neverScannedTitle": "[Ñöţ šçåññéð ýéţ~~~~]",
+  "neverScannedBody": "[Šçåñ ţö ƒîñð ðûþļîçåţé åñð ƀûŕšţ þĥöţöš. Þĥöţöš ñéṽéŕ ļéåṽé ýöûŕ ðéṽîçé.~~~~~~~~~~~~~~~~~~~~~~~~]"
 }

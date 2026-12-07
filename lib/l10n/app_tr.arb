@@ -65,5 +65,9 @@
   "onboardingAnalyticsBody": "Kullanım sayıları ve hatalar, dosya adı veya fotoğraf yok.",
   "onboardingPolicyLink": "Gizlilik politikası",
   "onboardingLater": "Sonra",
-  "onboardingAllow": "Fotoğraf ve videolara erişime izin ver"
+  "onboardingAllow": "Fotoğraf ve videolara erişime izin ver",
+  "suggestionDuplicatesTitle": "{count, plural, one{{count} yinelenen fotoğraf grubu · {size}} other{{count} yinelenen fotoğraf grubu · {size}}}",
+  "suggestionDuplicatesBody": "Son taramanın sonucu",
+  "neverScannedTitle": "Henüz taranmadı",
+  "neverScannedBody": "Yinelenen ve seri çekim fotoğrafları bulmak için tara. Fotoğraflar cihazından asla çıkmaz."
 }

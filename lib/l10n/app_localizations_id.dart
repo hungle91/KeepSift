@@ -285,4 +285,24 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get onboardingAllow => 'Izinkan akses ke foto dan video';
+
+  @override
+  String suggestionDuplicatesTitle(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count grup foto duplikat · $size',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get suggestionDuplicatesBody => 'Hasil pemindaian terakhir';
+
+  @override
+  String get neverScannedTitle => 'Belum pernah dipindai';
+
+  @override
+  String get neverScannedBody =>
+      'Pindai untuk menemukan foto duplikat dan foto beruntun. Foto tidak pernah keluar dari perangkat Anda.';
 }

@@ -315,4 +315,26 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get onboardingAllow => 'Autoriser l\'accès aux photos et vidéos';
+
+  @override
+  String suggestionDuplicatesTitle(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count groupes de photos en double · $size',
+      many: '$count de groupes de photos en double · $size',
+      one: '$count groupe de photos en double · $size',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get suggestionDuplicatesBody => 'Résultat de la dernière analyse';
+
+  @override
+  String get neverScannedTitle => 'Pas encore analysé';
+
+  @override
+  String get neverScannedBody =>
+      'Lancez une analyse pour trouver les photos en double et les rafales. Les photos ne quittent jamais votre appareil.';
 }

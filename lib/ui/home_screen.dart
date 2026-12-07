@@ -15,6 +15,7 @@ import 'scan_screen.dart';
 import 'state_view.dart';
 import 'status_banner.dart';
 import 'storage_ruler.dart';
+import 'suggestion_card.dart';
 import 'theme.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -90,6 +91,7 @@ class _HomeBodyState extends State<_HomeBody> with WidgetsBindingObserver {
                         _Figures(summary),
                         const SizedBox(height: Space.s16),
                         _Categories(summary),
+                        const _ScanSuggestion(),
                       ],
                     ),
                   )
@@ -242,6 +244,62 @@ class _Categories extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// The scan result card, or "never scanned" once the stored result is known to
+/// be absent. Until it is known, and for a scan with no groups, nothing shows.
+class _ScanSuggestion extends StatelessWidget {
+  const _ScanSuggestion();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final scan = context.watch<ScanViewModel>();
+    final result = scan.result;
+    final Widget card;
+    if (result != null) {
+      if (result.groups.isEmpty) return const SizedBox();
+      card = SuggestionCard(
+        title: l10n.suggestionDuplicatesTitle(
+          result.groups.length,
+          formatSize(l10n, result.bytesReclaimable),
+        ),
+        body: l10n.suggestionDuplicatesBody,
+      );
+    } else if (scan.resultLoaded) {
+      card = Card(
+        elevation: 0,
+        margin: EdgeInsets.zero,
+        color: theme.colorScheme.surfaceContainerLow,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(Radii.md),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(Space.s16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: Space.s8,
+            children: [
+              Text(l10n.neverScannedTitle, style: theme.textTheme.titleMedium),
+              Text(
+                l10n.neverScannedBody,
+                style: theme.textTheme.bodyMedium!.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    } else {
+      return const SizedBox();
+    }
+    return Padding(
+      padding: const EdgeInsets.only(top: Space.s16),
+      child: card,
     );
   }
 }

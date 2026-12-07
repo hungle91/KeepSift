@@ -65,5 +65,9 @@
   "onboardingAnalyticsBody": "عدد مرات الاستخدام والأخطاء، دون أسماء ملفات أو صور.",
   "onboardingPolicyLink": "سياسة الخصوصية",
   "onboardingLater": "لاحقًا",
-  "onboardingAllow": "السماح بالوصول إلى الصور والفيديوهات"
+  "onboardingAllow": "السماح بالوصول إلى الصور والفيديوهات",
+  "suggestionDuplicatesTitle": "{count, plural, zero{{count} مجموعة صور مكررة · {size}} one{مجموعة صور مكررة واحدة · {size}} two{مجموعتا صور مكررة · {size}} few{{count} مجموعات صور مكررة · {size}} many{{count} مجموعة صور مكررة · {size}} other{{count} مجموعة صور مكررة · {size}}}",
+  "suggestionDuplicatesBody": "نتيجة آخر عملية فحص",
+  "neverScannedTitle": "لم يتم الفحص بعد",
+  "neverScannedBody": "افحص للعثور على الصور المكررة والصور المتتابعة. لا تغادر الصور جهازك."
 }

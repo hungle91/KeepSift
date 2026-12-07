@@ -280,4 +280,24 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get onboardingAllow => 'อนุญาตให้เข้าถึงรูปภาพและวิดีโอ';
+
+  @override
+  String suggestionDuplicatesTitle(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'รูปซ้ำ $count กลุ่ม · $size',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get suggestionDuplicatesBody => 'ผลการสแกนครั้งล่าสุด';
+
+  @override
+  String get neverScannedTitle => 'ยังไม่เคยสแกน';
+
+  @override
+  String get neverScannedBody =>
+      'สแกนเพื่อค้นหารูปซ้ำและรูปถ่ายต่อเนื่อง รูปจะไม่ออกจากอุปกรณ์ของคุณ';
 }

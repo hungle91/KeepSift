@@ -65,5 +65,9 @@
   "onboardingAnalyticsBody": "利用回数とエラーのみ。ファイル名や写真は含みません。",
   "onboardingPolicyLink": "プライバシーポリシー",
   "onboardingLater": "あとで",
-  "onboardingAllow": "写真と動画へのアクセスを許可"
+  "onboardingAllow": "写真と動画へのアクセスを許可",
+  "suggestionDuplicatesTitle": "{count, plural, other{重複写真 {count} グループ · {size}}}",
+  "suggestionDuplicatesBody": "前回のスキャン結果",
+  "neverScannedTitle": "まだスキャンしていません",
+  "neverScannedBody": "スキャンして、重複写真や連写写真を見つけましょう。写真が端末の外に出ることはありません。"
 }

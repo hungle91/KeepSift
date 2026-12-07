@@ -65,5 +65,9 @@
   "onboardingAnalyticsBody": "僅包含使用次數和錯誤，不含檔案名稱或相片。",
   "onboardingPolicyLink": "隱私權政策",
   "onboardingLater": "稍後",
-  "onboardingAllow": "允許存取相片和影片"
+  "onboardingAllow": "允許存取相片和影片",
+  "suggestionDuplicatesTitle": "{count, plural, other{{count} 組重複照片 · {size}}}",
+  "suggestionDuplicatesBody": "上次掃描的結果",
+  "neverScannedTitle": "尚未掃描",
+  "neverScannedBody": "掃描以找出重複照片和連拍照片。照片不會離開你的裝置。"
 }

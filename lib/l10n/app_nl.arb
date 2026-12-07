@@ -65,5 +65,9 @@
   "onboardingAnalyticsBody": "Aantal keer gebruik en fouten, geen bestandsnamen of foto's.",
   "onboardingPolicyLink": "Privacybeleid",
   "onboardingLater": "Later",
-  "onboardingAllow": "Toegang tot foto's en video's toestaan"
+  "onboardingAllow": "Toegang tot foto's en video's toestaan",
+  "suggestionDuplicatesTitle": "{count, plural, one{{count} groep dubbele foto's · {size}} other{{count} groepen dubbele foto's · {size}}}",
+  "suggestionDuplicatesBody": "Resultaat van de laatste scan",
+  "neverScannedTitle": "Nog niet gescand",
+  "neverScannedBody": "Scan om dubbele foto's en serieopnamen te vinden. Foto's verlaten je apparaat nooit."
 }

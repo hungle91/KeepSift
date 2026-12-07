@@ -274,6 +274,25 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get onboardingAllow => '允许访问照片和视频';
+
+  @override
+  String suggestionDuplicatesTitle(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 组重复照片 · $size',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get suggestionDuplicatesBody => '上次扫描的结果';
+
+  @override
+  String get neverScannedTitle => '尚未扫描';
+
+  @override
+  String get neverScannedBody => '扫描以查找重复照片和连拍照片。照片不会离开你的设备。';
 }
 
 /// The translations for Chinese, as used in Taiwan, using the Han script (`zh_Hant_TW`).
@@ -545,4 +564,23 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get onboardingAllow => '允許存取相片和影片';
+
+  @override
+  String suggestionDuplicatesTitle(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 組重複照片 · $size',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get suggestionDuplicatesBody => '上次掃描的結果';
+
+  @override
+  String get neverScannedTitle => '尚未掃描';
+
+  @override
+  String get neverScannedBody => '掃描以找出重複照片和連拍照片。照片不會離開你的裝置。';
 }

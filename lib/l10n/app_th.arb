@@ -65,5 +65,9 @@
   "onboardingAnalyticsBody": "จำนวนการใช้งานและข้อผิดพลาด ไม่มีชื่อไฟล์หรือรูปภาพ",
   "onboardingPolicyLink": "นโยบายความเป็นส่วนตัว",
   "onboardingLater": "ไว้ทีหลัง",
-  "onboardingAllow": "อนุญาตให้เข้าถึงรูปภาพและวิดีโอ"
+  "onboardingAllow": "อนุญาตให้เข้าถึงรูปภาพและวิดีโอ",
+  "suggestionDuplicatesTitle": "{count, plural, other{รูปซ้ำ {count} กลุ่ม · {size}}}",
+  "suggestionDuplicatesBody": "ผลการสแกนครั้งล่าสุด",
+  "neverScannedTitle": "ยังไม่เคยสแกน",
+  "neverScannedBody": "สแกนเพื่อค้นหารูปซ้ำและรูปถ่ายต่อเนื่อง รูปจะไม่ออกจากอุปกรณ์ของคุณ"
 }

@@ -305,6 +305,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingAllow => 'Allow access to photos and videos';
+
+  @override
+  String suggestionDuplicatesTitle(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count duplicate photo groups · $size',
+      one: '$count duplicate photo group · $size',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get suggestionDuplicatesBody => 'From the last scan';
+
+  @override
+  String get neverScannedTitle => 'Not scanned yet';
+
+  @override
+  String get neverScannedBody =>
+      'Scan to find duplicate and burst photos. Photos never leave your device.';
 }
 
 /// The translations for English (`en_XA`).
@@ -612,4 +633,25 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
   @override
   String get onboardingAllow => '[Åļļöŵ åççéšš ţö þĥöţöš åñð ṽîðéöš~~~~~~~~~~]';
+
+  @override
+  String suggestionDuplicatesTitle(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ðûþļîçåţé þĥöţö ĝŕöûþš · $size',
+      one: '$count ðûþļîçåţé þĥöţö ĝŕöûþ · $size',
+    );
+    return '[$_temp0~~~~~~~~]';
+  }
+
+  @override
+  String get suggestionDuplicatesBody => '[Ƒŕöɱ ţĥé ļåšţ šçåñ~~~~~]';
+
+  @override
+  String get neverScannedTitle => '[Ñöţ šçåññéð ýéţ~~~~]';
+
+  @override
+  String get neverScannedBody =>
+      '[Šçåñ ţö ƒîñð ðûþļîçåţé åñð ƀûŕšţ þĥöţöš. Þĥöţöš ñéṽéŕ ļéåṽé ýöûŕ ðéṽîçé.~~~~~~~~~~~~~~~~~~~~~~~~]';
 }

@@ -65,5 +65,9 @@
   "onboardingAnalyticsBody": "Jumlah penggunaan dan kesalahan, tanpa nama file atau foto.",
   "onboardingPolicyLink": "Kebijakan privasi",
   "onboardingLater": "Nanti",
-  "onboardingAllow": "Izinkan akses ke foto dan video"
+  "onboardingAllow": "Izinkan akses ke foto dan video",
+  "suggestionDuplicatesTitle": "{count, plural, other{{count} grup foto duplikat · {size}}}",
+  "suggestionDuplicatesBody": "Hasil pemindaian terakhir",
+  "neverScannedTitle": "Belum pernah dipindai",
+  "neverScannedBody": "Pindai untuk menemukan foto duplikat dan foto beruntun. Foto tidak pernah keluar dari perangkat Anda."
 }

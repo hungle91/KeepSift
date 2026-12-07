@@ -304,4 +304,25 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get onboardingAllow => 'फ़ोटो और वीडियो की अनुमति दें';
+
+  @override
+  String suggestionDuplicatesTitle(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count डुप्लिकेट फ़ोटो समूह · $size',
+      one: '$count डुप्लिकेट फ़ोटो समूह · $size',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get suggestionDuplicatesBody => 'पिछले स्कैन का परिणाम';
+
+  @override
+  String get neverScannedTitle => 'अभी तक स्कैन नहीं हुआ';
+
+  @override
+  String get neverScannedBody =>
+      'डुप्लिकेट और लगातार ली गई फ़ोटो खोजने के लिए स्कैन करें। फ़ोटो आपके डिवाइस से बाहर नहीं जातीं।';
 }

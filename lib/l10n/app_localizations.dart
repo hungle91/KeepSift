@@ -539,6 +539,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Allow access to photos and videos'**
   String get onboardingAllow;
+
+  /// Title of the tappable card on Home that opens the last scan result. {count} duplicate groups (exact, burst and similar) that can free {size} (already formatted, e.g. 640 MB). Wraps. Max 50 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} duplicate photo group · {size}} other{{count} duplicate photo groups · {size}}}'**
+  String suggestionDuplicatesTitle(int count, String size);
+
+  /// One line under the title of the card that opens the last scan result on Home. Wraps. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'From the last scan'**
+  String get suggestionDuplicatesBody;
+
+  /// Title of the card on Home shown before any scan has finished. Max 34 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Not scanned yet'**
+  String get neverScannedTitle;
+
+  /// Sentence under the title of the never-scanned card on Home: what a scan finds, and that photos stay on the device. Wraps. Max 110 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan to find duplicate and burst photos. Photos never leave your device.'**
+  String get neverScannedBody;
 }
 
 class _AppLocalizationsDelegate

@@ -65,5 +65,9 @@
   "onboardingAnalyticsBody": "Liczba użyć i błędy, bez nazw plików i zdjęć.",
   "onboardingPolicyLink": "Polityka prywatności",
   "onboardingLater": "Później",
-  "onboardingAllow": "Zezwól na dostęp do zdjęć i filmów"
+  "onboardingAllow": "Zezwól na dostęp do zdjęć i filmów",
+  "suggestionDuplicatesTitle": "{count, plural, one{{count} grupa zduplikowanych zdjęć · {size}} few{{count} grupy zduplikowanych zdjęć · {size}} many{{count} grup zduplikowanych zdjęć · {size}} other{{count} grupy zduplikowanych zdjęć · {size}}}",
+  "suggestionDuplicatesBody": "Wynik ostatniego skanowania",
+  "neverScannedTitle": "Jeszcze nie skanowano",
+  "neverScannedBody": "Zeskanuj, aby znaleźć duplikaty i zdjęcia seryjne. Zdjęcia nigdy nie opuszczają urządzenia."
 }

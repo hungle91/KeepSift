@@ -274,4 +274,24 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get onboardingAllow => '사진 및 동영상 접근 허용';
+
+  @override
+  String suggestionDuplicatesTitle(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '중복 사진 $count개 그룹 · $size',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get suggestionDuplicatesBody => '마지막 검사 결과';
+
+  @override
+  String get neverScannedTitle => '아직 검사하지 않음';
+
+  @override
+  String get neverScannedBody =>
+      '검사하여 중복 사진과 연속 촬영 사진을 찾아보세요. 사진은 기기를 벗어나지 않습니다.';
 }

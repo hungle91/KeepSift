@@ -6,6 +6,7 @@ import 'package:keepsift/main.dart';
 import 'package:keepsift/ui/storage_ruler.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'support/fake_scan.dart';
 import 'support/fake_storage.dart';
 import 'support/lifecycle.dart';
 
@@ -14,13 +15,16 @@ Future<void> pumpHome(
   FakeStorage storage, {
   Locale locale = const Locale('en'),
   Size size = const Size(400, 800),
+  FakeScanRepository? scan,
 }) async {
   tester.platformDispatcher.localesTestValue = [locale];
   addTearDown(tester.platformDispatcher.clearLocalesTestValue);
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  await tester.pumpWidget(KeepSiftApp(storage: storage));
+  await tester.pumpWidget(
+    KeepSiftApp(storage: storage, scan: scan ?? FakeScanRepository()),
+  );
   await tester.pump();
 }
 
@@ -155,6 +159,103 @@ void main() {
     );
   });
 
+  group('scan suggestion', () {
+    ScanResult twelveGroups() => ScanResult(
+      groups: [
+        for (var i = 0; i < 12; i++)
+          DupGroup(
+            groupId: i,
+            type: GroupType.exact,
+            memberIds: [i * 2, i * 2 + 1],
+            keepId: i * 2,
+            reasonCode: 'earliest',
+            reasonParams: {},
+            bytesReclaimable: 53000000,
+          ),
+      ],
+      bytesReclaimable: 640000000,
+      scannedCount: 500,
+      skippedCount: 0,
+    );
+    const neverScanned = 'Not scanned yet';
+    const title = '12 duplicate photo groups · 640 MB';
+
+    testWidgets('stored result: tonal card with the real numbers', (
+      tester,
+    ) async {
+      await pumpHome(
+        tester,
+        FakeStorage(),
+        scan: FakeScanRepository(stored: twelveGroups()),
+      );
+      await tester.pump();
+
+      expect(find.text(title), findsOneWidget);
+      expect(find.text('From the last scan'), findsOneWidget);
+      expect(find.text(neverScanned), findsNothing);
+      expect(find.byIcon(Icons.chevron_right), findsNWidgets(4));
+    });
+
+    testWidgets('no stored result: never-scanned card', (tester) async {
+      await pumpHome(tester, FakeStorage(), scan: FakeScanRepository());
+
+      expect(find.text(neverScanned), findsOneWidget);
+      expect(
+        find.text(
+          'Scan to find duplicate and burst photos. Photos never leave your device.',
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('From the last scan'), findsNothing);
+    });
+
+    testWidgets('result not known yet: no card', (tester) async {
+      final pending = Completer<ScanResult?>();
+      await pumpHome(
+        tester,
+        FakeStorage(),
+        scan: FakeScanRepository(stored: pending.future),
+      );
+      await tester.pump();
+
+      expect(find.text(neverScanned), findsNothing);
+      expect(find.text('From the last scan'), findsNothing);
+
+      pending.complete(twelveGroups());
+      await tester.pump();
+      await tester.pump();
+      expect(find.text(title), findsOneWidget);
+    });
+
+    testWidgets('failed read: no card, nothing made up', (tester) async {
+      await pumpHome(
+        tester,
+        FakeStorage(),
+        scan: FakeScanRepository(stored: Exception('db')),
+      );
+
+      expect(find.text(neverScanned), findsNothing);
+      expect(find.text('From the last scan'), findsNothing);
+    });
+
+    testWidgets('scan found no groups: no card', (tester) async {
+      final empty = ScanResult(
+        groups: [],
+        bytesReclaimable: 0,
+        scannedCount: 100,
+        skippedCount: 0,
+      );
+      await pumpHome(
+        tester,
+        FakeStorage(),
+        scan: FakeScanRepository(stored: empty),
+      );
+
+      expect(find.text(neverScanned), findsNothing);
+      expect(find.textContaining('duplicate photo group'), findsNothing);
+    });
+  });
+
   group('StorageRuler', () {
     Future<List<double>> widthsOf(
       WidgetTester tester,
@@ -205,7 +306,12 @@ void main() {
   testWidgets('Arabic is mirrored and the ruler starts at the right', (
     tester,
   ) async {
-    await pumpHome(tester, FakeStorage(), locale: const Locale('ar'));
+    await pumpHome(
+      tester,
+      FakeStorage(),
+      locale: const Locale('ar'),
+      scan: FakeScanRepository(stored: sampleResult()),
+    );
 
     final label = tester.getTopLeft(find.text('الصور')).dx;
     final swatch = tester
@@ -228,6 +334,15 @@ void main() {
       tester.getTopLeft(boxes.first).dx,
       greaterThan(tester.getTopLeft(boxes.last).dx),
     );
+
+    final card = find.ancestor(
+      of: find.byIcon(Icons.chevron_right).last,
+      matching: find.byType(InkWell),
+    );
+    expect(
+      tester.getCenter(find.byIcon(Icons.chevron_right).last).dx,
+      lessThan(tester.getCenter(card).dx),
+    );
   });
 
   for (final locale in const [Locale('en'), Locale('de'), Locale('vi')]) {
@@ -241,6 +356,7 @@ void main() {
         FakeStorage.sequence([sampleSummary(), Exception('read')]),
         locale: locale,
         size: const Size(320, 640),
+        scan: FakeScanRepository(stored: sampleResult()),
       );
       await resume(tester);
 

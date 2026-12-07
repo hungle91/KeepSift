@@ -65,5 +65,9 @@
   "onboardingAnalyticsBody": "Số lần dùng và lỗi, không có tên tệp hay ảnh.",
   "onboardingPolicyLink": "Chính sách quyền riêng tư",
   "onboardingLater": "Để sau",
-  "onboardingAllow": "Cho phép xem ảnh và video"
+  "onboardingAllow": "Cho phép xem ảnh và video",
+  "suggestionDuplicatesTitle": "{count, plural, other{{count} nhóm ảnh trùng · {size}}}",
+  "suggestionDuplicatesBody": "Kết quả lần quét gần nhất",
+  "neverScannedTitle": "Chưa quét lần nào",
+  "neverScannedBody": "Quét để tìm ảnh trùng và ảnh chụp liên tiếp. Ảnh không rời máy."
 }

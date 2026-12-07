@@ -395,5 +395,29 @@
   "onboardingAllow": "Allow access to photos and videos",
   "@onboardingAllow": {
     "description": "Main button that asks for photo and video access. Wraps. Max 40 characters."
+  },
+  "suggestionDuplicatesTitle": "{count, plural, one{{count} duplicate photo group · {size}} other{{count} duplicate photo groups · {size}}}",
+  "@suggestionDuplicatesTitle": {
+    "description": "Title of the tappable card on Home that opens the last scan result. {count} duplicate groups (exact, burst and similar) that can free {size} (already formatted, e.g. 640 MB). Wraps. Max 50 characters.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "suggestionDuplicatesBody": "From the last scan",
+  "@suggestionDuplicatesBody": {
+    "description": "One line under the title of the card that opens the last scan result on Home. Wraps. Max 40 characters."
+  },
+  "neverScannedTitle": "Not scanned yet",
+  "@neverScannedTitle": {
+    "description": "Title of the card on Home shown before any scan has finished. Max 34 characters."
+  },
+  "neverScannedBody": "Scan to find duplicate and burst photos. Photos never leave your device.",
+  "@neverScannedBody": {
+    "description": "Sentence under the title of the never-scanned card on Home: what a scan finds, and that photos stay on the device. Wraps. Max 110 characters."
   }
 }

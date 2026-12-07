@@ -331,4 +331,29 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get onboardingAllow => 'السماح بالوصول إلى الصور والفيديوهات';
+
+  @override
+  String suggestionDuplicatesTitle(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مجموعة صور مكررة · $size',
+      many: '$count مجموعة صور مكررة · $size',
+      few: '$count مجموعات صور مكررة · $size',
+      two: 'مجموعتا صور مكررة · $size',
+      one: 'مجموعة صور مكررة واحدة · $size',
+      zero: '$count مجموعة صور مكررة · $size',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get suggestionDuplicatesBody => 'نتيجة آخر عملية فحص';
+
+  @override
+  String get neverScannedTitle => 'لم يتم الفحص بعد';
+
+  @override
+  String get neverScannedBody =>
+      'افحص للعثور على الصور المكررة والصور المتتابعة. لا تغادر الصور جهازك.';
 }

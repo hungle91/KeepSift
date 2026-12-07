@@ -319,4 +319,27 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get onboardingAllow => 'Разрешить доступ к фото и видео';
+
+  @override
+  String suggestionDuplicatesTitle(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count группы дубликатов · $size',
+      many: '$count групп дубликатов · $size',
+      few: '$count группы дубликатов · $size',
+      one: '$count группа дубликатов · $size',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get suggestionDuplicatesBody => 'Результат последнего сканирования';
+
+  @override
+  String get neverScannedTitle => 'Сканирование ещё не выполнялось';
+
+  @override
+  String get neverScannedBody =>
+      'Отсканируйте, чтобы найти дубликаты и серийные снимки. Фото не покидают устройство.';
 }

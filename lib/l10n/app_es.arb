@@ -65,5 +65,9 @@
   "onboardingAnalyticsBody": "Número de usos y errores, sin nombres de archivo ni fotos.",
   "onboardingPolicyLink": "Política de privacidad",
   "onboardingLater": "Más tarde",
-  "onboardingAllow": "Permitir acceso a fotos y vídeos"
+  "onboardingAllow": "Permitir acceso a fotos y vídeos",
+  "suggestionDuplicatesTitle": "{count, plural, one{{count} grupo de fotos duplicadas · {size}} many{{count} de grupos de fotos duplicadas · {size}} other{{count} grupos de fotos duplicadas · {size}}}",
+  "suggestionDuplicatesBody": "Resultado del último análisis",
+  "neverScannedTitle": "Aún sin analizar",
+  "neverScannedBody": "Analiza para encontrar fotos duplicadas y ráfagas. Las fotos nunca salen de tu dispositivo."
 }

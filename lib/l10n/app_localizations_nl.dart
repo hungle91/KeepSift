@@ -307,4 +307,25 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get onboardingAllow => 'Toegang tot foto\'s en video\'s toestaan';
+
+  @override
+  String suggestionDuplicatesTitle(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count groepen dubbele foto\'s · $size',
+      one: '$count groep dubbele foto\'s · $size',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get suggestionDuplicatesBody => 'Resultaat van de laatste scan';
+
+  @override
+  String get neverScannedTitle => 'Nog niet gescand';
+
+  @override
+  String get neverScannedBody =>
+      'Scan om dubbele foto\'s en serieopnamen te vinden. Foto\'s verlaten je apparaat nooit.';
 }

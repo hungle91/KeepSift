@@ -65,5 +65,9 @@
   "onboardingAnalyticsBody": "Число запусков и ошибки, без имён файлов и фото.",
   "onboardingPolicyLink": "Политика конфиденциальности",
   "onboardingLater": "Позже",
-  "onboardingAllow": "Разрешить доступ к фото и видео"
+  "onboardingAllow": "Разрешить доступ к фото и видео",
+  "suggestionDuplicatesTitle": "{count, plural, one{{count} группа дубликатов · {size}} few{{count} группы дубликатов · {size}} many{{count} групп дубликатов · {size}} other{{count} группы дубликатов · {size}}}",
+  "suggestionDuplicatesBody": "Результат последнего сканирования",
+  "neverScannedTitle": "Сканирование ещё не выполнялось",
+  "neverScannedBody": "Отсканируйте, чтобы найти дубликаты и серийные снимки. Фото не покидают устройство."
 }

@@ -314,4 +314,26 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get onboardingAllow => 'Permitir acceso a fotos y vídeos';
+
+  @override
+  String suggestionDuplicatesTitle(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count grupos de fotos duplicadas · $size',
+      many: '$count de grupos de fotos duplicadas · $size',
+      one: '$count grupo de fotos duplicadas · $size',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get suggestionDuplicatesBody => 'Resultado del último análisis';
+
+  @override
+  String get neverScannedTitle => 'Aún sin analizar';
+
+  @override
+  String get neverScannedBody =>
+      'Analiza para encontrar fotos duplicadas y ráfagas. Las fotos nunca salen de tu dispositivo.';
 }

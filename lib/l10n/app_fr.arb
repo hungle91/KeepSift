@@ -65,5 +65,9 @@
   "onboardingAnalyticsBody": "Usages et erreurs, sans nom de fichier ni photo.",
   "onboardingPolicyLink": "Politique de confidentialité",
   "onboardingLater": "Plus tard",
-  "onboardingAllow": "Autoriser l'accès aux photos et vidéos"
+  "onboardingAllow": "Autoriser l'accès aux photos et vidéos",
+  "suggestionDuplicatesTitle": "{count, plural, one{{count} groupe de photos en double · {size}} many{{count} de groupes de photos en double · {size}} other{{count} groupes de photos en double · {size}}}",
+  "suggestionDuplicatesBody": "Résultat de la dernière analyse",
+  "neverScannedTitle": "Pas encore analysé",
+  "neverScannedBody": "Lancez une analyse pour trouver les photos en double et les rafales. Les photos ne quittent jamais votre appareil."
 }

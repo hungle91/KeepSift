@@ -23,7 +23,7 @@ Tính năng: F03, F10, F11, F12, F13. Mockup: [s02-home.html](prototype/s02-home
 
 Nội dung 2–5 cuộn được; nút và thanh điều hướng đứng yên.
 
-Số liệu đọc khi mở màn, khi bấm "Thử lại" và khi app trở lại foreground; số liệu lần trước chỉ giữ trong bộ nhớ, và vẫn hiện trong lúc đọc lại. Hàng danh mục chưa mở màn nào cho đến khi S07 và S08 xong; nút Quét vô hiệu cho đến khi S03 xong. Từ 600dp thanh điều hướng thành `NavigationRail` ở cạnh đầu, nội dung rộng tối đa 640dp (áp dụng cho cả S10, S17).
+Thẻ kết quả đọc từ kết quả quét đã lưu (số nhóm và dung lượng lấy lại được), phụ đề "Kết quả lần quét gần nhất" vì kết quả chưa có thời điểm quét `[DECISION]`. Chưa biết kết quả (đang đọc hay đọc lỗi) hoặc lần quét không có nhóm nào thì không hiện thẻ; thẻ chưa mở S04 cho đến khi S04 xong. Số liệu đọc khi mở màn, khi bấm "Thử lại" và khi app trở lại foreground; số liệu lần trước chỉ giữ trong bộ nhớ, và vẫn hiện trong lúc đọc lại. Hàng danh mục chưa mở màn nào cho đến khi S07 và S08 xong; nút Quét vô hiệu cho đến khi S03 xong. Từ 600dp thanh điều hướng thành `NavigationRail` ở cạnh đầu, nội dung rộng tối đa 640dp (áp dụng cho cả S10, S17).
 
 **Trạng thái**
 

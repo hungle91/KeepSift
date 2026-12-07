@@ -306,4 +306,25 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get onboardingAllow => 'Fotoğraf ve videolara erişime izin ver';
+
+  @override
+  String suggestionDuplicatesTitle(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count yinelenen fotoğraf grubu · $size',
+      one: '$count yinelenen fotoğraf grubu · $size',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get suggestionDuplicatesBody => 'Son taramanın sonucu';
+
+  @override
+  String get neverScannedTitle => 'Henüz taranmadı';
+
+  @override
+  String get neverScannedBody =>
+      'Yinelenen ve seri çekim fotoğrafları bulmak için tara. Fotoğraflar cihazından asla çıkmaz.';
 }

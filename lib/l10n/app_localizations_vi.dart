@@ -280,4 +280,24 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get onboardingAllow => 'Cho phép xem ảnh và video';
+
+  @override
+  String suggestionDuplicatesTitle(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nhóm ảnh trùng · $size',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get suggestionDuplicatesBody => 'Kết quả lần quét gần nhất';
+
+  @override
+  String get neverScannedTitle => 'Chưa quét lần nào';
+
+  @override
+  String get neverScannedBody =>
+      'Quét để tìm ảnh trùng và ảnh chụp liên tiếp. Ảnh không rời máy.';
 }
