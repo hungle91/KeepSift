@@ -300,4 +300,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get noDuplicatesBody => '마지막 검사에서 중복 사진이나 연속 촬영 사진을 찾지 못했습니다.';
+
+  @override
+  String get limitedAccessBanner => '일부 사진만 허용했습니다. 수치와 검사 결과가 완전하지 않습니다.';
+
+  @override
+  String get limitedAccessAllowAll => '모두 허용';
 }

@@ -71,5 +71,7 @@
   "neverScannedTitle": "Jeszcze nie skanowano",
   "neverScannedBody": "Zeskanuj, aby znaleźć duplikaty i zdjęcia seryjne. Zdjęcia nigdy nie opuszczają urządzenia.",
   "noDuplicatesTitle": "Nie znaleziono duplikatów",
-  "noDuplicatesBody": "Ostatnie skanowanie nie znalazło duplikatów ani zdjęć seryjnych."
+  "noDuplicatesBody": "Ostatnie skanowanie nie znalazło duplikatów ani zdjęć seryjnych.",
+  "limitedAccessBanner": "Zezwolono tylko na część zdjęć. Liczby i wyniki skanowania są niepełne.",
+  "limitedAccessAllowAll": "Zezwól na wszystkie"
 }

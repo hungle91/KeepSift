@@ -71,5 +71,7 @@
   "neverScannedTitle": "아직 검사하지 않음",
   "neverScannedBody": "검사하여 중복 사진과 연속 촬영 사진을 찾아보세요. 사진은 기기를 벗어나지 않습니다.",
   "noDuplicatesTitle": "중복 항목이 없습니다",
-  "noDuplicatesBody": "마지막 검사에서 중복 사진이나 연속 촬영 사진을 찾지 못했습니다."
+  "noDuplicatesBody": "마지막 검사에서 중복 사진이나 연속 촬영 사진을 찾지 못했습니다.",
+  "limitedAccessBanner": "일부 사진만 허용했습니다. 수치와 검사 결과가 완전하지 않습니다.",
+  "limitedAccessAllowAll": "모두 허용"
 }

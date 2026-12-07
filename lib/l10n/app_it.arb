@@ -71,5 +71,7 @@
   "neverScannedTitle": "Nessuna scansione ancora",
   "neverScannedBody": "Scansiona per trovare foto duplicate e scatti in sequenza. Le foto non lasciano mai il dispositivo.",
   "noDuplicatesTitle": "Nessun duplicato trovato",
-  "noDuplicatesBody": "L'ultima scansione non ha trovato foto duplicate né scatti in sequenza."
+  "noDuplicatesBody": "L'ultima scansione non ha trovato foto duplicate né scatti in sequenza.",
+  "limitedAccessBanner": "Hai consentito solo alcune foto. Numeri e risultati della scansione sono incompleti.",
+  "limitedAccessAllowAll": "Consenti tutte"
 }

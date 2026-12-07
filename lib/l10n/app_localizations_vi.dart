@@ -307,4 +307,11 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get noDuplicatesBody =>
       'Lần quét gần nhất không tìm thấy ảnh trùng hay ảnh chụp liên tiếp.';
+
+  @override
+  String get limitedAccessBanner =>
+      'Bạn mới cho phép một số ảnh. Số liệu và kết quả quét chưa đầy đủ.';
+
+  @override
+  String get limitedAccessAllowAll => 'Cho phép tất cả';
 }

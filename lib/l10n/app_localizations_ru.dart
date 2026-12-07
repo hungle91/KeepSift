@@ -349,4 +349,11 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get noDuplicatesBody =>
       'Последнее сканирование не нашло дубликатов и серийных снимков.';
+
+  @override
+  String get limitedAccessBanner =>
+      'Вы разрешили доступ только к части фото. Цифры и результаты сканирования неполные.';
+
+  @override
+  String get limitedAccessAllowAll => 'Разрешить все';
 }

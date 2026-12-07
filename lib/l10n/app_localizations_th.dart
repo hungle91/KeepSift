@@ -307,4 +307,11 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get noDuplicatesBody =>
       'การสแกนครั้งล่าสุดไม่พบรูปซ้ำหรือรูปถ่ายต่อเนื่อง';
+
+  @override
+  String get limitedAccessBanner =>
+      'คุณอนุญาตเพียงบางรูป ตัวเลขและผลการสแกนจึงไม่ครบ';
+
+  @override
+  String get limitedAccessAllowAll => 'อนุญาตทั้งหมด';
 }

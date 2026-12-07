@@ -71,5 +71,7 @@
   "neverScannedTitle": "Henüz taranmadı",
   "neverScannedBody": "Yinelenen ve seri çekim fotoğrafları bulmak için tara. Fotoğraflar cihazından asla çıkmaz.",
   "noDuplicatesTitle": "Yinelenen bulunamadı",
-  "noDuplicatesBody": "Son tarama yinelenen veya seri çekim fotoğraf bulmadı."
+  "noDuplicatesBody": "Son tarama yinelenen veya seri çekim fotoğraf bulmadı.",
+  "limitedAccessBanner": "Yalnızca bazı fotoğraflara izin verdin. Sayılar ve tarama sonuçları eksik.",
+  "limitedAccessAllowAll": "Tümüne izin ver"
 }

@@ -342,4 +342,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get noDuplicatesBody =>
       'L\'ultima scansione non ha trovato foto duplicate né scatti in sequenza.';
+
+  @override
+  String get limitedAccessBanner =>
+      'Hai consentito solo alcune foto. Numeri e risultati della scansione sono incompleti.';
+
+  @override
+  String get limitedAccessAllowAll => 'Consenti tutte';
 }

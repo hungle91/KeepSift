@@ -71,5 +71,7 @@
   "neverScannedTitle": "尚未扫描",
   "neverScannedBody": "扫描以查找重复照片和连拍照片。照片不会离开你的设备。",
   "noDuplicatesTitle": "未发现重复",
-  "noDuplicatesBody": "上次扫描没有发现重复照片或连拍照片。"
+  "noDuplicatesBody": "上次扫描没有发现重复照片或连拍照片。",
+  "limitedAccessBanner": "你只允许了部分照片。数据和扫描结果不完整。",
+  "limitedAccessAllowAll": "全部允许"
 }

@@ -312,4 +312,11 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get noDuplicatesBody =>
       'Pemindaian terakhir tidak menemukan foto duplikat atau beruntun.';
+
+  @override
+  String get limitedAccessBanner =>
+      'Anda hanya mengizinkan sebagian foto. Angka dan hasil pemindaian belum lengkap.';
+
+  @override
+  String get limitedAccessAllowAll => 'Izinkan semua';
 }

@@ -341,4 +341,11 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get noDuplicatesBody =>
       'A última verificação não encontrou fotos duplicadas nem sequências.';
+
+  @override
+  String get limitedAccessBanner =>
+      'Você permitiu apenas algumas fotos. Números e resultados da verificação estão incompletos.';
+
+  @override
+  String get limitedAccessAllowAll => 'Permitir todas';
 }

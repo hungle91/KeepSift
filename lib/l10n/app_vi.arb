@@ -71,5 +71,7 @@
   "neverScannedTitle": "Chưa quét lần nào",
   "neverScannedBody": "Quét để tìm ảnh trùng và ảnh chụp liên tiếp. Ảnh không rời máy.",
   "noDuplicatesTitle": "Không có ảnh trùng",
-  "noDuplicatesBody": "Lần quét gần nhất không tìm thấy ảnh trùng hay ảnh chụp liên tiếp."
+  "noDuplicatesBody": "Lần quét gần nhất không tìm thấy ảnh trùng hay ảnh chụp liên tiếp.",
+  "limitedAccessBanner": "Bạn mới cho phép một số ảnh. Số liệu và kết quả quét chưa đầy đủ.",
+  "limitedAccessAllowAll": "Cho phép tất cả"
 }

@@ -71,5 +71,7 @@
   "neverScannedTitle": "Belum pernah diimbas",
   "neverScannedBody": "Imbas untuk mencari foto pendua dan foto berturutan. Foto tidak pernah meninggalkan peranti anda.",
   "noDuplicatesTitle": "Tiada pendua ditemui",
-  "noDuplicatesBody": "Imbasan terakhir tidak menemui foto pendua atau berturutan."
+  "noDuplicatesBody": "Imbasan terakhir tidak menemui foto pendua atau berturutan.",
+  "limitedAccessBanner": "Anda hanya membenarkan sebahagian foto. Angka dan hasil imbasan tidak lengkap.",
+  "limitedAccessAllowAll": "Benarkan semua"
 }

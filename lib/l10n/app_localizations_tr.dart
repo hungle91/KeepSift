@@ -334,4 +334,11 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get noDuplicatesBody =>
       'Son tarama yinelenen veya seri çekim fotoğraf bulmadı.';
+
+  @override
+  String get limitedAccessBanner =>
+      'Yalnızca bazı fotoğraflara izin verdin. Sayılar ve tarama sonuçları eksik.';
+
+  @override
+  String get limitedAccessAllowAll => 'Tümüne izin ver';
 }

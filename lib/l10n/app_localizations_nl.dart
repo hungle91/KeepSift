@@ -335,4 +335,11 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get noDuplicatesBody =>
       'De laatste scan vond geen dubbele foto\'s of serieopnamen.';
+
+  @override
+  String get limitedAccessBanner =>
+      'Je hebt maar enkele foto\'s toegestaan. Cijfers en scanresultaten zijn onvolledig.';
+
+  @override
+  String get limitedAccessAllowAll => 'Alles toestaan';
 }

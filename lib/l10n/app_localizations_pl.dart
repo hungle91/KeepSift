@@ -350,4 +350,11 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get noDuplicatesBody =>
       'Ostatnie skanowanie nie znalazło duplikatów ani zdjęć seryjnych.';
+
+  @override
+  String get limitedAccessBanner =>
+      'Zezwolono tylko na część zdjęć. Liczby i wyniki skanowania są niepełne.';
+
+  @override
+  String get limitedAccessAllowAll => 'Zezwól na wszystkie';
 }

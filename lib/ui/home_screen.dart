@@ -8,9 +8,11 @@ import '../data/storage_repository.dart';
 import '../l10n/app_localizations.dart';
 import '../logic/format_size.dart';
 import '../logic/home_view_model.dart';
+import '../logic/media_permission_view_model.dart';
 import '../logic/other_bytes.dart';
 import '../logic/scan_view_model.dart';
 import 'category_row.dart';
+import 'limited_access_banner.dart';
 import 'scan_screen.dart';
 import 'state_view.dart';
 import 'status_banner.dart';
@@ -80,6 +82,7 @@ class _HomeBodyState extends State<_HomeBody> with WidgetsBindingObserver {
                     ),
                     sliver: SliverList.list(
                       children: [
+                        const _LimitedAccess(),
                         if (model.failed) ...[
                           StatusBanner(
                             message: l10n.storageErrorBanner,
@@ -244,6 +247,23 @@ class _Categories extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// The banner and the gap under it, both gone once access is complete.
+class _LimitedAccess extends StatelessWidget {
+  const _LimitedAccess();
+
+  @override
+  Widget build(BuildContext context) {
+    final limited =
+        context.watch<MediaPermissionViewModel>().state ==
+        MediaPermission.limited;
+    if (!limited) return const SizedBox();
+    return const Padding(
+      padding: EdgeInsets.only(bottom: Space.s16),
+      child: LimitedAccessBanner(),
     );
   }
 }

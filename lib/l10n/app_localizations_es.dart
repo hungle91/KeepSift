@@ -343,4 +343,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get noDuplicatesBody =>
       'El último análisis no encontró fotos duplicadas ni ráfagas.';
+
+  @override
+  String get limitedAccessBanner =>
+      'Solo permitiste algunas fotos. Las cifras y los resultados del análisis están incompletos.';
+
+  @override
+  String get limitedAccessAllowAll => 'Permitir todas';
 }

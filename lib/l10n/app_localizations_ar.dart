@@ -362,4 +362,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noDuplicatesBody => 'لم يجد آخر فحص صورًا مكررة أو متتابعة.';
+
+  @override
+  String get limitedAccessBanner =>
+      'سمحت بالوصول إلى بعض الصور فقط. الأرقام ونتائج الفحص غير مكتملة.';
+
+  @override
+  String get limitedAccessAllowAll => 'السماح بالكل';
 }

@@ -332,4 +332,11 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get noDuplicatesBody =>
       'पिछले स्कैन में कोई डुप्लिकेट या लगातार ली गई फ़ोटो नहीं मिली।';
+
+  @override
+  String get limitedAccessBanner =>
+      'आपने केवल कुछ फ़ोटो की अनुमति दी है। आँकड़े और स्कैन परिणाम अधूरे हैं।';
+
+  @override
+  String get limitedAccessAllowAll => 'सभी की अनुमति दें';
 }

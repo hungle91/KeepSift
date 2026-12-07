@@ -312,4 +312,11 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get noDuplicatesBody =>
       'Imbasan terakhir tidak menemui foto pendua atau berturutan.';
+
+  @override
+  String get limitedAccessBanner =>
+      'Anda hanya membenarkan sebahagian foto. Angka dan hasil imbasan tidak lengkap.';
+
+  @override
+  String get limitedAccessAllowAll => 'Benarkan semua';
 }

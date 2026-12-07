@@ -71,5 +71,7 @@
   "neverScannedTitle": "Noch nicht gescannt",
   "neverScannedBody": "Scanne, um doppelte Fotos und Serienbilder zu finden. Fotos verlassen dein Gerät nie.",
   "noDuplicatesTitle": "Keine Duplikate gefunden",
-  "noDuplicatesBody": "Der letzte Scan hat keine doppelten Fotos oder Serienbilder gefunden."
+  "noDuplicatesBody": "Der letzte Scan hat keine doppelten Fotos oder Serienbilder gefunden.",
+  "limitedAccessBanner": "Du hast nur einige Fotos freigegeben. Zahlen und Scan-Ergebnisse sind unvollständig.",
+  "limitedAccessAllowAll": "Alle erlauben"
 }

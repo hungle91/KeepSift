@@ -71,5 +71,7 @@
   "neverScannedTitle": "Ainda não verificado",
   "neverScannedBody": "Verifique para encontrar fotos duplicadas e sequências. As fotos nunca saem do seu dispositivo.",
   "noDuplicatesTitle": "Nenhuma duplicata encontrada",
-  "noDuplicatesBody": "A última verificação não encontrou fotos duplicadas nem sequências."
+  "noDuplicatesBody": "A última verificação não encontrou fotos duplicadas nem sequências.",
+  "limitedAccessBanner": "Você permitiu apenas algumas fotos. Números e resultados da verificação estão incompletos.",
+  "limitedAccessAllowAll": "Permitir todas"
 }

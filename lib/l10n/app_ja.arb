@@ -71,5 +71,7 @@
   "neverScannedTitle": "まだスキャンしていません",
   "neverScannedBody": "スキャンして、重複写真や連写写真を見つけましょう。写真が端末の外に出ることはありません。",
   "noDuplicatesTitle": "重複は見つかりませんでした",
-  "noDuplicatesBody": "前回のスキャンでは、重複写真も連写写真も見つかりませんでした。"
+  "noDuplicatesBody": "前回のスキャンでは、重複写真も連写写真も見つかりませんでした。",
+  "limitedAccessBanner": "一部の写真のみ許可されています。数値とスキャン結果は不完全です。",
+  "limitedAccessAllowAll": "すべて許可"
 }

@@ -299,4 +299,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get noDuplicatesBody => '前回のスキャンでは、重複写真も連写写真も見つかりませんでした。';
+
+  @override
+  String get limitedAccessBanner => '一部の写真のみ許可されています。数値とスキャン結果は不完全です。';
+
+  @override
+  String get limitedAccessAllowAll => 'すべて許可';
 }

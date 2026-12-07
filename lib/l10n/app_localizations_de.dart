@@ -335,4 +335,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get noDuplicatesBody =>
       'Der letzte Scan hat keine doppelten Fotos oder Serienbilder gefunden.';
+
+  @override
+  String get limitedAccessBanner =>
+      'Du hast nur einige Fotos freigegeben. Zahlen und Scan-Ergebnisse sind unvollständig.';
+
+  @override
+  String get limitedAccessAllowAll => 'Alle erlauben';
 }

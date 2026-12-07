@@ -333,6 +333,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get noDuplicatesBody =>
       'The last scan found no duplicate or burst photos.';
+
+  @override
+  String get limitedAccessBanner =>
+      'You only allowed some photos. Figures and scan results are incomplete.';
+
+  @override
+  String get limitedAccessAllowAll => 'Allow all';
 }
 
 /// The translations for English (`en_XA`).
@@ -668,4 +675,11 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
   @override
   String get noDuplicatesBody =>
       '[Ţĥé ļåšţ šçåñ ƒöûñð ñö ðûþļîçåţé öŕ ƀûŕšţ þĥöţöš.~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get limitedAccessBanner =>
+      '[Ýöû öñļý åļļöŵéð šöɱé þĥöţöš. Ƒîĝûŕéš åñð šçåñ ŕéšûļţš åŕé îñçöɱþļéţé.~~~~~~~~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get limitedAccessAllowAll => '[Åļļöŵ åļļ~~]';
 }

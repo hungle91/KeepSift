@@ -575,6 +575,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The last scan found no duplicate or burst photos.'**
   String get noDuplicatesBody;
+
+  /// Banner above the content of Home and the scan result when the user allowed only some photos. A button follows it. Wraps. Max 100 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'You only allowed some photos. Figures and scan results are incomplete.'**
+  String get limitedAccessBanner;
+
+  /// Button on the limited-access banner that asks for access to all photos again. Max 20 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow all'**
+  String get limitedAccessAllowAll;
 }
 
 class _AppLocalizationsDelegate

@@ -71,5 +71,7 @@
   "neverScannedTitle": "لم يتم الفحص بعد",
   "neverScannedBody": "افحص للعثور على الصور المكررة والصور المتتابعة. لا تغادر الصور جهازك.",
   "noDuplicatesTitle": "لم يتم العثور على صور مكررة",
-  "noDuplicatesBody": "لم يجد آخر فحص صورًا مكررة أو متتابعة."
+  "noDuplicatesBody": "لم يجد آخر فحص صورًا مكررة أو متتابعة.",
+  "limitedAccessBanner": "سمحت بالوصول إلى بعض الصور فقط. الأرقام ونتائج الفحص غير مكتملة.",
+  "limitedAccessAllowAll": "السماح بالكل"
 }

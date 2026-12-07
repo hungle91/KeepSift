@@ -344,4 +344,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get noDuplicatesBody =>
       'La dernière analyse n\'a trouvé ni photo en double ni rafale.';
+
+  @override
+  String get limitedAccessBanner =>
+      'Vous n\'avez autorisé que certaines photos. Les chiffres et les résultats de l\'analyse sont incomplets.';
+
+  @override
+  String get limitedAccessAllowAll => 'Tout autoriser';
 }

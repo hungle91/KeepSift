@@ -299,6 +299,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get noDuplicatesBody => '上次扫描没有发现重复照片或连拍照片。';
+
+  @override
+  String get limitedAccessBanner => '你只允许了部分照片。数据和扫描结果不完整。';
+
+  @override
+  String get limitedAccessAllowAll => '全部允许';
 }
 
 /// The translations for Chinese, as used in Taiwan, using the Han script (`zh_Hant_TW`).
@@ -595,4 +601,10 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get noDuplicatesBody => '上次掃描沒有發現重複照片或連拍照片。';
+
+  @override
+  String get limitedAccessBanner => '你只允許了部分照片。數據和掃描結果不完整。';
+
+  @override
+  String get limitedAccessAllowAll => '全部允許';
 }

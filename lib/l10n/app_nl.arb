@@ -71,5 +71,7 @@
   "neverScannedTitle": "Nog niet gescand",
   "neverScannedBody": "Scan om dubbele foto's en serieopnamen te vinden. Foto's verlaten je apparaat nooit.",
   "noDuplicatesTitle": "Geen duplicaten gevonden",
-  "noDuplicatesBody": "De laatste scan vond geen dubbele foto's of serieopnamen."
+  "noDuplicatesBody": "De laatste scan vond geen dubbele foto's of serieopnamen.",
+  "limitedAccessBanner": "Je hebt maar enkele foto's toegestaan. Cijfers en scanresultaten zijn onvolledig.",
+  "limitedAccessAllowAll": "Alles toestaan"
 }

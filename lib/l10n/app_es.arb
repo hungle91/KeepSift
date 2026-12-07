@@ -71,5 +71,7 @@
   "neverScannedTitle": "Aún sin analizar",
   "neverScannedBody": "Analiza para encontrar fotos duplicadas y ráfagas. Las fotos nunca salen de tu dispositivo.",
   "noDuplicatesTitle": "No se encontraron duplicados",
-  "noDuplicatesBody": "El último análisis no encontró fotos duplicadas ni ráfagas."
+  "noDuplicatesBody": "El último análisis no encontró fotos duplicadas ni ráfagas.",
+  "limitedAccessBanner": "Solo permitiste algunas fotos. Las cifras y los resultados del análisis están incompletos.",
+  "limitedAccessAllowAll": "Permitir todas"
 }

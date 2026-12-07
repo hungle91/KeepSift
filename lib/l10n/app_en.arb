@@ -427,5 +427,13 @@
   "noDuplicatesBody": "The last scan found no duplicate or burst photos.",
   "@noDuplicatesBody": {
     "description": "Sentence under the title of the no-duplicates card on Home. Wraps. Max 110 characters."
+  },
+  "limitedAccessBanner": "You only allowed some photos. Figures and scan results are incomplete.",
+  "@limitedAccessBanner": {
+    "description": "Banner above the content of Home and the scan result when the user allowed only some photos. A button follows it. Wraps. Max 100 characters."
+  },
+  "limitedAccessAllowAll": "Allow all",
+  "@limitedAccessAllowAll": {
+    "description": "Button on the limited-access banner that asks for access to all photos again. Max 20 characters."
   }
 }
