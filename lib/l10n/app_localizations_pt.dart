@@ -348,4 +348,18 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get limitedAccessAllowAll => 'Permitir todas';
+
+  @override
+  String get homeNoAccessTitle => 'Sem permissão para ver fotos';
+
+  @override
+  String get homeNoAccessBody =>
+      'Permita o acesso para encontrar duplicadas. As fotos nunca saem do celular.';
+
+  @override
+  String get homeNoAccessButton => 'Permitir acesso';
+
+  @override
+  String get audioNotGrantedNote =>
+      'A permissão de áudio não foi concedida, então esta parte é contada em “Apps, sistema e outros”.';
 }

@@ -73,5 +73,9 @@
   "noDuplicatesTitle": "Tidak ada duplikat",
   "noDuplicatesBody": "Pemindaian terakhir tidak menemukan foto duplikat atau beruntun.",
   "limitedAccessBanner": "Anda hanya mengizinkan sebagian foto. Angka dan hasil pemindaian belum lengkap.",
-  "limitedAccessAllowAll": "Izinkan semua"
+  "limitedAccessAllowAll": "Izinkan semua",
+  "homeNoAccessTitle": "Belum ada izin melihat foto",
+  "homeNoAccessBody": "Izinkan akses untuk menemukan duplikat. Foto tidak pernah keluar dari ponsel.",
+  "homeNoAccessButton": "Beri izin",
+  "audioNotGrantedNote": "Izin audio belum diberikan, jadi bagian ini dihitung dalam “Aplikasi, sistem, dan lainnya”."
 }

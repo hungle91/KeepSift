@@ -73,5 +73,9 @@
   "noDuplicatesTitle": "重複は見つかりませんでした",
   "noDuplicatesBody": "前回のスキャンでは、重複写真も連写写真も見つかりませんでした。",
   "limitedAccessBanner": "一部の写真のみ許可されています。数値とスキャン結果は不完全です。",
-  "limitedAccessAllowAll": "すべて許可"
+  "limitedAccessAllowAll": "すべて許可",
+  "homeNoAccessTitle": "写真へのアクセスが許可されていません",
+  "homeNoAccessBody": "重複を見つけるにはアクセスを許可してください。写真が端末の外に出ることはありません。",
+  "homeNoAccessButton": "許可する",
+  "audioNotGrantedNote": "音声の許可がないため、この分は「アプリ、システム、その他」に含まれています。"
 }

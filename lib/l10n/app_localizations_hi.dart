@@ -339,4 +339,18 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get limitedAccessAllowAll => 'सभी की अनुमति दें';
+
+  @override
+  String get homeNoAccessTitle => 'फ़ोटो देखने की अनुमति नहीं है';
+
+  @override
+  String get homeNoAccessBody =>
+      'डुप्लिकेट खोजने के लिए अनुमति दें। फ़ोटो आपके फ़ोन से बाहर नहीं जातीं।';
+
+  @override
+  String get homeNoAccessButton => 'अनुमति दें';
+
+  @override
+  String get audioNotGrantedNote =>
+      'ऑडियो की अनुमति नहीं दी गई है, इसलिए यह हिस्सा “ऐप्स, सिस्टम और अन्य” में गिना जा रहा है।';
 }

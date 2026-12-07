@@ -351,4 +351,18 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get limitedAccessAllowAll => 'Tout autoriser';
+
+  @override
+  String get homeNoAccessTitle => 'Pas d\'accès aux photos';
+
+  @override
+  String get homeNoAccessBody =>
+      'Autorisez l\'accès pour trouver les doublons. Les photos ne quittent jamais votre téléphone.';
+
+  @override
+  String get homeNoAccessButton => 'Autoriser l\'accès';
+
+  @override
+  String get audioNotGrantedNote =>
+      'L\'accès à l\'audio n\'est pas autorisé : cette part est comptée dans « Applis, système et autres ».';
 }

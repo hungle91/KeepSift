@@ -65,6 +65,10 @@ class _HomeBodyState extends State<_HomeBody> with WidgetsBindingObserver {
     final summary = model.summary;
     // With no figures at all the retry button is the screen's one filled button.
     final noFigures = summary == null && model.failed;
+    final access = context.watch<MediaPermissionViewModel>().state;
+    final noAccess =
+        access == MediaPermission.denied ||
+        access == MediaPermission.permanentlyDenied;
     return Scaffold(
       appBar: AppBar(title: Text(l10n.appTitle)),
       body: Column(
@@ -72,7 +76,29 @@ class _HomeBodyState extends State<_HomeBody> with WidgetsBindingObserver {
           Expanded(
             child: CustomScrollView(
               slivers: [
-                if (summary != null)
+                if (summary != null && noAccess) ...[
+                  SliverPadding(
+                    padding: const EdgeInsetsDirectional.fromSTEB(
+                      Space.s16,
+                      Space.s8,
+                      Space.s16,
+                      0,
+                    ),
+                    sliver: SliverToBoxAdapter(
+                      child: _Figures(summary, ruler: false),
+                    ),
+                  ),
+                  SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: StateView(
+                      icon: Icons.image,
+                      title: l10n.homeNoAccessTitle,
+                      body: l10n.homeNoAccessBody,
+                      actionLabel: l10n.homeNoAccessButton,
+                      onAction: context.read<MediaPermissionViewModel>().grant,
+                    ),
+                  ),
+                ] else if (summary != null)
                   SliverPadding(
                     padding: const EdgeInsetsDirectional.fromSTEB(
                       Space.s16,
@@ -94,6 +120,7 @@ class _HomeBodyState extends State<_HomeBody> with WidgetsBindingObserver {
                         _Figures(summary),
                         const SizedBox(height: Space.s16),
                         _Categories(summary),
+                        if (summary.audioBytes == null) const _AudioNote(),
                         const _ScanSuggestion(),
                       ],
                     ),
@@ -114,7 +141,7 @@ class _HomeBodyState extends State<_HomeBody> with WidgetsBindingObserver {
               ],
             ),
           ),
-          if (summary != null)
+          if (summary != null && !noAccess)
             SafeArea(
               top: false,
               child: Padding(
@@ -144,9 +171,10 @@ class _HomeBodyState extends State<_HomeBody> with WidgetsBindingObserver {
 }
 
 class _Figures extends StatelessWidget {
-  const _Figures(this.summary);
+  const _Figures(this.summary, {this.ruler = true});
 
   final StorageSummary summary;
+  final bool ruler;
 
   @override
   Widget build(BuildContext context) {
@@ -177,23 +205,25 @@ class _Figures extends StatelessWidget {
             color: theme.colorScheme.onSurfaceVariant,
           ),
         ),
-        const SizedBox(height: 12),
-        StorageRuler(
-          label: l10n.rulerLabel(
-            size(summary.imageBytes),
-            size(summary.videoBytes),
-            audio == null ? l10n.rulerAudioNotMeasured : size(audio),
-            size(other),
-            size(summary.freeBytes),
+        if (ruler) ...[
+          const SizedBox(height: 12),
+          StorageRuler(
+            label: l10n.rulerLabel(
+              size(summary.imageBytes),
+              size(summary.videoBytes),
+              audio == null ? l10n.rulerAudioNotMeasured : size(audio),
+              size(other),
+              size(summary.freeBytes),
+            ),
+            segments: [
+              RulerSegment(summary.imageBytes, colors.image),
+              RulerSegment(summary.videoBytes, colors.video),
+              RulerSegment(audio ?? 0, colors.audio),
+              RulerSegment(other, colors.other),
+              RulerSegment(summary.freeBytes, colors.free),
+            ],
           ),
-          segments: [
-            RulerSegment(summary.imageBytes, colors.image),
-            RulerSegment(summary.videoBytes, colors.video),
-            RulerSegment(audio ?? 0, colors.audio),
-            RulerSegment(other, colors.other),
-            RulerSegment(summary.freeBytes, colors.free),
-          ],
-        ),
+        ],
       ],
     );
   }
@@ -245,6 +275,24 @@ class _Categories extends StatelessWidget {
               info: true,
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class _AudioNote extends StatelessWidget {
+  const _AudioNote();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(top: Space.s8),
+      child: Text(
+        AppLocalizations.of(context).audioNotGrantedNote,
+        style: theme.textTheme.bodySmall!.copyWith(
+          color: theme.colorScheme.onSurfaceVariant,
         ),
       ),
     );

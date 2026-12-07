@@ -435,5 +435,21 @@
   "limitedAccessAllowAll": "Allow all",
   "@limitedAccessAllowAll": {
     "description": "Button on the limited-access banner that asks for access to all photos again. Max 20 characters."
+  },
+  "homeNoAccessTitle": "No access to photos",
+  "@homeNoAccessTitle": {
+    "description": "Title of the Home empty state shown when photo access is not granted. Wraps, centered. Max 40 characters."
+  },
+  "homeNoAccessBody": "Allow access to find duplicates. Photos never leave your phone.",
+  "@homeNoAccessBody": {
+    "description": "Sentence under the title of the no-access state on Home. Wraps, centered. Max 100 characters."
+  },
+  "homeNoAccessButton": "Allow access",
+  "@homeNoAccessButton": {
+    "description": "Button of the no-access state on Home that asks for photo access. Max 20 characters."
+  },
+  "audioNotGrantedNote": "Audio access is not allowed, so this part is counted in “Apps, system and other”.",
+  "@audioNotGrantedNote": {
+    "description": "Footnote under the category list on Home when audio access is not granted: the audio space is counted in the fourth row instead. Wraps. Max 100 characters."
   }
 }

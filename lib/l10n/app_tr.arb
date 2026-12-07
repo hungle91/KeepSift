@@ -73,5 +73,9 @@
   "noDuplicatesTitle": "Yinelenen bulunamadı",
   "noDuplicatesBody": "Son tarama yinelenen veya seri çekim fotoğraf bulmadı.",
   "limitedAccessBanner": "Yalnızca bazı fotoğraflara izin verdin. Sayılar ve tarama sonuçları eksik.",
-  "limitedAccessAllowAll": "Tümüne izin ver"
+  "limitedAccessAllowAll": "Tümüne izin ver",
+  "homeNoAccessTitle": "Fotoğraflara erişim izni yok",
+  "homeNoAccessBody": "Kopyaları bulmak için erişime izin verin. Fotoğraflar telefonunuzdan çıkmaz.",
+  "homeNoAccessButton": "Erişime izin ver",
+  "audioNotGrantedNote": "Ses izni verilmediği için bu bölüm “Uygulamalar, sistem ve diğer” içinde sayılıyor."
 }

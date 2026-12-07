@@ -100,7 +100,7 @@ void main() {
 
     expect(permissions.mediaRequests, 1);
     expect(settings.onboardingSeen, isTrue);
-    expect(home, findsOneWidget);
+    expect(find.text('No access to photos'), findsOneWidget);
   });
 
   testWidgets('a seen onboarding is not shown again', (tester) async {

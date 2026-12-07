@@ -314,4 +314,18 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get limitedAccessAllowAll => 'อนุญาตทั้งหมด';
+
+  @override
+  String get homeNoAccessTitle => 'ยังไม่มีสิทธิ์ดูรูปภาพ';
+
+  @override
+  String get homeNoAccessBody =>
+      'อนุญาตการเข้าถึงเพื่อค้นหารูปซ้ำ รูปภาพจะไม่ออกจากเครื่อง';
+
+  @override
+  String get homeNoAccessButton => 'อนุญาตการเข้าถึง';
+
+  @override
+  String get audioNotGrantedNote =>
+      'ยังไม่ได้อนุญาตเสียง ส่วนนี้จึงนับรวมใน “แอป ระบบ และอื่นๆ”';
 }

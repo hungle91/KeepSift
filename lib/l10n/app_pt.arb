@@ -73,5 +73,9 @@
   "noDuplicatesTitle": "Nenhuma duplicata encontrada",
   "noDuplicatesBody": "A última verificação não encontrou fotos duplicadas nem sequências.",
   "limitedAccessBanner": "Você permitiu apenas algumas fotos. Números e resultados da verificação estão incompletos.",
-  "limitedAccessAllowAll": "Permitir todas"
+  "limitedAccessAllowAll": "Permitir todas",
+  "homeNoAccessTitle": "Sem permissão para ver fotos",
+  "homeNoAccessBody": "Permita o acesso para encontrar duplicadas. As fotos nunca saem do celular.",
+  "homeNoAccessButton": "Permitir acesso",
+  "audioNotGrantedNote": "A permissão de áudio não foi concedida, então esta parte é contada em “Apps, sistema e outros”."
 }

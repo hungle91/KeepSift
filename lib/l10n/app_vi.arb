@@ -73,5 +73,9 @@
   "noDuplicatesTitle": "Không có ảnh trùng",
   "noDuplicatesBody": "Lần quét gần nhất không tìm thấy ảnh trùng hay ảnh chụp liên tiếp.",
   "limitedAccessBanner": "Bạn mới cho phép một số ảnh. Số liệu và kết quả quét chưa đầy đủ.",
-  "limitedAccessAllowAll": "Cho phép tất cả"
+  "limitedAccessAllowAll": "Cho phép tất cả",
+  "homeNoAccessTitle": "Chưa có quyền xem ảnh",
+  "homeNoAccessBody": "Cho phép để tìm ảnh trùng. Ảnh không rời máy.",
+  "homeNoAccessButton": "Cấp quyền",
+  "audioNotGrantedNote": "Chưa cấp quyền âm thanh nên phần này đang tính vào “Ứng dụng, hệ thống, khác”."
 }

@@ -73,5 +73,9 @@
   "noDuplicatesTitle": "未发现重复",
   "noDuplicatesBody": "上次扫描没有发现重复照片或连拍照片。",
   "limitedAccessBanner": "你只允许了部分照片。数据和扫描结果不完整。",
-  "limitedAccessAllowAll": "全部允许"
+  "limitedAccessAllowAll": "全部允许",
+  "homeNoAccessTitle": "没有查看照片的权限",
+  "homeNoAccessBody": "允许访问以查找重复项。照片不会离开你的手机。",
+  "homeNoAccessButton": "授予权限",
+  "audioNotGrantedNote": "未授予音频权限，因此这部分计入“应用、系统和其他”。"
 }

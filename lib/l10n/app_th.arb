@@ -73,5 +73,9 @@
   "noDuplicatesTitle": "ไม่พบรูปซ้ำ",
   "noDuplicatesBody": "การสแกนครั้งล่าสุดไม่พบรูปซ้ำหรือรูปถ่ายต่อเนื่อง",
   "limitedAccessBanner": "คุณอนุญาตเพียงบางรูป ตัวเลขและผลการสแกนจึงไม่ครบ",
-  "limitedAccessAllowAll": "อนุญาตทั้งหมด"
+  "limitedAccessAllowAll": "อนุญาตทั้งหมด",
+  "homeNoAccessTitle": "ยังไม่มีสิทธิ์ดูรูปภาพ",
+  "homeNoAccessBody": "อนุญาตการเข้าถึงเพื่อค้นหารูปซ้ำ รูปภาพจะไม่ออกจากเครื่อง",
+  "homeNoAccessButton": "อนุญาตการเข้าถึง",
+  "audioNotGrantedNote": "ยังไม่ได้อนุญาตเสียง ส่วนนี้จึงนับรวมใน “แอป ระบบ และอื่นๆ”"
 }

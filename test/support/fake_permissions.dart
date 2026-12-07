@@ -9,7 +9,7 @@ class FakePermissions implements PermissionRepository {
   /// What [requestNotification] leaves [state] as.
   NotificationPermission afterRequest = NotificationPermission.granted;
   var requests = 0;
-  MediaPermission mediaState = MediaPermission.denied;
+  MediaPermission mediaState = MediaPermission.granted;
   var mediaRequests = 0;
 
   /// What [requestMedia] leaves [mediaState] as.

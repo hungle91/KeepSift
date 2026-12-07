@@ -305,6 +305,18 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get limitedAccessAllowAll => '全部允许';
+
+  @override
+  String get homeNoAccessTitle => '没有查看照片的权限';
+
+  @override
+  String get homeNoAccessBody => '允许访问以查找重复项。照片不会离开你的手机。';
+
+  @override
+  String get homeNoAccessButton => '授予权限';
+
+  @override
+  String get audioNotGrantedNote => '未授予音频权限，因此这部分计入“应用、系统和其他”。';
 }
 
 /// The translations for Chinese, as used in Taiwan, using the Han script (`zh_Hant_TW`).
@@ -607,4 +619,16 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get limitedAccessAllowAll => '全部允許';
+
+  @override
+  String get homeNoAccessTitle => '沒有檢視相片的權限';
+
+  @override
+  String get homeNoAccessBody => '允許存取以尋找重複項目。相片不會離開你的手機。';
+
+  @override
+  String get homeNoAccessButton => '授予權限';
+
+  @override
+  String get audioNotGrantedNote => '未授予音訊權限，因此這部分計入「應用程式、系統和其他」。';
 }

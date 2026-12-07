@@ -314,4 +314,18 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get limitedAccessAllowAll => 'Cho phép tất cả';
+
+  @override
+  String get homeNoAccessTitle => 'Chưa có quyền xem ảnh';
+
+  @override
+  String get homeNoAccessBody =>
+      'Cho phép để tìm ảnh trùng. Ảnh không rời máy.';
+
+  @override
+  String get homeNoAccessButton => 'Cấp quyền';
+
+  @override
+  String get audioNotGrantedNote =>
+      'Chưa cấp quyền âm thanh nên phần này đang tính vào “Ứng dụng, hệ thống, khác”.';
 }

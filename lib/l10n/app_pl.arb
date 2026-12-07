@@ -73,5 +73,9 @@
   "noDuplicatesTitle": "Nie znaleziono duplikatów",
   "noDuplicatesBody": "Ostatnie skanowanie nie znalazło duplikatów ani zdjęć seryjnych.",
   "limitedAccessBanner": "Zezwolono tylko na część zdjęć. Liczby i wyniki skanowania są niepełne.",
-  "limitedAccessAllowAll": "Zezwól na wszystkie"
+  "limitedAccessAllowAll": "Zezwól na wszystkie",
+  "homeNoAccessTitle": "Brak dostępu do zdjęć",
+  "homeNoAccessBody": "Zezwól na dostęp, aby znajdować duplikaty. Zdjęcia nigdy nie opuszczają telefonu.",
+  "homeNoAccessButton": "Zezwól na dostęp",
+  "audioNotGrantedNote": "Brak uprawnień do dźwięku, więc ta część jest wliczona do „Aplikacje, system i inne”."
 }

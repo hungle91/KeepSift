@@ -266,9 +266,9 @@ void main() {
 
   testWidgets('access withdrawn for good: opens settings', (tester) async {
     final scan = FakeScanRepository();
-    final permissions = FakePermissions()
-      ..mediaState = MediaPermission.permanentlyDenied;
+    final permissions = FakePermissions();
     await openScan(tester, scan, permissions);
+    permissions.mediaState = MediaPermission.permanentlyDenied;
     await emit(tester, scan, ScanFailed(reason: ScanFailure.noAccess));
 
     await tester.tap(find.text('Allow access again'));
@@ -296,9 +296,9 @@ void main() {
     tester,
   ) async {
     final scan = FakeScanRepository();
-    final permissions = FakePermissions()
-      ..mediaState = MediaPermission.permanentlyDenied;
+    final permissions = FakePermissions();
     await openScan(tester, scan, permissions);
+    permissions.mediaState = MediaPermission.permanentlyDenied;
     await emit(tester, scan, ScanFailed(reason: ScanFailure.noAccess));
     await tester.tap(find.text('Allow access again'));
     await tester.pump();

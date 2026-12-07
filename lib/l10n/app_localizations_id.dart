@@ -319,4 +319,18 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get limitedAccessAllowAll => 'Izinkan semua';
+
+  @override
+  String get homeNoAccessTitle => 'Belum ada izin melihat foto';
+
+  @override
+  String get homeNoAccessBody =>
+      'Izinkan akses untuk menemukan duplikat. Foto tidak pernah keluar dari ponsel.';
+
+  @override
+  String get homeNoAccessButton => 'Beri izin';
+
+  @override
+  String get audioNotGrantedNote =>
+      'Izin audio belum diberikan, jadi bagian ini dihitung dalam “Aplikasi, sistem, dan lainnya”.';
 }

@@ -342,4 +342,18 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get limitedAccessAllowAll => 'Alles toestaan';
+
+  @override
+  String get homeNoAccessTitle => 'Geen toegang tot foto\'s';
+
+  @override
+  String get homeNoAccessBody =>
+      'Sta toegang toe om dubbele foto\'s te vinden. Foto\'s verlaten je telefoon nooit.';
+
+  @override
+  String get homeNoAccessButton => 'Toegang toestaan';
+
+  @override
+  String get audioNotGrantedNote =>
+      'Audiotoegang is niet toegestaan, dus dit deel telt mee bij “Apps, systeem en overig”.';
 }

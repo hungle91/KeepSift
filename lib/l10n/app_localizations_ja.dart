@@ -305,4 +305,16 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get limitedAccessAllowAll => 'すべて許可';
+
+  @override
+  String get homeNoAccessTitle => '写真へのアクセスが許可されていません';
+
+  @override
+  String get homeNoAccessBody => '重複を見つけるにはアクセスを許可してください。写真が端末の外に出ることはありません。';
+
+  @override
+  String get homeNoAccessButton => '許可する';
+
+  @override
+  String get audioNotGrantedNote => '音声の許可がないため、この分は「アプリ、システム、その他」に含まれています。';
 }

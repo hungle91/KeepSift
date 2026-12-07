@@ -357,4 +357,18 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get limitedAccessAllowAll => 'Zezwól na wszystkie';
+
+  @override
+  String get homeNoAccessTitle => 'Brak dostępu do zdjęć';
+
+  @override
+  String get homeNoAccessBody =>
+      'Zezwól na dostęp, aby znajdować duplikaty. Zdjęcia nigdy nie opuszczają telefonu.';
+
+  @override
+  String get homeNoAccessButton => 'Zezwól na dostęp';
+
+  @override
+  String get audioNotGrantedNote =>
+      'Brak uprawnień do dźwięku, więc ta część jest wliczona do „Aplikacje, system i inne”.';
 }

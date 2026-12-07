@@ -342,4 +342,18 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get limitedAccessAllowAll => 'Alle erlauben';
+
+  @override
+  String get homeNoAccessTitle => 'Kein Zugriff auf Fotos';
+
+  @override
+  String get homeNoAccessBody =>
+      'Erlaube den Zugriff, um Duplikate zu finden. Fotos verlassen dein Gerät nie.';
+
+  @override
+  String get homeNoAccessButton => 'Zugriff erlauben';
+
+  @override
+  String get audioNotGrantedNote =>
+      'Der Audiozugriff ist nicht erlaubt, deshalb zählt dieser Teil zu „Apps, System und Sonstiges“.';
 }

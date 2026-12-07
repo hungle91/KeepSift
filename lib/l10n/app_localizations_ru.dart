@@ -356,4 +356,18 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get limitedAccessAllowAll => 'Разрешить все';
+
+  @override
+  String get homeNoAccessTitle => 'Нет доступа к фото';
+
+  @override
+  String get homeNoAccessBody =>
+      'Разрешите доступ, чтобы находить дубликаты. Фото не покидают телефон.';
+
+  @override
+  String get homeNoAccessButton => 'Разрешить доступ';
+
+  @override
+  String get audioNotGrantedNote =>
+      'Доступ к аудио не разрешён, поэтому эта часть входит в «Приложения, система и прочее».';
 }

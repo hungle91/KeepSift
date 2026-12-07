@@ -587,6 +587,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Allow all'**
   String get limitedAccessAllowAll;
+
+  /// Title of the Home empty state shown when photo access is not granted. Wraps, centered. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'No access to photos'**
+  String get homeNoAccessTitle;
+
+  /// Sentence under the title of the no-access state on Home. Wraps, centered. Max 100 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow access to find duplicates. Photos never leave your phone.'**
+  String get homeNoAccessBody;
+
+  /// Button of the no-access state on Home that asks for photo access. Max 20 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow access'**
+  String get homeNoAccessButton;
+
+  /// Footnote under the category list on Home when audio access is not granted: the audio space is counted in the fourth row instead. Wraps. Max 100 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio access is not allowed, so this part is counted in “Apps, system and other”.'**
+  String get audioNotGrantedNote;
 }
 
 class _AppLocalizationsDelegate

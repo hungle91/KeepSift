@@ -73,5 +73,9 @@
   "noDuplicatesTitle": "Nessun duplicato trovato",
   "noDuplicatesBody": "L'ultima scansione non ha trovato foto duplicate né scatti in sequenza.",
   "limitedAccessBanner": "Hai consentito solo alcune foto. Numeri e risultati della scansione sono incompleti.",
-  "limitedAccessAllowAll": "Consenti tutte"
+  "limitedAccessAllowAll": "Consenti tutte",
+  "homeNoAccessTitle": "Nessun permesso per le foto",
+  "homeNoAccessBody": "Consenti l'accesso per trovare i duplicati. Le foto non lasciano mai il telefono.",
+  "homeNoAccessButton": "Consenti accesso",
+  "audioNotGrantedNote": "Il permesso audio non è stato concesso, quindi questa parte è conteggiata in «App, sistema e altro»."
 }

@@ -73,5 +73,9 @@
   "noDuplicatesTitle": "Keine Duplikate gefunden",
   "noDuplicatesBody": "Der letzte Scan hat keine doppelten Fotos oder Serienbilder gefunden.",
   "limitedAccessBanner": "Du hast nur einige Fotos freigegeben. Zahlen und Scan-Ergebnisse sind unvollständig.",
-  "limitedAccessAllowAll": "Alle erlauben"
+  "limitedAccessAllowAll": "Alle erlauben",
+  "homeNoAccessTitle": "Kein Zugriff auf Fotos",
+  "homeNoAccessBody": "Erlaube den Zugriff, um Duplikate zu finden. Fotos verlassen dein Gerät nie.",
+  "homeNoAccessButton": "Zugriff erlauben",
+  "audioNotGrantedNote": "Der Audiozugriff ist nicht erlaubt, deshalb zählt dieser Teil zu „Apps, System und Sonstiges“."
 }

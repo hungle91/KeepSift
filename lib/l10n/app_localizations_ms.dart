@@ -319,4 +319,18 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get limitedAccessAllowAll => 'Benarkan semua';
+
+  @override
+  String get homeNoAccessTitle => 'Tiada kebenaran melihat foto';
+
+  @override
+  String get homeNoAccessBody =>
+      'Benarkan akses untuk mencari pendua. Foto tidak keluar dari telefon.';
+
+  @override
+  String get homeNoAccessButton => 'Beri kebenaran';
+
+  @override
+  String get audioNotGrantedNote =>
+      'Kebenaran audio belum diberi, jadi bahagian ini dikira dalam “Apl, sistem dan lain-lain”.';
 }

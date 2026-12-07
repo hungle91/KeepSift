@@ -340,6 +340,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get limitedAccessAllowAll => 'Allow all';
+
+  @override
+  String get homeNoAccessTitle => 'No access to photos';
+
+  @override
+  String get homeNoAccessBody =>
+      'Allow access to find duplicates. Photos never leave your phone.';
+
+  @override
+  String get homeNoAccessButton => 'Allow access';
+
+  @override
+  String get audioNotGrantedNote =>
+      'Audio access is not allowed, so this part is counted in “Apps, system and other”.';
 }
 
 /// The translations for English (`en_XA`).
@@ -682,4 +696,18 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
   @override
   String get limitedAccessAllowAll => '[Åļļöŵ åļļ~~]';
+
+  @override
+  String get homeNoAccessTitle => '[Ñö åççéšš ţö þĥöţöš~~~~~]';
+
+  @override
+  String get homeNoAccessBody =>
+      '[Åļļöŵ åççéšš ţö ƒîñð ðûþļîçåţéš. Þĥöţöš ñéṽéŕ ļéåṽé ýöûŕ þĥöñé.~~~~~~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get homeNoAccessButton => '[Åļļöŵ åççéšš~~~]';
+
+  @override
+  String get audioNotGrantedNote =>
+      '[Åûðîö åççéšš îš ñöţ åļļöŵéð, šö ţĥîš þåŕţ îš çöûñţéð îñ “Åþþš, šýšţéɱ åñð öţĥéŕ”.~~~~~~~~~~~~~~~~~~~~~~~~~~~]';
 }

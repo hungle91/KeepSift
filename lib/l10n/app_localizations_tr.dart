@@ -341,4 +341,18 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get limitedAccessAllowAll => 'Tümüne izin ver';
+
+  @override
+  String get homeNoAccessTitle => 'Fotoğraflara erişim izni yok';
+
+  @override
+  String get homeNoAccessBody =>
+      'Kopyaları bulmak için erişime izin verin. Fotoğraflar telefonunuzdan çıkmaz.';
+
+  @override
+  String get homeNoAccessButton => 'Erişime izin ver';
+
+  @override
+  String get audioNotGrantedNote =>
+      'Ses izni verilmediği için bu bölüm “Uygulamalar, sistem ve diğer” içinde sayılıyor.';
 }

@@ -73,5 +73,9 @@
   "noDuplicatesTitle": "Aucun doublon trouvé",
   "noDuplicatesBody": "La dernière analyse n'a trouvé ni photo en double ni rafale.",
   "limitedAccessBanner": "Vous n'avez autorisé que certaines photos. Les chiffres et les résultats de l'analyse sont incomplets.",
-  "limitedAccessAllowAll": "Tout autoriser"
+  "limitedAccessAllowAll": "Tout autoriser",
+  "homeNoAccessTitle": "Pas d'accès aux photos",
+  "homeNoAccessBody": "Autorisez l'accès pour trouver les doublons. Les photos ne quittent jamais votre téléphone.",
+  "homeNoAccessButton": "Autoriser l'accès",
+  "audioNotGrantedNote": "L'accès à l'audio n'est pas autorisé : cette part est comptée dans « Applis, système et autres »."
 }

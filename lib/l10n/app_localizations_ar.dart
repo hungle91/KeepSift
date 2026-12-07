@@ -369,4 +369,18 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get limitedAccessAllowAll => 'السماح بالكل';
+
+  @override
+  String get homeNoAccessTitle => 'لا يوجد إذن لعرض الصور';
+
+  @override
+  String get homeNoAccessBody =>
+      'اسمح بالوصول للعثور على الصور المكررة. لا تغادر الصور هاتفك.';
+
+  @override
+  String get homeNoAccessButton => 'منح الإذن';
+
+  @override
+  String get audioNotGrantedNote =>
+      'لم يتم منح إذن الصوت، لذا يُحتسب هذا الجزء ضمن «التطبيقات والنظام وأخرى».';
 }

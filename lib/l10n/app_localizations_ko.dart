@@ -306,4 +306,16 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get limitedAccessAllowAll => '모두 허용';
+
+  @override
+  String get homeNoAccessTitle => '사진 접근 권한이 없습니다';
+
+  @override
+  String get homeNoAccessBody => '중복 사진을 찾으려면 권한을 허용하세요. 사진은 기기 밖으로 나가지 않습니다.';
+
+  @override
+  String get homeNoAccessButton => '권한 허용';
+
+  @override
+  String get audioNotGrantedNote => '오디오 권한이 없어 이 부분은 “앱, 시스템 및 기타”에 포함됩니다.';
 }

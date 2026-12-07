@@ -73,5 +73,9 @@
   "noDuplicatesTitle": "Tiada pendua ditemui",
   "noDuplicatesBody": "Imbasan terakhir tidak menemui foto pendua atau berturutan.",
   "limitedAccessBanner": "Anda hanya membenarkan sebahagian foto. Angka dan hasil imbasan tidak lengkap.",
-  "limitedAccessAllowAll": "Benarkan semua"
+  "limitedAccessAllowAll": "Benarkan semua",
+  "homeNoAccessTitle": "Tiada kebenaran melihat foto",
+  "homeNoAccessBody": "Benarkan akses untuk mencari pendua. Foto tidak keluar dari telefon.",
+  "homeNoAccessButton": "Beri kebenaran",
+  "audioNotGrantedNote": "Kebenaran audio belum diberi, jadi bahagian ini dikira dalam “Apl, sistem dan lain-lain”."
 }

@@ -73,5 +73,9 @@
   "noDuplicatesTitle": "لم يتم العثور على صور مكررة",
   "noDuplicatesBody": "لم يجد آخر فحص صورًا مكررة أو متتابعة.",
   "limitedAccessBanner": "سمحت بالوصول إلى بعض الصور فقط. الأرقام ونتائج الفحص غير مكتملة.",
-  "limitedAccessAllowAll": "السماح بالكل"
+  "limitedAccessAllowAll": "السماح بالكل",
+  "homeNoAccessTitle": "لا يوجد إذن لعرض الصور",
+  "homeNoAccessBody": "اسمح بالوصول للعثور على الصور المكررة. لا تغادر الصور هاتفك.",
+  "homeNoAccessButton": "منح الإذن",
+  "audioNotGrantedNote": "لم يتم منح إذن الصوت، لذا يُحتسب هذا الجزء ضمن «التطبيقات والنظام وأخرى»."
 }
