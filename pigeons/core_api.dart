@@ -58,6 +58,31 @@ class DupGroup {
   int bytesReclaimable;
 }
 
+/// A photo as the index shows it now. [uri] is the `content://` address, for the viewer
+/// and the system dialogs; Dart cannot draw it, so it asks [CoreHostApi.thumbnail].
+class MediaItem {
+  MediaItem(
+    this.id,
+    this.uri,
+    this.sizeBytes,
+    this.dateMillis,
+    this.folder,
+    this.width,
+    this.height,
+  );
+  int id;
+  String uri;
+  int sizeBytes;
+
+  /// When the photo was taken; the file's modified time if it has no taken time.
+  int dateMillis;
+
+  /// Null when MediaStore has no folder name.
+  String? folder;
+  int width;
+  int height;
+}
+
 /// Each scan ends with exactly one [ScanResult], [ScanCancelled] or [ScanFailed].
 sealed class ScanEvent {}
 
@@ -110,6 +135,14 @@ abstract class CoreHostApi {
   /// member gone from the index are left out.
   @async
   ScanResult? lastResult();
+
+  /// The indexed photos among [ids], in no fixed order; an id no longer in the index is left out.
+  @async
+  List<MediaItem> mediaItems(List<int> ids);
+
+  /// A JPEG of at most [size] px a side, or null when the system cannot make one.
+  @async
+  Uint8List? thumbnail(int mediaId, int size);
 
   /// False when the user dismisses the system confirmation dialog.
   @async

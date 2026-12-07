@@ -45,6 +45,18 @@ void main() {
 
       expect(model.resultLoaded, isFalse);
       expect(model.result, isNull);
+      expect(model.loadFailed, isTrue);
+    });
+
+    test('a finished scan clears a failed read', () async {
+      repository.stored = PlatformException(code: 'channel-error');
+      await model.load();
+
+      repository.emit(sampleResult());
+      await pumpEventQueue();
+
+      expect(model.loadFailed, isFalse);
+      expect(model.resultLoaded, isTrue);
     });
 
     test(

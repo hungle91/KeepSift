@@ -350,6 +350,169 @@ class AppLocalizationsPt extends AppLocalizations {
   String get limitedAccessAllowAll => 'Permitir todas';
 
   @override
+  String get resultsTitle => 'Resultados da verificação';
+
+  @override
+  String resultsGroups(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'podem ser liberados de $count grupos',
+      many: 'podem ser liberados de $count de grupos',
+      one: 'podem ser liberados de $count grupo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsSkipped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count itens ilegíveis ignorados',
+      many: '$count de itens ilegíveis ignorados',
+      one: '$count item ilegível ignorado',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsScanned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fotos analisadas',
+      many: '$count de fotos analisadas',
+      one: '$count foto analisada',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsJoin(String first, String second) {
+    return '$first · $second';
+  }
+
+  @override
+  String get filterLabel => 'Filtrar grupos';
+
+  @override
+  String get filterAll => 'Todos';
+
+  @override
+  String get filterExact => '100% idênticas';
+
+  @override
+  String get filterBurst => 'Rajadas';
+
+  @override
+  String groupTitleExact(String size) {
+    return '100% idênticas · libera $size';
+  }
+
+  @override
+  String groupTitleBurst(String size) {
+    return 'Rajada · libera $size';
+  }
+
+  @override
+  String get groupSelectLabel => 'Selecionar todas as fotos, menos a mantida';
+
+  @override
+  String get thumbKeep => 'Manter';
+
+  @override
+  String thumbLabel(int position, String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'kept': 'Foto $position, mantida, não selecionada',
+      'selected': 'Foto $position, selecionada',
+      'other': 'Foto $position, não selecionada',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String thumbMoreLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ver mais $count fotos',
+      many: 'Ver mais $count de fotos',
+      one: 'Ver mais $count foto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get resultsEmptyTitle => 'Nenhuma foto duplicada encontrada';
+
+  @override
+  String get resultsHomeButton => 'Voltar ao Início';
+
+  @override
+  String get resultsErrorBody =>
+      'Não foi possível ler o resultado da verificação. Nada foi excluído.';
+
+  @override
+  String get resultsRescanButton => 'Verificar de novo';
+
+  @override
+  String get resultsFilterEmptyExact => 'Não restam grupos idênticos';
+
+  @override
+  String get resultsFilterEmptyBurst => 'Não restam grupos de rajadas';
+
+  @override
+  String get resultsFilterEmptyBody => 'Os outros grupos continuam aí.';
+
+  @override
+  String get resultsShowAll => 'Mostrar todos';
+
+  @override
+  String whatIfSelected(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fotos selecionadas',
+      many: '$count de fotos selecionadas',
+      one: '$count foto selecionada',
+    );
+    return '$_temp0 · $size';
+  }
+
+  @override
+  String whatIfTrashNote(String size) {
+    return 'Na lixeira, $size continuam ocupando espaço até você excluir de vez.';
+  }
+
+  @override
+  String get whatIfTrashButton =>
+      'Mover para a lixeira · desfazer em até 30 dias';
+
+  @override
+  String whatIfDeleteButton(String size) {
+    return 'Excluir de vez · libera $size agora';
+  }
+
+  @override
+  String whatIfCleanButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Limpar $count fotos',
+      many: 'Limpar $count de fotos',
+      one: 'Limpar $count foto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get whatIfBarLabel => 'Fotos selecionadas';
+
+  @override
+  String get whatIfClose => 'Fechar';
+
+  @override
   String get homeNoAccessTitle => 'Sem permissão para ver fotos';
 
   @override

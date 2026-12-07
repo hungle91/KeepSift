@@ -1,0 +1,345 @@
+import 'dart:async';
+
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:keepsift/data/core_api.g.dart';
+import 'package:keepsift/logic/results_view_model.dart';
+import 'package:keepsift/logic/scan_view_model.dart';
+
+import '../support/fake_media.dart';
+import '../support/fake_scan.dart';
+
+DupGroup dup(
+  int id,
+  GroupType type,
+  List<int> members, {
+  int? keep,
+  int reclaimable = 0,
+}) => DupGroup(
+  groupId: id,
+  type: type,
+  memberIds: members,
+  keepId: keep ?? members.first,
+  reasonCode: 'earliest',
+  reasonParams: {'count': '${members.length}', 'size': '1000000'},
+  bytesReclaimable: reclaimable,
+);
+
+/// Exact [1,2,3] keeping 2, burst [4,5], exact [6,7], similar [8,9].
+ScanResult result({int skipped = 4}) => ScanResult(
+  groups: [
+    dup(1, GroupType.exact, [1, 2, 3], keep: 2, reclaimable: 2000000),
+    dup(2, GroupType.burst, [4, 5], reclaimable: 1000000),
+    dup(3, GroupType.exact, [6, 7], reclaimable: 1000000),
+    dup(4, GroupType.similar, [8, 9], reclaimable: 1000000),
+  ],
+  bytesReclaimable: 5000000,
+  scannedCount: 50,
+  skippedCount: skipped,
+);
+
+void main() {
+  late FakeScanRepository scanRepository;
+  late ScanViewModel scan;
+  late FakeMediaRepository media;
+  late ResultsViewModel model;
+
+  Future<void> settle() => pumpEventQueue();
+
+  setUp(() {
+    scanRepository = FakeScanRepository(stored: result());
+    scan = ScanViewModel(scanRepository);
+    media = FakeMediaRepository();
+    for (var id = 1; id <= 9; id++) {
+      media.known[id] = sampleItem(id, size: id * 100);
+    }
+    model = ResultsViewModel(scan, media);
+  });
+
+  tearDown(() {
+    model.dispose();
+    scan.dispose();
+  });
+
+  group('loading', () {
+    test('is loading until the stored result is known', () async {
+      expect(model.status, ResultsStatus.loading);
+
+      await scan.load();
+      await settle();
+
+      expect(model.status, ResultsStatus.ready);
+    });
+
+    test('is loading while the item details are read', () async {
+      final gate = Completer<void>();
+      media.itemsGate = gate.future;
+
+      await scan.load();
+      await settle();
+      expect(model.status, ResultsStatus.loading);
+
+      gate.complete();
+      await settle();
+      expect(model.status, ResultsStatus.ready);
+    });
+
+    test(
+      'a result with no group ends the loading of one still reading',
+      () async {
+        final gate = Completer<void>();
+        media.itemsGate = gate.future;
+        await scan.load();
+        await settle();
+        expect(model.status, ResultsStatus.loading);
+
+        scanRepository.emit(
+          ScanResult(
+            groups: [],
+            bytesReclaimable: 0,
+            scannedCount: 1,
+            skippedCount: 0,
+          ),
+        );
+        await settle();
+        expect(model.status, ResultsStatus.empty);
+
+        gate.complete();
+        await settle();
+        expect(model.status, ResultsStatus.empty);
+      },
+    );
+
+    test('progress of a new scan does not notify', () async {
+      await scan.load();
+      await settle();
+      var calls = 0;
+      model.addListener(() => calls++);
+
+      scanRepository.emit(
+        ScanProgress(stage: ScanStage.indexing, done: 1, total: 2),
+      );
+      await settle();
+
+      expect(calls, 0);
+    });
+
+    test('reads the details of every member once', () async {
+      await scan.load();
+      await settle();
+
+      expect(media.itemCalls, 1);
+    });
+  });
+
+  group('groups', () {
+    setUp(() async {
+      await scan.load();
+      await settle();
+    });
+
+    test('keep the order native sent and leave out similar groups', () {
+      expect(model.groups.map((g) => g.id), [1, 2, 3]);
+    });
+
+    test('put the kept photo first', () {
+      expect(model.groups.first.items.map((i) => i.id), [2, 1, 3]);
+      expect(model.groups.first.keeper.id, 2);
+    });
+
+    test('totals count the groups shown', () {
+      expect(model.bytesReclaimable, 4000000);
+      expect(model.skippedCount, 4);
+      expect(model.scannedCount, 50);
+    });
+
+    test('a group whose photo left the index is dropped', () async {
+      media.known.remove(5);
+      scanRepository.emit(result());
+      await settle();
+
+      expect(model.groups.map((g) => g.id), [1, 3]);
+      expect(model.bytesReclaimable, 3000000);
+    });
+  });
+
+  group('empty', () {
+    test('no groups', () async {
+      scanRepository.stored = ScanResult(
+        groups: [],
+        bytesReclaimable: 0,
+        scannedCount: 3856,
+        skippedCount: 4,
+      );
+      await scan.load();
+      await settle();
+
+      expect(model.status, ResultsStatus.empty);
+    });
+
+    test('only similar groups', () async {
+      scanRepository.stored = ScanResult(
+        groups: [
+          dup(1, GroupType.similar, [8, 9]),
+        ],
+        bytesReclaimable: 1,
+        scannedCount: 10,
+        skippedCount: 0,
+      );
+      await scan.load();
+      await settle();
+
+      expect(model.status, ResultsStatus.empty);
+    });
+  });
+
+  group('failure', () {
+    test('a failed read of the stored result', () async {
+      scanRepository.stored = PlatformException(code: 'channel-error');
+      await scan.load();
+      await settle();
+
+      expect(model.status, ResultsStatus.failed);
+    });
+
+    test('a failed read of the details', () async {
+      media.itemsError = PlatformException(code: 'channel-error');
+      await scan.load();
+      await settle();
+
+      expect(model.status, ResultsStatus.failed);
+    });
+
+    test('a finished scan recovers from a failed read', () async {
+      scanRepository.stored = PlatformException(code: 'channel-error');
+      await scan.load();
+      await settle();
+
+      scanRepository.emit(result());
+      await settle();
+
+      expect(model.status, ResultsStatus.ready);
+    });
+  });
+
+  group('selection', () {
+    setUp(() async {
+      await scan.load();
+      await settle();
+    });
+
+    test('exact groups are selected but the kept photo', () {
+      expect(model.isSelected(1), isTrue);
+      expect(model.isSelected(2), isFalse);
+      expect(model.isSelected(3), isTrue);
+      expect(model.isSelected(6), isFalse);
+      expect(model.isSelected(7), isTrue);
+    });
+
+    test('burst groups are not selected', () {
+      expect(model.isSelected(4), isFalse);
+      expect(model.isSelected(5), isFalse);
+    });
+
+    test('count and bytes follow the selected photos', () {
+      expect(model.selectedCount, 3);
+      expect(model.selectedBytes, 100 + 300 + 700);
+    });
+
+    test('a group is checked when all but the kept photo are selected', () {
+      final groups = model.groups;
+      expect(model.groupChecked(groups[0]), isTrue);
+      expect(model.groupChecked(groups[1]), isFalse);
+    });
+
+    test('toggling a checked group clears it', () {
+      model.toggleGroup(model.groups[0]);
+
+      expect(model.groupChecked(model.groups[0]), isFalse);
+      expect(model.isSelected(1), isFalse);
+      expect(model.isSelected(3), isFalse);
+      expect(model.selectedCount, 1);
+    });
+
+    test('toggling an unchecked group selects all but the kept photo', () {
+      model.toggleGroup(model.groups[1]);
+
+      expect(model.isSelected(4), isFalse);
+      expect(model.isSelected(5), isTrue);
+      expect(model.groupChecked(model.groups[1]), isTrue);
+    });
+
+    test('toggling notifies', () {
+      var calls = 0;
+      model.addListener(() => calls++);
+
+      model.toggleGroup(model.groups[0]);
+
+      expect(calls, 1);
+    });
+
+    test('a group with a photo cleared is not checked', () {
+      model.toggleGroup(model.groups[0]);
+      model.toggleGroup(model.groups[0]);
+      expect(model.groupChecked(model.groups[0]), isTrue);
+    });
+
+    test('a new result selects afresh', () async {
+      model.toggleGroup(model.groups[0]);
+      model.toggleGroup(model.groups[1]);
+
+      scanRepository.emit(result(skipped: 0));
+      await settle();
+
+      expect(model.isSelected(1), isTrue);
+      expect(model.isSelected(5), isFalse);
+      expect(model.skippedCount, 0);
+    });
+  });
+
+  group('filter', () {
+    setUp(() async {
+      await scan.load();
+      await settle();
+    });
+
+    test('all shows every group', () {
+      expect(model.filter, ResultFilter.all);
+      expect(model.visibleGroups.map((g) => g.id), [1, 2, 3]);
+    });
+
+    test('exact and burst show their own groups', () {
+      model.setFilter(ResultFilter.exact);
+      expect(model.visibleGroups.map((g) => g.id), [1, 3]);
+
+      model.setFilter(ResultFilter.burst);
+      expect(model.visibleGroups.map((g) => g.id), [2]);
+    });
+
+    test('changing it keeps the selection, hidden photos included', () {
+      model.setFilter(ResultFilter.burst);
+
+      expect(model.visibleGroups.map((g) => g.id), [2]);
+      expect(model.selectedCount, 3);
+      expect(model.selectedBytes, 1100);
+    });
+
+    test('a filter with no group shows none', () async {
+      scanRepository.emit(
+        ScanResult(
+          groups: [
+            dup(1, GroupType.exact, [1, 2]),
+          ],
+          bytesReclaimable: 1,
+          scannedCount: 2,
+          skippedCount: 0,
+        ),
+      );
+      await settle();
+      model.setFilter(ResultFilter.burst);
+
+      expect(model.status, ResultsStatus.ready);
+      expect(model.visibleGroups, isEmpty);
+    });
+  });
+}

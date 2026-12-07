@@ -11,6 +11,7 @@ class StateView extends StatelessWidget {
     required this.body,
     this.actionLabel,
     this.onAction,
+    this.outlinedAction = false,
   });
 
   final IconData icon;
@@ -18,6 +19,9 @@ class StateView extends StatelessWidget {
   final String body;
   final String? actionLabel;
   final VoidCallback? onAction;
+
+  /// A quieter button for a screen whose state is not a failure.
+  final bool outlinedAction;
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +46,15 @@ class StateView extends StatelessWidget {
               style: theme.textTheme.bodyMedium!.copyWith(color: muted),
             ),
             if (actionLabel != null)
-              FilledButton(onPressed: onAction, child: Text(actionLabel!)),
+              outlinedAction
+                  ? OutlinedButton(
+                      onPressed: onAction,
+                      child: Text(actionLabel!),
+                    )
+                  : FilledButton(
+                      onPressed: onAction,
+                      child: Text(actionLabel!),
+                    ),
           ],
         ),
       ),

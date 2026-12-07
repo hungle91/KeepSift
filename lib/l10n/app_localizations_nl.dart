@@ -344,6 +344,163 @@ class AppLocalizationsNl extends AppLocalizations {
   String get limitedAccessAllowAll => 'Alles toestaan';
 
   @override
+  String get resultsTitle => 'Scanresultaat';
+
+  @override
+  String resultsGroups(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'kan worden vrijgemaakt uit $count groepen',
+      one: 'kan worden vrijgemaakt uit $count groep',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsSkipped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count onleesbare items overgeslagen',
+      one: '$count onleesbaar item overgeslagen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsScanned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count foto\'s bekeken',
+      one: '$count foto bekeken',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsJoin(String first, String second) {
+    return '$first · $second';
+  }
+
+  @override
+  String get filterLabel => 'Groepen filteren';
+
+  @override
+  String get filterAll => 'Alle';
+
+  @override
+  String get filterExact => '100% identiek';
+
+  @override
+  String get filterBurst => 'Serieopnamen';
+
+  @override
+  String groupTitleExact(String size) {
+    return '100% identiek · maakt $size vrij';
+  }
+
+  @override
+  String groupTitleBurst(String size) {
+    return 'Serieopname · maakt $size vrij';
+  }
+
+  @override
+  String get groupSelectLabel => 'Alle foto\'s selecteren behalve de bewaarde';
+
+  @override
+  String get thumbKeep => 'Bewaren';
+
+  @override
+  String thumbLabel(int position, String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'kept': 'Foto $position, bewaard, niet geselecteerd',
+      'selected': 'Foto $position, geselecteerd',
+      'other': 'Foto $position, niet geselecteerd',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String thumbMoreLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count andere foto\'s tonen',
+      one: '$count andere foto tonen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get resultsEmptyTitle => 'Geen dubbele foto\'s gevonden';
+
+  @override
+  String get resultsHomeButton => 'Terug naar Home';
+
+  @override
+  String get resultsErrorBody =>
+      'Het scanresultaat kon niet worden gelezen. Er is niets verwijderd.';
+
+  @override
+  String get resultsRescanButton => 'Opnieuw scannen';
+
+  @override
+  String get resultsFilterEmptyExact => 'Geen identieke groepen meer';
+
+  @override
+  String get resultsFilterEmptyBurst => 'Geen groepen serieopnamen meer';
+
+  @override
+  String get resultsFilterEmptyBody => 'De andere groepen zijn er nog.';
+
+  @override
+  String get resultsShowAll => 'Alles tonen';
+
+  @override
+  String whatIfSelected(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count foto\'s geselecteerd',
+      one: '$count foto geselecteerd',
+    );
+    return '$_temp0 · $size';
+  }
+
+  @override
+  String whatIfTrashNote(String size) {
+    return 'In de prullenbak nemen $size nog ruimte in tot je ze definitief verwijdert.';
+  }
+
+  @override
+  String get whatIfTrashButton =>
+      'Naar prullenbak · ongedaan maken binnen 30 dagen';
+
+  @override
+  String whatIfDeleteButton(String size) {
+    return 'Definitief verwijderen · maakt nu $size vrij';
+  }
+
+  @override
+  String whatIfCleanButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count foto\'s opruimen',
+      one: '$count foto opruimen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get whatIfBarLabel => 'Geselecteerde foto\'s';
+
+  @override
+  String get whatIfClose => 'Sluiten';
+
+  @override
   String get homeNoAccessTitle => 'Geen toegang tot foto\'s';
 
   @override

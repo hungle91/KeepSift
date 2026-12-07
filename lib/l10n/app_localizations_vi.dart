@@ -316,6 +316,157 @@ class AppLocalizationsVi extends AppLocalizations {
   String get limitedAccessAllowAll => 'Cho phép tất cả';
 
   @override
+  String get resultsTitle => 'Kết quả quét';
+
+  @override
+  String resultsGroups(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'có thể lấy lại từ $count nhóm',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsSkipped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'bỏ qua $count mục không đọc được',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsScanned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Đã xem $count ảnh',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsJoin(String first, String second) {
+    return '$first · $second';
+  }
+
+  @override
+  String get filterLabel => 'Lọc nhóm';
+
+  @override
+  String get filterAll => 'Tất cả';
+
+  @override
+  String get filterExact => 'Trùng 100%';
+
+  @override
+  String get filterBurst => 'Chụp liên tiếp';
+
+  @override
+  String groupTitleExact(String size) {
+    return 'Trùng 100% · lấy lại $size';
+  }
+
+  @override
+  String groupTitleBurst(String size) {
+    return 'Chụp liên tiếp · lấy lại $size';
+  }
+
+  @override
+  String get groupSelectLabel => 'Chọn các ảnh trừ ảnh giữ';
+
+  @override
+  String get thumbKeep => 'Giữ';
+
+  @override
+  String thumbLabel(int position, String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'kept': 'Ảnh $position, giữ lại, chưa chọn',
+      'selected': 'Ảnh $position, đã chọn',
+      'other': 'Ảnh $position, chưa chọn',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String thumbMoreLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Xem thêm $count ảnh',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get resultsEmptyTitle => 'Không tìm thấy ảnh trùng';
+
+  @override
+  String get resultsHomeButton => 'Về Trang chủ';
+
+  @override
+  String get resultsErrorBody =>
+      'Không đọc được kết quả quét. Chưa có gì bị xoá.';
+
+  @override
+  String get resultsRescanButton => 'Quét lại';
+
+  @override
+  String get resultsFilterEmptyExact => 'Không còn nhóm trùng 100%';
+
+  @override
+  String get resultsFilterEmptyBurst => 'Không còn nhóm chụp liên tiếp';
+
+  @override
+  String get resultsFilterEmptyBody => 'Các nhóm khác vẫn còn.';
+
+  @override
+  String get resultsShowAll => 'Xem tất cả';
+
+  @override
+  String whatIfSelected(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Đã chọn $count ảnh',
+    );
+    return '$_temp0 · $size';
+  }
+
+  @override
+  String whatIfTrashNote(String size) {
+    return 'Trong thùng rác, $size vẫn chiếm chỗ đến khi xoá hẳn.';
+  }
+
+  @override
+  String get whatIfTrashButton =>
+      'Chuyển vào thùng rác · hoàn tác trong 30 ngày';
+
+  @override
+  String whatIfDeleteButton(String size) {
+    return 'Xoá vĩnh viễn · giải phóng ngay $size';
+  }
+
+  @override
+  String whatIfCleanButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Dọn $count ảnh',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get whatIfBarLabel => 'Mục đã chọn';
+
+  @override
+  String get whatIfClose => 'Đóng';
+
+  @override
   String get homeNoAccessTitle => 'Chưa có quyền xem ảnh';
 
   @override

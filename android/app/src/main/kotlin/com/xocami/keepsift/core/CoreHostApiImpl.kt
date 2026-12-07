@@ -1,6 +1,8 @@
 package com.xocami.keepsift.core
 
 import android.content.Context
+import com.xocami.keepsift.core.db.KeepSiftDatabase
+import com.xocami.keepsift.core.index.MediaItems
 import com.xocami.keepsift.core.scan.Scanner
 import com.xocami.keepsift.core.stats.StorageStatsProvider
 import kotlinx.coroutines.Dispatchers
@@ -12,6 +14,7 @@ class CoreHostApiImpl(
     private val takeOpenRequest: () -> Boolean,
 ) : CoreHostApi {
     private val stats = StorageStatsProvider(context)
+    private val media = MediaItems(KeepSiftDatabase.get(context), context.contentResolver)
 
     // Pigeon calls on the main thread; the provider blocks.
     override suspend fun getStorageSummary(): StorageSummary = withContext(Dispatchers.IO) { stats.summary() }
@@ -26,6 +29,11 @@ class CoreHostApiImpl(
     override fun takeOpenScanRequest() = takeOpenRequest() && scanner.isRunning
 
     override suspend fun lastResult(): ScanResult? = withContext(Dispatchers.IO) { scanner.lastResult() }
+
+    override suspend fun mediaItems(ids: List<Long>): List<MediaItem> = withContext(Dispatchers.IO) { media.items(ids) }
+
+    override suspend fun thumbnail(mediaId: Long, size: Long): ByteArray? =
+        withContext(Dispatchers.IO) { media.thumbnail(mediaId, size.toInt()) }
 
     override suspend fun trash(mediaIds: List<Long>): Boolean = unimplemented()
 

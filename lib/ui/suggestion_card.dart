@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'theme.dart';
 
-/// C03, tonal variant: the last scan's result. Not tappable until S04 exists.
+/// C03, tonal variant: the last scan's result.
 class SuggestionCard extends StatelessWidget {
   const SuggestionCard({
     super.key,

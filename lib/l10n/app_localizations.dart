@@ -588,6 +588,186 @@ abstract class AppLocalizations {
   /// **'Allow all'**
   String get limitedAccessAllowAll;
 
+  /// App bar title of the scan result screen. Max 28 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan results'**
+  String get resultsTitle;
+
+  /// Line under the big reclaimable size on the scan result screen, first part: it follows a size such as 950 MB, so it reads 950 MB can be freed from 19 groups. Wraps. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{can be freed from {count} group} other{can be freed from {count} groups}}'**
+  String resultsGroups(int count);
+
+  /// Second part of the line under the big size, and of the empty result line: items the scan could not read and left out. Shown only when {count} is above zero. Wraps. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} unreadable item skipped} other{{count} unreadable items skipped}}'**
+  String resultsSkipped(int count);
+
+  /// First part of the line of the empty scan result: how many photos the scan looked at. Wraps. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Looked at {count} photo} other{Looked at {count} photos}}'**
+  String resultsScanned(int count);
+
+  /// Joins two already translated parts of a line on the scan result screen with a middle dot. Keep the dot and the spaces unless the language uses another separator.
+  ///
+  /// In en, this message translates to:
+  /// **'{first} · {second}'**
+  String resultsJoin(String first, String second);
+
+  /// Screen-reader label of the row of filter chips on the scan result screen. Max 30 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter groups'**
+  String get filterLabel;
+
+  /// Filter chip: show every group. Max 16 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get filterAll;
+
+  /// Filter chip: show only groups of photos identical down to the byte. Max 20 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'100% identical'**
+  String get filterExact;
+
+  /// Filter chip: show only groups of photos taken in quick succession. Max 20 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Burst'**
+  String get filterBurst;
+
+  /// Title of a card of identical photos. {size} is the space the group frees, already formatted, e.g. 210 MB. Wraps. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'100% identical · frees {size}'**
+  String groupTitleExact(String size);
+
+  /// Title of a card of burst photos. {size} is the space the group frees, already formatted, e.g. 96 MB. Wraps. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Burst · frees {size}'**
+  String groupTitleBurst(String size);
+
+  /// Screen-reader label of the checkbox on a group card. Max 55 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Select all photos except the kept one'**
+  String get groupSelectLabel;
+
+  /// Badge on the photo of a group that stays after cleaning. Max 10 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep'**
+  String get thumbKeep;
+
+  /// Screen-reader label of a photo in a group card. {position} counts from 1. {state}: kept is the photo that stays, selected is picked for cleaning, other is not picked. Max 50 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{state, select, kept{Photo {position}, kept, not selected} selected{Photo {position}, selected} other{Photo {position}, not selected}}'**
+  String thumbLabel(int position, String state);
+
+  /// Screen-reader label of the last tile of a group card that opens the whole group; the tile itself shows +{count}. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Show {count} more photo} other{Show {count} more photos}}'**
+  String thumbMoreLabel(int count);
+
+  /// Title of the scan result screen when the scan found no groups. Max 38 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'No duplicate photos found'**
+  String get resultsEmptyTitle;
+
+  /// Button on the empty scan result that returns to Home. Max 24 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Home'**
+  String get resultsHomeButton;
+
+  /// Sentence of the scan result screen when the result cannot be read; it says nothing was deleted. Wraps. Max 80 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not read the scan result. Nothing was deleted.'**
+  String get resultsErrorBody;
+
+  /// Button on the scan result error that starts a new scan. Max 20 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan again'**
+  String get resultsRescanButton;
+
+  /// Title when the filter for identical photos has no group. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'No identical groups left'**
+  String get resultsFilterEmptyExact;
+
+  /// Title when the filter for burst photos has no group. Max 45 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'No burst groups left'**
+  String get resultsFilterEmptyBurst;
+
+  /// Sentence under the title when a filter has no group. Wraps. Max 60 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'The other groups are still there.'**
+  String get resultsFilterEmptyBody;
+
+  /// Button that clears the filter on the scan result screen. Max 20 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all'**
+  String get resultsShowAll;
+
+  /// Total line of the bar at the bottom of the screen: how many photos are selected and the space they take, {size} already formatted. Wraps. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} photo selected} other{{count} photos selected}} · {size}'**
+  String whatIfSelected(int count, String size);
+
+  /// Sentence in the selection bar: moved photos stay in the trash and still use {size} (already formatted) until deleted for good. Wraps. Max 90 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'In the trash, {size} still takes up space until you delete it for good.'**
+  String whatIfTrashNote(String size);
+
+  /// Main button of the selection bar: moves the selected photos to the trash. Wraps. Max 50 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to trash · undo within 30 days'**
+  String get whatIfTrashButton;
+
+  /// Button of the selection bar: deletes the selected photos for good. {size} is already formatted. Wraps. Max 50 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete for good · free {size} now'**
+  String whatIfDeleteButton(String size);
+
+  /// Button of the compact selection bar for very large text; it opens a sheet with the two actions. Wraps. Max 30 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Clean up {count} photo} other{Clean up {count} photos}}'**
+  String whatIfCleanButton(int count);
+
+  /// Screen-reader label of the selection bar. Max 30 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected photos'**
+  String get whatIfBarLabel;
+
+  /// Button that closes the sheet of the compact selection bar. Max 16 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get whatIfClose;
+
   /// Title of the Home empty state shown when photo access is not granted. Wraps, centered. Max 40 characters.
   ///
   /// In en, this message translates to:

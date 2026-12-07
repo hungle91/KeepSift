@@ -359,6 +359,176 @@ class AppLocalizationsPl extends AppLocalizations {
   String get limitedAccessAllowAll => 'Zezwól na wszystkie';
 
   @override
+  String get resultsTitle => 'Wyniki skanowania';
+
+  @override
+  String resultsGroups(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'można zwolnić z $count grupy',
+      many: 'można zwolnić z $count grup',
+      few: 'można zwolnić z $count grup',
+      one: 'można zwolnić z $count grupy',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsSkipped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'pominięto $count nieczytelnego elementu',
+      many: 'pominięto $count nieczytelnych elementów',
+      few: 'pominięto $count nieczytelne elementy',
+      one: 'pominięto $count nieczytelny element',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsScanned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sprawdzono $count zdjęcia',
+      many: 'Sprawdzono $count zdjęć',
+      few: 'Sprawdzono $count zdjęcia',
+      one: 'Sprawdzono $count zdjęcie',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsJoin(String first, String second) {
+    return '$first · $second';
+  }
+
+  @override
+  String get filterLabel => 'Filtruj grupy';
+
+  @override
+  String get filterAll => 'Wszystkie';
+
+  @override
+  String get filterExact => '100% identyczne';
+
+  @override
+  String get filterBurst => 'Zdjęcia seryjne';
+
+  @override
+  String groupTitleExact(String size) {
+    return '100% identyczne · zwalnia $size';
+  }
+
+  @override
+  String groupTitleBurst(String size) {
+    return 'Seria · zwalnia $size';
+  }
+
+  @override
+  String get groupSelectLabel =>
+      'Zaznacz wszystkie zdjęcia oprócz zachowywanego';
+
+  @override
+  String get thumbKeep => 'Zachowaj';
+
+  @override
+  String thumbLabel(int position, String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'kept': 'Zdjęcie $position, zachowywane, niezaznaczone',
+      'selected': 'Zdjęcie $position, zaznaczone',
+      'other': 'Zdjęcie $position, niezaznaczone',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String thumbMoreLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Pokaż jeszcze $count zdjęcia',
+      many: 'Pokaż jeszcze $count zdjęć',
+      few: 'Pokaż jeszcze $count zdjęcia',
+      one: 'Pokaż jeszcze $count zdjęcie',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get resultsEmptyTitle => 'Nie znaleziono zduplikowanych zdjęć';
+
+  @override
+  String get resultsHomeButton => 'Wróć do ekranu głównego';
+
+  @override
+  String get resultsErrorBody =>
+      'Nie można odczytać wyniku skanowania. Nic nie zostało usunięte.';
+
+  @override
+  String get resultsRescanButton => 'Skanuj ponownie';
+
+  @override
+  String get resultsFilterEmptyExact => 'Nie zostały żadne grupy identyczne';
+
+  @override
+  String get resultsFilterEmptyBurst =>
+      'Nie zostały żadne grupy zdjęć seryjnych';
+
+  @override
+  String get resultsFilterEmptyBody => 'Pozostałe grupy nadal są.';
+
+  @override
+  String get resultsShowAll => 'Pokaż wszystkie';
+
+  @override
+  String whatIfSelected(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Wybrano $count zdjęcia',
+      many: 'Wybrano $count zdjęć',
+      few: 'Wybrano $count zdjęcia',
+      one: 'Wybrano $count zdjęcie',
+    );
+    return '$_temp0 · $size';
+  }
+
+  @override
+  String whatIfTrashNote(String size) {
+    return 'W koszu $size nadal zajmują miejsce, dopóki nie usuniesz ich na stałe.';
+  }
+
+  @override
+  String get whatIfTrashButton => 'Przenieś do kosza · cofnij w ciągu 30 dni';
+
+  @override
+  String whatIfDeleteButton(String size) {
+    return 'Usuń na stałe · zwolnij $size od razu';
+  }
+
+  @override
+  String whatIfCleanButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Wyczyść $count zdjęcia',
+      many: 'Wyczyść $count zdjęć',
+      few: 'Wyczyść $count zdjęcia',
+      one: 'Wyczyść $count zdjęcie',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get whatIfBarLabel => 'Zaznaczone zdjęcia';
+
+  @override
+  String get whatIfClose => 'Zamknij';
+
+  @override
   String get homeNoAccessTitle => 'Brak dostępu do zdjęć';
 
   @override

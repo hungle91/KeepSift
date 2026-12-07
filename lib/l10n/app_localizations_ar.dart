@@ -371,6 +371,185 @@ class AppLocalizationsAr extends AppLocalizations {
   String get limitedAccessAllowAll => 'السماح بالكل';
 
   @override
+  String get resultsTitle => 'نتائج الفحص';
+
+  @override
+  String resultsGroups(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'يمكن تحرير المساحة من $count مجموعة',
+      many: 'يمكن تحرير المساحة من $count مجموعة',
+      few: 'يمكن تحرير المساحة من $count مجموعات',
+      two: 'يمكن تحرير المساحة من مجموعتين',
+      one: 'يمكن تحرير المساحة من مجموعة واحدة',
+      zero: 'يمكن تحرير المساحة من $count مجموعة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsSkipped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تم تخطي $count عنصر غير قابل للقراءة',
+      many: 'تم تخطي $count عنصرًا غير قابل للقراءة',
+      few: 'تم تخطي $count عناصر غير قابلة للقراءة',
+      two: 'تم تخطي عنصرين غير قابلين للقراءة',
+      one: 'تم تخطي عنصر واحد غير قابل للقراءة',
+      zero: 'تم تخطي $count عنصر غير قابل للقراءة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsScanned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تم فحص $count صورة',
+      many: 'تم فحص $count صورة',
+      few: 'تم فحص $count صور',
+      two: 'تم فحص صورتين',
+      one: 'تم فحص صورة واحدة',
+      zero: 'تم فحص $count صورة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsJoin(String first, String second) {
+    return '$first · $second';
+  }
+
+  @override
+  String get filterLabel => 'تصفية المجموعات';
+
+  @override
+  String get filterAll => 'الكل';
+
+  @override
+  String get filterExact => 'متطابقة 100%';
+
+  @override
+  String get filterBurst => 'لقطات متتابعة';
+
+  @override
+  String groupTitleExact(String size) {
+    return 'متطابقة 100% · تحرر $size';
+  }
+
+  @override
+  String groupTitleBurst(String size) {
+    return 'لقطات متتابعة · تحرر $size';
+  }
+
+  @override
+  String get groupSelectLabel => 'تحديد كل الصور باستثناء المحتفَظ بها';
+
+  @override
+  String get thumbKeep => 'احتفاظ';
+
+  @override
+  String thumbLabel(int position, String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'kept': 'الصورة $position، محتفَظ بها، غير محددة',
+      'selected': 'الصورة $position، محددة',
+      'other': 'الصورة $position، غير محددة',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String thumbMoreLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'عرض $count صورة أخرى',
+      many: 'عرض $count صورة أخرى',
+      few: 'عرض $count صور أخرى',
+      two: 'عرض صورتين أخريين',
+      one: 'عرض صورة أخرى',
+      zero: 'عرض $count صورة أخرى',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get resultsEmptyTitle => 'لم يتم العثور على صور مكررة';
+
+  @override
+  String get resultsHomeButton => 'العودة إلى الرئيسية';
+
+  @override
+  String get resultsErrorBody => 'تعذّرت قراءة نتيجة الفحص. لم يتم حذف أي شيء.';
+
+  @override
+  String get resultsRescanButton => 'فحص مرة أخرى';
+
+  @override
+  String get resultsFilterEmptyExact => 'لم تبقَ مجموعات متطابقة';
+
+  @override
+  String get resultsFilterEmptyBurst => 'لم تبقَ مجموعات لقطات متتابعة';
+
+  @override
+  String get resultsFilterEmptyBody => 'المجموعات الأخرى ما زالت موجودة.';
+
+  @override
+  String get resultsShowAll => 'عرض الكل';
+
+  @override
+  String whatIfSelected(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count صورة محددة',
+      many: '$count صورة محددة',
+      few: '$count صور محددة',
+      two: 'صورتان محددتان',
+      one: 'صورة واحدة محددة',
+      zero: '$count صورة محددة',
+    );
+    return '$_temp0 · $size';
+  }
+
+  @override
+  String whatIfTrashNote(String size) {
+    return 'في المهملات، تظل $size تشغل مساحة إلى أن تحذفها نهائيًا.';
+  }
+
+  @override
+  String get whatIfTrashButton => 'نقل إلى المهملات · تراجع خلال 30 يومًا';
+
+  @override
+  String whatIfDeleteButton(String size) {
+    return 'حذف نهائي · تحرير $size الآن';
+  }
+
+  @override
+  String whatIfCleanButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تنظيف $count صورة',
+      many: 'تنظيف $count صورة',
+      few: 'تنظيف $count صور',
+      two: 'تنظيف صورتين',
+      one: 'تنظيف صورة واحدة',
+      zero: 'تنظيف $count صورة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get whatIfBarLabel => 'الصور المحددة';
+
+  @override
+  String get whatIfClose => 'إغلاق';
+
+  @override
   String get homeNoAccessTitle => 'لا يوجد إذن لعرض الصور';
 
   @override

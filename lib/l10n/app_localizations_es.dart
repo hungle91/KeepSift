@@ -352,6 +352,169 @@ class AppLocalizationsEs extends AppLocalizations {
   String get limitedAccessAllowAll => 'Permitir todas';
 
   @override
+  String get resultsTitle => 'Resultados del análisis';
+
+  @override
+  String resultsGroups(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'se pueden liberar de $count grupos',
+      many: 'se pueden liberar de $count de grupos',
+      one: 'se pueden liberar de $count grupo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsSkipped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count elementos ilegibles omitidos',
+      many: '$count de elementos ilegibles omitidos',
+      one: '$count elemento ilegible omitido',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsScanned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Se revisaron $count fotos',
+      many: 'Se revisaron $count de fotos',
+      one: 'Se revisó $count foto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsJoin(String first, String second) {
+    return '$first · $second';
+  }
+
+  @override
+  String get filterLabel => 'Filtrar grupos';
+
+  @override
+  String get filterAll => 'Todos';
+
+  @override
+  String get filterExact => '100 % idénticas';
+
+  @override
+  String get filterBurst => 'Ráfagas';
+
+  @override
+  String groupTitleExact(String size) {
+    return '100 % idénticas · libera $size';
+  }
+
+  @override
+  String groupTitleBurst(String size) {
+    return 'Ráfaga · libera $size';
+  }
+
+  @override
+  String get groupSelectLabel =>
+      'Seleccionar todas las fotos menos la que se conserva';
+
+  @override
+  String get thumbKeep => 'Conservar';
+
+  @override
+  String thumbLabel(int position, String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'kept': 'Foto $position, se conserva, sin seleccionar',
+      'selected': 'Foto $position, seleccionada',
+      'other': 'Foto $position, sin seleccionar',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String thumbMoreLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ver $count fotos más',
+      many: 'Ver $count de fotos más',
+      one: 'Ver $count foto más',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get resultsEmptyTitle => 'No se encontraron fotos duplicadas';
+
+  @override
+  String get resultsHomeButton => 'Volver a Inicio';
+
+  @override
+  String get resultsErrorBody =>
+      'No se pudo leer el resultado del análisis. No se eliminó nada.';
+
+  @override
+  String get resultsRescanButton => 'Analizar de nuevo';
+
+  @override
+  String get resultsFilterEmptyExact => 'Ya no quedan grupos idénticos';
+
+  @override
+  String get resultsFilterEmptyBurst => 'Ya no quedan grupos de ráfagas';
+
+  @override
+  String get resultsFilterEmptyBody => 'Los demás grupos siguen ahí.';
+
+  @override
+  String get resultsShowAll => 'Mostrar todos';
+
+  @override
+  String whatIfSelected(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fotos seleccionadas',
+      many: '$count de fotos seleccionadas',
+      one: '$count foto seleccionada',
+    );
+    return '$_temp0 · $size';
+  }
+
+  @override
+  String whatIfTrashNote(String size) {
+    return 'En la papelera, $size siguen ocupando espacio hasta que los elimines definitivamente.';
+  }
+
+  @override
+  String get whatIfTrashButton => 'Mover a la papelera · deshacer en 30 días';
+
+  @override
+  String whatIfDeleteButton(String size) {
+    return 'Eliminar definitivamente · libera $size ya';
+  }
+
+  @override
+  String whatIfCleanButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Limpiar $count fotos',
+      many: 'Limpiar $count de fotos',
+      one: 'Limpiar $count foto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get whatIfBarLabel => 'Fotos seleccionadas';
+
+  @override
+  String get whatIfClose => 'Cerrar';
+
+  @override
   String get homeNoAccessTitle => 'Sin permiso para ver fotos';
 
   @override

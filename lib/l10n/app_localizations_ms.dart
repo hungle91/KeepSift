@@ -321,6 +321,156 @@ class AppLocalizationsMs extends AppLocalizations {
   String get limitedAccessAllowAll => 'Benarkan semua';
 
   @override
+  String get resultsTitle => 'Hasil imbasan';
+
+  @override
+  String resultsGroups(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'boleh dibebaskan daripada $count kumpulan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsSkipped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count item tidak boleh dibaca dilangkau',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsScanned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count foto diperiksa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsJoin(String first, String second) {
+    return '$first · $second';
+  }
+
+  @override
+  String get filterLabel => 'Tapis kumpulan';
+
+  @override
+  String get filterAll => 'Semua';
+
+  @override
+  String get filterExact => '100% serupa';
+
+  @override
+  String get filterBurst => 'Foto berturutan';
+
+  @override
+  String groupTitleExact(String size) {
+    return '100% serupa · membebaskan $size';
+  }
+
+  @override
+  String groupTitleBurst(String size) {
+    return 'Berturutan · membebaskan $size';
+  }
+
+  @override
+  String get groupSelectLabel => 'Pilih semua foto kecuali yang disimpan';
+
+  @override
+  String get thumbKeep => 'Simpan';
+
+  @override
+  String thumbLabel(int position, String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'kept': 'Foto $position, disimpan, tidak dipilih',
+      'selected': 'Foto $position, dipilih',
+      'other': 'Foto $position, tidak dipilih',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String thumbMoreLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Tunjuk $count foto lagi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get resultsEmptyTitle => 'Tiada foto pendua ditemui';
+
+  @override
+  String get resultsHomeButton => 'Kembali ke Utama';
+
+  @override
+  String get resultsErrorBody =>
+      'Hasil imbasan tidak dapat dibaca. Tiada apa yang dipadam.';
+
+  @override
+  String get resultsRescanButton => 'Imbas semula';
+
+  @override
+  String get resultsFilterEmptyExact => 'Tiada kumpulan serupa lagi';
+
+  @override
+  String get resultsFilterEmptyBurst => 'Tiada kumpulan foto berturutan lagi';
+
+  @override
+  String get resultsFilterEmptyBody => 'Kumpulan lain masih ada.';
+
+  @override
+  String get resultsShowAll => 'Tunjuk semua';
+
+  @override
+  String whatIfSelected(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count foto dipilih',
+    );
+    return '$_temp0 · $size';
+  }
+
+  @override
+  String whatIfTrashNote(String size) {
+    return 'Dalam sampah, $size masih menggunakan ruang sehingga anda memadamnya secara kekal.';
+  }
+
+  @override
+  String get whatIfTrashButton => 'Alih ke sampah · buat asal dalam 30 hari';
+
+  @override
+  String whatIfDeleteButton(String size) {
+    return 'Padam kekal · bebaskan $size sekarang';
+  }
+
+  @override
+  String whatIfCleanButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Bersihkan $count foto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get whatIfBarLabel => 'Foto dipilih';
+
+  @override
+  String get whatIfClose => 'Tutup';
+
+  @override
   String get homeNoAccessTitle => 'Tiada kebenaran melihat foto';
 
   @override

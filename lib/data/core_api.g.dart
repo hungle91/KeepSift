@@ -264,6 +264,84 @@ class DupGroup {
   }
 }
 
+/// A photo as the index shows it now. [uri] is the `content://` address, for the viewer
+/// and the system dialogs; Dart cannot draw it, so it asks [CoreHostApi.thumbnail].
+class MediaItem {
+  MediaItem({
+    required this.id,
+    required this.uri,
+    required this.sizeBytes,
+    required this.dateMillis,
+    this.folder,
+    required this.width,
+    required this.height,
+  });
+
+  int id;
+
+  String uri;
+
+  int sizeBytes;
+
+  /// When the photo was taken; the file's modified time if it has no taken time.
+  int dateMillis;
+
+  /// Null when MediaStore has no folder name.
+  String? folder;
+
+  int width;
+
+  int height;
+
+  List<Object?> _toList() {
+    return <Object?>[id, uri, sizeBytes, dateMillis, folder, width, height];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static MediaItem decode(Object result) {
+    result as List<Object?>;
+    return MediaItem(
+      id: result[0]! as int,
+      uri: result[1]! as String,
+      sizeBytes: result[2]! as int,
+      dateMillis: result[3]! as int,
+      folder: result[4] as String?,
+      width: result[5]! as int,
+      height: result[6]! as int,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! MediaItem || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(id, other.id) &&
+        _deepEquals(uri, other.uri) &&
+        _deepEquals(sizeBytes, other.sizeBytes) &&
+        _deepEquals(dateMillis, other.dateMillis) &&
+        _deepEquals(folder, other.folder) &&
+        _deepEquals(width, other.width) &&
+        _deepEquals(height, other.height);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'MediaItem(id: $id, uri: $uri, sizeBytes: $sizeBytes, dateMillis: $dateMillis, folder: $folder, width: $width, height: $height)';
+  }
+}
+
 /// Each scan ends with exactly one [ScanResult], [ScanCancelled] or [ScanFailed].
 sealed class ScanEvent {}
 
@@ -484,17 +562,20 @@ class _PigeonCodec extends StandardMessageCodec {
     } else if (value is DupGroup) {
       buffer.putUint8(136);
       writeValue(buffer, value.encode());
-    } else if (value is ScanProgress) {
+    } else if (value is MediaItem) {
       buffer.putUint8(137);
       writeValue(buffer, value.encode());
-    } else if (value is ScanResult) {
+    } else if (value is ScanProgress) {
       buffer.putUint8(138);
       writeValue(buffer, value.encode());
-    } else if (value is ScanCancelled) {
+    } else if (value is ScanResult) {
       buffer.putUint8(139);
       writeValue(buffer, value.encode());
-    } else if (value is ScanFailed) {
+    } else if (value is ScanCancelled) {
       buffer.putUint8(140);
+      writeValue(buffer, value.encode());
+    } else if (value is ScanFailed) {
+      buffer.putUint8(141);
       writeValue(buffer, value.encode());
     } else {
       super.writeValue(buffer, value);
@@ -527,12 +608,14 @@ class _PigeonCodec extends StandardMessageCodec {
       case 136:
         return DupGroup.decode(readValue(buffer)!);
       case 137:
-        return ScanProgress.decode(readValue(buffer)!);
+        return MediaItem.decode(readValue(buffer)!);
       case 138:
-        return ScanResult.decode(readValue(buffer)!);
+        return ScanProgress.decode(readValue(buffer)!);
       case 139:
-        return ScanCancelled.decode(readValue(buffer)!);
+        return ScanResult.decode(readValue(buffer)!);
       case 140:
+        return ScanCancelled.decode(readValue(buffer)!);
+      case 141:
         return ScanFailed.decode(readValue(buffer)!);
       default:
         return super.readValueOfType(type, buffer);
@@ -655,6 +738,48 @@ class CoreHostApi {
       isNullValid: true,
     );
     return pigeonVar_replyValue as ScanResult?;
+  }
+
+  /// The indexed photos among [ids], in no fixed order; an id no longer in the index is left out.
+  Future<List<MediaItem>> mediaItems(List<int> ids) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.keepsift.CoreHostApi.mediaItems$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[ids],
+    );
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
+    return (pigeonVar_replyValue! as List<Object?>).cast<MediaItem>();
+  }
+
+  /// A JPEG of at most [size] px a side, or null when the system cannot make one.
+  Future<Uint8List?> thumbnail(int mediaId, int size) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.keepsift.CoreHostApi.thumbnail$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[mediaId, size],
+    );
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
+    return pigeonVar_replyValue as Uint8List?;
   }
 
   /// False when the user dismisses the system confirmation dialog.

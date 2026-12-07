@@ -344,6 +344,162 @@ class AppLocalizationsDe extends AppLocalizations {
   String get limitedAccessAllowAll => 'Alle erlauben';
 
   @override
+  String get resultsTitle => 'Scan-Ergebnis';
+
+  @override
+  String resultsGroups(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'können aus $count Gruppen freigegeben werden',
+      one: 'können aus $count Gruppe freigegeben werden',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsSkipped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nicht lesbare Elemente übersprungen',
+      one: '$count nicht lesbares Element übersprungen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsScanned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Fotos angesehen',
+      one: '$count Foto angesehen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsJoin(String first, String second) {
+    return '$first · $second';
+  }
+
+  @override
+  String get filterLabel => 'Gruppen filtern';
+
+  @override
+  String get filterAll => 'Alle';
+
+  @override
+  String get filterExact => '100 % identisch';
+
+  @override
+  String get filterBurst => 'Serienbilder';
+
+  @override
+  String groupTitleExact(String size) {
+    return '100 % identisch · gibt $size frei';
+  }
+
+  @override
+  String groupTitleBurst(String size) {
+    return 'Serienbilder · gibt $size frei';
+  }
+
+  @override
+  String get groupSelectLabel => 'Alle Fotos außer dem behaltenen auswählen';
+
+  @override
+  String get thumbKeep => 'Behalten';
+
+  @override
+  String thumbLabel(int position, String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'kept': 'Foto $position, behalten, nicht ausgewählt',
+      'selected': 'Foto $position, ausgewählt',
+      'other': 'Foto $position, nicht ausgewählt',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String thumbMoreLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count weitere Fotos anzeigen',
+      one: '$count weiteres Foto anzeigen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get resultsEmptyTitle => 'Keine doppelten Fotos gefunden';
+
+  @override
+  String get resultsHomeButton => 'Zurück zum Start';
+
+  @override
+  String get resultsErrorBody =>
+      'Das Scan-Ergebnis konnte nicht gelesen werden. Es wurde nichts gelöscht.';
+
+  @override
+  String get resultsRescanButton => 'Erneut scannen';
+
+  @override
+  String get resultsFilterEmptyExact => 'Keine identischen Gruppen mehr';
+
+  @override
+  String get resultsFilterEmptyBurst => 'Keine Serienbild-Gruppen mehr';
+
+  @override
+  String get resultsFilterEmptyBody => 'Die anderen Gruppen sind noch da.';
+
+  @override
+  String get resultsShowAll => 'Alle anzeigen';
+
+  @override
+  String whatIfSelected(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Fotos ausgewählt',
+      one: '$count Foto ausgewählt',
+    );
+    return '$_temp0 · $size';
+  }
+
+  @override
+  String whatIfTrashNote(String size) {
+    return 'Im Papierkorb belegen $size weiterhin Speicher, bis du sie endgültig löschst.';
+  }
+
+  @override
+  String get whatIfTrashButton => 'In den Papierkorb · 30 Tage rückgängig';
+
+  @override
+  String whatIfDeleteButton(String size) {
+    return 'Endgültig löschen · $size sofort frei';
+  }
+
+  @override
+  String whatIfCleanButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Fotos bereinigen',
+      one: '$count Foto bereinigen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get whatIfBarLabel => 'Ausgewählte Fotos';
+
+  @override
+  String get whatIfClose => 'Schließen';
+
+  @override
   String get homeNoAccessTitle => 'Kein Zugriff auf Fotos';
 
   @override

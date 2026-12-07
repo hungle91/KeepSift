@@ -307,6 +307,155 @@ class AppLocalizationsZh extends AppLocalizations {
   String get limitedAccessAllowAll => '全部允许';
 
   @override
+  String get resultsTitle => '扫描结果';
+
+  @override
+  String resultsGroups(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '可从 $count 组中释放',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsSkipped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已跳过 $count 个无法读取的项目',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsScanned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已查看 $count 张照片',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsJoin(String first, String second) {
+    return '$first · $second';
+  }
+
+  @override
+  String get filterLabel => '筛选分组';
+
+  @override
+  String get filterAll => '全部';
+
+  @override
+  String get filterExact => '100% 相同';
+
+  @override
+  String get filterBurst => '连拍';
+
+  @override
+  String groupTitleExact(String size) {
+    return '100% 相同 · 可释放 $size';
+  }
+
+  @override
+  String groupTitleBurst(String size) {
+    return '连拍 · 可释放 $size';
+  }
+
+  @override
+  String get groupSelectLabel => '选择除保留照片外的所有照片';
+
+  @override
+  String get thumbKeep => '保留';
+
+  @override
+  String thumbLabel(int position, String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'kept': '第 $position 张照片，保留，未选择',
+      'selected': '第 $position 张照片，已选择',
+      'other': '第 $position 张照片，未选择',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String thumbMoreLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '再显示 $count 张照片',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get resultsEmptyTitle => '未发现重复照片';
+
+  @override
+  String get resultsHomeButton => '返回首页';
+
+  @override
+  String get resultsErrorBody => '无法读取扫描结果。未删除任何内容。';
+
+  @override
+  String get resultsRescanButton => '重新扫描';
+
+  @override
+  String get resultsFilterEmptyExact => '没有 100% 相同的分组了';
+
+  @override
+  String get resultsFilterEmptyBurst => '没有连拍分组了';
+
+  @override
+  String get resultsFilterEmptyBody => '其他分组仍然存在。';
+
+  @override
+  String get resultsShowAll => '显示全部';
+
+  @override
+  String whatIfSelected(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已选 $count 张照片',
+    );
+    return '$_temp0 · $size';
+  }
+
+  @override
+  String whatIfTrashNote(String size) {
+    return '在回收站中，$size 仍会占用空间，直到你彻底删除。';
+  }
+
+  @override
+  String get whatIfTrashButton => '移至回收站 · 30 天内可撤销';
+
+  @override
+  String whatIfDeleteButton(String size) {
+    return '彻底删除 · 立即释放 $size';
+  }
+
+  @override
+  String whatIfCleanButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '清理 $count 张照片',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get whatIfBarLabel => '已选照片';
+
+  @override
+  String get whatIfClose => '关闭';
+
+  @override
   String get homeNoAccessTitle => '没有查看照片的权限';
 
   @override
@@ -622,6 +771,155 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get limitedAccessAllowAll => '全部允許';
+
+  @override
+  String get resultsTitle => '掃描結果';
+
+  @override
+  String resultsGroups(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '可從 $count 組中釋出',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsSkipped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已略過 $count 個無法讀取的項目',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsScanned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已查看 $count 張相片',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsJoin(String first, String second) {
+    return '$first · $second';
+  }
+
+  @override
+  String get filterLabel => '篩選群組';
+
+  @override
+  String get filterAll => '全部';
+
+  @override
+  String get filterExact => '100% 相同';
+
+  @override
+  String get filterBurst => '連拍';
+
+  @override
+  String groupTitleExact(String size) {
+    return '100% 相同 · 可釋出 $size';
+  }
+
+  @override
+  String groupTitleBurst(String size) {
+    return '連拍 · 可釋出 $size';
+  }
+
+  @override
+  String get groupSelectLabel => '選取保留相片以外的所有相片';
+
+  @override
+  String get thumbKeep => '保留';
+
+  @override
+  String thumbLabel(int position, String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'kept': '第 $position 張相片，保留，未選取',
+      'selected': '第 $position 張相片，已選取',
+      'other': '第 $position 張相片，未選取',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String thumbMoreLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '再顯示 $count 張相片',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get resultsEmptyTitle => '未發現重複相片';
+
+  @override
+  String get resultsHomeButton => '返回首頁';
+
+  @override
+  String get resultsErrorBody => '無法讀取掃描結果。未刪除任何內容。';
+
+  @override
+  String get resultsRescanButton => '重新掃描';
+
+  @override
+  String get resultsFilterEmptyExact => '沒有 100% 相同的群組了';
+
+  @override
+  String get resultsFilterEmptyBurst => '沒有連拍群組了';
+
+  @override
+  String get resultsFilterEmptyBody => '其他群組仍然存在。';
+
+  @override
+  String get resultsShowAll => '顯示全部';
+
+  @override
+  String whatIfSelected(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已選 $count 張相片',
+    );
+    return '$_temp0 · $size';
+  }
+
+  @override
+  String whatIfTrashNote(String size) {
+    return '在垃圾桶中，$size 仍會佔用空間，直到你永久刪除。';
+  }
+
+  @override
+  String get whatIfTrashButton => '移至垃圾桶 · 30 天內可復原';
+
+  @override
+  String whatIfDeleteButton(String size) {
+    return '永久刪除 · 立即釋出 $size';
+  }
+
+  @override
+  String whatIfCleanButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '清理 $count 張相片',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get whatIfBarLabel => '已選相片';
+
+  @override
+  String get whatIfClose => '關閉';
 
   @override
   String get homeNoAccessTitle => '沒有檢視相片的權限';
