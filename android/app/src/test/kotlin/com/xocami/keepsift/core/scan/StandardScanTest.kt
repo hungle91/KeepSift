@@ -317,6 +317,32 @@ class StandardScanTest {
     }
 
     @Test
+    fun `photos that leave the index during stage 1 leave their groups, and the scan ends with a result`() {
+        photo(1, bytes(1000), minutes = 0)
+        photo(2, bytes(1000), minutes = 0)
+        photo(3, bytes(1000), minutes = 0)
+        photo(4, bytes(2000))
+        photo(5, bytes(2000))
+        val scan = StandardScan(
+            db = db,
+            refreshIndex = { _, _ -> db.mediaIndex().upsert(library); emptyMap() },
+            exact = ExactGroupFinder(db) { id ->
+                // As a delete from the trash would, while stage 1 reads the files.
+                if (id == 5L) db.mediaIndex().delete(listOf(1L, 5L))
+                channel(files.getValue(id))
+            },
+            hasher = ThumbnailHasher(db) { _, _ -> fallingGradient() },
+            now = { 1 },
+        )
+
+        val result = scan.run(CancellationSignal()) { _, _, _ -> }
+
+        assertEquals(listOf(listOf(2L, 3L)), result.groups.map { it.memberIds })
+        assertEquals(GroupType.EXACT, result.groups.single().type)
+        assertEquals(1000L, result.bytesReclaimable)
+    }
+
+    @Test
     fun `no result is stored before the first scan`() {
         assertNull(storedResult(db))
     }

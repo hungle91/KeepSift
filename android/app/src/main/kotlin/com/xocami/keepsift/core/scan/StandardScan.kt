@@ -84,14 +84,16 @@ internal fun burstCandidates(images: Collection<MediaEntry>, exact: ExactGroups)
 
 /**
  * Keeper groups, largest reclaimable first. An exact group whose representative is in a burst joins
- * that burst, its copies sharing the representative's sharpness, so no item is in two groups.
+ * that burst, its copies sharing the representative's sharpness, so no item is in two groups. A photo
+ * that left [images] during the scan, such as one deleted from the trash, is left out of its group.
  */
 internal fun scanGroups(
-    exact: List<List<Long>>,
+    exactFound: List<List<Long>>,
     bursts: List<List<Long>>,
     images: Map<Long, MediaEntry>,
     sharpness: Map<Long, Double?>,
 ): List<DupGroupEntry> {
+    val exact = exactFound.map { ids -> ids.filter(images::containsKey) }.filter { it.size >= 2 }
     val exactByRepresentative = exact.associateBy { it.first() }
     val joined = mutableSetOf<Long>()
     val burstGroups = bursts.map { burst ->
