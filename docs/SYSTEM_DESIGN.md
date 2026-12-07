@@ -113,7 +113,7 @@ Hai chế độ quét (`ScanMode`) đều chạy tầng 1; chúng chỉ khác c�
 3. Tạo ứng viên:
    - **Quét chuẩn** (`standard`, Free), tìm nhóm chụp liên tiếp (`BurstGroupFinder`): sắp theo `DATE_TAKEN`; chỉ so sánh các cặp cách nhau ≤ W → O(n·k). Ảnh không có `DATE_TAKEN` không được xét ở chế độ này.
    - **Quét toàn thư viện** (`fullLibrary`, Pro), tìm nhóm ảnh tương tự: BK-tree theo khoảng cách Hamming trên toàn bộ ảnh.
-4. Điều kiện nhóm (`SimilarGroups.kt`, dùng chung cho hai chế độ): Hamming ≤ T; cùng hướng theo `sign(WIDTH − HEIGHT)` của `media_index`, ảnh vuông chỉ ghép với ảnh vuông; tỉ lệ khung `max(r1, r2) / min(r1, r2) ≤ 1,1` `[DECISION]` (4:3 không ghép với 3:2 hay 16:9). Ảnh có `WIDTH` hoặc `HEIGHT` bằng 0, chưa có đủ giá trị tầng 2, hoặc tối (`brightness < 40`, `[HYP]`: trên bộ ảnh thử ảnh tối sáng nhất là 31,9, ảnh thường tối nhất là 57,3, xem [DHASH_CALIBRATION.md](DHASH_CALIBRATION.md)) không được ghép và không tính là bỏ qua. `WIDTH/HEIGHT` của MediaStore không tính EXIF orientation, nhưng hai ảnh lệch hướng như vậy gần như không có dHash gần nhau, nên chỉ mất recall. `T`, `W` là hằng cấu hình, hiệu chỉnh bằng bộ ảnh thử (§11, [DHASH_CALIBRATION.md](DHASH_CALIBRATION.md)): **T=6, W=30 phút**, T lớn nhất không nhầm cặp ảnh thường nào trên 5 seed. Ảnh tối cùng cảnh và ảnh chụp màn hình cùng app trùng hash ở mọi T, nên bị loại khỏi tầng 2 (ảnh chụp màn hình ở bước 1, ảnh tối theo `brightness` dưới ngưỡng `[HYP]` ở bước này) và chỉ được xét ở tầng 1. Hai giá trị mới chỉ đo trên ảnh tổng hợp; cần kiểm lại trên ảnh thật (§11 mục 4). Ngưỡng lỏng (CleanMax dùng 10/64 với aHash `[REA]`) là nguyên nhân nhầm ảnh tối/ảnh chụp màn hình.
+4. Điều kiện nhóm (`SimilarGroups.kt`, dùng chung cho hai chế độ): Hamming ≤ T; cùng hướng theo `sign(WIDTH − HEIGHT)` của `media_index`, ảnh vuông chỉ ghép với ảnh vuông; tỉ lệ khung `max(r1, r2) / min(r1, r2) ≤ 1,1` `[DECISION]` (4:3 không ghép với 3:2 hay 16:9). Ảnh có `WIDTH` hoặc `HEIGHT` bằng 0, chưa có đủ giá trị tầng 2, hoặc tối (`brightness < 40`, `[HYP]`: trên bộ ảnh thử ảnh tối sáng nhất là 31,9, ảnh thường tối nhất là 57,3, xem [DHASH_CALIBRATION.md](DHASH_CALIBRATION.md)) không được ghép và không tính là bỏ qua. `WIDTH/HEIGHT` của MediaStore không tính EXIF orientation, nhưng hai ảnh lệch hướng như vậy gần như không có dHash gần nhau, nên chỉ mất recall. `T`, `W` là hằng cấu hình, hiệu chỉnh bằng bộ ảnh thử (§11, [DHASH_CALIBRATION.md](DHASH_CALIBRATION.md)): **T=6, W=30 phút**, T lớn nhất không nhầm cặp ảnh thường nào trên 5 seed. Ảnh tối cùng cảnh và ảnh chụp màn hình cùng app trùng hash ở mọi T, nên bị loại khỏi tầng 2 (ảnh chụp màn hình ở bước 1, ảnh tối theo `brightness` dưới ngưỡng `[HYP]` ở bước này) và chỉ được xét ở tầng 1. Hai giá trị mới chỉ đo trên ảnh tổng hợp; cần kiểm lại trên ảnh thật (§11 mục 4, #120). Ngưỡng lỏng (CleanMax dùng 10/64 với aHash `[REA]`) là nguyên nhân nhầm ảnh tối/ảnh chụp màn hình.
 5. Gộp nhóm bằng liên kết thành phần, xét các cặp theo Hamming tăng dần rồi theo id (tất định, liên kết mạnh vào trước). Hai cụm chỉ gộp khi nhóm sau khi gộp có ≤ 30 ảnh và mọi cặp trong nhóm có Hamming ≤ 2T, cùng hướng và tỉ lệ khung gần nhau như bước 4, để cắt "chuỗi" ảnh khác dần nhau và không để một ảnh ở giữa kéo 4:3 và 3:2 vào chung nhóm `[DECISION]`. Kết quả: nhóm từ 2 ảnh, `media_id` sắp tăng dần, các nhóm sắp theo id đầu tiên. Đại diện của một nhóm trùng 100% có thể nằm thêm trong một nhóm chụp liên tiếp. Khi đó cả nhóm trùng 100% được nhập vào nhóm chụp liên tiếp đó (loại `burst`, không chọn sẵn) và các bản sao dùng `sharpness` của đại diện, để mỗi mục thuộc tối đa một nhóm: không ảnh nào vừa là ảnh giữ ở nhóm này vừa bị đề xuất xoá ở nhóm khác, và dung lượng lấy lại được không bị đếm hai lần `[DECISION]` (`scanGroups`, `core/scan/StandardScan.kt`). Nhóm gộp có thể quá 30 ảnh vì cộng thêm bản sao, và tham số `count` của lý do tính cả bản sao.
 6. Bước 2 chạy song song bằng pool nhỏ (số lõi − 1). Chỉ luồng gọi ghi DB, theo lô 200 dòng mỗi transaction, và gọi `onProgress`. Huỷ được: signal được truyền vào `loadThumbnail`, các dòng đã xong được ghi, mỗi dòng có đủ ba giá trị hoặc không có.
 
@@ -149,7 +149,7 @@ Hai chế độ quét (`ScanMode`) đều chạy tầng 1; chúng chỉ khác c�
 - **Khôi phục**: `createTrashRequest(..., false)`.
 - Đọc danh sách thùng rác bằng truy vấn với `QUERY_ARG_MATCH_TRASHED`; chỉ thấy mục app có quyền xem. Đã thử (#10) trên emulator Android 17 và Xiaomi 13T Android 16: không có quyền ảnh chỉ thấy mục của app; có quyền ảnh và video thấy cả mục Google Photos và Thư viện Xiaomi chuyển vào; đọc được `DATE_EXPIRES` (30 ngày). `OWNER_PACKAGE_NAME` là app tạo tệp, không phải app đã chuyển. `RELATIVE_PATH` đổi thành `.trash-storage/...` trên Android 17, không đổi trên Android 16. Quyền một phần và hãng khác chưa thử `[HYP]`.
 - Ghi `cleanup_log(ts, action, count, bytes)` sau khi người dùng xác nhận.
-- Mỗi yêu cầu tối đa **2000 URI**, quá số này ném `IllegalArgumentException` (đo trên emulator Android 17, máy hãng chưa thử). `[DECISION]` Chia lô 2000, mỗi lô một hộp thoại. Người dùng huỷ (`RESULT_CANCELED`): giữ nguyên lựa chọn, không ghi log cho lô bị huỷ và dừng các lô sau. Kết quả từng máy: [TRASH_DEVICE_TEST.md](TRASH_DEVICE_TEST.md).
+- Mỗi yêu cầu tối đa **2000 URI**, quá số này ném `IllegalArgumentException` (đo trên emulator Android 17, máy hãng chưa thử, #119). `[DECISION]` Chia lô 2000, mỗi lô một hộp thoại. Người dùng huỷ (`RESULT_CANCELED`): giữ nguyên lựa chọn, không ghi log cho lô bị huỷ và dừng các lô sau. Kết quả từng máy: [TRASH_DEVICE_TEST.md](TRASH_DEVICE_TEST.md).
 - **Chuyển thùng rác đã làm** (#49). S04 và S05 chỉ gửi ảnh; từ #53 `ActionExecutor` tra mục qua `MediaStore.Files` nên nhận cả video:
   - Dart chia lô: `CleanupViewModel` (`lib/logic/`) gọi `CoreHostApi.trash` cho từng lô 2000 id. Mỗi lần gọi `ActionExecutor` (`core/action/`) mở đúng một hộp thoại qua `startIntentSenderForResult`, và `MainActivity` chuyển `onActivityResult` về nó.
   - Trước hộp thoại, native truy vấn `MATCH_INCLUDE`. Mục đã mất hoặc đã ở thùng rác bị bỏ ra, không báo; không còn mục nào thì không mở hộp thoại.
@@ -290,9 +290,9 @@ Mục tiêu (cần đo, đều là `[HYP]`): quét ban đầu 20.000 ảnh ≤ v
 1. **Bộ ảnh thử tổng hợp**: sinh ảnh gốc + biến thể (đổi kích thước, JPEG chất lượng khác, cắt viền, đổi sáng, xoay 90°, ảnh chụp liên tiếp, ảnh chụp màn hình giống nhau) kèm nhãn đúng/sai. Công cụ: `dart run tool/gen_testset.dart [seed] [thư mục]`, mặc định ghi vào `build/testset/` (không commit): `images/`, `images.csv` (kích thước, nhóm, loại biến thể, thời điểm chụp giả lập) và `pairs.csv` (mọi cặp; `same` = 1 khi cùng nhóm). Cùng nhóm là cùng một cảnh, gồm cả bản xoay 90°, nên khi đo recall cần tách theo loại biến thể.
 2. **Đo precision/recall** của dHash theo T và W; chọn ngưỡng theo mục tiêu **precision cao** (nhầm ảnh khác nhau là rủi ro xoá nhầm, nghiêm trọng hơn bỏ sót). Công cụ và kết quả: [DHASH_CALIBRATION.md](DHASH_CALIBRATION.md).
 3. Unit test: dHash, nhóm exact, union-find giới hạn nhóm, Recommender (điểm và mã lý do), `WhatIfCalculator`, quy tắc screenshot.
-4. Instrumented test trên thiết bị/emulator: MediaStore thật, trash/restore, rút quyền giữa chừng, Android 11/13/14.
+4. Instrumented test trên thiết bị/emulator: MediaStore thật, trash/restore, rút quyền giữa chừng, Android 11/13/14 (#81). Kiểm lại T, W và ngưỡng ảnh tối trên ảnh thật (#120).
 5. Benchmark: 5k/20k/50k ảnh; đo thời gian, RAM, pin.
-6. Thử hộp thoại trash trên ít nhất 2 hãng máy (hành vi OEM khác nhau `[HYP]`).
+6. Thử hộp thoại trash trên ít nhất 2 hãng máy (hành vi OEM khác nhau `[HYP]`). Đã thử emulator Android 17 và một phần trên Xiaomi 13T ([TRASH_DEVICE_TEST.md](TRASH_DEVICE_TEST.md)); hãng thứ hai và Android 11: #119.
 
 ## 12. Cấu trúc dự án và build
 
@@ -344,7 +344,7 @@ Chỉ sự kiện cần ra quyết định: `scan_started/completed(mode, count,
 
 **Đã chốt (2026-12-05): tên `KeepSift`, package `com.xocami.keepsift`.** Tên không dịch.
 
-Chủ dự án đã tra `KeepSift` trên Google Play, Apple App Store và Google Search, chưa thấy ai dùng. Tìm nhanh trên web cũng không thấy trùng tên. WIPO Global Brand Database, USPTO, EUIPO và Cục Sở hữu trí tuệ Việt Nam: chưa có ghi nhận đã tra `[HYP]`.
+Chủ dự án đã tra `KeepSift` trên Google Play, Apple App Store và Google Search, chưa thấy ai dùng. Tìm nhanh trên web cũng không thấy trùng tên. WIPO Global Brand Database, USPTO, EUIPO và Cục Sở hữu trí tuệ Việt Nam: chưa có ghi nhận đã tra `[HYP]` (#121).
 
 Tên tạm trước đó, `SpaceSense`, bị bỏ vì:
 
@@ -451,9 +451,9 @@ Riêng `zh-HK` và `zh-MO`, Flutter mặc định chọn giản thể, lệch v�
 
 ## 17. Việc cần làm ngay
 
-1. Dựng dự án Flutter + module Kotlin, sinh cầu Pigeon cho `startScan/cancelScan/getStorageSummary/trash/restore`.
-2. Viết bộ ảnh thử và hiệu chỉnh ngưỡng (giai đoạn 0).
-3. Thử trash/restore/liệt kê thùng rác trên máy thật.
-4. Chốt tên sản phẩm và package. (Xong, §15.1.)
+1. Dựng dự án Flutter + module Kotlin, sinh cầu Pigeon cho `startScan/cancelScan/getStorageSummary/trash/restore`. (Xong.)
+2. Viết bộ ảnh thử và hiệu chỉnh ngưỡng (giai đoạn 0). (Xong trên ảnh tổng hợp, [DHASH_CALIBRATION.md](DHASH_CALIBRATION.md); ảnh thật: #120.)
+3. Thử trash/restore/liệt kê thùng rác trên máy thật. (Emulator Android 17 và Xiaomi 13T, [TRASH_DEVICE_TEST.md](TRASH_DEVICE_TEST.md); hãng thứ hai và Android 11: #119.)
+4. Chốt tên sản phẩm và package. (Xong, §15.1; tra nhãn hiệu: #121.)
 5. Chuẩn bị bản nháp Data safety và giải trình quyền ảnh/video. (Bản nháp: [PLAY_DATA_SAFETY.md](PLAY_DATA_SAFETY.md).)
-6. Dựng hạ tầng l10n: `l10n.yaml`, `app_en.arb` đầu tiên, 19 ARB rỗng, `locales_config.xml`, script sinh `strings.xml` native, CI kiểm tra ARB.
+6. Dựng hạ tầng l10n: `l10n.yaml`, `app_en.arb` đầu tiên, 19 ARB rỗng, `locales_config.xml`, script sinh `strings.xml` native, CI kiểm tra ARB. (Xong.)
