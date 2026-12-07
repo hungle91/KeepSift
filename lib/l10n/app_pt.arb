@@ -125,5 +125,17 @@
   "compareErrorBody": "O arquivo pode ter sido apagado ou estar danificado.",
   "compareBack": "Voltar",
   "compareInfoTime": "{width} × {height} · {size} · {when}",
-  "compareInfoDate": "{width} × {height} · {size} · {when}"
+  "compareInfoDate": "{width} × {height} · {size} · {when}",
+  "groupScreenPhotos": "{count, plural, one{{count} foto} many{{count} de fotos} other{{count} fotos}}",
+  "groupFallbackTitle": "Grupo de fotos",
+  "groupKeepThis": "Manter esta foto",
+  "groupSelectPhoto": "Selecionar foto {position}",
+  "groupPhotoLabel": "{state, select, kept{Ver foto {position}, mantida} other{Ver foto {position}}}",
+  "groupPhotoInfo": "{date} {time} · {size}",
+  "groupPhotoInfoFolder": "{date} {time} · {size} · {folder}",
+  "groupEmptyTitle": "Este grupo não existe mais",
+  "groupEmptyBody": "As fotos foram apagadas ou alteradas em outro lugar.",
+  "groupEmptyButton": "Voltar aos resultados",
+  "groupErrorTitle": "Não foi possível ler este grupo",
+  "groupErrorBody": "Nada foi apagado."
 }

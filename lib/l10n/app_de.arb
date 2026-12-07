@@ -125,5 +125,17 @@
   "compareErrorBody": "Die Datei wurde evtl. gelöscht oder ist beschädigt.",
   "compareBack": "Zurück",
   "compareInfoTime": "{width} × {height} · {size} · {when}",
-  "compareInfoDate": "{width} × {height} · {size} · {when}"
+  "compareInfoDate": "{width} × {height} · {size} · {when}",
+  "groupScreenPhotos": "{count, plural, one{{count} Foto} other{{count} Fotos}}",
+  "groupFallbackTitle": "Fotogruppe",
+  "groupKeepThis": "Dieses Foto behalten",
+  "groupSelectPhoto": "Foto {position} auswählen",
+  "groupPhotoLabel": "{state, select, kept{Foto {position} ansehen, behalten} other{Foto {position} ansehen}}",
+  "groupPhotoInfo": "{date} {time} · {size}",
+  "groupPhotoInfoFolder": "{date} {time} · {size} · {folder}",
+  "groupEmptyTitle": "Diese Gruppe gibt es nicht mehr",
+  "groupEmptyBody": "Die Fotos wurden gelöscht oder anderswo geändert.",
+  "groupEmptyButton": "Zurück zu den Ergebnissen",
+  "groupErrorTitle": "Gruppe nicht lesbar",
+  "groupErrorBody": "Es wurde nichts gelöscht."
 }

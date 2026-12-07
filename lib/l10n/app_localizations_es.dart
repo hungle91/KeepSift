@@ -599,4 +599,77 @@ class AppLocalizationsEs extends AppLocalizations {
 
     return '$width × $height · $size · $whenString';
   }
+
+  @override
+  String groupScreenPhotos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fotos',
+      many: '$count de fotos',
+      one: '$count foto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupFallbackTitle => 'Grupo de fotos';
+
+  @override
+  String get groupKeepThis => 'Conservar esta foto';
+
+  @override
+  String groupSelectPhoto(int position) {
+    return 'Seleccionar foto $position';
+  }
+
+  @override
+  String groupPhotoLabel(int position, String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'kept': 'Ver foto $position, conservada',
+      'other': 'Ver foto $position',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String groupPhotoInfo(DateTime date, DateTime time, String size) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$dateString $timeString · $size';
+  }
+
+  @override
+  String groupPhotoInfoFolder(
+    DateTime date,
+    DateTime time,
+    String size,
+    String folder,
+  ) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$dateString $timeString · $size · $folder';
+  }
+
+  @override
+  String get groupEmptyTitle => 'Este grupo ya no existe';
+
+  @override
+  String get groupEmptyBody =>
+      'Las fotos se borraron o cambiaron en otro sitio.';
+
+  @override
+  String get groupEmptyButton => 'Volver a los resultados';
+
+  @override
+  String get groupErrorTitle => 'No se puede leer este grupo';
+
+  @override
+  String get groupErrorBody => 'No se ha borrado nada.';
 }

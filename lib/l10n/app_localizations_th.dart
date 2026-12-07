@@ -548,4 +548,74 @@ class AppLocalizationsTh extends AppLocalizations {
 
     return '$width × $height · $size · $whenString';
   }
+
+  @override
+  String groupScreenPhotos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count รูป',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupFallbackTitle => 'กลุ่มรูปภาพ';
+
+  @override
+  String get groupKeepThis => 'เก็บรูปนี้ไว้';
+
+  @override
+  String groupSelectPhoto(int position) {
+    return 'เลือกรูปที่ $position';
+  }
+
+  @override
+  String groupPhotoLabel(int position, String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'kept': 'ดูรูปที่ $position เก็บไว้',
+      'other': 'ดูรูปที่ $position',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String groupPhotoInfo(DateTime date, DateTime time, String size) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$dateString $timeString · $size';
+  }
+
+  @override
+  String groupPhotoInfoFolder(
+    DateTime date,
+    DateTime time,
+    String size,
+    String folder,
+  ) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$dateString $timeString · $size · $folder';
+  }
+
+  @override
+  String get groupEmptyTitle => 'ไม่มีกลุ่มนี้แล้ว';
+
+  @override
+  String get groupEmptyBody => 'รูปถูกลบหรือเปลี่ยนแปลงจากที่อื่น';
+
+  @override
+  String get groupEmptyButton => 'กลับไปที่ผลลัพธ์';
+
+  @override
+  String get groupErrorTitle => 'อ่านกลุ่มนี้ไม่ได้';
+
+  @override
+  String get groupErrorBody => 'ยังไม่มีอะไรถูกลบ';
 }

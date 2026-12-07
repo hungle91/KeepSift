@@ -125,5 +125,17 @@
   "compareErrorBody": "File mungkin sudah dihapus atau rusak.",
   "compareBack": "Kembali",
   "compareInfoTime": "{width} × {height} · {size} · {when}",
-  "compareInfoDate": "{width} × {height} · {size} · {when}"
+  "compareInfoDate": "{width} × {height} · {size} · {when}",
+  "groupScreenPhotos": "{count, plural, other{{count} foto}}",
+  "groupFallbackTitle": "Grup foto",
+  "groupKeepThis": "Simpan foto ini",
+  "groupSelectPhoto": "Pilih foto {position}",
+  "groupPhotoLabel": "{state, select, kept{Lihat foto {position}, disimpan} other{Lihat foto {position}}}",
+  "groupPhotoInfo": "{date} {time} · {size}",
+  "groupPhotoInfoFolder": "{date} {time} · {size} · {folder}",
+  "groupEmptyTitle": "Grup ini sudah tidak ada",
+  "groupEmptyBody": "Foto sudah dihapus atau diubah di tempat lain.",
+  "groupEmptyButton": "Kembali ke hasil",
+  "groupErrorTitle": "Grup ini tidak bisa dibaca",
+  "groupErrorBody": "Tidak ada yang dihapus."
 }

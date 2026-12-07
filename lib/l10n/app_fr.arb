@@ -125,5 +125,17 @@
   "compareErrorBody": "Le fichier a peut-être été supprimé ou est endommagé.",
   "compareBack": "Retour",
   "compareInfoTime": "{width} × {height} · {size} · {when}",
-  "compareInfoDate": "{width} × {height} · {size} · {when}"
+  "compareInfoDate": "{width} × {height} · {size} · {when}",
+  "groupScreenPhotos": "{count, plural, one{{count} photo} many{{count} de photos} other{{count} photos}}",
+  "groupFallbackTitle": "Groupe de photos",
+  "groupKeepThis": "Garder cette photo",
+  "groupSelectPhoto": "Sélectionner la photo {position}",
+  "groupPhotoLabel": "{state, select, kept{Voir la photo {position}, conservée} other{Voir la photo {position}}}",
+  "groupPhotoInfo": "{date} {time} · {size}",
+  "groupPhotoInfoFolder": "{date} {time} · {size} · {folder}",
+  "groupEmptyTitle": "Ce groupe n’existe plus",
+  "groupEmptyBody": "Les photos ont été supprimées ou modifiées ailleurs.",
+  "groupEmptyButton": "Retour aux résultats",
+  "groupErrorTitle": "Impossible de lire ce groupe",
+  "groupErrorBody": "Rien n’a été supprimé."
 }

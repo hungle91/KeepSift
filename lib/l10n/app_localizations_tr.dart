@@ -582,4 +582,76 @@ class AppLocalizationsTr extends AppLocalizations {
 
     return '$width × $height · $size · $whenString';
   }
+
+  @override
+  String groupScreenPhotos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fotoğraf',
+      one: '$count fotoğraf',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupFallbackTitle => 'Fotoğraf grubu';
+
+  @override
+  String get groupKeepThis => 'Bu fotoğrafı tut';
+
+  @override
+  String groupSelectPhoto(int position) {
+    return '$position. fotoğrafı seç';
+  }
+
+  @override
+  String groupPhotoLabel(int position, String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'kept': '$position. fotoğrafı göster, tutulan',
+      'other': '$position. fotoğrafı göster',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String groupPhotoInfo(DateTime date, DateTime time, String size) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$dateString $timeString · $size';
+  }
+
+  @override
+  String groupPhotoInfoFolder(
+    DateTime date,
+    DateTime time,
+    String size,
+    String folder,
+  ) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$dateString $timeString · $size · $folder';
+  }
+
+  @override
+  String get groupEmptyTitle => 'Bu grup artık yok';
+
+  @override
+  String get groupEmptyBody =>
+      'Fotoğraflar başka yerde silinmiş veya değiştirilmiş.';
+
+  @override
+  String get groupEmptyButton => 'Sonuçlara dön';
+
+  @override
+  String get groupErrorTitle => 'Bu grup okunamadı';
+
+  @override
+  String get groupErrorBody => 'Hiçbir şey silinmedi.';
 }

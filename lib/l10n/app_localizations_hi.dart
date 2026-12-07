@@ -581,4 +581,75 @@ class AppLocalizationsHi extends AppLocalizations {
 
     return '$width × $height · $size · $whenString';
   }
+
+  @override
+  String groupScreenPhotos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count फ़ोटो',
+      one: '$count फ़ोटो',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupFallbackTitle => 'फ़ोटो समूह';
+
+  @override
+  String get groupKeepThis => 'यह फ़ोटो रखें';
+
+  @override
+  String groupSelectPhoto(int position) {
+    return 'फ़ोटो $position चुनें';
+  }
+
+  @override
+  String groupPhotoLabel(int position, String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'kept': 'फ़ोटो $position देखें, रखी गई',
+      'other': 'फ़ोटो $position देखें',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String groupPhotoInfo(DateTime date, DateTime time, String size) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$dateString $timeString · $size';
+  }
+
+  @override
+  String groupPhotoInfoFolder(
+    DateTime date,
+    DateTime time,
+    String size,
+    String folder,
+  ) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$dateString $timeString · $size · $folder';
+  }
+
+  @override
+  String get groupEmptyTitle => 'यह समूह अब नहीं है';
+
+  @override
+  String get groupEmptyBody => 'फ़ोटो कहीं और हटा दी गईं या बदल गईं।';
+
+  @override
+  String get groupEmptyButton => 'नतीजों पर वापस';
+
+  @override
+  String get groupErrorTitle => 'यह समूह पढ़ा नहीं जा सका';
+
+  @override
+  String get groupErrorBody => 'कुछ भी नहीं हटाया गया।';
 }

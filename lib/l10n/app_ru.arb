@@ -125,5 +125,17 @@
   "compareErrorBody": "Файл мог быть удалён или повреждён.",
   "compareBack": "Назад",
   "compareInfoTime": "{width} × {height} · {size} · {when}",
-  "compareInfoDate": "{width} × {height} · {size} · {when}"
+  "compareInfoDate": "{width} × {height} · {size} · {when}",
+  "groupScreenPhotos": "{count, plural, one{{count} фото} few{{count} фото} many{{count} фото} other{{count} фото}}",
+  "groupFallbackTitle": "Группа фото",
+  "groupKeepThis": "Оставить это фото",
+  "groupSelectPhoto": "Выбрать фото {position}",
+  "groupPhotoLabel": "{state, select, kept{Открыть фото {position}, оставлено} other{Открыть фото {position}}}",
+  "groupPhotoInfo": "{date} {time} · {size}",
+  "groupPhotoInfoFolder": "{date} {time} · {size} · {folder}",
+  "groupEmptyTitle": "Этой группы больше нет",
+  "groupEmptyBody": "Фото удалены или изменены в другом месте.",
+  "groupEmptyButton": "К результатам",
+  "groupErrorTitle": "Не удалось прочитать группу",
+  "groupErrorBody": "Ничего не удалено."
 }

@@ -550,4 +550,74 @@ class AppLocalizationsVi extends AppLocalizations {
 
     return '$width × $height · $size · $whenString';
   }
+
+  @override
+  String groupScreenPhotos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ảnh',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupFallbackTitle => 'Nhóm ảnh';
+
+  @override
+  String get groupKeepThis => 'Giữ ảnh này';
+
+  @override
+  String groupSelectPhoto(int position) {
+    return 'Chọn ảnh $position';
+  }
+
+  @override
+  String groupPhotoLabel(int position, String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'kept': 'Xem ảnh $position, đang giữ',
+      'other': 'Xem ảnh $position',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String groupPhotoInfo(DateTime date, DateTime time, String size) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$dateString $timeString · $size';
+  }
+
+  @override
+  String groupPhotoInfoFolder(
+    DateTime date,
+    DateTime time,
+    String size,
+    String folder,
+  ) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$dateString $timeString · $size · $folder';
+  }
+
+  @override
+  String get groupEmptyTitle => 'Nhóm này không còn';
+
+  @override
+  String get groupEmptyBody => 'Ảnh đã được xoá hoặc đổi ở nơi khác.';
+
+  @override
+  String get groupEmptyButton => 'Về kết quả';
+
+  @override
+  String get groupErrorTitle => 'Không đọc được nhóm này';
+
+  @override
+  String get groupErrorBody => 'Chưa có gì bị xoá.';
 }

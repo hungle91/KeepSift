@@ -125,5 +125,17 @@
   "compareErrorBody": "文件可能已被删除或损坏。",
   "compareBack": "返回",
   "compareInfoTime": "{width} × {height} · {size} · {when}",
-  "compareInfoDate": "{width} × {height} · {size} · {when}"
+  "compareInfoDate": "{width} × {height} · {size} · {when}",
+  "groupScreenPhotos": "{count, plural, other{{count} 张照片}}",
+  "groupFallbackTitle": "照片组",
+  "groupKeepThis": "保留这张照片",
+  "groupSelectPhoto": "选择第 {position} 张照片",
+  "groupPhotoLabel": "{state, select, kept{查看第 {position} 张照片，已保留} other{查看第 {position} 张照片}}",
+  "groupPhotoInfo": "{date} {time} · {size}",
+  "groupPhotoInfoFolder": "{date} {time} · {size} · {folder}",
+  "groupEmptyTitle": "这个组已不存在",
+  "groupEmptyBody": "照片已在别处被删除或修改。",
+  "groupEmptyButton": "返回结果",
+  "groupErrorTitle": "无法读取这个组",
+  "groupErrorBody": "没有删除任何内容。"
 }

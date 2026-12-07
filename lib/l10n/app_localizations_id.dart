@@ -555,4 +555,74 @@ class AppLocalizationsId extends AppLocalizations {
 
     return '$width × $height · $size · $whenString';
   }
+
+  @override
+  String groupScreenPhotos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count foto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupFallbackTitle => 'Grup foto';
+
+  @override
+  String get groupKeepThis => 'Simpan foto ini';
+
+  @override
+  String groupSelectPhoto(int position) {
+    return 'Pilih foto $position';
+  }
+
+  @override
+  String groupPhotoLabel(int position, String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'kept': 'Lihat foto $position, disimpan',
+      'other': 'Lihat foto $position',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String groupPhotoInfo(DateTime date, DateTime time, String size) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$dateString $timeString · $size';
+  }
+
+  @override
+  String groupPhotoInfoFolder(
+    DateTime date,
+    DateTime time,
+    String size,
+    String folder,
+  ) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$dateString $timeString · $size · $folder';
+  }
+
+  @override
+  String get groupEmptyTitle => 'Grup ini sudah tidak ada';
+
+  @override
+  String get groupEmptyBody => 'Foto sudah dihapus atau diubah di tempat lain.';
+
+  @override
+  String get groupEmptyButton => 'Kembali ke hasil';
+
+  @override
+  String get groupErrorTitle => 'Grup ini tidak bisa dibaca';
+
+  @override
+  String get groupErrorBody => 'Tidak ada yang dihapus.';
 }

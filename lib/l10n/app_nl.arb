@@ -125,5 +125,17 @@
   "compareErrorBody": "Het bestand is mogelijk verwijderd of beschadigd.",
   "compareBack": "Terug",
   "compareInfoTime": "{width} × {height} · {size} · {when}",
-  "compareInfoDate": "{width} × {height} · {size} · {when}"
+  "compareInfoDate": "{width} × {height} · {size} · {when}",
+  "groupScreenPhotos": "{count, plural, one{{count} foto} other{{count} foto’s}}",
+  "groupFallbackTitle": "Fotogroep",
+  "groupKeepThis": "Deze foto bewaren",
+  "groupSelectPhoto": "Foto {position} selecteren",
+  "groupPhotoLabel": "{state, select, kept{Foto {position} bekijken, bewaard} other{Foto {position} bekijken}}",
+  "groupPhotoInfo": "{date} {time} · {size}",
+  "groupPhotoInfoFolder": "{date} {time} · {size} · {folder}",
+  "groupEmptyTitle": "Deze groep bestaat niet meer",
+  "groupEmptyBody": "De foto’s zijn elders verwijderd of gewijzigd.",
+  "groupEmptyButton": "Terug naar resultaten",
+  "groupErrorTitle": "Deze groep is niet te lezen",
+  "groupErrorBody": "Er is niets verwijderd."
 }

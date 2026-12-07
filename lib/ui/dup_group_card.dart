@@ -41,6 +41,7 @@ class DupGroupCard extends StatelessWidget {
       exact ? ReasonGroup.exact : ReasonGroup.burst,
       group.reasonCode,
       group.reasonParams,
+      withKeeper: !group.keeperChanged,
     );
     final items = group.items;
     final overflow = items.length > _tiles;

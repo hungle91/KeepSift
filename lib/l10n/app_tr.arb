@@ -125,5 +125,17 @@
   "compareErrorBody": "Dosya silinmiş veya bozulmuş olabilir.",
   "compareBack": "Geri",
   "compareInfoTime": "{width} × {height} · {size} · {when}",
-  "compareInfoDate": "{width} × {height} · {size} · {when}"
+  "compareInfoDate": "{width} × {height} · {size} · {when}",
+  "groupScreenPhotos": "{count, plural, one{{count} fotoğraf} other{{count} fotoğraf}}",
+  "groupFallbackTitle": "Fotoğraf grubu",
+  "groupKeepThis": "Bu fotoğrafı tut",
+  "groupSelectPhoto": "{position}. fotoğrafı seç",
+  "groupPhotoLabel": "{state, select, kept{{position}. fotoğrafı göster, tutulan} other{{position}. fotoğrafı göster}}",
+  "groupPhotoInfo": "{date} {time} · {size}",
+  "groupPhotoInfoFolder": "{date} {time} · {size} · {folder}",
+  "groupEmptyTitle": "Bu grup artık yok",
+  "groupEmptyBody": "Fotoğraflar başka yerde silinmiş veya değiştirilmiş.",
+  "groupEmptyButton": "Sonuçlara dön",
+  "groupErrorTitle": "Bu grup okunamadı",
+  "groupErrorBody": "Hiçbir şey silinmedi."
 }

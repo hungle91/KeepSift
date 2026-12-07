@@ -125,5 +125,17 @@
   "compareErrorBody": "ファイルが削除されたか、破損している可能性があります。",
   "compareBack": "戻る",
   "compareInfoTime": "{width} × {height} · {size} · {when}",
-  "compareInfoDate": "{width} × {height} · {size} · {when}"
+  "compareInfoDate": "{width} × {height} · {size} · {when}",
+  "groupScreenPhotos": "{count, plural, other{写真{count}枚}}",
+  "groupFallbackTitle": "写真グループ",
+  "groupKeepThis": "この写真を残す",
+  "groupSelectPhoto": "写真{position}を選択",
+  "groupPhotoLabel": "{state, select, kept{写真{position}を表示、残す} other{写真{position}を表示}}",
+  "groupPhotoInfo": "{date} {time} · {size}",
+  "groupPhotoInfoFolder": "{date} {time} · {size} · {folder}",
+  "groupEmptyTitle": "このグループはもうありません",
+  "groupEmptyBody": "写真は別の場所で削除または変更されました。",
+  "groupEmptyButton": "結果に戻る",
+  "groupErrorTitle": "このグループを読み込めません",
+  "groupErrorBody": "何も削除されていません。"
 }

@@ -534,4 +534,74 @@ class AppLocalizationsJa extends AppLocalizations {
 
     return '$width × $height · $size · $whenString';
   }
+
+  @override
+  String groupScreenPhotos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '写真$count枚',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupFallbackTitle => '写真グループ';
+
+  @override
+  String get groupKeepThis => 'この写真を残す';
+
+  @override
+  String groupSelectPhoto(int position) {
+    return '写真$positionを選択';
+  }
+
+  @override
+  String groupPhotoLabel(int position, String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'kept': '写真$positionを表示、残す',
+      'other': '写真$positionを表示',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String groupPhotoInfo(DateTime date, DateTime time, String size) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$dateString $timeString · $size';
+  }
+
+  @override
+  String groupPhotoInfoFolder(
+    DateTime date,
+    DateTime time,
+    String size,
+    String folder,
+  ) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$dateString $timeString · $size · $folder';
+  }
+
+  @override
+  String get groupEmptyTitle => 'このグループはもうありません';
+
+  @override
+  String get groupEmptyBody => '写真は別の場所で削除または変更されました。';
+
+  @override
+  String get groupEmptyButton => '結果に戻る';
+
+  @override
+  String get groupErrorTitle => 'このグループを読み込めません';
+
+  @override
+  String get groupErrorBody => '何も削除されていません。';
 }

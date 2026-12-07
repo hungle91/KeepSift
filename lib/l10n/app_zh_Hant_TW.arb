@@ -125,5 +125,17 @@
   "compareErrorBody": "檔案可能已被刪除或損毀。",
   "compareBack": "返回",
   "compareInfoTime": "{width} × {height} · {size} · {when}",
-  "compareInfoDate": "{width} × {height} · {size} · {when}"
+  "compareInfoDate": "{width} × {height} · {size} · {when}",
+  "groupScreenPhotos": "{count, plural, other{{count} 張照片}}",
+  "groupFallbackTitle": "照片群組",
+  "groupKeepThis": "保留這張照片",
+  "groupSelectPhoto": "選取第 {position} 張照片",
+  "groupPhotoLabel": "{state, select, kept{檢視第 {position} 張照片，已保留} other{檢視第 {position} 張照片}}",
+  "groupPhotoInfo": "{date} {time} · {size}",
+  "groupPhotoInfoFolder": "{date} {time} · {size} · {folder}",
+  "groupEmptyTitle": "這個群組已不存在",
+  "groupEmptyBody": "照片已在別處被刪除或修改。",
+  "groupEmptyButton": "返回結果",
+  "groupErrorTitle": "無法讀取這個群組",
+  "groupErrorBody": "沒有刪除任何內容。"
 }

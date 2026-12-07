@@ -125,5 +125,17 @@
   "compareErrorBody": "[Ţĥé ƒîļé ɱåý ĥåṽé ƀééñ ðéļéţéð öŕ ðåɱåĝéð.~~~~~~~~~~~~~]",
   "compareBack": "[Ɓåçķ]",
   "compareInfoTime": "[{width} × {height} · {size} · {when}~~]",
-  "compareInfoDate": "[{width} × {height} · {size} · {when}~~]"
+  "compareInfoDate": "[{width} × {height} · {size} · {when}~~]",
+  "groupScreenPhotos": "[{count, plural, one{{count} þĥöţö} other{{count} þĥöţöš}}~]",
+  "groupFallbackTitle": "[Þĥöţö ĝŕöûþ~~]",
+  "groupKeepThis": "[Ķééþ ţĥîš þĥöţö~~~~]",
+  "groupSelectPhoto": "[Šéļéçţ þĥöţö {position}~~~]",
+  "groupPhotoLabel": "[{state, select, kept{Ṽîéŵ þĥöţö {position}, ķéþţ} other{Ṽîéŵ þĥöţö {position}}}~~~~]",
+  "groupPhotoInfo": "[{date} {time} · {size}]",
+  "groupPhotoInfoFolder": "[{date} {time} · {size} · {folder}~]",
+  "groupEmptyTitle": "[Ţĥîš ĝŕöûþ îš ĝöñé~~~~~]",
+  "groupEmptyBody": "[Ţĥé þĥöţöš ŵéŕé ðéļéţéð öŕ çĥåñĝéð éļšéŵĥéŕé.~~~~~~~~~~~~~~]",
+  "groupEmptyButton": "[Ɓåçķ ţö ŕéšûļţš~~~~]",
+  "groupErrorTitle": "[Çåñ’ţ ŕéåð ţĥîš ĝŕöûþ~~~~~~]",
+  "groupErrorBody": "[Ñöţĥîñĝ ŵåš ðéļéţéð.~~~~~]"
 }

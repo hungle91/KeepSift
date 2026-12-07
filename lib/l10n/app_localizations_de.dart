@@ -584,4 +584,76 @@ class AppLocalizationsDe extends AppLocalizations {
 
     return '$width × $height · $size · $whenString';
   }
+
+  @override
+  String groupScreenPhotos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Fotos',
+      one: '$count Foto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupFallbackTitle => 'Fotogruppe';
+
+  @override
+  String get groupKeepThis => 'Dieses Foto behalten';
+
+  @override
+  String groupSelectPhoto(int position) {
+    return 'Foto $position auswählen';
+  }
+
+  @override
+  String groupPhotoLabel(int position, String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'kept': 'Foto $position ansehen, behalten',
+      'other': 'Foto $position ansehen',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String groupPhotoInfo(DateTime date, DateTime time, String size) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$dateString $timeString · $size';
+  }
+
+  @override
+  String groupPhotoInfoFolder(
+    DateTime date,
+    DateTime time,
+    String size,
+    String folder,
+  ) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$dateString $timeString · $size · $folder';
+  }
+
+  @override
+  String get groupEmptyTitle => 'Diese Gruppe gibt es nicht mehr';
+
+  @override
+  String get groupEmptyBody =>
+      'Die Fotos wurden gelöscht oder anderswo geändert.';
+
+  @override
+  String get groupEmptyButton => 'Zurück zu den Ergebnissen';
+
+  @override
+  String get groupErrorTitle => 'Gruppe nicht lesbar';
+
+  @override
+  String get groupErrorBody => 'Es wurde nichts gelöscht.';
 }

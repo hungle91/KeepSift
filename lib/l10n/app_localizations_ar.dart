@@ -632,4 +632,79 @@ class AppLocalizationsAr extends AppLocalizations {
 
     return '$width × $height · $size · $whenString';
   }
+
+  @override
+  String groupScreenPhotos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count صورة',
+      many: '$count صورة',
+      few: '$count صور',
+      two: 'صورتان',
+      one: 'صورة واحدة',
+      zero: '$count صورة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupFallbackTitle => 'مجموعة صور';
+
+  @override
+  String get groupKeepThis => 'احتفظ بهذه الصورة';
+
+  @override
+  String groupSelectPhoto(int position) {
+    return 'تحديد الصورة $position';
+  }
+
+  @override
+  String groupPhotoLabel(int position, String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'kept': 'عرض الصورة $position، محتفَظ بها',
+      'other': 'عرض الصورة $position',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String groupPhotoInfo(DateTime date, DateTime time, String size) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$dateString $timeString · $size';
+  }
+
+  @override
+  String groupPhotoInfoFolder(
+    DateTime date,
+    DateTime time,
+    String size,
+    String folder,
+  ) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$dateString $timeString · $size · $folder';
+  }
+
+  @override
+  String get groupEmptyTitle => 'لم تعد هذه المجموعة موجودة';
+
+  @override
+  String get groupEmptyBody => 'حُذفت الصور أو تغيّرت في مكان آخر.';
+
+  @override
+  String get groupEmptyButton => 'العودة إلى النتائج';
+
+  @override
+  String get groupErrorTitle => 'تعذّرت قراءة هذه المجموعة';
+
+  @override
+  String get groupErrorBody => 'لم يُحذف شيء.';
 }

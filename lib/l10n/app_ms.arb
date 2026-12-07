@@ -125,5 +125,17 @@
   "compareErrorBody": "Fail mungkin telah dipadam atau rosak.",
   "compareBack": "Kembali",
   "compareInfoTime": "{width} × {height} · {size} · {when}",
-  "compareInfoDate": "{width} × {height} · {size} · {when}"
+  "compareInfoDate": "{width} × {height} · {size} · {when}",
+  "groupScreenPhotos": "{count, plural, other{{count} foto}}",
+  "groupFallbackTitle": "Kumpulan foto",
+  "groupKeepThis": "Simpan foto ini",
+  "groupSelectPhoto": "Pilih foto {position}",
+  "groupPhotoLabel": "{state, select, kept{Lihat foto {position}, disimpan} other{Lihat foto {position}}}",
+  "groupPhotoInfo": "{date} {time} · {size}",
+  "groupPhotoInfoFolder": "{date} {time} · {size} · {folder}",
+  "groupEmptyTitle": "Kumpulan ini sudah tiada",
+  "groupEmptyBody": "Foto telah dipadam atau diubah di tempat lain.",
+  "groupEmptyButton": "Kembali ke keputusan",
+  "groupErrorTitle": "Kumpulan ini tidak dapat dibaca",
+  "groupErrorBody": "Tiada apa yang dipadam."
 }

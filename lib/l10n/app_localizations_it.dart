@@ -600,4 +600,77 @@ class AppLocalizationsIt extends AppLocalizations {
 
     return '$width × $height · $size · $whenString';
   }
+
+  @override
+  String groupScreenPhotos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count foto',
+      many: '$count di foto',
+      one: '$count foto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupFallbackTitle => 'Gruppo di foto';
+
+  @override
+  String get groupKeepThis => 'Tieni questa foto';
+
+  @override
+  String groupSelectPhoto(int position) {
+    return 'Seleziona foto $position';
+  }
+
+  @override
+  String groupPhotoLabel(int position, String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'kept': 'Vedi foto $position, mantenuta',
+      'other': 'Vedi foto $position',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String groupPhotoInfo(DateTime date, DateTime time, String size) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$dateString $timeString · $size';
+  }
+
+  @override
+  String groupPhotoInfoFolder(
+    DateTime date,
+    DateTime time,
+    String size,
+    String folder,
+  ) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$dateString $timeString · $size · $folder';
+  }
+
+  @override
+  String get groupEmptyTitle => 'Questo gruppo non esiste più';
+
+  @override
+  String get groupEmptyBody =>
+      'Le foto sono state eliminate o modificate altrove.';
+
+  @override
+  String get groupEmptyButton => 'Torna ai risultati';
+
+  @override
+  String get groupErrorTitle => 'Impossibile leggere questo gruppo';
+
+  @override
+  String get groupErrorBody => 'Non è stato eliminato nulla.';
 }

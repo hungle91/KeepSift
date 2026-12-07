@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 
 import '../data/core_api.g.dart';
@@ -27,10 +29,22 @@ class ResultGroup {
   final List<MediaItem> items;
   final String reasonCode;
   final Map<String, String> reasonParams;
-  final int bytesReclaimable;
+  int bytesReclaimable;
+
+  /// True once the user picked another keeper: the reason code then describes
+  /// a photo that is no longer kept.
+  var keeperChanged = false;
 
   MediaItem get keeper => items.first;
   Iterable<MediaItem> get removable => items.skip(1);
+
+  void _keep(MediaItem item) {
+    items
+      ..remove(item)
+      ..insert(0, item);
+    bytesReclaimable = removable.fold(0, (sum, i) => sum + i.sizeBytes);
+    keeperChanged = true;
+  }
 }
 
 /// What S04 shows and what the user has picked there (SCREENS S04). Lives above the
@@ -118,6 +132,33 @@ class ResultsViewModel extends ChangeNotifier {
       _selected.addAll(ids);
     }
     _notify();
+  }
+
+  ResultGroup? groupById(int id) =>
+      _groups.where((g) => g.id == id).firstOrNull;
+
+  void toggle(int mediaId) {
+    if (!_selected.remove(mediaId)) _selected.add(mediaId);
+    _notify();
+  }
+
+  /// [mediaId] becomes the kept photo and leaves the selection; the old keeper
+  /// stays unselected until the user picks it.
+  void setKeeper(ResultGroup group, int mediaId) {
+    final item = group.removable.where((i) => i.id == mediaId).firstOrNull;
+    if (item == null) return;
+    group._keep(item);
+    _selected.remove(mediaId);
+    _notify();
+  }
+
+  /// After [ResultsStatus.failed]: reads the result again.
+  void retry() {
+    if (_scan.loadFailed) {
+      unawaited(_scan.load());
+    } else {
+      unawaited(_read(_source));
+    }
   }
 
   void setFilter(ResultFilter value) {

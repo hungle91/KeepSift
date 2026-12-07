@@ -125,5 +125,17 @@
   "compareErrorBody": "ربما حُذف الملف أو تلف.",
   "compareBack": "رجوع",
   "compareInfoTime": "{width} × {height} · {size} · {when}",
-  "compareInfoDate": "{width} × {height} · {size} · {when}"
+  "compareInfoDate": "{width} × {height} · {size} · {when}",
+  "groupScreenPhotos": "{count, plural, zero{{count} صورة} one{صورة واحدة} two{صورتان} few{{count} صور} many{{count} صورة} other{{count} صورة}}",
+  "groupFallbackTitle": "مجموعة صور",
+  "groupKeepThis": "احتفظ بهذه الصورة",
+  "groupSelectPhoto": "تحديد الصورة {position}",
+  "groupPhotoLabel": "{state, select, kept{عرض الصورة {position}، محتفَظ بها} other{عرض الصورة {position}}}",
+  "groupPhotoInfo": "{date} {time} · {size}",
+  "groupPhotoInfoFolder": "{date} {time} · {size} · {folder}",
+  "groupEmptyTitle": "لم تعد هذه المجموعة موجودة",
+  "groupEmptyBody": "حُذفت الصور أو تغيّرت في مكان آخر.",
+  "groupEmptyButton": "العودة إلى النتائج",
+  "groupErrorTitle": "تعذّرت قراءة هذه المجموعة",
+  "groupErrorBody": "لم يُحذف شيء."
 }

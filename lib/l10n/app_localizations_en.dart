@@ -581,6 +581,77 @@ class AppLocalizationsEn extends AppLocalizations {
 
     return '$width × $height · $size · $whenString';
   }
+
+  @override
+  String groupScreenPhotos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos',
+      one: '$count photo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupFallbackTitle => 'Photo group';
+
+  @override
+  String get groupKeepThis => 'Keep this photo';
+
+  @override
+  String groupSelectPhoto(int position) {
+    return 'Select photo $position';
+  }
+
+  @override
+  String groupPhotoLabel(int position, String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'kept': 'View photo $position, kept',
+      'other': 'View photo $position',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String groupPhotoInfo(DateTime date, DateTime time, String size) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$dateString $timeString · $size';
+  }
+
+  @override
+  String groupPhotoInfoFolder(
+    DateTime date,
+    DateTime time,
+    String size,
+    String folder,
+  ) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$dateString $timeString · $size · $folder';
+  }
+
+  @override
+  String get groupEmptyTitle => 'This group is gone';
+
+  @override
+  String get groupEmptyBody => 'The photos were deleted or changed elsewhere.';
+
+  @override
+  String get groupEmptyButton => 'Back to results';
+
+  @override
+  String get groupErrorTitle => 'Can’t read this group';
+
+  @override
+  String get groupErrorBody => 'Nothing was deleted.';
 }
 
 /// The translations for English (`en_XA`).
@@ -1168,4 +1239,76 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
     return '[$width × $height · $size · $whenString~~]';
   }
+
+  @override
+  String groupScreenPhotos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count þĥöţöš',
+      one: '$count þĥöţö',
+    );
+    return '[$_temp0~]';
+  }
+
+  @override
+  String get groupFallbackTitle => '[Þĥöţö ĝŕöûþ~~]';
+
+  @override
+  String get groupKeepThis => '[Ķééþ ţĥîš þĥöţö~~~~]';
+
+  @override
+  String groupSelectPhoto(int position) {
+    return '[Šéļéçţ þĥöţö $position~~~]';
+  }
+
+  @override
+  String groupPhotoLabel(int position, String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'kept': 'Ṽîéŵ þĥöţö $position, ķéþţ',
+      'other': 'Ṽîéŵ þĥöţö $position',
+    });
+    return '[$_temp0~~~~]';
+  }
+
+  @override
+  String groupPhotoInfo(DateTime date, DateTime time, String size) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '[$dateString $timeString · $size]';
+  }
+
+  @override
+  String groupPhotoInfoFolder(
+    DateTime date,
+    DateTime time,
+    String size,
+    String folder,
+  ) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '[$dateString $timeString · $size · $folder~]';
+  }
+
+  @override
+  String get groupEmptyTitle => '[Ţĥîš ĝŕöûþ îš ĝöñé~~~~~]';
+
+  @override
+  String get groupEmptyBody =>
+      '[Ţĥé þĥöţöš ŵéŕé ðéļéţéð öŕ çĥåñĝéð éļšéŵĥéŕé.~~~~~~~~~~~~~~]';
+
+  @override
+  String get groupEmptyButton => '[Ɓåçķ ţö ŕéšûļţš~~~~]';
+
+  @override
+  String get groupErrorTitle => '[Çåñ’ţ ŕéåð ţĥîš ĝŕöûþ~~~~~~]';
+
+  @override
+  String get groupErrorBody => '[Ñöţĥîñĝ ŵåš ðéļéţéð.~~~~~]';
 }

@@ -125,5 +125,17 @@
   "compareErrorBody": "Tệp có thể đã bị xoá hoặc hỏng.",
   "compareBack": "Quay lại",
   "compareInfoTime": "{width} × {height} · {size} · {when}",
-  "compareInfoDate": "{width} × {height} · {size} · {when}"
+  "compareInfoDate": "{width} × {height} · {size} · {when}",
+  "groupScreenPhotos": "{count, plural, other{{count} ảnh}}",
+  "groupFallbackTitle": "Nhóm ảnh",
+  "groupKeepThis": "Giữ ảnh này",
+  "groupSelectPhoto": "Chọn ảnh {position}",
+  "groupPhotoLabel": "{state, select, kept{Xem ảnh {position}, đang giữ} other{Xem ảnh {position}}}",
+  "groupPhotoInfo": "{date} {time} · {size}",
+  "groupPhotoInfoFolder": "{date} {time} · {size} · {folder}",
+  "groupEmptyTitle": "Nhóm này không còn",
+  "groupEmptyBody": "Ảnh đã được xoá hoặc đổi ở nơi khác.",
+  "groupEmptyButton": "Về kết quả",
+  "groupErrorTitle": "Không đọc được nhóm này",
+  "groupErrorBody": "Chưa có gì bị xoá."
 }

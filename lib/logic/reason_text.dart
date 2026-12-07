@@ -22,13 +22,14 @@ enum ReasonCode {
 
 /// The reason line for a group (SYSTEM_DESIGN §5.3) from the native reason code and its params.
 /// Null when the group sentence cannot be built; the keeper sentence is dropped when its params
-/// are missing, so a code or param from a newer or broken scan never breaks the screen.
+/// are missing or [withKeeper] is false (the user chose another keeper), so a code or param from a newer or broken scan never breaks the screen.
 String? reasonText(
   AppLocalizations l10n,
   ReasonGroup group,
   String code,
-  Map<String, String> params,
-) {
+  Map<String, String> params, {
+  bool withKeeper = true,
+}) {
   int? number(String key) => int.tryParse(params[key] ?? '');
   final count = number('count');
   final seconds = number('seconds');
@@ -55,7 +56,7 @@ String? reasonText(
     ReasonCode.earliest => l10n.reasonKeepEarliest,
     _ => null,
   };
-  return keeper == null
+  return keeper == null || !withKeeper
       ? groupSentence
       : l10n.reasonLine(groupSentence, keeper);
 }

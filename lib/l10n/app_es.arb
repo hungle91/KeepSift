@@ -125,5 +125,17 @@
   "compareErrorBody": "Puede que el archivo se haya borrado o dañado.",
   "compareBack": "Volver",
   "compareInfoTime": "{width} × {height} · {size} · {when}",
-  "compareInfoDate": "{width} × {height} · {size} · {when}"
+  "compareInfoDate": "{width} × {height} · {size} · {when}",
+  "groupScreenPhotos": "{count, plural, one{{count} foto} many{{count} de fotos} other{{count} fotos}}",
+  "groupFallbackTitle": "Grupo de fotos",
+  "groupKeepThis": "Conservar esta foto",
+  "groupSelectPhoto": "Seleccionar foto {position}",
+  "groupPhotoLabel": "{state, select, kept{Ver foto {position}, conservada} other{Ver foto {position}}}",
+  "groupPhotoInfo": "{date} {time} · {size}",
+  "groupPhotoInfoFolder": "{date} {time} · {size} · {folder}",
+  "groupEmptyTitle": "Este grupo ya no existe",
+  "groupEmptyBody": "Las fotos se borraron o cambiaron en otro sitio.",
+  "groupEmptyButton": "Volver a los resultados",
+  "groupErrorTitle": "No se puede leer este grupo",
+  "groupErrorBody": "No se ha borrado nada."
 }

@@ -585,4 +585,75 @@ class AppLocalizationsNl extends AppLocalizations {
 
     return '$width × $height · $size · $whenString';
   }
+
+  @override
+  String groupScreenPhotos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count foto’s',
+      one: '$count foto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupFallbackTitle => 'Fotogroep';
+
+  @override
+  String get groupKeepThis => 'Deze foto bewaren';
+
+  @override
+  String groupSelectPhoto(int position) {
+    return 'Foto $position selecteren';
+  }
+
+  @override
+  String groupPhotoLabel(int position, String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'kept': 'Foto $position bekijken, bewaard',
+      'other': 'Foto $position bekijken',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String groupPhotoInfo(DateTime date, DateTime time, String size) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$dateString $timeString · $size';
+  }
+
+  @override
+  String groupPhotoInfoFolder(
+    DateTime date,
+    DateTime time,
+    String size,
+    String folder,
+  ) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$dateString $timeString · $size · $folder';
+  }
+
+  @override
+  String get groupEmptyTitle => 'Deze groep bestaat niet meer';
+
+  @override
+  String get groupEmptyBody => 'De foto’s zijn elders verwijderd of gewijzigd.';
+
+  @override
+  String get groupEmptyButton => 'Terug naar resultaten';
+
+  @override
+  String get groupErrorTitle => 'Deze groep is niet te lezen';
+
+  @override
+  String get groupErrorBody => 'Er is niets verwijderd.';
 }

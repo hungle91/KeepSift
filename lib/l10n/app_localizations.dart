@@ -899,6 +899,83 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{width} × {height} · {size} · {when}'**
   String compareInfoDate(int width, int height, String size, DateTime when);
+
+  /// Number of photos in a group, in the app bar title of the group screen after the group type. Max 20 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} photo} other{{count} photos}}'**
+  String groupScreenPhotos(int count);
+
+  /// App bar title of the group screen while it loads or when the group is gone. Max 20 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo group'**
+  String get groupFallbackTitle;
+
+  /// Text button under a photo in a group: make this photo the one that stays. Max 25 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep this photo'**
+  String get groupKeepThis;
+
+  /// Screen-reader label of the checkbox of a photo in a group. {position} counts from 1. Max 30 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Select photo {position}'**
+  String groupSelectPhoto(int position);
+
+  /// Screen-reader label of a photo in a group; tapping opens it. {state}: kept is the photo that stays. {position} counts from 1. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{state, select, kept{View photo {position}, kept} other{View photo {position}}}'**
+  String groupPhotoLabel(int position, String state);
+
+  /// Line under a photo in a group: date, time and file size. Max 50 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{date} {time} · {size}'**
+  String groupPhotoInfo(DateTime date, DateTime time, String size);
+
+  /// Line under a photo in a group: date, time, file size and folder name. Wraps. Max 70 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{date} {time} · {size} · {folder}'**
+  String groupPhotoInfoFolder(
+    DateTime date,
+    DateTime time,
+    String size,
+    String folder,
+  );
+
+  /// Title when the group opened no longer exists. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'This group is gone'**
+  String get groupEmptyTitle;
+
+  /// Body under the title when the group no longer exists. Wraps. Max 60 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'The photos were deleted or changed elsewhere.'**
+  String get groupEmptyBody;
+
+  /// Button on the empty group screen that goes back to the scan results. Max 25 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to results'**
+  String get groupEmptyButton;
+
+  /// Title when the group could not be read. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Can’t read this group'**
+  String get groupErrorTitle;
+
+  /// Body under the title when the group could not be read; says nothing was deleted. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was deleted.'**
+  String get groupErrorBody;
 }
 
 class _AppLocalizationsDelegate

@@ -36,7 +36,7 @@ class MediaThumb extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          _Image(mediaId),
+          MediaImage(mediaId),
           if (keep)
             PositionedDirectional(
               start: Space.s4,
@@ -156,16 +156,19 @@ class _Tile extends StatelessWidget {
   }
 }
 
-class _Image extends StatefulWidget {
-  const _Image(this.mediaId);
+/// The thumbnail of a photo, cropped to fill. With [iconOnError] a failed
+/// thumbnail draws an icon; otherwise it stays blank.
+class MediaImage extends StatefulWidget {
+  const MediaImage(this.mediaId, {super.key, this.iconOnError = false});
 
   final int mediaId;
+  final bool iconOnError;
 
   @override
-  State<_Image> createState() => _ImageState();
+  State<MediaImage> createState() => _MediaImageState();
 }
 
-class _ImageState extends State<_Image> {
+class _MediaImageState extends State<MediaImage> {
   late Future<Uint8List?> _bytes;
 
   @override
@@ -175,7 +178,7 @@ class _ImageState extends State<_Image> {
   }
 
   @override
-  void didUpdateWidget(_Image old) {
+  void didUpdateWidget(MediaImage old) {
     super.didUpdateWidget(old);
     if (old.mediaId != widget.mediaId) {
       _bytes = context.read<MediaRepository>().thumbnail(widget.mediaId);
@@ -187,7 +190,19 @@ class _ImageState extends State<_Image> {
     future: _bytes,
     builder: (context, snapshot) {
       final bytes = snapshot.data;
-      if (bytes == null) return const SizedBox();
+      if (bytes == null) {
+        if (!widget.iconOnError ||
+            snapshot.connectionState != ConnectionState.done) {
+          return const SizedBox();
+        }
+        return Center(
+          child: Icon(
+            Icons.broken_image,
+            size: 48,
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+          ),
+        );
+      }
       return Image.memory(
         bytes,
         fit: BoxFit.cover,

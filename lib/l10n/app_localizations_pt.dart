@@ -597,4 +597,77 @@ class AppLocalizationsPt extends AppLocalizations {
 
     return '$width × $height · $size · $whenString';
   }
+
+  @override
+  String groupScreenPhotos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fotos',
+      many: '$count de fotos',
+      one: '$count foto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupFallbackTitle => 'Grupo de fotos';
+
+  @override
+  String get groupKeepThis => 'Manter esta foto';
+
+  @override
+  String groupSelectPhoto(int position) {
+    return 'Selecionar foto $position';
+  }
+
+  @override
+  String groupPhotoLabel(int position, String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'kept': 'Ver foto $position, mantida',
+      'other': 'Ver foto $position',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String groupPhotoInfo(DateTime date, DateTime time, String size) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$dateString $timeString · $size';
+  }
+
+  @override
+  String groupPhotoInfoFolder(
+    DateTime date,
+    DateTime time,
+    String size,
+    String folder,
+  ) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$dateString $timeString · $size · $folder';
+  }
+
+  @override
+  String get groupEmptyTitle => 'Este grupo não existe mais';
+
+  @override
+  String get groupEmptyBody =>
+      'As fotos foram apagadas ou alteradas em outro lugar.';
+
+  @override
+  String get groupEmptyButton => 'Voltar aos resultados';
+
+  @override
+  String get groupErrorTitle => 'Não foi possível ler este grupo';
+
+  @override
+  String get groupErrorBody => 'Nada foi apagado.';
 }

@@ -755,5 +755,100 @@
         "format": "yMd"
       }
     }
+  },
+  "groupScreenPhotos": "{count, plural, one{{count} photo} other{{count} photos}}",
+  "@groupScreenPhotos": {
+    "description": "Number of photos in a group, in the app bar title of the group screen after the group type. Max 20 characters.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupFallbackTitle": "Photo group",
+  "@groupFallbackTitle": {
+    "description": "App bar title of the group screen while it loads or when the group is gone. Max 20 characters."
+  },
+  "groupKeepThis": "Keep this photo",
+  "@groupKeepThis": {
+    "description": "Text button under a photo in a group: make this photo the one that stays. Max 25 characters."
+  },
+  "groupSelectPhoto": "Select photo {position}",
+  "@groupSelectPhoto": {
+    "description": "Screen-reader label of the checkbox of a photo in a group. {position} counts from 1. Max 30 characters.",
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "groupPhotoLabel": "{state, select, kept{View photo {position}, kept} other{View photo {position}}}",
+  "@groupPhotoLabel": {
+    "description": "Screen-reader label of a photo in a group; tapping opens it. {state}: kept is the photo that stays. {position} counts from 1. Max 40 characters.",
+    "placeholders": {
+      "position": {
+        "type": "int"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "groupPhotoInfo": "{date} {time} · {size}",
+  "@groupPhotoInfo": {
+    "description": "Line under a photo in a group: date, time and file size. Max 50 characters.",
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMd"
+      },
+      "time": {
+        "type": "DateTime",
+        "format": "jm"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "groupPhotoInfoFolder": "{date} {time} · {size} · {folder}",
+  "@groupPhotoInfoFolder": {
+    "description": "Line under a photo in a group: date, time, file size and folder name. Wraps. Max 70 characters.",
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMd"
+      },
+      "time": {
+        "type": "DateTime",
+        "format": "jm"
+      },
+      "size": {
+        "type": "String"
+      },
+      "folder": {
+        "type": "String"
+      }
+    }
+  },
+  "groupEmptyTitle": "This group is gone",
+  "@groupEmptyTitle": {
+    "description": "Title when the group opened no longer exists. Max 40 characters."
+  },
+  "groupEmptyBody": "The photos were deleted or changed elsewhere.",
+  "@groupEmptyBody": {
+    "description": "Body under the title when the group no longer exists. Wraps. Max 60 characters."
+  },
+  "groupEmptyButton": "Back to results",
+  "@groupEmptyButton": {
+    "description": "Button on the empty group screen that goes back to the scan results. Max 25 characters."
+  },
+  "groupErrorTitle": "Can’t read this group",
+  "@groupErrorTitle": {
+    "description": "Title when the group could not be read. Max 40 characters."
+  },
+  "groupErrorBody": "Nothing was deleted.",
+  "@groupErrorBody": {
+    "description": "Body under the title when the group could not be read; says nothing was deleted. Max 40 characters."
   }
 }

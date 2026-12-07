@@ -125,5 +125,17 @@
   "compareErrorBody": "Il file potrebbe essere stato eliminato o danneggiato.",
   "compareBack": "Indietro",
   "compareInfoTime": "{width} × {height} · {size} · {when}",
-  "compareInfoDate": "{width} × {height} · {size} · {when}"
+  "compareInfoDate": "{width} × {height} · {size} · {when}",
+  "groupScreenPhotos": "{count, plural, one{{count} foto} many{{count} di foto} other{{count} foto}}",
+  "groupFallbackTitle": "Gruppo di foto",
+  "groupKeepThis": "Tieni questa foto",
+  "groupSelectPhoto": "Seleziona foto {position}",
+  "groupPhotoLabel": "{state, select, kept{Vedi foto {position}, mantenuta} other{Vedi foto {position}}}",
+  "groupPhotoInfo": "{date} {time} · {size}",
+  "groupPhotoInfoFolder": "{date} {time} · {size} · {folder}",
+  "groupEmptyTitle": "Questo gruppo non esiste più",
+  "groupEmptyBody": "Le foto sono state eliminate o modificate altrove.",
+  "groupEmptyButton": "Torna ai risultati",
+  "groupErrorTitle": "Impossibile leggere questo gruppo",
+  "groupErrorBody": "Non è stato eliminato nulla."
 }

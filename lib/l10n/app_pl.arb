@@ -125,5 +125,17 @@
   "compareErrorBody": "Plik mógł zostać usunięty lub uszkodzony.",
   "compareBack": "Wstecz",
   "compareInfoTime": "{width} × {height} · {size} · {when}",
-  "compareInfoDate": "{width} × {height} · {size} · {when}"
+  "compareInfoDate": "{width} × {height} · {size} · {when}",
+  "groupScreenPhotos": "{count, plural, one{{count} zdjęcie} few{{count} zdjęcia} many{{count} zdjęć} other{{count} zdjęcia}}",
+  "groupFallbackTitle": "Grupa zdjęć",
+  "groupKeepThis": "Zachowaj to zdjęcie",
+  "groupSelectPhoto": "Wybierz zdjęcie {position}",
+  "groupPhotoLabel": "{state, select, kept{Pokaż zdjęcie {position}, zachowane} other{Pokaż zdjęcie {position}}}",
+  "groupPhotoInfo": "{date} {time} · {size}",
+  "groupPhotoInfoFolder": "{date} {time} · {size} · {folder}",
+  "groupEmptyTitle": "Tej grupy już nie ma",
+  "groupEmptyBody": "Zdjęcia zostały usunięte lub zmienione gdzie indziej.",
+  "groupEmptyButton": "Wróć do wyników",
+  "groupErrorTitle": "Nie można odczytać tej grupy",
+  "groupErrorBody": "Nic nie zostało usunięte."
 }

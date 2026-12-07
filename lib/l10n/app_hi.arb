@@ -125,5 +125,17 @@
   "compareErrorBody": "फ़ाइल हट गई या खराब हो गई हो सकती है।",
   "compareBack": "वापस",
   "compareInfoTime": "{width} × {height} · {size} · {when}",
-  "compareInfoDate": "{width} × {height} · {size} · {when}"
+  "compareInfoDate": "{width} × {height} · {size} · {when}",
+  "groupScreenPhotos": "{count, plural, one{{count} फ़ोटो} other{{count} फ़ोटो}}",
+  "groupFallbackTitle": "फ़ोटो समूह",
+  "groupKeepThis": "यह फ़ोटो रखें",
+  "groupSelectPhoto": "फ़ोटो {position} चुनें",
+  "groupPhotoLabel": "{state, select, kept{फ़ोटो {position} देखें, रखी गई} other{फ़ोटो {position} देखें}}",
+  "groupPhotoInfo": "{date} {time} · {size}",
+  "groupPhotoInfoFolder": "{date} {time} · {size} · {folder}",
+  "groupEmptyTitle": "यह समूह अब नहीं है",
+  "groupEmptyBody": "फ़ोटो कहीं और हटा दी गईं या बदल गईं।",
+  "groupEmptyButton": "नतीजों पर वापस",
+  "groupErrorTitle": "यह समूह पढ़ा नहीं जा सका",
+  "groupErrorBody": "कुछ भी नहीं हटाया गया।"
 }

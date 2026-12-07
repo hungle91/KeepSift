@@ -125,5 +125,17 @@
   "compareErrorBody": "ไฟล์อาจถูกลบหรือเสียหาย",
   "compareBack": "กลับ",
   "compareInfoTime": "{width} × {height} · {size} · {when}",
-  "compareInfoDate": "{width} × {height} · {size} · {when}"
+  "compareInfoDate": "{width} × {height} · {size} · {when}",
+  "groupScreenPhotos": "{count, plural, other{{count} รูป}}",
+  "groupFallbackTitle": "กลุ่มรูปภาพ",
+  "groupKeepThis": "เก็บรูปนี้ไว้",
+  "groupSelectPhoto": "เลือกรูปที่ {position}",
+  "groupPhotoLabel": "{state, select, kept{ดูรูปที่ {position} เก็บไว้} other{ดูรูปที่ {position}}}",
+  "groupPhotoInfo": "{date} {time} · {size}",
+  "groupPhotoInfoFolder": "{date} {time} · {size} · {folder}",
+  "groupEmptyTitle": "ไม่มีกลุ่มนี้แล้ว",
+  "groupEmptyBody": "รูปถูกลบหรือเปลี่ยนแปลงจากที่อื่น",
+  "groupEmptyButton": "กลับไปที่ผลลัพธ์",
+  "groupErrorTitle": "อ่านกลุ่มนี้ไม่ได้",
+  "groupErrorBody": "ยังไม่มีอะไรถูกลบ"
 }

@@ -534,6 +534,76 @@ class AppLocalizationsZh extends AppLocalizations {
 
     return '$width × $height · $size · $whenString';
   }
+
+  @override
+  String groupScreenPhotos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 张照片',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupFallbackTitle => '照片组';
+
+  @override
+  String get groupKeepThis => '保留这张照片';
+
+  @override
+  String groupSelectPhoto(int position) {
+    return '选择第 $position 张照片';
+  }
+
+  @override
+  String groupPhotoLabel(int position, String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'kept': '查看第 $position 张照片，已保留',
+      'other': '查看第 $position 张照片',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String groupPhotoInfo(DateTime date, DateTime time, String size) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$dateString $timeString · $size';
+  }
+
+  @override
+  String groupPhotoInfoFolder(
+    DateTime date,
+    DateTime time,
+    String size,
+    String folder,
+  ) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$dateString $timeString · $size · $folder';
+  }
+
+  @override
+  String get groupEmptyTitle => '这个组已不存在';
+
+  @override
+  String get groupEmptyBody => '照片已在别处被删除或修改。';
+
+  @override
+  String get groupEmptyButton => '返回结果';
+
+  @override
+  String get groupErrorTitle => '无法读取这个组';
+
+  @override
+  String get groupErrorBody => '没有删除任何内容。';
 }
 
 /// The translations for Chinese, as used in Taiwan, using the Han script (`zh_Hant_TW`).
@@ -1065,4 +1135,74 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
     return '$width × $height · $size · $whenString';
   }
+
+  @override
+  String groupScreenPhotos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 張照片',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupFallbackTitle => '照片群組';
+
+  @override
+  String get groupKeepThis => '保留這張照片';
+
+  @override
+  String groupSelectPhoto(int position) {
+    return '選取第 $position 張照片';
+  }
+
+  @override
+  String groupPhotoLabel(int position, String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'kept': '檢視第 $position 張照片，已保留',
+      'other': '檢視第 $position 張照片',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String groupPhotoInfo(DateTime date, DateTime time, String size) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$dateString $timeString · $size';
+  }
+
+  @override
+  String groupPhotoInfoFolder(
+    DateTime date,
+    DateTime time,
+    String size,
+    String folder,
+  ) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$dateString $timeString · $size · $folder';
+  }
+
+  @override
+  String get groupEmptyTitle => '這個群組已不存在';
+
+  @override
+  String get groupEmptyBody => '照片已在別處被刪除或修改。';
+
+  @override
+  String get groupEmptyButton => '返回結果';
+
+  @override
+  String get groupErrorTitle => '無法讀取這個群組';
+
+  @override
+  String get groupErrorBody => '沒有刪除任何內容。';
 }
