@@ -114,6 +114,7 @@ Tính năng: F42, F44, F54. Mockup: [s09-cleanup-result.html](prototype/s09-clea
 - S09 mở khi người dùng đồng ý hộp thoại đầu tiên và thay mọi màn trên S02, nên Back không về danh sách cũ. Loading là thanh bất định, chỉ hiện khi còn lô sau (lựa chọn trên 2000 mục, §5.4).
 - Lỗi một phần gồm mục hệ thống không chuyển được và các lô sau bị huỷ. "Thử lại N mục" mở lại hộp thoại cho đúng các mục đó; số liệu cộng dồn, hết lỗi thì sang trạng thái thành công, huỷ thì giữ nguyên.
 - Chuỗi dùng "mục" thay cho "ảnh" vì S07 và S13 dùng lại màn này `[DECISION]`.
+- Chữ trên 150%: hai số của `ResultSummary` xếp dọc thay vì cạnh nhau, để số dung lượng không bị cắt `[DECISION]`.
 - Hiện trạng (#49): "Hoàn tác" hiện nhưng vô hiệu đến #51; "Xong" chưa có interstitial (#69); "Dọn thùng rác" mở tab Thùng rác, chưa có nội dung (#52).
 
 ## S01 – Onboarding
