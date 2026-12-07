@@ -42,5 +42,5 @@ class FakeMediaRepository implements MediaRepository {
   }
 
   @override
-  Future<Uint8List?> thumbnail(int mediaId) async => null;
+  Future<Uint8List?> thumbnail(int mediaId, {int size = 256}) async => null;
 }

@@ -159,10 +159,18 @@ class _Tile extends StatelessWidget {
 /// The thumbnail of a photo, cropped to fill. With [iconOnError] a failed
 /// thumbnail draws an icon; otherwise it stays blank.
 class MediaImage extends StatefulWidget {
-  const MediaImage(this.mediaId, {super.key, this.iconOnError = false});
+  const MediaImage(
+    this.mediaId, {
+    super.key,
+    this.iconOnError = false,
+    this.size = MediaRepository.thumbnailSize,
+    this.fit = BoxFit.cover,
+  });
 
   final int mediaId;
   final bool iconOnError;
+  final int size;
+  final BoxFit fit;
 
   @override
   State<MediaImage> createState() => _MediaImageState();
@@ -174,14 +182,19 @@ class _MediaImageState extends State<MediaImage> {
   @override
   void initState() {
     super.initState();
-    _bytes = context.read<MediaRepository>().thumbnail(widget.mediaId);
+    _bytes = _load();
   }
+
+  Future<Uint8List?> _load() => context.read<MediaRepository>().thumbnail(
+    widget.mediaId,
+    size: widget.size,
+  );
 
   @override
   void didUpdateWidget(MediaImage old) {
     super.didUpdateWidget(old);
-    if (old.mediaId != widget.mediaId) {
-      _bytes = context.read<MediaRepository>().thumbnail(widget.mediaId);
+    if (old.mediaId != widget.mediaId || old.size != widget.size) {
+      _bytes = _load();
     }
   }
 
@@ -205,7 +218,7 @@ class _MediaImageState extends State<MediaImage> {
       }
       return Image.memory(
         bytes,
-        fit: BoxFit.cover,
+        fit: widget.fit,
         gaplessPlayback: true,
         excludeFromSemantics: true,
       );

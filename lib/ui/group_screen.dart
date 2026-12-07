@@ -96,36 +96,41 @@ class _Group extends StatelessWidget {
     return Column(
       children: [
         Expanded(
-          child: ListView(
+          child: ListView.builder(
+            itemCount: group.items.length + 1,
             padding: const EdgeInsetsDirectional.fromSTEB(
               Space.s16,
               Space.s8,
               Space.s16,
               Space.s16,
             ),
-            children: [
-              if (reason != null)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: Space.s16),
-                  child: ReasonLine(reason),
+            itemBuilder: (context, index) {
+              if (index == 0) {
+                return reason == null
+                    ? const SizedBox()
+                    : Padding(
+                        padding: const EdgeInsets.only(bottom: Space.s16),
+                        child: ReasonLine(reason),
+                      );
+              }
+              final i = index - 1;
+              final item = group.items[i];
+              return Padding(
+                padding: const EdgeInsets.only(bottom: Space.s16),
+                child: _PhotoCard(
+                  key: ValueKey(item.id),
+                  item: item,
+                  position: i + 1,
+                  keep: i == 0,
+                  selected: model.isSelected(item.id),
+                  onOpen: () =>
+                      Navigator.of(context)
+                          .push(CompareScreen.page(group.items, initial: i)),
+                  onToggle: () => model.toggle(item.id),
+                  onKeep: () => model.setKeeper(group, item.id),
                 ),
-              for (final (i, item) in group.items.indexed)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: Space.s16),
-                  child: _PhotoCard(
-                    key: ValueKey(item.id),
-                    item: item,
-                    position: i + 1,
-                    keep: i == 0,
-                    selected: model.isSelected(item.id),
-                    onOpen: () =>
-                        Navigator.of(context)
-                            .push(CompareScreen.page(group.items, initial: i)),
-                    onToggle: () => model.toggle(item.id),
-                    onKeep: () => model.setKeeper(group, item.id),
-                  ),
-                ),
-            ],
+              );
+            },
           ),
         ),
         if (model.selectedCount > 0)
@@ -147,7 +152,7 @@ class _PhotoCard extends StatelessWidget {
     required this.onKeep,
   });
 
-  static const _photoHeight = 200.0;
+  static const _photoHeight = 280.0;
 
   final MediaItem item;
   final int position;
@@ -188,7 +193,12 @@ class _PhotoCard extends StatelessWidget {
                   fit: StackFit.expand,
                   children: [
                     ColoredBox(color: scheme.surfaceContainerHigh),
-                    MediaImage(item.id, iconOnError: true),
+                    MediaImage(
+                      item.id,
+                      iconOnError: true,
+                      size: 768,
+                      fit: BoxFit.contain,
+                    ),
                     if (keep)
                       PositionedDirectional(
                         start: Space.s4,

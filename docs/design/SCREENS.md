@@ -138,7 +138,7 @@ Tính năng: F31, F32, F34, F40, F41. Mockup: [s05-group.html](prototype/s05-gro
 - **Bố cục:** app bar ghi loại và số ảnh; `ReasonLine`; mỗi ảnh một thẻ (ảnh lớn, ngày, dung lượng, thư mục, ô chọn, "Giữ ảnh này"); `WhatIfBar` khi có chọn.
 - **Trạng thái:** loading khung xám; rỗng khi nhóm không còn; lỗi đọc nhóm có "Thử lại"; ảnh thu nhỏ lỗi thì hiện biểu tượng, vẫn giữ thông tin chữ.
 - **Tương tác:** "Giữ ảnh này" chuyển nhãn "Giữ", bỏ chọn ảnh đó. Ảnh đang "Giữ" không có ô chọn nên không thể xoá cả nhóm. Chạm ảnh: S06.
-- **Đã dựng** `[DECISION]`: màn đọc nhóm từ `ResultsViewModel` theo id nên dùng chung lựa chọn với S04. Ảnh giữ luôn đứng đầu; đổi ảnh giữ thì ảnh cũ xuống dưới, vẫn không chọn cho đến khi người dùng chọn, và `bytesReclaimable` của nhóm tính lại từ các ảnh còn lại. Sau khi đổi, dòng lý do bỏ câu về ảnh giữ vì nó mô tả ảnh giữ cũ. Ảnh lớn dùng ảnh thu nhỏ cắt vừa khung, không tải ảnh gốc. Lỗi đọc nhóm: "Thử lại" đọc lại kết quả. Nhóm không còn trong kết quả (id không có) hiện trạng thái rỗng.
+- **Đã dựng** `[DECISION]`: màn đọc nhóm từ `ResultsViewModel` theo id nên dùng chung lựa chọn với S04. Ảnh giữ luôn đứng đầu; đổi ảnh giữ thì ảnh cũ xuống dưới, vẫn không chọn cho đến khi người dùng chọn, và `bytesReclaimable` của nhóm tính lại từ các ảnh còn lại. Sau khi đổi, dòng lý do bỏ câu về ảnh giữ vì nó mô tả ảnh giữ cũ. Ảnh lớn là thumbnail 768 px (đệm cùng `MediaRepository.thumbnail`), hiện vừa khung 280 dp trên nền xám, không cắt, không tải ảnh gốc; danh sách dựng lười. Lỗi đọc nhóm: "Thử lại" đọc lại kết quả. Nhóm không còn trong kết quả (id không có) hiện trạng thái rỗng.
 
 ## S06 – Xem và so sánh ảnh
 
