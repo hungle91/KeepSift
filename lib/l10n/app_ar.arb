@@ -156,5 +156,9 @@
   "cleanupDeletePartialTitle": "{done, plural, zero{تم حذف {done} عنصر، } one{تم حذف عنصر واحد، } two{تم حذف عنصرين، } few{تم حذف {done} عناصر، } many{تم حذف {done} عنصرًا، } other{تم حذف {done} عنصر، }}{left, plural, zero{وبقي {left}} one{وبقي عنصر واحد} two{وبقي عنصران} few{وبقيت {left} عناصر} many{وبقي {left} عنصرًا} other{وبقي {left} عنصر}}",
   "cleanupDeletePartialBody": "{count, plural, zero{تعذّر حذف {count} عنصر وما زال في مكانه.} one{تعذّر حذف عنصر واحد وما زال في مكانه.} two{تعذّر حذف عنصرين وما زالا في مكانهما.} few{تعذّر حذف {count} عناصر وما زالت في مكانها.} many{تعذّر حذف {count} عنصرًا وما زالت في مكانها.} other{تعذّر حذف {count} عنصر وما زالت في مكانها.}}",
   "cleanupDeleting": "جارٍ الحذف",
-  "cleanupDeleteFailed": "حدث خطأ أثناء الحذف. افحص مرة أخرى لتحديث القائمة."
+  "cleanupDeleteFailed": "حدث خطأ أثناء الحذف. افحص مرة أخرى لتحديث القائمة.",
+  "cleanupRestoring": "جارٍ الاستعادة",
+  "cleanupRestored": "{count, plural, zero{تمت استعادة {count} عنصر} one{تمت استعادة عنصر واحد} two{تمت استعادة عنصرين} few{تمت استعادة {count} عناصر} many{تمت استعادة {count} عنصرًا} other{تمت استعادة {count} عنصر}}",
+  "cleanupRestorePartial": "{done, plural, zero{تمت استعادة {done} عنصر، } one{تمت استعادة عنصر واحد، } two{تمت استعادة عنصرين، } few{تمت استعادة {done} عناصر، } many{تمت استعادة {done} عنصرًا، } other{تمت استعادة {done} عنصر، }}{left, plural, zero{وبقي {left} في المهملات} one{وبقي عنصر واحد في المهملات} two{وبقي عنصران في المهملات} few{وبقيت {left} عناصر في المهملات} many{وبقي {left} عنصرًا في المهملات} other{وبقي {left} عنصر في المهملات}}",
+  "cleanupRestoreFailed": "تعذّرت الاستعادة. لا تزال العناصر في المهملات."
 }

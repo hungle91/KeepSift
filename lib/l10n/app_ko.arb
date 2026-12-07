@@ -156,5 +156,9 @@
   "cleanupDeletePartialTitle": "{done, plural, other{{done}개 삭제, }}{left, plural, other{{left}개 남음}}",
   "cleanupDeletePartialBody": "{count, plural, other{항목 {count}개를 삭제하지 못해 원래 위치에 있습니다.}}",
   "cleanupDeleting": "삭제하는 중",
-  "cleanupDeleteFailed": "삭제하는 중에 문제가 발생했습니다. 다시 스캔하여 목록을 업데이트하세요."
+  "cleanupDeleteFailed": "삭제하는 중에 문제가 발생했습니다. 다시 스캔하여 목록을 업데이트하세요.",
+  "cleanupRestoring": "복원하는 중",
+  "cleanupRestored": "{count, plural, other{항목 {count}개를 복원함}}",
+  "cleanupRestorePartial": "{done, plural, other{{done}개 복원, }}{left, plural, other{{left}개는 휴지통에 남음}}",
+  "cleanupRestoreFailed": "복원하지 못했습니다. 항목이 아직 휴지통에 있습니다."
 }

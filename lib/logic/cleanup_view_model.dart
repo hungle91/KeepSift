@@ -12,6 +12,12 @@ enum CleanupStart { confirmed, cancelled, nothing, failed }
 
 enum CleanupAction { trash, deletePermanently }
 
+/// How an undo ended: [restored] once the first dialog was agreed to.
+enum UndoEnd { cancelled, failed, restored }
+
+/// How an undo ended, with the ids it [restored] and those [left] in the trash.
+typedef Undone = ({UndoEnd end, int restored, int left});
+
 /// One cleanup: the selection moved to the trash or deleted in batches, one
 /// system dialog each (SYSTEM_DESIGN §5.4). S04 or S05 starts it; S09 shows it
 /// from the first agreed dialog on.
@@ -21,6 +27,7 @@ class CleanupViewModel extends ChangeNotifier {
     this._storage, {
     required this.action,
     required this.onRemoved,
+    required this.onRestored,
   });
 
   /// MediaStore takes at most this many ids per request (SYSTEM_DESIGN §5.4).
@@ -39,6 +46,12 @@ class CleanupViewModel extends ChangeNotifier {
   /// The ids of a batch that left the library: moved, or already gone.
   final void Function(List<int> ids) onRemoved;
 
+  /// After an undo: the ids [onRemoved] dropped that are still out of the
+  /// library.
+  final void Function(List<int> gone) onRestored;
+
+  final _removedIds = <int>[];
+
   var _disposed = false;
 
   final doneIds = <int>[];
@@ -50,6 +63,10 @@ class CleanupViewModel extends ChangeNotifier {
 
   /// A dialog may be open; S09's buttons are off.
   var busy = false;
+
+  /// Undo batches after the first agreed one are still to run; S09 shows
+  /// loading.
+  var restoring = false;
 
   /// Ends with the first dialog the user answers; the batches after it run on
   /// while S09 shows [running].
@@ -130,6 +147,54 @@ class CleanupViewModel extends ChangeNotifier {
     _idle();
   }
 
+  /// "Undo" on S09: moves [doneIds] out of the trash, one dialog per batch. A
+  /// dismissed or failed first batch changes nothing; after it, a dismissed
+  /// batch leaves it and the rest in the trash, and an error only its own.
+  Future<Undone> undo() async {
+    if (busy) return (end: UndoEnd.cancelled, restored: 0, left: 0);
+    busy = true;
+    _notify();
+    final restored = <int>{};
+    final left = <int>[];
+    final batches = _batches(doneIds);
+    for (var i = 0; i < batches.length; i++) {
+      final CleanupOutcome? outcome;
+      try {
+        outcome = await _repository.restore(batches[i]);
+      } catch (_) {
+        if (i == 0) return _undone(UndoEnd.failed);
+        left.addAll(batches[i]);
+        continue;
+      }
+      if (outcome == null) {
+        if (i == 0) return _undone(UndoEnd.cancelled);
+        left.addAll(batches.skip(i).expand((b) => b));
+        break;
+      }
+      restored.addAll(outcome.doneIds);
+      left.addAll(outcome.failedIds);
+      if (i == 0 && batches.length > 1) {
+        restoring = true;
+        _notify();
+      }
+    }
+    restoring = false;
+    onRestored([
+      for (final id in _removedIds)
+        if (!restored.contains(id)) id,
+    ]);
+    return _undone(
+      UndoEnd.restored,
+      restored: restored.length,
+      left: left.length,
+    );
+  }
+
+  Undone _undone(UndoEnd end, {int restored = 0, int left = 0}) {
+    _idle();
+    return (end: end, restored: restored, left: left);
+  }
+
   void _idle() {
     busy = false;
     _notify();
@@ -160,10 +225,12 @@ class CleanupViewModel extends ChangeNotifier {
     failedIds.addAll(outcome.failedIds);
     doneBytes += outcome.doneBytes;
     final failed = outcome.failedIds.toSet();
-    onRemoved([
+    final removed = [
       for (final id in batch)
         if (!failed.contains(id)) id,
-    ]);
+    ];
+    _removedIds.addAll(removed);
+    onRemoved(removed);
   }
 
   void _notify() {

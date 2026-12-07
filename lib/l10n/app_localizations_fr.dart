@@ -817,4 +817,42 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get cleanupDeleteFailed =>
       'Erreur lors de la suppression. Analysez à nouveau pour actualiser la liste.';
+
+  @override
+  String get cleanupRestoring => 'Restauration';
+
+  @override
+  String cleanupRestored(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count éléments restaurés',
+      many: '$count d’éléments restaurés',
+      one: '$count élément restauré',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cleanupRestorePartial(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done éléments restaurés, ',
+      many: '$done d’éléments restaurés, ',
+      one: '$done élément restauré, ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left toujours dans la corbeille',
+      many: '$left toujours dans la corbeille',
+      one: '$left toujours dans la corbeille',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String get cleanupRestoreFailed =>
+      'Restauration impossible. Les éléments sont toujours dans la corbeille.';
 }

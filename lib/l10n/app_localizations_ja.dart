@@ -722,4 +722,35 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get cleanupDeleteFailed => '削除中に問題が発生しました。もう一度スキャンしてリストを更新してください。';
+
+  @override
+  String get cleanupRestoring => '復元しています';
+
+  @override
+  String cleanupRestored(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 件を復元しました',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cleanupRestorePartial(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done 件を復元、',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left 件はゴミ箱に残っています',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String get cleanupRestoreFailed => '復元できませんでした。項目はゴミ箱に残っています。';
 }

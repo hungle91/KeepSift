@@ -156,5 +156,9 @@
   "cleanupDeletePartialTitle": "{done, plural, one{Usunięto {done} element, } few{Usunięto {done} elementy, } many{Usunięto {done} elementów, } other{Usunięto {done} elementu, }}{left, plural, one{został {left}} few{zostały {left}} many{zostało {left}} other{zostało {left}}}",
   "cleanupDeletePartialBody": "{count, plural, one{{count} elementu nie udało się usunąć i jest nadal na miejscu.} few{{count} elementów nie udało się usunąć i są nadal na miejscu.} many{{count} elementów nie udało się usunąć i są nadal na miejscu.} other{{count} elementu nie udało się usunąć i są nadal na miejscu.}}",
   "cleanupDeleting": "Usuwanie",
-  "cleanupDeleteFailed": "Podczas usuwania wystąpił błąd. Przeskanuj ponownie, aby odświeżyć listę."
+  "cleanupDeleteFailed": "Podczas usuwania wystąpił błąd. Przeskanuj ponownie, aby odświeżyć listę.",
+  "cleanupRestoring": "Przywracanie",
+  "cleanupRestored": "{count, plural, one{Przywrócono {count} element} few{Przywrócono {count} elementy} many{Przywrócono {count} elementów} other{Przywrócono {count} elementu}}",
+  "cleanupRestorePartial": "{done, plural, one{Przywrócono {done} element, } few{Przywrócono {done} elementy, } many{Przywrócono {done} elementów, } other{Przywrócono {done} elementu, }}{left, plural, one{{left} nadal w koszu} few{{left} nadal w koszu} many{{left} nadal w koszu} other{{left} nadal w koszu}}",
+  "cleanupRestoreFailed": "Nie udało się przywrócić. Elementy nadal są w koszu."
 }

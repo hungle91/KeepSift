@@ -741,4 +741,36 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get cleanupDeleteFailed =>
       'Có lỗi khi xoá. Quét lại để cập nhật danh sách.';
+
+  @override
+  String get cleanupRestoring => 'Đang khôi phục';
+
+  @override
+  String cleanupRestored(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Đã khôi phục $count mục',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cleanupRestorePartial(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: 'Đã khôi phục $done mục, ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left mục vẫn ở thùng rác',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String get cleanupRestoreFailed =>
+      'Không khôi phục được. Các mục vẫn ở thùng rác.';
 }

@@ -975,5 +975,34 @@
   "cleanupDeleteFailed": "Something went wrong while deleting. Scan again to update the list.",
   "@cleanupDeleteFailed": {
     "description": "Short message at the bottom of the scan result or group screen when a permanent delete failed. Some items may already be gone, so it does not say nothing was deleted; a new scan shows what is left. Max 80 characters."
+  },
+  "cleanupRestoring": "Restoring",
+  "@cleanupRestoring": {
+    "description": "Shown with a progress bar while items are being restored from the trash. Max 40 characters."
+  },
+  "cleanupRestored": "{count, plural, one{Restored {count} item} other{Restored {count} items}}",
+  "@cleanupRestored": {
+    "description": "Short message at the bottom of the scan result screen after an undo brought {count} items back from the trash. Max 60 characters.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cleanupRestorePartial": "{done, plural, one{Restored {done} item, } other{Restored {done} items, }}{left, plural, one{{left} still in the trash} other{{left} still in the trash}}",
+  "@cleanupRestorePartial": {
+    "description": "Short message at the bottom of the scan result screen after an undo when some items stayed in the trash: {done} restored, {left} still in the trash. Max 80 characters.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "left": {
+        "type": "int"
+      }
+    }
+  },
+  "cleanupRestoreFailed": "Couldn't restore. The items are still in the trash.",
+  "@cleanupRestoreFailed": {
+    "description": "Short message on the cleanup result screen when an undo failed before anything came back from the trash. Max 80 characters."
   }
 }

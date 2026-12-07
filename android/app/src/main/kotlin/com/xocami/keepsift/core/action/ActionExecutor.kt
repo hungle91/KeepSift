@@ -10,7 +10,11 @@ import com.xocami.keepsift.core.CleanupOutcome
 import com.xocami.keepsift.core.FlutterError
 import com.xocami.keepsift.core.db.CleanupAction
 import com.xocami.keepsift.core.db.KeepSiftDatabase
+import com.xocami.keepsift.core.db.MediaEntry
+import com.xocami.keepsift.core.db.MediaKind
 import com.xocami.keepsift.core.index.IMAGES
+import com.xocami.keepsift.core.index.PROJECTION
+import com.xocami.keepsift.core.index.readEntries
 import com.xocami.keepsift.core.index.uriOf
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -28,16 +32,18 @@ internal fun CleanupAction.asks(ids: List<Long>, trashed: Map<Long, Boolean>): L
     CleanupAction.TRASH -> ids.filter { trashed[it] == false }
     // An item already in the trash still takes space, so it is deleted too.
     CleanupAction.DELETE_PERMANENTLY -> ids.filter(trashed::containsKey)
+    CleanupAction.RESTORE -> ids.filter { trashed[it] == true }
 }
 
 /** Each of [asked] by [trashed] read again after the user agreed; the dialog answers for the whole batch. */
 internal fun CleanupAction.settle(asked: List<Long>, trashed: Map<Long, Boolean>): Settled = when (this) {
     CleanupAction.TRASH -> Settled(asked.filter { trashed[it] == true }, asked.filter { trashed[it] == false })
     CleanupAction.DELETE_PERMANENTLY -> Settled(asked.filterNot(trashed::containsKey), asked.filter(trashed::containsKey))
+    CleanupAction.RESTORE -> Settled(asked.filter { trashed[it] == false }, asked.filter { trashed[it] == true })
 }
 
 /**
- * Moves media to the system trash, or deletes it, through the system confirmation dialog, then records
+ * Moves media to the system trash, deletes it or restores it, through the system confirmation dialog, then records
  * what it did (§5.4). One dialog at a time; call on the main thread.
  */
 class ActionExecutor(private val activity: Activity, private val db: KeepSiftDatabase) {
@@ -51,18 +57,36 @@ class ActionExecutor(private val activity: Activity, private val db: KeepSiftDat
     /** Null when the user dismisses the dialog. Ids gone are dropped without a dialog. */
     suspend fun delete(ids: List<Long>): CleanupOutcome? = perform(ids, CleanupAction.DELETE_PERMANENTLY)
 
+    /**
+     * Null when the user dismisses the dialog. Ids gone are dropped without a dialog; ids already out of
+     * the trash, such as restored in a gallery app, count as restored.
+     */
+    suspend fun restore(ids: List<Long>): CleanupOutcome? = perform(ids, CleanupAction.RESTORE)
+
+    /** What the cleanups since the last scan removed, for a restore to bring their groups back. */
+    private var removals: Removals? = null
+
     private suspend fun perform(ids: List<Long>, action: CleanupAction): CleanupOutcome? {
         if (busy) throw FlutterError("busy", "A cleanup dialog is already open", null)
         busy = true
         try {
-            val asked = action.asks(ids, withContext(Dispatchers.IO) { trashed(ids) })
+            val before = withContext(Dispatchers.IO) { trashed(ids) }
+            val asked = action.asks(ids, before)
             if (asked.isNotEmpty() && !confirm(request(action, asked))) return null
             val (done, failed) = action.settle(asked, withContext(Dispatchers.IO) { trashed(asked) })
-            val failedSet = failed.toSet()
-            val bytes = withContext(Dispatchers.IO) {
-                forget(db, ids.filterNot(failedSet::contains), done, action, System.currentTimeMillis())
+            val now = System.currentTimeMillis()
+            if (action == CleanupAction.RESTORE) {
+                val back = ids.filter { before[it] == false } + done
+                val change = withContext(Dispatchers.IO) { reinstate(db, entries(back), done, now, removals) }
+                removals = change.removals
+                return CleanupOutcome(back, failed, change.bytes)
             }
-            return CleanupOutcome(done, failed, bytes)
+            val failedSet = failed.toSet()
+            val change = withContext(Dispatchers.IO) {
+                forget(db, ids.filterNot(failedSet::contains), done, action, now, removals)
+            }
+            removals = change.removals
+            return CleanupOutcome(done, failed, change.bytes)
         } finally {
             busy = false
         }
@@ -73,6 +97,7 @@ class ActionExecutor(private val activity: Activity, private val db: KeepSiftDat
         return when (action) {
             CleanupAction.TRASH -> MediaStore.createTrashRequest(resolver, uris, true)
             CleanupAction.DELETE_PERMANENTLY -> MediaStore.createDeleteRequest(resolver, uris)
+            CleanupAction.RESTORE -> MediaStore.createTrashRequest(resolver, uris, false)
         }
     }
 
@@ -94,6 +119,14 @@ class ActionExecutor(private val activity: Activity, private val db: KeepSiftDat
             throw e
         }
         return result.await()
+    }
+
+    /** The index rows of [ids], read again from MediaStore; an id it cannot index is left out. */
+    private fun entries(ids: List<Long>): List<MediaEntry> = ids.chunked(MAX_BOUND_IDS).flatMap { chunk ->
+        val selection = "${MediaColumns._ID} IN (${chunk.joinToString(",") { "?" }})"
+        checkNotNull(resolver.query(IMAGES, PROJECTION, selection, chunk.map(Long::toString).toTypedArray(), null)) {
+            "MediaStore query returned null"
+        }.use { readEntries(it, MediaKind.IMAGE).filterNotNull() }
     }
 
     /** Each of [ids] MediaStore still has, and whether it is in the trash. */

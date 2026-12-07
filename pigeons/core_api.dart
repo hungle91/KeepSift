@@ -161,6 +161,10 @@ abstract class CoreHostApi {
   @async
   CleanupOutcome? trash(List<int> mediaIds);
 
+  /// Out of the trash, one system dialog for at most 2000 ids; null when the
+  /// user dismisses it. Ids already out of the trash count as restored. Puts
+  /// the restored ids back in the index, and their groups back in the stored
+  /// result while no scan has finished since they were removed.
   @async
   CleanupOutcome? restore(List<int> mediaIds);
 

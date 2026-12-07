@@ -781,6 +781,41 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get cleanupDeleteFailed =>
       'Something went wrong while deleting. Scan again to update the list.';
+
+  @override
+  String get cleanupRestoring => 'Restoring';
+
+  @override
+  String cleanupRestored(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Restored $count items',
+      one: 'Restored $count item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cleanupRestorePartial(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: 'Restored $done items, ',
+      one: 'Restored $done item, ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left still in the trash',
+      one: '$left still in the trash',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String get cleanupRestoreFailed =>
+      'Couldn\'t restore. The items are still in the trash.';
 }
 
 /// The translations for English (`en_XA`).
@@ -1570,4 +1605,39 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
   @override
   String get cleanupDeleteFailed =>
       '[Šöɱéţĥîñĝ ŵéñţ ŵŕöñĝ ŵĥîļé ðéļéţîñĝ. Šçåñ åĝåîñ ţö ûþðåţé ţĥé ļîšţ.~~~~~~~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get cleanupRestoring => '[Ŕéšţöŕîñĝ~~]';
+
+  @override
+  String cleanupRestored(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ŕéšţöŕéð $count îţéɱš',
+      one: 'Ŕéšţöŕéð $count îţéɱ',
+    );
+    return '[$_temp0~~~~]';
+  }
+
+  @override
+  String cleanupRestorePartial(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: 'Ŕéšţöŕéð $done îţéɱš, ',
+      one: 'Ŕéšţöŕéð $done îţéɱ, ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left šţîļļ îñ ţĥé ţŕåšĥ',
+      one: '$left šţîļļ îñ ţĥé ţŕåšĥ',
+    );
+    return '[$_temp0$_temp1~~~~~~~~~~~]';
+  }
+
+  @override
+  String get cleanupRestoreFailed =>
+      '[Çöûļðñ\'ţ ŕéšţöŕé. Ţĥé îţéɱš åŕé šţîļļ îñ ţĥé ţŕåšĥ.~~~~~~~~~~~~~~~~]';
 }

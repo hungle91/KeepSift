@@ -784,4 +784,39 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get cleanupDeleteFailed =>
       'Silinirken bir sorun oluştu. Listeyi güncellemek için yeniden tara.';
+
+  @override
+  String get cleanupRestoring => 'Geri yükleniyor';
+
+  @override
+  String cleanupRestored(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count öğe geri yüklendi',
+      one: '$count öğe geri yüklendi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cleanupRestorePartial(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done öğe geri yüklendi, ',
+      one: '$done öğe geri yüklendi, ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left öğe hâlâ çöp kutusunda',
+      one: '$left öğe hâlâ çöp kutusunda',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String get cleanupRestoreFailed =>
+      'Geri yüklenemedi. Öğeler hâlâ çöp kutusunda.';
 }

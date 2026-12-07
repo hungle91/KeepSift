@@ -156,5 +156,9 @@
   "cleanupDeletePartialTitle": "{done, plural, other{已刪除 {done} 個項目，}}{left, plural, other{還剩 {left} 個}}",
   "cleanupDeletePartialBody": "{count, plural, other{{count} 個項目無法刪除，仍在原處。}}",
   "cleanupDeleting": "正在刪除",
-  "cleanupDeleteFailed": "刪除時發生錯誤。請重新掃描以更新清單。"
+  "cleanupDeleteFailed": "刪除時發生錯誤。請重新掃描以更新清單。",
+  "cleanupRestoring": "正在復原",
+  "cleanupRestored": "{count, plural, other{已復原 {count} 個項目}}",
+  "cleanupRestorePartial": "{done, plural, other{已復原 {done} 個項目，}}{left, plural, other{{left} 個仍在垃圾桶}}",
+  "cleanupRestoreFailed": "無法復原。這些項目仍在垃圾桶中。"
 }

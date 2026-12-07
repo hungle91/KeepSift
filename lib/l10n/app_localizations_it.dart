@@ -816,4 +816,42 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get cleanupDeleteFailed =>
       'Errore durante l’eliminazione. Scansiona di nuovo per aggiornare l’elenco.';
+
+  @override
+  String get cleanupRestoring => 'Ripristino';
+
+  @override
+  String cleanupRestored(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count elementi ripristinati',
+      many: '$count di elementi ripristinati',
+      one: '$count elemento ripristinato',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cleanupRestorePartial(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done elementi ripristinati, ',
+      many: '$done di elementi ripristinati, ',
+      one: '$done elemento ripristinato, ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left ancora nel cestino',
+      many: '$left ancora nel cestino',
+      one: '$left ancora nel cestino',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String get cleanupRestoreFailed =>
+      'Impossibile ripristinare. Gli elementi sono ancora nel cestino.';
 }

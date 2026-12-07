@@ -82,6 +82,7 @@ Tính năng: F03, F23, F24, F25, F30, F31, F32, F34, F40, F41, F53. Mockup: [s04
 - "Tìm ảnh tương tự toàn thư viện" (F26, GĐ 1.5): dưới số lớn; Free ghi thêm "Pro" và mở S16; Pro chạy quét riêng qua S03 rồi mở danh sách "Ảnh tương tự", không chọn sẵn. Bản MVP không có nút này.
 - Dòng phụ dưới số lớn bỏ phần "bỏ qua N mục" khi không có mục nào bị bỏ qua. Nhóm "tương tự" (chỉ của quét toàn thư viện) không hiện ở màn này `[DECISION]`. Khi bộ lọc không còn nhóm, số lớn ẩn như mockup.
 - `AdSlot` (C11) chưa dựng cho đến khi có quảng cáo và UMP, nên danh sách chưa chèn khối nào; mockup giữ nguyên làm hình đích `[DECISION]`. Trong lúc hộp thoại hệ thống đang mở, cả hai nút vô hiệu. Lỗi trước hộp thoại đầu khi xoá vĩnh viễn hiện `SnackBar` không khẳng định đã xoá hay chưa, chỉ bảo quét lại (§5.4).
+- Mở lại từ "Hoàn tác" ở S09: nhóm, ảnh giữ và lựa chọn như trước lần dọn, kèm `SnackBar` nói số mục đã khôi phục và số mục vẫn ở thùng rác (xem S09).
 - Nhóm có một ảnh không còn trong chỉ mục (đã xoá ngoài app) bị bỏ cả nhóm khỏi danh sách và khỏi số tổng, không báo gì `[DECISION]`.
 - Chạm thẻ hoặc ô "+N" mở S05 với id nhóm. Chạm ảnh mở S06 với các ảnh của nhóm, ảnh giữ đầu tiên.
 - Đổi bộ lọc giữ nguyên lựa chọn; `WhatIfBar` luôn tính cả mục đang bị ẩn `[DECISION]`.
@@ -100,7 +101,7 @@ Tính năng: F42, F44, F54. Mockup: [s09-cleanup-result.html](prototype/s09-clea
 | Chuyển vào thùng rác | 0 MB giải phóng ngay, X MB chờ; nói rõ máy chưa trống thêm | Xong, Hoàn tác, Dọn thùng rác |
 | Xoá vĩnh viễn | X MB giải phóng ngay; dung lượng trống mới | Xong |
 | Lỗi một phần | Số ảnh làm được và không làm được | Xong, Thử lại, Hoàn tác |
-| Loading | "Đang chuyển vào thùng rác" hoặc "Đang xoá" | Không |
+| Loading | "Đang chuyển vào thùng rác", "Đang xoá", hoặc "Đang khôi phục" khi hoàn tác | Không |
 | Lỗi một phần khi xoá vĩnh viễn | Số ảnh đã xoá và còn lại, X MB giải phóng ngay | Xong, Thử lại |
 | Rỗng | Không có: huỷ ở hộp thoại hệ thống thì không mở S09 | – |
 | Offline | Không đổi | – |
@@ -108,7 +109,11 @@ Tính năng: F42, F44, F54. Mockup: [s09-cleanup-result.html](prototype/s09-clea
 **Tương tác**
 
 - "Xong": interstitial (Free, tối đa 1 lần mỗi phiên, bỏ qua nếu chưa tải được) rồi về S02.
-- "Hoàn tác": hộp thoại hệ thống khôi phục, rồi về S04.
+- "Hoàn tác": hộp thoại hệ thống khôi phục mọi mục đã chuyển ở lần dọn này (mọi lô và mọi lần "Thử lại"), rồi về S04 (thay mọi màn trên S02, kể cả khi lần dọn bắt đầu từ S05). Mục không chuyển được thì không đụng tới.
+  - S04 trở lại như trước khi dọn: nhóm có lại ảnh đã khôi phục, giữ ảnh "Giữ" người dùng đã chọn, và các ảnh đó được chọn lại. S04 hiện `SnackBar` "Đã khôi phục N mục", hoặc "Đã khôi phục X mục, Y mục vẫn ở thùng rác" khi thiếu; không còn mục nào để khôi phục thì không hiện gì.
+  - Huỷ hộp thoại đầu: ở lại S09, không báo gì. Lỗi ở lô đầu: ở lại S09 với `SnackBar` "Không khôi phục được. Các mục vẫn ở thùng rác.", bấm lại được.
+  - Trên 2000 mục: mỗi lô một hộp thoại; sau lô đầu, loading "Đang khôi phục" và Back chờ đến khi xong. Huỷ một lô sau thì nó và các lô còn lại ở trong thùng rác; lỗi ở lô sau chỉ giữ lô đó. Cả hai vẫn sang S04 với thông báo thiếu.
+  - Mục đã tự ra khỏi thùng rác (khôi phục ở app thư viện) tính là đã khôi phục; mục đã mất bị bỏ qua, không báo. Không có interstitial.
 - "Dọn thùng rác": S10.
 - Nút Back của hệ thống: về S02, không quảng cáo.
 - Dung lượng trống mới sau khi xoá vĩnh viễn đọc lại từ hệ thống khi lô cuối xong; đọc lỗi thì bỏ dòng đó, không báo lỗi.
@@ -116,7 +121,7 @@ Tính năng: F42, F44, F54. Mockup: [s09-cleanup-result.html](prototype/s09-clea
 - Lỗi một phần gồm mục hệ thống không chuyển được và các lô sau bị huỷ. "Thử lại N mục" mở lại hộp thoại cho đúng các mục đó; số liệu cộng dồn, hết lỗi thì sang trạng thái thành công, huỷ thì giữ nguyên.
 - Chuỗi dùng "mục" thay cho "ảnh" vì S07 và S13 dùng lại màn này `[DECISION]`.
 - Chữ trên 150%: hai số của `ResultSummary` xếp dọc thay vì cạnh nhau, để số dung lượng không bị cắt `[DECISION]`.
-- Hiện trạng (#49): "Hoàn tác" hiện nhưng vô hiệu đến #51; "Xong" chưa có interstitial (#69); "Dọn thùng rác" mở tab Thùng rác, chưa có nội dung (#52).
+- Hiện trạng: "Xong" chưa có interstitial (#69); "Dọn thùng rác" mở tab Thùng rác, chưa có nội dung (#52).
 
 ## S01 – Onboarding
 

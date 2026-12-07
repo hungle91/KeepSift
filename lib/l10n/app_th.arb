@@ -156,5 +156,9 @@
   "cleanupDeletePartialTitle": "{done, plural, other{ลบแล้ว {done} รายการ }}{left, plural, other{เหลือ {left} รายการ}}",
   "cleanupDeletePartialBody": "{count, plural, other{ลบ {count} รายการไม่ได้ และยังอยู่ที่เดิม}}",
   "cleanupDeleting": "กำลังลบ",
-  "cleanupDeleteFailed": "เกิดปัญหาขณะลบ สแกนอีกครั้งเพื่ออัปเดตรายการ"
+  "cleanupDeleteFailed": "เกิดปัญหาขณะลบ สแกนอีกครั้งเพื่ออัปเดตรายการ",
+  "cleanupRestoring": "กำลังกู้คืน",
+  "cleanupRestored": "{count, plural, other{กู้คืน {count} รายการแล้ว}}",
+  "cleanupRestorePartial": "{done, plural, other{กู้คืนแล้ว {done} รายการ }}{left, plural, other{ยังอยู่ในถังขยะ {left} รายการ}}",
+  "cleanupRestoreFailed": "กู้คืนไม่ได้ รายการยังอยู่ในถังขยะ"
 }

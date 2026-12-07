@@ -1090,6 +1090,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong while deleting. Scan again to update the list.'**
   String get cleanupDeleteFailed;
+
+  /// Shown with a progress bar while items are being restored from the trash. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Restoring'**
+  String get cleanupRestoring;
+
+  /// Short message at the bottom of the scan result screen after an undo brought {count} items back from the trash. Max 60 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Restored {count} item} other{Restored {count} items}}'**
+  String cleanupRestored(int count);
+
+  /// Short message at the bottom of the scan result screen after an undo when some items stayed in the trash: {done} restored, {left} still in the trash. Max 80 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{done, plural, one{Restored {done} item, } other{Restored {done} items, }}{left, plural, one{{left} still in the trash} other{{left} still in the trash}}'**
+  String cleanupRestorePartial(int done, int left);
+
+  /// Short message on the cleanup result screen when an undo failed before anything came back from the trash. Max 80 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t restore. The items are still in the trash.'**
+  String get cleanupRestoreFailed;
 }
 
 class _AppLocalizationsDelegate

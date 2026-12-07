@@ -156,5 +156,9 @@
   "cleanupDeletePartialTitle": "{done, plural, other{{done} 件を削除、}}{left, plural, other{残り {left} 件}}",
   "cleanupDeletePartialBody": "{count, plural, other{{count} 件は削除できず、元の場所に残っています。}}",
   "cleanupDeleting": "削除しています",
-  "cleanupDeleteFailed": "削除中に問題が発生しました。もう一度スキャンしてリストを更新してください。"
+  "cleanupDeleteFailed": "削除中に問題が発生しました。もう一度スキャンしてリストを更新してください。",
+  "cleanupRestoring": "復元しています",
+  "cleanupRestored": "{count, plural, other{{count} 件を復元しました}}",
+  "cleanupRestorePartial": "{done, plural, other{{done} 件を復元、}}{left, plural, other{{left} 件はゴミ箱に残っています}}",
+  "cleanupRestoreFailed": "復元できませんでした。項目はゴミ箱に残っています。"
 }

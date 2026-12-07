@@ -156,5 +156,9 @@
   "cleanupDeletePartialTitle": "{done, plural, other{{done} item dihapus, }}{left, plural, other{tersisa {left}}}",
   "cleanupDeletePartialBody": "{count, plural, other{{count} item tidak dapat dihapus dan masih di tempat semula.}}",
   "cleanupDeleting": "Menghapus",
-  "cleanupDeleteFailed": "Terjadi masalah saat menghapus. Pindai lagi untuk memperbarui daftar."
+  "cleanupDeleteFailed": "Terjadi masalah saat menghapus. Pindai lagi untuk memperbarui daftar.",
+  "cleanupRestoring": "Memulihkan",
+  "cleanupRestored": "{count, plural, other{{count} item dipulihkan}}",
+  "cleanupRestorePartial": "{done, plural, other{{done} item dipulihkan, }}{left, plural, other{{left} masih di sampah}}",
+  "cleanupRestoreFailed": "Tidak dapat memulihkan. Item masih di sampah."
 }

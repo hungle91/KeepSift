@@ -156,5 +156,9 @@
   "cleanupDeletePartialTitle": "{done, plural, one{{done} elemento eliminado, } many{{done} de elementos eliminados, } other{{done} elementos eliminados, }}{left, plural, one{queda {left}} many{quedan {left}} other{quedan {left}}}",
   "cleanupDeletePartialBody": "{count, plural, one{{count} elemento no se pudo eliminar y sigue en su sitio.} many{{count} de elementos no se pudieron eliminar y siguen en su sitio.} other{{count} elementos no se pudieron eliminar y siguen en su sitio.}}",
   "cleanupDeleting": "Eliminando",
-  "cleanupDeleteFailed": "Algo salió mal al eliminar. Analiza de nuevo para actualizar la lista."
+  "cleanupDeleteFailed": "Algo salió mal al eliminar. Analiza de nuevo para actualizar la lista.",
+  "cleanupRestoring": "Restaurando",
+  "cleanupRestored": "{count, plural, one{{count} elemento restaurado} many{{count} de elementos restaurados} other{{count} elementos restaurados}}",
+  "cleanupRestorePartial": "{done, plural, one{{done} elemento restaurado, } many{{done} de elementos restaurados, } other{{done} elementos restaurados, }}{left, plural, one{{left} sigue en la papelera} many{{left} siguen en la papelera} other{{left} siguen en la papelera}}",
+  "cleanupRestoreFailed": "No se pudo restaurar. Los elementos siguen en la papelera."
 }

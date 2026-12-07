@@ -61,6 +61,24 @@ class ResultGroup {
 
   void _sumRemovable() =>
       bytesReclaimable = removable.fold(0, (sum, i) => sum + i.sizeBytes);
+
+  ResultGroup _copy() => ResultGroup(
+    id: id,
+    type: type,
+    items: [...items],
+    reasonCode: reasonCode,
+    reasonParams: reasonParams,
+    bytesReclaimable: bytesReclaimable,
+  )..keeperChanged = keeperChanged;
+}
+
+/// S04 as it was before a cleanup, for [ResultsViewModel.restore].
+class ResultsSnapshot {
+  ResultsSnapshot._(this._source, this._groups, this._selected);
+
+  final ScanResult? _source;
+  final List<ResultGroup> _groups;
+  final Set<int> _selected;
 }
 
 /// What S04 shows and what the user has picked there (SCREENS S04). Lives above the
@@ -182,6 +200,25 @@ class ResultsViewModel extends ChangeNotifier {
     _selected.removeAll(gone);
     _notify();
     unawaited(_scan.refresh());
+  }
+
+  /// Taken before a cleanup, which changes the groups in place.
+  ResultsSnapshot snapshot() => ResultsSnapshot._(
+    _source,
+    [for (final g in _groups) g._copy()],
+    {..._selected},
+  );
+
+  /// After an undo: back to [before], without [gone], the ids still out of the
+  /// library. A newer scan result read since stays as it is.
+  void restore(ResultsSnapshot before, {required Iterable<int> gone}) {
+    if (identical(before._source, _source)) {
+      _groups = [for (final g in before._groups) g._copy()];
+      _selected
+        ..clear()
+        ..addAll(before._selected);
+    }
+    removeItems(gone.toList());
   }
 
   /// After [ResultsStatus.failed]: reads the result again.

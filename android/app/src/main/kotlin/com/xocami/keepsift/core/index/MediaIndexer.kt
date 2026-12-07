@@ -16,7 +16,7 @@ import com.xocami.keepsift.core.db.MediaKind
 internal const val VOLUME = MediaStore.VOLUME_EXTERNAL_PRIMARY
 
 // Never `_data`: MediaStore is addressed by ID only (§9).
-private val PROJECTION = arrayOf(
+internal val PROJECTION = arrayOf(
     BaseColumns._ID,
     MediaColumns.SIZE,
     MediaColumns.WIDTH,

@@ -156,5 +156,9 @@
   "cleanupDeletePartialTitle": "{done, plural, one{{done} आइटम मिटाया गया, } other{{done} आइटम मिटाए गए, }}{left, plural, one{{left} बाकी} other{{left} बाकी}}",
   "cleanupDeletePartialBody": "{count, plural, one{{count} आइटम नहीं मिटाया जा सका और अपनी जगह पर ही है।} other{{count} आइटम नहीं मिटाए जा सके और अपनी जगह पर ही हैं।}}",
   "cleanupDeleting": "मिटाया जा रहा है",
-  "cleanupDeleteFailed": "मिटाते समय कोई गड़बड़ी हुई। सूची अपडेट करने के लिए फिर से स्कैन करें।"
+  "cleanupDeleteFailed": "मिटाते समय कोई गड़बड़ी हुई। सूची अपडेट करने के लिए फिर से स्कैन करें।",
+  "cleanupRestoring": "वापस लाया जा रहा है",
+  "cleanupRestored": "{count, plural, one{{count} आइटम वापस लाया गया} other{{count} आइटम वापस लाए गए}}",
+  "cleanupRestorePartial": "{done, plural, one{{done} आइटम वापस लाया गया, } other{{done} आइटम वापस लाए गए, }}{left, plural, one{{left} अभी भी ट्रैश में} other{{left} अभी भी ट्रैश में}}",
+  "cleanupRestoreFailed": "वापस नहीं लाया जा सका। आइटम अभी भी ट्रैश में हैं।"
 }

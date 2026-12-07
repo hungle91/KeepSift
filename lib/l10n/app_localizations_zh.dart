@@ -722,6 +722,37 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get cleanupDeleteFailed => '删除时出错。请重新扫描以更新列表。';
+
+  @override
+  String get cleanupRestoring => '正在恢复';
+
+  @override
+  String cleanupRestored(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已恢复 $count 项',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cleanupRestorePartial(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '已恢复 $done 项，',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left 项仍在回收站',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String get cleanupRestoreFailed => '无法恢复。这些项目仍在回收站中。';
 }
 
 /// The translations for Chinese, as used in Taiwan, using the Han script (`zh_Hant_TW`).
@@ -1441,4 +1472,35 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get cleanupDeleteFailed => '刪除時發生錯誤。請重新掃描以更新清單。';
+
+  @override
+  String get cleanupRestoring => '正在復原';
+
+  @override
+  String cleanupRestored(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已復原 $count 個項目',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cleanupRestorePartial(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '已復原 $done 個項目，',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left 個仍在垃圾桶',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String get cleanupRestoreFailed => '無法復原。這些項目仍在垃圾桶中。';
 }

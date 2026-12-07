@@ -11,17 +11,20 @@ void main() {
   late FakeCleanupRepository repository;
   late FakeStorage storage;
   late List<List<int>> removed;
+  late List<List<int>> stillGone;
   late CleanupViewModel model;
 
   setUp(() {
     repository = FakeCleanupRepository();
     storage = FakeStorage();
     removed = [];
+    stillGone = [];
     model = CleanupViewModel(
       repository,
       storage,
       action: CleanupAction.trash,
       onRemoved: removed.add,
+      onRestored: stillGone.add,
     );
   });
 
@@ -155,6 +158,7 @@ void main() {
         storage,
         action: CleanupAction.deletePermanently,
         onRemoved: removed.add,
+        onRestored: stillGone.add,
       );
     }
 
@@ -282,5 +286,89 @@ void main() {
       expect(model.doneIds, [1, 3]);
       expect(model.failedIds, [2]);
     });
+  });
+
+  group('undo', () {
+    test('restores what moved and keeps out only what stays gone', () async {
+      // 3 vanished before the dialog, 2 failed to move.
+      repository.answers.add(
+        CleanupOutcome(doneIds: [1, 4], failedIds: [2], doneBytes: 700),
+      );
+      await model.start([1, 2, 3, 4]);
+      await pumpEventQueue();
+      repository.restoreAnswers.add(
+        CleanupOutcome(doneIds: [1], failedIds: [4], doneBytes: 100),
+      );
+
+      final undone = await model.undo();
+
+      expect(repository.restoreCalls, [
+        [1, 4],
+      ]);
+      expect(undone, (end: UndoEnd.restored, restored: 1, left: 1));
+      expect(stillGone, [
+        [3, 4],
+      ]);
+      expect(model.busy, isFalse);
+    });
+
+    test('a second tap while a dialog is open does nothing', () async {
+      await model.start([1, 2]);
+      await pumpEventQueue();
+      final dialog = Completer<CleanupOutcome?>();
+      repository.restoreAnswers.add(dialog.future);
+
+      final first = model.undo();
+      expect((await model.undo()).end, UndoEnd.cancelled);
+      expect(repository.restoreCalls, hasLength(1));
+      expect(model.busy, isTrue);
+
+      dialog.complete(moved([1, 2]));
+      expect((await first).end, UndoEnd.restored);
+    });
+
+    test('a dismissed first dialog restores nothing', () async {
+      await model.start([1, 2]);
+      await pumpEventQueue();
+      repository.restoreAnswers.add(null);
+
+      expect((await model.undo()).end, UndoEnd.cancelled);
+      expect(stillGone, isEmpty);
+      expect(model.busy, isFalse);
+    });
+
+    test('an error at the first batch fails the undo', () async {
+      await model.start([1, 2]);
+      await pumpEventQueue();
+      repository.restoreAnswers.add(Exception('SecurityException'));
+
+      expect((await model.undo()).end, UndoEnd.failed);
+      expect(stillGone, isEmpty);
+    });
+
+    test(
+      'a dismissed later batch leaves it and the rest in the trash',
+      () async {
+        final ids = List.generate(4001, (i) => i + 1);
+        await model.start(ids);
+        await pumpEventQueue();
+        final second = Completer<CleanupOutcome?>();
+        repository.restoreAnswers.addAll([
+          moved(ids.sublist(0, 2000)),
+          second.future,
+        ]);
+
+        final undoing = model.undo();
+        await pumpEventQueue();
+        expect(model.restoring, isTrue);
+        second.complete(null);
+        final undone = await undoing;
+
+        expect(repository.restoreCalls, hasLength(2));
+        expect(undone, (end: UndoEnd.restored, restored: 2000, left: 2001));
+        expect(stillGone.single, ids.sublist(2000));
+        expect(model.restoring, isFalse);
+      },
+    );
   });
 }

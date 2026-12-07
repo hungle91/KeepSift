@@ -738,4 +738,35 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get cleanupDeleteFailed =>
       'เกิดปัญหาขณะลบ สแกนอีกครั้งเพื่ออัปเดตรายการ';
+
+  @override
+  String get cleanupRestoring => 'กำลังกู้คืน';
+
+  @override
+  String cleanupRestored(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'กู้คืน $count รายการแล้ว',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cleanupRestorePartial(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: 'กู้คืนแล้ว $done รายการ ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: 'ยังอยู่ในถังขยะ $left รายการ',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String get cleanupRestoreFailed => 'กู้คืนไม่ได้ รายการยังอยู่ในถังขยะ';
 }

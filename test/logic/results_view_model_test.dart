@@ -457,5 +457,37 @@ void main() {
       expect(model.groups.map((g) => g.id), [1, 2]);
       expect(media.itemCalls, 1);
     });
+
+    test('an undo puts back the groups, kept photos and selection', () {
+      model.setKeeper(model.groupById(2)!, 5);
+      model.toggle(4);
+      model.toggle(10);
+      final before = model.snapshot();
+      model.removeItems([4, 10, 7]);
+
+      // 7 stayed in the trash.
+      model.restore(before, gone: [7]);
+
+      final burst = model.groupById(2)!;
+      expect(burst.keeper.id, 5);
+      expect(burst.items.map((i) => i.id), [5, 4, 10]);
+      expect(burst.keeperChanged, isTrue);
+      expect(burst.bytesReclaimable, 400 + 1000);
+      expect(model.groupById(3), isNull);
+      expect(model.groups.map((g) => g.id), [1, 2]);
+      expect(model.selectedIds..sort(), [1, 3, 4, 10]);
+    });
+
+    test('an undo after a newer scan result keeps that result', () async {
+      final before = model.snapshot();
+      model.removeItems([7]);
+      scanRepository.emit(result());
+      await settle();
+
+      model.restore(before, gone: []);
+
+      expect(model.groups.map((g) => g.id), [1, 2, 3]);
+      expect(model.groupById(1)!.items.map((i) => i.id), [2, 1, 3]);
+    });
   });
 }

@@ -11,6 +11,7 @@ import '../logic/format_size.dart';
 import '../logic/results_view_model.dart';
 import 'app_shell.dart';
 import 'result_summary.dart';
+import 'results_screen.dart';
 import 'scan_screen.dart';
 import 'theme.dart';
 
@@ -26,11 +27,13 @@ Future<void> runCleanup(BuildContext context, CleanupAction action) async {
     CleanupAction.trash => l10n.cleanupTrashFailed,
     CleanupAction.deletePermanently => l10n.cleanupDeleteFailed,
   };
+  final before = results.snapshot();
   final cleanup = CleanupViewModel(
     context.read<CleanupRepository>(),
     context.read<StorageRepository>(),
     action: action,
     onRemoved: results.removeItems,
+    onRestored: (gone) => results.restore(before, gone: gone),
   );
   final start = await cleanup.start(results.selectedIds);
   if (start == CleanupStart.confirmed) {
@@ -66,19 +69,22 @@ class CleanupScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final model = context.watch<CleanupViewModel>();
-    final loading = switch (model.action) {
-      CleanupAction.trash => l10n.cleanupTrashing,
-      CleanupAction.deletePermanently => l10n.cleanupDeleting,
-    };
+    final loading = model.restoring
+        ? l10n.cleanupRestoring
+        : switch (model.action) {
+            CleanupAction.trash => l10n.cleanupTrashing,
+            CleanupAction.deletePermanently => l10n.cleanupDeleting,
+          };
+    final waiting = model.running || model.restoring;
     // Leaving mid-run would hide what the batches still to come end with.
     return PopScope(
-      canPop: !model.running,
+      canPop: !waiting,
       child: Scaffold(
         body: SafeArea(
           child: Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 640),
-              child: model.running
+              child: waiting
                   ? Semantics(
                       liveRegion: true,
                       child: Center(
@@ -220,10 +226,9 @@ class _Result extends StatelessWidget {
                     textAlign: TextAlign.center,
                   ),
                 ),
-                // Undo waits for #51.
                 if (!delete)
                   TextButton(
-                    onPressed: null,
+                    onPressed: idle ? () => _undo(context, model) : null,
                     style: TextButton.styleFrom(
                       minimumSize: const Size.fromHeight(48),
                     ),
@@ -245,9 +250,8 @@ class _Result extends StatelessWidget {
                     textAlign: TextAlign.center,
                   ),
                 ),
-                // Undo waits for #51.
                 OutlinedButton(
-                  onPressed: null,
+                  onPressed: idle ? () => _undo(context, model) : null,
                   style: OutlinedButton.styleFrom(
                     minimumSize: const Size.fromHeight(48),
                   ),
@@ -272,4 +276,35 @@ class _Result extends StatelessWidget {
       ],
     );
   }
+}
+
+/// "Undo" on S09: back to S04 once the first dialog is agreed to; a dismissed
+/// or failed one stays here (SCREENS S09).
+Future<void> _undo(BuildContext context, CleanupViewModel model) async {
+  final navigator = Navigator.of(context);
+  final messenger = ScaffoldMessenger.of(context);
+  final l10n = AppLocalizations.of(context);
+  final undone = await model.undo();
+  switch (undone.end) {
+    case UndoEnd.cancelled:
+      return;
+    case UndoEnd.failed:
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.cleanupRestoreFailed)),
+      );
+      return;
+    case UndoEnd.restored:
+      unawaited(
+        navigator.pushAndRemoveUntil(
+          ResultsScreen.page(),
+          (route) => route.isFirst,
+        ),
+      );
+  }
+  final message = undone.left > 0
+      ? l10n.cleanupRestorePartial(undone.restored, undone.left)
+      : undone.restored > 0
+      ? l10n.cleanupRestored(undone.restored)
+      : null;
+  if (message != null) messenger.showSnackBar(SnackBar(content: Text(message)));
 }

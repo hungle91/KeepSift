@@ -156,5 +156,9 @@
   "cleanupDeletePartialTitle": "{done, plural, one{{done} élément supprimé, } many{{done} d’éléments supprimés, } other{{done} éléments supprimés, }}{left, plural, one{{left} restant} many{{left} restants} other{{left} restants}}",
   "cleanupDeletePartialBody": "{count, plural, one{{count} élément n’a pas pu être supprimé et reste à sa place.} many{{count} d’éléments n’ont pas pu être supprimés et restent à leur place.} other{{count} éléments n’ont pas pu être supprimés et restent à leur place.}}",
   "cleanupDeleting": "Suppression",
-  "cleanupDeleteFailed": "Erreur lors de la suppression. Analysez à nouveau pour actualiser la liste."
+  "cleanupDeleteFailed": "Erreur lors de la suppression. Analysez à nouveau pour actualiser la liste.",
+  "cleanupRestoring": "Restauration",
+  "cleanupRestored": "{count, plural, one{{count} élément restauré} many{{count} d’éléments restaurés} other{{count} éléments restaurés}}",
+  "cleanupRestorePartial": "{done, plural, one{{done} élément restauré, } many{{done} d’éléments restaurés, } other{{done} éléments restaurés, }}{left, plural, one{{left} toujours dans la corbeille} many{{left} toujours dans la corbeille} other{{left} toujours dans la corbeille}}",
+  "cleanupRestoreFailed": "Restauration impossible. Les éléments sont toujours dans la corbeille."
 }

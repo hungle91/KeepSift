@@ -156,5 +156,9 @@
   "cleanupDeletePartialTitle": "{done, plural, one{Удалён {done} элемент, } few{Удалено {done} элемента, } many{Удалено {done} элементов, } other{Удалено {done} элемента, }}{left, plural, one{остался {left}} few{осталось {left}} many{осталось {left}} other{осталось {left}}}",
   "cleanupDeletePartialBody": "{count, plural, one{{count} элемент не удалось удалить, он остался на месте.} few{{count} элемента не удалось удалить, они остались на месте.} many{{count} элементов не удалось удалить, они остались на месте.} other{{count} элемента не удалось удалить, они остались на месте.}}",
   "cleanupDeleting": "Удаление",
-  "cleanupDeleteFailed": "При удалении произошла ошибка. Повторите сканирование, чтобы обновить список."
+  "cleanupDeleteFailed": "При удалении произошла ошибка. Повторите сканирование, чтобы обновить список.",
+  "cleanupRestoring": "Восстановление",
+  "cleanupRestored": "{count, plural, one{Восстановлен {count} элемент} few{Восстановлено {count} элемента} many{Восстановлено {count} элементов} other{Восстановлено {count} элемента}}",
+  "cleanupRestorePartial": "{done, plural, one{Восстановлен {done} элемент, } few{Восстановлено {done} элемента, } many{Восстановлено {done} элементов, } other{Восстановлено {done} элемента, }}{left, plural, one{{left} остался в корзине} few{{left} осталось в корзине} many{{left} осталось в корзине} other{{left} осталось в корзине}}",
+  "cleanupRestoreFailed": "Не удалось восстановить. Элементы остались в корзине."
 }

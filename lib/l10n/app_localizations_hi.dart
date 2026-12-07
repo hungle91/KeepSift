@@ -782,4 +782,39 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get cleanupDeleteFailed =>
       'मिटाते समय कोई गड़बड़ी हुई। सूची अपडेट करने के लिए फिर से स्कैन करें।';
+
+  @override
+  String get cleanupRestoring => 'वापस लाया जा रहा है';
+
+  @override
+  String cleanupRestored(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count आइटम वापस लाए गए',
+      one: '$count आइटम वापस लाया गया',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cleanupRestorePartial(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done आइटम वापस लाए गए, ',
+      one: '$done आइटम वापस लाया गया, ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left अभी भी ट्रैश में',
+      one: '$left अभी भी ट्रैश में',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String get cleanupRestoreFailed =>
+      'वापस नहीं लाया जा सका। आइटम अभी भी ट्रैश में हैं।';
 }

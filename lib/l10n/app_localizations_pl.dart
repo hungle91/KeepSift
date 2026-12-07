@@ -834,4 +834,45 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get cleanupDeleteFailed =>
       'Podczas usuwania wystąpił błąd. Przeskanuj ponownie, aby odświeżyć listę.';
+
+  @override
+  String get cleanupRestoring => 'Przywracanie';
+
+  @override
+  String cleanupRestored(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Przywrócono $count elementu',
+      many: 'Przywrócono $count elementów',
+      few: 'Przywrócono $count elementy',
+      one: 'Przywrócono $count element',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cleanupRestorePartial(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: 'Przywrócono $done elementu, ',
+      many: 'Przywrócono $done elementów, ',
+      few: 'Przywrócono $done elementy, ',
+      one: 'Przywrócono $done element, ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left nadal w koszu',
+      many: '$left nadal w koszu',
+      few: '$left nadal w koszu',
+      one: '$left nadal w koszu',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String get cleanupRestoreFailed =>
+      'Nie udało się przywrócić. Elementy nadal są w koszu.';
 }

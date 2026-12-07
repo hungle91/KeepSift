@@ -12,4 +12,7 @@ class CleanupRepository {
   /// As [trash], for [CoreHostApi.deletePermanently].
   Future<CleanupOutcome?> deletePermanently(List<int> ids) =>
       _api.deletePermanently(ids);
+
+  /// As [trash], for [CoreHostApi.restore]: out of the trash again.
+  Future<CleanupOutcome?> restore(List<int> ids) => _api.restore(ids);
 }

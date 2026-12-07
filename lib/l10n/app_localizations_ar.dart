@@ -873,4 +873,51 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get cleanupDeleteFailed =>
       'حدث خطأ أثناء الحذف. افحص مرة أخرى لتحديث القائمة.';
+
+  @override
+  String get cleanupRestoring => 'جارٍ الاستعادة';
+
+  @override
+  String cleanupRestored(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تمت استعادة $count عنصر',
+      many: 'تمت استعادة $count عنصرًا',
+      few: 'تمت استعادة $count عناصر',
+      two: 'تمت استعادة عنصرين',
+      one: 'تمت استعادة عنصر واحد',
+      zero: 'تمت استعادة $count عنصر',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cleanupRestorePartial(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: 'تمت استعادة $done عنصر، ',
+      many: 'تمت استعادة $done عنصرًا، ',
+      few: 'تمت استعادة $done عناصر، ',
+      two: 'تمت استعادة عنصرين، ',
+      one: 'تمت استعادة عنصر واحد، ',
+      zero: 'تمت استعادة $done عنصر، ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: 'وبقي $left عنصر في المهملات',
+      many: 'وبقي $left عنصرًا في المهملات',
+      few: 'وبقيت $left عناصر في المهملات',
+      two: 'وبقي عنصران في المهملات',
+      one: 'وبقي عنصر واحد في المهملات',
+      zero: 'وبقي $left في المهملات',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String get cleanupRestoreFailed =>
+      'تعذّرت الاستعادة. لا تزال العناصر في المهملات.';
 }

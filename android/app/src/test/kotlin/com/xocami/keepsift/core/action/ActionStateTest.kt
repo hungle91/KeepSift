@@ -19,6 +19,18 @@ class ActionStateTest {
     }
 
     @Test
+    fun `restore asks for what is in the trash`() {
+        assertEquals(listOf(2L), CleanupAction.RESTORE.asks(listOf(1, 2, 3), before))
+    }
+
+    @Test
+    fun `restore is done once back in the library, failed while still in the trash`() {
+        val after = mapOf(1L to false, 2L to true)
+
+        assertEquals(Settled(listOf(1), listOf(2)), CleanupAction.RESTORE.settle(listOf(1, 2, 3), after))
+    }
+
+    @Test
     fun `trash is done once in the trash, failed while still in the library`() {
         val after = mapOf(1L to true, 2L to false)
 

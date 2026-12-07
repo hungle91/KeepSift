@@ -156,5 +156,9 @@
   "cleanupDeletePartialTitle": "{done, plural, one{{done} item excluído, } many{{done} de itens excluídos, } other{{done} itens excluídos, }}{left, plural, one{resta {left}} many{restam {left}} other{restam {left}}}",
   "cleanupDeletePartialBody": "{count, plural, one{{count} item não pôde ser excluído e continua no mesmo lugar.} many{{count} de itens não puderam ser excluídos e continuam no mesmo lugar.} other{{count} itens não puderam ser excluídos e continuam no mesmo lugar.}}",
   "cleanupDeleting": "Excluindo",
-  "cleanupDeleteFailed": "Algo deu errado ao excluir. Verifique de novo para atualizar a lista."
+  "cleanupDeleteFailed": "Algo deu errado ao excluir. Verifique de novo para atualizar a lista.",
+  "cleanupRestoring": "Restaurando",
+  "cleanupRestored": "{count, plural, one{{count} item restaurado} many{{count} de itens restaurados} other{{count} itens restaurados}}",
+  "cleanupRestorePartial": "{done, plural, one{{done} item restaurado, } many{{done} de itens restaurados, } other{{done} itens restaurados, }}{left, plural, one{{left} continua na lixeira} many{{left} continuam na lixeira} other{{left} continuam na lixeira}}",
+  "cleanupRestoreFailed": "Não foi possível restaurar. Os itens continuam na lixeira."
 }

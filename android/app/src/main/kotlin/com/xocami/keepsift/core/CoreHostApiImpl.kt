@@ -39,7 +39,7 @@ class CoreHostApiImpl(
 
     override suspend fun trash(mediaIds: List<Long>): CleanupOutcome? = actions.trash(mediaIds)
 
-    override suspend fun restore(mediaIds: List<Long>): CleanupOutcome? = unimplemented()
+    override suspend fun restore(mediaIds: List<Long>): CleanupOutcome? = actions.restore(mediaIds)
 
     override suspend fun deletePermanently(mediaIds: List<Long>): CleanupOutcome? = actions.delete(mediaIds)
 

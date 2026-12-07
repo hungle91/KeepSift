@@ -156,5 +156,9 @@
   "cleanupDeletePartialTitle": "{done, plural, one{{done} elemento eliminato, } many{{done} di elementi eliminati, } other{{done} elementi eliminati, }}{left, plural, one{ne resta {left}} many{ne restano {left}} other{ne restano {left}}}",
   "cleanupDeletePartialBody": "{count, plural, one{{count} elemento non è stato eliminato ed è ancora al suo posto.} many{{count} di elementi non sono stati eliminati e sono ancora al loro posto.} other{{count} elementi non sono stati eliminati e sono ancora al loro posto.}}",
   "cleanupDeleting": "Eliminazione",
-  "cleanupDeleteFailed": "Errore durante l’eliminazione. Scansiona di nuovo per aggiornare l’elenco."
+  "cleanupDeleteFailed": "Errore durante l’eliminazione. Scansiona di nuovo per aggiornare l’elenco.",
+  "cleanupRestoring": "Ripristino",
+  "cleanupRestored": "{count, plural, one{{count} elemento ripristinato} many{{count} di elementi ripristinati} other{{count} elementi ripristinati}}",
+  "cleanupRestorePartial": "{done, plural, one{{done} elemento ripristinato, } many{{done} di elementi ripristinati, } other{{done} elementi ripristinati, }}{left, plural, one{{left} ancora nel cestino} many{{left} ancora nel cestino} other{{left} ancora nel cestino}}",
+  "cleanupRestoreFailed": "Impossibile ripristinare. Gli elementi sono ancora nel cestino."
 }

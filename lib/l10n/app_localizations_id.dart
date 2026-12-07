@@ -746,4 +746,36 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get cleanupDeleteFailed =>
       'Terjadi masalah saat menghapus. Pindai lagi untuk memperbarui daftar.';
+
+  @override
+  String get cleanupRestoring => 'Memulihkan';
+
+  @override
+  String cleanupRestored(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count item dipulihkan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cleanupRestorePartial(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done item dipulihkan, ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left masih di sampah',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String get cleanupRestoreFailed =>
+      'Tidak dapat memulihkan. Item masih di sampah.';
 }

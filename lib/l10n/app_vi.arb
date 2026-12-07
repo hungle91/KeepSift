@@ -156,5 +156,9 @@
   "cleanupDeletePartialTitle": "{done, plural, other{Đã xoá {done} mục, }}{left, plural, other{còn {left} mục}}",
   "cleanupDeletePartialBody": "{count, plural, other{{count} mục không xoá được và vẫn ở chỗ cũ.}}",
   "cleanupDeleting": "Đang xoá",
-  "cleanupDeleteFailed": "Có lỗi khi xoá. Quét lại để cập nhật danh sách."
+  "cleanupDeleteFailed": "Có lỗi khi xoá. Quét lại để cập nhật danh sách.",
+  "cleanupRestoring": "Đang khôi phục",
+  "cleanupRestored": "{count, plural, other{Đã khôi phục {count} mục}}",
+  "cleanupRestorePartial": "{done, plural, other{Đã khôi phục {done} mục, }}{left, plural, other{{left} mục vẫn ở thùng rác}}",
+  "cleanupRestoreFailed": "Không khôi phục được. Các mục vẫn ở thùng rác."
 }

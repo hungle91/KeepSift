@@ -156,5 +156,9 @@
   "cleanupDeletePartialTitle": "{done, plural, one{{done} Element gelöscht, } other{{done} Elemente gelöscht, }}{left, plural, one{{left} übrig} other{{left} übrig}}",
   "cleanupDeletePartialBody": "{count, plural, one{{count} Element konnte nicht gelöscht werden und ist noch am alten Ort.} other{{count} Elemente konnten nicht gelöscht werden und sind noch am alten Ort.}}",
   "cleanupDeleting": "Wird gelöscht",
-  "cleanupDeleteFailed": "Fehler beim Löschen. Scanne erneut, um die Liste zu aktualisieren."
+  "cleanupDeleteFailed": "Fehler beim Löschen. Scanne erneut, um die Liste zu aktualisieren.",
+  "cleanupRestoring": "Wird wiederhergestellt",
+  "cleanupRestored": "{count, plural, one{{count} Element wiederhergestellt} other{{count} Elemente wiederhergestellt}}",
+  "cleanupRestorePartial": "{done, plural, one{{done} Element wiederhergestellt, } other{{done} Elemente wiederhergestellt, }}{left, plural, one{{left} noch im Papierkorb} other{{left} noch im Papierkorb}}",
+  "cleanupRestoreFailed": "Wiederherstellen fehlgeschlagen. Die Elemente sind noch im Papierkorb."
 }

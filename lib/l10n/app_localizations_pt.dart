@@ -812,4 +812,42 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get cleanupDeleteFailed =>
       'Algo deu errado ao excluir. Verifique de novo para atualizar a lista.';
+
+  @override
+  String get cleanupRestoring => 'Restaurando';
+
+  @override
+  String cleanupRestored(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count itens restaurados',
+      many: '$count de itens restaurados',
+      one: '$count item restaurado',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cleanupRestorePartial(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done itens restaurados, ',
+      many: '$done de itens restaurados, ',
+      one: '$done item restaurado, ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left continuam na lixeira',
+      many: '$left continuam na lixeira',
+      one: '$left continua na lixeira',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String get cleanupRestoreFailed =>
+      'Não foi possível restaurar. Os itens continuam na lixeira.';
 }

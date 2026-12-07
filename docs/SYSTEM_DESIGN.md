@@ -168,6 +168,17 @@ Hai chế độ quét (`ScanMode`) đều chạy tầng 1; chúng chỉ khác c�
   - Lô có mục đã xoá ghi `cleanup_log` `DELETE_PERMANENTLY`. Khi lô cuối, hay một lần thử lại, xong, `CleanupViewModel` đọc lại `getStorageSummary` trước khi S09 thôi loading, để hiện dung lượng trống mới; không tự cộng `doneBytes` vào. Đọc lỗi thì S09 bỏ dòng đó.
   - Rủi ro chấp nhận `[HYP]`: lỗi native sau khi người dùng đã đồng ý có thể xảy ra khi ảnh đã bị xoá, và lần này không khôi phục được. Vì vậy thông báo lỗi (`cleanupDeleteFailed`) không nói "chưa xoá mục nào", mà bảo quét lại để cập nhật danh sách. Lỗi như vậy ở lô sau hay khi thử lại thì S09 vẫn tính lô đó là không xoá được, dù có thể đã xoá; "Thử lại" bỏ qua mục đã mất nên vẫn đúng.
 
+- **Khôi phục đã làm** (#51), chỉ cho ảnh, từ "Hoàn tác" ở S09; S10 (#52) sẽ gọi cùng `CoreHostApi.restore`. Chạy chung `ActionExecutor.perform` với `CleanupAction.RESTORE`. Chỗ khác:
+  - Dart chia lô 2000 trong `CleanupViewModel.undo`, khôi phục `doneIds` của lần dọn. Huỷ hoặc lỗi ở lô đầu không đổi gì; sau lô đầu, lô bị huỷ và các lô còn lại ở trong thùng rác, lô lỗi chỉ giữ chính nó.
+  - Mục được hỏi là mục đang ở thùng rác. Mục đã ra khỏi thùng rác trước hộp thoại (người dùng khôi phục ở app thư viện) tính là đã khôi phục; mục đã mất bị bỏ ra, không báo. Sau `RESULT_OK`, mục không còn ở thùng rác là đã khôi phục, mục còn ở đó là không khôi phục được.
+  - Trong một transaction (`reinstate`, `CleanupStore.kt`), mục đã khôi phục được đọc lại từ MediaStore và ghi vào `media_index`, không ghi `hash_cache` (lần quét sau tính lại, §5.1). Lô có mục khôi phục qua hộp thoại ghi `cleanup_log` `RESTORE`; mục tự ra khỏi thùng rác không được ghi.
+  - Đưa nhóm trở lại: `forget` giữ trong bộ nhớ của `ActionExecutor` một `Removals` gồm `dup_group` trước lần dọn đầu tiên kể từ lần quét gần nhất, và kích thước của mọi mục đã bỏ ra từ đó. Khi khôi phục, `dup_group` được dựng lại từ bản đó, bỏ các mục vẫn chưa về (`without`). Bản này chỉ dùng khi `scan_summary.completed_at` chưa đổi, nên nhiều lần dọn liên tiếp, kể cả xoá vĩnh viễn, vẫn đúng.
+  - Dart: `runCleanup` chụp `ResultsViewModel` (nhóm, ảnh giữ, lựa chọn) trước lô đầu (`snapshot`); sau khi khôi phục, `restore` quay về bản chụp rồi bỏ các mục chưa về, nên ảnh giữ người dùng đổi ở S05 cũng trở lại. Bản chụp bị bỏ qua nếu đã đọc kết quả của một lần quét mới hơn.
+  - Rủi ro chấp nhận `[HYP]`:
+    - Một lần quét xong trong lúc S09 đang mở: "Hoàn tác" vẫn khôi phục file, nhưng nhóm không trở lại; S04 hiện kết quả mới, ảnh đã khôi phục vào nhóm ở lần quét sau.
+    - Bản chụp chỉ nằm trong bộ nhớ. Process bị tắt thì mất, nhưng S09 cũng mất theo nên không còn "Hoàn tác". Khôi phục từ S10 không có bản chụp: chỉ index trở lại, nhóm chờ lần quét sau.
+    - `DATE_MODIFIED` của mục có thể đổi khi ra khỏi thùng rác; lần quét sau cập nhật index và tính lại hash.
+
 ### 5.5 CompressEngine (Pro, giai đoạn 1.5)
 - Đọc ảnh bằng `ImageDecoder`, thu nhỏ theo preset (An toàn/Cân bằng/Tối đa), nén JPEG, **giữ EXIF** (`ExifInterface`), ghi bản mới vào `Pictures/KeepSift/` bằng `MediaStore.insert` (`IS_PENDING`).
 - Ước tính tiết kiệm trước khi làm (nén thử mẫu vài ảnh).

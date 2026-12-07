@@ -811,4 +811,42 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get cleanupDeleteFailed =>
       'Algo salió mal al eliminar. Analiza de nuevo para actualizar la lista.';
+
+  @override
+  String get cleanupRestoring => 'Restaurando';
+
+  @override
+  String cleanupRestored(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count elementos restaurados',
+      many: '$count de elementos restaurados',
+      one: '$count elemento restaurado',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cleanupRestorePartial(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done elementos restaurados, ',
+      many: '$done de elementos restaurados, ',
+      one: '$done elemento restaurado, ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left siguen en la papelera',
+      many: '$left siguen en la papelera',
+      one: '$left sigue en la papelera',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String get cleanupRestoreFailed =>
+      'No se pudo restaurar. Los elementos siguen en la papelera.';
 }

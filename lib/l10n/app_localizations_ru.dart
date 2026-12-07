@@ -831,4 +831,45 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get cleanupDeleteFailed =>
       'При удалении произошла ошибка. Повторите сканирование, чтобы обновить список.';
+
+  @override
+  String get cleanupRestoring => 'Восстановление';
+
+  @override
+  String cleanupRestored(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Восстановлено $count элемента',
+      many: 'Восстановлено $count элементов',
+      few: 'Восстановлено $count элемента',
+      one: 'Восстановлен $count элемент',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cleanupRestorePartial(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: 'Восстановлено $done элемента, ',
+      many: 'Восстановлено $done элементов, ',
+      few: 'Восстановлено $done элемента, ',
+      one: 'Восстановлен $done элемент, ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left осталось в корзине',
+      many: '$left осталось в корзине',
+      few: '$left осталось в корзине',
+      one: '$left остался в корзине',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String get cleanupRestoreFailed =>
+      'Не удалось восстановить. Элементы остались в корзине.';
 }

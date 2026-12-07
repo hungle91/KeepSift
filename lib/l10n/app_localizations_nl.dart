@@ -790,4 +790,39 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get cleanupDeleteFailed =>
       'Er ging iets mis bij het verwijderen. Scan opnieuw om de lijst bij te werken.';
+
+  @override
+  String get cleanupRestoring => 'Terugzetten';
+
+  @override
+  String cleanupRestored(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items teruggezet',
+      one: '$count item teruggezet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cleanupRestorePartial(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done items teruggezet, ',
+      one: '$done item teruggezet, ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left nog in de prullenbak',
+      one: '$left nog in de prullenbak',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String get cleanupRestoreFailed =>
+      'Terugzetten is mislukt. De items staan nog in de prullenbak.';
 }

@@ -156,5 +156,9 @@
   "cleanupDeletePartialTitle": "{done, plural, other{已删除 {done} 项，}}{left, plural, other{还剩 {left} 项}}",
   "cleanupDeletePartialBody": "{count, plural, other{{count} 项无法删除，仍在原处。}}",
   "cleanupDeleting": "正在删除",
-  "cleanupDeleteFailed": "删除时出错。请重新扫描以更新列表。"
+  "cleanupDeleteFailed": "删除时出错。请重新扫描以更新列表。",
+  "cleanupRestoring": "正在恢复",
+  "cleanupRestored": "{count, plural, other{已恢复 {count} 项}}",
+  "cleanupRestorePartial": "{done, plural, other{已恢复 {done} 项，}}{left, plural, other{{left} 项仍在回收站}}",
+  "cleanupRestoreFailed": "无法恢复。这些项目仍在回收站中。"
 }

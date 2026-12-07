@@ -96,7 +96,7 @@ void main() {
       expect(find.text('Held in the trash'), findsOneWidget);
       expect(find.textContaining('500'), findsOneWidget);
       final undo = find.widgetWithText(OutlinedButton, 'Undo');
-      expect(tester.widget<OutlinedButton>(undo).onPressed, isNull);
+      expect(tester.widget<OutlinedButton>(undo).onPressed, isNotNull);
       expect(
         find.widgetWithText(TextButton, 'Empty the trash'),
         findsOneWidget,
@@ -160,7 +160,7 @@ void main() {
     );
     expect(find.byIcon(Icons.warning), findsOneWidget);
     final undo = find.widgetWithText(TextButton, 'Undo');
-    expect(tester.widget<TextButton>(undo).onPressed, isNull);
+    expect(tester.widget<TextButton>(undo).onPressed, isNotNull);
 
     await tester.tap(find.text('Retry 3 items'));
     await tester.pump();
@@ -464,5 +464,188 @@ void main() {
       ),
       findsNothing,
     );
+  });
+
+  group('undo', () {
+    Future<FakeCleanupRepository> trashed(
+      WidgetTester tester, {
+      List<Object?> restore = const [],
+      Locale locale = const Locale('en'),
+    }) async {
+      final cleanup = FakeCleanupRepository()..restoreAnswers.addAll(restore);
+      if (locale.languageCode == 'en') {
+        await openResults(tester, cleanup: cleanup);
+        await trash(tester);
+        return cleanup;
+      }
+      await openResults(
+        tester,
+        cleanup: cleanup,
+        locale: locale,
+        textScale: 2,
+        size: const Size(360, 640),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.descendant(
+          of: find.byType(WhatIfBar),
+          matching: find.byType(FilledButton),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final trashAr = find.descendant(
+        of: find.byType(FilledButton),
+        matching: find.textContaining('المهملات'),
+      );
+      await tester.ensureVisible(trashAr);
+      await tester.pumpAndSettle();
+      await tester.tap(trashAr);
+      await tester.pumpAndSettle();
+      return cleanup;
+    }
+
+    Future<void> undo(WidgetTester tester) async {
+      final button = find.descendant(
+        of: find.byType(CleanupScreen),
+        matching: find.byType(OutlinedButton),
+      );
+      await tester.ensureVisible(button);
+      await tester.tap(button);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pump(const Duration(milliseconds: 500));
+    }
+
+    testWidgets('brings the photos back to S04, still selected', (
+      tester,
+    ) async {
+      final cleanup = await trashed(tester);
+
+      await undo(tester);
+
+      expect(cleanup.restoreCalls.single.toSet(), preselected.toSet());
+      expect(find.byType(CleanupScreen), findsNothing);
+      expect(find.byType(ResultsScreen), findsOneWidget);
+      expect(find.textContaining('5 photos selected'), findsOneWidget);
+      expect(find.text('Restored 5 items'), findsOneWidget);
+
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.byType(NavigationBar), findsOneWidget);
+    });
+
+    testWidgets('a dismissed dialog stays on S09', (tester) async {
+      await trashed(tester, restore: [null]);
+
+      await undo(tester);
+
+      expect(find.byType(CleanupScreen), findsOneWidget);
+      expect(find.byType(SnackBar), findsNothing);
+      final button = find.widgetWithText(OutlinedButton, 'Undo');
+      expect(tester.widget<OutlinedButton>(button).onPressed, isNotNull);
+    });
+
+    testWidgets('an error stays on S09 and says the items wait in the trash', (
+      tester,
+    ) async {
+      await trashed(tester, restore: [Exception('SecurityException')]);
+
+      await undo(tester);
+
+      expect(find.byType(CleanupScreen), findsOneWidget);
+      expect(
+        find.text("Couldn't restore. The items are still in the trash."),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('says how many stay in the trash, which stay out of S04', (
+      tester,
+    ) async {
+      await trashed(
+        tester,
+        restore: [
+          CleanupOutcome(doneIds: [2, 3, 4], failedIds: [5, 10], doneBytes: 0),
+        ],
+      );
+
+      await undo(tester);
+
+      expect(find.byType(ResultsScreen), findsOneWidget);
+      expect(
+        find.text('Restored 3 items, 2 still in the trash'),
+        findsOneWidget,
+      );
+      expect(find.textContaining('3 photos selected'), findsOneWidget);
+    });
+
+    testWidgets('loading while later batches run, and back waits', (
+      tester,
+    ) async {
+      final ids = List.generate(2002, (i) => i + 1);
+      final second = Completer<CleanupOutcome?>();
+      final cleanup = FakeCleanupRepository()
+        ..restoreAnswers.addAll([moved(ids.sublist(1, 2001)), second.future]);
+      await openResults(
+        tester,
+        stored: ScanResult(
+          groups: [
+            DupGroup(
+              groupId: 1,
+              type: GroupType.exact,
+              memberIds: ids,
+              keepId: 1,
+              reasonCode: 'earliest',
+              reasonParams: {'count': '2002'},
+              bytesReclaimable: 2001000000,
+            ),
+          ],
+          bytesReclaimable: 2001000000,
+          scannedCount: 2002,
+          skippedCount: 0,
+        ),
+        media: mediaFor(2002),
+        cleanup: cleanup,
+      );
+      await trash(tester);
+      await tester.pump();
+
+      await undo(tester);
+
+      expect(find.text('Restoring'), findsOneWidget);
+      expect(find.byType(ScanBar), findsOneWidget);
+      await tester.binding.handlePopRoute();
+      await tester.pump();
+      expect(find.text('Restoring'), findsOneWidget);
+
+      second.complete(moved([2002]));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pump(const Duration(milliseconds: 500));
+
+      expect(find.byType(ResultsScreen), findsOneWidget);
+      expect(find.text('Restored 2001 items'), findsOneWidget);
+    });
+
+    testWidgets('Arabic at 200% text: no exception', (tester) async {
+      await trashed(
+        tester,
+        locale: const Locale('ar'),
+        restore: [
+          CleanupOutcome(doneIds: [2, 3, 4], failedIds: [5, 10], doneBytes: 0),
+        ],
+      );
+
+      await undo(tester);
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      expect(find.byType(ResultsScreen), findsOneWidget);
+      expect(find.textContaining('في المهملات'), findsOneWidget);
+      expect(
+        Directionality.of(tester.element(find.byType(SnackBar))),
+        TextDirection.rtl,
+      );
+    });
   });
 }

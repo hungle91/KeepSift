@@ -790,4 +790,39 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get cleanupDeleteFailed =>
       'Fehler beim Löschen. Scanne erneut, um die Liste zu aktualisieren.';
+
+  @override
+  String get cleanupRestoring => 'Wird wiederhergestellt';
+
+  @override
+  String cleanupRestored(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Elemente wiederhergestellt',
+      one: '$count Element wiederhergestellt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cleanupRestorePartial(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done Elemente wiederhergestellt, ',
+      one: '$done Element wiederhergestellt, ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left noch im Papierkorb',
+      one: '$left noch im Papierkorb',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String get cleanupRestoreFailed =>
+      'Wiederherstellen fehlgeschlagen. Die Elemente sind noch im Papierkorb.';
 }

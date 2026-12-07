@@ -156,5 +156,9 @@
   "cleanupDeletePartialTitle": "{done, plural, one{{done} öğe silindi, } other{{done} öğe silindi, }}{left, plural, one{{left} öğe kaldı} other{{left} öğe kaldı}}",
   "cleanupDeletePartialBody": "{count, plural, one{{count} öğe silinemedi ve hâlâ eski yerinde.} other{{count} öğe silinemedi ve hâlâ eski yerinde.}}",
   "cleanupDeleting": "Siliniyor",
-  "cleanupDeleteFailed": "Silinirken bir sorun oluştu. Listeyi güncellemek için yeniden tara."
+  "cleanupDeleteFailed": "Silinirken bir sorun oluştu. Listeyi güncellemek için yeniden tara.",
+  "cleanupRestoring": "Geri yükleniyor",
+  "cleanupRestored": "{count, plural, one{{count} öğe geri yüklendi} other{{count} öğe geri yüklendi}}",
+  "cleanupRestorePartial": "{done, plural, one{{done} öğe geri yüklendi, } other{{done} öğe geri yüklendi, }}{left, plural, one{{left} öğe hâlâ çöp kutusunda} other{{left} öğe hâlâ çöp kutusunda}}",
+  "cleanupRestoreFailed": "Geri yüklenemedi. Öğeler hâlâ çöp kutusunda."
 }
