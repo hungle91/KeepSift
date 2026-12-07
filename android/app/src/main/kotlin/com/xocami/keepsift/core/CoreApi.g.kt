@@ -1324,6 +1324,12 @@ interface PermissionHostApi {
   fun mediaPermission(): MediaPermission
   /** Photos and videos; never audio (§9). */
   suspend fun requestMediaPermission(): MediaPermission
+  /**
+   * Whether only the app's settings page can still grant every photo and
+   * video: the system dialog is gone, or with limited access it offers only
+   * the photo picker.
+   */
+  fun mediaNeedsSettings(): Boolean
   fun notificationPermission(): NotificationPermission
   suspend fun requestNotificationPermission(): NotificationPermission
   /** The system settings page of this app. */
@@ -1365,6 +1371,21 @@ interface PermissionHostApi {
               }
               reply.reply(wrapped)
             }
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.keepsift.PermissionHostApi.mediaNeedsSettings$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { _, reply ->
+            val wrapped: List<Any?> = try {
+              listOf(api.mediaNeedsSettings())
+            } catch (exception: Throwable) {
+              CoreApiPigeonUtils.wrapError(exception)
+            }
+            reply.reply(wrapped)
           }
         } else {
           channel.setMessageHandler(null)

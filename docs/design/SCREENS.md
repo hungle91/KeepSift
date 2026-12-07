@@ -34,7 +34,7 @@ Thẻ kết quả đọc từ kết quả quét đã lưu (số nhóm và dung l
 | Loading | Khung xám theo bố cục, chỉ hiện sau 1 giây; giữ nút Quét ẩn đến khi biết quyền |
 | Đang quét | Thẻ tiến trình trên cùng; nút đổi thành "Xem tiến trình" |
 | Chưa có quyền | Vẫn hiện tổng và dung lượng trống; `StateView` kèm "Cấp quyền" thay danh mục và nút Quét |
-| Quyền giới hạn | Banner kèm "Cho phép tất cả" |
+| Quyền giới hạn | Banner kèm "Cho phép tất cả": mở hộp thoại hệ thống; khi hệ thống chỉ còn đưa bộ chọn ảnh (Android 14+, sau lần thứ hai người dùng không chọn "Cho phép tất cả") thì mở trang cài đặt của app `[DECISION]` |
 | Chưa có quyền âm thanh | Hàng âm thanh ghi "Chưa cấp quyền", kèm chú thích phần này đang tính vào "Khác" |
 | Lỗi | Banner kèm "Thử lại", giữ số liệu lần trước. Chưa có số liệu lần trước (lần đọc đầu lỗi): `StateView` thay nội dung và nút Quét, "Thử lại" là nút filled duy nhất |
 | Offline | Không đổi |

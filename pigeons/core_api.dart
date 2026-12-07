@@ -231,6 +231,11 @@ abstract class PermissionHostApi {
   @async
   MediaPermission requestMediaPermission();
 
+  /// Whether only the app's settings page can still grant every photo and
+  /// video: the system dialog is gone, or with limited access it offers only
+  /// the photo picker.
+  bool mediaNeedsSettings();
+
   NotificationPermission notificationPermission();
 
   @async

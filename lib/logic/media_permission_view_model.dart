@@ -20,11 +20,14 @@ class MediaPermissionViewModel extends ChangeNotifier {
   Future<void> refresh() => _update(_permissions.media);
 
   /// "Grant access" and "Allow all": the system dialog, or the app's settings
-  /// page once the system no longer shows it.
+  /// page once the system no longer offers more than it gave.
   Future<void> grant() async {
     // Read again: a cached state may predate the last refusal.
     await refresh();
-    if (state == MediaPermission.permanentlyDenied) {
+    final settings = await _permissions.mediaNeedsSettings().catchError(
+      (_) => false,
+    );
+    if (settings) {
       // The state is read again when the user comes back from settings.
       try {
         await _permissions.openAppSettings();
