@@ -202,7 +202,7 @@ Thanh cố định cuối màn hình: `Đã chọn N ảnh · X MB`. `WhatIfCalc
 Thùng rác hệ thống giữ file đến 30 ngày và **vẫn chiếm dung lượng**. UI phải nói thật:
 - Nút chính: "Chuyển vào thùng rác (hoàn tác trong 30 ngày)".
 - Nút phụ: "Xoá vĩnh viễn và giải phóng ngay".
-- What-if hiển thị hai dòng: "Giải phóng ngay: X MB (nếu xoá vĩnh viễn)" và "Đang chờ trong thùng rác: Y MB".
+- What-if (C04) nói X MB đang chọn sẽ đi đâu theo từng nút, không cộng gộp: nút phụ ghi "giải phóng ngay X MB" (nếu xoá vĩnh viễn), và một dòng ghi "trong thùng rác, X MB vẫn chiếm chỗ đến khi xoá hẳn" (nếu chuyển vào thùng rác). Dung lượng thùng rác đang giữ hiện ở thẻ Home và S10, không ở What-if.
 - Home có thẻ "Thùng rác đang giữ Y GB – Xoá hẳn".
 
 ### 7.6 Paywall
