@@ -289,6 +289,14 @@ class AppLocalizationsKo extends AppLocalizations {
   String get suggestionDuplicatesBody => '마지막 검사 결과';
 
   @override
+  String suggestionTrashTitle(String size) {
+    return '휴지통에 $size 남아 있음';
+  }
+
+  @override
+  String get suggestionTrashBody => '완전히 삭제하기 전까지 공간을 차지합니다';
+
+  @override
   String get neverScannedTitle => '아직 검사하지 않음';
 
   @override

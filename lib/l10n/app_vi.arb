@@ -68,6 +68,8 @@
   "onboardingAllow": "Cho phép xem ảnh và video",
   "suggestionDuplicatesTitle": "{count, plural, other{{count} nhóm ảnh trùng · {size}}}",
   "suggestionDuplicatesBody": "Kết quả lần quét gần nhất",
+  "suggestionTrashTitle": "Thùng rác đang giữ {size}",
+  "suggestionTrashBody": "Vẫn chiếm chỗ đến khi xoá hẳn",
   "neverScannedTitle": "Chưa quét lần nào",
   "neverScannedBody": "Quét để tìm ảnh trùng và ảnh chụp liên tiếp. Ảnh không rời máy.",
   "noDuplicatesTitle": "Không có ảnh trùng",

@@ -68,6 +68,8 @@
   "onboardingAllow": "Permitir acesso a fotos e vídeos",
   "suggestionDuplicatesTitle": "{count, plural, one{{count} grupo de fotos duplicadas · {size}} many{{count} de grupos de fotos duplicadas · {size}} other{{count} grupos de fotos duplicadas · {size}}}",
   "suggestionDuplicatesBody": "Resultado da última verificação",
+  "suggestionTrashTitle": "A lixeira guarda {size}",
+  "suggestionTrashBody": "Continua ocupando espaço até você excluir definitivamente",
   "neverScannedTitle": "Ainda não verificado",
   "neverScannedBody": "Verifique para encontrar fotos duplicadas e sequências. As fotos nunca saem do seu dispositivo.",
   "noDuplicatesTitle": "Nenhuma duplicata encontrada",

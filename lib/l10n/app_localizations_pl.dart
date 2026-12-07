@@ -338,6 +338,15 @@ class AppLocalizationsPl extends AppLocalizations {
   String get suggestionDuplicatesBody => 'Wynik ostatniego skanowania';
 
   @override
+  String suggestionTrashTitle(String size) {
+    return 'W koszu zajmuje $size';
+  }
+
+  @override
+  String get suggestionTrashBody =>
+      'Nadal zajmuje miejsce, dopóki nie usuniesz na stałe';
+
+  @override
   String get neverScannedTitle => 'Jeszcze nie skanowano';
 
   @override

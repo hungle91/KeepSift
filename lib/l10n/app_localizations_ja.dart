@@ -289,6 +289,14 @@ class AppLocalizationsJa extends AppLocalizations {
   String get suggestionDuplicatesBody => '前回のスキャン結果';
 
   @override
+  String suggestionTrashTitle(String size) {
+    return 'ゴミ箱に $size 残っています';
+  }
+
+  @override
+  String get suggestionTrashBody => '完全に削除するまで容量を使い続けます';
+
+  @override
   String get neverScannedTitle => 'まだスキャンしていません';
 
   @override

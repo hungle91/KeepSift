@@ -323,6 +323,15 @@ class AppLocalizationsNl extends AppLocalizations {
   String get suggestionDuplicatesBody => 'Resultaat van de laatste scan';
 
   @override
+  String suggestionTrashTitle(String size) {
+    return 'Prullenbak houdt $size vast';
+  }
+
+  @override
+  String get suggestionTrashBody =>
+      'Neemt nog ruimte in tot je het definitief verwijdert';
+
+  @override
   String get neverScannedTitle => 'Nog niet gescand';
 
   @override

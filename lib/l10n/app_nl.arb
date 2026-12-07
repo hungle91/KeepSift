@@ -68,6 +68,8 @@
   "onboardingAllow": "Toegang tot foto's en video's toestaan",
   "suggestionDuplicatesTitle": "{count, plural, one{{count} groep dubbele foto's · {size}} other{{count} groepen dubbele foto's · {size}}}",
   "suggestionDuplicatesBody": "Resultaat van de laatste scan",
+  "suggestionTrashTitle": "Prullenbak houdt {size} vast",
+  "suggestionTrashBody": "Neemt nog ruimte in tot je het definitief verwijdert",
   "neverScannedTitle": "Nog niet gescand",
   "neverScannedBody": "Scan om dubbele foto's en serieopnamen te vinden. Foto's verlaten je apparaat nooit.",
   "noDuplicatesTitle": "Geen duplicaten gevonden",

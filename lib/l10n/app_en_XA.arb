@@ -68,6 +68,8 @@
   "onboardingAllow": "[Åļļöŵ åççéšš ţö þĥöţöš åñð ṽîðéöš~~~~~~~~~~]",
   "suggestionDuplicatesTitle": "[{count, plural, one{{count} ðûþļîçåţé þĥöţö ĝŕöûþ · {size}} other{{count} ðûþļîçåţé þĥöţö ĝŕöûþš · {size}}}~~~~~~~~]",
   "suggestionDuplicatesBody": "[Ƒŕöɱ ţĥé ļåšţ šçåñ~~~~~]",
+  "suggestionTrashTitle": "[Ţŕåšĥ ĥöļðš {size}~~~]",
+  "suggestionTrashBody": "[Šţîļļ ţåķéš ûþ šþåçé ûñţîļ ýöû ðéļéţé îţ ƒöŕ ĝööð~~~~~~~~~~~~~~~~]",
   "neverScannedTitle": "[Ñöţ šçåññéð ýéţ~~~~]",
   "neverScannedBody": "[Šçåñ ţö ƒîñð ðûþļîçåţé åñð ƀûŕšţ þĥöţöš. Þĥöţöš ñéṽéŕ ļéåṽé ýöûŕ ðéṽîçé.~~~~~~~~~~~~~~~~~~~~~~~~]",
   "noDuplicatesTitle": "[Ñö ðûþļîçåţéš ƒöûñð~~~~~]",

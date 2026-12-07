@@ -68,6 +68,8 @@
   "onboardingAllow": "อนุญาตให้เข้าถึงรูปภาพและวิดีโอ",
   "suggestionDuplicatesTitle": "{count, plural, other{รูปซ้ำ {count} กลุ่ม · {size}}}",
   "suggestionDuplicatesBody": "ผลการสแกนครั้งล่าสุด",
+  "suggestionTrashTitle": "ถังขยะเก็บ {size} อยู่",
+  "suggestionTrashBody": "ยังกินพื้นที่จนกว่าจะลบถาวร",
   "neverScannedTitle": "ยังไม่เคยสแกน",
   "neverScannedBody": "สแกนเพื่อค้นหารูปซ้ำและรูปถ่ายต่อเนื่อง รูปจะไม่ออกจากอุปกรณ์ของคุณ",
   "noDuplicatesTitle": "ไม่พบรูปซ้ำ",

@@ -2,26 +2,33 @@ import 'package:material_ui/material_ui.dart';
 
 import 'theme.dart';
 
-/// C03, tonal variant: the last scan's result.
 class SuggestionCard extends StatelessWidget {
   const SuggestionCard({
     super.key,
     required this.title,
     required this.body,
     this.onTap,
+    this.outlined = false,
   });
 
   final String title;
   final String body;
   final VoidCallback? onTap;
+  final bool outlined;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final foreground = outlined ? scheme.onSurface : scheme.onPrimaryContainer;
     return Material(
-      color: scheme.primaryContainer,
-      borderRadius: BorderRadius.circular(Radii.md),
+      color: outlined ? Colors.transparent : scheme.primaryContainer,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(Radii.md),
+        side: outlined
+            ? BorderSide(color: scheme.outlineVariant)
+            : BorderSide.none,
+      ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
@@ -30,7 +37,7 @@ class SuggestionCard extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.all(Space.s16),
             child: DefaultTextStyle.merge(
-              style: TextStyle(color: scheme.onPrimaryContainer),
+              style: TextStyle(color: foreground),
               child: Row(
                 spacing: 12,
                 children: [
@@ -43,7 +50,7 @@ class SuggestionCard extends StatelessWidget {
                       ],
                     ),
                   ),
-                  Icon(Icons.chevron_right, color: scheme.onPrimaryContainer),
+                  Icon(Icons.chevron_right, color: foreground),
                 ],
               ),
             ),

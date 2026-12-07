@@ -68,6 +68,8 @@
   "onboardingAllow": "Izinkan akses ke foto dan video",
   "suggestionDuplicatesTitle": "{count, plural, other{{count} grup foto duplikat · {size}}}",
   "suggestionDuplicatesBody": "Hasil pemindaian terakhir",
+  "suggestionTrashTitle": "Sampah menyimpan {size}",
+  "suggestionTrashBody": "Masih memakai ruang sampai dihapus permanen",
   "neverScannedTitle": "Belum pernah dipindai",
   "neverScannedBody": "Pindai untuk menemukan foto duplikat dan foto beruntun. Foto tidak pernah keluar dari perangkat Anda.",
   "noDuplicatesTitle": "Tidak ada duplikat",

@@ -13,6 +13,8 @@ import '../logic/media_permission_view_model.dart';
 import '../logic/other_bytes.dart';
 import '../logic/scan_stage_name.dart';
 import '../logic/scan_view_model.dart';
+import '../logic/trash_view_model.dart';
+import 'app_shell.dart';
 import 'category_row.dart';
 import 'limited_access_banner.dart';
 import 'other_sheet.dart';
@@ -48,6 +50,9 @@ class _HomeBodyState extends State<_HomeBody> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => context.read<TrashViewModel>().refresh(),
+    );
   }
 
   @override
@@ -60,6 +65,7 @@ class _HomeBodyState extends State<_HomeBody> with WidgetsBindingObserver {
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
       context.read<HomeViewModel>().load();
+      unawaited(context.read<TrashViewModel>().refresh());
     }
   }
 
@@ -71,6 +77,9 @@ class _HomeBodyState extends State<_HomeBody> with WidgetsBindingObserver {
     // With no figures at all the retry button is the screen's one filled button.
     final noFigures = summary == null && model.failed;
     final scanning = context.select<ScanViewModel, bool>((m) => m.running);
+    final trashHeld = context.select<TrashViewModel, bool>(
+      (m) => m.items.isNotEmpty,
+    );
     final access = context.watch<MediaPermissionViewModel>().state;
     final noAccess =
         access == MediaPermission.denied ||
@@ -129,6 +138,7 @@ class _HomeBodyState extends State<_HomeBody> with WidgetsBindingObserver {
                         _Categories(summary),
                         if (summary.audioBytes == null) const _AudioNote(),
                         const _ScanSuggestion(),
+                        if (trashHeld && !scanning) const _TrashSuggestion(),
                       ],
                     ),
                   )
@@ -424,6 +434,26 @@ class _ScanSuggestion extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(top: Space.s16),
       child: card,
+    );
+  }
+}
+
+class _TrashSuggestion extends StatelessWidget {
+  const _TrashSuggestion();
+
+  @override
+  Widget build(BuildContext context) {
+    final trash = context.watch<TrashViewModel>();
+    final l10n = AppLocalizations.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(top: Space.s16),
+      child: SuggestionCard(
+        title: l10n.suggestionTrashTitle(formatSize(l10n, trash.heldBytes)),
+        body: l10n.suggestionTrashBody,
+        outlined: true,
+        onTap: () =>
+            Navigator.of(context).push(AppShell.page(tab: AppShell.trashTab)),
+      ),
     );
   }
 }

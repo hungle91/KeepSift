@@ -68,6 +68,8 @@
   "onboardingAllow": "Consenti l'accesso a foto e video",
   "suggestionDuplicatesTitle": "{count, plural, one{{count} gruppo di foto duplicate · {size}} many{{count} di gruppi di foto duplicate · {size}} other{{count} gruppi di foto duplicate · {size}}}",
   "suggestionDuplicatesBody": "Risultato dell'ultima scansione",
+  "suggestionTrashTitle": "Il cestino occupa {size}",
+  "suggestionTrashBody": "Occupa ancora spazio finché non lo elimini definitivamente",
   "neverScannedTitle": "Nessuna scansione ancora",
   "neverScannedBody": "Scansiona per trovare foto duplicate e scatti in sequenza. Le foto non lasciano mai il dispositivo.",
   "noDuplicatesTitle": "Nessun duplicato trovato",

@@ -321,6 +321,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get suggestionDuplicatesBody => 'From the last scan';
 
   @override
+  String suggestionTrashTitle(String size) {
+    return 'Trash holds $size';
+  }
+
+  @override
+  String get suggestionTrashBody =>
+      'Still takes up space until you delete it for good';
+
+  @override
   String get neverScannedTitle => 'Not scanned yet';
 
   @override
@@ -1219,6 +1228,15 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
   @override
   String get suggestionDuplicatesBody => '[Ƒŕöɱ ţĥé ļåšţ šçåñ~~~~~]';
+
+  @override
+  String suggestionTrashTitle(String size) {
+    return '[Ţŕåšĥ ĥöļðš $size~~~]';
+  }
+
+  @override
+  String get suggestionTrashBody =>
+      '[Šţîļļ ţåķéš ûþ šþåçé ûñţîļ ýöû ðéļéţé îţ ƒöŕ ĝööð~~~~~~~~~~~~~~~~]';
 
   @override
   String get neverScannedTitle => '[Ñöţ šçåññéð ýéţ~~~~]';

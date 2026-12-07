@@ -295,6 +295,14 @@ class AppLocalizationsVi extends AppLocalizations {
   String get suggestionDuplicatesBody => 'Kết quả lần quét gần nhất';
 
   @override
+  String suggestionTrashTitle(String size) {
+    return 'Thùng rác đang giữ $size';
+  }
+
+  @override
+  String get suggestionTrashBody => 'Vẫn chiếm chỗ đến khi xoá hẳn';
+
+  @override
   String get neverScannedTitle => 'Chưa quét lần nào';
 
   @override

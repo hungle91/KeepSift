@@ -68,6 +68,8 @@
   "onboardingAllow": "Fotoğraf ve videolara erişime izin ver",
   "suggestionDuplicatesTitle": "{count, plural, one{{count} yinelenen fotoğraf grubu · {size}} other{{count} yinelenen fotoğraf grubu · {size}}}",
   "suggestionDuplicatesBody": "Son taramanın sonucu",
+  "suggestionTrashTitle": "Çöp kutusunda {size} var",
+  "suggestionTrashBody": "Kalıcı olarak silinene kadar yer kaplamaya devam eder",
   "neverScannedTitle": "Henüz taranmadı",
   "neverScannedBody": "Yinelenen ve seri çekim fotoğrafları bulmak için tara. Fotoğraflar cihazından asla çıkmaz.",
   "noDuplicatesTitle": "Yinelenen bulunamadı",

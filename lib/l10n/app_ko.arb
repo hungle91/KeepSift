@@ -68,6 +68,8 @@
   "onboardingAllow": "사진 및 동영상 접근 허용",
   "suggestionDuplicatesTitle": "{count, plural, other{중복 사진 {count}개 그룹 · {size}}}",
   "suggestionDuplicatesBody": "마지막 검사 결과",
+  "suggestionTrashTitle": "휴지통에 {size} 남아 있음",
+  "suggestionTrashBody": "완전히 삭제하기 전까지 공간을 차지합니다",
   "neverScannedTitle": "아직 검사하지 않음",
   "neverScannedBody": "검사하여 중복 사진과 연속 촬영 사진을 찾아보세요. 사진은 기기를 벗어나지 않습니다.",
   "noDuplicatesTitle": "중복 항목이 없습니다",
