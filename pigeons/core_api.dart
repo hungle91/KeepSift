@@ -83,6 +83,25 @@ class MediaItem {
   int height;
 }
 
+enum CategoryKind { image, video }
+
+/// A row of S07. [name] is null when MediaStore has none.
+class CategoryItem {
+  CategoryItem(this.media, this.name);
+  MediaItem media;
+  String? name;
+}
+
+/// One page of a category, largest first. [totalCount] and [totalBytes] cover
+/// the whole category as MediaStore shows it to this app, and come with the
+/// first page only.
+class CategoryPage {
+  CategoryPage(this.items, this.totalCount, this.totalBytes);
+  List<CategoryItem> items;
+  int? totalCount;
+  int? totalBytes;
+}
+
 /// A photo or video in the system trash, as far as this app can read it (§5.4).
 class TrashItem {
   TrashItem(this.id, this.isVideo, this.sizeBytes, this.expiresAtMillis, this.name);
@@ -185,6 +204,20 @@ abstract class CoreHostApi {
   /// The indexed photos among [ids], in no fixed order; an id no longer in the index is left out.
   @async
   List<MediaItem> mediaItems(List<int> ids);
+
+  /// Up to [limit] items of the category read from MediaStore, by size
+  /// descending then id, after the item ([afterSize], [afterId]); the first
+  /// page when both are null. Totals come with the first page only.
+  @async
+  CategoryPage categoryPage(
+    CategoryKind kind,
+    int? afterSize,
+    int? afterId,
+    int limit,
+  );
+
+  /// Opens the photo or video in the system viewer; false when no app can.
+  bool openMedia(int mediaId, bool video);
 
   /// A JPEG of at most [size] px a side, or null when the system cannot make one.
   @async

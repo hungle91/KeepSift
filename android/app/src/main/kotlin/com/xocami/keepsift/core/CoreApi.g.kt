@@ -256,6 +256,19 @@ enum class ScanFailure(val raw: Int) {
   }
 }
 
+enum class CategoryKind(val raw: Int) {
+  IMAGE(0),
+  VIDEO(1);
+
+  companion object {
+    private val pigeonValues = values()
+
+    fun ofRaw(raw: Int): CategoryKind? {
+      return pigeonValues.getOrNull(raw)
+    }
+  }
+}
+
 enum class CleanupKind(val raw: Int) {
   TRASH(0),
   DELETE_PERMANENTLY(1),
@@ -488,6 +501,102 @@ data class MediaItem (
   }
   override fun toString(): String {
     return "MediaItem(id=$id, uri=$uri, sizeBytes=$sizeBytes, dateMillis=$dateMillis, folder=$folder, width=$width, height=$height)"
+  }
+}
+
+/**
+ * A row of S07. [name] is null when MediaStore has none.
+ *
+ * Generated class from Pigeon that represents data sent in messages.
+ */
+data class CategoryItem (
+  val media: MediaItem,
+  val name: String? = null
+)
+ {
+  companion object {
+    fun fromList(pigeonVar_list: List<Any?>): CategoryItem {
+      val media = pigeonVar_list[0] as MediaItem
+      val name = pigeonVar_list[1] as String?
+      return CategoryItem(media, name)
+    }
+  }
+  fun toList(): List<Any?> {
+    return listOf(
+      media,
+      name,
+    )
+  }
+  override fun equals(other: Any?): Boolean {
+    if (other == null || other.javaClass != javaClass) {
+      return false
+    }
+    if (this === other) {
+      return true
+    }
+    val other = other as CategoryItem
+    return CoreApiPigeonUtils.deepEquals(this.media, other.media) && CoreApiPigeonUtils.deepEquals(this.name, other.name)
+  }
+
+  override fun hashCode(): Int {
+    var result = javaClass.hashCode()
+    result = 31 * result + CoreApiPigeonUtils.deepHash(this.media)
+    result = 31 * result + CoreApiPigeonUtils.deepHash(this.name)
+    return result
+  }
+  override fun toString(): String {
+    return "CategoryItem(media=$media, name=$name)"
+  }
+}
+
+/**
+ * One page of a category, largest first. [totalCount] and [totalBytes] cover
+ * the whole category as MediaStore shows it to this app, and come with the
+ * first page only.
+ *
+ * Generated class from Pigeon that represents data sent in messages.
+ */
+data class CategoryPage (
+  val items: List<CategoryItem>,
+  val totalCount: Long? = null,
+  val totalBytes: Long? = null
+)
+ {
+  companion object {
+    fun fromList(pigeonVar_list: List<Any?>): CategoryPage {
+      val items = pigeonVar_list[0] as List<CategoryItem>
+      val totalCount = pigeonVar_list[1] as Long?
+      val totalBytes = pigeonVar_list[2] as Long?
+      return CategoryPage(items, totalCount, totalBytes)
+    }
+  }
+  fun toList(): List<Any?> {
+    return listOf(
+      items,
+      totalCount,
+      totalBytes,
+    )
+  }
+  override fun equals(other: Any?): Boolean {
+    if (other == null || other.javaClass != javaClass) {
+      return false
+    }
+    if (this === other) {
+      return true
+    }
+    val other = other as CategoryPage
+    return CoreApiPigeonUtils.deepEquals(this.items, other.items) && CoreApiPigeonUtils.deepEquals(this.totalCount, other.totalCount) && CoreApiPigeonUtils.deepEquals(this.totalBytes, other.totalBytes)
+  }
+
+  override fun hashCode(): Int {
+    var result = javaClass.hashCode()
+    result = 31 * result + CoreApiPigeonUtils.deepHash(this.items)
+    result = 31 * result + CoreApiPigeonUtils.deepHash(this.totalCount)
+    result = 31 * result + CoreApiPigeonUtils.deepHash(this.totalBytes)
+    return result
+  }
+  override fun toString(): String {
+    return "CategoryPage(items=$items, totalCount=$totalCount, totalBytes=$totalBytes)"
   }
 }
 
@@ -898,70 +1007,85 @@ private open class CoreApiPigeonCodec : StandardMessageCodec() {
       }
       133.toByte() -> {
         (readValue(buffer) as Long?)?.let {
-          CleanupKind.ofRaw(it.toInt())
+          CategoryKind.ofRaw(it.toInt())
         }
       }
       134.toByte() -> {
         (readValue(buffer) as Long?)?.let {
-          NotificationPermission.ofRaw(it.toInt())
+          CleanupKind.ofRaw(it.toInt())
         }
       }
       135.toByte() -> {
         (readValue(buffer) as Long?)?.let {
-          MediaPermission.ofRaw(it.toInt())
+          NotificationPermission.ofRaw(it.toInt())
         }
       }
       136.toByte() -> {
-        (readValue(buffer) as? List<Any?>)?.let {
-          StorageSummary.fromList(it)
+        (readValue(buffer) as Long?)?.let {
+          MediaPermission.ofRaw(it.toInt())
         }
       }
       137.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          DupGroup.fromList(it)
+          StorageSummary.fromList(it)
         }
       }
       138.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          MediaItem.fromList(it)
+          DupGroup.fromList(it)
         }
       }
       139.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          TrashItem.fromList(it)
+          MediaItem.fromList(it)
         }
       }
       140.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          CleanupOutcome.fromList(it)
+          CategoryItem.fromList(it)
         }
       }
       141.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          CleanupEntry.fromList(it)
+          CategoryPage.fromList(it)
         }
       }
       142.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          CleanupHistory.fromList(it)
+          TrashItem.fromList(it)
         }
       }
       143.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          ScanProgress.fromList(it)
+          CleanupOutcome.fromList(it)
         }
       }
       144.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          ScanResult.fromList(it)
+          CleanupEntry.fromList(it)
         }
       }
       145.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          ScanCancelled.fromList(it)
+          CleanupHistory.fromList(it)
         }
       }
       146.toByte() -> {
+        (readValue(buffer) as? List<Any?>)?.let {
+          ScanProgress.fromList(it)
+        }
+      }
+      147.toByte() -> {
+        (readValue(buffer) as? List<Any?>)?.let {
+          ScanResult.fromList(it)
+        }
+      }
+      148.toByte() -> {
+        (readValue(buffer) as? List<Any?>)?.let {
+          ScanCancelled.fromList(it)
+        }
+      }
+      149.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
           ScanFailed.fromList(it)
         }
@@ -987,60 +1111,72 @@ private open class CoreApiPigeonCodec : StandardMessageCodec() {
         stream.write(132)
         writeValue(stream, value.raw.toLong())
       }
-      is CleanupKind -> {
+      is CategoryKind -> {
         stream.write(133)
         writeValue(stream, value.raw.toLong())
       }
-      is NotificationPermission -> {
+      is CleanupKind -> {
         stream.write(134)
         writeValue(stream, value.raw.toLong())
       }
-      is MediaPermission -> {
+      is NotificationPermission -> {
         stream.write(135)
         writeValue(stream, value.raw.toLong())
       }
-      is StorageSummary -> {
+      is MediaPermission -> {
         stream.write(136)
-        writeValue(stream, value.toList())
+        writeValue(stream, value.raw.toLong())
       }
-      is DupGroup -> {
+      is StorageSummary -> {
         stream.write(137)
         writeValue(stream, value.toList())
       }
-      is MediaItem -> {
+      is DupGroup -> {
         stream.write(138)
         writeValue(stream, value.toList())
       }
-      is TrashItem -> {
+      is MediaItem -> {
         stream.write(139)
         writeValue(stream, value.toList())
       }
-      is CleanupOutcome -> {
+      is CategoryItem -> {
         stream.write(140)
         writeValue(stream, value.toList())
       }
-      is CleanupEntry -> {
+      is CategoryPage -> {
         stream.write(141)
         writeValue(stream, value.toList())
       }
-      is CleanupHistory -> {
+      is TrashItem -> {
         stream.write(142)
         writeValue(stream, value.toList())
       }
-      is ScanProgress -> {
+      is CleanupOutcome -> {
         stream.write(143)
         writeValue(stream, value.toList())
       }
-      is ScanResult -> {
+      is CleanupEntry -> {
         stream.write(144)
         writeValue(stream, value.toList())
       }
-      is ScanCancelled -> {
+      is CleanupHistory -> {
         stream.write(145)
         writeValue(stream, value.toList())
       }
-      is ScanFailed -> {
+      is ScanProgress -> {
         stream.write(146)
+        writeValue(stream, value.toList())
+      }
+      is ScanResult -> {
+        stream.write(147)
+        writeValue(stream, value.toList())
+      }
+      is ScanCancelled -> {
+        stream.write(148)
+        writeValue(stream, value.toList())
+      }
+      is ScanFailed -> {
+        stream.write(149)
         writeValue(stream, value.toList())
       }
       else -> super.writeValue(stream, value)
@@ -1070,6 +1206,14 @@ interface CoreHostApi {
   suspend fun lastResult(): ScanResult?
   /** The indexed photos among [ids], in no fixed order; an id no longer in the index is left out. */
   suspend fun mediaItems(ids: List<Long>): List<MediaItem>
+  /**
+   * Up to [limit] items of the category read from MediaStore, by size
+   * descending then id, after the item ([afterSize], [afterId]); the first
+   * page when both are null. Totals come with the first page only.
+   */
+  suspend fun categoryPage(kind: CategoryKind, afterSize: Long?, afterId: Long?, limit: Long): CategoryPage
+  /** Opens the photo or video in the system viewer; false when no app can. */
+  fun openMedia(mediaId: Long, video: Boolean): Boolean
   /** A JPEG of at most [size] px a side, or null when the system cannot make one. */
   suspend fun thumbnail(mediaId: Long, size: Long, video: Boolean): ByteArray?
   /**
@@ -1199,6 +1343,46 @@ interface CoreHostApi {
               }
               reply.reply(wrapped)
             }
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.keepsift.CoreHostApi.categoryPage$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { message, reply ->
+            val args = message as List<Any?>
+            val kindArg = args[0] as CategoryKind
+            val afterSizeArg = args[1] as Long?
+            val afterIdArg = args[2] as Long?
+            val limitArg = args[3] as Long
+            CoroutineScope(Dispatchers.Main).launch {
+              val wrapped: List<Any?> = try {
+                listOf(api.categoryPage(kindArg, afterSizeArg, afterIdArg, limitArg))
+              } catch (exception: Throwable) {
+                CoreApiPigeonUtils.wrapError(exception)
+              }
+              reply.reply(wrapped)
+            }
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.keepsift.CoreHostApi.openMedia$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { message, reply ->
+            val args = message as List<Any?>
+            val mediaIdArg = args[0] as Long
+            val videoArg = args[1] as Boolean
+            val wrapped: List<Any?> = try {
+              listOf(api.openMedia(mediaIdArg, videoArg))
+            } catch (exception: Throwable) {
+              CoreApiPigeonUtils.wrapError(exception)
+            }
+            reply.reply(wrapped)
           }
         } else {
           channel.setMessageHandler(null)

@@ -421,7 +421,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '已选 $count 张照片',
+      other: '已选 $count 项',
     );
     return '$_temp0 · $size';
   }
@@ -444,13 +444,13 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '清理 $count 张照片',
+      other: '清理 $count 项',
     );
     return '$_temp0';
   }
 
   @override
-  String get whatIfBarLabel => '已选照片';
+  String get whatIfBarLabel => '已选项目';
 
   @override
   String get whatIfClose => '关闭';
@@ -793,6 +793,51 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get trashNoAccessBody => '允许访问后即可查看回收站中的内容及其占用的空间。';
+
+  @override
+  String categoryTitle(String name, String size) {
+    return '$name · $size';
+  }
+
+  @override
+  String get categorySortNote => '按大小排序，最大的在前。';
+
+  @override
+  String categoryItemDetails(String size, String date) {
+    return '$size · $date';
+  }
+
+  @override
+  String categorySelectItem(String name) {
+    return '选择$name';
+  }
+
+  @override
+  String get categoryEmptyPhotosTitle => '还没有照片';
+
+  @override
+  String get categoryEmptyPhotosBody => '这部手机上的照片会显示在这里。';
+
+  @override
+  String get categoryEmptyVideosTitle => '还没有视频';
+
+  @override
+  String get categoryEmptyVideosBody => '这部手机上的视频会显示在这里。';
+
+  @override
+  String get categoryErrorTitle => '无法读取列表';
+
+  @override
+  String get categoryErrorBody => '请稍后再试。';
+
+  @override
+  String get categoryMoreFailed => '无法加载更多';
+
+  @override
+  String get categoryOpenFailed => '没有应用可以打开此文件。';
+
+  @override
+  String get categoryNoAccessBody => '允许访问后即可按大小查看照片和视频。';
 
   @override
   String get trashSelectAll => '全选';
@@ -1271,7 +1316,7 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '已選 $count 張相片',
+      other: '已選 $count 個項目',
     );
     return '$_temp0 · $size';
   }
@@ -1294,13 +1339,13 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '清理 $count 張相片',
+      other: '清理 $count 個項目',
     );
     return '$_temp0';
   }
 
   @override
-  String get whatIfBarLabel => '已選相片';
+  String get whatIfBarLabel => '已選項目';
 
   @override
   String get whatIfClose => '關閉';
@@ -1643,6 +1688,51 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get trashNoAccessBody => '允許存取後即可查看垃圾桶中的內容及其佔用的空間。';
+
+  @override
+  String categoryTitle(String name, String size) {
+    return '$name · $size';
+  }
+
+  @override
+  String get categorySortNote => '依大小排序，最大的在前。';
+
+  @override
+  String categoryItemDetails(String size, String date) {
+    return '$size · $date';
+  }
+
+  @override
+  String categorySelectItem(String name) {
+    return '選取$name';
+  }
+
+  @override
+  String get categoryEmptyPhotosTitle => '尚無相片';
+
+  @override
+  String get categoryEmptyPhotosBody => '這支手機上的相片會顯示在這裡。';
+
+  @override
+  String get categoryEmptyVideosTitle => '尚無影片';
+
+  @override
+  String get categoryEmptyVideosBody => '這支手機上的影片會顯示在這裡。';
+
+  @override
+  String get categoryErrorTitle => '無法讀取清單';
+
+  @override
+  String get categoryErrorBody => '請稍後再試。';
+
+  @override
+  String get categoryMoreFailed => '無法載入更多';
+
+  @override
+  String get categoryOpenFailed => '沒有應用程式可以開啟這個檔案。';
+
+  @override
+  String get categoryNoAccessBody => '允許存取後即可依大小查看相片和影片。';
 
   @override
   String get trashSelectAll => '全選';

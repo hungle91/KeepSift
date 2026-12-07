@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import '../data/cleanup_repository.dart';
 import '../data/storage_repository.dart';
 import '../l10n/app_localizations.dart';
+import '../logic/category_view_model.dart';
 import '../logic/cleanup_view_model.dart';
 import '../logic/format_size.dart';
 import '../logic/results_view_model.dart';
@@ -18,8 +19,49 @@ import 'theme.dart';
 /// Moves the selection of S04 or S05 to the trash, or deletes it. S09 replaces
 /// the screens above Home once the user agrees to the first dialog; a dismissed
 /// dialog leaves the screen and the selection as they were (SCREENS S04).
-Future<void> runCleanup(BuildContext context, CleanupAction action) async {
+Future<void> runCleanup(BuildContext context, CleanupAction action) {
   final results = context.read<ResultsViewModel>();
+  final before = results.snapshot();
+  return _runCleanup(
+    context,
+    action,
+    ids: results.selectedIds,
+    onRemoved: results.removeItems,
+    onRestored: (gone) => results.restore(before, gone: gone),
+  );
+}
+
+/// As [runCleanup], for the selection of S07. S04 may hold the same photos in
+/// a group, so it drops them too; after an undo it reads the stored result
+/// again, as after a restore on S10.
+Future<void> runCategoryCleanup(
+  BuildContext context,
+  CleanupAction action,
+  CategoryViewModel category,
+) {
+  final results = context.read<ResultsViewModel>();
+  return _runCleanup(
+    context,
+    action,
+    ids: category.selectedIds,
+    onRemoved: (ids) {
+      category.removeItems(ids);
+      results.removeItems(ids);
+    },
+    onRestored: (_) {
+      unawaited(category.refresh());
+      unawaited(results.reload());
+    },
+  );
+}
+
+Future<void> _runCleanup(
+  BuildContext context,
+  CleanupAction action, {
+  required List<int> ids,
+  required void Function(List<int> ids) onRemoved,
+  required void Function(List<int> gone) onRestored,
+}) async {
   final navigator = Navigator.of(context);
   final messenger = ScaffoldMessenger.of(context);
   final l10n = AppLocalizations.of(context);
@@ -27,15 +69,14 @@ Future<void> runCleanup(BuildContext context, CleanupAction action) async {
     CleanupAction.trash => l10n.cleanupTrashFailed,
     CleanupAction.deletePermanently => l10n.cleanupDeleteFailed,
   };
-  final before = results.snapshot();
   final cleanup = CleanupViewModel(
     context.read<CleanupRepository>(),
     context.read<StorageRepository>(),
     action: action,
-    onRemoved: results.removeItems,
-    onRestored: (gone) => results.restore(before, gone: gone),
+    onRemoved: onRemoved,
+    onRestored: onRestored,
   );
-  final start = await cleanup.start(results.selectedIds);
+  final start = await cleanup.start(ids);
   if (start == CleanupStart.confirmed) {
     unawaited(
       navigator.pushAndRemoveUntil(

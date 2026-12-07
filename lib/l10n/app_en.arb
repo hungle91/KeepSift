@@ -574,9 +574,9 @@
   "@resultsShowAll": {
     "description": "Button that clears the filter on the scan result screen. Max 20 characters."
   },
-  "whatIfSelected": "{count, plural, one{{count} photo selected} other{{count} photos selected}} · {size}",
+  "whatIfSelected": "{count, plural, one{{count} item selected} other{{count} items selected}} · {size}",
   "@whatIfSelected": {
-    "description": "Total line of the bar at the bottom of the screen: how many photos are selected and the space they take, {size} already formatted. Wraps. Max 40 characters.",
+    "description": "Total line of the bar at the bottom of the screen: how many items are selected and the space they take, {size} already formatted. Wraps. Max 40 characters.",
     "placeholders": {
       "count": {
         "type": "int"
@@ -588,7 +588,7 @@
   },
   "whatIfTrashNote": "In the trash, {size} still takes up space until you delete it for good.",
   "@whatIfTrashNote": {
-    "description": "Sentence in the selection bar: moved photos stay in the trash and still use {size} (already formatted) until deleted for good. Wraps. Max 90 characters.",
+    "description": "Sentence in the selection bar: moved items stay in the trash and still use {size} (already formatted) until deleted for good. Wraps. Max 90 characters.",
     "placeholders": {
       "size": {
         "type": "String"
@@ -608,7 +608,7 @@
       }
     }
   },
-  "whatIfCleanButton": "{count, plural, one{Clean up {count} photo} other{Clean up {count} photos}}",
+  "whatIfCleanButton": "{count, plural, one{Clean up {count} item} other{Clean up {count} items}}",
   "@whatIfCleanButton": {
     "description": "Button of the compact selection bar for very large text; it opens a sheet with the two actions. Wraps. Max 30 characters.",
     "placeholders": {
@@ -617,7 +617,7 @@
       }
     }
   },
-  "whatIfBarLabel": "Selected photos",
+  "whatIfBarLabel": "Selected items",
   "@whatIfBarLabel": {
     "description": "Screen-reader label of the selection bar. Max 30 characters."
   },
@@ -1056,6 +1056,79 @@
   "trashNoAccessBody": "Allow access to see what is in the trash and how much space it holds.",
   "@trashNoAccessBody": {
     "description": "Sentence under that title: allowing access shows what the trash holds and how much space it takes. An Allow access button follows. Wraps, centered. Max 100 characters."
+  },
+  "categoryTitle": "{name} · {size}",
+  "@categoryTitle": {
+    "description": "App bar title of the photo or video list: the category name and the total size of the whole list, already formatted (e.g. \"38.7 GB\"). Max 30 characters.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "categorySortNote": "Sorted by size, largest first.",
+  "@categorySortNote": {
+    "description": "Line above the photo or video list: the order of the list. Wraps. Max 50 characters."
+  },
+  "categoryItemDetails": "{size} · {date}",
+  "@categoryItemDetails": {
+    "description": "Second line of an item in the photo or video list: its size, already formatted with its unit (e.g. \"2.4 GB\"), and its date, already formatted for the locale. Max 40 characters.",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "categorySelectItem": "Select {name}",
+  "@categorySelectItem": {
+    "description": "Spoken label of the checkbox at the end of a row in the photo or video list; {name} is the file name. Not shown. Max 40 characters.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryEmptyPhotosTitle": "No photos yet",
+  "@categoryEmptyPhotosTitle": {
+    "description": "Title of the photo list when the phone has no photo. Max 30 characters."
+  },
+  "categoryEmptyPhotosBody": "Photos on this phone will show up here.",
+  "@categoryEmptyPhotosBody": {
+    "description": "Sentence under that title. Wraps, centered. Max 80 characters."
+  },
+  "categoryEmptyVideosTitle": "No videos yet",
+  "@categoryEmptyVideosTitle": {
+    "description": "Title of the video list when the phone has no video. Max 30 characters."
+  },
+  "categoryEmptyVideosBody": "Videos on this phone will show up here.",
+  "@categoryEmptyVideosBody": {
+    "description": "Sentence under that title. Wraps, centered. Max 80 characters."
+  },
+  "categoryErrorTitle": "Couldn’t read the list",
+  "@categoryErrorTitle": {
+    "description": "Title of the error state of the photo or video list when it could not be read. Max 40 characters."
+  },
+  "categoryErrorBody": "Try again in a moment.",
+  "@categoryErrorBody": {
+    "description": "Sentence under that title. A Try again button follows. Wraps, centered. Max 60 characters."
+  },
+  "categoryMoreFailed": "Couldn’t load more",
+  "@categoryMoreFailed": {
+    "description": "Line at the end of the photo or video list when the next part could not be read; a Try again button follows. Max 40 characters."
+  },
+  "categoryOpenFailed": "No app can open this file.",
+  "@categoryOpenFailed": {
+    "description": "Short message at the bottom of the screen when a tap on a video found no app to play it. Max 60 characters."
+  },
+  "categoryNoAccessBody": "Allow access to list your photos and videos by size.",
+  "@categoryNoAccessBody": {
+    "description": "Sentence under the title of the photo or video list while photo and video access is not allowed. An Allow access button follows. Wraps, centered. Max 100 characters."
   },
   "trashSelectAll": "Select all",
   "@trashSelectAll": {

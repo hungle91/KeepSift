@@ -421,7 +421,7 @@ class AppLocalizationsJa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count 枚を選択中',
+      other: '$count 件を選択中',
     );
     return '$_temp0 · $size';
   }
@@ -444,13 +444,13 @@ class AppLocalizationsJa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count 枚を整理',
+      other: '$count 件を整理',
     );
     return '$_temp0';
   }
 
   @override
-  String get whatIfBarLabel => '選択した写真';
+  String get whatIfBarLabel => '選択した項目';
 
   @override
   String get whatIfClose => '閉じる';
@@ -793,6 +793,51 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get trashNoAccessBody => 'アクセスを許可すると、ゴミ箱の中身と使用容量を確認できます。';
+
+  @override
+  String categoryTitle(String name, String size) {
+    return '$name · $size';
+  }
+
+  @override
+  String get categorySortNote => 'サイズの大きい順に並べています。';
+
+  @override
+  String categoryItemDetails(String size, String date) {
+    return '$size · $date';
+  }
+
+  @override
+  String categorySelectItem(String name) {
+    return '$name を選択';
+  }
+
+  @override
+  String get categoryEmptyPhotosTitle => '写真はまだありません';
+
+  @override
+  String get categoryEmptyPhotosBody => 'このスマートフォンの写真がここに表示されます。';
+
+  @override
+  String get categoryEmptyVideosTitle => '動画はまだありません';
+
+  @override
+  String get categoryEmptyVideosBody => 'このスマートフォンの動画がここに表示されます。';
+
+  @override
+  String get categoryErrorTitle => 'リストを読み込めませんでした';
+
+  @override
+  String get categoryErrorBody => 'しばらくしてからもう一度お試しください。';
+
+  @override
+  String get categoryMoreFailed => '続きを読み込めませんでした';
+
+  @override
+  String get categoryOpenFailed => 'このファイルを開けるアプリがありません。';
+
+  @override
+  String get categoryNoAccessBody => 'アクセスを許可すると、写真と動画をサイズ順に表示できます。';
 
   @override
   String get trashSelectAll => 'すべて選択';

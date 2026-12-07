@@ -184,8 +184,8 @@ void main() {
     expect(boxes, [true, false, true]);
     expect(find.byType(WhatIfBar), findsOneWidget);
     // 4 + 1 photos of 1 MB.
-    expect(find.text('5 photos selected · 5 MB'), findsNothing);
-    expect(find.textContaining('5 photos selected'), findsOneWidget);
+    expect(find.text('5 items selected · 5 MB'), findsNothing);
+    expect(find.textContaining('5 items selected'), findsOneWidget);
     expect(
       find.descendant(
         of: card.at(0),
@@ -252,7 +252,7 @@ void main() {
     await tester.pump();
 
     expect(card, findsOneWidget);
-    expect(find.textContaining('5 photos selected'), findsOneWidget);
+    expect(find.textContaining('5 items selected'), findsOneWidget);
     expect(tester.widget<FilterChip>(chip('Burst')).selected, isTrue);
 
     await tester.tap(chip('100% identical'));
@@ -409,13 +409,13 @@ void main() {
     await openResults(tester, textScale: 2, size: const Size(360, 640));
     await tester.pumpAndSettle();
 
-    expect(find.widgetWithText(FilledButton, 'Clean up 5 photos'), findsOne);
+    expect(find.widgetWithText(FilledButton, 'Clean up 5 items'), findsOne);
     expect(
       find.widgetWithText(FilledButton, 'Move to trash · undo within 30 days'),
       findsNothing,
     );
 
-    await tester.tap(find.widgetWithText(FilledButton, 'Clean up 5 photos'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Clean up 5 items'));
     await tester.pumpAndSettle();
     expect(find.text('Close'), findsOneWidget);
     expect(

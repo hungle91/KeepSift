@@ -431,7 +431,7 @@ class AppLocalizationsVi extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Đã chọn $count ảnh',
+      other: 'Đã chọn $count mục',
     );
     return '$_temp0 · $size';
   }
@@ -455,7 +455,7 @@ class AppLocalizationsVi extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Dọn $count ảnh',
+      other: 'Dọn $count mục',
     );
     return '$_temp0';
   }
@@ -816,6 +816,52 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get trashNoAccessBody =>
       'Cho phép để thấy các mục trong thùng rác và dung lượng chúng đang giữ.';
+
+  @override
+  String categoryTitle(String name, String size) {
+    return '$name · $size';
+  }
+
+  @override
+  String get categorySortNote => 'Sắp theo dung lượng, lớn nhất trước.';
+
+  @override
+  String categoryItemDetails(String size, String date) {
+    return '$size · $date';
+  }
+
+  @override
+  String categorySelectItem(String name) {
+    return 'Chọn $name';
+  }
+
+  @override
+  String get categoryEmptyPhotosTitle => 'Chưa có ảnh';
+
+  @override
+  String get categoryEmptyPhotosBody => 'Ảnh trên máy sẽ hiện ở đây.';
+
+  @override
+  String get categoryEmptyVideosTitle => 'Chưa có video';
+
+  @override
+  String get categoryEmptyVideosBody => 'Video trên máy sẽ hiện ở đây.';
+
+  @override
+  String get categoryErrorTitle => 'Không đọc được danh sách';
+
+  @override
+  String get categoryErrorBody => 'Thử lại sau giây lát.';
+
+  @override
+  String get categoryMoreFailed => 'Không tải thêm được';
+
+  @override
+  String get categoryOpenFailed => 'Không có ứng dụng nào mở được tệp này.';
+
+  @override
+  String get categoryNoAccessBody =>
+      'Cho phép truy cập để xem ảnh và video theo dung lượng.';
 
   @override
   String get trashSelectAll => 'Chọn tất cả';

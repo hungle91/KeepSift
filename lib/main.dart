@@ -12,6 +12,7 @@ import 'data/scan_repository.dart';
 import 'data/settings_repository.dart';
 import 'data/storage_repository.dart';
 import 'l10n/app_localizations.dart';
+import 'logic/category_view_model.dart';
 import 'logic/media_permission_view_model.dart';
 import 'logic/results_view_model.dart';
 import 'logic/scan_view_model.dart';
@@ -106,6 +107,14 @@ class KeepSiftApp extends StatelessWidget {
             context.read<CleanupRepository>(),
             context.read<MediaPermissionViewModel>(),
           ),
+        ),
+        // Lazy: read first when S07 opens.
+        Provider(
+          create: (context) => CategoryViewModels(
+            context.read<MediaRepository>(),
+            context.read<MediaPermissionViewModel>(),
+          ),
+          dispose: (_, models) => models.dispose(),
         ),
         // Lazy: created by S04 on first open; S05 and S07 share its selection.
         ChangeNotifierProvider(

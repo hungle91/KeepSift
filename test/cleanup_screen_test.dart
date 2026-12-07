@@ -43,7 +43,7 @@ void main() {
     expect(cleanup.calls.single.toSet(), preselected.toSet());
     expect(find.byType(ResultsScreen), findsOneWidget);
     expect(find.byType(CleanupScreen), findsNothing);
-    expect(find.textContaining('5 photos selected'), findsOneWidget);
+    expect(find.textContaining('5 items selected'), findsOneWidget);
   });
 
   testWidgets('an error before any dialog says nothing moved', (tester) async {
@@ -128,7 +128,7 @@ void main() {
 
       // Both exact groups are down to their kept photo; only the burst is left.
       expect(find.byType(DupGroupCard), findsOneWidget);
-      expect(find.textContaining('photos selected'), findsNothing);
+      expect(find.textContaining('items selected'), findsNothing);
     });
 
     testWidgets('Empty the trash opens the Trash tab', (tester) async {
@@ -526,7 +526,7 @@ void main() {
       expect(cleanup.restoreCalls.single.toSet(), preselected.toSet());
       expect(find.byType(CleanupScreen), findsNothing);
       expect(find.byType(ResultsScreen), findsOneWidget);
-      expect(find.textContaining('5 photos selected'), findsOneWidget);
+      expect(find.textContaining('5 items selected'), findsOneWidget);
       expect(find.text('Restored 5 items'), findsOneWidget);
 
       await tester.binding.handlePopRoute();
@@ -576,7 +576,7 @@ void main() {
         find.text('Restored 3 items, 2 still in the trash'),
         findsOneWidget,
       );
-      expect(find.textContaining('3 photos selected'), findsOneWidget);
+      expect(find.textContaining('3 items selected'), findsOneWidget);
     });
 
     testWidgets('loading while later batches run, and back waits', (

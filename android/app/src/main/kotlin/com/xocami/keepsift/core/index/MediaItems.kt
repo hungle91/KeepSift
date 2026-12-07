@@ -7,7 +7,11 @@ import android.net.Uri
 import android.os.Bundle
 import android.provider.MediaStore
 import android.provider.MediaStore.Files.FileColumns
+import android.provider.MediaStore.MediaColumns
 import android.util.Size
+import com.xocami.keepsift.core.CategoryItem
+import com.xocami.keepsift.core.CategoryKind
+import com.xocami.keepsift.core.CategoryPage
 import com.xocami.keepsift.core.MediaItem
 import com.xocami.keepsift.core.TrashItem
 import com.xocami.keepsift.core.db.KeepSiftDatabase
@@ -28,6 +32,65 @@ class MediaItems(private val db: KeepSiftDatabase, private val resolver: Content
     } catch (e: IOException) {
         null
     }
+
+    /** [limit] items of the category after the keyset, read from MediaStore, so what the app may see is all there is (S07). */
+    fun categoryPage(kind: CategoryKind, afterSize: Long?, afterId: Long?, limit: Int): CategoryPage {
+        val uri = if (kind == CategoryKind.VIDEO) VIDEOS else IMAGES
+        val keyset = keysetSelection(afterSize, afterId)
+        val args = Bundle().apply {
+            keyset?.let {
+                putString(ContentResolver.QUERY_ARG_SQL_SELECTION, it.first)
+                putStringArray(ContentResolver.QUERY_ARG_SQL_SELECTION_ARGS, it.second)
+            }
+            putString(ContentResolver.QUERY_ARG_SQL_SORT_ORDER, "${MediaColumns.SIZE} DESC, ${MediaColumns._ID} ASC")
+            putInt(ContentResolver.QUERY_ARG_LIMIT, limit)
+        }
+        val columns = arrayOf(
+            MediaColumns._ID,
+            MediaColumns.SIZE,
+            MediaColumns.DATE_TAKEN,
+            MediaColumns.DATE_MODIFIED,
+            MediaColumns.DISPLAY_NAME,
+            MediaColumns.BUCKET_DISPLAY_NAME,
+            MediaColumns.WIDTH,
+            MediaColumns.HEIGHT,
+        )
+        val items = query(uri, columns, args).use {
+            buildList {
+                while (it.moveToNext()) {
+                    val id = it.getLong(0)
+                    add(
+                        CategoryItem(
+                            media = MediaItem(
+                                id = id,
+                                uri = uriOf(id, kind == CategoryKind.VIDEO).toString(),
+                                sizeBytes = if (it.isNull(1)) 0 else it.getLong(1),
+                                dateMillis = if (!it.isNull(2)) it.getLong(2) else it.getLong(3) * 1000,
+                                folder = it.getString(5),
+                                width = it.getLong(6),
+                                height = it.getLong(7),
+                            ),
+                            name = it.getString(4),
+                        ),
+                    )
+                }
+            }
+        }
+        if (keyset != null) return CategoryPage(items, null, null)
+        var count = 0L
+        var bytes = 0L
+        query(uri, arrayOf(MediaColumns.SIZE), Bundle()).use {
+            while (it.moveToNext()) {
+                count++
+                if (!it.isNull(0)) bytes += it.getLong(0)
+            }
+        }
+        return CategoryPage(items, count, bytes)
+    }
+
+    // Null would read as an empty category, so it fails instead.
+    private fun query(uri: Uri, columns: Array<String>, args: Bundle) =
+        checkNotNull(resolver.query(uri, columns, args, null)) { "MediaStore query returned null" }
 
     /** The photos and videos in the system trash that MediaStore shows this app (§5.4). */
     fun trash(): List<TrashItem> {

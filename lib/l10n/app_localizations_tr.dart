@@ -462,8 +462,8 @@ class AppLocalizationsTr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count fotoğraf seçildi',
-      one: '$count fotoğraf seçildi',
+      other: '$count öğe seçildi',
+      one: '$count öğe seçildi',
     );
     return '$_temp0 · $size';
   }
@@ -486,14 +486,14 @@ class AppLocalizationsTr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count fotoğrafı temizle',
-      one: '$count fotoğrafı temizle',
+      other: '$count öğeyi temizle',
+      one: '$count öğeyi temizle',
     );
     return '$_temp0';
   }
 
   @override
-  String get whatIfBarLabel => 'Seçilen fotoğraflar';
+  String get whatIfBarLabel => 'Seçilen öğeler';
 
   @override
   String get whatIfClose => 'Kapat';
@@ -863,6 +863,54 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get trashNoAccessBody =>
       'Çöp kutusunda ne olduğunu ve ne kadar yer kapladığını görmek için erişime izin ver.';
+
+  @override
+  String categoryTitle(String name, String size) {
+    return '$name · $size';
+  }
+
+  @override
+  String get categorySortNote => 'Boyuta göre sıralı, en büyük önce.';
+
+  @override
+  String categoryItemDetails(String size, String date) {
+    return '$size · $date';
+  }
+
+  @override
+  String categorySelectItem(String name) {
+    return '$name öğesini seç';
+  }
+
+  @override
+  String get categoryEmptyPhotosTitle => 'Henüz fotoğraf yok';
+
+  @override
+  String get categoryEmptyPhotosBody =>
+      'Bu telefondaki fotoğraflar burada görünür.';
+
+  @override
+  String get categoryEmptyVideosTitle => 'Henüz video yok';
+
+  @override
+  String get categoryEmptyVideosBody =>
+      'Bu telefondaki videolar burada görünür.';
+
+  @override
+  String get categoryErrorTitle => 'Liste okunamadı';
+
+  @override
+  String get categoryErrorBody => 'Birazdan tekrar deneyin.';
+
+  @override
+  String get categoryMoreFailed => 'Daha fazlası yüklenemedi';
+
+  @override
+  String get categoryOpenFailed => 'Hiçbir uygulama bu dosyayı açamıyor.';
+
+  @override
+  String get categoryNoAccessBody =>
+      'Fotoğraf ve videolarınızı boyuta göre listelemek için erişime izin verin.';
 
   @override
   String get trashSelectAll => 'Tümünü seç';

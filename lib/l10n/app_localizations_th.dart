@@ -430,7 +430,7 @@ class AppLocalizationsTh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'เลือกไว้ $count รูป',
+      other: 'เลือกไว้ $count รายการ',
     );
     return '$_temp0 · $size';
   }
@@ -453,13 +453,13 @@ class AppLocalizationsTh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'ล้าง $count รูป',
+      other: 'ล้าง $count รายการ',
     );
     return '$_temp0';
   }
 
   @override
-  String get whatIfBarLabel => 'รูปที่เลือก';
+  String get whatIfBarLabel => 'รายการที่เลือก';
 
   @override
   String get whatIfClose => 'ปิด';
@@ -811,6 +811,54 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get trashNoAccessBody =>
       'อนุญาตเพื่อดูว่ามีอะไรในถังขยะและใช้พื้นที่เท่าใด';
+
+  @override
+  String categoryTitle(String name, String size) {
+    return '$name · $size';
+  }
+
+  @override
+  String get categorySortNote => 'เรียงตามขนาด ใหญ่สุดก่อน';
+
+  @override
+  String categoryItemDetails(String size, String date) {
+    return '$size · $date';
+  }
+
+  @override
+  String categorySelectItem(String name) {
+    return 'เลือก $name';
+  }
+
+  @override
+  String get categoryEmptyPhotosTitle => 'ยังไม่มีรูปภาพ';
+
+  @override
+  String get categoryEmptyPhotosBody =>
+      'รูปภาพในโทรศัพท์เครื่องนี้จะแสดงที่นี่';
+
+  @override
+  String get categoryEmptyVideosTitle => 'ยังไม่มีวิดีโอ';
+
+  @override
+  String get categoryEmptyVideosBody =>
+      'วิดีโอในโทรศัพท์เครื่องนี้จะแสดงที่นี่';
+
+  @override
+  String get categoryErrorTitle => 'อ่านรายการไม่ได้';
+
+  @override
+  String get categoryErrorBody => 'ลองอีกครั้งในอีกสักครู่';
+
+  @override
+  String get categoryMoreFailed => 'โหลดเพิ่มไม่ได้';
+
+  @override
+  String get categoryOpenFailed => 'ไม่มีแอปที่เปิดไฟล์นี้ได้';
+
+  @override
+  String get categoryNoAccessBody =>
+      'อนุญาตการเข้าถึงเพื่อดูรูปภาพและวิดีโอเรียงตามขนาด';
 
   @override
   String get trashSelectAll => 'เลือกทั้งหมด';

@@ -463,8 +463,8 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count Fotos ausgewählt',
-      one: '$count Foto ausgewählt',
+      other: '$count Elemente ausgewählt',
+      one: '$count Element ausgewählt',
     );
     return '$_temp0 · $size';
   }
@@ -487,14 +487,14 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count Fotos bereinigen',
-      one: '$count Foto bereinigen',
+      other: '$count Elemente bereinigen',
+      one: '$count Element bereinigen',
     );
     return '$_temp0';
   }
 
   @override
-  String get whatIfBarLabel => 'Ausgewählte Fotos';
+  String get whatIfBarLabel => 'Ausgewählte Elemente';
 
   @override
   String get whatIfClose => 'Schließen';
@@ -869,6 +869,54 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get trashNoAccessBody =>
       'Erlaube den Zugriff, um den Inhalt des Papierkorbs und seinen Speicherplatz zu sehen.';
+
+  @override
+  String categoryTitle(String name, String size) {
+    return '$name · $size';
+  }
+
+  @override
+  String get categorySortNote => 'Nach Größe sortiert, die größten zuerst.';
+
+  @override
+  String categoryItemDetails(String size, String date) {
+    return '$size · $date';
+  }
+
+  @override
+  String categorySelectItem(String name) {
+    return '$name auswählen';
+  }
+
+  @override
+  String get categoryEmptyPhotosTitle => 'Noch keine Fotos';
+
+  @override
+  String get categoryEmptyPhotosBody =>
+      'Fotos auf diesem Telefon erscheinen hier.';
+
+  @override
+  String get categoryEmptyVideosTitle => 'Noch keine Videos';
+
+  @override
+  String get categoryEmptyVideosBody =>
+      'Videos auf diesem Telefon erscheinen hier.';
+
+  @override
+  String get categoryErrorTitle => 'Liste konnte nicht gelesen werden';
+
+  @override
+  String get categoryErrorBody => 'Versuche es gleich noch einmal.';
+
+  @override
+  String get categoryMoreFailed => 'Weitere konnten nicht geladen werden';
+
+  @override
+  String get categoryOpenFailed => 'Keine App kann diese Datei öffnen.';
+
+  @override
+  String get categoryNoAccessBody =>
+      'Erlaube den Zugriff, um deine Fotos und Videos nach Größe aufzulisten.';
 
   @override
   String get trashSelectAll => 'Alle auswählen';

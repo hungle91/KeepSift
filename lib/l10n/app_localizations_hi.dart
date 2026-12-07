@@ -461,8 +461,8 @@ class AppLocalizationsHi extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count फ़ोटो चुनी गईं',
-      one: '$count फ़ोटो चुनी गई',
+      other: '$count आइटम चुने गए',
+      one: '$count आइटम चुना गया',
     );
     return '$_temp0 · $size';
   }
@@ -485,14 +485,14 @@ class AppLocalizationsHi extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count फ़ोटो साफ़ करें',
-      one: '$count फ़ोटो साफ़ करें',
+      other: '$count आइटम साफ़ करें',
+      one: '$count आइटम साफ़ करें',
     );
     return '$_temp0';
   }
 
   @override
-  String get whatIfBarLabel => 'चुनी गई फ़ोटो';
+  String get whatIfBarLabel => 'चुने गए आइटम';
 
   @override
   String get whatIfClose => 'बंद करें';
@@ -861,6 +861,52 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get trashNoAccessBody =>
       'ट्रैश में क्या है और वह कितनी जगह ले रहा है, यह देखने के लिए अनुमति दें।';
+
+  @override
+  String categoryTitle(String name, String size) {
+    return '$name · $size';
+  }
+
+  @override
+  String get categorySortNote => 'आकार के अनुसार, सबसे बड़े पहले।';
+
+  @override
+  String categoryItemDetails(String size, String date) {
+    return '$size · $date';
+  }
+
+  @override
+  String categorySelectItem(String name) {
+    return '$name चुनें';
+  }
+
+  @override
+  String get categoryEmptyPhotosTitle => 'अभी कोई फ़ोटो नहीं है';
+
+  @override
+  String get categoryEmptyPhotosBody => 'इस फ़ोन की फ़ोटो यहाँ दिखेंगी।';
+
+  @override
+  String get categoryEmptyVideosTitle => 'अभी कोई वीडियो नहीं है';
+
+  @override
+  String get categoryEmptyVideosBody => 'इस फ़ोन के वीडियो यहाँ दिखेंगे।';
+
+  @override
+  String get categoryErrorTitle => 'सूची पढ़ी नहीं जा सकी';
+
+  @override
+  String get categoryErrorBody => 'थोड़ी देर में फिर कोशिश करें।';
+
+  @override
+  String get categoryMoreFailed => 'और लोड नहीं हो सके';
+
+  @override
+  String get categoryOpenFailed => 'कोई ऐप इस फ़ाइल को नहीं खोल सकता।';
+
+  @override
+  String get categoryNoAccessBody =>
+      'फ़ोटो और वीडियो को आकार के अनुसार देखने के लिए एक्सेस की अनुमति दें।';
 
   @override
   String get trashSelectAll => 'सभी चुनें';

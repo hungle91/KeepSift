@@ -485,10 +485,10 @@ class AppLocalizationsRu extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Выбрано $count снимка',
-      many: 'Выбрано $count снимков',
-      few: 'Выбрано $count снимка',
-      one: 'Выбран $count снимок',
+      other: 'Выбрано $count элемента',
+      many: 'Выбрано $count элементов',
+      few: 'Выбрано $count элемента',
+      one: 'Выбран $count элемент',
     );
     return '$_temp0 · $size';
   }
@@ -512,16 +512,16 @@ class AppLocalizationsRu extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Очистить $count снимка',
-      many: 'Очистить $count снимков',
-      few: 'Очистить $count снимка',
-      one: 'Очистить $count снимок',
+      other: 'Очистить $count элемента',
+      many: 'Очистить $count элементов',
+      few: 'Очистить $count элемента',
+      one: 'Очистить $count элемент',
     );
     return '$_temp0';
   }
 
   @override
-  String get whatIfBarLabel => 'Выбранные снимки';
+  String get whatIfBarLabel => 'Выбранные элементы';
 
   @override
   String get whatIfClose => 'Закрыть';
@@ -918,6 +918,54 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get trashNoAccessBody =>
       'Разрешите доступ, чтобы увидеть содержимое корзины и занятое место.';
+
+  @override
+  String categoryTitle(String name, String size) {
+    return '$name · $size';
+  }
+
+  @override
+  String get categorySortNote => 'По размеру, сначала самые большие.';
+
+  @override
+  String categoryItemDetails(String size, String date) {
+    return '$size · $date';
+  }
+
+  @override
+  String categorySelectItem(String name) {
+    return 'Выбрать: $name';
+  }
+
+  @override
+  String get categoryEmptyPhotosTitle => 'Фото пока нет';
+
+  @override
+  String get categoryEmptyPhotosBody => 'Фото с этого телефона появятся здесь.';
+
+  @override
+  String get categoryEmptyVideosTitle => 'Видео пока нет';
+
+  @override
+  String get categoryEmptyVideosBody =>
+      'Видео с этого телефона появятся здесь.';
+
+  @override
+  String get categoryErrorTitle => 'Не удалось прочитать список';
+
+  @override
+  String get categoryErrorBody => 'Повторите попытку чуть позже.';
+
+  @override
+  String get categoryMoreFailed => 'Не удалось загрузить ещё';
+
+  @override
+  String get categoryOpenFailed =>
+      'Ни одно приложение не может открыть этот файл.';
+
+  @override
+  String get categoryNoAccessBody =>
+      'Разрешите доступ, чтобы увидеть фото и видео по размеру.';
 
   @override
   String get trashSelectAll => 'Выбрать все';

@@ -436,7 +436,7 @@ class AppLocalizationsMs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count foto dipilih',
+      other: '$count item dipilih',
     );
     return '$_temp0 · $size';
   }
@@ -459,13 +459,13 @@ class AppLocalizationsMs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Bersihkan $count foto',
+      other: 'Bersihkan $count item',
     );
     return '$_temp0';
   }
 
   @override
-  String get whatIfBarLabel => 'Foto dipilih';
+  String get whatIfBarLabel => 'Item dipilih';
 
   @override
   String get whatIfClose => 'Tutup';
@@ -820,6 +820,54 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get trashNoAccessBody =>
       'Benarkan akses untuk melihat isi sampah dan ruang yang digunakannya.';
+
+  @override
+  String categoryTitle(String name, String size) {
+    return '$name · $size';
+  }
+
+  @override
+  String get categorySortNote => 'Disusun mengikut saiz, terbesar dahulu.';
+
+  @override
+  String categoryItemDetails(String size, String date) {
+    return '$size · $date';
+  }
+
+  @override
+  String categorySelectItem(String name) {
+    return 'Pilih $name';
+  }
+
+  @override
+  String get categoryEmptyPhotosTitle => 'Belum ada foto';
+
+  @override
+  String get categoryEmptyPhotosBody =>
+      'Foto pada telefon ini akan muncul di sini.';
+
+  @override
+  String get categoryEmptyVideosTitle => 'Belum ada video';
+
+  @override
+  String get categoryEmptyVideosBody =>
+      'Video pada telefon ini akan muncul di sini.';
+
+  @override
+  String get categoryErrorTitle => 'Senarai tidak dapat dibaca';
+
+  @override
+  String get categoryErrorBody => 'Cuba lagi sebentar lagi.';
+
+  @override
+  String get categoryMoreFailed => 'Tidak dapat memuatkan lagi';
+
+  @override
+  String get categoryOpenFailed => 'Tiada apl yang boleh membuka fail ini.';
+
+  @override
+  String get categoryNoAccessBody =>
+      'Benarkan akses untuk menyenaraikan foto dan video mengikut saiz.';
 
   @override
   String get trashSelectAll => 'Pilih semua';

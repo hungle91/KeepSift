@@ -108,6 +108,8 @@ enum GroupType { exact, burst, similar }
 /// [noAccess]: photo and video access is missing, so the index was left as it was (§5.1).
 enum ScanFailure { noAccess, failed }
 
+enum CategoryKind { image, video }
+
 enum CleanupKind { trash, deletePermanently, restore }
 
 /// [notRequired]: Android before 13, where notifications need no permission.
@@ -341,6 +343,105 @@ class MediaItem {
   @override
   String toString() {
     return 'MediaItem(id: $id, uri: $uri, sizeBytes: $sizeBytes, dateMillis: $dateMillis, folder: $folder, width: $width, height: $height)';
+  }
+}
+
+/// A row of S07. [name] is null when MediaStore has none.
+class CategoryItem {
+  CategoryItem({required this.media, this.name});
+
+  MediaItem media;
+
+  String? name;
+
+  List<Object?> _toList() {
+    return <Object?>[media, name];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static CategoryItem decode(Object result) {
+    result as List<Object?>;
+    return CategoryItem(
+      media: result[0]! as MediaItem,
+      name: result[1] as String?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! CategoryItem || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(media, other.media) && _deepEquals(name, other.name);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'CategoryItem(media: $media, name: $name)';
+  }
+}
+
+/// One page of a category, largest first. [totalCount] and [totalBytes] cover
+/// the whole category as MediaStore shows it to this app, and come with the
+/// first page only.
+class CategoryPage {
+  CategoryPage({required this.items, this.totalCount, this.totalBytes});
+
+  List<CategoryItem> items;
+
+  int? totalCount;
+
+  int? totalBytes;
+
+  List<Object?> _toList() {
+    return <Object?>[items, totalCount, totalBytes];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static CategoryPage decode(Object result) {
+    result as List<Object?>;
+    return CategoryPage(
+      items: (result[0]! as List<Object?>).cast<CategoryItem>(),
+      totalCount: result[1] as int?,
+      totalBytes: result[2] as int?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! CategoryPage || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(items, other.items) &&
+        _deepEquals(totalCount, other.totalCount) &&
+        _deepEquals(totalBytes, other.totalBytes);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'CategoryPage(items: $items, totalCount: $totalCount, totalBytes: $totalBytes)';
   }
 }
 
@@ -785,47 +886,56 @@ class _PigeonCodec extends StandardMessageCodec {
     } else if (value is ScanFailure) {
       buffer.putUint8(132);
       writeValue(buffer, value.index);
-    } else if (value is CleanupKind) {
+    } else if (value is CategoryKind) {
       buffer.putUint8(133);
       writeValue(buffer, value.index);
-    } else if (value is NotificationPermission) {
+    } else if (value is CleanupKind) {
       buffer.putUint8(134);
       writeValue(buffer, value.index);
-    } else if (value is MediaPermission) {
+    } else if (value is NotificationPermission) {
       buffer.putUint8(135);
       writeValue(buffer, value.index);
-    } else if (value is StorageSummary) {
+    } else if (value is MediaPermission) {
       buffer.putUint8(136);
-      writeValue(buffer, value.encode());
-    } else if (value is DupGroup) {
+      writeValue(buffer, value.index);
+    } else if (value is StorageSummary) {
       buffer.putUint8(137);
       writeValue(buffer, value.encode());
-    } else if (value is MediaItem) {
+    } else if (value is DupGroup) {
       buffer.putUint8(138);
       writeValue(buffer, value.encode());
-    } else if (value is TrashItem) {
+    } else if (value is MediaItem) {
       buffer.putUint8(139);
       writeValue(buffer, value.encode());
-    } else if (value is CleanupOutcome) {
+    } else if (value is CategoryItem) {
       buffer.putUint8(140);
       writeValue(buffer, value.encode());
-    } else if (value is CleanupEntry) {
+    } else if (value is CategoryPage) {
       buffer.putUint8(141);
       writeValue(buffer, value.encode());
-    } else if (value is CleanupHistory) {
+    } else if (value is TrashItem) {
       buffer.putUint8(142);
       writeValue(buffer, value.encode());
-    } else if (value is ScanProgress) {
+    } else if (value is CleanupOutcome) {
       buffer.putUint8(143);
       writeValue(buffer, value.encode());
-    } else if (value is ScanResult) {
+    } else if (value is CleanupEntry) {
       buffer.putUint8(144);
       writeValue(buffer, value.encode());
-    } else if (value is ScanCancelled) {
+    } else if (value is CleanupHistory) {
       buffer.putUint8(145);
       writeValue(buffer, value.encode());
-    } else if (value is ScanFailed) {
+    } else if (value is ScanProgress) {
       buffer.putUint8(146);
+      writeValue(buffer, value.encode());
+    } else if (value is ScanResult) {
+      buffer.putUint8(147);
+      writeValue(buffer, value.encode());
+    } else if (value is ScanCancelled) {
+      buffer.putUint8(148);
+      writeValue(buffer, value.encode());
+    } else if (value is ScanFailed) {
+      buffer.putUint8(149);
       writeValue(buffer, value.encode());
     } else {
       super.writeValue(buffer, value);
@@ -849,34 +959,41 @@ class _PigeonCodec extends StandardMessageCodec {
         return value == null ? null : ScanFailure.values[value];
       case 133:
         final value = readValue(buffer) as int?;
-        return value == null ? null : CleanupKind.values[value];
+        return value == null ? null : CategoryKind.values[value];
       case 134:
         final value = readValue(buffer) as int?;
-        return value == null ? null : NotificationPermission.values[value];
+        return value == null ? null : CleanupKind.values[value];
       case 135:
         final value = readValue(buffer) as int?;
-        return value == null ? null : MediaPermission.values[value];
+        return value == null ? null : NotificationPermission.values[value];
       case 136:
-        return StorageSummary.decode(readValue(buffer)!);
+        final value = readValue(buffer) as int?;
+        return value == null ? null : MediaPermission.values[value];
       case 137:
-        return DupGroup.decode(readValue(buffer)!);
+        return StorageSummary.decode(readValue(buffer)!);
       case 138:
-        return MediaItem.decode(readValue(buffer)!);
+        return DupGroup.decode(readValue(buffer)!);
       case 139:
-        return TrashItem.decode(readValue(buffer)!);
+        return MediaItem.decode(readValue(buffer)!);
       case 140:
-        return CleanupOutcome.decode(readValue(buffer)!);
+        return CategoryItem.decode(readValue(buffer)!);
       case 141:
-        return CleanupEntry.decode(readValue(buffer)!);
+        return CategoryPage.decode(readValue(buffer)!);
       case 142:
-        return CleanupHistory.decode(readValue(buffer)!);
+        return TrashItem.decode(readValue(buffer)!);
       case 143:
-        return ScanProgress.decode(readValue(buffer)!);
+        return CleanupOutcome.decode(readValue(buffer)!);
       case 144:
-        return ScanResult.decode(readValue(buffer)!);
+        return CleanupEntry.decode(readValue(buffer)!);
       case 145:
-        return ScanCancelled.decode(readValue(buffer)!);
+        return CleanupHistory.decode(readValue(buffer)!);
       case 146:
+        return ScanProgress.decode(readValue(buffer)!);
+      case 147:
+        return ScanResult.decode(readValue(buffer)!);
+      case 148:
+        return ScanCancelled.decode(readValue(buffer)!);
+      case 149:
         return ScanFailed.decode(readValue(buffer)!);
       default:
         return super.readValueOfType(type, buffer);
@@ -1020,6 +1137,55 @@ class CoreHostApi {
       isNullValid: false,
     );
     return (pigeonVar_replyValue! as List<Object?>).cast<MediaItem>();
+  }
+
+  /// Up to [limit] items of the category read from MediaStore, by size
+  /// descending then id, after the item ([afterSize], [afterId]); the first
+  /// page when both are null. Totals come with the first page only.
+  Future<CategoryPage> categoryPage(
+    CategoryKind kind,
+    int? afterSize,
+    int? afterId,
+    int limit,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.keepsift.CoreHostApi.categoryPage$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[kind, afterSize, afterId, limit],
+    );
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
+    return pigeonVar_replyValue! as CategoryPage;
+  }
+
+  /// Opens the photo or video in the system viewer; false when no app can.
+  Future<bool> openMedia(int mediaId, bool video) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.keepsift.CoreHostApi.openMedia$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[mediaId, video],
+    );
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
+    return pigeonVar_replyValue! as bool;
   }
 
   /// A JPEG of at most [size] px a side, or null when the system cannot make one.

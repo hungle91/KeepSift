@@ -119,7 +119,7 @@ Tính năng: F42, F44, F54. Mockup: [s09-cleanup-result.html](prototype/s09-clea
 - Dung lượng trống mới sau khi xoá vĩnh viễn đọc lại từ hệ thống khi lô cuối xong; đọc lỗi thì bỏ dòng đó, không báo lỗi.
 - S09 mở khi người dùng đồng ý hộp thoại đầu tiên và thay mọi màn trên S02, nên Back không về danh sách cũ. Loading là thanh bất định, chỉ hiện khi còn lô sau (lựa chọn trên 2000 mục, §5.4).
 - Lỗi một phần gồm mục hệ thống không chuyển được và các lô sau bị huỷ. "Thử lại N mục" mở lại hộp thoại cho đúng các mục đó; số liệu cộng dồn, hết lỗi thì sang trạng thái thành công, huỷ thì giữ nguyên.
-- Chuỗi dùng "mục" thay cho "ảnh" vì S07 và S13 dùng lại màn này `[DECISION]`.
+- Chuỗi dùng "mục" thay cho "ảnh" vì S07 và S13 dùng lại màn này `[DECISION]`; `whatIfSelected` và `whatIfCleanButton` đã đổi theo ở #57.
 - Chữ trên 150%: hai số của `ResultSummary` xếp dọc thay vì cạnh nhau, để số dung lượng không bị cắt `[DECISION]`.
 - Hiện trạng: "Xong" chưa có interstitial (#69); "Dọn thùng rác" mở tab Thùng rác, chưa có nội dung (#52).
 
@@ -159,7 +159,7 @@ Tính năng: F33. Mockup: [s06-compare.html](prototype/s06-compare.html).
 - **Trạng thái:** loading khung xám; lỗi "Không mở được ảnh". Không có trạng thái rỗng.
 - **Tương tác:** vuốt ngang đổi ảnh so với ảnh "Giữ"; chụm để phóng to, hai ảnh phóng cùng vị trí `[HYP]`. Mọi thao tác vuốt có nút thay thế: "Ảnh trước", "Ảnh sau" ở cuối màn.
 - **Đã dựng** `[DECISION]`: nhận danh sách ảnh (ảnh giữ đầu tiên) và ảnh mở đầu; ảnh trên là ảnh giữ, ảnh dưới đổi bằng vuốt hoặc hai nút (tắt ở hai đầu); một ảnh thì không có nút. Tiêu đề "So sánh · vị trí / tổng"; một ảnh thì tiêu đề "Ảnh" vì chỉ mục chưa có tên tệp. Dòng thông tin: giờ khi so sánh, ngày khi xem một ảnh. Ảnh lớn lấy qua `thumbnail` cỡ 2048 px, không lưu đệm. Mỗi ảnh phóng riêng (chưa đồng bộ vị trí) `[HYP]`. Lỗi đọc một ảnh hiện `StateView` ngay trong ô ảnh đó.
-- **Chọn và đổi ảnh giữ** `[DECISION]`: mở từ nhóm (S04, S05) thì ảnh dưới có ô "Chọn ảnh này" và có nút "Giữ ảnh dưới thay thế", cùng `ResultsViewModel` với S04 và S05. Bấm nút thì ảnh dưới thành ảnh giữ, ảnh giữ cũ xuống làm ảnh dưới (trang đầu) và không được chọn. Mở một ảnh không qua nhóm thì chưa có ô chọn, chờ S07 (#48). Tiêu đề một ảnh là "Ảnh", không phải tên tệp, vì chỉ mục chưa lưu tên tệp.
+- **Chọn và đổi ảnh giữ** `[DECISION]`: mở từ nhóm (S04, S05) thì ảnh dưới có ô "Chọn ảnh này" và có nút "Giữ ảnh dưới thay thế", cùng `ResultsViewModel` với S04 và S05. Bấm nút thì ảnh dưới thành ảnh giữ, ảnh giữ cũ xuống làm ảnh dưới (trang đầu) và không được chọn. Mở một ảnh không qua nhóm thì chưa có ô chọn; S07 (#57) mở S06 theo cách này và cũng chưa thêm ô chọn. Tiêu đề một ảnh là "Ảnh", không phải tên tệp, vì chỉ mục chưa lưu tên tệp.
 
 ## S07 – Danh mục
 
@@ -169,6 +169,14 @@ Tính năng: F05, F34, F40, F41, F90. Mockup: [s07-category.html](prototype/s07-
 - **Trạng thái:** loading, rỗng, lỗi, chưa có quyền âm thanh (xin quyền khi mở). Quyền giới hạn: banner như S02.
 - **Lọc theo album** (từ S15, GĐ 2): app bar ghi tên album và dung lượng.
 - **Tương tác:** chạm hàng mở S06 hoặc trình phát của hệ thống (video, âm thanh); chạm ô chọn để chọn.
+
+- **Đã dựng (#57)** `[DECISION]`:
+  - Mở từ hàng Ảnh hoặc Video trên S02 (`ui/category_screen.dart`). Âm thanh và lọc theo album chưa có; hàng Âm thanh chưa chạm được, chờ #58.
+  - Danh sách đọc thẳng từ MediaStore bộ nhớ trong (`CoreHostApi.categoryPage`, `core/index/MediaItems.kt`), không qua `media_index`: có tên tệp, luôn tươi và dùng được trước lần quét đầu. Xếp `_size` giảm dần rồi `_id`, phân trang con trỏ `(size, id)`, 100 mục một trang; nạp trang kế khi còn 20 hàng nữa tới cuối. Trang đầu trả thêm tổng số mục và tổng dung lượng của mọi mục app đọc được, nên khi quyền giới hạn con số trên app bar nhỏ hơn hàng danh mục trên S02. Tiêu đề chỉ hiện tổng khi danh sách sẵn sàng.
+  - Một `CategoryViewModel` mỗi loại ở gốc app (`CategoryViewModels`) giữ danh sách và lựa chọn, nên rời màn rồi quay lại vẫn còn chọn. Mỗi lần mở, khi app trở lại và khi quyền ảnh đổi thì đọc lại từ đầu, đủ số mục đã tải, và lựa chọn chỉ giữ các id còn trong lần đọc đó; mục mới không tự được chọn. Đọc lại lỗi thì giữ danh sách cũ.
+  - Hàng: ảnh nhỏ 56 dp (lỗi thì hiện biểu tượng), tên tối đa 2 dòng (bọc LTR để dấu chấm của phần đuôi không đảo trong `ar`; chưa có tên thì "Ảnh" hoặc "Video"), dòng "dung lượng · ngày" tự xuống dòng, cao tối thiểu 72 dp. Chạm hàng mở S06 một ảnh (chỉ xem, chưa có ô chọn trong S06) hoặc, với video, trình phát hệ thống qua `openMedia` (`ACTION_VIEW`); không app nào mở được thì `SnackBar`. Chạm ô chọn chỉ đổi lựa chọn. Không có "Chọn tất cả" vì chỉ chọn được mục đã tải.
+  - Ba trạng thái ngoài mockup gốc, đã thêm vào mockup: chưa cho phép ảnh và video (`StateView` như S10, không có danh sách), hàng vòng tải ở cuối khi đang nạp trang kế, và hàng "Không tải thêm được" kèm "Thử lại" khi trang kế lỗi.
+  - Dọn: `WhatIfBar` và hai nút như S04, qua `runCategoryCleanup`. Mục chuyển đi hoặc xoá bị bỏ khỏi danh sách, khỏi lựa chọn và khỏi tổng, và S04 bỏ cùng các ảnh đó khỏi nhóm. Sau Undo ở S09, S07 đọc lại từ MediaStore và S04 đọc lại kết quả đã lưu như sau khôi phục ở S10. Hộp thoại bị huỷ thì giữ nguyên danh sách và lựa chọn.
 
 ## S08 – Phần "Khác"
 
