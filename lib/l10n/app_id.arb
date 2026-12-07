@@ -108,5 +108,13 @@
   "homeNoAccessBody": "Izinkan akses untuk menemukan duplikat. Foto tidak pernah keluar dari ponsel.",
   "homeNoAccessButton": "Beri izin",
   "audioNotGrantedNote": "Izin audio belum diberikan, jadi bagian ini dihitung dalam “Aplikasi, sistem, dan lainnya”.",
-  "viewProgressButton": "Lihat progres"
+  "viewProgressButton": "Lihat progres",
+  "otherSheetTitle": "Aplikasi, sistem, dan lainnya · {size}",
+  "otherSheetIntro": "Sisa ruang terpakai setelah foto, video, dan audio dikurangkan. Termasuk:",
+  "otherSheetApps": "Aplikasi dan datanya",
+  "otherSheetSystem": "Sistem operasi",
+  "otherSheetFiles": "Dokumen dan file lain",
+  "otherSheetNoListing": "KeepSift tidak meminta izin untuk mendaftar bagian ini.",
+  "otherSheetLimitedWarning": "Bagian ini masih mencakup foto dan audio yang belum diizinkan untuk dilihat aplikasi.",
+  "otherSheetGotIt": "Mengerti"
 }

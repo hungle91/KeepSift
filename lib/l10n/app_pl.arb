@@ -108,5 +108,13 @@
   "homeNoAccessBody": "Zezwól na dostęp, aby znajdować duplikaty. Zdjęcia nigdy nie opuszczają telefonu.",
   "homeNoAccessButton": "Zezwól na dostęp",
   "audioNotGrantedNote": "Brak uprawnień do dźwięku, więc ta część jest wliczona do „Aplikacje, system i inne”.",
-  "viewProgressButton": "Zobacz postęp"
+  "viewProgressButton": "Zobacz postęp",
+  "otherSheetTitle": "Aplikacje, system i inne · {size}",
+  "otherSheetIntro": "To, co zostaje z zajętej przestrzeni po odjęciu zdjęć, filmów i dźwięku. Obejmuje:",
+  "otherSheetApps": "Aplikacje i ich dane",
+  "otherSheetSystem": "System operacyjny",
+  "otherSheetFiles": "Dokumenty i inne pliki",
+  "otherSheetNoListing": "KeepSift nie prosi o zgodę na wyświetlenie tej części.",
+  "otherSheetLimitedWarning": "Ta część nadal zawiera zdjęcia i dźwięki, których aplikacja nie może zobaczyć.",
+  "otherSheetGotIt": "Rozumiem"
 }

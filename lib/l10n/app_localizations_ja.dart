@@ -469,4 +469,30 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get viewProgressButton => '進行状況を見る';
+
+  @override
+  String otherSheetTitle(String size) {
+    return 'アプリ、システム、その他 · $size';
+  }
+
+  @override
+  String get otherSheetIntro => '使用中の容量から写真、動画、音声を除いた残りです。内容は次のとおりです。';
+
+  @override
+  String get otherSheetApps => 'アプリとそのデータ';
+
+  @override
+  String get otherSheetSystem => 'OS';
+
+  @override
+  String get otherSheetFiles => '書類とその他のファイル';
+
+  @override
+  String get otherSheetNoListing => 'KeepSift はこの部分の一覧を表示する許可を求めません。';
+
+  @override
+  String get otherSheetLimitedWarning => 'この部分には、アプリが見られない写真や音声がまだ含まれています。';
+
+  @override
+  String get otherSheetGotIt => 'わかりました';
 }

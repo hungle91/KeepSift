@@ -470,4 +470,31 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get viewProgressButton => '진행 상황 보기';
+
+  @override
+  String otherSheetTitle(String size) {
+    return '앱, 시스템 및 기타 · $size';
+  }
+
+  @override
+  String get otherSheetIntro => '사용 중인 공간에서 사진, 동영상, 오디오를 뺀 나머지입니다. 포함 항목:';
+
+  @override
+  String get otherSheetApps => '앱과 앱 데이터';
+
+  @override
+  String get otherSheetSystem => '운영체제';
+
+  @override
+  String get otherSheetFiles => '문서 및 기타 파일';
+
+  @override
+  String get otherSheetNoListing => 'KeepSift는 이 부분의 목록을 보기 위한 권한을 요청하지 않습니다.';
+
+  @override
+  String get otherSheetLimitedWarning =>
+      '이 부분에는 앱이 볼 수 없도록 허용되지 않은 사진과 오디오가 아직 포함되어 있습니다.';
+
+  @override
+  String get otherSheetGotIt => '확인';
 }

@@ -516,4 +516,33 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get viewProgressButton => 'Voortgang bekijken';
+
+  @override
+  String otherSheetTitle(String size) {
+    return 'Apps, systeem en overig · $size';
+  }
+
+  @override
+  String get otherSheetIntro =>
+      'Dit is het deel van de gebruikte ruimte dat overblijft na aftrek van foto\'s, video\'s en audio. Het bevat:';
+
+  @override
+  String get otherSheetApps => 'Apps en hun gegevens';
+
+  @override
+  String get otherSheetSystem => 'Het besturingssysteem';
+
+  @override
+  String get otherSheetFiles => 'Documenten en andere bestanden';
+
+  @override
+  String get otherSheetNoListing =>
+      'KeepSift vraagt geen toestemming om dit deel weer te geven.';
+
+  @override
+  String get otherSheetLimitedWarning =>
+      'Dit deel bevat nog foto\'s en audio die de app niet mag zien.';
+
+  @override
+  String get otherSheetGotIt => 'Begrepen';
 }

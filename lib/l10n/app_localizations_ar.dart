@@ -565,4 +565,32 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get viewProgressButton => 'عرض التقدم';
+
+  @override
+  String otherSheetTitle(String size) {
+    return 'التطبيقات والنظام والأخرى · $size';
+  }
+
+  @override
+  String get otherSheetIntro =>
+      'هذا ما تبقّى من المساحة المستخدمة بعد طرح الصور والفيديوهات والصوت. يشمل:';
+
+  @override
+  String get otherSheetApps => 'التطبيقات وبياناتها';
+
+  @override
+  String get otherSheetSystem => 'نظام التشغيل';
+
+  @override
+  String get otherSheetFiles => 'المستندات والملفات الأخرى';
+
+  @override
+  String get otherSheetNoListing => 'لا يطلب KeepSift إذنًا لعرض هذا الجزء.';
+
+  @override
+  String get otherSheetLimitedWarning =>
+      'ما زال هذا الجزء يتضمن صورًا وصوتًا لا يُسمح للتطبيق بالوصول إليها.';
+
+  @override
+  String get otherSheetGotIt => 'فهمت';
 }

@@ -487,4 +487,33 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get viewProgressButton => 'Lihat progres';
+
+  @override
+  String otherSheetTitle(String size) {
+    return 'Aplikasi, sistem, dan lainnya · $size';
+  }
+
+  @override
+  String get otherSheetIntro =>
+      'Sisa ruang terpakai setelah foto, video, dan audio dikurangkan. Termasuk:';
+
+  @override
+  String get otherSheetApps => 'Aplikasi dan datanya';
+
+  @override
+  String get otherSheetSystem => 'Sistem operasi';
+
+  @override
+  String get otherSheetFiles => 'Dokumen dan file lain';
+
+  @override
+  String get otherSheetNoListing =>
+      'KeepSift tidak meminta izin untuk mendaftar bagian ini.';
+
+  @override
+  String get otherSheetLimitedWarning =>
+      'Bagian ini masih mencakup foto dan audio yang belum diizinkan untuk dilihat aplikasi.';
+
+  @override
+  String get otherSheetGotIt => 'Mengerti';
 }

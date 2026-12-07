@@ -644,5 +644,42 @@
   "viewProgressButton": "View progress",
   "@viewProgressButton": {
     "description": "Replaces the Scan button on Home while a scan is running; opens the scanning screen. Max 20 characters."
+  },
+  "otherSheetTitle": "Apps, system and other · {size}",
+  "@otherSheetTitle": {
+    "description": "Title of the Other sheet on Home: the amount of the rest of used space. {size} is already formatted, e.g. \"33.6 GB\". Max 50 characters.",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "otherSheetIntro": "This is the rest of used space after photos, videos and audio are taken out. It includes:",
+  "@otherSheetIntro": {
+    "description": "Text of the Other sheet on Home (SYSTEM_DESIGN §5.2). Wraps. Max 120 characters."
+  },
+  "otherSheetApps": "Apps and their data",
+  "@otherSheetApps": {
+    "description": "Text of the Other sheet on Home (SYSTEM_DESIGN §5.2). Wraps. Max 120 characters."
+  },
+  "otherSheetSystem": "The operating system",
+  "@otherSheetSystem": {
+    "description": "Text of the Other sheet on Home (SYSTEM_DESIGN §5.2). Wraps. Max 120 characters."
+  },
+  "otherSheetFiles": "Documents and other files",
+  "@otherSheetFiles": {
+    "description": "Text of the Other sheet on Home (SYSTEM_DESIGN §5.2). Wraps. Max 120 characters."
+  },
+  "otherSheetNoListing": "KeepSift does not ask for permission to list this part.",
+  "@otherSheetNoListing": {
+    "description": "Text of the Other sheet on Home (SYSTEM_DESIGN §5.2). Wraps. Max 120 characters."
+  },
+  "otherSheetLimitedWarning": "It still includes photos and audio the app is not allowed to see.",
+  "@otherSheetLimitedWarning": {
+    "description": "Text of the Other sheet on Home (SYSTEM_DESIGN §5.2). Wraps. Max 120 characters."
+  },
+  "otherSheetGotIt": "Got it",
+  "@otherSheetGotIt": {
+    "description": "Text of the Other sheet on Home (SYSTEM_DESIGN §5.2). Wraps. Max 120 characters."
   }
 }

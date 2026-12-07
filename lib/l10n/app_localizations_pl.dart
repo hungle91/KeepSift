@@ -544,4 +544,33 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get viewProgressButton => 'Zobacz postęp';
+
+  @override
+  String otherSheetTitle(String size) {
+    return 'Aplikacje, system i inne · $size';
+  }
+
+  @override
+  String get otherSheetIntro =>
+      'To, co zostaje z zajętej przestrzeni po odjęciu zdjęć, filmów i dźwięku. Obejmuje:';
+
+  @override
+  String get otherSheetApps => 'Aplikacje i ich dane';
+
+  @override
+  String get otherSheetSystem => 'System operacyjny';
+
+  @override
+  String get otherSheetFiles => 'Dokumenty i inne pliki';
+
+  @override
+  String get otherSheetNoListing =>
+      'KeepSift nie prosi o zgodę na wyświetlenie tej części.';
+
+  @override
+  String get otherSheetLimitedWarning =>
+      'Ta część nadal zawiera zdjęcia i dźwięki, których aplikacja nie może zobaczyć.';
+
+  @override
+  String get otherSheetGotIt => 'Rozumiem';
 }

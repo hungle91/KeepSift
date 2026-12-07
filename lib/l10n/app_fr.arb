@@ -108,5 +108,13 @@
   "homeNoAccessBody": "Autorisez l'accès pour trouver les doublons. Les photos ne quittent jamais votre téléphone.",
   "homeNoAccessButton": "Autoriser l'accès",
   "audioNotGrantedNote": "L'accès à l'audio n'est pas autorisé : cette part est comptée dans « Applis, système et autres ».",
-  "viewProgressButton": "Voir la progression"
+  "viewProgressButton": "Voir la progression",
+  "otherSheetTitle": "Applis, système et autres · {size}",
+  "otherSheetIntro": "Il s'agit du reste de l'espace utilisé, après retrait des photos, vidéos et audio. Il comprend :",
+  "otherSheetApps": "Applis et leurs données",
+  "otherSheetSystem": "Le système d'exploitation",
+  "otherSheetFiles": "Documents et autres fichiers",
+  "otherSheetNoListing": "KeepSift ne demande pas l'autorisation de lister cette partie.",
+  "otherSheetLimitedWarning": "Cette partie comprend encore des photos et de l'audio que l'app n'est pas autorisée à voir.",
+  "otherSheetGotIt": "Compris"
 }

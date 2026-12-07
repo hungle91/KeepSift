@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'theme.dart';
 
-/// C02. Not tappable until its target screen exists.
+/// C02. Tappable only when [onTap] is set (its target screen exists).
 class CategoryRow extends StatelessWidget {
   const CategoryRow({
     super.key,
@@ -10,6 +10,7 @@ class CategoryRow extends StatelessWidget {
     required this.label,
     required this.value,
     this.info = false,
+    this.onTap,
   });
 
   final Color color;
@@ -18,46 +19,50 @@ class CategoryRow extends StatelessWidget {
 
   /// The "Other" row: an info icon instead of the arrow.
   final bool info;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: 56),
-      child: Padding(
-        padding: const EdgeInsetsDirectional.symmetric(
-          horizontal: Space.s16,
-          vertical: Space.s4,
-        ),
-        child: Row(
-          spacing: 12,
-          children: [
-            DecoratedBox(
-              decoration: BoxDecoration(
-                color: color,
-                borderRadius: BorderRadius.circular(Radii.xs),
+    return InkWell(
+      onTap: onTap,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 56),
+        child: Padding(
+          padding: const EdgeInsetsDirectional.symmetric(
+            horizontal: Space.s16,
+            vertical: Space.s4,
+          ),
+          child: Row(
+            spacing: 12,
+            children: [
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  color: color,
+                  borderRadius: BorderRadius.circular(Radii.xs),
+                ),
+                child: const SizedBox.square(dimension: 12),
               ),
-              child: const SizedBox.square(dimension: 12),
-            ),
-            Expanded(
-              flex: 3,
-              child: Text(label, style: theme.textTheme.bodyLarge),
-            ),
-            Expanded(
-              flex: 2,
-              child: Align(
-                alignment: AlignmentDirectional.centerEnd,
-                child: Text(
-                  value,
-                  textAlign: TextAlign.end,
-                  style: theme.textTheme.bodyLarge!.copyWith(
-                    fontFeatures: const [FontFeature.tabularFigures()],
+              Expanded(
+                flex: 3,
+                child: Text(label, style: theme.textTheme.bodyLarge),
+              ),
+              Expanded(
+                flex: 2,
+                child: Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: Text(
+                    value,
+                    textAlign: TextAlign.end,
+                    style: theme.textTheme.bodyLarge!.copyWith(
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                    ),
                   ),
                 ),
               ),
-            ),
-            Icon(info ? Icons.info_outlined : Icons.chevron_right),
-          ],
+              Icon(info ? Icons.info_outlined : Icons.chevron_right),
+            ],
+          ),
         ),
       ),
     );

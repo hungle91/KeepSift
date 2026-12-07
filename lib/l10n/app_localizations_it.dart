@@ -531,4 +531,33 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get viewProgressButton => 'Vedi avanzamento';
+
+  @override
+  String otherSheetTitle(String size) {
+    return 'App, sistema e altro · $size';
+  }
+
+  @override
+  String get otherSheetIntro =>
+      'È ciò che resta dello spazio usato dopo aver tolto foto, video e audio. Comprende:';
+
+  @override
+  String get otherSheetApps => 'App e relativi dati';
+
+  @override
+  String get otherSheetSystem => 'Il sistema operativo';
+
+  @override
+  String get otherSheetFiles => 'Documenti e altri file';
+
+  @override
+  String get otherSheetNoListing =>
+      'KeepSift non chiede il permesso di elencare questa parte.';
+
+  @override
+  String get otherSheetLimitedWarning =>
+      'Questa parte include ancora foto e audio che l\'app non può vedere.';
+
+  @override
+  String get otherSheetGotIt => 'Ho capito';
 }

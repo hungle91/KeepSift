@@ -108,5 +108,13 @@
   "homeNoAccessBody": "Consenti l'accesso per trovare i duplicati. Le foto non lasciano mai il telefono.",
   "homeNoAccessButton": "Consenti accesso",
   "audioNotGrantedNote": "Il permesso audio non è stato concesso, quindi questa parte è conteggiata in «App, sistema e altro».",
-  "viewProgressButton": "Vedi avanzamento"
+  "viewProgressButton": "Vedi avanzamento",
+  "otherSheetTitle": "App, sistema e altro · {size}",
+  "otherSheetIntro": "È ciò che resta dello spazio usato dopo aver tolto foto, video e audio. Comprende:",
+  "otherSheetApps": "App e relativi dati",
+  "otherSheetSystem": "Il sistema operativo",
+  "otherSheetFiles": "Documenti e altri file",
+  "otherSheetNoListing": "KeepSift non chiede il permesso di elencare questa parte.",
+  "otherSheetLimitedWarning": "Questa parte include ancora foto e audio che l'app non può vedere.",
+  "otherSheetGotIt": "Ho capito"
 }

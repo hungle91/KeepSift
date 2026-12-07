@@ -542,4 +542,33 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get viewProgressButton => 'Смотреть прогресс';
+
+  @override
+  String otherSheetTitle(String size) {
+    return 'Приложения, система и прочее · $size';
+  }
+
+  @override
+  String get otherSheetIntro =>
+      'Это часть занятого места, оставшаяся после вычета фото, видео и аудио. Сюда входят:';
+
+  @override
+  String get otherSheetApps => 'Приложения и их данные';
+
+  @override
+  String get otherSheetSystem => 'Операционная система';
+
+  @override
+  String get otherSheetFiles => 'Документы и другие файлы';
+
+  @override
+  String get otherSheetNoListing =>
+      'KeepSift не запрашивает разрешение на просмотр этой части.';
+
+  @override
+  String get otherSheetLimitedWarning =>
+      'Здесь всё ещё учтены фото и аудио, которые приложение не может видеть.';
+
+  @override
+  String get otherSheetGotIt => 'Понятно';
 }

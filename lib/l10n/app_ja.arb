@@ -108,5 +108,13 @@
   "homeNoAccessBody": "重複を見つけるにはアクセスを許可してください。写真が端末の外に出ることはありません。",
   "homeNoAccessButton": "許可する",
   "audioNotGrantedNote": "音声の許可がないため、この分は「アプリ、システム、その他」に含まれています。",
-  "viewProgressButton": "進行状況を見る"
+  "viewProgressButton": "進行状況を見る",
+  "otherSheetTitle": "アプリ、システム、その他 · {size}",
+  "otherSheetIntro": "使用中の容量から写真、動画、音声を除いた残りです。内容は次のとおりです。",
+  "otherSheetApps": "アプリとそのデータ",
+  "otherSheetSystem": "OS",
+  "otherSheetFiles": "書類とその他のファイル",
+  "otherSheetNoListing": "KeepSift はこの部分の一覧を表示する許可を求めません。",
+  "otherSheetLimitedWarning": "この部分には、アプリが見られない写真や音声がまだ含まれています。",
+  "otherSheetGotIt": "わかりました"
 }

@@ -797,6 +797,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'View progress'**
   String get viewProgressButton;
+
+  /// Title of the Other sheet on Home: the amount of the rest of used space. {size} is already formatted, e.g. "33.6 GB". Max 50 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Apps, system and other · {size}'**
+  String otherSheetTitle(String size);
+
+  /// Text of the Other sheet on Home (SYSTEM_DESIGN §5.2). Wraps. Max 120 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the rest of used space after photos, videos and audio are taken out. It includes:'**
+  String get otherSheetIntro;
+
+  /// Text of the Other sheet on Home (SYSTEM_DESIGN §5.2). Wraps. Max 120 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Apps and their data'**
+  String get otherSheetApps;
+
+  /// Text of the Other sheet on Home (SYSTEM_DESIGN §5.2). Wraps. Max 120 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'The operating system'**
+  String get otherSheetSystem;
+
+  /// Text of the Other sheet on Home (SYSTEM_DESIGN §5.2). Wraps. Max 120 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents and other files'**
+  String get otherSheetFiles;
+
+  /// Text of the Other sheet on Home (SYSTEM_DESIGN §5.2). Wraps. Max 120 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'KeepSift does not ask for permission to list this part.'**
+  String get otherSheetNoListing;
+
+  /// Text of the Other sheet on Home (SYSTEM_DESIGN §5.2). Wraps. Max 120 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'It still includes photos and audio the app is not allowed to see.'**
+  String get otherSheetLimitedWarning;
+
+  /// Text of the Other sheet on Home (SYSTEM_DESIGN §5.2). Wraps. Max 120 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get otherSheetGotIt;
 }
 
 class _AppLocalizationsDelegate

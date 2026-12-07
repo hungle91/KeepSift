@@ -513,6 +513,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get viewProgressButton => 'View progress';
+
+  @override
+  String otherSheetTitle(String size) {
+    return 'Apps, system and other · $size';
+  }
+
+  @override
+  String get otherSheetIntro =>
+      'This is the rest of used space after photos, videos and audio are taken out. It includes:';
+
+  @override
+  String get otherSheetApps => 'Apps and their data';
+
+  @override
+  String get otherSheetSystem => 'The operating system';
+
+  @override
+  String get otherSheetFiles => 'Documents and other files';
+
+  @override
+  String get otherSheetNoListing =>
+      'KeepSift does not ask for permission to list this part.';
+
+  @override
+  String get otherSheetLimitedWarning =>
+      'It still includes photos and audio the app is not allowed to see.';
+
+  @override
+  String get otherSheetGotIt => 'Got it';
 }
 
 /// The translations for English (`en_XA`).
@@ -1031,4 +1060,33 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
   @override
   String get viewProgressButton => '[Ṽîéŵ þŕöĝŕéšš~~~]';
+
+  @override
+  String otherSheetTitle(String size) {
+    return '[Åþþš, šýšţéɱ åñð öţĥéŕ · $size~~~~~~~]';
+  }
+
+  @override
+  String get otherSheetIntro =>
+      '[Ţĥîš îš ţĥé ŕéšţ öƒ ûšéð šþåçé åƒţéŕ þĥöţöš, ṽîðéöš åñð åûðîö åŕé ţåķéñ öûţ. Îţ îñçļûðéš:~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get otherSheetApps => '[Åþþš åñð ţĥéîŕ ðåţå~~~~~]';
+
+  @override
+  String get otherSheetSystem => '[Ţĥé öþéŕåţîñĝ šýšţéɱ~~~~~]';
+
+  @override
+  String get otherSheetFiles => '[Ðöçûɱéñţš åñð öţĥéŕ ƒîļéš~~~~~~~]';
+
+  @override
+  String get otherSheetNoListing =>
+      '[ĶééþŠîƒţ ðöéš ñöţ åšķ ƒöŕ þéŕɱîššîöñ ţö ļîšţ ţĥîš þåŕţ.~~~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get otherSheetLimitedWarning =>
+      '[Îţ šţîļļ îñçļûðéš þĥöţöš åñð åûðîö ţĥé åþþ îš ñöţ åļļöŵéð ţö šéé.~~~~~~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get otherSheetGotIt => '[Ĝöţ îţ~]';
 }

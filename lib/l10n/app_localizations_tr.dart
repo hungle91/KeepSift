@@ -514,4 +514,33 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get viewProgressButton => 'İlerlemeyi gör';
+
+  @override
+  String otherSheetTitle(String size) {
+    return 'Uygulamalar, sistem ve diğer · $size';
+  }
+
+  @override
+  String get otherSheetIntro =>
+      'Fotoğraflar, videolar ve ses düşüldükten sonra kalan kullanılan alan. Şunları içerir:';
+
+  @override
+  String get otherSheetApps => 'Uygulamalar ve verileri';
+
+  @override
+  String get otherSheetSystem => 'İşletim sistemi';
+
+  @override
+  String get otherSheetFiles => 'Belgeler ve diğer dosyalar';
+
+  @override
+  String get otherSheetNoListing =>
+      'KeepSift bu bölümü listelemek için izin istemez.';
+
+  @override
+  String get otherSheetLimitedWarning =>
+      'Bu bölüm, uygulamanın görmesine izin verilmeyen fotoğraf ve sesleri hâlâ içeriyor.';
+
+  @override
+  String get otherSheetGotIt => 'Anladım';
 }

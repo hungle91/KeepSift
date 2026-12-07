@@ -513,4 +513,33 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get viewProgressButton => 'प्रगति देखें';
+
+  @override
+  String otherSheetTitle(String size) {
+    return 'ऐप्स, सिस्टम और अन्य · $size';
+  }
+
+  @override
+  String get otherSheetIntro =>
+      'उपयोग हो रही जगह में से फ़ोटो, वीडियो और ऑडियो घटाने के बाद बची हुई जगह। इसमें शामिल है:';
+
+  @override
+  String get otherSheetApps => 'ऐप्स और उनका डेटा';
+
+  @override
+  String get otherSheetSystem => 'ऑपरेटिंग सिस्टम';
+
+  @override
+  String get otherSheetFiles => 'दस्तावेज़ और अन्य फ़ाइलें';
+
+  @override
+  String get otherSheetNoListing =>
+      'KeepSift इस हिस्से की सूची बनाने की अनुमति नहीं मांगता।';
+
+  @override
+  String get otherSheetLimitedWarning =>
+      'इस हिस्से में अब भी वे फ़ोटो और ऑडियो शामिल हैं जिन्हें ऐप देखने की अनुमति नहीं है।';
+
+  @override
+  String get otherSheetGotIt => 'समझ गया';
 }
