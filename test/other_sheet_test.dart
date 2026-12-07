@@ -151,6 +151,41 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('Arabic at 200%: sheet scrolls, no layout errors', (
+    tester,
+  ) async {
+    await pumpHome(
+      tester,
+      FakePermissions()..mediaState = MediaPermission.limited,
+      locale: const Locale('ar'),
+      textScale: 2,
+    );
+    await tester.scrollUntilVisible(
+      find.byIcon(Icons.info_outlined),
+      100,
+      scrollable: find.descendant(
+        of: find.byType(CustomScrollView),
+        matching: find.byType(Scrollable),
+      ),
+    );
+    await tester.ensureVisible(find.byIcon(Icons.info_outlined));
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, -200));
+    await tester.pump();
+    await tester.tap(find.byIcon(Icons.info_outlined));
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(find.byType(BottomSheet), findsOneWidget);
+    expect(find.byType(SingleChildScrollView), findsWidgets);
+    await tester.ensureVisible(
+      find.descendant(
+        of: find.byType(BottomSheet),
+        matching: find.byType(OutlinedButton),
+      ),
+    );
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('Arabic: sheet opens without layout errors', (tester) async {
     await pumpHome(
       tester,
