@@ -624,4 +624,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get groupErrorBody => 'Tiada apa yang dipadam.';
+
+  @override
+  String get compareKeepLower => 'Simpan foto bawah sebagai ganti';
 }

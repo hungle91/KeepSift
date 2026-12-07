@@ -606,4 +606,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get groupErrorBody => '삭제된 항목은 없습니다.';
+
+  @override
+  String get compareKeepLower => '아래 사진을 대신 유지';
 }

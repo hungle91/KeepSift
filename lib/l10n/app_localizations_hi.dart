@@ -652,4 +652,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get groupErrorBody => 'कुछ भी नहीं हटाया गया।';
+
+  @override
+  String get compareKeepLower => 'इसकी जगह नीचे वाली फ़ोटो रखें';
 }

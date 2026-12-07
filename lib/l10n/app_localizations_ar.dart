@@ -707,4 +707,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get groupErrorBody => 'لم يُحذف شيء.';
+
+  @override
+  String get compareKeepLower => 'احتفظ بالصورة السفلية بدلاً منها';
 }

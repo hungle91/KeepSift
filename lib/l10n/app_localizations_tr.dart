@@ -654,4 +654,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get groupErrorBody => 'Hiçbir şey silinmedi.';
+
+  @override
+  String get compareKeepLower => 'Bunun yerine alttaki fotoğrafı tut';
 }

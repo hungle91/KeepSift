@@ -976,6 +976,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing was deleted.'**
   String get groupErrorBody;
+
+  /// Outlined button under the compare screen: make the lower photo the kept one, replacing the upper. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the lower photo instead'**
+  String get compareKeepLower;
 }
 
 class _AppLocalizationsDelegate

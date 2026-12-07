@@ -137,5 +137,6 @@
   "groupEmptyBody": "Фото удалены или изменены в другом месте.",
   "groupEmptyButton": "К результатам",
   "groupErrorTitle": "Не удалось прочитать группу",
-  "groupErrorBody": "Ничего не удалено."
+  "groupErrorBody": "Ничего не удалено.",
+  "compareKeepLower": "Оставить нижнее фото вместо этого"
 }

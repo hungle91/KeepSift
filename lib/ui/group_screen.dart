@@ -123,9 +123,9 @@ class _Group extends StatelessWidget {
                   position: i + 1,
                   keep: i == 0,
                   selected: model.isSelected(item.id),
-                  onOpen: () =>
-                      Navigator.of(context)
-                          .push(CompareScreen.page(group.items, initial: i)),
+                  onOpen: () => Navigator.of(context).push(
+                    CompareScreen.page(group.items, initial: i, group: group),
+                  ),
                   onToggle: () => model.toggle(item.id),
                   onKeep: () => model.setKeeper(group, item.id),
                 ),

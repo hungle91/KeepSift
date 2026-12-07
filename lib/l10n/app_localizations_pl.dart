@@ -686,4 +686,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get groupErrorBody => 'Nic nie zostało usunięte.';
+
+  @override
+  String get compareKeepLower => 'Zachowaj dolne zdjęcie zamiast tego';
 }

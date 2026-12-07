@@ -137,5 +137,6 @@
   "groupEmptyBody": "照片已在别处被删除或修改。",
   "groupEmptyButton": "返回结果",
   "groupErrorTitle": "无法读取这个组",
-  "groupErrorBody": "没有删除任何内容。"
+  "groupErrorBody": "没有删除任何内容。",
+  "compareKeepLower": "改为保留下面的照片"
 }

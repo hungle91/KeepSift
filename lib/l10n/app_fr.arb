@@ -137,5 +137,6 @@
   "groupEmptyBody": "Les photos ont été supprimées ou modifiées ailleurs.",
   "groupEmptyButton": "Retour aux résultats",
   "groupErrorTitle": "Impossible de lire ce groupe",
-  "groupErrorBody": "Rien n’a été supprimé."
+  "groupErrorBody": "Rien n’a été supprimé.",
+  "compareKeepLower": "Garder la photo du bas à la place"
 }

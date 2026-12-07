@@ -137,5 +137,6 @@
   "groupEmptyBody": "Foto telah dipadam atau diubah di tempat lain.",
   "groupEmptyButton": "Kembali ke keputusan",
   "groupErrorTitle": "Kumpulan ini tidak dapat dibaca",
-  "groupErrorBody": "Tiada apa yang dipadam."
+  "groupErrorBody": "Tiada apa yang dipadam.",
+  "compareKeepLower": "Simpan foto bawah sebagai ganti"
 }

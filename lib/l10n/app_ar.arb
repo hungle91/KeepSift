@@ -137,5 +137,6 @@
   "groupEmptyBody": "حُذفت الصور أو تغيّرت في مكان آخر.",
   "groupEmptyButton": "العودة إلى النتائج",
   "groupErrorTitle": "تعذّرت قراءة هذه المجموعة",
-  "groupErrorBody": "لم يُحذف شيء."
+  "groupErrorBody": "لم يُحذف شيء.",
+  "compareKeepLower": "احتفظ بالصورة السفلية بدلاً منها"
 }

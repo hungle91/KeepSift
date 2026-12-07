@@ -673,4 +673,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get groupErrorBody => 'Non è stato eliminato nulla.';
+
+  @override
+  String get compareKeepLower => 'Tieni la foto in basso';
 }

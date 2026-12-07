@@ -137,5 +137,6 @@
   "groupEmptyBody": "写真は別の場所で削除または変更されました。",
   "groupEmptyButton": "結果に戻る",
   "groupErrorTitle": "このグループを読み込めません",
-  "groupErrorBody": "何も削除されていません。"
+  "groupErrorBody": "何も削除されていません。",
+  "compareKeepLower": "下の写真を残す"
 }

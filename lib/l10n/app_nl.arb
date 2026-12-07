@@ -137,5 +137,6 @@
   "groupEmptyBody": "De foto’s zijn elders verwijderd of gewijzigd.",
   "groupEmptyButton": "Terug naar resultaten",
   "groupErrorTitle": "Deze groep is niet te lezen",
-  "groupErrorBody": "Er is niets verwijderd."
+  "groupErrorBody": "Er is niets verwijderd.",
+  "compareKeepLower": "Onderste foto bewaren in plaats daarvan"
 }

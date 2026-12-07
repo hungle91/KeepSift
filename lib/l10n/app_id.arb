@@ -137,5 +137,6 @@
   "groupEmptyBody": "Foto sudah dihapus atau diubah di tempat lain.",
   "groupEmptyButton": "Kembali ke hasil",
   "groupErrorTitle": "Grup ini tidak bisa dibaca",
-  "groupErrorBody": "Tidak ada yang dihapus."
+  "groupErrorBody": "Tidak ada yang dihapus.",
+  "compareKeepLower": "Simpan foto bawah sebagai gantinya"
 }

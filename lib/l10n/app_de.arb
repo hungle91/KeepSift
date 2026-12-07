@@ -137,5 +137,6 @@
   "groupEmptyBody": "Die Fotos wurden gelöscht oder anderswo geändert.",
   "groupEmptyButton": "Zurück zu den Ergebnissen",
   "groupErrorTitle": "Gruppe nicht lesbar",
-  "groupErrorBody": "Es wurde nichts gelöscht."
+  "groupErrorBody": "Es wurde nichts gelöscht.",
+  "compareKeepLower": "Untere Foto stattdessen behalten"
 }

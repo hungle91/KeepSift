@@ -137,5 +137,6 @@
   "groupEmptyBody": "As fotos foram apagadas ou alteradas em outro lugar.",
   "groupEmptyButton": "Voltar aos resultados",
   "groupErrorTitle": "Não foi possível ler este grupo",
-  "groupErrorBody": "Nada foi apagado."
+  "groupErrorBody": "Nada foi apagado.",
+  "compareKeepLower": "Manter a foto de baixo no lugar"
 }

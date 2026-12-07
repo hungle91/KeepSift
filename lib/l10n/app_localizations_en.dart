@@ -652,6 +652,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get groupErrorBody => 'Nothing was deleted.';
+
+  @override
+  String get compareKeepLower => 'Keep the lower photo instead';
 }
 
 /// The translations for English (`en_XA`).
@@ -1311,4 +1314,7 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
   @override
   String get groupErrorBody => '[Ñöţĥîñĝ ŵåš ðéļéţéð.~~~~~]';
+
+  @override
+  String get compareKeepLower => '[Ķééþ ţĥé ļöŵéŕ þĥöţö îñšţéåð~~~~~~~~]';
 }

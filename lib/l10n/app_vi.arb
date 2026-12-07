@@ -137,5 +137,6 @@
   "groupEmptyBody": "Ảnh đã được xoá hoặc đổi ở nơi khác.",
   "groupEmptyButton": "Về kết quả",
   "groupErrorTitle": "Không đọc được nhóm này",
-  "groupErrorBody": "Chưa có gì bị xoá."
+  "groupErrorBody": "Chưa có gì bị xoá.",
+  "compareKeepLower": "Giữ ảnh dưới thay thế"
 }

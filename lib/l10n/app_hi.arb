@@ -137,5 +137,6 @@
   "groupEmptyBody": "फ़ोटो कहीं और हटा दी गईं या बदल गईं।",
   "groupEmptyButton": "नतीजों पर वापस",
   "groupErrorTitle": "यह समूह पढ़ा नहीं जा सका",
-  "groupErrorBody": "कुछ भी नहीं हटाया गया।"
+  "groupErrorBody": "कुछ भी नहीं हटाया गया।",
+  "compareKeepLower": "इसकी जगह नीचे वाली फ़ोटो रखें"
 }

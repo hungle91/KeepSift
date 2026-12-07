@@ -148,7 +148,7 @@ Tính năng: F33. Mockup: [s06-compare.html](prototype/s06-compare.html).
 - **Trạng thái:** loading khung xám; lỗi "Không mở được ảnh". Không có trạng thái rỗng.
 - **Tương tác:** vuốt ngang đổi ảnh so với ảnh "Giữ"; chụm để phóng to, hai ảnh phóng cùng vị trí `[HYP]`. Mọi thao tác vuốt có nút thay thế: "Ảnh trước", "Ảnh sau" ở cuối màn.
 - **Đã dựng** `[DECISION]`: nhận danh sách ảnh (ảnh giữ đầu tiên) và ảnh mở đầu; ảnh trên là ảnh giữ, ảnh dưới đổi bằng vuốt hoặc hai nút (tắt ở hai đầu); một ảnh thì không có nút. Tiêu đề "So sánh · vị trí / tổng"; một ảnh thì tiêu đề "Ảnh" vì chỉ mục chưa có tên tệp. Dòng thông tin: giờ khi so sánh, ngày khi xem một ảnh. Ảnh lớn lấy qua `thumbnail` cỡ 2048 px, không lưu đệm. Mỗi ảnh phóng riêng (chưa đồng bộ vị trí) `[HYP]`. Lỗi đọc một ảnh hiện `StateView` ngay trong ô ảnh đó.
-- **Chưa dựng:** ô "Chọn ảnh này" và nút "Giữ ảnh dưới thay thế" của mockup, vì đổi ảnh giữ và chọn từng ảnh thuộc S05 (#46); thêm khi đó.
+- **Chọn và đổi ảnh giữ** `[DECISION]`: mở từ nhóm (S04, S05) thì ảnh dưới có ô "Chọn ảnh này" và có nút "Giữ ảnh dưới thay thế", cùng `ResultsViewModel` với S04 và S05. Bấm nút thì ảnh dưới thành ảnh giữ, ảnh giữ cũ xuống làm ảnh dưới (trang đầu) và không được chọn. Mở một ảnh không qua nhóm thì chưa có ô chọn, chờ S07 (#48). Tiêu đề một ảnh là "Ảnh", không phải tên tệp, vì chỉ mục chưa lưu tên tệp.
 
 ## S07 – Danh mục
 

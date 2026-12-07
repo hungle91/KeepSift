@@ -143,6 +143,7 @@ class _Results extends StatelessWidget {
                           CompareScreen.page(
                             group.items,
                             initial: group.items.indexOf(item),
+                            group: group,
                           ),
                         ),
                       );

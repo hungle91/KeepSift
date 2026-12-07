@@ -137,5 +137,6 @@
   "groupEmptyBody": "Zdjęcia zostały usunięte lub zmienione gdzie indziej.",
   "groupEmptyButton": "Wróć do wyników",
   "groupErrorTitle": "Nie można odczytać tej grupy",
-  "groupErrorBody": "Nic nie zostało usunięte."
+  "groupErrorBody": "Nic nie zostało usunięte.",
+  "compareKeepLower": "Zachowaj dolne zdjęcie zamiast tego"
 }

@@ -674,4 +674,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get groupErrorBody => 'Rien n’a été supprimé.';
+
+  @override
+  String get compareKeepLower => 'Garder la photo du bas à la place';
 }

@@ -618,4 +618,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get groupErrorBody => 'ยังไม่มีอะไรถูกลบ';
+
+  @override
+  String get compareKeepLower => 'เก็บรูปด้านล่างแทน';
 }

@@ -604,4 +604,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get groupErrorBody => '何も削除されていません。';
+
+  @override
+  String get compareKeepLower => '下の写真を残す';
 }

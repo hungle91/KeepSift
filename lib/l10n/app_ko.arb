@@ -137,5 +137,6 @@
   "groupEmptyBody": "사진이 다른 곳에서 삭제되었거나 변경되었습니다.",
   "groupEmptyButton": "결과로 돌아가기",
   "groupErrorTitle": "이 그룹을 읽을 수 없습니다",
-  "groupErrorBody": "삭제된 항목은 없습니다."
+  "groupErrorBody": "삭제된 항목은 없습니다.",
+  "compareKeepLower": "아래 사진을 대신 유지"
 }

@@ -670,4 +670,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get groupErrorBody => 'Nada foi apagado.';
+
+  @override
+  String get compareKeepLower => 'Manter a foto de baixo no lugar';
 }

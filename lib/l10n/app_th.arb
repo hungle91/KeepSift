@@ -137,5 +137,6 @@
   "groupEmptyBody": "รูปถูกลบหรือเปลี่ยนแปลงจากที่อื่น",
   "groupEmptyButton": "กลับไปที่ผลลัพธ์",
   "groupErrorTitle": "อ่านกลุ่มนี้ไม่ได้",
-  "groupErrorBody": "ยังไม่มีอะไรถูกลบ"
+  "groupErrorBody": "ยังไม่มีอะไรถูกลบ",
+  "compareKeepLower": "เก็บรูปด้านล่างแทน"
 }

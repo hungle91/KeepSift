@@ -683,4 +683,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get groupErrorBody => 'Ничего не удалено.';
+
+  @override
+  String get compareKeepLower => 'Оставить нижнее фото вместо этого';
 }

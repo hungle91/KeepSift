@@ -137,5 +137,6 @@
   "groupEmptyBody": "Fotoğraflar başka yerde silinmiş veya değiştirilmiş.",
   "groupEmptyButton": "Sonuçlara dön",
   "groupErrorTitle": "Bu grup okunamadı",
-  "groupErrorBody": "Hiçbir şey silinmedi."
+  "groupErrorBody": "Hiçbir şey silinmedi.",
+  "compareKeepLower": "Bunun yerine alttaki fotoğrafı tut"
 }

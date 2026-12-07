@@ -620,4 +620,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get groupErrorBody => 'Chưa có gì bị xoá.';
+
+  @override
+  String get compareKeepLower => 'Giữ ảnh dưới thay thế';
 }

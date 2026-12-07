@@ -850,5 +850,9 @@
   "groupErrorBody": "Nothing was deleted.",
   "@groupErrorBody": {
     "description": "Body under the title when the group could not be read; says nothing was deleted. Max 40 characters."
+  },
+  "compareKeepLower": "Keep the lower photo instead",
+  "@compareKeepLower": {
+    "description": "Outlined button under the compare screen: make the lower photo the kept one, replacing the upper. Max 40 characters."
   }
 }

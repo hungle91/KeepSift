@@ -7,25 +7,35 @@ import '../data/core_api.g.dart';
 import '../data/media_repository.dart';
 import '../l10n/app_localizations.dart';
 import '../logic/format_size.dart';
+import '../logic/results_view_model.dart';
 import 'state_view.dart';
 import 'theme.dart';
 
 /// S06. Several [items] (the kept photo first) compare the kept photo, on top,
-/// with one of the others below; one item is only viewed.
+/// with one of the others below; one item is only viewed. With a [group] the
+/// lower photo can be selected or made the kept one, through [ResultsViewModel].
 class CompareScreen extends StatefulWidget {
-  const CompareScreen({super.key, required this.items, this.initial = 0})
-    : assert(items.length > 0);
+  const CompareScreen({
+    super.key,
+    required this.items,
+    this.initial = 0,
+    this.group,
+  }) : assert(items.length > 0);
 
   final List<MediaItem> items;
+  final ResultGroup? group;
 
   /// Index into [items] of the photo shown below; the kept photo is never it.
   final int initial;
 
-  static Route<void> page(List<MediaItem> items, {int initial = 0}) =>
-      MaterialPageRoute(
-        settings: const RouteSettings(name: 'compare'),
-        builder: (_) => CompareScreen(items: items, initial: initial),
-      );
+  static Route<void> page(
+    List<MediaItem> items, {
+    int initial = 0,
+    ResultGroup? group,
+  }) => MaterialPageRoute(
+    settings: const RouteSettings(name: 'compare'),
+    builder: (_) => CompareScreen(items: items, initial: initial, group: group),
+  );
 
   @override
   State<CompareScreen> createState() => _CompareScreenState();
@@ -34,7 +44,7 @@ class CompareScreen extends StatefulWidget {
 class _CompareScreenState extends State<CompareScreen> {
   late final PageController _pages;
   late int _page;
-  late final Future<Uint8List?> _first;
+  late Future<Uint8List?> _first;
 
   bool get _compare => widget.items.length > 1;
 
@@ -60,9 +70,18 @@ class _CompareScreenState extends State<CompareScreen> {
     curve: Curves.easeOut,
   );
 
+  void _keepLower(ResultsViewModel model, ResultGroup group, MediaItem lower) {
+    model.setKeeper(group, lower.id);
+    _first = context.read<MediaRepository>().photo(lower.id);
+    _pages.jumpToPage(0);
+    setState(() => _page = 0);
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final group = widget.group;
+    final model = group == null ? null : context.watch<ResultsViewModel>();
     final items = widget.items;
     final others = _compare ? items.sublist(1) : items;
     return Scaffold(
@@ -118,6 +137,13 @@ class _CompareScreenState extends State<CompareScreen> {
                               others[i],
                               showTime: _compare,
                               bytes: _compare ? null : _first,
+                              selected: model?.isSelected(others[i].id),
+                              selectLabel: l10n.groupSelectPhoto(
+                                _compare ? i + 2 : 1,
+                              ),
+                              onToggle: model == null || !_compare
+                                  ? null
+                                  : () => model.toggle(others[i].id),
                             ),
                           ),
                         ),
@@ -153,6 +179,23 @@ class _CompareScreenState extends State<CompareScreen> {
                       ],
                     ),
                   ),
+                if (_compare && model != null)
+                  Padding(
+                    padding: const EdgeInsetsDirectional.fromSTEB(
+                      Space.s16,
+                      0,
+                      Space.s16,
+                      Space.s16,
+                    ),
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: OutlinedButton(
+                        onPressed: () =>
+                            _keepLower(model, group!, others[_page]),
+                        child: Text(l10n.compareKeepLower),
+                      ),
+                    ),
+                  ),
               ],
             ),
           );
@@ -169,6 +212,9 @@ class _Photo extends StatefulWidget {
     this.keep = false,
     this.showTime = true,
     this.bytes,
+    this.selected,
+    this.selectLabel,
+    this.onToggle,
   });
 
   final MediaItem item;
@@ -179,6 +225,11 @@ class _Photo extends StatefulWidget {
 
   /// Already requested by the screen, which needs the result itself.
   final Future<Uint8List?>? bytes;
+
+  /// The checkbox beside the details; absent without [onToggle].
+  final bool? selected;
+  final String? selectLabel;
+  final VoidCallback? onToggle;
 
   @override
   State<_Photo> createState() => _PhotoState();
@@ -311,11 +362,26 @@ class _PhotoState extends State<_Photo> {
             ),
           ),
         ),
-        Text(
-          info,
-          style: theme.textTheme.bodyMedium!.copyWith(
-            fontFeatures: const [FontFeature.tabularFigures()],
-          ),
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                info,
+                style: theme.textTheme.bodyMedium!.copyWith(
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                ),
+              ),
+            ),
+            if (widget.onToggle != null)
+              SizedBox.square(
+                dimension: 48,
+                child: Checkbox(
+                  value: widget.selected ?? false,
+                  onChanged: (_) => widget.onToggle!(),
+                  semanticLabel: widget.selectLabel,
+                ),
+              ),
+          ],
         ),
       ],
     );

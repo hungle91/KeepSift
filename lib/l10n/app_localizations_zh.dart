@@ -604,6 +604,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get groupErrorBody => '没有删除任何内容。';
+
+  @override
+  String get compareKeepLower => '改为保留下面的照片';
 }
 
 /// The translations for Chinese, as used in Taiwan, using the Han script (`zh_Hant_TW`).
@@ -1205,4 +1208,7 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get groupErrorBody => '沒有刪除任何內容。';
+
+  @override
+  String get compareKeepLower => '改為保留下面的照片';
 }

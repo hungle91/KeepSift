@@ -137,5 +137,6 @@
   "groupEmptyBody": "Las fotos se borraron o cambiaron en otro sitio.",
   "groupEmptyButton": "Volver a los resultados",
   "groupErrorTitle": "No se puede leer este grupo",
-  "groupErrorBody": "No se ha borrado nada."
+  "groupErrorBody": "No se ha borrado nada.",
+  "compareKeepLower": "Conservar la foto de abajo"
 }

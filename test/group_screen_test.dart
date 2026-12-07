@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:keepsift/ui/compare_screen.dart';
 import 'package:keepsift/ui/group_screen.dart';
@@ -19,6 +21,10 @@ Future<void> openGroup(
   await tester.pumpAndSettle();
   expect(find.byType(GroupScreen), findsOneWidget);
 }
+
+final _png = base64Decode(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==',
+);
 
 final boxes = find.byType(Checkbox);
 final keepButtons = find.widgetWithText(TextButton, 'Keep this photo');
@@ -79,6 +85,68 @@ void main() {
     final compare = tester.widget<CompareScreen>(find.byType(CompareScreen));
     expect(compare.initial, 2);
     expect(compare.items, hasLength(5));
+  });
+
+  group('S06 opened from a group', () {
+    Future<void> openCompare(WidgetTester tester) async {
+      final media = mediaFor(10);
+      for (var id = 1; id <= 10; id++) {
+        media.photos[id] = _png;
+      }
+      await openGroup(tester, media: media);
+      await tester.tap(find.bySemanticsLabel('View photo 3'));
+      await tester.pumpAndSettle();
+      expect(find.text('Compare · 3 / 5'), findsOneWidget);
+    }
+
+    testWidgets('the lower photo has a box that shares the selection', (
+      tester,
+    ) async {
+      await openCompare(tester);
+      expect(tester.widget<Checkbox>(boxes).value, isTrue);
+      await tester.tap(boxes);
+      await tester.pump();
+      expect(tester.widget<Checkbox>(boxes).value, isFalse);
+
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      expect(find.textContaining('4 photos selected'), findsOneWidget);
+    });
+
+    testWidgets('Arabic at 200% text lays out without overflow', (
+      tester,
+    ) async {
+      final media = mediaFor(10);
+      for (var id = 1; id <= 10; id++) {
+        media.photos[id] = _png;
+      }
+      await openGroup(
+        tester,
+        media: media,
+        locale: const Locale('ar'),
+        textScale: 2,
+      );
+      await tester.tap(find.bySemanticsLabel('عرض الصورة 3'));
+      await tester.pumpAndSettle();
+      expect(find.byType(CompareScreen), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('Keep the lower photo instead swaps the keeper', (
+      tester,
+    ) async {
+      await openCompare(tester);
+      await tester.tap(find.text('Keep the lower photo instead'));
+      await tester.pumpAndSettle();
+      expect(find.text('Compare · 2 / 5'), findsOneWidget);
+      expect(find.text('Keep'), findsOneWidget);
+      // The old keeper is now the photo below, and is not selected.
+      expect(tester.widget<Checkbox>(boxes).value, isFalse);
+
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      expect(find.textContaining('4 photos selected'), findsOneWidget);
+    });
   });
 
   testWidgets('a thumbnail that cannot load draws an icon, text stays', (
