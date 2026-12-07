@@ -108,5 +108,22 @@
   "homeNoAccessBody": "Разрешите доступ, чтобы находить дубликаты. Фото не покидают телефон.",
   "homeNoAccessButton": "Разрешить доступ",
   "audioNotGrantedNote": "Доступ к аудио не разрешён, поэтому эта часть входит в «Приложения, система и прочее».",
-  "viewProgressButton": "Смотреть прогресс"
+  "viewProgressButton": "Смотреть прогресс",
+  "otherSheetTitle": "Приложения, система и прочее · {size}",
+  "otherSheetIntro": "Это часть занятого места, оставшаяся после вычета фото, видео и аудио. Сюда входят:",
+  "otherSheetApps": "Приложения и их данные",
+  "otherSheetSystem": "Операционная система",
+  "otherSheetFiles": "Документы и другие файлы",
+  "otherSheetNoListing": "KeepSift не запрашивает разрешение на просмотр этой части.",
+  "otherSheetLimitedWarning": "Здесь всё ещё учтены фото и аудио, которые приложение не может видеть.",
+  "otherSheetGotIt": "Понятно",
+  "compareTitle": "Сравнение · {position} / {total}",
+  "compareTitleSingle": "Фото",
+  "comparePrevious": "Предыдущее фото",
+  "compareNext": "Следующее фото",
+  "compareErrorTitle": "Не удалось открыть фото",
+  "compareErrorBody": "Файл мог быть удалён или повреждён.",
+  "compareBack": "Назад",
+  "compareInfoTime": "{width} × {height} · {size} · {when}",
+  "compareInfoDate": "{width} × {height} · {size} · {when}"
 }

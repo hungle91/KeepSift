@@ -542,4 +542,72 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get viewProgressButton => 'Смотреть прогресс';
+
+  @override
+  String otherSheetTitle(String size) {
+    return 'Приложения, система и прочее · $size';
+  }
+
+  @override
+  String get otherSheetIntro =>
+      'Это часть занятого места, оставшаяся после вычета фото, видео и аудио. Сюда входят:';
+
+  @override
+  String get otherSheetApps => 'Приложения и их данные';
+
+  @override
+  String get otherSheetSystem => 'Операционная система';
+
+  @override
+  String get otherSheetFiles => 'Документы и другие файлы';
+
+  @override
+  String get otherSheetNoListing =>
+      'KeepSift не запрашивает разрешение на просмотр этой части.';
+
+  @override
+  String get otherSheetLimitedWarning =>
+      'Здесь всё ещё учтены фото и аудио, которые приложение не может видеть.';
+
+  @override
+  String get otherSheetGotIt => 'Понятно';
+
+  @override
+  String compareTitle(int position, int total) {
+    return 'Сравнение · $position / $total';
+  }
+
+  @override
+  String get compareTitleSingle => 'Фото';
+
+  @override
+  String get comparePrevious => 'Предыдущее фото';
+
+  @override
+  String get compareNext => 'Следующее фото';
+
+  @override
+  String get compareErrorTitle => 'Не удалось открыть фото';
+
+  @override
+  String get compareErrorBody => 'Файл мог быть удалён или повреждён.';
+
+  @override
+  String get compareBack => 'Назад';
+
+  @override
+  String compareInfoTime(int width, int height, String size, DateTime when) {
+    final intl.DateFormat whenDateFormat = intl.DateFormat.Hms(localeName);
+    final String whenString = whenDateFormat.format(when);
+
+    return '$width × $height · $size · $whenString';
+  }
+
+  @override
+  String compareInfoDate(int width, int height, String size, DateTime when) {
+    final intl.DateFormat whenDateFormat = intl.DateFormat.yMd(localeName);
+    final String whenString = whenDateFormat.format(when);
+
+    return '$width × $height · $size · $whenString';
+  }
 }

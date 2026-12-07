@@ -513,6 +513,74 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get viewProgressButton => 'View progress';
+
+  @override
+  String otherSheetTitle(String size) {
+    return 'Apps, system and other · $size';
+  }
+
+  @override
+  String get otherSheetIntro =>
+      'This is the rest of used space after photos, videos and audio are taken out. It includes:';
+
+  @override
+  String get otherSheetApps => 'Apps and their data';
+
+  @override
+  String get otherSheetSystem => 'The operating system';
+
+  @override
+  String get otherSheetFiles => 'Documents and other files';
+
+  @override
+  String get otherSheetNoListing =>
+      'KeepSift does not ask for permission to list this part.';
+
+  @override
+  String get otherSheetLimitedWarning =>
+      'It still includes photos and audio the app is not allowed to see.';
+
+  @override
+  String get otherSheetGotIt => 'Got it';
+
+  @override
+  String compareTitle(int position, int total) {
+    return 'Compare · $position / $total';
+  }
+
+  @override
+  String get compareTitleSingle => 'Photo';
+
+  @override
+  String get comparePrevious => 'Previous photo';
+
+  @override
+  String get compareNext => 'Next photo';
+
+  @override
+  String get compareErrorTitle => 'Can’t open the photo';
+
+  @override
+  String get compareErrorBody => 'The file may have been deleted or damaged.';
+
+  @override
+  String get compareBack => 'Back';
+
+  @override
+  String compareInfoTime(int width, int height, String size, DateTime when) {
+    final intl.DateFormat whenDateFormat = intl.DateFormat.Hms(localeName);
+    final String whenString = whenDateFormat.format(when);
+
+    return '$width × $height · $size · $whenString';
+  }
+
+  @override
+  String compareInfoDate(int width, int height, String size, DateTime when) {
+    final intl.DateFormat whenDateFormat = intl.DateFormat.yMd(localeName);
+    final String whenString = whenDateFormat.format(when);
+
+    return '$width × $height · $size · $whenString';
+  }
 }
 
 /// The translations for English (`en_XA`).
@@ -1031,4 +1099,73 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
   @override
   String get viewProgressButton => '[Ṽîéŵ þŕöĝŕéšš~~~]';
+
+  @override
+  String otherSheetTitle(String size) {
+    return '[Åþþš, šýšţéɱ åñð öţĥéŕ · $size~~~~~~~]';
+  }
+
+  @override
+  String get otherSheetIntro =>
+      '[Ţĥîš îš ţĥé ŕéšţ öƒ ûšéð šþåçé åƒţéŕ þĥöţöš, ṽîðéöš åñð åûðîö åŕé ţåķéñ öûţ. Îţ îñçļûðéš:~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get otherSheetApps => '[Åþþš åñð ţĥéîŕ ðåţå~~~~~]';
+
+  @override
+  String get otherSheetSystem => '[Ţĥé öþéŕåţîñĝ šýšţéɱ~~~~~]';
+
+  @override
+  String get otherSheetFiles => '[Ðöçûɱéñţš åñð öţĥéŕ ƒîļéš~~~~~~~]';
+
+  @override
+  String get otherSheetNoListing =>
+      '[ĶééþŠîƒţ ðöéš ñöţ åšķ ƒöŕ þéŕɱîššîöñ ţö ļîšţ ţĥîš þåŕţ.~~~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get otherSheetLimitedWarning =>
+      '[Îţ šţîļļ îñçļûðéš þĥöţöš åñð åûðîö ţĥé åþþ îš ñöţ åļļöŵéð ţö šéé.~~~~~~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get otherSheetGotIt => '[Ĝöţ îţ~]';
+
+  @override
+  String compareTitle(int position, int total) {
+    return '[Çöɱþåŕé · $position / $total~~~]';
+  }
+
+  @override
+  String get compareTitleSingle => '[Þĥöţö]';
+
+  @override
+  String get comparePrevious => '[Þŕéṽîöûš þĥöţö~~~]';
+
+  @override
+  String get compareNext => '[Ñéẋţ þĥöţö~~]';
+
+  @override
+  String get compareErrorTitle => '[Çåñ’ţ öþéñ ţĥé þĥöţö~~~~~]';
+
+  @override
+  String get compareErrorBody =>
+      '[Ţĥé ƒîļé ɱåý ĥåṽé ƀééñ ðéļéţéð öŕ ðåɱåĝéð.~~~~~~~~~~~~~]';
+
+  @override
+  String get compareBack => '[Ɓåçķ]';
+
+  @override
+  String compareInfoTime(int width, int height, String size, DateTime when) {
+    final intl.DateFormat whenDateFormat = intl.DateFormat.Hms(localeName);
+    final String whenString = whenDateFormat.format(when);
+
+    return '[$width × $height · $size · $whenString~~]';
+  }
+
+  @override
+  String compareInfoDate(int width, int height, String size, DateTime when) {
+    final intl.DateFormat whenDateFormat = intl.DateFormat.yMd(localeName);
+    final String whenString = whenDateFormat.format(when);
+
+    return '[$width × $height · $size · $whenString~~]';
+  }
 }

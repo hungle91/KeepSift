@@ -530,4 +530,73 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get viewProgressButton => 'Ver progreso';
+
+  @override
+  String otherSheetTitle(String size) {
+    return 'Apps, sistema y otros · $size';
+  }
+
+  @override
+  String get otherSheetIntro =>
+      'Es lo que queda del espacio usado tras restar fotos, videos y audio. Incluye:';
+
+  @override
+  String get otherSheetApps => 'Apps y sus datos';
+
+  @override
+  String get otherSheetSystem => 'El sistema operativo';
+
+  @override
+  String get otherSheetFiles => 'Documentos y otros archivos';
+
+  @override
+  String get otherSheetNoListing =>
+      'KeepSift no pide permiso para listar esta parte.';
+
+  @override
+  String get otherSheetLimitedWarning =>
+      'Esta parte aún incluye fotos y audio que la app no puede ver.';
+
+  @override
+  String get otherSheetGotIt => 'Entendido';
+
+  @override
+  String compareTitle(int position, int total) {
+    return 'Comparar · $position / $total';
+  }
+
+  @override
+  String get compareTitleSingle => 'Foto';
+
+  @override
+  String get comparePrevious => 'Foto anterior';
+
+  @override
+  String get compareNext => 'Foto siguiente';
+
+  @override
+  String get compareErrorTitle => 'No se puede abrir la foto';
+
+  @override
+  String get compareErrorBody =>
+      'Puede que el archivo se haya borrado o dañado.';
+
+  @override
+  String get compareBack => 'Volver';
+
+  @override
+  String compareInfoTime(int width, int height, String size, DateTime when) {
+    final intl.DateFormat whenDateFormat = intl.DateFormat.Hms(localeName);
+    final String whenString = whenDateFormat.format(when);
+
+    return '$width × $height · $size · $whenString';
+  }
+
+  @override
+  String compareInfoDate(int width, int height, String size, DateTime when) {
+    final intl.DateFormat whenDateFormat = intl.DateFormat.yMd(localeName);
+    final String whenString = whenDateFormat.format(when);
+
+    return '$width × $height · $size · $whenString';
+  }
 }

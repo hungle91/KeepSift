@@ -108,5 +108,22 @@
   "homeNoAccessBody": "Permita o acesso para encontrar duplicadas. As fotos nunca saem do celular.",
   "homeNoAccessButton": "Permitir acesso",
   "audioNotGrantedNote": "A permissão de áudio não foi concedida, então esta parte é contada em “Apps, sistema e outros”.",
-  "viewProgressButton": "Ver progresso"
+  "viewProgressButton": "Ver progresso",
+  "otherSheetTitle": "Apps, sistema e outros · {size}",
+  "otherSheetIntro": "É o restante do espaço usado depois de tirar fotos, vídeos e áudio. Inclui:",
+  "otherSheetApps": "Apps e os dados deles",
+  "otherSheetSystem": "O sistema operacional",
+  "otherSheetFiles": "Documentos e outros arquivos",
+  "otherSheetNoListing": "O KeepSift não pede permissão para listar esta parte.",
+  "otherSheetLimitedWarning": "Esta parte ainda inclui fotos e áudio que o app não tem permissão para ver.",
+  "otherSheetGotIt": "Entendi",
+  "compareTitle": "Comparar · {position} / {total}",
+  "compareTitleSingle": "Foto",
+  "comparePrevious": "Foto anterior",
+  "compareNext": "Foto seguinte",
+  "compareErrorTitle": "Não foi possível abrir a foto",
+  "compareErrorBody": "O arquivo pode ter sido apagado ou estar danificado.",
+  "compareBack": "Voltar",
+  "compareInfoTime": "{width} × {height} · {size} · {when}",
+  "compareInfoDate": "{width} × {height} · {size} · {when}"
 }

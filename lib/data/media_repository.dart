@@ -7,6 +7,7 @@ class MediaRepository {
   MediaRepository(this._api);
 
   static const thumbnailSize = 256;
+  static const photoSize = 2048;
   // About 15 KB each: a few screens of cards, not the whole library.
   static const _cacheLimit = 200;
 
@@ -24,6 +25,16 @@ class MediaRepository {
       _thumbnails.remove(_thumbnails.keys.first);
     }
     return future;
+  }
+
+  /// A large preview for the viewer; null when it cannot be made. Not cached: it
+  /// would be megabytes each.
+  Future<Uint8List?> photo(int mediaId) async {
+    try {
+      return await _api.thumbnail(mediaId, photoSize);
+    } catch (_) {
+      return null;
+    }
   }
 
   Future<Uint8List?> _load(int mediaId) async {

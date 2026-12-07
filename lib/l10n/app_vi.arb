@@ -108,5 +108,22 @@
   "homeNoAccessBody": "Cho phép để tìm ảnh trùng. Ảnh không rời máy.",
   "homeNoAccessButton": "Cấp quyền",
   "audioNotGrantedNote": "Chưa cấp quyền âm thanh nên phần này đang tính vào “Ứng dụng, hệ thống, khác”.",
-  "viewProgressButton": "Xem tiến trình"
+  "viewProgressButton": "Xem tiến trình",
+  "otherSheetTitle": "Ứng dụng, hệ thống, khác · {size}",
+  "otherSheetIntro": "Phần còn lại sau khi trừ ảnh, video và âm thanh khỏi dung lượng đã dùng. Gồm:",
+  "otherSheetApps": "Ứng dụng và dữ liệu của chúng",
+  "otherSheetSystem": "Hệ điều hành",
+  "otherSheetFiles": "Tài liệu và tệp khác",
+  "otherSheetNoListing": "KeepSift không xin quyền để liệt kê phần này.",
+  "otherSheetLimitedWarning": "Hiện phần này còn gồm ảnh và âm thanh mà app chưa được phép xem.",
+  "otherSheetGotIt": "Đã hiểu",
+  "compareTitle": "So sánh · {position} / {total}",
+  "compareTitleSingle": "Ảnh",
+  "comparePrevious": "Ảnh trước",
+  "compareNext": "Ảnh sau",
+  "compareErrorTitle": "Không mở được ảnh",
+  "compareErrorBody": "Tệp có thể đã bị xoá hoặc hỏng.",
+  "compareBack": "Quay lại",
+  "compareInfoTime": "{width} × {height} · {size} · {when}",
+  "compareInfoDate": "{width} × {height} · {size} · {when}"
 }

@@ -108,5 +108,22 @@
   "homeNoAccessBody": "Benarkan akses untuk mencari pendua. Foto tidak keluar dari telefon.",
   "homeNoAccessButton": "Beri kebenaran",
   "audioNotGrantedNote": "Kebenaran audio belum diberi, jadi bahagian ini dikira dalam “Apl, sistem dan lain-lain”.",
-  "viewProgressButton": "Lihat kemajuan"
+  "viewProgressButton": "Lihat kemajuan",
+  "otherSheetTitle": "Apl, sistem dan lain-lain · {size}",
+  "otherSheetIntro": "Baki ruang yang digunakan selepas foto, video dan audio ditolak. Termasuk:",
+  "otherSheetApps": "Apl dan datanya",
+  "otherSheetSystem": "Sistem pengendalian",
+  "otherSheetFiles": "Dokumen dan fail lain",
+  "otherSheetNoListing": "KeepSift tidak meminta kebenaran untuk menyenaraikan bahagian ini.",
+  "otherSheetLimitedWarning": "Bahagian ini masih termasuk foto dan audio yang tidak dibenarkan untuk dilihat oleh apl.",
+  "otherSheetGotIt": "Faham",
+  "compareTitle": "Banding · {position} / {total}",
+  "compareTitleSingle": "Foto",
+  "comparePrevious": "Foto sebelumnya",
+  "compareNext": "Foto seterusnya",
+  "compareErrorTitle": "Tidak dapat membuka foto",
+  "compareErrorBody": "Fail mungkin telah dipadam atau rosak.",
+  "compareBack": "Kembali",
+  "compareInfoTime": "{width} × {height} · {size} · {when}",
+  "compareInfoDate": "{width} × {height} · {size} · {when}"
 }

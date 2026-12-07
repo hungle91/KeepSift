@@ -514,4 +514,72 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get viewProgressButton => 'İlerlemeyi gör';
+
+  @override
+  String otherSheetTitle(String size) {
+    return 'Uygulamalar, sistem ve diğer · $size';
+  }
+
+  @override
+  String get otherSheetIntro =>
+      'Fotoğraflar, videolar ve ses düşüldükten sonra kalan kullanılan alan. Şunları içerir:';
+
+  @override
+  String get otherSheetApps => 'Uygulamalar ve verileri';
+
+  @override
+  String get otherSheetSystem => 'İşletim sistemi';
+
+  @override
+  String get otherSheetFiles => 'Belgeler ve diğer dosyalar';
+
+  @override
+  String get otherSheetNoListing =>
+      'KeepSift bu bölümü listelemek için izin istemez.';
+
+  @override
+  String get otherSheetLimitedWarning =>
+      'Bu bölüm, uygulamanın görmesine izin verilmeyen fotoğraf ve sesleri hâlâ içeriyor.';
+
+  @override
+  String get otherSheetGotIt => 'Anladım';
+
+  @override
+  String compareTitle(int position, int total) {
+    return 'Karşılaştır · $position / $total';
+  }
+
+  @override
+  String get compareTitleSingle => 'Fotoğraf';
+
+  @override
+  String get comparePrevious => 'Önceki fotoğraf';
+
+  @override
+  String get compareNext => 'Sonraki fotoğraf';
+
+  @override
+  String get compareErrorTitle => 'Fotoğraf açılamadı';
+
+  @override
+  String get compareErrorBody => 'Dosya silinmiş veya bozulmuş olabilir.';
+
+  @override
+  String get compareBack => 'Geri';
+
+  @override
+  String compareInfoTime(int width, int height, String size, DateTime when) {
+    final intl.DateFormat whenDateFormat = intl.DateFormat.Hms(localeName);
+    final String whenString = whenDateFormat.format(when);
+
+    return '$width × $height · $size · $whenString';
+  }
+
+  @override
+  String compareInfoDate(int width, int height, String size, DateTime when) {
+    final intl.DateFormat whenDateFormat = intl.DateFormat.yMd(localeName);
+    final String whenString = whenDateFormat.format(when);
+
+    return '$width × $height · $size · $whenString';
+  }
 }

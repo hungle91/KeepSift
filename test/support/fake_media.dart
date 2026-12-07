@@ -31,6 +31,16 @@ class FakeMediaRepository implements MediaRepository {
     return [for (final id in ids) ?known[id]];
   }
 
+  /// What [photo] returns by id; an id missing here is "cannot open".
+  final photos = <int, Uint8List>{};
+  Future<void>? photoGate;
+
+  @override
+  Future<Uint8List?> photo(int mediaId) async {
+    await photoGate;
+    return photos[mediaId];
+  }
+
   @override
   Future<Uint8List?> thumbnail(int mediaId) async => null;
 }

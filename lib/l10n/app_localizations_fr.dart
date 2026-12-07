@@ -532,4 +532,73 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get viewProgressButton => 'Voir la progression';
+
+  @override
+  String otherSheetTitle(String size) {
+    return 'Applis, système et autres · $size';
+  }
+
+  @override
+  String get otherSheetIntro =>
+      'Il s\'agit du reste de l\'espace utilisé, après retrait des photos, vidéos et audio. Il comprend :';
+
+  @override
+  String get otherSheetApps => 'Applis et leurs données';
+
+  @override
+  String get otherSheetSystem => 'Le système d\'exploitation';
+
+  @override
+  String get otherSheetFiles => 'Documents et autres fichiers';
+
+  @override
+  String get otherSheetNoListing =>
+      'KeepSift ne demande pas l\'autorisation de lister cette partie.';
+
+  @override
+  String get otherSheetLimitedWarning =>
+      'Cette partie comprend encore des photos et de l\'audio que l\'app n\'est pas autorisée à voir.';
+
+  @override
+  String get otherSheetGotIt => 'Compris';
+
+  @override
+  String compareTitle(int position, int total) {
+    return 'Comparer · $position / $total';
+  }
+
+  @override
+  String get compareTitleSingle => 'Photo';
+
+  @override
+  String get comparePrevious => 'Photo précédente';
+
+  @override
+  String get compareNext => 'Photo suivante';
+
+  @override
+  String get compareErrorTitle => 'Impossible d’ouvrir la photo';
+
+  @override
+  String get compareErrorBody =>
+      'Le fichier a peut-être été supprimé ou est endommagé.';
+
+  @override
+  String get compareBack => 'Retour';
+
+  @override
+  String compareInfoTime(int width, int height, String size, DateTime when) {
+    final intl.DateFormat whenDateFormat = intl.DateFormat.Hms(localeName);
+    final String whenString = whenDateFormat.format(when);
+
+    return '$width × $height · $size · $whenString';
+  }
+
+  @override
+  String compareInfoDate(int width, int height, String size, DateTime when) {
+    final intl.DateFormat whenDateFormat = intl.DateFormat.yMd(localeName);
+    final String whenString = whenDateFormat.format(when);
+
+    return '$width × $height · $size · $whenString';
+  }
 }

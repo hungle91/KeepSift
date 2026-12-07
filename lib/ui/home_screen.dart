@@ -15,6 +15,7 @@ import '../logic/scan_stage_name.dart';
 import '../logic/scan_view_model.dart';
 import 'category_row.dart';
 import 'limited_access_banner.dart';
+import 'other_sheet.dart';
 import 'results_screen.dart';
 import 'scan_screen.dart';
 import 'skeleton.dart';
@@ -284,6 +285,11 @@ class _Categories extends StatelessWidget {
               label: l10n.categoryOther,
               value: formatSize(l10n, otherBytes(summary)),
               info: true,
+              onTap: () => showOtherSheet(
+                context,
+                bytes: otherBytes(summary),
+                audioMissing: audio == null,
+              ),
             ),
           ],
         ),

@@ -513,4 +513,72 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get viewProgressButton => 'प्रगति देखें';
+
+  @override
+  String otherSheetTitle(String size) {
+    return 'ऐप्स, सिस्टम और अन्य · $size';
+  }
+
+  @override
+  String get otherSheetIntro =>
+      'उपयोग हो रही जगह में से फ़ोटो, वीडियो और ऑडियो घटाने के बाद बची हुई जगह। इसमें शामिल है:';
+
+  @override
+  String get otherSheetApps => 'ऐप्स और उनका डेटा';
+
+  @override
+  String get otherSheetSystem => 'ऑपरेटिंग सिस्टम';
+
+  @override
+  String get otherSheetFiles => 'दस्तावेज़ और अन्य फ़ाइलें';
+
+  @override
+  String get otherSheetNoListing =>
+      'KeepSift इस हिस्से की सूची बनाने की अनुमति नहीं मांगता।';
+
+  @override
+  String get otherSheetLimitedWarning =>
+      'इस हिस्से में अब भी वे फ़ोटो और ऑडियो शामिल हैं जिन्हें ऐप देखने की अनुमति नहीं है।';
+
+  @override
+  String get otherSheetGotIt => 'समझ गया';
+
+  @override
+  String compareTitle(int position, int total) {
+    return 'तुलना · $position / $total';
+  }
+
+  @override
+  String get compareTitleSingle => 'फ़ोटो';
+
+  @override
+  String get comparePrevious => 'पिछली फ़ोटो';
+
+  @override
+  String get compareNext => 'अगली फ़ोटो';
+
+  @override
+  String get compareErrorTitle => 'फ़ोटो नहीं खुल सकी';
+
+  @override
+  String get compareErrorBody => 'फ़ाइल हट गई या खराब हो गई हो सकती है।';
+
+  @override
+  String get compareBack => 'वापस';
+
+  @override
+  String compareInfoTime(int width, int height, String size, DateTime when) {
+    final intl.DateFormat whenDateFormat = intl.DateFormat.Hms(localeName);
+    final String whenString = whenDateFormat.format(when);
+
+    return '$width × $height · $size · $whenString';
+  }
+
+  @override
+  String compareInfoDate(int width, int height, String size, DateTime when) {
+    final intl.DateFormat whenDateFormat = intl.DateFormat.yMd(localeName);
+    final String whenString = whenDateFormat.format(when);
+
+    return '$width × $height · $size · $whenString';
+  }
 }

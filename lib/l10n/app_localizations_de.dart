@@ -515,4 +515,73 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get viewProgressButton => 'Fortschritt ansehen';
+
+  @override
+  String otherSheetTitle(String size) {
+    return 'Apps, System und Sonstiges · $size';
+  }
+
+  @override
+  String get otherSheetIntro =>
+      'Das ist der Rest des belegten Speichers, nachdem Fotos, Videos und Audio abgezogen sind. Er enthält:';
+
+  @override
+  String get otherSheetApps => 'Apps und ihre Daten';
+
+  @override
+  String get otherSheetSystem => 'Das Betriebssystem';
+
+  @override
+  String get otherSheetFiles => 'Dokumente und andere Dateien';
+
+  @override
+  String get otherSheetNoListing =>
+      'KeepSift fragt nicht nach Erlaubnis, diesen Teil aufzulisten.';
+
+  @override
+  String get otherSheetLimitedWarning =>
+      'Dieser Teil enthält noch Fotos und Audio, die die App nicht sehen darf.';
+
+  @override
+  String get otherSheetGotIt => 'Verstanden';
+
+  @override
+  String compareTitle(int position, int total) {
+    return 'Vergleich · $position / $total';
+  }
+
+  @override
+  String get compareTitleSingle => 'Foto';
+
+  @override
+  String get comparePrevious => 'Vorheriges Foto';
+
+  @override
+  String get compareNext => 'Nächstes Foto';
+
+  @override
+  String get compareErrorTitle => 'Foto lässt sich nicht öffnen';
+
+  @override
+  String get compareErrorBody =>
+      'Die Datei wurde evtl. gelöscht oder ist beschädigt.';
+
+  @override
+  String get compareBack => 'Zurück';
+
+  @override
+  String compareInfoTime(int width, int height, String size, DateTime when) {
+    final intl.DateFormat whenDateFormat = intl.DateFormat.Hms(localeName);
+    final String whenString = whenDateFormat.format(when);
+
+    return '$width × $height · $size · $whenString';
+  }
+
+  @override
+  String compareInfoDate(int width, int height, String size, DateTime when) {
+    final intl.DateFormat whenDateFormat = intl.DateFormat.yMd(localeName);
+    final String whenString = whenDateFormat.format(when);
+
+    return '$width × $height · $size · $whenString';
+  }
 }

@@ -482,4 +482,72 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get viewProgressButton => 'Xem tiến trình';
+
+  @override
+  String otherSheetTitle(String size) {
+    return 'Ứng dụng, hệ thống, khác · $size';
+  }
+
+  @override
+  String get otherSheetIntro =>
+      'Phần còn lại sau khi trừ ảnh, video và âm thanh khỏi dung lượng đã dùng. Gồm:';
+
+  @override
+  String get otherSheetApps => 'Ứng dụng và dữ liệu của chúng';
+
+  @override
+  String get otherSheetSystem => 'Hệ điều hành';
+
+  @override
+  String get otherSheetFiles => 'Tài liệu và tệp khác';
+
+  @override
+  String get otherSheetNoListing =>
+      'KeepSift không xin quyền để liệt kê phần này.';
+
+  @override
+  String get otherSheetLimitedWarning =>
+      'Hiện phần này còn gồm ảnh và âm thanh mà app chưa được phép xem.';
+
+  @override
+  String get otherSheetGotIt => 'Đã hiểu';
+
+  @override
+  String compareTitle(int position, int total) {
+    return 'So sánh · $position / $total';
+  }
+
+  @override
+  String get compareTitleSingle => 'Ảnh';
+
+  @override
+  String get comparePrevious => 'Ảnh trước';
+
+  @override
+  String get compareNext => 'Ảnh sau';
+
+  @override
+  String get compareErrorTitle => 'Không mở được ảnh';
+
+  @override
+  String get compareErrorBody => 'Tệp có thể đã bị xoá hoặc hỏng.';
+
+  @override
+  String get compareBack => 'Quay lại';
+
+  @override
+  String compareInfoTime(int width, int height, String size, DateTime when) {
+    final intl.DateFormat whenDateFormat = intl.DateFormat.Hms(localeName);
+    final String whenString = whenDateFormat.format(when);
+
+    return '$width × $height · $size · $whenString';
+  }
+
+  @override
+  String compareInfoDate(int width, int height, String size, DateTime when) {
+    final intl.DateFormat whenDateFormat = intl.DateFormat.yMd(localeName);
+    final String whenString = whenDateFormat.format(when);
+
+    return '$width × $height · $size · $whenString';
+  }
 }

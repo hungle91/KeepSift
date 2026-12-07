@@ -108,5 +108,22 @@
   "homeNoAccessBody": "允许访问以查找重复项。照片不会离开你的手机。",
   "homeNoAccessButton": "授予权限",
   "audioNotGrantedNote": "未授予音频权限，因此这部分计入“应用、系统和其他”。",
-  "viewProgressButton": "查看进度"
+  "viewProgressButton": "查看进度",
+  "otherSheetTitle": "应用、系统和其他 · {size}",
+  "otherSheetIntro": "这是已用空间中扣除照片、视频和音频后的剩余部分。包括：",
+  "otherSheetApps": "应用及其数据",
+  "otherSheetSystem": "操作系统",
+  "otherSheetFiles": "文档和其他文件",
+  "otherSheetNoListing": "KeepSift 不会为列出这部分内容而请求权限。",
+  "otherSheetLimitedWarning": "这部分仍包含应用无权查看的照片和音频。",
+  "otherSheetGotIt": "知道了",
+  "compareTitle": "对比 · {position} / {total}",
+  "compareTitleSingle": "照片",
+  "comparePrevious": "上一张",
+  "compareNext": "下一张",
+  "compareErrorTitle": "无法打开照片",
+  "compareErrorBody": "文件可能已被删除或损坏。",
+  "compareBack": "返回",
+  "compareInfoTime": "{width} × {height} · {size} · {when}",
+  "compareInfoDate": "{width} × {height} · {size} · {when}"
 }

@@ -480,4 +480,72 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get viewProgressButton => 'ดูความคืบหน้า';
+
+  @override
+  String otherSheetTitle(String size) {
+    return 'แอป ระบบ และอื่นๆ · $size';
+  }
+
+  @override
+  String get otherSheetIntro =>
+      'พื้นที่ที่ใช้อยู่ที่เหลือหลังหักรูป วิดีโอ และเสียงออกแล้ว ประกอบด้วย:';
+
+  @override
+  String get otherSheetApps => 'แอปและข้อมูลของแอป';
+
+  @override
+  String get otherSheetSystem => 'ระบบปฏิบัติการ';
+
+  @override
+  String get otherSheetFiles => 'เอกสารและไฟล์อื่นๆ';
+
+  @override
+  String get otherSheetNoListing =>
+      'KeepSift ไม่ขอสิทธิ์เพื่อแสดงรายการส่วนนี้';
+
+  @override
+  String get otherSheetLimitedWarning =>
+      'ส่วนนี้ยังรวมรูปและเสียงที่แอปไม่ได้รับอนุญาตให้เห็นอยู่';
+
+  @override
+  String get otherSheetGotIt => 'เข้าใจแล้ว';
+
+  @override
+  String compareTitle(int position, int total) {
+    return 'เปรียบเทียบ · $position / $total';
+  }
+
+  @override
+  String get compareTitleSingle => 'รูปภาพ';
+
+  @override
+  String get comparePrevious => 'รูปก่อนหน้า';
+
+  @override
+  String get compareNext => 'รูปถัดไป';
+
+  @override
+  String get compareErrorTitle => 'เปิดรูปภาพไม่ได้';
+
+  @override
+  String get compareErrorBody => 'ไฟล์อาจถูกลบหรือเสียหาย';
+
+  @override
+  String get compareBack => 'กลับ';
+
+  @override
+  String compareInfoTime(int width, int height, String size, DateTime when) {
+    final intl.DateFormat whenDateFormat = intl.DateFormat.Hms(localeName);
+    final String whenString = whenDateFormat.format(when);
+
+    return '$width × $height · $size · $whenString';
+  }
+
+  @override
+  String compareInfoDate(int width, int height, String size, DateTime when) {
+    final intl.DateFormat whenDateFormat = intl.DateFormat.yMd(localeName);
+    final String whenString = whenDateFormat.format(when);
+
+    return '$width × $height · $size · $whenString';
+  }
 }

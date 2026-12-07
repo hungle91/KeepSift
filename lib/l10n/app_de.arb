@@ -108,5 +108,22 @@
   "homeNoAccessBody": "Erlaube den Zugriff, um Duplikate zu finden. Fotos verlassen dein Gerät nie.",
   "homeNoAccessButton": "Zugriff erlauben",
   "audioNotGrantedNote": "Der Audiozugriff ist nicht erlaubt, deshalb zählt dieser Teil zu „Apps, System und Sonstiges“.",
-  "viewProgressButton": "Fortschritt ansehen"
+  "viewProgressButton": "Fortschritt ansehen",
+  "otherSheetTitle": "Apps, System und Sonstiges · {size}",
+  "otherSheetIntro": "Das ist der Rest des belegten Speichers, nachdem Fotos, Videos und Audio abgezogen sind. Er enthält:",
+  "otherSheetApps": "Apps und ihre Daten",
+  "otherSheetSystem": "Das Betriebssystem",
+  "otherSheetFiles": "Dokumente und andere Dateien",
+  "otherSheetNoListing": "KeepSift fragt nicht nach Erlaubnis, diesen Teil aufzulisten.",
+  "otherSheetLimitedWarning": "Dieser Teil enthält noch Fotos und Audio, die die App nicht sehen darf.",
+  "otherSheetGotIt": "Verstanden",
+  "compareTitle": "Vergleich · {position} / {total}",
+  "compareTitleSingle": "Foto",
+  "comparePrevious": "Vorheriges Foto",
+  "compareNext": "Nächstes Foto",
+  "compareErrorTitle": "Foto lässt sich nicht öffnen",
+  "compareErrorBody": "Die Datei wurde evtl. gelöscht oder ist beschädigt.",
+  "compareBack": "Zurück",
+  "compareInfoTime": "{width} × {height} · {size} · {when}",
+  "compareInfoDate": "{width} × {height} · {size} · {when}"
 }

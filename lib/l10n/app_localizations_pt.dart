@@ -528,4 +528,73 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get viewProgressButton => 'Ver progresso';
+
+  @override
+  String otherSheetTitle(String size) {
+    return 'Apps, sistema e outros · $size';
+  }
+
+  @override
+  String get otherSheetIntro =>
+      'É o restante do espaço usado depois de tirar fotos, vídeos e áudio. Inclui:';
+
+  @override
+  String get otherSheetApps => 'Apps e os dados deles';
+
+  @override
+  String get otherSheetSystem => 'O sistema operacional';
+
+  @override
+  String get otherSheetFiles => 'Documentos e outros arquivos';
+
+  @override
+  String get otherSheetNoListing =>
+      'O KeepSift não pede permissão para listar esta parte.';
+
+  @override
+  String get otherSheetLimitedWarning =>
+      'Esta parte ainda inclui fotos e áudio que o app não tem permissão para ver.';
+
+  @override
+  String get otherSheetGotIt => 'Entendi';
+
+  @override
+  String compareTitle(int position, int total) {
+    return 'Comparar · $position / $total';
+  }
+
+  @override
+  String get compareTitleSingle => 'Foto';
+
+  @override
+  String get comparePrevious => 'Foto anterior';
+
+  @override
+  String get compareNext => 'Foto seguinte';
+
+  @override
+  String get compareErrorTitle => 'Não foi possível abrir a foto';
+
+  @override
+  String get compareErrorBody =>
+      'O arquivo pode ter sido apagado ou estar danificado.';
+
+  @override
+  String get compareBack => 'Voltar';
+
+  @override
+  String compareInfoTime(int width, int height, String size, DateTime when) {
+    final intl.DateFormat whenDateFormat = intl.DateFormat.Hms(localeName);
+    final String whenString = whenDateFormat.format(when);
+
+    return '$width × $height · $size · $whenString';
+  }
+
+  @override
+  String compareInfoDate(int width, int height, String size, DateTime when) {
+    final intl.DateFormat whenDateFormat = intl.DateFormat.yMd(localeName);
+    final String whenString = whenDateFormat.format(when);
+
+    return '$width × $height · $size · $whenString';
+  }
 }

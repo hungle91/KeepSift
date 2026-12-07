@@ -108,5 +108,22 @@
   "homeNoAccessBody": "اسمح بالوصول للعثور على الصور المكررة. لا تغادر الصور هاتفك.",
   "homeNoAccessButton": "منح الإذن",
   "audioNotGrantedNote": "لم يتم منح إذن الصوت، لذا يُحتسب هذا الجزء ضمن «التطبيقات والنظام وأخرى».",
-  "viewProgressButton": "عرض التقدم"
+  "viewProgressButton": "عرض التقدم",
+  "otherSheetTitle": "التطبيقات والنظام والأخرى · {size}",
+  "otherSheetIntro": "هذا ما تبقّى من المساحة المستخدمة بعد طرح الصور والفيديوهات والصوت. يشمل:",
+  "otherSheetApps": "التطبيقات وبياناتها",
+  "otherSheetSystem": "نظام التشغيل",
+  "otherSheetFiles": "المستندات والملفات الأخرى",
+  "otherSheetNoListing": "لا يطلب KeepSift إذنًا لعرض هذا الجزء.",
+  "otherSheetLimitedWarning": "ما زال هذا الجزء يتضمن صورًا وصوتًا لا يُسمح للتطبيق بالوصول إليها.",
+  "otherSheetGotIt": "فهمت",
+  "compareTitle": "مقارنة · {position} / {total}",
+  "compareTitleSingle": "صورة",
+  "comparePrevious": "الصورة السابقة",
+  "compareNext": "الصورة التالية",
+  "compareErrorTitle": "تعذّر فتح الصورة",
+  "compareErrorBody": "ربما حُذف الملف أو تلف.",
+  "compareBack": "رجوع",
+  "compareInfoTime": "{width} × {height} · {size} · {when}",
+  "compareInfoDate": "{width} × {height} · {size} · {when}"
 }

@@ -469,6 +469,71 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get viewProgressButton => '查看进度';
+
+  @override
+  String otherSheetTitle(String size) {
+    return '应用、系统和其他 · $size';
+  }
+
+  @override
+  String get otherSheetIntro => '这是已用空间中扣除照片、视频和音频后的剩余部分。包括：';
+
+  @override
+  String get otherSheetApps => '应用及其数据';
+
+  @override
+  String get otherSheetSystem => '操作系统';
+
+  @override
+  String get otherSheetFiles => '文档和其他文件';
+
+  @override
+  String get otherSheetNoListing => 'KeepSift 不会为列出这部分内容而请求权限。';
+
+  @override
+  String get otherSheetLimitedWarning => '这部分仍包含应用无权查看的照片和音频。';
+
+  @override
+  String get otherSheetGotIt => '知道了';
+
+  @override
+  String compareTitle(int position, int total) {
+    return '对比 · $position / $total';
+  }
+
+  @override
+  String get compareTitleSingle => '照片';
+
+  @override
+  String get comparePrevious => '上一张';
+
+  @override
+  String get compareNext => '下一张';
+
+  @override
+  String get compareErrorTitle => '无法打开照片';
+
+  @override
+  String get compareErrorBody => '文件可能已被删除或损坏。';
+
+  @override
+  String get compareBack => '返回';
+
+  @override
+  String compareInfoTime(int width, int height, String size, DateTime when) {
+    final intl.DateFormat whenDateFormat = intl.DateFormat.Hms(localeName);
+    final String whenString = whenDateFormat.format(when);
+
+    return '$width × $height · $size · $whenString';
+  }
+
+  @override
+  String compareInfoDate(int width, int height, String size, DateTime when) {
+    final intl.DateFormat whenDateFormat = intl.DateFormat.yMd(localeName);
+    final String whenString = whenDateFormat.format(when);
+
+    return '$width × $height · $size · $whenString';
+  }
 }
 
 /// The translations for Chinese, as used in Taiwan, using the Han script (`zh_Hant_TW`).
@@ -935,4 +1000,69 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get viewProgressButton => '查看進度';
+
+  @override
+  String otherSheetTitle(String size) {
+    return '應用程式、系統與其他 · $size';
+  }
+
+  @override
+  String get otherSheetIntro => '這是已用空間扣除照片、影片和音訊後的剩餘部分。包括：';
+
+  @override
+  String get otherSheetApps => '應用程式及其資料';
+
+  @override
+  String get otherSheetSystem => '作業系統';
+
+  @override
+  String get otherSheetFiles => '文件和其他檔案';
+
+  @override
+  String get otherSheetNoListing => 'KeepSift 不會為列出這部分內容而要求權限。';
+
+  @override
+  String get otherSheetLimitedWarning => '這部分仍包含應用程式無權查看的照片和音訊。';
+
+  @override
+  String get otherSheetGotIt => '我知道了';
+
+  @override
+  String compareTitle(int position, int total) {
+    return '比較 · $position / $total';
+  }
+
+  @override
+  String get compareTitleSingle => '照片';
+
+  @override
+  String get comparePrevious => '上一張';
+
+  @override
+  String get compareNext => '下一張';
+
+  @override
+  String get compareErrorTitle => '無法開啟照片';
+
+  @override
+  String get compareErrorBody => '檔案可能已被刪除或損毀。';
+
+  @override
+  String get compareBack => '返回';
+
+  @override
+  String compareInfoTime(int width, int height, String size, DateTime when) {
+    final intl.DateFormat whenDateFormat = intl.DateFormat.Hms(localeName);
+    final String whenString = whenDateFormat.format(when);
+
+    return '$width × $height · $size · $whenString';
+  }
+
+  @override
+  String compareInfoDate(int width, int height, String size, DateTime when) {
+    final intl.DateFormat whenDateFormat = intl.DateFormat.yMd(localeName);
+    final String whenString = whenDateFormat.format(when);
+
+    return '$width × $height · $size · $whenString';
+  }
 }

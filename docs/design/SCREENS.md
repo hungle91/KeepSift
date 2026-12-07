@@ -83,7 +83,7 @@ Tính năng: F03, F23, F24, F25, F30, F31, F32, F34, F40, F41, F53. Mockup: [s04
 - Dòng phụ dưới số lớn bỏ phần "bỏ qua N mục" khi không có mục nào bị bỏ qua. Nhóm "tương tự" (chỉ của quét toàn thư viện) không hiện ở màn này `[DECISION]`. Khi bộ lọc không còn nhóm, số lớn ẩn như mockup.
 - `AdSlot` (C11) chưa dựng cho đến khi có quảng cáo và UMP, nên danh sách chưa chèn khối nào; mockup giữ nguyên làm hình đích `[DECISION]`. Hai nút của `WhatIfBar` vô hiệu cho đến khi #49 và #50 xong.
 - Nhóm có một ảnh không còn trong chỉ mục (đã xoá ngoài app) bị bỏ cả nhóm khỏi danh sách và khỏi số tổng, không báo gì `[DECISION]`.
-- S05 và S06 chưa có: chạm thẻ hoặc ô "+N" và chạm ảnh mở màn trống với đúng tham số (id nhóm, id ảnh) cho đến khi #46 và #47 xong.
+- S05 chưa có: chạm thẻ hoặc ô "+N" mở màn trống với id nhóm cho đến khi #46 xong. Chạm ảnh mở S06 với các ảnh của nhóm, ảnh giữ đầu tiên.
 - Đổi bộ lọc giữ nguyên lựa chọn; `WhatIfBar` luôn tính cả mục đang bị ẩn `[DECISION]`.
 - Bộ lọc không còn nhóm: thông báo và "Xem tất cả".
 
@@ -146,6 +146,8 @@ Tính năng: F33. Mockup: [s06-compare.html](prototype/s06-compare.html).
 - **Bố cục:** từ nhóm thì hai ảnh xếp trên dưới, kèm độ phân giải, dung lượng, giờ chụp; từ danh mục thì một ảnh.
 - **Trạng thái:** loading khung xám; lỗi "Không mở được ảnh". Không có trạng thái rỗng.
 - **Tương tác:** vuốt ngang đổi ảnh so với ảnh "Giữ"; chụm để phóng to, hai ảnh phóng cùng vị trí `[HYP]`. Mọi thao tác vuốt có nút thay thế: "Ảnh trước", "Ảnh sau" ở cuối màn.
+- **Đã dựng** `[DECISION]`: nhận danh sách ảnh (ảnh giữ đầu tiên) và ảnh mở đầu; ảnh trên là ảnh giữ, ảnh dưới đổi bằng vuốt hoặc hai nút (tắt ở hai đầu); một ảnh thì không có nút. Tiêu đề "So sánh · vị trí / tổng"; một ảnh thì tiêu đề "Ảnh" vì chỉ mục chưa có tên tệp. Dòng thông tin: giờ khi so sánh, ngày khi xem một ảnh. Ảnh lớn lấy qua `thumbnail` cỡ 2048 px, không lưu đệm. Mỗi ảnh phóng riêng (chưa đồng bộ vị trí) `[HYP]`. Lỗi đọc một ảnh hiện `StateView` ngay trong ô ảnh đó.
+- **Chưa dựng:** ô "Chọn ảnh này" và nút "Giữ ảnh dưới thay thế" của mockup, vì đổi ảnh giữ và chọn từng ảnh thuộc S05 (#46); thêm khi đó.
 
 ## S07 – Danh mục
 

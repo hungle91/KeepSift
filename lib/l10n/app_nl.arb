@@ -108,5 +108,22 @@
   "homeNoAccessBody": "Sta toegang toe om dubbele foto's te vinden. Foto's verlaten je telefoon nooit.",
   "homeNoAccessButton": "Toegang toestaan",
   "audioNotGrantedNote": "Audiotoegang is niet toegestaan, dus dit deel telt mee bij “Apps, systeem en overig”.",
-  "viewProgressButton": "Voortgang bekijken"
+  "viewProgressButton": "Voortgang bekijken",
+  "otherSheetTitle": "Apps, systeem en overig · {size}",
+  "otherSheetIntro": "Dit is het deel van de gebruikte ruimte dat overblijft na aftrek van foto's, video's en audio. Het bevat:",
+  "otherSheetApps": "Apps en hun gegevens",
+  "otherSheetSystem": "Het besturingssysteem",
+  "otherSheetFiles": "Documenten en andere bestanden",
+  "otherSheetNoListing": "KeepSift vraagt geen toestemming om dit deel weer te geven.",
+  "otherSheetLimitedWarning": "Dit deel bevat nog foto's en audio die de app niet mag zien.",
+  "otherSheetGotIt": "Begrepen",
+  "compareTitle": "Vergelijken · {position} / {total}",
+  "compareTitleSingle": "Foto",
+  "comparePrevious": "Vorige foto",
+  "compareNext": "Volgende foto",
+  "compareErrorTitle": "Foto kan niet worden geopend",
+  "compareErrorBody": "Het bestand is mogelijk verwijderd of beschadigd.",
+  "compareBack": "Terug",
+  "compareInfoTime": "{width} × {height} · {size} · {when}",
+  "compareInfoDate": "{width} × {height} · {size} · {when}"
 }

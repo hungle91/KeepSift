@@ -544,4 +544,72 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get viewProgressButton => 'Zobacz postęp';
+
+  @override
+  String otherSheetTitle(String size) {
+    return 'Aplikacje, system i inne · $size';
+  }
+
+  @override
+  String get otherSheetIntro =>
+      'To, co zostaje z zajętej przestrzeni po odjęciu zdjęć, filmów i dźwięku. Obejmuje:';
+
+  @override
+  String get otherSheetApps => 'Aplikacje i ich dane';
+
+  @override
+  String get otherSheetSystem => 'System operacyjny';
+
+  @override
+  String get otherSheetFiles => 'Dokumenty i inne pliki';
+
+  @override
+  String get otherSheetNoListing =>
+      'KeepSift nie prosi o zgodę na wyświetlenie tej części.';
+
+  @override
+  String get otherSheetLimitedWarning =>
+      'Ta część nadal zawiera zdjęcia i dźwięki, których aplikacja nie może zobaczyć.';
+
+  @override
+  String get otherSheetGotIt => 'Rozumiem';
+
+  @override
+  String compareTitle(int position, int total) {
+    return 'Porównanie · $position / $total';
+  }
+
+  @override
+  String get compareTitleSingle => 'Zdjęcie';
+
+  @override
+  String get comparePrevious => 'Poprzednie zdjęcie';
+
+  @override
+  String get compareNext => 'Następne zdjęcie';
+
+  @override
+  String get compareErrorTitle => 'Nie można otworzyć zdjęcia';
+
+  @override
+  String get compareErrorBody => 'Plik mógł zostać usunięty lub uszkodzony.';
+
+  @override
+  String get compareBack => 'Wstecz';
+
+  @override
+  String compareInfoTime(int width, int height, String size, DateTime when) {
+    final intl.DateFormat whenDateFormat = intl.DateFormat.Hms(localeName);
+    final String whenString = whenDateFormat.format(when);
+
+    return '$width × $height · $size · $whenString';
+  }
+
+  @override
+  String compareInfoDate(int width, int height, String size, DateTime when) {
+    final intl.DateFormat whenDateFormat = intl.DateFormat.yMd(localeName);
+    final String whenString = whenDateFormat.format(when);
+
+    return '$width × $height · $size · $whenString';
+  }
 }

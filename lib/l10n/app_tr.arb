@@ -108,5 +108,22 @@
   "homeNoAccessBody": "Kopyaları bulmak için erişime izin verin. Fotoğraflar telefonunuzdan çıkmaz.",
   "homeNoAccessButton": "Erişime izin ver",
   "audioNotGrantedNote": "Ses izni verilmediği için bu bölüm “Uygulamalar, sistem ve diğer” içinde sayılıyor.",
-  "viewProgressButton": "İlerlemeyi gör"
+  "viewProgressButton": "İlerlemeyi gör",
+  "otherSheetTitle": "Uygulamalar, sistem ve diğer · {size}",
+  "otherSheetIntro": "Fotoğraflar, videolar ve ses düşüldükten sonra kalan kullanılan alan. Şunları içerir:",
+  "otherSheetApps": "Uygulamalar ve verileri",
+  "otherSheetSystem": "İşletim sistemi",
+  "otherSheetFiles": "Belgeler ve diğer dosyalar",
+  "otherSheetNoListing": "KeepSift bu bölümü listelemek için izin istemez.",
+  "otherSheetLimitedWarning": "Bu bölüm, uygulamanın görmesine izin verilmeyen fotoğraf ve sesleri hâlâ içeriyor.",
+  "otherSheetGotIt": "Anladım",
+  "compareTitle": "Karşılaştır · {position} / {total}",
+  "compareTitleSingle": "Fotoğraf",
+  "comparePrevious": "Önceki fotoğraf",
+  "compareNext": "Sonraki fotoğraf",
+  "compareErrorTitle": "Fotoğraf açılamadı",
+  "compareErrorBody": "Dosya silinmiş veya bozulmuş olabilir.",
+  "compareBack": "Geri",
+  "compareInfoTime": "{width} × {height} · {size} · {when}",
+  "compareInfoDate": "{width} × {height} · {size} · {when}"
 }

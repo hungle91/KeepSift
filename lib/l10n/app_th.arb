@@ -108,5 +108,22 @@
   "homeNoAccessBody": "อนุญาตการเข้าถึงเพื่อค้นหารูปซ้ำ รูปภาพจะไม่ออกจากเครื่อง",
   "homeNoAccessButton": "อนุญาตการเข้าถึง",
   "audioNotGrantedNote": "ยังไม่ได้อนุญาตเสียง ส่วนนี้จึงนับรวมใน “แอป ระบบ และอื่นๆ”",
-  "viewProgressButton": "ดูความคืบหน้า"
+  "viewProgressButton": "ดูความคืบหน้า",
+  "otherSheetTitle": "แอป ระบบ และอื่นๆ · {size}",
+  "otherSheetIntro": "พื้นที่ที่ใช้อยู่ที่เหลือหลังหักรูป วิดีโอ และเสียงออกแล้ว ประกอบด้วย:",
+  "otherSheetApps": "แอปและข้อมูลของแอป",
+  "otherSheetSystem": "ระบบปฏิบัติการ",
+  "otherSheetFiles": "เอกสารและไฟล์อื่นๆ",
+  "otherSheetNoListing": "KeepSift ไม่ขอสิทธิ์เพื่อแสดงรายการส่วนนี้",
+  "otherSheetLimitedWarning": "ส่วนนี้ยังรวมรูปและเสียงที่แอปไม่ได้รับอนุญาตให้เห็นอยู่",
+  "otherSheetGotIt": "เข้าใจแล้ว",
+  "compareTitle": "เปรียบเทียบ · {position} / {total}",
+  "compareTitleSingle": "รูปภาพ",
+  "comparePrevious": "รูปก่อนหน้า",
+  "compareNext": "รูปถัดไป",
+  "compareErrorTitle": "เปิดรูปภาพไม่ได้",
+  "compareErrorBody": "ไฟล์อาจถูกลบหรือเสียหาย",
+  "compareBack": "กลับ",
+  "compareInfoTime": "{width} × {height} · {size} · {when}",
+  "compareInfoDate": "{width} × {height} · {size} · {when}"
 }

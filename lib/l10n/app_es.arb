@@ -108,5 +108,22 @@
   "homeNoAccessBody": "Permite el acceso para encontrar duplicados. Las fotos nunca salen del teléfono.",
   "homeNoAccessButton": "Permitir acceso",
   "audioNotGrantedNote": "No hay permiso de audio, así que esta parte se cuenta en «Apps, sistema y otros».",
-  "viewProgressButton": "Ver progreso"
+  "viewProgressButton": "Ver progreso",
+  "otherSheetTitle": "Apps, sistema y otros · {size}",
+  "otherSheetIntro": "Es lo que queda del espacio usado tras restar fotos, videos y audio. Incluye:",
+  "otherSheetApps": "Apps y sus datos",
+  "otherSheetSystem": "El sistema operativo",
+  "otherSheetFiles": "Documentos y otros archivos",
+  "otherSheetNoListing": "KeepSift no pide permiso para listar esta parte.",
+  "otherSheetLimitedWarning": "Esta parte aún incluye fotos y audio que la app no puede ver.",
+  "otherSheetGotIt": "Entendido",
+  "compareTitle": "Comparar · {position} / {total}",
+  "compareTitleSingle": "Foto",
+  "comparePrevious": "Foto anterior",
+  "compareNext": "Foto siguiente",
+  "compareErrorTitle": "No se puede abrir la foto",
+  "compareErrorBody": "Puede que el archivo se haya borrado o dañado.",
+  "compareBack": "Volver",
+  "compareInfoTime": "{width} × {height} · {size} · {when}",
+  "compareInfoDate": "{width} × {height} · {size} · {when}"
 }

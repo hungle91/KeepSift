@@ -326,7 +326,9 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.byType(CompareScreen), findsOneWidget);
-    expect(tester.widget<CompareScreen>(find.byType(CompareScreen)).mediaId, 7);
+    final compare = tester.widget<CompareScreen>(find.byType(CompareScreen));
+    expect([for (final i in compare.items) i.id], [6, 7, 8]);
+    expect(compare.initial, 1);
 
     await tester.pageBack();
     await tester.pumpAndSettle();
