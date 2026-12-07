@@ -370,4 +370,7 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get audioNotGrantedNote =>
       'Доступ к аудио не разрешён, поэтому эта часть входит в «Приложения, система и прочее».';
+
+  @override
+  String get viewProgressButton => 'Смотреть прогресс';
 }

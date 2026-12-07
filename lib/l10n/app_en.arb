@@ -451,5 +451,9 @@
   "audioNotGrantedNote": "Audio access is not allowed, so this part is counted in “Apps, system and other”.",
   "@audioNotGrantedNote": {
     "description": "Footnote under the category list on Home when audio access is not granted: the audio space is counted in the fourth row instead. Wraps. Max 100 characters."
+  },
+  "viewProgressButton": "View progress",
+  "@viewProgressButton": {
+    "description": "Replaces the Scan button on Home while a scan is running; opens the scanning screen. Max 20 characters."
   }
 }

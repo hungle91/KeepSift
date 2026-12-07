@@ -317,6 +317,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get audioNotGrantedNote => '未授予音频权限，因此这部分计入“应用、系统和其他”。';
+
+  @override
+  String get viewProgressButton => '查看进度';
 }
 
 /// The translations for Chinese, as used in Taiwan, using the Han script (`zh_Hant_TW`).
@@ -631,4 +634,7 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get audioNotGrantedNote => '未授予音訊權限，因此這部分計入「應用程式、系統和其他」。';
+
+  @override
+  String get viewProgressButton => '查看進度';
 }

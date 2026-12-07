@@ -317,4 +317,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get audioNotGrantedNote => '音声の許可がないため、この分は「アプリ、システム、その他」に含まれています。';
+
+  @override
+  String get viewProgressButton => '進行状況を見る';
 }

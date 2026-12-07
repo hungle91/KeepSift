@@ -77,5 +77,6 @@
   "homeNoAccessTitle": "Kein Zugriff auf Fotos",
   "homeNoAccessBody": "Erlaube den Zugriff, um Duplikate zu finden. Fotos verlassen dein Gerät nie.",
   "homeNoAccessButton": "Zugriff erlauben",
-  "audioNotGrantedNote": "Der Audiozugriff ist nicht erlaubt, deshalb zählt dieser Teil zu „Apps, System und Sonstiges“."
+  "audioNotGrantedNote": "Der Audiozugriff ist nicht erlaubt, deshalb zählt dieser Teil zu „Apps, System und Sonstiges“.",
+  "viewProgressButton": "Fortschritt ansehen"
 }

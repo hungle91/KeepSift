@@ -77,5 +77,6 @@
   "homeNoAccessTitle": "Fotoğraflara erişim izni yok",
   "homeNoAccessBody": "Kopyaları bulmak için erişime izin verin. Fotoğraflar telefonunuzdan çıkmaz.",
   "homeNoAccessButton": "Erişime izin ver",
-  "audioNotGrantedNote": "Ses izni verilmediği için bu bölüm “Uygulamalar, sistem ve diğer” içinde sayılıyor."
+  "audioNotGrantedNote": "Ses izni verilmediği için bu bölüm “Uygulamalar, sistem ve diğer” içinde sayılıyor.",
+  "viewProgressButton": "İlerlemeyi gör"
 }

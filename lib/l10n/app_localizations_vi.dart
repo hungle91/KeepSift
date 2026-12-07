@@ -328,4 +328,7 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get audioNotGrantedNote =>
       'Chưa cấp quyền âm thanh nên phần này đang tính vào “Ứng dụng, hệ thống, khác”.';
+
+  @override
+  String get viewProgressButton => 'Xem tiến trình';
 }

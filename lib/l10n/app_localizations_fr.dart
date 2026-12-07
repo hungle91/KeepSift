@@ -365,4 +365,7 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get audioNotGrantedNote =>
       'L\'accès à l\'audio n\'est pas autorisé : cette part est comptée dans « Applis, système et autres ».';
+
+  @override
+  String get viewProgressButton => 'Voir la progression';
 }

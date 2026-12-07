@@ -6,6 +6,7 @@ import '../data/permission_repository.dart';
 import '../l10n/app_localizations.dart';
 import '../logic/media_permission_view_model.dart';
 import '../logic/scan_view_model.dart';
+import '../logic/scan_stage_name.dart';
 import 'state_view.dart';
 import 'theme.dart';
 
@@ -203,7 +204,7 @@ class _Preparing extends StatelessWidget {
     spacing: Space.s16,
     children: [
       Text(title, style: Theme.of(context).textTheme.titleMedium),
-      _Bar(label: title),
+      ScanBar(label: title),
     ],
   );
 }
@@ -228,7 +229,7 @@ class _Progress extends StatelessWidget {
                 .copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
           ),
         ),
-        _Bar(
+        ScanBar(
           label: l10n.scanProgressLabel,
           value: (progress.done / progress.total).clamp(0, 1),
         ),
@@ -237,8 +238,8 @@ class _Progress extends StatelessWidget {
   }
 }
 
-class _Bar extends StatelessWidget {
-  const _Bar({required this.label, this.value});
+class ScanBar extends StatelessWidget {
+  const ScanBar({super.key, required this.label, this.value});
 
   final String label;
 
@@ -265,12 +266,6 @@ class _Stages extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final names = {
-      ScanStage.indexing: l10n.scanStageIndexing,
-      ScanStage.quickHash: l10n.scanStageQuickHash,
-      ScanStage.fullHash: l10n.scanStageFullHash,
-      ScanStage.burst: l10n.scanStageBurst,
-    };
     return Card(
       elevation: 0,
       margin: EdgeInsets.zero,
@@ -301,7 +296,7 @@ class _Stages extends StatelessWidget {
                     ),
                     Expanded(
                       child: Text(
-                        names[stage]!,
+                        scanStageName(l10n, stage),
                         style: theme.textTheme.bodyLarge!.copyWith(
                           fontWeight: stage == current
                               ? FontWeight.w600

@@ -354,6 +354,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get audioNotGrantedNote =>
       'Audio access is not allowed, so this part is counted in “Apps, system and other”.';
+
+  @override
+  String get viewProgressButton => 'View progress';
 }
 
 /// The translations for English (`en_XA`).
@@ -710,4 +713,7 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
   @override
   String get audioNotGrantedNote =>
       '[Åûðîö åççéšš îš ñöţ åļļöŵéð, šö ţĥîš þåŕţ îš çöûñţéð îñ “Åþþš, šýšţéɱ åñð öţĥéŕ”.~~~~~~~~~~~~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get viewProgressButton => '[Ṽîéŵ þŕöĝŕéšš~~~]';
 }

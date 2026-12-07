@@ -77,5 +77,6 @@
   "homeNoAccessTitle": "Pas d'accès aux photos",
   "homeNoAccessBody": "Autorisez l'accès pour trouver les doublons. Les photos ne quittent jamais votre téléphone.",
   "homeNoAccessButton": "Autoriser l'accès",
-  "audioNotGrantedNote": "L'accès à l'audio n'est pas autorisé : cette part est comptée dans « Applis, système et autres »."
+  "audioNotGrantedNote": "L'accès à l'audio n'est pas autorisé : cette part est comptée dans « Applis, système et autres ».",
+  "viewProgressButton": "Voir la progression"
 }

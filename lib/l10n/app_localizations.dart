@@ -611,6 +611,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Audio access is not allowed, so this part is counted in “Apps, system and other”.'**
   String get audioNotGrantedNote;
+
+  /// Replaces the Scan button on Home while a scan is running; opens the scanning screen. Max 20 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'View progress'**
+  String get viewProgressButton;
 }
 
 class _AppLocalizationsDelegate

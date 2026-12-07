@@ -77,5 +77,6 @@
   "homeNoAccessTitle": "沒有檢視相片的權限",
   "homeNoAccessBody": "允許存取以尋找重複項目。相片不會離開你的手機。",
   "homeNoAccessButton": "授予權限",
-  "audioNotGrantedNote": "未授予音訊權限，因此這部分計入「應用程式、系統和其他」。"
+  "audioNotGrantedNote": "未授予音訊權限，因此這部分計入「應用程式、系統和其他」。",
+  "viewProgressButton": "查看進度"
 }

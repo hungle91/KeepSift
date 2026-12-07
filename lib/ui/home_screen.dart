@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -13,6 +14,7 @@ import '../logic/other_bytes.dart';
 import '../logic/scan_view_model.dart';
 import 'category_row.dart';
 import 'limited_access_banner.dart';
+import '../logic/scan_stage_name.dart';
 import 'scan_screen.dart';
 import 'state_view.dart';
 import 'status_banner.dart';
@@ -65,6 +67,7 @@ class _HomeBodyState extends State<_HomeBody> with WidgetsBindingObserver {
     final summary = model.summary;
     // With no figures at all the retry button is the screen's one filled button.
     final noFigures = summary == null && model.failed;
+    final scanning = context.select<ScanViewModel, bool>((m) => m.running);
     final access = context.watch<MediaPermissionViewModel>().state;
     final noAccess =
         access == MediaPermission.denied ||
@@ -108,6 +111,7 @@ class _HomeBodyState extends State<_HomeBody> with WidgetsBindingObserver {
                     ),
                     sliver: SliverList.list(
                       children: [
+                        const _ScanningCard(),
                         const _LimitedAccess(),
                         if (model.failed) ...[
                           StatusBanner(
@@ -153,14 +157,18 @@ class _HomeBodyState extends State<_HomeBody> with WidgetsBindingObserver {
                 ),
                 child: FilledButton(
                   onPressed: () {
-                    unawaited(context.read<ScanViewModel>().start());
+                    if (!scanning) {
+                      unawaited(context.read<ScanViewModel>().start());
+                    }
                     Navigator.of(context).push(ScanScreen.page());
                   },
                   style: FilledButton.styleFrom(
                     minimumSize: const Size.fromHeight(56),
                     textStyle: Theme.of(context).textTheme.titleMedium,
                   ),
-                  child: Text(l10n.scanButton),
+                  child: Text(
+                    scanning ? l10n.viewProgressButton : l10n.scanButton,
+                  ),
                 ),
               ),
             ),
@@ -316,6 +324,62 @@ class _LimitedAccess extends StatelessWidget {
   }
 }
 
+/// Shown on top while a scan runs, also when S03 was left.
+class _ScanningCard extends StatelessWidget {
+  const _ScanningCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final scan = context.watch<ScanViewModel>();
+    if (!scan.running) return const SizedBox();
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final progress = scan.progress;
+    final known = progress != null && progress.total > 0;
+    final number = NumberFormat.decimalPattern(l10n.localeName).format;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: Space.s16),
+      child: Card(
+        elevation: 0,
+        margin: EdgeInsets.zero,
+        color: theme.colorScheme.surfaceContainerLow,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(Radii.md),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(Space.s16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: Space.s8,
+            children: [
+              Text(l10n.scanTitle, style: theme.textTheme.titleMedium),
+              Text(
+                known
+                    ? l10n.scanNotificationProgress(
+                        scanStageName(l10n, progress.stage),
+                        number(progress.done),
+                        number(progress.total),
+                      )
+                    : l10n.scanPreparing,
+                style: theme.textTheme.bodyMedium!.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                ),
+              ),
+              ScanBar(
+                label: l10n.scanProgressLabel,
+                value: known
+                    ? (progress.done / progress.total).clamp(0, 1)
+                    : null,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// The scan result card, or an info card when nothing was scanned or found.
 /// Until the stored result is known nothing shows.
 class _ScanSuggestion extends StatelessWidget {
@@ -327,7 +391,9 @@ class _ScanSuggestion extends StatelessWidget {
     final scan = context.watch<ScanViewModel>();
     final result = scan.result;
     final Widget card;
-    if (result != null && result.groups.isNotEmpty) {
+    if (scan.running) {
+      return const SizedBox();
+    } else if (result != null && result.groups.isNotEmpty) {
       card = SuggestionCard(
         title: l10n.suggestionDuplicatesTitle(
           result.groups.length,

@@ -333,4 +333,7 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get audioNotGrantedNote =>
       'Kebenaran audio belum diberi, jadi bahagian ini dikira dalam “Apl, sistem dan lain-lain”.';
+
+  @override
+  String get viewProgressButton => 'Lihat kemajuan';
 }

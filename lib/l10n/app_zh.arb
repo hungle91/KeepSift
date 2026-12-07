@@ -77,5 +77,6 @@
   "homeNoAccessTitle": "没有查看照片的权限",
   "homeNoAccessBody": "允许访问以查找重复项。照片不会离开你的手机。",
   "homeNoAccessButton": "授予权限",
-  "audioNotGrantedNote": "未授予音频权限，因此这部分计入“应用、系统和其他”。"
+  "audioNotGrantedNote": "未授予音频权限，因此这部分计入“应用、系统和其他”。",
+  "viewProgressButton": "查看进度"
 }

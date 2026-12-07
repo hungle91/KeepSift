@@ -353,4 +353,7 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get audioNotGrantedNote =>
       'ऑडियो की अनुमति नहीं दी गई है, इसलिए यह हिस्सा “ऐप्स, सिस्टम और अन्य” में गिना जा रहा है।';
+
+  @override
+  String get viewProgressButton => 'प्रगति देखें';
 }

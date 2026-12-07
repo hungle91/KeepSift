@@ -77,5 +77,6 @@
   "homeNoAccessTitle": "Tiada kebenaran melihat foto",
   "homeNoAccessBody": "Benarkan akses untuk mencari pendua. Foto tidak keluar dari telefon.",
   "homeNoAccessButton": "Beri kebenaran",
-  "audioNotGrantedNote": "Kebenaran audio belum diberi, jadi bahagian ini dikira dalam “Apl, sistem dan lain-lain”."
+  "audioNotGrantedNote": "Kebenaran audio belum diberi, jadi bahagian ini dikira dalam “Apl, sistem dan lain-lain”.",
+  "viewProgressButton": "Lihat kemajuan"
 }

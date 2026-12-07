@@ -77,5 +77,6 @@
   "homeNoAccessTitle": "Sem permissão para ver fotos",
   "homeNoAccessBody": "Permita o acesso para encontrar duplicadas. As fotos nunca saem do celular.",
   "homeNoAccessButton": "Permitir acesso",
-  "audioNotGrantedNote": "A permissão de áudio não foi concedida, então esta parte é contada em “Apps, sistema e outros”."
+  "audioNotGrantedNote": "A permissão de áudio não foi concedida, então esta parte é contada em “Apps, sistema e outros”.",
+  "viewProgressButton": "Ver progresso"
 }

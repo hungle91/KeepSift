@@ -77,5 +77,6 @@
   "homeNoAccessTitle": "Nessun permesso per le foto",
   "homeNoAccessBody": "Consenti l'accesso per trovare i duplicati. Le foto non lasciano mai il telefono.",
   "homeNoAccessButton": "Consenti accesso",
-  "audioNotGrantedNote": "Il permesso audio non è stato concesso, quindi questa parte è conteggiata in «App, sistema e altro»."
+  "audioNotGrantedNote": "Il permesso audio non è stato concesso, quindi questa parte è conteggiata in «App, sistema e altro».",
+  "viewProgressButton": "Vedi avanzamento"
 }

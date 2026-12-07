@@ -355,4 +355,7 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get audioNotGrantedNote =>
       'Ses izni verilmediği için bu bölüm “Uygulamalar, sistem ve diğer” içinde sayılıyor.';
+
+  @override
+  String get viewProgressButton => 'İlerlemeyi gör';
 }

@@ -77,5 +77,6 @@
   "homeNoAccessTitle": "写真へのアクセスが許可されていません",
   "homeNoAccessBody": "重複を見つけるにはアクセスを許可してください。写真が端末の外に出ることはありません。",
   "homeNoAccessButton": "許可する",
-  "audioNotGrantedNote": "音声の許可がないため、この分は「アプリ、システム、その他」に含まれています。"
+  "audioNotGrantedNote": "音声の許可がないため、この分は「アプリ、システム、その他」に含まれています。",
+  "viewProgressButton": "進行状況を見る"
 }

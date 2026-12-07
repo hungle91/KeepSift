@@ -333,4 +333,7 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get audioNotGrantedNote =>
       'Izin audio belum diberikan, jadi bagian ini dihitung dalam “Aplikasi, sistem, dan lainnya”.';
+
+  @override
+  String get viewProgressButton => 'Lihat progres';
 }

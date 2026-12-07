@@ -77,5 +77,6 @@
   "homeNoAccessTitle": "Belum ada izin melihat foto",
   "homeNoAccessBody": "Izinkan akses untuk menemukan duplikat. Foto tidak pernah keluar dari ponsel.",
   "homeNoAccessButton": "Beri izin",
-  "audioNotGrantedNote": "Izin audio belum diberikan, jadi bagian ini dihitung dalam “Aplikasi, sistem, dan lainnya”."
+  "audioNotGrantedNote": "Izin audio belum diberikan, jadi bagian ini dihitung dalam “Aplikasi, sistem, dan lainnya”.",
+  "viewProgressButton": "Lihat progres"
 }

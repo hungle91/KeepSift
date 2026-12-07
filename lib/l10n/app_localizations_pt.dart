@@ -362,4 +362,7 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get audioNotGrantedNote =>
       'A permissão de áudio não foi concedida, então esta parte é contada em “Apps, sistema e outros”.';
+
+  @override
+  String get viewProgressButton => 'Ver progresso';
 }

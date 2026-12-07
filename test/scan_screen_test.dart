@@ -234,10 +234,11 @@ void main() {
 
     await tester.pageBack();
     await tester.pump(const Duration(milliseconds: 500));
-    expect(scanButton, findsOneWidget);
+    final viewProgress = find.widgetWithText(FilledButton, 'View progress');
+    expect(viewProgress, findsOneWidget);
     expect(scan.cancels, 0);
 
-    await tester.tap(scanButton);
+    await tester.tap(viewProgress);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
     expect(scan.starts, 1);

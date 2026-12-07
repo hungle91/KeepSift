@@ -77,5 +77,6 @@
   "homeNoAccessTitle": "Geen toegang tot foto's",
   "homeNoAccessBody": "Sta toegang toe om dubbele foto's te vinden. Foto's verlaten je telefoon nooit.",
   "homeNoAccessButton": "Toegang toestaan",
-  "audioNotGrantedNote": "Audiotoegang is niet toegestaan, dus dit deel telt mee bij “Apps, systeem en overig”."
+  "audioNotGrantedNote": "Audiotoegang is niet toegestaan, dus dit deel telt mee bij “Apps, systeem en overig”.",
+  "viewProgressButton": "Voortgang bekijken"
 }

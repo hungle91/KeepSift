@@ -77,5 +77,6 @@
   "homeNoAccessTitle": "Brak dostępu do zdjęć",
   "homeNoAccessBody": "Zezwól na dostęp, aby znajdować duplikaty. Zdjęcia nigdy nie opuszczają telefonu.",
   "homeNoAccessButton": "Zezwól na dostęp",
-  "audioNotGrantedNote": "Brak uprawnień do dźwięku, więc ta część jest wliczona do „Aplikacje, system i inne”."
+  "audioNotGrantedNote": "Brak uprawnień do dźwięku, więc ta część jest wliczona do „Aplikacje, system i inne”.",
+  "viewProgressButton": "Zobacz postęp"
 }

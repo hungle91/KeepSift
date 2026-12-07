@@ -356,4 +356,7 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get audioNotGrantedNote =>
       'Audiotoegang is niet toegestaan, dus dit deel telt mee bij “Apps, systeem en overig”.';
+
+  @override
+  String get viewProgressButton => 'Voortgang bekijken';
 }

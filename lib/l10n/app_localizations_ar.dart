@@ -383,4 +383,7 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get audioNotGrantedNote =>
       'لم يتم منح إذن الصوت، لذا يُحتسب هذا الجزء ضمن «التطبيقات والنظام وأخرى».';
+
+  @override
+  String get viewProgressButton => 'عرض التقدم';
 }

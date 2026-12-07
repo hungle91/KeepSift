@@ -318,4 +318,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get audioNotGrantedNote => '오디오 권한이 없어 이 부분은 “앱, 시스템 및 기타”에 포함됩니다.';
+
+  @override
+  String get viewProgressButton => '진행 상황 보기';
 }

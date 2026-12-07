@@ -363,4 +363,7 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get audioNotGrantedNote =>
       'Il permesso audio non è stato concesso, quindi questa parte è conteggiata in «App, sistema e altro».';
+
+  @override
+  String get viewProgressButton => 'Vedi avanzamento';
 }

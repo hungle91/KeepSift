@@ -328,4 +328,7 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get audioNotGrantedNote =>
       'ยังไม่ได้อนุญาตเสียง ส่วนนี้จึงนับรวมใน “แอป ระบบ และอื่นๆ”';
+
+  @override
+  String get viewProgressButton => 'ดูความคืบหน้า';
 }
