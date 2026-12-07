@@ -69,5 +69,7 @@
   "suggestionDuplicatesTitle": "{count, plural, one{{count} gruppo di foto duplicate · {size}} many{{count} di gruppi di foto duplicate · {size}} other{{count} gruppi di foto duplicate · {size}}}",
   "suggestionDuplicatesBody": "Risultato dell'ultima scansione",
   "neverScannedTitle": "Nessuna scansione ancora",
-  "neverScannedBody": "Scansiona per trovare foto duplicate e scatti in sequenza. Le foto non lasciano mai il dispositivo."
+  "neverScannedBody": "Scansiona per trovare foto duplicate e scatti in sequenza. Le foto non lasciano mai il dispositivo.",
+  "noDuplicatesTitle": "Nessun duplicato trovato",
+  "noDuplicatesBody": "L'ultima scansione non ha trovato foto duplicate né scatti in sequenza."
 }

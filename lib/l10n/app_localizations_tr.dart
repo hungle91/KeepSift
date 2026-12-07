@@ -327,4 +327,11 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get neverScannedBody =>
       'Yinelenen ve seri çekim fotoğrafları bulmak için tara. Fotoğraflar cihazından asla çıkmaz.';
+
+  @override
+  String get noDuplicatesTitle => 'Yinelenen bulunamadı';
+
+  @override
+  String get noDuplicatesBody =>
+      'Son tarama yinelenen veya seri çekim fotoğraf bulmadı.';
 }

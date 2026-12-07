@@ -69,5 +69,7 @@
   "suggestionDuplicatesTitle": "{count, plural, one{{count} grupo de fotos duplicadas · {size}} many{{count} de grupos de fotos duplicadas · {size}} other{{count} grupos de fotos duplicadas · {size}}}",
   "suggestionDuplicatesBody": "Resultado da última verificação",
   "neverScannedTitle": "Ainda não verificado",
-  "neverScannedBody": "Verifique para encontrar fotos duplicadas e sequências. As fotos nunca saem do seu dispositivo."
+  "neverScannedBody": "Verifique para encontrar fotos duplicadas e sequências. As fotos nunca saem do seu dispositivo.",
+  "noDuplicatesTitle": "Nenhuma duplicata encontrada",
+  "noDuplicatesBody": "A última verificação não encontrou fotos duplicadas nem sequências."
 }

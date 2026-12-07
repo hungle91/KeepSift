@@ -238,7 +238,7 @@ void main() {
       expect(find.text('From the last scan'), findsNothing);
     });
 
-    testWidgets('scan found no groups: no card', (tester) async {
+    testWidgets('scan found no groups: no-duplicates card', (tester) async {
       final empty = ScanResult(
         groups: [],
         bytesReclaimable: 0,
@@ -251,6 +251,13 @@ void main() {
         scan: FakeScanRepository(stored: empty),
       );
 
+      await tester.pump();
+
+      expect(find.text('No duplicates found'), findsOneWidget);
+      expect(
+        find.text('The last scan found no duplicate or burst photos.'),
+        findsOneWidget,
+      );
       expect(find.text(neverScanned), findsNothing);
       expect(find.textContaining('duplicate photo group'), findsNothing);
     });

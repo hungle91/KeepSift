@@ -342,4 +342,11 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get neverScannedBody =>
       'Отсканируйте, чтобы найти дубликаты и серийные снимки. Фото не покидают устройство.';
+
+  @override
+  String get noDuplicatesTitle => 'Дубликатов не найдено';
+
+  @override
+  String get noDuplicatesBody =>
+      'Последнее сканирование не нашло дубликатов и серийных снимков.';
 }

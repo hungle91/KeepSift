@@ -325,4 +325,11 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get neverScannedBody =>
       'डुप्लिकेट और लगातार ली गई फ़ोटो खोजने के लिए स्कैन करें। फ़ोटो आपके डिवाइस से बाहर नहीं जातीं।';
+
+  @override
+  String get noDuplicatesTitle => 'कोई डुप्लिकेट नहीं मिला';
+
+  @override
+  String get noDuplicatesBody =>
+      'पिछले स्कैन में कोई डुप्लिकेट या लगातार ली गई फ़ोटो नहीं मिली।';
 }

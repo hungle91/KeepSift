@@ -248,20 +248,18 @@ class _Categories extends StatelessWidget {
   }
 }
 
-/// The scan result card, or "never scanned" once the stored result is known to
-/// be absent. Until it is known, and for a scan with no groups, nothing shows.
+/// The scan result card, or an info card when nothing was scanned or found.
+/// Until the stored result is known nothing shows.
 class _ScanSuggestion extends StatelessWidget {
   const _ScanSuggestion();
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
     final scan = context.watch<ScanViewModel>();
     final result = scan.result;
     final Widget card;
-    if (result != null) {
-      if (result.groups.isEmpty) return const SizedBox();
+    if (result != null && result.groups.isNotEmpty) {
       card = SuggestionCard(
         title: l10n.suggestionDuplicatesTitle(
           result.groups.length,
@@ -269,37 +267,52 @@ class _ScanSuggestion extends StatelessWidget {
         ),
         body: l10n.suggestionDuplicatesBody,
       );
+    } else if (result != null) {
+      card = _InfoCard(l10n.noDuplicatesTitle, l10n.noDuplicatesBody);
     } else if (scan.resultLoaded) {
-      card = Card(
-        elevation: 0,
-        margin: EdgeInsets.zero,
-        color: theme.colorScheme.surfaceContainerLow,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(Radii.md),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(Space.s16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: Space.s8,
-            children: [
-              Text(l10n.neverScannedTitle, style: theme.textTheme.titleMedium),
-              Text(
-                l10n.neverScannedBody,
-                style: theme.textTheme.bodyMedium!.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-              ),
-            ],
-          ),
-        ),
-      );
+      card = _InfoCard(l10n.neverScannedTitle, l10n.neverScannedBody);
     } else {
       return const SizedBox();
     }
     return Padding(
       padding: const EdgeInsets.only(top: Space.s16),
       child: card,
+    );
+  }
+}
+
+class _InfoCard extends StatelessWidget {
+  const _InfoCard(this.title, this.body);
+
+  final String title;
+  final String body;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Card(
+      elevation: 0,
+      margin: EdgeInsets.zero,
+      color: theme.colorScheme.surfaceContainerLow,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(Radii.md),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(Space.s16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: Space.s8,
+          children: [
+            Text(title, style: theme.textTheme.titleMedium),
+            Text(
+              body,
+              style: theme.textTheme.bodyMedium!.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

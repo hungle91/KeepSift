@@ -23,14 +23,14 @@ Tính năng: F03, F10, F11, F12, F13. Mockup: [s02-home.html](prototype/s02-home
 
 Nội dung 2–5 cuộn được; nút và thanh điều hướng đứng yên.
 
-Thẻ kết quả đọc từ kết quả quét đã lưu (số nhóm và dung lượng lấy lại được), phụ đề "Kết quả lần quét gần nhất" vì kết quả chưa có thời điểm quét `[DECISION]`. Chưa biết kết quả (đang đọc hay đọc lỗi) hoặc lần quét không có nhóm nào thì không hiện thẻ; thẻ chưa mở S04 cho đến khi S04 xong. Số liệu đọc khi mở màn, khi bấm "Thử lại" và khi app trở lại foreground; số liệu lần trước chỉ giữ trong bộ nhớ, và vẫn hiện trong lúc đọc lại. Hàng danh mục chưa mở màn nào cho đến khi S07 và S08 xong; nút Quét vô hiệu cho đến khi S03 xong. Từ 600dp thanh điều hướng thành `NavigationRail` ở cạnh đầu, nội dung rộng tối đa 640dp (áp dụng cho cả S10, S17).
+Thẻ kết quả đọc từ kết quả quét đã lưu (số nhóm và dung lượng lấy lại được), phụ đề "Kết quả lần quét gần nhất" vì kết quả chưa có thời điểm quét `[DECISION]`. Chưa biết kết quả (đang đọc hay đọc lỗi) thì không hiện thẻ; lần quét không có nhóm nào hiện thẻ "Không có ảnh trùng" (không bấm được); thẻ chưa mở S04 cho đến khi S04 xong. Số liệu đọc khi mở màn, khi bấm "Thử lại" và khi app trở lại foreground; số liệu lần trước chỉ giữ trong bộ nhớ, và vẫn hiện trong lúc đọc lại. Hàng danh mục chưa mở màn nào cho đến khi S07 và S08 xong; nút Quét vô hiệu cho đến khi S03 xong. Từ 600dp thanh điều hướng thành `NavigationRail` ở cạnh đầu, nội dung rộng tối đa 640dp (áp dụng cho cả S10, S17).
 
 **Trạng thái**
 
 | Trạng thái | Hiển thị |
 |---|---|
 | Thành công | Như trên |
-| Rỗng (chưa quét) | Thẻ "Chưa quét lần nào" thay các thẻ gợi ý. Thẻ thùng rác ẩn khi thùng rác trống |
+| Rỗng (chưa quét) | Thẻ "Chưa quét lần nào" thay các thẻ gợi ý; quét xong mà không có nhóm thì thẻ "Không có ảnh trùng". Thẻ thùng rác ẩn khi thùng rác trống |
 | Loading | Khung xám theo bố cục, chỉ hiện sau 1 giây; giữ nút Quét ẩn đến khi biết quyền |
 | Đang quét | Thẻ tiến trình trên cùng; nút đổi thành "Xem tiến trình" |
 | Chưa có quyền | Vẫn hiện tổng và dung lượng trống; `StateView` kèm "Cấp quyền" thay danh mục và nút Quét |

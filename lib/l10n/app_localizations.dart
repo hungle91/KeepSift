@@ -563,6 +563,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Scan to find duplicate and burst photos. Photos never leave your device.'**
   String get neverScannedBody;
+
+  /// Title of the card on Home shown when the last scan finished and found no duplicate groups. Max 34 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'No duplicates found'**
+  String get noDuplicatesTitle;
+
+  /// Sentence under the title of the no-duplicates card on Home. Wraps. Max 110 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'The last scan found no duplicate or burst photos.'**
+  String get noDuplicatesBody;
 }
 
 class _AppLocalizationsDelegate

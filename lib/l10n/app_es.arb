@@ -69,5 +69,7 @@
   "suggestionDuplicatesTitle": "{count, plural, one{{count} grupo de fotos duplicadas · {size}} many{{count} de grupos de fotos duplicadas · {size}} other{{count} grupos de fotos duplicadas · {size}}}",
   "suggestionDuplicatesBody": "Resultado del último análisis",
   "neverScannedTitle": "Aún sin analizar",
-  "neverScannedBody": "Analiza para encontrar fotos duplicadas y ráfagas. Las fotos nunca salen de tu dispositivo."
+  "neverScannedBody": "Analiza para encontrar fotos duplicadas y ráfagas. Las fotos nunca salen de tu dispositivo.",
+  "noDuplicatesTitle": "No se encontraron duplicados",
+  "noDuplicatesBody": "El último análisis no encontró fotos duplicadas ni ráfagas."
 }

@@ -328,4 +328,11 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get neverScannedBody =>
       'Scan om dubbele foto\'s en serieopnamen te vinden. Foto\'s verlaten je apparaat nooit.';
+
+  @override
+  String get noDuplicatesTitle => 'Geen duplicaten gevonden';
+
+  @override
+  String get noDuplicatesBody =>
+      'De laatste scan vond geen dubbele foto\'s of serieopnamen.';
 }

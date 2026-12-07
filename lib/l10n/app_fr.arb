@@ -69,5 +69,7 @@
   "suggestionDuplicatesTitle": "{count, plural, one{{count} groupe de photos en double · {size}} many{{count} de groupes de photos en double · {size}} other{{count} groupes de photos en double · {size}}}",
   "suggestionDuplicatesBody": "Résultat de la dernière analyse",
   "neverScannedTitle": "Pas encore analysé",
-  "neverScannedBody": "Lancez une analyse pour trouver les photos en double et les rafales. Les photos ne quittent jamais votre appareil."
+  "neverScannedBody": "Lancez une analyse pour trouver les photos en double et les rafales. Les photos ne quittent jamais votre appareil.",
+  "noDuplicatesTitle": "Aucun doublon trouvé",
+  "noDuplicatesBody": "La dernière analyse n'a trouvé ni photo en double ni rafale."
 }

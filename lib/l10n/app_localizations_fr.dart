@@ -337,4 +337,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get neverScannedBody =>
       'Lancez une analyse pour trouver les photos en double et les rafales. Les photos ne quittent jamais votre appareil.';
+
+  @override
+  String get noDuplicatesTitle => 'Aucun doublon trouvé';
+
+  @override
+  String get noDuplicatesBody =>
+      'La dernière analyse n\'a trouvé ni photo en double ni rafale.';
 }

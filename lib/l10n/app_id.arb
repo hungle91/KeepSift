@@ -69,5 +69,7 @@
   "suggestionDuplicatesTitle": "{count, plural, other{{count} grup foto duplikat · {size}}}",
   "suggestionDuplicatesBody": "Hasil pemindaian terakhir",
   "neverScannedTitle": "Belum pernah dipindai",
-  "neverScannedBody": "Pindai untuk menemukan foto duplikat dan foto beruntun. Foto tidak pernah keluar dari perangkat Anda."
+  "neverScannedBody": "Pindai untuk menemukan foto duplikat dan foto beruntun. Foto tidak pernah keluar dari perangkat Anda.",
+  "noDuplicatesTitle": "Tidak ada duplikat",
+  "noDuplicatesBody": "Pemindaian terakhir tidak menemukan foto duplikat atau beruntun."
 }

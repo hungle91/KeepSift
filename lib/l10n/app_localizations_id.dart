@@ -305,4 +305,11 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get neverScannedBody =>
       'Pindai untuk menemukan foto duplikat dan foto beruntun. Foto tidak pernah keluar dari perangkat Anda.';
+
+  @override
+  String get noDuplicatesTitle => 'Tidak ada duplikat';
+
+  @override
+  String get noDuplicatesBody =>
+      'Pemindaian terakhir tidak menemukan foto duplikat atau beruntun.';
 }

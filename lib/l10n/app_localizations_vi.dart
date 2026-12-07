@@ -300,4 +300,11 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get neverScannedBody =>
       'Quét để tìm ảnh trùng và ảnh chụp liên tiếp. Ảnh không rời máy.';
+
+  @override
+  String get noDuplicatesTitle => 'Không có ảnh trùng';
+
+  @override
+  String get noDuplicatesBody =>
+      'Lần quét gần nhất không tìm thấy ảnh trùng hay ảnh chụp liên tiếp.';
 }

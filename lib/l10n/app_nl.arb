@@ -69,5 +69,7 @@
   "suggestionDuplicatesTitle": "{count, plural, one{{count} groep dubbele foto's · {size}} other{{count} groepen dubbele foto's · {size}}}",
   "suggestionDuplicatesBody": "Resultaat van de laatste scan",
   "neverScannedTitle": "Nog niet gescand",
-  "neverScannedBody": "Scan om dubbele foto's en serieopnamen te vinden. Foto's verlaten je apparaat nooit."
+  "neverScannedBody": "Scan om dubbele foto's en serieopnamen te vinden. Foto's verlaten je apparaat nooit.",
+  "noDuplicatesTitle": "Geen duplicaten gevonden",
+  "noDuplicatesBody": "De laatste scan vond geen dubbele foto's of serieopnamen."
 }

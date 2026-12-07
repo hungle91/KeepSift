@@ -326,6 +326,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get neverScannedBody =>
       'Scan to find duplicate and burst photos. Photos never leave your device.';
+
+  @override
+  String get noDuplicatesTitle => 'No duplicates found';
+
+  @override
+  String get noDuplicatesBody =>
+      'The last scan found no duplicate or burst photos.';
 }
 
 /// The translations for English (`en_XA`).
@@ -654,4 +661,11 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
   @override
   String get neverScannedBody =>
       '[Šçåñ ţö ƒîñð ðûþļîçåţé åñð ƀûŕšţ þĥöţöš. Þĥöţöš ñéṽéŕ ļéåṽé ýöûŕ ðéṽîçé.~~~~~~~~~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get noDuplicatesTitle => '[Ñö ðûþļîçåţéš ƒöûñð~~~~~]';
+
+  @override
+  String get noDuplicatesBody =>
+      '[Ţĥé ļåšţ šçåñ ƒöûñð ñö ðûþļîçåţé öŕ ƀûŕšţ þĥöţöš.~~~~~~~~~~~~~~~~]';
 }

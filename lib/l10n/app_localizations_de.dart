@@ -328,4 +328,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get neverScannedBody =>
       'Scanne, um doppelte Fotos und Serienbilder zu finden. Fotos verlassen dein Gerät nie.';
+
+  @override
+  String get noDuplicatesTitle => 'Keine Duplikate gefunden';
+
+  @override
+  String get noDuplicatesBody =>
+      'Der letzte Scan hat keine doppelten Fotos oder Serienbilder gefunden.';
 }

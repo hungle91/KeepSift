@@ -334,4 +334,11 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get neverScannedBody =>
       'Verifique para encontrar fotos duplicadas e sequências. As fotos nunca saem do seu dispositivo.';
+
+  @override
+  String get noDuplicatesTitle => 'Nenhuma duplicata encontrada';
+
+  @override
+  String get noDuplicatesBody =>
+      'A última verificação não encontrou fotos duplicadas nem sequências.';
 }

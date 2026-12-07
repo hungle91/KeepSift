@@ -305,4 +305,11 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get neverScannedBody =>
       'Imbas untuk mencari foto pendua dan foto berturutan. Foto tidak pernah meninggalkan peranti anda.';
+
+  @override
+  String get noDuplicatesTitle => 'Tiada pendua ditemui';
+
+  @override
+  String get noDuplicatesBody =>
+      'Imbasan terakhir tidak menemui foto pendua atau berturutan.';
 }

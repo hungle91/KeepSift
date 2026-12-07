@@ -69,5 +69,7 @@
   "suggestionDuplicatesTitle": "{count, plural, other{รูปซ้ำ {count} กลุ่ม · {size}}}",
   "suggestionDuplicatesBody": "ผลการสแกนครั้งล่าสุด",
   "neverScannedTitle": "ยังไม่เคยสแกน",
-  "neverScannedBody": "สแกนเพื่อค้นหารูปซ้ำและรูปถ่ายต่อเนื่อง รูปจะไม่ออกจากอุปกรณ์ของคุณ"
+  "neverScannedBody": "สแกนเพื่อค้นหารูปซ้ำและรูปถ่ายต่อเนื่อง รูปจะไม่ออกจากอุปกรณ์ของคุณ",
+  "noDuplicatesTitle": "ไม่พบรูปซ้ำ",
+  "noDuplicatesBody": "การสแกนครั้งล่าสุดไม่พบรูปซ้ำหรือรูปถ่ายต่อเนื่อง"
 }

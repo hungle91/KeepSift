@@ -69,5 +69,7 @@
   "suggestionDuplicatesTitle": "{count, plural, other{{count} nhóm ảnh trùng · {size}}}",
   "suggestionDuplicatesBody": "Kết quả lần quét gần nhất",
   "neverScannedTitle": "Chưa quét lần nào",
-  "neverScannedBody": "Quét để tìm ảnh trùng và ảnh chụp liên tiếp. Ảnh không rời máy."
+  "neverScannedBody": "Quét để tìm ảnh trùng và ảnh chụp liên tiếp. Ảnh không rời máy.",
+  "noDuplicatesTitle": "Không có ảnh trùng",
+  "noDuplicatesBody": "Lần quét gần nhất không tìm thấy ảnh trùng hay ảnh chụp liên tiếp."
 }

@@ -69,5 +69,7 @@
   "suggestionDuplicatesTitle": "{count, plural, one{{count} Gruppe doppelter Fotos · {size}} other{{count} Gruppen doppelter Fotos · {size}}}",
   "suggestionDuplicatesBody": "Ergebnis des letzten Scans",
   "neverScannedTitle": "Noch nicht gescannt",
-  "neverScannedBody": "Scanne, um doppelte Fotos und Serienbilder zu finden. Fotos verlassen dein Gerät nie."
+  "neverScannedBody": "Scanne, um doppelte Fotos und Serienbilder zu finden. Fotos verlassen dein Gerät nie.",
+  "noDuplicatesTitle": "Keine Duplikate gefunden",
+  "noDuplicatesBody": "Der letzte Scan hat keine doppelten Fotos oder Serienbilder gefunden."
 }

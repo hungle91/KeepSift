@@ -69,5 +69,7 @@
   "suggestionDuplicatesTitle": "{count, plural, one{{count} yinelenen fotoğraf grubu · {size}} other{{count} yinelenen fotoğraf grubu · {size}}}",
   "suggestionDuplicatesBody": "Son taramanın sonucu",
   "neverScannedTitle": "Henüz taranmadı",
-  "neverScannedBody": "Yinelenen ve seri çekim fotoğrafları bulmak için tara. Fotoğraflar cihazından asla çıkmaz."
+  "neverScannedBody": "Yinelenen ve seri çekim fotoğrafları bulmak için tara. Fotoğraflar cihazından asla çıkmaz.",
+  "noDuplicatesTitle": "Yinelenen bulunamadı",
+  "noDuplicatesBody": "Son tarama yinelenen veya seri çekim fotoğraf bulmadı."
 }

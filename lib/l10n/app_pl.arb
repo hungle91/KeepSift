@@ -69,5 +69,7 @@
   "suggestionDuplicatesTitle": "{count, plural, one{{count} grupa zduplikowanych zdjęć · {size}} few{{count} grupy zduplikowanych zdjęć · {size}} many{{count} grup zduplikowanych zdjęć · {size}} other{{count} grupy zduplikowanych zdjęć · {size}}}",
   "suggestionDuplicatesBody": "Wynik ostatniego skanowania",
   "neverScannedTitle": "Jeszcze nie skanowano",
-  "neverScannedBody": "Zeskanuj, aby znaleźć duplikaty i zdjęcia seryjne. Zdjęcia nigdy nie opuszczają urządzenia."
+  "neverScannedBody": "Zeskanuj, aby znaleźć duplikaty i zdjęcia seryjne. Zdjęcia nigdy nie opuszczają urządzenia.",
+  "noDuplicatesTitle": "Nie znaleziono duplikatów",
+  "noDuplicatesBody": "Ostatnie skanowanie nie znalazło duplikatów ani zdjęć seryjnych."
 }

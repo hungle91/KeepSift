@@ -300,4 +300,11 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get neverScannedBody =>
       'สแกนเพื่อค้นหารูปซ้ำและรูปถ่ายต่อเนื่อง รูปจะไม่ออกจากอุปกรณ์ของคุณ';
+
+  @override
+  String get noDuplicatesTitle => 'ไม่พบรูปซ้ำ';
+
+  @override
+  String get noDuplicatesBody =>
+      'การสแกนครั้งล่าสุดไม่พบรูปซ้ำหรือรูปถ่ายต่อเนื่อง';
 }

@@ -419,5 +419,13 @@
   "neverScannedBody": "Scan to find duplicate and burst photos. Photos never leave your device.",
   "@neverScannedBody": {
     "description": "Sentence under the title of the never-scanned card on Home: what a scan finds, and that photos stay on the device. Wraps. Max 110 characters."
+  },
+  "noDuplicatesTitle": "No duplicates found",
+  "@noDuplicatesTitle": {
+    "description": "Title of the card on Home shown when the last scan finished and found no duplicate groups. Max 34 characters."
+  },
+  "noDuplicatesBody": "The last scan found no duplicate or burst photos.",
+  "@noDuplicatesBody": {
+    "description": "Sentence under the title of the no-duplicates card on Home. Wraps. Max 110 characters."
   }
 }

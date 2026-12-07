@@ -293,4 +293,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get neverScannedBody => 'スキャンして、重複写真や連写写真を見つけましょう。写真が端末の外に出ることはありません。';
+
+  @override
+  String get noDuplicatesTitle => '重複は見つかりませんでした';
+
+  @override
+  String get noDuplicatesBody => '前回のスキャンでは、重複写真も連写写真も見つかりませんでした。';
 }

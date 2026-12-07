@@ -336,4 +336,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get neverScannedBody =>
       'Analiza para encontrar fotos duplicadas y ráfagas. Las fotos nunca salen de tu dispositivo.';
+
+  @override
+  String get noDuplicatesTitle => 'No se encontraron duplicados';
+
+  @override
+  String get noDuplicatesBody =>
+      'El último análisis no encontró fotos duplicadas ni ráfagas.';
 }

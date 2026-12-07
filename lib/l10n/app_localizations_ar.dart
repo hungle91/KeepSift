@@ -356,4 +356,10 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get neverScannedBody =>
       'افحص للعثور على الصور المكررة والصور المتتابعة. لا تغادر الصور جهازك.';
+
+  @override
+  String get noDuplicatesTitle => 'لم يتم العثور على صور مكررة';
+
+  @override
+  String get noDuplicatesBody => 'لم يجد آخر فحص صورًا مكررة أو متتابعة.';
 }

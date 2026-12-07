@@ -294,4 +294,10 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get neverScannedBody =>
       '검사하여 중복 사진과 연속 촬영 사진을 찾아보세요. 사진은 기기를 벗어나지 않습니다.';
+
+  @override
+  String get noDuplicatesTitle => '중복 항목이 없습니다';
+
+  @override
+  String get noDuplicatesBody => '마지막 검사에서 중복 사진이나 연속 촬영 사진을 찾지 못했습니다.';
 }

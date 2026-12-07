@@ -343,4 +343,11 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get neverScannedBody =>
       'Zeskanuj, aby znaleźć duplikaty i zdjęcia seryjne. Zdjęcia nigdy nie opuszczają urządzenia.';
+
+  @override
+  String get noDuplicatesTitle => 'Nie znaleziono duplikatów';
+
+  @override
+  String get noDuplicatesBody =>
+      'Ostatnie skanowanie nie znalazło duplikatów ani zdjęć seryjnych.';
 }

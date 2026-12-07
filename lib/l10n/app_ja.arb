@@ -69,5 +69,7 @@
   "suggestionDuplicatesTitle": "{count, plural, other{重複写真 {count} グループ · {size}}}",
   "suggestionDuplicatesBody": "前回のスキャン結果",
   "neverScannedTitle": "まだスキャンしていません",
-  "neverScannedBody": "スキャンして、重複写真や連写写真を見つけましょう。写真が端末の外に出ることはありません。"
+  "neverScannedBody": "スキャンして、重複写真や連写写真を見つけましょう。写真が端末の外に出ることはありません。",
+  "noDuplicatesTitle": "重複は見つかりませんでした",
+  "noDuplicatesBody": "前回のスキャンでは、重複写真も連写写真も見つかりませんでした。"
 }

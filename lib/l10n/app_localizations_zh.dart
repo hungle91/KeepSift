@@ -293,6 +293,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get neverScannedBody => '扫描以查找重复照片和连拍照片。照片不会离开你的设备。';
+
+  @override
+  String get noDuplicatesTitle => '未发现重复';
+
+  @override
+  String get noDuplicatesBody => '上次扫描没有发现重复照片或连拍照片。';
 }
 
 /// The translations for Chinese, as used in Taiwan, using the Han script (`zh_Hant_TW`).
@@ -583,4 +589,10 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get neverScannedBody => '掃描以找出重複照片和連拍照片。照片不會離開你的裝置。';
+
+  @override
+  String get noDuplicatesTitle => '未發現重複';
+
+  @override
+  String get noDuplicatesBody => '上次掃描沒有發現重複照片或連拍照片。';
 }

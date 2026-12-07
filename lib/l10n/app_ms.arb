@@ -69,5 +69,7 @@
   "suggestionDuplicatesTitle": "{count, plural, other{{count} kumpulan foto pendua · {size}}}",
   "suggestionDuplicatesBody": "Keputusan imbasan terakhir",
   "neverScannedTitle": "Belum pernah diimbas",
-  "neverScannedBody": "Imbas untuk mencari foto pendua dan foto berturutan. Foto tidak pernah meninggalkan peranti anda."
+  "neverScannedBody": "Imbas untuk mencari foto pendua dan foto berturutan. Foto tidak pernah meninggalkan peranti anda.",
+  "noDuplicatesTitle": "Tiada pendua ditemui",
+  "noDuplicatesBody": "Imbasan terakhir tidak menemui foto pendua atau berturutan."
 }

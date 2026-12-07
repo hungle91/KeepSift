@@ -335,4 +335,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get neverScannedBody =>
       'Scansiona per trovare foto duplicate e scatti in sequenza. Le foto non lasciano mai il dispositivo.';
+
+  @override
+  String get noDuplicatesTitle => 'Nessun duplicato trovato';
+
+  @override
+  String get noDuplicatesBody =>
+      'L\'ultima scansione non ha trovato foto duplicate né scatti in sequenza.';
 }
