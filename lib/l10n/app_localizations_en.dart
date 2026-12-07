@@ -542,6 +542,45 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get otherSheetGotIt => 'Got it';
+
+  @override
+  String compareTitle(int position, int total) {
+    return 'Compare · $position / $total';
+  }
+
+  @override
+  String get compareTitleSingle => 'Photo';
+
+  @override
+  String get comparePrevious => 'Previous photo';
+
+  @override
+  String get compareNext => 'Next photo';
+
+  @override
+  String get compareErrorTitle => 'Can’t open the photo';
+
+  @override
+  String get compareErrorBody => 'The file may have been deleted or damaged.';
+
+  @override
+  String get compareBack => 'Back';
+
+  @override
+  String compareInfoTime(int width, int height, String size, DateTime when) {
+    final intl.DateFormat whenDateFormat = intl.DateFormat.Hms(localeName);
+    final String whenString = whenDateFormat.format(when);
+
+    return '$width × $height · $size · $whenString';
+  }
+
+  @override
+  String compareInfoDate(int width, int height, String size, DateTime when) {
+    final intl.DateFormat whenDateFormat = intl.DateFormat.yMd(localeName);
+    final String whenString = whenDateFormat.format(when);
+
+    return '$width × $height · $size · $whenString';
+  }
 }
 
 /// The translations for English (`en_XA`).
@@ -1089,4 +1128,44 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
   @override
   String get otherSheetGotIt => '[Ĝöţ îţ~]';
+
+  @override
+  String compareTitle(int position, int total) {
+    return '[Çöɱþåŕé · $position / $total~~~]';
+  }
+
+  @override
+  String get compareTitleSingle => '[Þĥöţö]';
+
+  @override
+  String get comparePrevious => '[Þŕéṽîöûš þĥöţö~~~]';
+
+  @override
+  String get compareNext => '[Ñéẋţ þĥöţö~~]';
+
+  @override
+  String get compareErrorTitle => '[Çåñ’ţ öþéñ ţĥé þĥöţö~~~~~]';
+
+  @override
+  String get compareErrorBody =>
+      '[Ţĥé ƒîļé ɱåý ĥåṽé ƀééñ ðéļéţéð öŕ ðåɱåĝéð.~~~~~~~~~~~~~]';
+
+  @override
+  String get compareBack => '[Ɓåçķ]';
+
+  @override
+  String compareInfoTime(int width, int height, String size, DateTime when) {
+    final intl.DateFormat whenDateFormat = intl.DateFormat.Hms(localeName);
+    final String whenString = whenDateFormat.format(when);
+
+    return '[$width × $height · $size · $whenString~~]';
+  }
+
+  @override
+  String compareInfoDate(int width, int height, String size, DateTime when) {
+    final intl.DateFormat whenDateFormat = intl.DateFormat.yMd(localeName);
+    final String whenString = whenDateFormat.format(when);
+
+    return '[$width × $height · $size · $whenString~~]';
+  }
 }

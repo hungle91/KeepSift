@@ -497,4 +497,43 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get otherSheetGotIt => '확인';
+
+  @override
+  String compareTitle(int position, int total) {
+    return '비교 · $position / $total';
+  }
+
+  @override
+  String get compareTitleSingle => '사진';
+
+  @override
+  String get comparePrevious => '이전 사진';
+
+  @override
+  String get compareNext => '다음 사진';
+
+  @override
+  String get compareErrorTitle => '사진을 열 수 없습니다';
+
+  @override
+  String get compareErrorBody => '파일이 삭제되었거나 손상되었을 수 있습니다.';
+
+  @override
+  String get compareBack => '뒤로';
+
+  @override
+  String compareInfoTime(int width, int height, String size, DateTime when) {
+    final intl.DateFormat whenDateFormat = intl.DateFormat.Hms(localeName);
+    final String whenString = whenDateFormat.format(when);
+
+    return '$width × $height · $size · $whenString';
+  }
+
+  @override
+  String compareInfoDate(int width, int height, String size, DateTime when) {
+    final intl.DateFormat whenDateFormat = intl.DateFormat.yMd(localeName);
+    final String whenString = whenDateFormat.format(when);
+
+    return '$width × $height · $size · $whenString';
+  }
 }

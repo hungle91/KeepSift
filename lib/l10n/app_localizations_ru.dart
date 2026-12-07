@@ -571,4 +571,43 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get otherSheetGotIt => 'Понятно';
+
+  @override
+  String compareTitle(int position, int total) {
+    return 'Сравнение · $position / $total';
+  }
+
+  @override
+  String get compareTitleSingle => 'Фото';
+
+  @override
+  String get comparePrevious => 'Предыдущее фото';
+
+  @override
+  String get compareNext => 'Следующее фото';
+
+  @override
+  String get compareErrorTitle => 'Не удалось открыть фото';
+
+  @override
+  String get compareErrorBody => 'Файл мог быть удалён или повреждён.';
+
+  @override
+  String get compareBack => 'Назад';
+
+  @override
+  String compareInfoTime(int width, int height, String size, DateTime when) {
+    final intl.DateFormat whenDateFormat = intl.DateFormat.Hms(localeName);
+    final String whenString = whenDateFormat.format(when);
+
+    return '$width × $height · $size · $whenString';
+  }
+
+  @override
+  String compareInfoDate(int width, int height, String size, DateTime when) {
+    final intl.DateFormat whenDateFormat = intl.DateFormat.yMd(localeName);
+    final String whenString = whenDateFormat.format(when);
+
+    return '$width × $height · $size · $whenString';
+  }
 }

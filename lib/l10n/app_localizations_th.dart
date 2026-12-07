@@ -509,4 +509,43 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get otherSheetGotIt => 'เข้าใจแล้ว';
+
+  @override
+  String compareTitle(int position, int total) {
+    return 'เปรียบเทียบ · $position / $total';
+  }
+
+  @override
+  String get compareTitleSingle => 'รูปภาพ';
+
+  @override
+  String get comparePrevious => 'รูปก่อนหน้า';
+
+  @override
+  String get compareNext => 'รูปถัดไป';
+
+  @override
+  String get compareErrorTitle => 'เปิดรูปภาพไม่ได้';
+
+  @override
+  String get compareErrorBody => 'ไฟล์อาจถูกลบหรือเสียหาย';
+
+  @override
+  String get compareBack => 'กลับ';
+
+  @override
+  String compareInfoTime(int width, int height, String size, DateTime when) {
+    final intl.DateFormat whenDateFormat = intl.DateFormat.Hms(localeName);
+    final String whenString = whenDateFormat.format(when);
+
+    return '$width × $height · $size · $whenString';
+  }
+
+  @override
+  String compareInfoDate(int width, int height, String size, DateTime when) {
+    final intl.DateFormat whenDateFormat = intl.DateFormat.yMd(localeName);
+    final String whenString = whenDateFormat.format(when);
+
+    return '$width × $height · $size · $whenString';
+  }
 }

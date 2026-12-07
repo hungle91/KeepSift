@@ -116,5 +116,14 @@
   "otherSheetFiles": "文档和其他文件",
   "otherSheetNoListing": "KeepSift 不会为列出这部分内容而请求权限。",
   "otherSheetLimitedWarning": "这部分仍包含应用无权查看的照片和音频。",
-  "otherSheetGotIt": "知道了"
+  "otherSheetGotIt": "知道了",
+  "compareTitle": "对比 · {position} / {total}",
+  "compareTitleSingle": "照片",
+  "comparePrevious": "上一张",
+  "compareNext": "下一张",
+  "compareErrorTitle": "无法打开照片",
+  "compareErrorBody": "文件可能已被删除或损坏。",
+  "compareBack": "返回",
+  "compareInfoTime": "{width} × {height} · {size} · {when}",
+  "compareInfoDate": "{width} × {height} · {size} · {when}"
 }

@@ -495,4 +495,43 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get otherSheetGotIt => 'わかりました';
+
+  @override
+  String compareTitle(int position, int total) {
+    return '比較 · $position / $total';
+  }
+
+  @override
+  String get compareTitleSingle => '写真';
+
+  @override
+  String get comparePrevious => '前の写真';
+
+  @override
+  String get compareNext => '次の写真';
+
+  @override
+  String get compareErrorTitle => '写真を開けません';
+
+  @override
+  String get compareErrorBody => 'ファイルが削除されたか、破損している可能性があります。';
+
+  @override
+  String get compareBack => '戻る';
+
+  @override
+  String compareInfoTime(int width, int height, String size, DateTime when) {
+    final intl.DateFormat whenDateFormat = intl.DateFormat.Hms(localeName);
+    final String whenString = whenDateFormat.format(when);
+
+    return '$width × $height · $size · $whenString';
+  }
+
+  @override
+  String compareInfoDate(int width, int height, String size, DateTime when) {
+    final intl.DateFormat whenDateFormat = intl.DateFormat.yMd(localeName);
+    final String whenString = whenDateFormat.format(when);
+
+    return '$width × $height · $size · $whenString';
+  }
 }

@@ -845,6 +845,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Got it'**
   String get otherSheetGotIt;
+
+  /// App bar title of the photo compare screen. {position} counts from 1 and includes the kept photo. Max 30 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare · {position} / {total}'**
+  String compareTitle(int position, int total);
+
+  /// App bar title of the photo viewer opened from a category. Max 20 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get compareTitleSingle;
+
+  /// Button under the compare screen that shows the previous photo; replaces swiping. Max 25 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous photo'**
+  String get comparePrevious;
+
+  /// Button under the compare screen that shows the next photo; replaces swiping. Max 25 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Next photo'**
+  String get compareNext;
+
+  /// Title of the error on the photo compare screen when a photo cannot be read. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Can’t open the photo'**
+  String get compareErrorTitle;
+
+  /// One sentence under the error title on the photo compare screen. Wraps. Max 60 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'The file may have been deleted or damaged.'**
+  String get compareErrorBody;
+
+  /// Button on the photo compare error that goes back. Max 20 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get compareBack;
+
+  /// Line under a photo: pixel size, file size and time of day. Max 60 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{width} × {height} · {size} · {when}'**
+  String compareInfoTime(int width, int height, String size, DateTime when);
+
+  /// Line under a photo: pixel size, file size and date. Max 60 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{width} × {height} · {size} · {when}'**
+  String compareInfoDate(int width, int height, String size, DateTime when);
 }
 
 class _AppLocalizationsDelegate

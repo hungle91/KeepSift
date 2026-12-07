@@ -116,5 +116,14 @@
   "otherSheetFiles": "Dokumenty i inne pliki",
   "otherSheetNoListing": "KeepSift nie prosi o zgodę na wyświetlenie tej części.",
   "otherSheetLimitedWarning": "Ta część nadal zawiera zdjęcia i dźwięki, których aplikacja nie może zobaczyć.",
-  "otherSheetGotIt": "Rozumiem"
+  "otherSheetGotIt": "Rozumiem",
+  "compareTitle": "Porównanie · {position} / {total}",
+  "compareTitleSingle": "Zdjęcie",
+  "comparePrevious": "Poprzednie zdjęcie",
+  "compareNext": "Następne zdjęcie",
+  "compareErrorTitle": "Nie można otworzyć zdjęcia",
+  "compareErrorBody": "Plik mógł zostać usunięty lub uszkodzony.",
+  "compareBack": "Wstecz",
+  "compareInfoTime": "{width} × {height} · {size} · {when}",
+  "compareInfoDate": "{width} × {height} · {size} · {when}"
 }

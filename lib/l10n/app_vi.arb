@@ -116,5 +116,14 @@
   "otherSheetFiles": "Tài liệu và tệp khác",
   "otherSheetNoListing": "KeepSift không xin quyền để liệt kê phần này.",
   "otherSheetLimitedWarning": "Hiện phần này còn gồm ảnh và âm thanh mà app chưa được phép xem.",
-  "otherSheetGotIt": "Đã hiểu"
+  "otherSheetGotIt": "Đã hiểu",
+  "compareTitle": "So sánh · {position} / {total}",
+  "compareTitleSingle": "Ảnh",
+  "comparePrevious": "Ảnh trước",
+  "compareNext": "Ảnh sau",
+  "compareErrorTitle": "Không mở được ảnh",
+  "compareErrorBody": "Tệp có thể đã bị xoá hoặc hỏng.",
+  "compareBack": "Quay lại",
+  "compareInfoTime": "{width} × {height} · {size} · {when}",
+  "compareInfoDate": "{width} × {height} · {size} · {when}"
 }

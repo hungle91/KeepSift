@@ -116,5 +116,14 @@
   "otherSheetFiles": "Documentos e outros arquivos",
   "otherSheetNoListing": "O KeepSift não pede permissão para listar esta parte.",
   "otherSheetLimitedWarning": "Esta parte ainda inclui fotos e áudio que o app não tem permissão para ver.",
-  "otherSheetGotIt": "Entendi"
+  "otherSheetGotIt": "Entendi",
+  "compareTitle": "Comparar · {position} / {total}",
+  "compareTitleSingle": "Foto",
+  "comparePrevious": "Foto anterior",
+  "compareNext": "Foto seguinte",
+  "compareErrorTitle": "Não foi possível abrir a foto",
+  "compareErrorBody": "O arquivo pode ter sido apagado ou estar danificado.",
+  "compareBack": "Voltar",
+  "compareInfoTime": "{width} × {height} · {size} · {when}",
+  "compareInfoDate": "{width} × {height} · {size} · {when}"
 }

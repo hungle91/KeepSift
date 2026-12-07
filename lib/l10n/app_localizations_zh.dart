@@ -495,6 +495,45 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get otherSheetGotIt => '知道了';
+
+  @override
+  String compareTitle(int position, int total) {
+    return '对比 · $position / $total';
+  }
+
+  @override
+  String get compareTitleSingle => '照片';
+
+  @override
+  String get comparePrevious => '上一张';
+
+  @override
+  String get compareNext => '下一张';
+
+  @override
+  String get compareErrorTitle => '无法打开照片';
+
+  @override
+  String get compareErrorBody => '文件可能已被删除或损坏。';
+
+  @override
+  String get compareBack => '返回';
+
+  @override
+  String compareInfoTime(int width, int height, String size, DateTime when) {
+    final intl.DateFormat whenDateFormat = intl.DateFormat.Hms(localeName);
+    final String whenString = whenDateFormat.format(when);
+
+    return '$width × $height · $size · $whenString';
+  }
+
+  @override
+  String compareInfoDate(int width, int height, String size, DateTime when) {
+    final intl.DateFormat whenDateFormat = intl.DateFormat.yMd(localeName);
+    final String whenString = whenDateFormat.format(when);
+
+    return '$width × $height · $size · $whenString';
+  }
 }
 
 /// The translations for Chinese, as used in Taiwan, using the Han script (`zh_Hant_TW`).
@@ -987,4 +1026,43 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get otherSheetGotIt => '我知道了';
+
+  @override
+  String compareTitle(int position, int total) {
+    return '比較 · $position / $total';
+  }
+
+  @override
+  String get compareTitleSingle => '照片';
+
+  @override
+  String get comparePrevious => '上一張';
+
+  @override
+  String get compareNext => '下一張';
+
+  @override
+  String get compareErrorTitle => '無法開啟照片';
+
+  @override
+  String get compareErrorBody => '檔案可能已被刪除或損毀。';
+
+  @override
+  String get compareBack => '返回';
+
+  @override
+  String compareInfoTime(int width, int height, String size, DateTime when) {
+    final intl.DateFormat whenDateFormat = intl.DateFormat.Hms(localeName);
+    final String whenString = whenDateFormat.format(when);
+
+    return '$width × $height · $size · $whenString';
+  }
+
+  @override
+  String compareInfoDate(int width, int height, String size, DateTime when) {
+    final intl.DateFormat whenDateFormat = intl.DateFormat.yMd(localeName);
+    final String whenString = whenDateFormat.format(when);
+
+    return '$width × $height · $size · $whenString';
+  }
 }

@@ -544,4 +544,44 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get otherSheetGotIt => 'Verstanden';
+
+  @override
+  String compareTitle(int position, int total) {
+    return 'Vergleich · $position / $total';
+  }
+
+  @override
+  String get compareTitleSingle => 'Foto';
+
+  @override
+  String get comparePrevious => 'Vorheriges Foto';
+
+  @override
+  String get compareNext => 'Nächstes Foto';
+
+  @override
+  String get compareErrorTitle => 'Foto lässt sich nicht öffnen';
+
+  @override
+  String get compareErrorBody =>
+      'Die Datei wurde evtl. gelöscht oder ist beschädigt.';
+
+  @override
+  String get compareBack => 'Zurück';
+
+  @override
+  String compareInfoTime(int width, int height, String size, DateTime when) {
+    final intl.DateFormat whenDateFormat = intl.DateFormat.Hms(localeName);
+    final String whenString = whenDateFormat.format(when);
+
+    return '$width × $height · $size · $whenString';
+  }
+
+  @override
+  String compareInfoDate(int width, int height, String size, DateTime when) {
+    final intl.DateFormat whenDateFormat = intl.DateFormat.yMd(localeName);
+    final String whenString = whenDateFormat.format(when);
+
+    return '$width × $height · $size · $whenString';
+  }
 }

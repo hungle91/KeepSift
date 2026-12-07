@@ -116,5 +116,14 @@
   "otherSheetFiles": "Dokumente und andere Dateien",
   "otherSheetNoListing": "KeepSift fragt nicht nach Erlaubnis, diesen Teil aufzulisten.",
   "otherSheetLimitedWarning": "Dieser Teil enthält noch Fotos und Audio, die die App nicht sehen darf.",
-  "otherSheetGotIt": "Verstanden"
+  "otherSheetGotIt": "Verstanden",
+  "compareTitle": "Vergleich · {position} / {total}",
+  "compareTitleSingle": "Foto",
+  "comparePrevious": "Vorheriges Foto",
+  "compareNext": "Nächstes Foto",
+  "compareErrorTitle": "Foto lässt sich nicht öffnen",
+  "compareErrorBody": "Die Datei wurde evtl. gelöscht oder ist beschädigt.",
+  "compareBack": "Zurück",
+  "compareInfoTime": "{width} × {height} · {size} · {when}",
+  "compareInfoDate": "{width} × {height} · {size} · {when}"
 }

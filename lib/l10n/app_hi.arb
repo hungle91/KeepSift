@@ -116,5 +116,14 @@
   "otherSheetFiles": "दस्तावेज़ और अन्य फ़ाइलें",
   "otherSheetNoListing": "KeepSift इस हिस्से की सूची बनाने की अनुमति नहीं मांगता।",
   "otherSheetLimitedWarning": "इस हिस्से में अब भी वे फ़ोटो और ऑडियो शामिल हैं जिन्हें ऐप देखने की अनुमति नहीं है।",
-  "otherSheetGotIt": "समझ गया"
+  "otherSheetGotIt": "समझ गया",
+  "compareTitle": "तुलना · {position} / {total}",
+  "compareTitleSingle": "फ़ोटो",
+  "comparePrevious": "पिछली फ़ोटो",
+  "compareNext": "अगली फ़ोटो",
+  "compareErrorTitle": "फ़ोटो नहीं खुल सकी",
+  "compareErrorBody": "फ़ाइल हट गई या खराब हो गई हो सकती है।",
+  "compareBack": "वापस",
+  "compareInfoTime": "{width} × {height} · {size} · {when}",
+  "compareInfoDate": "{width} × {height} · {size} · {when}"
 }

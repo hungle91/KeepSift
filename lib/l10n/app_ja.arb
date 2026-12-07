@@ -116,5 +116,14 @@
   "otherSheetFiles": "書類とその他のファイル",
   "otherSheetNoListing": "KeepSift はこの部分の一覧を表示する許可を求めません。",
   "otherSheetLimitedWarning": "この部分には、アプリが見られない写真や音声がまだ含まれています。",
-  "otherSheetGotIt": "わかりました"
+  "otherSheetGotIt": "わかりました",
+  "compareTitle": "比較 · {position} / {total}",
+  "compareTitleSingle": "写真",
+  "comparePrevious": "前の写真",
+  "compareNext": "次の写真",
+  "compareErrorTitle": "写真を開けません",
+  "compareErrorBody": "ファイルが削除されたか、破損している可能性があります。",
+  "compareBack": "戻る",
+  "compareInfoTime": "{width} × {height} · {size} · {when}",
+  "compareInfoDate": "{width} × {height} · {size} · {when}"
 }

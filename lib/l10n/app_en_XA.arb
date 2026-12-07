@@ -116,5 +116,14 @@
   "otherSheetFiles": "[Ðöçûɱéñţš åñð öţĥéŕ ƒîļéš~~~~~~~]",
   "otherSheetNoListing": "[ĶééþŠîƒţ ðöéš ñöţ åšķ ƒöŕ þéŕɱîššîöñ ţö ļîšţ ţĥîš þåŕţ.~~~~~~~~~~~~~~~~~~]",
   "otherSheetLimitedWarning": "[Îţ šţîļļ îñçļûðéš þĥöţöš åñð åûðîö ţĥé åþþ îš ñöţ åļļöŵéð ţö šéé.~~~~~~~~~~~~~~~~~~~~~]",
-  "otherSheetGotIt": "[Ĝöţ îţ~]"
+  "otherSheetGotIt": "[Ĝöţ îţ~]",
+  "compareTitle": "[Çöɱþåŕé · {position} / {total}~~~]",
+  "compareTitleSingle": "[Þĥöţö]",
+  "comparePrevious": "[Þŕéṽîöûš þĥöţö~~~]",
+  "compareNext": "[Ñéẋţ þĥöţö~~]",
+  "compareErrorTitle": "[Çåñ’ţ öþéñ ţĥé þĥöţö~~~~~]",
+  "compareErrorBody": "[Ţĥé ƒîļé ɱåý ĥåṽé ƀééñ ðéļéţéð öŕ ðåɱåĝéð.~~~~~~~~~~~~~]",
+  "compareBack": "[Ɓåçķ]",
+  "compareInfoTime": "[{width} × {height} · {size} · {when}~~]",
+  "compareInfoDate": "[{width} × {height} · {size} · {when}~~]"
 }

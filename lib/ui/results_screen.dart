@@ -139,9 +139,12 @@ class _Results extends StatelessWidget {
                         onOpenGroup: () =>
                             Navigator.of(context)
                                 .push(GroupScreen.page(group.id)),
-                        onOpenPhoto: (item) =>
-                            Navigator.of(context)
-                                .push(CompareScreen.page(item.id)),
+                        onOpenPhoto: (item) => Navigator.of(context).push(
+                          CompareScreen.page(
+                            group.items,
+                            initial: group.items.indexOf(item),
+                          ),
+                        ),
                       );
                     },
                   ),

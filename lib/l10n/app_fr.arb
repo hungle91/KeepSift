@@ -116,5 +116,14 @@
   "otherSheetFiles": "Documents et autres fichiers",
   "otherSheetNoListing": "KeepSift ne demande pas l'autorisation de lister cette partie.",
   "otherSheetLimitedWarning": "Cette partie comprend encore des photos et de l'audio que l'app n'est pas autorisée à voir.",
-  "otherSheetGotIt": "Compris"
+  "otherSheetGotIt": "Compris",
+  "compareTitle": "Comparer · {position} / {total}",
+  "compareTitleSingle": "Photo",
+  "comparePrevious": "Photo précédente",
+  "compareNext": "Photo suivante",
+  "compareErrorTitle": "Impossible d’ouvrir la photo",
+  "compareErrorBody": "Le fichier a peut-être été supprimé ou est endommagé.",
+  "compareBack": "Retour",
+  "compareInfoTime": "{width} × {height} · {size} · {when}",
+  "compareInfoDate": "{width} × {height} · {size} · {when}"
 }

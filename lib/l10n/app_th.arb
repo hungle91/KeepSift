@@ -116,5 +116,14 @@
   "otherSheetFiles": "เอกสารและไฟล์อื่นๆ",
   "otherSheetNoListing": "KeepSift ไม่ขอสิทธิ์เพื่อแสดงรายการส่วนนี้",
   "otherSheetLimitedWarning": "ส่วนนี้ยังรวมรูปและเสียงที่แอปไม่ได้รับอนุญาตให้เห็นอยู่",
-  "otherSheetGotIt": "เข้าใจแล้ว"
+  "otherSheetGotIt": "เข้าใจแล้ว",
+  "compareTitle": "เปรียบเทียบ · {position} / {total}",
+  "compareTitleSingle": "รูปภาพ",
+  "comparePrevious": "รูปก่อนหน้า",
+  "compareNext": "รูปถัดไป",
+  "compareErrorTitle": "เปิดรูปภาพไม่ได้",
+  "compareErrorBody": "ไฟล์อาจถูกลบหรือเสียหาย",
+  "compareBack": "กลับ",
+  "compareInfoTime": "{width} × {height} · {size} · {when}",
+  "compareInfoDate": "{width} × {height} · {size} · {when}"
 }

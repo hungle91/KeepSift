@@ -681,5 +681,79 @@
   "otherSheetGotIt": "Got it",
   "@otherSheetGotIt": {
     "description": "Text of the Other sheet on Home (SYSTEM_DESIGN §5.2). Wraps. Max 120 characters."
+  },
+  "compareTitle": "Compare · {position} / {total}",
+  "@compareTitle": {
+    "description": "App bar title of the photo compare screen. {position} counts from 1 and includes the kept photo. Max 30 characters.",
+    "placeholders": {
+      "position": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "compareTitleSingle": "Photo",
+  "@compareTitleSingle": {
+    "description": "App bar title of the photo viewer opened from a category. Max 20 characters."
+  },
+  "comparePrevious": "Previous photo",
+  "@comparePrevious": {
+    "description": "Button under the compare screen that shows the previous photo; replaces swiping. Max 25 characters."
+  },
+  "compareNext": "Next photo",
+  "@compareNext": {
+    "description": "Button under the compare screen that shows the next photo; replaces swiping. Max 25 characters."
+  },
+  "compareErrorTitle": "Can’t open the photo",
+  "@compareErrorTitle": {
+    "description": "Title of the error on the photo compare screen when a photo cannot be read. Max 40 characters."
+  },
+  "compareErrorBody": "The file may have been deleted or damaged.",
+  "@compareErrorBody": {
+    "description": "One sentence under the error title on the photo compare screen. Wraps. Max 60 characters."
+  },
+  "compareBack": "Back",
+  "@compareBack": {
+    "description": "Button on the photo compare error that goes back. Max 20 characters."
+  },
+  "compareInfoTime": "{width} × {height} · {size} · {when}",
+  "compareInfoDate": "{width} × {height} · {size} · {when}",
+  "@compareInfoTime": {
+    "description": "Line under a photo: pixel size, file size and time of day. Max 60 characters.",
+    "placeholders": {
+      "width": {
+        "type": "int"
+      },
+      "height": {
+        "type": "int"
+      },
+      "size": {
+        "type": "String"
+      },
+      "when": {
+        "type": "DateTime",
+        "format": "Hms"
+      }
+    }
+  },
+  "@compareInfoDate": {
+    "description": "Line under a photo: pixel size, file size and date. Max 60 characters.",
+    "placeholders": {
+      "width": {
+        "type": "int"
+      },
+      "height": {
+        "type": "int"
+      },
+      "size": {
+        "type": "String"
+      },
+      "when": {
+        "type": "DateTime",
+        "format": "yMd"
+      }
+    }
   }
 }
