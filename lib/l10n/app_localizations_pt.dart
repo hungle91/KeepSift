@@ -755,4 +755,61 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get cleanupTrashFailed =>
       'Nada foi movido para a lixeira. Tente novamente.';
+
+  @override
+  String cleanupDeletedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count itens excluídos permanentemente',
+      many: '$count de itens excluídos permanentemente',
+      one: '$count item excluído permanentemente',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cleanupDeletedFree(String free, String total) {
+    return '$free livres de $total.';
+  }
+
+  @override
+  String cleanupDeletePartialTitle(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done itens excluídos, ',
+      many: '$done de itens excluídos, ',
+      one: '$done item excluído, ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: 'restam $left',
+      many: 'restam $left',
+      one: 'resta $left',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String cleanupDeletePartialBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count itens não puderam ser excluídos e continuam no mesmo lugar.',
+      many:
+          '$count de itens não puderam ser excluídos e continuam no mesmo lugar.',
+      one: '$count item não pôde ser excluído e continua no mesmo lugar.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupDeleting => 'Excluindo';
+
+  @override
+  String get cleanupDeleteFailed =>
+      'Algo deu errado ao excluir. Verifique de novo para atualizar a lista.';
 }

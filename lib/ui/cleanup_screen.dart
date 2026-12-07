@@ -4,24 +4,32 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../data/cleanup_repository.dart';
+import '../data/storage_repository.dart';
 import '../l10n/app_localizations.dart';
 import '../logic/cleanup_view_model.dart';
+import '../logic/format_size.dart';
 import '../logic/results_view_model.dart';
 import 'app_shell.dart';
 import 'result_summary.dart';
 import 'scan_screen.dart';
 import 'theme.dart';
 
-/// Moves the selection of S04 or S05 to the trash. S09 replaces the screens
-/// above Home once the user agrees to the first dialog; a dismissed dialog
-/// leaves the screen and the selection as they were (SCREENS S04).
-Future<void> trashSelection(BuildContext context) async {
+/// Moves the selection of S04 or S05 to the trash, or deletes it. S09 replaces
+/// the screens above Home once the user agrees to the first dialog; a dismissed
+/// dialog leaves the screen and the selection as they were (SCREENS S04).
+Future<void> runCleanup(BuildContext context, CleanupAction action) async {
   final results = context.read<ResultsViewModel>();
   final navigator = Navigator.of(context);
   final messenger = ScaffoldMessenger.of(context);
-  final failed = AppLocalizations.of(context).cleanupTrashFailed;
+  final l10n = AppLocalizations.of(context);
+  final failed = switch (action) {
+    CleanupAction.trash => l10n.cleanupTrashFailed,
+    CleanupAction.deletePermanently => l10n.cleanupDeleteFailed,
+  };
   final cleanup = CleanupViewModel(
     context.read<CleanupRepository>(),
+    context.read<StorageRepository>(),
+    action: action,
     onRemoved: results.removeItems,
   );
   final start = await cleanup.start(results.selectedIds);
@@ -58,6 +66,10 @@ class CleanupScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final model = context.watch<CleanupViewModel>();
+    final loading = switch (model.action) {
+      CleanupAction.trash => l10n.cleanupTrashing,
+      CleanupAction.deletePermanently => l10n.cleanupDeleting,
+    };
     // Leaving mid-run would hide what the batches still to come end with.
     return PopScope(
       canPop: !model.running,
@@ -78,10 +90,10 @@ class CleanupScreen extends StatelessWidget {
                             children: [
                               SizedBox(
                                 width: 200,
-                                child: ScanBar(label: l10n.cleanupTrashing),
+                                child: ScanBar(label: loading),
                               ),
                               Text(
-                                l10n.cleanupTrashing,
+                                loading,
                                 textAlign: TextAlign.center,
                                 style: Theme.of(context).textTheme.bodyLarge,
                               ),
@@ -109,8 +121,29 @@ class _Result extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final failed = model.failedIds.length;
+    final done = model.doneIds.length;
     final partial = failed > 0;
     final idle = !model.busy;
+    final delete = model.action == CleanupAction.deletePermanently;
+    final storage = model.storageAfter;
+    final title = switch ((delete, partial)) {
+      (false, false) => l10n.cleanupTrashedTitle(done),
+      (false, true) => l10n.cleanupPartialTitle(done, failed),
+      (true, false) => l10n.cleanupDeletedTitle(done),
+      (true, true) => l10n.cleanupDeletePartialTitle(done, failed),
+    };
+    final body = switch ((delete, partial)) {
+      (false, false) => l10n.cleanupTrashedBody,
+      (false, true) => l10n.cleanupPartialBody(failed),
+      (true, false) =>
+        storage == null
+            ? null
+            : l10n.cleanupDeletedFree(
+                formatSize(l10n, storage.freeBytes),
+                formatSize(l10n, storage.totalBytes),
+              ),
+      (true, true) => l10n.cleanupDeletePartialBody(failed),
+    };
     final undo = Text(l10n.cleanupUndoButton, textAlign: TextAlign.center);
     return Column(
       children: [
@@ -141,29 +174,26 @@ class _Result extends StatelessWidget {
                         header: true,
                         liveRegion: true,
                         child: Text(
-                          partial
-                              ? l10n.cleanupPartialTitle(
-                                  model.doneIds.length,
-                                  failed,
-                                )
-                              : l10n.cleanupTrashedTitle(model.doneIds.length),
+                          title,
                           textAlign: TextAlign.center,
                           style: theme.textTheme.titleLarge,
                         ),
                       ),
-                      Text(
-                        partial
-                            ? l10n.cleanupPartialBody(failed)
-                            : l10n.cleanupTrashedBody,
-                        textAlign: TextAlign.center,
-                        style: theme.textTheme.bodyMedium!.copyWith(
-                          color: theme.colorScheme.onSurfaceVariant,
+                      if (body != null)
+                        Text(
+                          body,
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.bodyMedium!.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
                         ),
-                      ),
                     ],
                   ),
                 ),
-                ResultSummary(freedBytes: 0, heldBytes: model.doneBytes),
+                ResultSummary(
+                  freedBytes: delete ? model.doneBytes : 0,
+                  heldBytes: delete ? 0 : model.doneBytes,
+                ),
               ],
             ),
           ),
@@ -191,14 +221,15 @@ class _Result extends StatelessWidget {
                   ),
                 ),
                 // Undo waits for #51.
-                TextButton(
-                  onPressed: null,
-                  style: TextButton.styleFrom(
-                    minimumSize: const Size.fromHeight(48),
+                if (!delete)
+                  TextButton(
+                    onPressed: null,
+                    style: TextButton.styleFrom(
+                      minimumSize: const Size.fromHeight(48),
+                    ),
+                    child: undo,
                   ),
-                  child: undo,
-                ),
-              ] else ...[
+              ] else if (!delete) ...[
                 TextButton(
                   onPressed: idle
                       ? () => Navigator.of(context).pushAndRemoveUntil(

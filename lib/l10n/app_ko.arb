@@ -150,5 +150,11 @@
   "cleanupRetryButton": "{count, plural, other{{count}개 다시 시도}}",
   "cleanupDoneButton": "완료",
   "cleanupTrashing": "휴지통으로 이동하는 중",
-  "cleanupTrashFailed": "휴지통으로 이동한 항목이 없습니다. 다시 시도하세요."
+  "cleanupTrashFailed": "휴지통으로 이동한 항목이 없습니다. 다시 시도하세요.",
+  "cleanupDeletedTitle": "{count, plural, other{항목 {count}개를 영구 삭제함}}",
+  "cleanupDeletedFree": "{total} 중 {free} 남음.",
+  "cleanupDeletePartialTitle": "{done, plural, other{{done}개 삭제, }}{left, plural, other{{left}개 남음}}",
+  "cleanupDeletePartialBody": "{count, plural, other{항목 {count}개를 삭제하지 못해 원래 위치에 있습니다.}}",
+  "cleanupDeleting": "삭제하는 중",
+  "cleanupDeleteFailed": "삭제하는 중에 문제가 발생했습니다. 다시 스캔하여 목록을 업데이트하세요."
 }

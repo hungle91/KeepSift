@@ -150,5 +150,11 @@
   "cleanupRetryButton": "[{count, plural, one{Ŕéţŕý {count} îţéɱ} other{Ŕéţŕý {count} îţéɱš}}~~~]",
   "cleanupDoneButton": "[Ðöñé]",
   "cleanupTrashing": "[Ṁöṽîñĝ ţö ţĥé ţŕåšĥ~~~~~]",
-  "cleanupTrashFailed": "[Ñöţĥîñĝ ŵåš ɱöṽéð ţö ţĥé ţŕåšĥ. Ţŕý åĝåîñ.~~~~~~~~~~~~~]"
+  "cleanupTrashFailed": "[Ñöţĥîñĝ ŵåš ɱöṽéð ţö ţĥé ţŕåšĥ. Ţŕý åĝåîñ.~~~~~~~~~~~~~]",
+  "cleanupDeletedTitle": "[{count, plural, one{Ðéļéţéð {count} îţéɱ þéŕɱåñéñţļý} other{Ðéļéţéð {count} îţéɱš þéŕɱåñéñţļý}}~~~~~~~~]",
+  "cleanupDeletedFree": "[{free} ƒŕéé öƒ {total}.~~]",
+  "cleanupDeletePartialTitle": "[{done, plural, one{Ðéļéţéð {done} îţéɱ, } other{Ðéļéţéð {done} îţéɱš, }}{left, plural, one{{left} ļéƒţ} other{{left} ļéƒţ}}~~~~~~]",
+  "cleanupDeletePartialBody": "[{count, plural, one{{count} îţéɱ çöûļð ñöţ ƀé ðéļéţéð åñð îš šţîļļ ŵĥéŕé îţ ŵåš.} other{{count} îţéɱš çöûļð ñöţ ƀé ðéļéţéð åñð åŕé šţîļļ ŵĥéŕé ţĥéý ŵéŕé.}}~~~~~~~~~~~~~~~~~~~]",
+  "cleanupDeleting": "[Ðéļéţîñĝ~]",
+  "cleanupDeleteFailed": "[Šöɱéţĥîñĝ ŵéñţ ŵŕöñĝ ŵĥîļé ðéļéţîñĝ. Šçåñ åĝåîñ ţö ûþðåţé ţĥé ļîšţ.~~~~~~~~~~~~~~~~~~~~~~]"
 }

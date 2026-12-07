@@ -691,4 +691,51 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get cleanupTrashFailed => 'ยังไม่ได้ย้ายรายการใดไปถังขยะ ลองอีกครั้ง';
+
+  @override
+  String cleanupDeletedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ลบ $count รายการถาวรแล้ว',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cleanupDeletedFree(String free, String total) {
+    return 'ว่าง $free จาก $total';
+  }
+
+  @override
+  String cleanupDeletePartialTitle(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: 'ลบแล้ว $done รายการ ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: 'เหลือ $left รายการ',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String cleanupDeletePartialBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ลบ $count รายการไม่ได้ และยังอยู่ที่เดิม',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupDeleting => 'กำลังลบ';
+
+  @override
+  String get cleanupDeleteFailed =>
+      'เกิดปัญหาขณะลบ สแกนอีกครั้งเพื่ออัปเดตรายการ';
 }

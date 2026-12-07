@@ -150,5 +150,11 @@
   "cleanupRetryButton": "{count, plural, one{Повторить для {count} элемента} few{Повторить для {count} элементов} many{Повторить для {count} элементов} other{Повторить для {count} элемента}}",
   "cleanupDoneButton": "Готово",
   "cleanupTrashing": "Перемещение в корзину",
-  "cleanupTrashFailed": "Ничего не перемещено в корзину. Повторите попытку."
+  "cleanupTrashFailed": "Ничего не перемещено в корзину. Повторите попытку.",
+  "cleanupDeletedTitle": "{count, plural, one{{count} элемент удалён навсегда} few{{count} элемента удалены навсегда} many{{count} элементов удалены навсегда} other{{count} элемента удалены навсегда}}",
+  "cleanupDeletedFree": "Свободно {free} из {total}.",
+  "cleanupDeletePartialTitle": "{done, plural, one{Удалён {done} элемент, } few{Удалено {done} элемента, } many{Удалено {done} элементов, } other{Удалено {done} элемента, }}{left, plural, one{остался {left}} few{осталось {left}} many{осталось {left}} other{осталось {left}}}",
+  "cleanupDeletePartialBody": "{count, plural, one{{count} элемент не удалось удалить, он остался на месте.} few{{count} элемента не удалось удалить, они остались на месте.} many{{count} элементов не удалось удалить, они остались на месте.} other{{count} элемента не удалось удалить, они остались на месте.}}",
+  "cleanupDeleting": "Удаление",
+  "cleanupDeleteFailed": "При удалении произошла ошибка. Повторите сканирование, чтобы обновить список."
 }

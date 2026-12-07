@@ -150,5 +150,11 @@
   "cleanupRetryButton": "{count, plural, other{重试 {count} 项}}",
   "cleanupDoneButton": "完成",
   "cleanupTrashing": "正在移至回收站",
-  "cleanupTrashFailed": "未将任何内容移至回收站。请重试。"
+  "cleanupTrashFailed": "未将任何内容移至回收站。请重试。",
+  "cleanupDeletedTitle": "{count, plural, other{已永久删除 {count} 项}}",
+  "cleanupDeletedFree": "可用 {free}，共 {total}。",
+  "cleanupDeletePartialTitle": "{done, plural, other{已删除 {done} 项，}}{left, plural, other{还剩 {left} 项}}",
+  "cleanupDeletePartialBody": "{count, plural, other{{count} 项无法删除，仍在原处。}}",
+  "cleanupDeleting": "正在删除",
+  "cleanupDeleteFailed": "删除时出错。请重新扫描以更新列表。"
 }

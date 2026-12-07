@@ -731,4 +731,55 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get cleanupTrashFailed =>
       'ट्रैश में कुछ भी नहीं भेजा गया। फिर से कोशिश करें।';
+
+  @override
+  String cleanupDeletedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count आइटम हमेशा के लिए मिटाए गए',
+      one: '$count आइटम हमेशा के लिए मिटाया गया',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cleanupDeletedFree(String free, String total) {
+    return '$total में से $free खाली।';
+  }
+
+  @override
+  String cleanupDeletePartialTitle(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done आइटम मिटाए गए, ',
+      one: '$done आइटम मिटाया गया, ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left बाकी',
+      one: '$left बाकी',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String cleanupDeletePartialBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count आइटम नहीं मिटाए जा सके और अपनी जगह पर ही हैं।',
+      one: '$count आइटम नहीं मिटाया जा सका और अपनी जगह पर ही है।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupDeleting => 'मिटाया जा रहा है';
+
+  @override
+  String get cleanupDeleteFailed =>
+      'मिटाते समय कोई गड़बड़ी हुई। सूची अपडेट करने के लिए फिर से स्कैन करें।';
 }

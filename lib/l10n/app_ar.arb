@@ -150,5 +150,11 @@
   "cleanupRetryButton": "{count, plural, zero{إعادة محاولة {count} عنصر} one{إعادة محاولة عنصر واحد} two{إعادة محاولة عنصرين} few{إعادة محاولة {count} عناصر} many{إعادة محاولة {count} عنصرًا} other{إعادة محاولة {count} عنصر}}",
   "cleanupDoneButton": "تم",
   "cleanupTrashing": "جارٍ النقل إلى المهملات",
-  "cleanupTrashFailed": "لم يتم نقل أي شيء إلى المهملات. أعد المحاولة."
+  "cleanupTrashFailed": "لم يتم نقل أي شيء إلى المهملات. أعد المحاولة.",
+  "cleanupDeletedTitle": "{count, plural, zero{تم حذف {count} عنصر نهائيًا} one{تم حذف عنصر واحد نهائيًا} two{تم حذف عنصرين نهائيًا} few{تم حذف {count} عناصر نهائيًا} many{تم حذف {count} عنصرًا نهائيًا} other{تم حذف {count} عنصر نهائيًا}}",
+  "cleanupDeletedFree": "المساحة الفارغة {free} من {total}.",
+  "cleanupDeletePartialTitle": "{done, plural, zero{تم حذف {done} عنصر، } one{تم حذف عنصر واحد، } two{تم حذف عنصرين، } few{تم حذف {done} عناصر، } many{تم حذف {done} عنصرًا، } other{تم حذف {done} عنصر، }}{left, plural, zero{وبقي {left}} one{وبقي عنصر واحد} two{وبقي عنصران} few{وبقيت {left} عناصر} many{وبقي {left} عنصرًا} other{وبقي {left} عنصر}}",
+  "cleanupDeletePartialBody": "{count, plural, zero{تعذّر حذف {count} عنصر وما زال في مكانه.} one{تعذّر حذف عنصر واحد وما زال في مكانه.} two{تعذّر حذف عنصرين وما زالا في مكانهما.} few{تعذّر حذف {count} عناصر وما زالت في مكانها.} many{تعذّر حذف {count} عنصرًا وما زالت في مكانها.} other{تعذّر حذف {count} عنصر وما زالت في مكانها.}}",
+  "cleanupDeleting": "جارٍ الحذف",
+  "cleanupDeleteFailed": "حدث خطأ أثناء الحذف. افحص مرة أخرى لتحديث القائمة."
 }

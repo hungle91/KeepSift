@@ -150,5 +150,11 @@
   "cleanupRetryButton": "{count, plural, one{{count} आइटम फिर से आज़माएँ} other{{count} आइटम फिर से आज़माएँ}}",
   "cleanupDoneButton": "हो गया",
   "cleanupTrashing": "ट्रैश में भेजा जा रहा है",
-  "cleanupTrashFailed": "ट्रैश में कुछ भी नहीं भेजा गया। फिर से कोशिश करें।"
+  "cleanupTrashFailed": "ट्रैश में कुछ भी नहीं भेजा गया। फिर से कोशिश करें।",
+  "cleanupDeletedTitle": "{count, plural, one{{count} आइटम हमेशा के लिए मिटाया गया} other{{count} आइटम हमेशा के लिए मिटाए गए}}",
+  "cleanupDeletedFree": "{total} में से {free} खाली।",
+  "cleanupDeletePartialTitle": "{done, plural, one{{done} आइटम मिटाया गया, } other{{done} आइटम मिटाए गए, }}{left, plural, one{{left} बाकी} other{{left} बाकी}}",
+  "cleanupDeletePartialBody": "{count, plural, one{{count} आइटम नहीं मिटाया जा सका और अपनी जगह पर ही है।} other{{count} आइटम नहीं मिटाए जा सके और अपनी जगह पर ही हैं।}}",
+  "cleanupDeleting": "मिटाया जा रहा है",
+  "cleanupDeleteFailed": "मिटाते समय कोई गड़बड़ी हुई। सूची अपडेट करने के लिए फिर से स्कैन करें।"
 }

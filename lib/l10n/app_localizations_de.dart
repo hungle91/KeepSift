@@ -737,4 +737,57 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get cleanupTrashFailed =>
       'Es wurde nichts in den Papierkorb verschoben. Versuch es noch einmal.';
+
+  @override
+  String cleanupDeletedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Elemente endgültig gelöscht',
+      one: '$count Element endgültig gelöscht',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cleanupDeletedFree(String free, String total) {
+    return '$free von $total frei.';
+  }
+
+  @override
+  String cleanupDeletePartialTitle(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done Elemente gelöscht, ',
+      one: '$done Element gelöscht, ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left übrig',
+      one: '$left übrig',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String cleanupDeletePartialBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Elemente konnten nicht gelöscht werden und sind noch am alten Ort.',
+      one:
+          '$count Element konnte nicht gelöscht werden und ist noch am alten Ort.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupDeleting => 'Wird gelöscht';
+
+  @override
+  String get cleanupDeleteFailed =>
+      'Fehler beim Löschen. Scanne erneut, um die Liste zu aktualisieren.';
 }

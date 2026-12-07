@@ -5,16 +5,24 @@ import 'package:keepsift/data/core_api.g.dart';
 import 'package:keepsift/logic/cleanup_view_model.dart';
 
 import '../support/fake_cleanup.dart';
+import '../support/fake_storage.dart';
 
 void main() {
   late FakeCleanupRepository repository;
+  late FakeStorage storage;
   late List<List<int>> removed;
   late CleanupViewModel model;
 
   setUp(() {
     repository = FakeCleanupRepository();
+    storage = FakeStorage();
     removed = [];
-    model = CleanupViewModel(repository, onRemoved: removed.add);
+    model = CleanupViewModel(
+      repository,
+      storage,
+      action: CleanupAction.trash,
+      onRemoved: removed.add,
+    );
   });
 
   tearDown(() => model.dispose());
@@ -136,6 +144,96 @@ void main() {
       expect(model.failedIds, ids.sublist(2000, 4000));
       expect(model.doneIds, [...ids.sublist(0, 2000), ...ids.sublist(4000)]);
     });
+  });
+
+  group('delete permanently', () {
+    void deleteWith(FakeStorage fake) {
+      storage = fake;
+      model.dispose();
+      model = CleanupViewModel(
+        repository,
+        storage,
+        action: CleanupAction.deletePermanently,
+        onRemoved: removed.add,
+      );
+    }
+
+    setUp(() => deleteWith(FakeStorage()));
+
+    test('stays loading until the free space is read', () async {
+      final read = Completer<StorageSummary>();
+      deleteWith(FakeStorage.sequence([read.future]));
+
+      await model.start([1]);
+      await pumpEventQueue();
+      expect(model.running, isTrue);
+      expect(model.busy, isTrue);
+
+      read.complete(sampleSummary());
+      await pumpEventQueue();
+
+      expect(model.storageAfter, sampleSummary());
+      expect(model.running, isFalse);
+      expect(model.busy, isFalse);
+    });
+
+    test('reads the free space again once the last batch is done', () async {
+      final second = Completer<CleanupOutcome?>();
+      final ids = List.generate(2001, (i) => i + 1);
+      repository.answers.addAll([moved(ids.sublist(0, 2000)), second.future]);
+
+      await model.start(ids);
+      expect(storage.calls, 0);
+
+      second.complete(moved([2001]));
+      await pumpEventQueue();
+
+      expect(storage.calls, 1);
+      expect(model.storageAfter, sampleSummary());
+    });
+
+    test('a failed read leaves no figure', () async {
+      deleteWith(FakeStorage.sequence([sampleSummary(), Exception('stats')]));
+      repository.answers.add(
+        CleanupOutcome(doneIds: [1], failedIds: [2], doneBytes: 100),
+      );
+      await model.start([1, 2]);
+      await pumpEventQueue();
+      expect(model.storageAfter, isNotNull);
+
+      await model.retry();
+
+      expect(storage.calls, 2);
+      expect(model.storageAfter, isNull);
+    });
+
+    test('every batch and the retry delete', () async {
+      final ids = List.generate(2001, (i) => i + 1);
+      repository.answers.addAll([
+        moved(ids.sublist(0, 2000)),
+        CleanupOutcome(doneIds: [], failedIds: [2001], doneBytes: 0),
+      ]);
+
+      expect(await model.start(ids), CleanupStart.confirmed);
+      await pumpEventQueue();
+      await model.retry();
+
+      expect(repository.actions, [
+        CleanupAction.deletePermanently,
+        CleanupAction.deletePermanently,
+        CleanupAction.deletePermanently,
+      ]);
+      expect(model.doneIds, ids);
+      expect(model.failedIds, isEmpty);
+    });
+  });
+
+  test('trash reads no free space', () async {
+    await model.start([1]);
+    await pumpEventQueue();
+
+    expect(repository.actions, [CleanupAction.trash]);
+    expect(storage.calls, 0);
   });
 
   group('retry', () {

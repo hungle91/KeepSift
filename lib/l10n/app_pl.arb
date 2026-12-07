@@ -150,5 +150,11 @@
   "cleanupRetryButton": "{count, plural, one{Ponów {count} element} few{Ponów {count} elementy} many{Ponów {count} elementów} other{Ponów {count} elementu}}",
   "cleanupDoneButton": "Gotowe",
   "cleanupTrashing": "Przenoszenie do kosza",
-  "cleanupTrashFailed": "Nic nie zostało przeniesione do kosza. Spróbuj ponownie."
+  "cleanupTrashFailed": "Nic nie zostało przeniesione do kosza. Spróbuj ponownie.",
+  "cleanupDeletedTitle": "{count, plural, one{Trwale usunięto {count} element} few{Trwale usunięto {count} elementy} many{Trwale usunięto {count} elementów} other{Trwale usunięto {count} elementu}}",
+  "cleanupDeletedFree": "Wolne {free} z {total}.",
+  "cleanupDeletePartialTitle": "{done, plural, one{Usunięto {done} element, } few{Usunięto {done} elementy, } many{Usunięto {done} elementów, } other{Usunięto {done} elementu, }}{left, plural, one{został {left}} few{zostały {left}} many{zostało {left}} other{zostało {left}}}",
+  "cleanupDeletePartialBody": "{count, plural, one{{count} elementu nie udało się usunąć i jest nadal na miejscu.} few{{count} elementów nie udało się usunąć i są nadal na miejscu.} many{{count} elementów nie udało się usunąć i są nadal na miejscu.} other{{count} elementu nie udało się usunąć i są nadal na miejscu.}}",
+  "cleanupDeleting": "Usuwanie",
+  "cleanupDeleteFailed": "Podczas usuwania wystąpił błąd. Przeskanuj ponownie, aby odświeżyć listę."
 }

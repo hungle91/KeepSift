@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../l10n/app_localizations.dart';
+import '../logic/cleanup_view_model.dart';
 import '../logic/format_size.dart';
 import '../logic/results_view_model.dart';
 import '../logic/scan_view_model.dart';
@@ -158,7 +159,9 @@ class _Results extends StatelessWidget {
           WhatIfBar(
             count: model.selectedCount,
             bytes: model.selectedBytes,
-            onTrash: () => trashSelection(context),
+            onTrash: () => runCleanup(context, CleanupAction.trash),
+            onDelete: () =>
+                runCleanup(context, CleanupAction.deletePermanently),
           ),
       ],
     );

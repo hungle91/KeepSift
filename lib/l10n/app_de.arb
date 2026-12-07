@@ -150,5 +150,11 @@
   "cleanupRetryButton": "{count, plural, one{{count} Element erneut versuchen} other{{count} Elemente erneut versuchen}}",
   "cleanupDoneButton": "Fertig",
   "cleanupTrashing": "Wird in den Papierkorb verschoben",
-  "cleanupTrashFailed": "Es wurde nichts in den Papierkorb verschoben. Versuch es noch einmal."
+  "cleanupTrashFailed": "Es wurde nichts in den Papierkorb verschoben. Versuch es noch einmal.",
+  "cleanupDeletedTitle": "{count, plural, one{{count} Element endgültig gelöscht} other{{count} Elemente endgültig gelöscht}}",
+  "cleanupDeletedFree": "{free} von {total} frei.",
+  "cleanupDeletePartialTitle": "{done, plural, one{{done} Element gelöscht, } other{{done} Elemente gelöscht, }}{left, plural, one{{left} übrig} other{{left} übrig}}",
+  "cleanupDeletePartialBody": "{count, plural, one{{count} Element konnte nicht gelöscht werden und ist noch am alten Ort.} other{{count} Elemente konnten nicht gelöscht werden und sind noch am alten Ort.}}",
+  "cleanupDeleting": "Wird gelöscht",
+  "cleanupDeleteFailed": "Fehler beim Löschen. Scanne erneut, um die Liste zu aktualisieren."
 }

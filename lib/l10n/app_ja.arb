@@ -150,5 +150,11 @@
   "cleanupRetryButton": "{count, plural, other{{count} 件を再試行}}",
   "cleanupDoneButton": "完了",
   "cleanupTrashing": "ゴミ箱に移動しています",
-  "cleanupTrashFailed": "ゴミ箱に移動したものはありません。もう一度お試しください。"
+  "cleanupTrashFailed": "ゴミ箱に移動したものはありません。もう一度お試しください。",
+  "cleanupDeletedTitle": "{count, plural, other{{count} 件を完全に削除しました}}",
+  "cleanupDeletedFree": "{total}中 {free} が空いています。",
+  "cleanupDeletePartialTitle": "{done, plural, other{{done} 件を削除、}}{left, plural, other{残り {left} 件}}",
+  "cleanupDeletePartialBody": "{count, plural, other{{count} 件は削除できず、元の場所に残っています。}}",
+  "cleanupDeleting": "削除しています",
+  "cleanupDeleteFailed": "削除中に問題が発生しました。もう一度スキャンしてリストを更新してください。"
 }

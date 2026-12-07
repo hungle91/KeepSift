@@ -1,5 +1,6 @@
 import 'package:keepsift/data/cleanup_repository.dart';
 import 'package:keepsift/data/core_api.g.dart';
+import 'package:keepsift/logic/cleanup_view_model.dart';
 
 /// Every id moved.
 CleanupOutcome moved(List<int> ids, {int bytesEach = 100}) => CleanupOutcome(
@@ -14,8 +15,19 @@ class FakeCleanupRepository implements CleanupRepository {
   final answers = <Object?>[];
   final calls = <List<int>>[];
 
+  /// The action of each of [calls].
+  final actions = <CleanupAction>[];
+
   @override
-  Future<CleanupOutcome?> trash(List<int> ids) async {
+  Future<CleanupOutcome?> trash(List<int> ids) =>
+      _answer(CleanupAction.trash, ids);
+
+  @override
+  Future<CleanupOutcome?> deletePermanently(List<int> ids) =>
+      _answer(CleanupAction.deletePermanently, ids);
+
+  Future<CleanupOutcome?> _answer(CleanupAction action, List<int> ids) async {
+    actions.add(action);
     calls.add(ids);
     final answer = calls.length <= answers.length
         ? answers[calls.length - 1]

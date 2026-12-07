@@ -5,20 +5,36 @@ import 'package:flutter/foundation.dart';
 
 import '../data/cleanup_repository.dart';
 import '../data/core_api.g.dart';
+import '../data/storage_repository.dart';
 
 /// How the first system dialog ended.
 enum CleanupStart { confirmed, cancelled, nothing, failed }
 
-/// One cleanup: the selection moved to the trash in batches, one system dialog
-/// each (SYSTEM_DESIGN §5.4). S04 or S05 starts it; S09 shows it from the first
-/// agreed dialog on.
+enum CleanupAction { trash, deletePermanently }
+
+/// One cleanup: the selection moved to the trash or deleted in batches, one
+/// system dialog each (SYSTEM_DESIGN §5.4). S04 or S05 starts it; S09 shows it
+/// from the first agreed dialog on.
 class CleanupViewModel extends ChangeNotifier {
-  CleanupViewModel(this._repository, {required this.onRemoved});
+  CleanupViewModel(
+    this._repository,
+    this._storage, {
+    required this.action,
+    required this.onRemoved,
+  });
 
   /// MediaStore takes at most this many ids per request (SYSTEM_DESIGN §5.4).
   static const batchSize = 2000;
 
   final CleanupRepository _repository;
+  final StorageRepository _storage;
+
+  /// Read from the system once a deletion ends, never added up from
+  /// [doneBytes]. Null before that, after trashing, or when the read fails.
+  StorageSummary? storageAfter;
+
+  /// Every batch and every retry of this cleanup does this.
+  final CleanupAction action;
 
   /// The ids of a batch that left the library: moved, or already gone.
   final void Function(List<int> ids) onRemoved;
@@ -44,7 +60,7 @@ class CleanupViewModel extends ChangeNotifier {
     for (var i = 0; i < batches.length; i++) {
       final CleanupOutcome? outcome;
       try {
-        outcome = await _repository.trash(batches[i]);
+        outcome = await _run(batches[i]);
       } catch (_) {
         _idle();
         return CleanupStart.failed;
@@ -75,7 +91,7 @@ class CleanupViewModel extends ChangeNotifier {
         continue;
       }
       try {
-        final outcome = await _repository.trash(batch);
+        final outcome = await _run(batch);
         if (outcome == null) {
           stopped = true;
           failedIds.addAll(batch);
@@ -87,6 +103,7 @@ class CleanupViewModel extends ChangeNotifier {
       }
       _notify();
     }
+    if (action == CleanupAction.deletePermanently) await _readStorage();
     running = false;
     _idle();
   }
@@ -99,7 +116,7 @@ class CleanupViewModel extends ChangeNotifier {
     _notify();
     for (final batch in _batches([...failedIds])) {
       try {
-        final outcome = await _repository.trash(batch);
+        final outcome = await _run(batch);
         if (outcome == null) break;
         final retried = batch.toSet();
         failedIds.removeWhere(retried.contains);
@@ -109,6 +126,7 @@ class CleanupViewModel extends ChangeNotifier {
       }
       _notify();
     }
+    if (action == CleanupAction.deletePermanently) await _readStorage();
     _idle();
   }
 
@@ -116,6 +134,21 @@ class CleanupViewModel extends ChangeNotifier {
     busy = false;
     _notify();
   }
+
+  /// Before S09 leaves loading, so the free space shows with the result.
+  Future<void> _readStorage() async {
+    try {
+      storageAfter = await _storage.summary();
+    } catch (_) {
+      // An older figure would show less free space than there is.
+      storageAfter = null;
+    }
+  }
+
+  Future<CleanupOutcome?> _run(List<int> batch) => switch (action) {
+    CleanupAction.trash => _repository.trash(batch),
+    CleanupAction.deletePermanently => _repository.deletePermanently(batch),
+  };
 
   static List<List<int>> _batches(List<int> ids) => [
     for (var i = 0; i < ids.length; i += batchSize)

@@ -698,4 +698,51 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get cleanupTrashFailed =>
       'Tiada apa yang dialihkan ke sampah. Cuba lagi.';
+
+  @override
+  String cleanupDeletedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count item dipadamkan secara kekal',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cleanupDeletedFree(String free, String total) {
+    return '$free kosong daripada $total.';
+  }
+
+  @override
+  String cleanupDeletePartialTitle(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done item dipadamkan, ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: 'tinggal $left',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String cleanupDeletePartialBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count item tidak dapat dipadamkan dan masih di tempat asal.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupDeleting => 'Memadamkan';
+
+  @override
+  String get cleanupDeleteFailed =>
+      'Berlaku masalah semasa memadam. Imbas semula untuk mengemas kini senarai.';
 }

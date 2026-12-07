@@ -150,5 +150,11 @@
   "cleanupRetryButton": "{count, plural, other{ลองอีกครั้ง {count} รายการ}}",
   "cleanupDoneButton": "เสร็จ",
   "cleanupTrashing": "กำลังย้ายไปถังขยะ",
-  "cleanupTrashFailed": "ยังไม่ได้ย้ายรายการใดไปถังขยะ ลองอีกครั้ง"
+  "cleanupTrashFailed": "ยังไม่ได้ย้ายรายการใดไปถังขยะ ลองอีกครั้ง",
+  "cleanupDeletedTitle": "{count, plural, other{ลบ {count} รายการถาวรแล้ว}}",
+  "cleanupDeletedFree": "ว่าง {free} จาก {total}",
+  "cleanupDeletePartialTitle": "{done, plural, other{ลบแล้ว {done} รายการ }}{left, plural, other{เหลือ {left} รายการ}}",
+  "cleanupDeletePartialBody": "{count, plural, other{ลบ {count} รายการไม่ได้ และยังอยู่ที่เดิม}}",
+  "cleanupDeleting": "กำลังลบ",
+  "cleanupDeleteFailed": "เกิดปัญหาขณะลบ สแกนอีกครั้งเพื่ออัปเดตรายการ"
 }

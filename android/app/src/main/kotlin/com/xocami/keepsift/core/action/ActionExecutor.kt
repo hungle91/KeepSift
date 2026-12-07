@@ -20,9 +20,25 @@ import kotlinx.coroutines.withContext
 private const val MAX_BOUND_IDS = 999
 private const val REQUEST_CODE = 4401
 
+/** What an agreed dialog did: [done] by the action, [failed] still where they were. */
+internal data class Settled(val done: List<Long>, val failed: List<Long>)
+
+/** The ids the dialog asks for, from [trashed]: each id MediaStore still has, and whether it is in the trash. */
+internal fun CleanupAction.asks(ids: List<Long>, trashed: Map<Long, Boolean>): List<Long> = when (this) {
+    CleanupAction.TRASH -> ids.filter { trashed[it] == false }
+    // An item already in the trash still takes space, so it is deleted too.
+    CleanupAction.DELETE_PERMANENTLY -> ids.filter(trashed::containsKey)
+}
+
+/** Each of [asked] by [trashed] read again after the user agreed; the dialog answers for the whole batch. */
+internal fun CleanupAction.settle(asked: List<Long>, trashed: Map<Long, Boolean>): Settled = when (this) {
+    CleanupAction.TRASH -> Settled(asked.filter { trashed[it] == true }, asked.filter { trashed[it] == false })
+    CleanupAction.DELETE_PERMANENTLY -> Settled(asked.filterNot(trashed::containsKey), asked.filter(trashed::containsKey))
+}
+
 /**
- * Moves media to the system trash through its confirmation dialog, then records what moved (§5.4).
- * One dialog at a time; call on the main thread.
+ * Moves media to the system trash, or deletes it, through the system confirmation dialog, then records
+ * what it did (§5.4). One dialog at a time; call on the main thread.
  */
 class ActionExecutor(private val activity: Activity, private val db: KeepSiftDatabase) {
     private val resolver = activity.contentResolver
@@ -30,26 +46,33 @@ class ActionExecutor(private val activity: Activity, private val db: KeepSiftDat
     private var pending: CompletableDeferred<Boolean>? = null
 
     /** Null when the user dismisses the dialog. Ids gone or already in the trash are dropped without a dialog. */
-    suspend fun trash(ids: List<Long>): CleanupOutcome? {
+    suspend fun trash(ids: List<Long>): CleanupOutcome? = perform(ids, CleanupAction.TRASH)
+
+    /** Null when the user dismisses the dialog. Ids gone are dropped without a dialog. */
+    suspend fun delete(ids: List<Long>): CleanupOutcome? = perform(ids, CleanupAction.DELETE_PERMANENTLY)
+
+    private suspend fun perform(ids: List<Long>, action: CleanupAction): CleanupOutcome? {
         if (busy) throw FlutterError("busy", "A cleanup dialog is already open", null)
         busy = true
         try {
-            val before = withContext(Dispatchers.IO) { trashed(ids) }
-            val eligible = ids.filter { before[it] == false }
-            if (eligible.isNotEmpty() && !confirm(MediaStore.createTrashRequest(resolver, eligible.map(::uriOf), true))) {
-                return null
-            }
-            // The dialog answers for the whole batch, so each item is checked again.
-            val after = withContext(Dispatchers.IO) { trashed(eligible) }
-            val done = eligible.filter { after[it] == true }
-            val failed = eligible.filter { after[it] == false }
+            val asked = action.asks(ids, withContext(Dispatchers.IO) { trashed(ids) })
+            if (asked.isNotEmpty() && !confirm(request(action, asked))) return null
+            val (done, failed) = action.settle(asked, withContext(Dispatchers.IO) { trashed(asked) })
             val failedSet = failed.toSet()
             val bytes = withContext(Dispatchers.IO) {
-                forget(db, ids.filterNot(failedSet::contains), done, CleanupAction.TRASH, System.currentTimeMillis())
+                forget(db, ids.filterNot(failedSet::contains), done, action, System.currentTimeMillis())
             }
             return CleanupOutcome(done, failed, bytes)
         } finally {
             busy = false
+        }
+    }
+
+    private fun request(action: CleanupAction, ids: List<Long>): PendingIntent {
+        val uris = ids.map(::uriOf)
+        return when (action) {
+            CleanupAction.TRASH -> MediaStore.createTrashRequest(resolver, uris, true)
+            CleanupAction.DELETE_PERMANENTLY -> MediaStore.createDeleteRequest(resolver, uris)
         }
     }
 

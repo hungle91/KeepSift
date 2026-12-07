@@ -759,4 +759,61 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get cleanupTrashFailed =>
       'Nessun elemento spostato nel cestino. Riprova.';
+
+  @override
+  String cleanupDeletedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count elementi eliminati definitivamente',
+      many: '$count di elementi eliminati definitivamente',
+      one: '$count elemento eliminato definitivamente',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cleanupDeletedFree(String free, String total) {
+    return '$free liberi su $total.';
+  }
+
+  @override
+  String cleanupDeletePartialTitle(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done elementi eliminati, ',
+      many: '$done di elementi eliminati, ',
+      one: '$done elemento eliminato, ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: 'ne restano $left',
+      many: 'ne restano $left',
+      one: 'ne resta $left',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String cleanupDeletePartialBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count elementi non sono stati eliminati e sono ancora al loro posto.',
+      many:
+          '$count di elementi non sono stati eliminati e sono ancora al loro posto.',
+      one: '$count elemento non è stato eliminato ed è ancora al suo posto.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupDeleting => 'Eliminazione';
+
+  @override
+  String get cleanupDeleteFailed =>
+      'Errore durante l’eliminazione. Scansiona di nuovo per aggiornare l’elenco.';
 }

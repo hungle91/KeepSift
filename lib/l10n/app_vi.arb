@@ -150,5 +150,11 @@
   "cleanupRetryButton": "{count, plural, other{Thử lại {count} mục}}",
   "cleanupDoneButton": "Xong",
   "cleanupTrashing": "Đang chuyển vào thùng rác",
-  "cleanupTrashFailed": "Chưa chuyển mục nào vào thùng rác. Hãy thử lại."
+  "cleanupTrashFailed": "Chưa chuyển mục nào vào thùng rác. Hãy thử lại.",
+  "cleanupDeletedTitle": "{count, plural, other{Đã xoá vĩnh viễn {count} mục}}",
+  "cleanupDeletedFree": "Còn trống {free} trong {total}.",
+  "cleanupDeletePartialTitle": "{done, plural, other{Đã xoá {done} mục, }}{left, plural, other{còn {left} mục}}",
+  "cleanupDeletePartialBody": "{count, plural, other{{count} mục không xoá được và vẫn ở chỗ cũ.}}",
+  "cleanupDeleting": "Đang xoá",
+  "cleanupDeleteFailed": "Có lỗi khi xoá. Quét lại để cập nhật danh sách."
 }

@@ -775,4 +775,63 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get cleanupTrashFailed =>
       'Nic nie zostało przeniesione do kosza. Spróbuj ponownie.';
+
+  @override
+  String cleanupDeletedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Trwale usunięto $count elementu',
+      many: 'Trwale usunięto $count elementów',
+      few: 'Trwale usunięto $count elementy',
+      one: 'Trwale usunięto $count element',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cleanupDeletedFree(String free, String total) {
+    return 'Wolne $free z $total.';
+  }
+
+  @override
+  String cleanupDeletePartialTitle(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: 'Usunięto $done elementu, ',
+      many: 'Usunięto $done elementów, ',
+      few: 'Usunięto $done elementy, ',
+      one: 'Usunięto $done element, ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: 'zostało $left',
+      many: 'zostało $left',
+      few: 'zostały $left',
+      one: 'został $left',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String cleanupDeletePartialBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count elementu nie udało się usunąć i są nadal na miejscu.',
+      many: '$count elementów nie udało się usunąć i są nadal na miejscu.',
+      few: '$count elementów nie udało się usunąć i są nadal na miejscu.',
+      one: '$count elementu nie udało się usunąć i jest nadal na miejscu.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupDeleting => 'Usuwanie';
+
+  @override
+  String get cleanupDeleteFailed =>
+      'Podczas usuwania wystąpił błąd. Przeskanuj ponownie, aby odświeżyć listę.';
 }

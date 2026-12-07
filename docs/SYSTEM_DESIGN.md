@@ -162,6 +162,11 @@ Hai chế độ quét (`ScanMode`) đều chạy tầng 1; chúng chỉ khác c�
     - Ảnh giữ người dùng đổi ở S05 không lưu xuống DB. Nếu ảnh giữ gốc bị chuyển, nhóm vẫn hiện ở S04 trong phiên, nhưng thẻ S02 (đọc lại từ DB) và S04 sau khi mở lại app không còn nhóm đó.
     - Lỗi native sau khi người dùng đã đồng ý (đọc lại `IS_TRASHED` hay transaction `forget` hỏng) vẫn báo như lỗi trước hộp thoại: S04 báo chưa chuyển mục nào, dù có thể đã chuyển. Mục vẫn khôi phục được từ thùng rác; lần quét sau sửa kết quả.
     - Lô được đồng ý mà không mục nào chuyển được không ghi `cleanup_log`, vì dòng log không mục nào không có gì để hiện ở S11 `[DECISION]`.
+- **Xoá vĩnh viễn đã làm** (#50), chỉ cho ảnh, từ nút phụ của `WhatIfBar` ở S04 và S05. Chạy chung đường với chuyển thùng rác ở trên (`ActionExecutor.perform`, cùng `CleanupViewModel` với `CleanupAction.deletePermanently`). Chỗ khác:
+  - Mục được hỏi là mọi mục MediaStore còn giữ, kể cả mục đang ở thùng rác, vì nó vẫn chiếm chỗ. Mục đã mất bị bỏ ra, không báo.
+  - Sau `RESULT_OK`, mục không còn trong truy vấn `MATCH_INCLUDE` là đã xoá, mục còn (ở thùng rác hay không) là không xoá được. Hàm thuần `asks` và `settle` (`ActionExecutor.kt`) giữ hai quy tắc này cho cả hai thao tác.
+  - Lô có mục đã xoá ghi `cleanup_log` `DELETE_PERMANENTLY`. Khi lô cuối, hay một lần thử lại, xong, `CleanupViewModel` đọc lại `getStorageSummary` trước khi S09 thôi loading, để hiện dung lượng trống mới; không tự cộng `doneBytes` vào. Đọc lỗi thì S09 bỏ dòng đó.
+  - Rủi ro chấp nhận `[HYP]`: lỗi native sau khi người dùng đã đồng ý có thể xảy ra khi ảnh đã bị xoá, và lần này không khôi phục được. Vì vậy thông báo lỗi (`cleanupDeleteFailed`) không nói "chưa xoá mục nào", mà bảo quét lại để cập nhật danh sách. Lỗi như vậy ở lô sau hay khi thử lại thì S09 vẫn tính lô đó là không xoá được, dù có thể đã xoá; "Thử lại" bỏ qua mục đã mất nên vẫn đúng.
 
 ### 5.5 CompressEngine (Pro, giai đoạn 1.5)
 - Đọc ảnh bằng `ImageDecoder`, thu nhỏ theo preset (An toàn/Cân bằng/Tối đa), nén JPEG, **giữ EXIF** (`ExifInterface`), ghi bản mới vào `Pictures/KeepSift/` bằng `MediaStore.insert` (`IS_PENDING`).

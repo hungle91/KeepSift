@@ -150,5 +150,11 @@
   "cleanupRetryButton": "{count, plural, one{Riprova {count} elemento} many{Riprova {count} di elementi} other{Riprova {count} elementi}}",
   "cleanupDoneButton": "Fine",
   "cleanupTrashing": "Spostamento nel cestino",
-  "cleanupTrashFailed": "Nessun elemento spostato nel cestino. Riprova."
+  "cleanupTrashFailed": "Nessun elemento spostato nel cestino. Riprova.",
+  "cleanupDeletedTitle": "{count, plural, one{{count} elemento eliminato definitivamente} many{{count} di elementi eliminati definitivamente} other{{count} elementi eliminati definitivamente}}",
+  "cleanupDeletedFree": "{free} liberi su {total}.",
+  "cleanupDeletePartialTitle": "{done, plural, one{{done} elemento eliminato, } many{{done} di elementi eliminati, } other{{done} elementi eliminati, }}{left, plural, one{ne resta {left}} many{ne restano {left}} other{ne restano {left}}}",
+  "cleanupDeletePartialBody": "{count, plural, one{{count} elemento non è stato eliminato ed è ancora al suo posto.} many{{count} di elementi non sono stati eliminati e sono ancora al loro posto.} other{{count} elementi non sono stati eliminati e sono ancora al loro posto.}}",
+  "cleanupDeleting": "Eliminazione",
+  "cleanupDeleteFailed": "Errore durante l’eliminazione. Scansiona di nuovo per aggiornare l’elenco."
 }

@@ -760,4 +760,61 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get cleanupTrashFailed =>
       'Rien n’a été mis à la corbeille. Réessayez.';
+
+  @override
+  String cleanupDeletedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count éléments supprimés définitivement',
+      many: '$count d’éléments supprimés définitivement',
+      one: '$count élément supprimé définitivement',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cleanupDeletedFree(String free, String total) {
+    return '$free libres sur $total.';
+  }
+
+  @override
+  String cleanupDeletePartialTitle(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done éléments supprimés, ',
+      many: '$done d’éléments supprimés, ',
+      one: '$done élément supprimé, ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left restants',
+      many: '$left restants',
+      one: '$left restant',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String cleanupDeletePartialBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count éléments n’ont pas pu être supprimés et restent à leur place.',
+      many:
+          '$count d’éléments n’ont pas pu être supprimés et restent à leur place.',
+      one: '$count élément n’a pas pu être supprimé et reste à sa place.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupDeleting => 'Suppression';
+
+  @override
+  String get cleanupDeleteFailed =>
+      'Erreur lors de la suppression. Analysez à nouveau pour actualiser la liste.';
 }

@@ -699,4 +699,51 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get cleanupTrashFailed =>
       'Tidak ada yang dipindahkan ke sampah. Coba lagi.';
+
+  @override
+  String cleanupDeletedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count item dihapus permanen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cleanupDeletedFree(String free, String total) {
+    return '$free kosong dari $total.';
+  }
+
+  @override
+  String cleanupDeletePartialTitle(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done item dihapus, ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: 'tersisa $left',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String cleanupDeletePartialBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count item tidak dapat dihapus dan masih di tempat semula.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupDeleting => 'Menghapus';
+
+  @override
+  String get cleanupDeleteFailed =>
+      'Terjadi masalah saat menghapus. Pindai lagi untuk memperbarui daftar.';
 }

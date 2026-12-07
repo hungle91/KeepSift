@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:keepsift/data/core_api.g.dart';
+import 'package:keepsift/logic/cleanup_view_model.dart';
 import 'package:keepsift/ui/cleanup_screen.dart';
 import 'package:keepsift/ui/dup_group_card.dart';
 import 'package:keepsift/ui/result_summary.dart';
@@ -13,6 +14,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'results_screen_test.dart' show mediaFor, openResults;
 import 'support/fake_cleanup.dart';
+import 'support/fake_storage.dart';
 
 final trashButton = find.widgetWithText(
   FilledButton,
@@ -210,6 +212,213 @@ void main() {
     await tester.pump();
 
     expect(find.text('Moved 2001 items to the trash'), findsOneWidget);
+  });
+
+  group('delete permanently', () {
+    final deleteButton = find.ancestor(
+      of: find.textContaining('Delete for good'),
+      matching: find.byType(TextButton),
+    );
+
+    Future<void> delete(WidgetTester tester) async {
+      await tester.tap(deleteButton);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pump(const Duration(milliseconds: 500));
+    }
+
+    testWidgets('S09 says what was freed and the free space read again', (
+      tester,
+    ) async {
+      final cleanup = FakeCleanupRepository();
+      await openResults(tester, cleanup: cleanup);
+
+      await delete(tester);
+
+      expect(cleanup.actions, [CleanupAction.deletePermanently]);
+      expect(find.text('Deleted 5 items permanently'), findsOneWidget);
+      expect(
+        find.textContaining(RegExp(r'^9.4.GB free of 128.GB\.$')),
+        findsOneWidget,
+      );
+      final sizes = tester
+          .widgetList<Text>(
+            find.descendant(
+              of: find.byType(ResultSummary),
+              matching: find.byType(Text),
+            ),
+          )
+          .map((t) => t.data)
+          .toList();
+      expect(sizes, [
+        matches(RegExp(r'^500.B$')),
+        'Freed now',
+        matches(RegExp(r'^0.B$')),
+        'Held in the trash',
+      ]);
+      expect(find.text('Undo'), findsNothing);
+      expect(find.text('Empty the trash'), findsNothing);
+      expect(find.widgetWithText(FilledButton, 'Done'), findsOneWidget);
+    });
+
+    testWidgets('a failed free space read leaves the line out', (tester) async {
+      // Home reads first; the read after the delete fails.
+      final storage = FakeStorage.sequence([
+        sampleSummary(),
+        Exception('stats'),
+      ]);
+      await openResults(
+        tester,
+        cleanup: FakeCleanupRepository(),
+        storage: storage,
+      );
+
+      await delete(tester);
+
+      expect(storage.calls, 2);
+      expect(find.text('Deleted 5 items permanently'), findsOneWidget);
+      expect(find.textContaining('free of'), findsNothing);
+      expect(find.widgetWithText(FilledButton, 'Done'), findsOneWidget);
+    });
+
+    testWidgets('the actions are off while the dialog is open', (tester) async {
+      final dialog = Completer<CleanupOutcome?>();
+      final cleanup = FakeCleanupRepository()..answers.add(dialog.future);
+      await openResults(tester, cleanup: cleanup);
+
+      await tester.tap(deleteButton);
+      await tester.pump();
+
+      expect(tester.widget<TextButton>(deleteButton).onPressed, isNull);
+      expect(tester.widget<FilledButton>(trashButton).onPressed, isNull);
+
+      dialog.complete(null);
+      await tester.pump();
+      expect(find.byType(ResultsScreen), findsOneWidget);
+      expect(tester.widget<TextButton>(deleteButton).onPressed, isNotNull);
+    });
+
+    testWidgets('an error does not claim nothing was deleted', (tester) async {
+      final cleanup = FakeCleanupRepository()
+        ..answers.add(Exception('SecurityException'));
+      await openResults(tester, cleanup: cleanup);
+
+      await delete(tester);
+
+      expect(
+        find.text(
+          'Something went wrong while deleting. Scan again to update the list.',
+        ),
+        findsOneWidget,
+      );
+      expect(find.byType(ResultsScreen), findsOneWidget);
+    });
+
+    testWidgets('partial failure offers a retry and no undo', (tester) async {
+      final cleanup = FakeCleanupRepository()
+        ..answers.add(
+          CleanupOutcome(
+            doneIds: [2, 3],
+            failedIds: [4, 5, 10],
+            doneBytes: 200,
+          ),
+        );
+      await openResults(tester, cleanup: cleanup);
+      await delete(tester);
+
+      expect(find.text('Deleted 2 items, 3 left'), findsOneWidget);
+      expect(
+        find.text(
+          '3 items could not be deleted and are still where they were.',
+        ),
+        findsOneWidget,
+      );
+      expect(find.textContaining('free of'), findsNothing);
+      expect(find.byIcon(Icons.warning), findsOneWidget);
+      expect(find.text('Undo'), findsNothing);
+
+      await tester.tap(find.text('Retry 3 items'));
+      await tester.pump();
+
+      expect(cleanup.actions.last, CleanupAction.deletePermanently);
+      expect(cleanup.calls.last, [4, 5, 10]);
+      expect(find.text('Deleted 5 items permanently'), findsOneWidget);
+    });
+
+    testWidgets('loading says deleting', (tester) async {
+      final ids = List.generate(2002, (i) => i + 1);
+      final second = Completer<CleanupOutcome?>();
+      final cleanup = FakeCleanupRepository()
+        ..answers.addAll([moved(ids.sublist(1, 2001)), second.future]);
+      await openResults(
+        tester,
+        stored: ScanResult(
+          groups: [
+            DupGroup(
+              groupId: 1,
+              type: GroupType.exact,
+              memberIds: ids,
+              keepId: 1,
+              reasonCode: 'earliest',
+              reasonParams: {'count': '2002'},
+              bytesReclaimable: 2001000000,
+            ),
+          ],
+          bytesReclaimable: 2001000000,
+          scannedCount: 2002,
+          skippedCount: 0,
+        ),
+        media: mediaFor(2002),
+        cleanup: cleanup,
+      );
+
+      await delete(tester);
+
+      expect(find.text('Deleting'), findsOneWidget);
+
+      second.complete(moved([2002]));
+      await tester.pump();
+
+      expect(find.text('Deleted 2001 items permanently'), findsOneWidget);
+    });
+
+    testWidgets('Arabic at 200% text: right to left, no exception', (
+      tester,
+    ) async {
+      await openResults(
+        tester,
+        cleanup: FakeCleanupRepository(),
+        locale: const Locale('ar'),
+        textScale: 2,
+        size: const Size(360, 640),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.descendant(
+          of: find.byType(WhatIfBar),
+          matching: find.byType(FilledButton),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final deleteAr = find.descendant(
+        of: find.byType(TextButton),
+        matching: find.textContaining('حذف نهائي'),
+      );
+      await tester.ensureVisible(deleteAr);
+      await tester.pumpAndSettle();
+      await tester.tap(deleteAr);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pump(const Duration(milliseconds: 500));
+
+      expect(tester.takeException(), isNull);
+      expect(find.byType(CleanupScreen), findsOneWidget);
+      expect(find.textContaining('نهائيًا'), findsOneWidget);
+      expect(
+        Directionality.of(tester.element(find.byType(ResultSummary))),
+        TextDirection.rtl,
+      );
+    });
   });
 
   testWidgets('Arabic at 200% text: right to left, sizes stacked', (

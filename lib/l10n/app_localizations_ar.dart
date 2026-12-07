@@ -806,4 +806,71 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get cleanupTrashFailed =>
       'لم يتم نقل أي شيء إلى المهملات. أعد المحاولة.';
+
+  @override
+  String cleanupDeletedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تم حذف $count عنصر نهائيًا',
+      many: 'تم حذف $count عنصرًا نهائيًا',
+      few: 'تم حذف $count عناصر نهائيًا',
+      two: 'تم حذف عنصرين نهائيًا',
+      one: 'تم حذف عنصر واحد نهائيًا',
+      zero: 'تم حذف $count عنصر نهائيًا',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cleanupDeletedFree(String free, String total) {
+    return 'المساحة الفارغة $free من $total.';
+  }
+
+  @override
+  String cleanupDeletePartialTitle(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: 'تم حذف $done عنصر، ',
+      many: 'تم حذف $done عنصرًا، ',
+      few: 'تم حذف $done عناصر، ',
+      two: 'تم حذف عنصرين، ',
+      one: 'تم حذف عنصر واحد، ',
+      zero: 'تم حذف $done عنصر، ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: 'وبقي $left عنصر',
+      many: 'وبقي $left عنصرًا',
+      few: 'وبقيت $left عناصر',
+      two: 'وبقي عنصران',
+      one: 'وبقي عنصر واحد',
+      zero: 'وبقي $left',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String cleanupDeletePartialBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تعذّر حذف $count عنصر وما زالت في مكانها.',
+      many: 'تعذّر حذف $count عنصرًا وما زالت في مكانها.',
+      few: 'تعذّر حذف $count عناصر وما زالت في مكانها.',
+      two: 'تعذّر حذف عنصرين وما زالا في مكانهما.',
+      one: 'تعذّر حذف عنصر واحد وما زال في مكانه.',
+      zero: 'تعذّر حذف $count عنصر وما زال في مكانه.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupDeleting => 'جارٍ الحذف';
+
+  @override
+  String get cleanupDeleteFailed =>
+      'حدث خطأ أثناء الحذف. افحص مرة أخرى لتحديث القائمة.';
 }

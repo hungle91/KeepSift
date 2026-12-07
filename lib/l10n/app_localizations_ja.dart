@@ -676,4 +676,50 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get cleanupTrashFailed => 'ゴミ箱に移動したものはありません。もう一度お試しください。';
+
+  @override
+  String cleanupDeletedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 件を完全に削除しました',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cleanupDeletedFree(String free, String total) {
+    return '$total中 $free が空いています。';
+  }
+
+  @override
+  String cleanupDeletePartialTitle(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done 件を削除、',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '残り $left 件',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String cleanupDeletePartialBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 件は削除できず、元の場所に残っています。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupDeleting => '削除しています';
+
+  @override
+  String get cleanupDeleteFailed => '削除中に問題が発生しました。もう一度スキャンしてリストを更新してください。';
 }

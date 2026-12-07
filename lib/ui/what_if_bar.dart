@@ -7,7 +7,7 @@ import 'theme.dart';
 
 /// C04. Fixed at the bottom while something is selected. A bar taller than half the
 /// screen shrinks to the total and one button that opens the same content in a sheet.
-/// Both actions are off while [onTrash] runs; delete stays off until it exists.
+/// Both actions are off while either runs.
 class WhatIfBar extends StatefulWidget {
   const WhatIfBar({
     super.key,
@@ -20,9 +20,9 @@ class WhatIfBar extends StatefulWidget {
   final int count;
   final int bytes;
 
-  /// Runs until the system dialog is answered.
+  /// Each runs until the system dialog is answered.
   final Future<void> Function()? onTrash;
-  final VoidCallback? onDelete;
+  final Future<void> Function()? onDelete;
 
   @override
   State<WhatIfBar> createState() => _WhatIfBarState();
@@ -39,15 +39,18 @@ class _WhatIfBarState extends State<WhatIfBar> {
     super.dispose();
   }
 
-  Future<void> _trash() async {
-    _busy.value = true;
-    try {
-      await widget.onTrash!();
-    } finally {
-      // Gone once S09 has replaced the screen.
-      if (mounted) _busy.value = false;
-    }
-  }
+  VoidCallback? _guard(bool busy, Future<void> Function()? action) =>
+      busy || action == null
+      ? null
+      : () async {
+          _busy.value = true;
+          try {
+            await action();
+          } finally {
+            // Gone once S09 has replaced the screen.
+            if (mounted) _busy.value = false;
+          }
+        };
 
   Widget _actions({Key? key, String? closeLabel, VoidCallback? onClose}) =>
       ValueListenableBuilder(
@@ -56,8 +59,8 @@ class _WhatIfBarState extends State<WhatIfBar> {
         builder: (_, busy, _) => _Actions(
           count: widget.count,
           bytes: widget.bytes,
-          onTrash: busy || widget.onTrash == null ? null : _trash,
-          onDelete: busy ? null : widget.onDelete,
+          onTrash: _guard(busy, widget.onTrash),
+          onDelete: _guard(busy, widget.onDelete),
           closeLabel: closeLabel,
           onClose: onClose,
         ),

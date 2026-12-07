@@ -772,4 +772,63 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get cleanupTrashFailed =>
       'Ничего не перемещено в корзину. Повторите попытку.';
+
+  @override
+  String cleanupDeletedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count элемента удалены навсегда',
+      many: '$count элементов удалены навсегда',
+      few: '$count элемента удалены навсегда',
+      one: '$count элемент удалён навсегда',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cleanupDeletedFree(String free, String total) {
+    return 'Свободно $free из $total.';
+  }
+
+  @override
+  String cleanupDeletePartialTitle(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: 'Удалено $done элемента, ',
+      many: 'Удалено $done элементов, ',
+      few: 'Удалено $done элемента, ',
+      one: 'Удалён $done элемент, ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: 'осталось $left',
+      many: 'осталось $left',
+      few: 'осталось $left',
+      one: 'остался $left',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String cleanupDeletePartialBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count элемента не удалось удалить, они остались на месте.',
+      many: '$count элементов не удалось удалить, они остались на месте.',
+      few: '$count элемента не удалось удалить, они остались на месте.',
+      one: '$count элемент не удалось удалить, он остался на месте.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupDeleting => 'Удаление';
+
+  @override
+  String get cleanupDeleteFailed =>
+      'При удалении произошла ошибка. Повторите сканирование, чтобы обновить список.';
 }

@@ -676,6 +676,52 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get cleanupTrashFailed => '未将任何内容移至回收站。请重试。';
+
+  @override
+  String cleanupDeletedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已永久删除 $count 项',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cleanupDeletedFree(String free, String total) {
+    return '可用 $free，共 $total。';
+  }
+
+  @override
+  String cleanupDeletePartialTitle(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '已删除 $done 项，',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '还剩 $left 项',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String cleanupDeletePartialBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 项无法删除，仍在原处。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupDeleting => '正在删除';
+
+  @override
+  String get cleanupDeleteFailed => '删除时出错。请重新扫描以更新列表。';
 }
 
 /// The translations for Chinese, as used in Taiwan, using the Han script (`zh_Hant_TW`).
@@ -1349,4 +1395,50 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get cleanupTrashFailed => '未將任何項目移至垃圾桶。請再試一次。';
+
+  @override
+  String cleanupDeletedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已永久刪除 $count 個項目',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cleanupDeletedFree(String free, String total) {
+    return '可用 $free，共 $total。';
+  }
+
+  @override
+  String cleanupDeletePartialTitle(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '已刪除 $done 個項目，',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '還剩 $left 個',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String cleanupDeletePartialBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 個項目無法刪除，仍在原處。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupDeleting => '正在刪除';
+
+  @override
+  String get cleanupDeleteFailed => '刪除時發生錯誤。請重新掃描以更新清單。';
 }

@@ -150,5 +150,11 @@
   "cleanupRetryButton": "{count, plural, one{Tentar {count} item de novo} many{Tentar {count} de itens de novo} other{Tentar {count} itens de novo}}",
   "cleanupDoneButton": "Concluído",
   "cleanupTrashing": "Movendo para a lixeira",
-  "cleanupTrashFailed": "Nada foi movido para a lixeira. Tente novamente."
+  "cleanupTrashFailed": "Nada foi movido para a lixeira. Tente novamente.",
+  "cleanupDeletedTitle": "{count, plural, one{{count} item excluído permanentemente} many{{count} de itens excluídos permanentemente} other{{count} itens excluídos permanentemente}}",
+  "cleanupDeletedFree": "{free} livres de {total}.",
+  "cleanupDeletePartialTitle": "{done, plural, one{{done} item excluído, } many{{done} de itens excluídos, } other{{done} itens excluídos, }}{left, plural, one{resta {left}} many{restam {left}} other{restam {left}}}",
+  "cleanupDeletePartialBody": "{count, plural, one{{count} item não pôde ser excluído e continua no mesmo lugar.} many{{count} de itens não puderam ser excluídos e continuam no mesmo lugar.} other{{count} itens não puderam ser excluídos e continuam no mesmo lugar.}}",
+  "cleanupDeleting": "Excluindo",
+  "cleanupDeleteFailed": "Algo deu errado ao excluir. Verifique de novo para atualizar a lista."
 }

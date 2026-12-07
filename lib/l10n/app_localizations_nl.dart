@@ -737,4 +737,57 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get cleanupTrashFailed =>
       'Er is niets naar de prullenbak verplaatst. Probeer het opnieuw.';
+
+  @override
+  String cleanupDeletedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items definitief verwijderd',
+      one: '$count item definitief verwijderd',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cleanupDeletedFree(String free, String total) {
+    return '$free vrij van $total.';
+  }
+
+  @override
+  String cleanupDeletePartialTitle(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done items verwijderd, ',
+      one: '$done item verwijderd, ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: 'nog $left over',
+      one: 'nog $left over',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String cleanupDeletePartialBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count items konden niet worden verwijderd en staan nog op dezelfde plek.',
+      one:
+          '$count item kon niet worden verwijderd en staat nog op dezelfde plek.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupDeleting => 'Verwijderen';
+
+  @override
+  String get cleanupDeleteFailed =>
+      'Er ging iets mis bij het verwijderen. Scan opnieuw om de lijst bij te werken.';
 }

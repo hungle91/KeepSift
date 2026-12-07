@@ -678,4 +678,50 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get cleanupTrashFailed => '휴지통으로 이동한 항목이 없습니다. 다시 시도하세요.';
+
+  @override
+  String cleanupDeletedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '항목 $count개를 영구 삭제함',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cleanupDeletedFree(String free, String total) {
+    return '$total 중 $free 남음.';
+  }
+
+  @override
+  String cleanupDeletePartialTitle(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done개 삭제, ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left개 남음',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String cleanupDeletePartialBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '항목 $count개를 삭제하지 못해 원래 위치에 있습니다.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupDeleting => '삭제하는 중';
+
+  @override
+  String get cleanupDeleteFailed => '삭제하는 중에 문제가 발생했습니다. 다시 스캔하여 목록을 업데이트하세요.';
 }

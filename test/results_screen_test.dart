@@ -70,6 +70,7 @@ Future<void> openResults(
   FakeMediaRepository? media,
   FakePermissions? permissions,
   FakeCleanupRepository? cleanup,
+  FakeStorage? storage,
   Locale locale = const Locale('en'),
   double textScale = 1,
   Size size = const Size(400, 2400),
@@ -83,7 +84,7 @@ Future<void> openResults(
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     KeepSiftApp(
-      storage: FakeStorage(),
+      storage: storage ?? FakeStorage(),
       scan: FakeScanRepository(stored: stored ?? threeGroups()),
       media: media ?? mediaFor(10),
       permissions: permissions ?? FakePermissions(),
@@ -207,9 +208,7 @@ void main() {
     expect(tester.getBottomLeft(find.byType(WhatIfBar)).dy, 2400);
   });
 
-  testWidgets('the bar has both actions, delete off until it exists', (
-    tester,
-  ) async {
+  testWidgets('the bar has both actions, both on', (tester) async {
     await openResults(tester);
 
     final trash = find.widgetWithText(
@@ -227,7 +226,7 @@ void main() {
             ),
           )
           .onPressed,
-      isNull,
+      isNotNull,
     );
     expect(find.textContaining('Delete for good'), findsOneWidget);
     expect(find.textContaining('still takes up space'), findsOneWidget);

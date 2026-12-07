@@ -8,4 +8,8 @@ class CleanupRepository {
 
   /// One dialog for at most [CoreHostApi.trash]'s limit; null when dismissed.
   Future<CleanupOutcome?> trash(List<int> ids) => _api.trash(ids);
+
+  /// As [trash], for [CoreHostApi.deletePermanently].
+  Future<CleanupOutcome?> deletePermanently(List<int> ids) =>
+      _api.deletePermanently(ids);
 }

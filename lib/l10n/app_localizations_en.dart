@@ -730,6 +730,57 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cleanupTrashFailed => 'Nothing was moved to the trash. Try again.';
+
+  @override
+  String cleanupDeletedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Deleted $count items permanently',
+      one: 'Deleted $count item permanently',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cleanupDeletedFree(String free, String total) {
+    return '$free free of $total.';
+  }
+
+  @override
+  String cleanupDeletePartialTitle(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: 'Deleted $done items, ',
+      one: 'Deleted $done item, ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left left',
+      one: '$left left',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String cleanupDeletePartialBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items could not be deleted and are still where they were.',
+      one: '$count item could not be deleted and is still where it was.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupDeleting => 'Deleting';
+
+  @override
+  String get cleanupDeleteFailed =>
+      'Something went wrong while deleting. Scan again to update the list.';
 }
 
 /// The translations for English (`en_XA`).
@@ -1468,4 +1519,55 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
   @override
   String get cleanupTrashFailed =>
       '[Ñöţĥîñĝ ŵåš ɱöṽéð ţö ţĥé ţŕåšĥ. Ţŕý åĝåîñ.~~~~~~~~~~~~~]';
+
+  @override
+  String cleanupDeletedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ðéļéţéð $count îţéɱš þéŕɱåñéñţļý',
+      one: 'Ðéļéţéð $count îţéɱ þéŕɱåñéñţļý',
+    );
+    return '[$_temp0~~~~~~~~]';
+  }
+
+  @override
+  String cleanupDeletedFree(String free, String total) {
+    return '[$free ƒŕéé öƒ $total.~~]';
+  }
+
+  @override
+  String cleanupDeletePartialTitle(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: 'Ðéļéţéð $done îţéɱš, ',
+      one: 'Ðéļéţéð $done îţéɱ, ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left ļéƒţ',
+      one: '$left ļéƒţ',
+    );
+    return '[$_temp0$_temp1~~~~~~]';
+  }
+
+  @override
+  String cleanupDeletePartialBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count îţéɱš çöûļð ñöţ ƀé ðéļéţéð åñð åŕé šţîļļ ŵĥéŕé ţĥéý ŵéŕé.',
+      one: '$count îţéɱ çöûļð ñöţ ƀé ðéļéţéð åñð îš šţîļļ ŵĥéŕé îţ ŵåš.',
+    );
+    return '[$_temp0~~~~~~~~~~~~~~~~~~~]';
+  }
+
+  @override
+  String get cleanupDeleting => '[Ðéļéţîñĝ~]';
+
+  @override
+  String get cleanupDeleteFailed =>
+      '[Šöɱéţĥîñĝ ŵéñţ ŵŕöñĝ ŵĥîļé ðéļéţîñĝ. Šçåñ åĝåîñ ţö ûþðåţé ţĥé ļîšţ.~~~~~~~~~~~~~~~~~~~~~~]';
 }

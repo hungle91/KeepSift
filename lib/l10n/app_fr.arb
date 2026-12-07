@@ -150,5 +150,11 @@
   "cleanupRetryButton": "{count, plural, one{Réessayer {count} élément} many{Réessayer {count} d’éléments} other{Réessayer {count} éléments}}",
   "cleanupDoneButton": "Terminé",
   "cleanupTrashing": "Mise à la corbeille",
-  "cleanupTrashFailed": "Rien n’a été mis à la corbeille. Réessayez."
+  "cleanupTrashFailed": "Rien n’a été mis à la corbeille. Réessayez.",
+  "cleanupDeletedTitle": "{count, plural, one{{count} élément supprimé définitivement} many{{count} d’éléments supprimés définitivement} other{{count} éléments supprimés définitivement}}",
+  "cleanupDeletedFree": "{free} libres sur {total}.",
+  "cleanupDeletePartialTitle": "{done, plural, one{{done} élément supprimé, } many{{done} d’éléments supprimés, } other{{done} éléments supprimés, }}{left, plural, one{{left} restant} many{{left} restants} other{{left} restants}}",
+  "cleanupDeletePartialBody": "{count, plural, one{{count} élément n’a pas pu être supprimé et reste à sa place.} many{{count} d’éléments n’ont pas pu être supprimés et restent à leur place.} other{{count} éléments n’ont pas pu être supprimés et restent à leur place.}}",
+  "cleanupDeleting": "Suppression",
+  "cleanupDeleteFailed": "Erreur lors de la suppression. Analysez à nouveau pour actualiser la liste."
 }

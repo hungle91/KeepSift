@@ -150,5 +150,11 @@
   "cleanupRetryButton": "{count, plural, other{Cuba lagi {count} item}}",
   "cleanupDoneButton": "Selesai",
   "cleanupTrashing": "Mengalihkan ke sampah",
-  "cleanupTrashFailed": "Tiada apa yang dialihkan ke sampah. Cuba lagi."
+  "cleanupTrashFailed": "Tiada apa yang dialihkan ke sampah. Cuba lagi.",
+  "cleanupDeletedTitle": "{count, plural, other{{count} item dipadamkan secara kekal}}",
+  "cleanupDeletedFree": "{free} kosong daripada {total}.",
+  "cleanupDeletePartialTitle": "{done, plural, other{{done} item dipadamkan, }}{left, plural, other{tinggal {left}}}",
+  "cleanupDeletePartialBody": "{count, plural, other{{count} item tidak dapat dipadamkan dan masih di tempat asal.}}",
+  "cleanupDeleting": "Memadamkan",
+  "cleanupDeleteFailed": "Berlaku masalah semasa memadam. Imbas semula untuk mengemas kini senarai."
 }

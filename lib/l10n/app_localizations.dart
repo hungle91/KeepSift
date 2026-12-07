@@ -1031,7 +1031,7 @@ abstract class AppLocalizations {
   /// **'Undo'**
   String get cleanupUndoButton;
 
-  /// Button on the cleanup result screen: tries again to move the {count} items that could not be moved. Max 30 characters.
+  /// Button on the cleanup result screen: tries again to move or delete the {count} items that could not be. Max 30 characters.
   ///
   /// In en, this message translates to:
   /// **'{count, plural, one{Retry {count} item} other{Retry {count} items}}'**
@@ -1054,6 +1054,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing was moved to the trash. Try again.'**
   String get cleanupTrashFailed;
+
+  /// Title of the cleanup result screen after {count} items were deleted for good, not moved to the trash. Wraps. Max 50 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Deleted {count} item permanently} other{Deleted {count} items permanently}}'**
+  String cleanupDeletedTitle(int count);
+
+  /// Line under the title of the cleanup result screen after a permanent delete: the phone's free space, read again from the system, out of its total. Both are already formatted with their unit, e.g. "10.0 GB" and "128 GB". Wraps. Max 60 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{free} free of {total}.'**
+  String cleanupDeletedFree(String free, String total);
+
+  /// Title of the cleanup result screen when some items could not be deleted permanently: {done} deleted, {left} still in place. Wraps. Max 50 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{done, plural, one{Deleted {done} item, } other{Deleted {done} items, }}{left, plural, one{{left} left} other{{left} left}}'**
+  String cleanupDeletePartialTitle(int done, int left);
+
+  /// Line under the title when {count} items could not be deleted permanently; they were not touched. Wraps. Max 100 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} item could not be deleted and is still where it was.} other{{count} items could not be deleted and are still where they were.}}'**
+  String cleanupDeletePartialBody(int count);
+
+  /// Shown with a progress bar while items are being deleted permanently. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting'**
+  String get cleanupDeleting;
+
+  /// Short message at the bottom of the scan result or group screen when a permanent delete failed. Some items may already be gone, so it does not say nothing was deleted; a new scan shows what is left. Max 80 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong while deleting. Scan again to update the list.'**
+  String get cleanupDeleteFailed;
 }
 
 class _AppLocalizationsDelegate

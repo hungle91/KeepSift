@@ -41,7 +41,7 @@ class CoreHostApiImpl(
 
     override suspend fun restore(mediaIds: List<Long>): CleanupOutcome? = unimplemented()
 
-    override suspend fun deletePermanently(mediaIds: List<Long>): CleanupOutcome? = unimplemented()
+    override suspend fun deletePermanently(mediaIds: List<Long>): CleanupOutcome? = actions.delete(mediaIds)
 
     private fun unimplemented(): Nothing = throw FlutterError("unimplemented", "Not implemented yet", null)
 }
