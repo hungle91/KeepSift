@@ -178,5 +178,12 @@
   "trashRestoreButton": "恢复",
   "trashActionsButton": "删除或恢复",
   "trashDeleted": "{count, plural, other{已永久删除 {count} 项}} · 已释放 {size}",
-  "trashDeleteFailed": "无法删除。列表已重新读取。"
+  "trashDeleteFailed": "无法删除。列表已重新读取。",
+  "historyFreedNote": "通过永久删除释放。移到回收站的不计入。",
+  "historyDetails": "{date} · {size}",
+  "historyDetailsFreed": "{date} · 已释放 {size}",
+  "historyEmptyTitle": "还没有清理记录",
+  "historyEmptyBody": "每次删除或恢复都会记录在这里。",
+  "historyErrorTitle": "无法读取清理记录",
+  "historyErrorBody": "你的照片不受影响。"
 }

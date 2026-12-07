@@ -856,4 +856,31 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get trashDeleteFailed =>
       'Tidak dapat memadam. Senarai telah dibaca semula.';
+
+  @override
+  String get historyFreedNote =>
+      'dikosongkan melalui pemadaman kekal. Pengalihan ke sampah tidak dikira.';
+
+  @override
+  String historyDetails(String date, String size) {
+    return '$date · $size';
+  }
+
+  @override
+  String historyDetailsFreed(String date, String size) {
+    return '$date · $size dikosongkan';
+  }
+
+  @override
+  String get historyEmptyTitle => 'Belum ada pembersihan';
+
+  @override
+  String get historyEmptyBody =>
+      'Setiap pemadaman atau pemulihan direkodkan di sini.';
+
+  @override
+  String get historyErrorTitle => 'Tidak dapat membaca sejarah';
+
+  @override
+  String get historyErrorBody => 'Foto anda tidak terjejas.';
 }

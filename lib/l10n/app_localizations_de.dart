@@ -907,4 +907,31 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get trashDeleteFailed =>
       'Löschen fehlgeschlagen. Die Liste wurde neu geladen.';
+
+  @override
+  String get historyFreedNote =>
+      'durch endgültiges Löschen freigegeben. Das Verschieben in den Papierkorb zählt nicht.';
+
+  @override
+  String historyDetails(String date, String size) {
+    return '$date · $size';
+  }
+
+  @override
+  String historyDetailsFreed(String date, String size) {
+    return '$date · $size freigegeben';
+  }
+
+  @override
+  String get historyEmptyTitle => 'Noch nichts aufgeräumt';
+
+  @override
+  String get historyEmptyBody =>
+      'Jedes Löschen und Wiederherstellen wird hier festgehalten.';
+
+  @override
+  String get historyErrorTitle => 'Verlauf konnte nicht gelesen werden';
+
+  @override
+  String get historyErrorBody => 'Deine Fotos sind nicht betroffen.';
 }

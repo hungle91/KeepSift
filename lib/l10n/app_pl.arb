@@ -178,5 +178,12 @@
   "trashRestoreButton": "Przywróć",
   "trashActionsButton": "Usuń lub przywróć",
   "trashDeleted": "{count, plural, one{Trwale usunięto {count} element} few{Trwale usunięto {count} elementy} many{Trwale usunięto {count} elementów} other{Trwale usunięto {count} elementu}} · zwolniono {size}",
-  "trashDeleteFailed": "Nie udało się usunąć. Lista została odczytana ponownie."
+  "trashDeleteFailed": "Nie udało się usunąć. Lista została odczytana ponownie.",
+  "historyFreedNote": "zwolniono przez trwałe usunięcie. Przeniesienie do kosza nie jest liczone.",
+  "historyDetails": "{date} · {size}",
+  "historyDetailsFreed": "{date} · zwolniono {size}",
+  "historyEmptyTitle": "Nie było jeszcze czyszczenia",
+  "historyEmptyBody": "Każde usunięcie i przywrócenie jest zapisywane tutaj.",
+  "historyErrorTitle": "Nie udało się odczytać historii",
+  "historyErrorBody": "Twoje zdjęcia nie ucierpiały."
 }

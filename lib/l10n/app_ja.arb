@@ -178,5 +178,12 @@
   "trashRestoreButton": "復元",
   "trashActionsButton": "削除または復元",
   "trashDeleted": "{count, plural, other{{count} 件を完全に削除しました}} · {size} を解放",
-  "trashDeleteFailed": "削除できませんでした。リストを読み込み直しました。"
+  "trashDeleteFailed": "削除できませんでした。リストを読み込み直しました。",
+  "historyFreedNote": "を完全削除で解放しました。ゴミ箱への移動は含みません。",
+  "historyDetails": "{date} · {size}",
+  "historyDetailsFreed": "{date} · {size} を解放",
+  "historyEmptyTitle": "まだ整理していません",
+  "historyEmptyBody": "削除や復元をするたびにここへ記録されます。",
+  "historyErrorTitle": "履歴を読み込めませんでした",
+  "historyErrorBody": "写真には影響ありません。"
 }

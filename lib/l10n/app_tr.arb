@@ -178,5 +178,12 @@
   "trashRestoreButton": "Geri yükle",
   "trashActionsButton": "Sil veya geri yükle",
   "trashDeleted": "{count, plural, one{{count} öğe kalıcı olarak silindi} other{{count} öğe kalıcı olarak silindi}} · {size} boşaltıldı",
-  "trashDeleteFailed": "Silinemedi. Liste yeniden okundu."
+  "trashDeleteFailed": "Silinemedi. Liste yeniden okundu.",
+  "historyFreedNote": "kalıcı silmeyle boşaltıldı. Çöp kutusuna taşıma sayılmaz.",
+  "historyDetails": "{date} · {size}",
+  "historyDetailsFreed": "{date} · {size} boşaltıldı",
+  "historyEmptyTitle": "Henüz temizlik yok",
+  "historyEmptyBody": "Her silme veya geri yükleme burada kaydedilir.",
+  "historyErrorTitle": "Geçmiş okunamadı",
+  "historyErrorBody": "Fotoğraflarına dokunulmadı."
 }

@@ -898,6 +898,32 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get trashDeleteFailed =>
       'Couldn\'t delete. The list has been read again.';
+
+  @override
+  String get historyFreedNote =>
+      'freed by deleting for good. Moving to the trash is not counted.';
+
+  @override
+  String historyDetails(String date, String size) {
+    return '$date · $size';
+  }
+
+  @override
+  String historyDetailsFreed(String date, String size) {
+    return '$date · freed $size';
+  }
+
+  @override
+  String get historyEmptyTitle => 'No cleanups yet';
+
+  @override
+  String get historyEmptyBody => 'Every delete or restore is recorded here.';
+
+  @override
+  String get historyErrorTitle => 'Couldn’t read the history';
+
+  @override
+  String get historyErrorBody => 'Your photos are not affected.';
 }
 
 /// The translations for English (`en_XA`).
@@ -1804,4 +1830,31 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
   @override
   String get trashDeleteFailed =>
       '[Çöûļðñ\'ţ ðéļéţé. Ţĥé ļîšţ ĥåš ƀééñ ŕéåð åĝåîñ.~~~~~~~~~~~~~~~]';
+
+  @override
+  String get historyFreedNote =>
+      '[ƒŕééð ƀý ðéļéţîñĝ ƒöŕ ĝööð. Ṁöṽîñĝ ţö ţĥé ţŕåšĥ îš ñöţ çöûñţéð.~~~~~~~~~~~~~~~~~~~~~]';
+
+  @override
+  String historyDetails(String date, String size) {
+    return '[$date · $size]';
+  }
+
+  @override
+  String historyDetailsFreed(String date, String size) {
+    return '[$date · ƒŕééð $size~~]';
+  }
+
+  @override
+  String get historyEmptyTitle => '[Ñö çļéåñûþš ýéţ~~~~]';
+
+  @override
+  String get historyEmptyBody =>
+      '[Éṽéŕý ðéļéţé öŕ ŕéšţöŕé îš ŕéçöŕðéð ĥéŕé.~~~~~~~~~~~~~]';
+
+  @override
+  String get historyErrorTitle => '[Çöûļðñ’ţ ŕéåð ţĥé ĥîšţöŕý~~~~~~~]';
+
+  @override
+  String get historyErrorBody => '[Ýöûŕ þĥöţöš åŕé ñöţ åƒƒéçţéð.~~~~~~~~~]';
 }

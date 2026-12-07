@@ -178,5 +178,12 @@
   "trashRestoreButton": "กู้คืน",
   "trashActionsButton": "ลบหรือกู้คืน",
   "trashDeleted": "{count, plural, other{ลบ {count} รายการถาวรแล้ว}} · เพิ่มพื้นที่ว่าง {size}",
-  "trashDeleteFailed": "ลบไม่ได้ อ่านรายการใหม่แล้ว"
+  "trashDeleteFailed": "ลบไม่ได้ อ่านรายการใหม่แล้ว",
+  "historyFreedNote": "ที่เพิ่มจากการลบถาวร ไม่นับการย้ายไปถังขยะ",
+  "historyDetails": "{date} · {size}",
+  "historyDetailsFreed": "{date} · เพิ่มพื้นที่ว่าง {size}",
+  "historyEmptyTitle": "ยังไม่มีการล้างข้อมูล",
+  "historyEmptyBody": "ทุกครั้งที่ลบหรือกู้คืนจะบันทึกไว้ที่นี่",
+  "historyErrorTitle": "อ่านประวัติไม่ได้",
+  "historyErrorBody": "รูปภาพของคุณไม่ได้รับผลกระทบ"
 }

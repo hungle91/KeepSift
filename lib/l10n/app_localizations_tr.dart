@@ -900,4 +900,31 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get trashDeleteFailed => 'Silinemedi. Liste yeniden okundu.';
+
+  @override
+  String get historyFreedNote =>
+      'kalıcı silmeyle boşaltıldı. Çöp kutusuna taşıma sayılmaz.';
+
+  @override
+  String historyDetails(String date, String size) {
+    return '$date · $size';
+  }
+
+  @override
+  String historyDetailsFreed(String date, String size) {
+    return '$date · $size boşaltıldı';
+  }
+
+  @override
+  String get historyEmptyTitle => 'Henüz temizlik yok';
+
+  @override
+  String get historyEmptyBody =>
+      'Her silme veya geri yükleme burada kaydedilir.';
+
+  @override
+  String get historyErrorTitle => 'Geçmiş okunamadı';
+
+  @override
+  String get historyErrorBody => 'Fotoğraflarına dokunulmadı.';
 }

@@ -10,7 +10,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 class CoreHostApiImpl(
-    context: Context,
+    private val context: Context,
     private val scanner: Scanner,
     private val actions: ActionExecutor,
     private val takeOpenRequest: () -> Boolean,
@@ -38,6 +38,8 @@ class CoreHostApiImpl(
         withContext(Dispatchers.IO) { media.thumbnail(mediaId, size.toInt(), video) }
 
     override suspend fun trashItems(): List<TrashItem> = withContext(Dispatchers.IO) { media.trash() }
+
+    override suspend fun cleanupHistory(): CleanupHistory = withContext(Dispatchers.IO) { readHistory(KeepSiftDatabase.get(context)) }
 
     override suspend fun trash(mediaIds: List<Long>): CleanupOutcome? = actions.trash(mediaIds)
 

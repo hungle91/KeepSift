@@ -178,5 +178,12 @@
   "trashRestoreButton": "復原",
   "trashActionsButton": "刪除或復原",
   "trashDeleted": "{count, plural, other{已永久刪除 {count} 個項目}} · 已釋出 {size}",
-  "trashDeleteFailed": "無法刪除。清單已重新讀取。"
+  "trashDeleteFailed": "無法刪除。清單已重新讀取。",
+  "historyFreedNote": "透過永久刪除釋出。移到垃圾桶的不計入。",
+  "historyDetails": "{date} · {size}",
+  "historyDetailsFreed": "{date} · 已釋出 {size}",
+  "historyEmptyTitle": "還沒有清理紀錄",
+  "historyEmptyBody": "每次刪除或復原都會記錄在這裡。",
+  "historyErrorTitle": "無法讀取清理紀錄",
+  "historyErrorBody": "你的照片不受影響。"
 }

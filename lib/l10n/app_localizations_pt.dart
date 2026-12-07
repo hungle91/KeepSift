@@ -935,4 +935,31 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get trashDeleteFailed =>
       'Não foi possível excluir. A lista foi lida novamente.';
+
+  @override
+  String get historyFreedNote =>
+      'liberados ao excluir permanentemente. Mover para a lixeira não conta.';
+
+  @override
+  String historyDetails(String date, String size) {
+    return '$date · $size';
+  }
+
+  @override
+  String historyDetailsFreed(String date, String size) {
+    return '$date · $size liberados';
+  }
+
+  @override
+  String get historyEmptyTitle => 'Nenhuma limpeza ainda';
+
+  @override
+  String get historyEmptyBody =>
+      'Cada exclusão ou restauração é registrada aqui.';
+
+  @override
+  String get historyErrorTitle => 'Não foi possível ler o histórico';
+
+  @override
+  String get historyErrorBody => 'Suas fotos não foram afetadas.';
 }

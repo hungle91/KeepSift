@@ -178,5 +178,12 @@
   "trashRestoreButton": "[Ŕéšţöŕé~]",
   "trashActionsButton": "[Ðéļéţé öŕ ŕéšţöŕé~~~~]",
   "trashDeleted": "[{count, plural, one{Ðéļéţéð {count} îţéɱ þéŕɱåñéñţļý} other{Ðéļéţéð {count} îţéɱš þéŕɱåñéñţļý}} · ƒŕééð {size}~~~~~~~~~~~]",
-  "trashDeleteFailed": "[Çöûļðñ'ţ ðéļéţé. Ţĥé ļîšţ ĥåš ƀééñ ŕéåð åĝåîñ.~~~~~~~~~~~~~~~]"
+  "trashDeleteFailed": "[Çöûļðñ'ţ ðéļéţé. Ţĥé ļîšţ ĥåš ƀééñ ŕéåð åĝåîñ.~~~~~~~~~~~~~~~]",
+  "historyFreedNote": "[ƒŕééð ƀý ðéļéţîñĝ ƒöŕ ĝööð. Ṁöṽîñĝ ţö ţĥé ţŕåšĥ îš ñöţ çöûñţéð.~~~~~~~~~~~~~~~~~~~~~]",
+  "historyDetails": "[{date} · {size}]",
+  "historyDetailsFreed": "[{date} · ƒŕééð {size}~~]",
+  "historyEmptyTitle": "[Ñö çļéåñûþš ýéţ~~~~]",
+  "historyEmptyBody": "[Éṽéŕý ðéļéţé öŕ ŕéšţöŕé îš ŕéçöŕðéð ĥéŕé.~~~~~~~~~~~~~]",
+  "historyErrorTitle": "[Çöûļðñ’ţ ŕéåð ţĥé ĥîšţöŕý~~~~~~~]",
+  "historyErrorBody": "[Ýöûŕ þĥöţöš åŕé ñöţ åƒƒéçţéð.~~~~~~~~~]"
 }

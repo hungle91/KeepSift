@@ -178,5 +178,12 @@
   "trashRestoreButton": "Khôi phục",
   "trashActionsButton": "Xoá hoặc khôi phục",
   "trashDeleted": "{count, plural, other{Đã xoá vĩnh viễn {count} mục}} · giải phóng {size}",
-  "trashDeleteFailed": "Không xoá được. Danh sách đã được đọc lại."
+  "trashDeleteFailed": "Không xoá được. Danh sách đã được đọc lại.",
+  "historyFreedNote": "đã giải phóng bằng xoá vĩnh viễn. Không tính phần chuyển vào thùng rác.",
+  "historyDetails": "{date} · {size}",
+  "historyDetailsFreed": "{date} · giải phóng {size}",
+  "historyEmptyTitle": "Chưa có lần dọn nào",
+  "historyEmptyBody": "Mỗi lần xoá hoặc khôi phục sẽ được ghi ở đây.",
+  "historyErrorTitle": "Không đọc được lịch sử",
+  "historyErrorBody": "Ảnh của bạn không bị ảnh hưởng."
 }

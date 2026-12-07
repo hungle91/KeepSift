@@ -192,7 +192,7 @@ Tính năng: F43, F44, F45. Mockup: [s10-trash.html](prototype/s10-trash.html).
   - Đọc lại khi tab được mở, mỗi lần chọn lại tab, khi app trở lại trong lúc tab đang hiện, và khi quyền ảnh đổi. Chỉ lần đọc đầu hiện khung xám; đọc lại lỗi thì giữ danh sách cũ, không báo gì. Không có kéo để làm mới.
   - Chưa cho phép xem ảnh: `StateView` "Chưa cho phép xem ảnh và video" với nút "Cấp quyền", không có danh sách hay tổng. Khi đó MediaStore chỉ trả tệp do KeepSift tạo ra, không có ảnh người dùng đã chuyển vào, nên danh sách và tổng sẽ sai. Quyền giới hạn: `LimitedAccessBanner` trên danh sách, và cả ở trạng thái rỗng.
   - Chỉ đọc bộ nhớ trong, như số liệu S02 và chỉ mục (§5.1): thùng rác trên thẻ nhớ không chiếm chỗ của máy.
-  - "Lịch sử dọn" mở S11, hiện chỉ có app bar (#55).
+  - "Lịch sử dọn" mở S11 (#55).
 - **Đã dựng (#53)** `[DECISION]`:
   - Chọn: chạm cả hàng để đổi ô chọn; trình đọc màn hình đọc tên, chi tiết và ô chọn là một mục. "Chọn tất cả" hiện mỗi khi danh sách có mục, chỉ đánh dấu khi mọi mục được chọn, và bấm khi đã chọn hết thì bỏ hết.
   - Lựa chọn nằm ở gốc app nên chuyển tab vẫn giữ. Mỗi lần đọc lại, mục đã rời thùng rác bị bỏ khỏi lựa chọn; mục mới không tự được chọn, kể cả sau "Chọn tất cả", để không mục nào bị xoá khi người dùng chưa thấy.
@@ -213,6 +213,11 @@ Tính năng: F46. Mockup: [s11-history.html](prototype/s11-history.html).
 - **Bố cục:** tổng đã giải phóng (chỉ tính xoá vĩnh viễn qua app), danh sách mới nhất trước.
 - **Trạng thái:** loading, rỗng, lỗi.
 - **Tương tác:** chỉ xem. Mục hệ thống tự xoá sau 30 ngày không được ghi `[HYP]`.
+- **Đã dựng (#55)** `[DECISION]`:
+  - `CoreHostApi.cleanupHistory` trả mọi dòng `cleanup_log`, mới nhất trước, kèm tổng `bytes` của các dòng `DELETE_PERMANENTLY`. Không phân trang. `HistoryViewModel` do màn tạo và đọc một lần khi mở; "Thử lại" đọc lại, không đọc lại khi app trở lại.
+  - Dòng ghi không biết ảnh hay video nên nói "mục": tiêu đề dùng lại `cleanupTrashedTitle`, `cleanupDeletedTitle`, `cleanupRestored`. Dòng phụ là ngày theo ngôn ngữ đang chọn và dung lượng, thêm "giải phóng" cho xoá vĩnh viễn.
+  - Có ít nhất một dòng thì luôn hiện khối tổng, kể cả "0 B". Chưa có dòng nào thì hiện trạng thái rỗng, không có tổng.
+  - Lối vào từ S17 thuộc issue của S17.
 
 ## S12 – Nén ảnh (GĐ 1.5)
 

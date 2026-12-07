@@ -178,5 +178,12 @@
   "trashRestoreButton": "Восстановить",
   "trashActionsButton": "Удалить или восстановить",
   "trashDeleted": "{count, plural, one{{count} элемент удалён навсегда} few{{count} элемента удалены навсегда} many{{count} элементов удалены навсегда} other{{count} элемента удалены навсегда}} · освобождено {size}",
-  "trashDeleteFailed": "Не удалось удалить. Список прочитан заново."
+  "trashDeleteFailed": "Не удалось удалить. Список прочитан заново.",
+  "historyFreedNote": "освобождено окончательным удалением. Перемещение в корзину не учитывается.",
+  "historyDetails": "{date} · {size}",
+  "historyDetailsFreed": "{date} · освобождено {size}",
+  "historyEmptyTitle": "Очисток ещё не было",
+  "historyEmptyBody": "Каждое удаление и восстановление записывается здесь.",
+  "historyErrorTitle": "Не удалось прочитать историю",
+  "historyErrorBody": "Ваши фотографии не затронуты."
 }

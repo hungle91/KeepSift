@@ -846,4 +846,29 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get trashDeleteFailed => 'ลบไม่ได้ อ่านรายการใหม่แล้ว';
+
+  @override
+  String get historyFreedNote => 'ที่เพิ่มจากการลบถาวร ไม่นับการย้ายไปถังขยะ';
+
+  @override
+  String historyDetails(String date, String size) {
+    return '$date · $size';
+  }
+
+  @override
+  String historyDetailsFreed(String date, String size) {
+    return '$date · เพิ่มพื้นที่ว่าง $size';
+  }
+
+  @override
+  String get historyEmptyTitle => 'ยังไม่มีการล้างข้อมูล';
+
+  @override
+  String get historyEmptyBody => 'ทุกครั้งที่ลบหรือกู้คืนจะบันทึกไว้ที่นี่';
+
+  @override
+  String get historyErrorTitle => 'อ่านประวัติไม่ได้';
+
+  @override
+  String get historyErrorBody => 'รูปภาพของคุณไม่ได้รับผลกระทบ';
 }

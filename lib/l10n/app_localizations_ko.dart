@@ -830,4 +830,29 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get trashDeleteFailed => '삭제하지 못했습니다. 목록을 다시 불러왔습니다.';
+
+  @override
+  String get historyFreedNote => '완전히 삭제해 확보함. 휴지통으로 옮긴 분량은 포함되지 않습니다.';
+
+  @override
+  String historyDetails(String date, String size) {
+    return '$date · $size';
+  }
+
+  @override
+  String historyDetailsFreed(String date, String size) {
+    return '$date · $size 확보';
+  }
+
+  @override
+  String get historyEmptyTitle => '아직 정리한 기록이 없음';
+
+  @override
+  String get historyEmptyBody => '삭제하거나 복원할 때마다 여기에 기록됩니다.';
+
+  @override
+  String get historyErrorTitle => '기록을 읽지 못함';
+
+  @override
+  String get historyErrorBody => '사진에는 영향이 없습니다.';
 }

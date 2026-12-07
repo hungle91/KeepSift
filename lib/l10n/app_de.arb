@@ -178,5 +178,12 @@
   "trashRestoreButton": "Wiederherstellen",
   "trashActionsButton": "Löschen oder wiederherstellen",
   "trashDeleted": "{count, plural, one{{count} Element endgültig gelöscht} other{{count} Elemente endgültig gelöscht}} · {size} freigegeben",
-  "trashDeleteFailed": "Löschen fehlgeschlagen. Die Liste wurde neu geladen."
+  "trashDeleteFailed": "Löschen fehlgeschlagen. Die Liste wurde neu geladen.",
+  "historyFreedNote": "durch endgültiges Löschen freigegeben. Das Verschieben in den Papierkorb zählt nicht.",
+  "historyDetails": "{date} · {size}",
+  "historyDetailsFreed": "{date} · {size} freigegeben",
+  "historyEmptyTitle": "Noch nichts aufgeräumt",
+  "historyEmptyBody": "Jedes Löschen und Wiederherstellen wird hier festgehalten.",
+  "historyErrorTitle": "Verlauf konnte nicht gelesen werden",
+  "historyErrorBody": "Deine Fotos sind nicht betroffen."
 }

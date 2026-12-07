@@ -256,6 +256,20 @@ enum class ScanFailure(val raw: Int) {
   }
 }
 
+enum class CleanupKind(val raw: Int) {
+  TRASH(0),
+  DELETE_PERMANENTLY(1),
+  RESTORE(2);
+
+  companion object {
+    private val pigeonValues = values()
+
+    fun ofRaw(raw: Int): CleanupKind? {
+      return pigeonValues.getOrNull(raw)
+    }
+  }
+}
+
 /**
  * [notRequired]: Android before 13, where notifications need no permission.
  * [permanentlyDenied]: the system no longer shows its dialog.
@@ -588,6 +602,106 @@ data class CleanupOutcome (
 }
 
 /**
+ * One confirmed cleanup from `cleanup_log` (§6). [bytes] is what MediaStore
+ * reported before the dialog.
+ *
+ * Generated class from Pigeon that represents data sent in messages.
+ */
+data class CleanupEntry (
+  val tsMillis: Long,
+  val kind: CleanupKind,
+  val count: Long,
+  val bytes: Long
+)
+ {
+  companion object {
+    fun fromList(pigeonVar_list: List<Any?>): CleanupEntry {
+      val tsMillis = pigeonVar_list[0] as Long
+      val kind = pigeonVar_list[1] as CleanupKind
+      val count = pigeonVar_list[2] as Long
+      val bytes = pigeonVar_list[3] as Long
+      return CleanupEntry(tsMillis, kind, count, bytes)
+    }
+  }
+  fun toList(): List<Any?> {
+    return listOf(
+      tsMillis,
+      kind,
+      count,
+      bytes,
+    )
+  }
+  override fun equals(other: Any?): Boolean {
+    if (other == null || other.javaClass != javaClass) {
+      return false
+    }
+    if (this === other) {
+      return true
+    }
+    val other = other as CleanupEntry
+    return CoreApiPigeonUtils.deepEquals(this.tsMillis, other.tsMillis) && CoreApiPigeonUtils.deepEquals(this.kind, other.kind) && CoreApiPigeonUtils.deepEquals(this.count, other.count) && CoreApiPigeonUtils.deepEquals(this.bytes, other.bytes)
+  }
+
+  override fun hashCode(): Int {
+    var result = javaClass.hashCode()
+    result = 31 * result + CoreApiPigeonUtils.deepHash(this.tsMillis)
+    result = 31 * result + CoreApiPigeonUtils.deepHash(this.kind)
+    result = 31 * result + CoreApiPigeonUtils.deepHash(this.count)
+    result = 31 * result + CoreApiPigeonUtils.deepHash(this.bytes)
+    return result
+  }
+  override fun toString(): String {
+    return "CleanupEntry(tsMillis=$tsMillis, kind=$kind, count=$count, bytes=$bytes)"
+  }
+}
+
+/**
+ * [freedBytes] sums only the permanent deletes: a trashed file still takes space.
+ *
+ * Generated class from Pigeon that represents data sent in messages.
+ */
+data class CleanupHistory (
+  val freedBytes: Long,
+  /** Newest first. */
+  val entries: List<CleanupEntry>
+)
+ {
+  companion object {
+    fun fromList(pigeonVar_list: List<Any?>): CleanupHistory {
+      val freedBytes = pigeonVar_list[0] as Long
+      val entries = pigeonVar_list[1] as List<CleanupEntry>
+      return CleanupHistory(freedBytes, entries)
+    }
+  }
+  fun toList(): List<Any?> {
+    return listOf(
+      freedBytes,
+      entries,
+    )
+  }
+  override fun equals(other: Any?): Boolean {
+    if (other == null || other.javaClass != javaClass) {
+      return false
+    }
+    if (this === other) {
+      return true
+    }
+    val other = other as CleanupHistory
+    return CoreApiPigeonUtils.deepEquals(this.freedBytes, other.freedBytes) && CoreApiPigeonUtils.deepEquals(this.entries, other.entries)
+  }
+
+  override fun hashCode(): Int {
+    var result = javaClass.hashCode()
+    result = 31 * result + CoreApiPigeonUtils.deepHash(this.freedBytes)
+    result = 31 * result + CoreApiPigeonUtils.deepHash(this.entries)
+    return result
+  }
+  override fun toString(): String {
+    return "CleanupHistory(freedBytes=$freedBytes, entries=$entries)"
+  }
+}
+
+/**
  * Each scan ends with exactly one [ScanResult], [ScanCancelled] or [ScanFailed].
  *
  * Generated class from Pigeon that represents data sent in messages.
@@ -784,55 +898,70 @@ private open class CoreApiPigeonCodec : StandardMessageCodec() {
       }
       133.toByte() -> {
         (readValue(buffer) as Long?)?.let {
-          NotificationPermission.ofRaw(it.toInt())
+          CleanupKind.ofRaw(it.toInt())
         }
       }
       134.toByte() -> {
         (readValue(buffer) as Long?)?.let {
-          MediaPermission.ofRaw(it.toInt())
+          NotificationPermission.ofRaw(it.toInt())
         }
       }
       135.toByte() -> {
-        (readValue(buffer) as? List<Any?>)?.let {
-          StorageSummary.fromList(it)
+        (readValue(buffer) as Long?)?.let {
+          MediaPermission.ofRaw(it.toInt())
         }
       }
       136.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          DupGroup.fromList(it)
+          StorageSummary.fromList(it)
         }
       }
       137.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          MediaItem.fromList(it)
+          DupGroup.fromList(it)
         }
       }
       138.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          TrashItem.fromList(it)
+          MediaItem.fromList(it)
         }
       }
       139.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          CleanupOutcome.fromList(it)
+          TrashItem.fromList(it)
         }
       }
       140.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          ScanProgress.fromList(it)
+          CleanupOutcome.fromList(it)
         }
       }
       141.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          ScanResult.fromList(it)
+          CleanupEntry.fromList(it)
         }
       }
       142.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          ScanCancelled.fromList(it)
+          CleanupHistory.fromList(it)
         }
       }
       143.toByte() -> {
+        (readValue(buffer) as? List<Any?>)?.let {
+          ScanProgress.fromList(it)
+        }
+      }
+      144.toByte() -> {
+        (readValue(buffer) as? List<Any?>)?.let {
+          ScanResult.fromList(it)
+        }
+      }
+      145.toByte() -> {
+        (readValue(buffer) as? List<Any?>)?.let {
+          ScanCancelled.fromList(it)
+        }
+      }
+      146.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
           ScanFailed.fromList(it)
         }
@@ -858,48 +987,60 @@ private open class CoreApiPigeonCodec : StandardMessageCodec() {
         stream.write(132)
         writeValue(stream, value.raw.toLong())
       }
-      is NotificationPermission -> {
+      is CleanupKind -> {
         stream.write(133)
         writeValue(stream, value.raw.toLong())
       }
-      is MediaPermission -> {
+      is NotificationPermission -> {
         stream.write(134)
         writeValue(stream, value.raw.toLong())
       }
-      is StorageSummary -> {
+      is MediaPermission -> {
         stream.write(135)
-        writeValue(stream, value.toList())
+        writeValue(stream, value.raw.toLong())
       }
-      is DupGroup -> {
+      is StorageSummary -> {
         stream.write(136)
         writeValue(stream, value.toList())
       }
-      is MediaItem -> {
+      is DupGroup -> {
         stream.write(137)
         writeValue(stream, value.toList())
       }
-      is TrashItem -> {
+      is MediaItem -> {
         stream.write(138)
         writeValue(stream, value.toList())
       }
-      is CleanupOutcome -> {
+      is TrashItem -> {
         stream.write(139)
         writeValue(stream, value.toList())
       }
-      is ScanProgress -> {
+      is CleanupOutcome -> {
         stream.write(140)
         writeValue(stream, value.toList())
       }
-      is ScanResult -> {
+      is CleanupEntry -> {
         stream.write(141)
         writeValue(stream, value.toList())
       }
-      is ScanCancelled -> {
+      is CleanupHistory -> {
         stream.write(142)
         writeValue(stream, value.toList())
       }
-      is ScanFailed -> {
+      is ScanProgress -> {
         stream.write(143)
+        writeValue(stream, value.toList())
+      }
+      is ScanResult -> {
+        stream.write(144)
+        writeValue(stream, value.toList())
+      }
+      is ScanCancelled -> {
+        stream.write(145)
+        writeValue(stream, value.toList())
+      }
+      is ScanFailed -> {
+        stream.write(146)
         writeValue(stream, value.toList())
       }
       else -> super.writeValue(stream, value)
@@ -950,6 +1091,7 @@ interface CoreHostApi {
    * with photo and video access, else only those this app created.
    */
   suspend fun trashItems(): List<TrashItem>
+  suspend fun cleanupHistory(): CleanupHistory
 
   companion object {
     /** The codec used by CoreHostApi. */
@@ -1147,6 +1289,23 @@ interface CoreHostApi {
             CoroutineScope(Dispatchers.Main).launch {
               val wrapped: List<Any?> = try {
                 listOf(api.trashItems())
+              } catch (exception: Throwable) {
+                CoreApiPigeonUtils.wrapError(exception)
+              }
+              reply.reply(wrapped)
+            }
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.keepsift.CoreHostApi.cleanupHistory$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { _, reply ->
+            CoroutineScope(Dispatchers.Main).launch {
+              val wrapped: List<Any?> = try {
+                listOf(api.cleanupHistory())
               } catch (exception: Throwable) {
                 CoreApiPigeonUtils.wrapError(exception)
               }

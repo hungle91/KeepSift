@@ -1013,4 +1013,30 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get trashDeleteFailed => 'تعذّر الحذف. تمت قراءة القائمة من جديد.';
+
+  @override
+  String get historyFreedNote =>
+      'تم تحريرها بالحذف النهائي. النقل إلى المهملات غير محتسب.';
+
+  @override
+  String historyDetails(String date, String size) {
+    return '$date · $size';
+  }
+
+  @override
+  String historyDetailsFreed(String date, String size) {
+    return '$date · تم تحرير $size';
+  }
+
+  @override
+  String get historyEmptyTitle => 'لا توجد عمليات تنظيف بعد';
+
+  @override
+  String get historyEmptyBody => 'تُسجَّل هنا كل عملية حذف أو استعادة.';
+
+  @override
+  String get historyErrorTitle => 'تعذّرت قراءة السجل';
+
+  @override
+  String get historyErrorBody => 'صورك لم تتأثر.';
 }

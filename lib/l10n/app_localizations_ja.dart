@@ -828,4 +828,29 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get trashDeleteFailed => '削除できませんでした。リストを読み込み直しました。';
+
+  @override
+  String get historyFreedNote => 'を完全削除で解放しました。ゴミ箱への移動は含みません。';
+
+  @override
+  String historyDetails(String date, String size) {
+    return '$date · $size';
+  }
+
+  @override
+  String historyDetailsFreed(String date, String size) {
+    return '$date · $size を解放';
+  }
+
+  @override
+  String get historyEmptyTitle => 'まだ整理していません';
+
+  @override
+  String get historyEmptyBody => '削除や復元をするたびにここへ記録されます。';
+
+  @override
+  String get historyErrorTitle => '履歴を読み込めませんでした';
+
+  @override
+  String get historyErrorBody => '写真には影響ありません。';
 }

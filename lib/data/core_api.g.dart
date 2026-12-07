@@ -108,6 +108,8 @@ enum GroupType { exact, burst, similar }
 /// [noAccess]: photo and video access is missing, so the index was left as it was (§5.1).
 enum ScanFailure { noAccess, failed }
 
+enum CleanupKind { trash, deletePermanently, restore }
+
 /// [notRequired]: Android before 13, where notifications need no permission.
 /// [permanentlyDenied]: the system no longer shows its dialog.
 enum NotificationPermission { granted, denied, permanentlyDenied, notRequired }
@@ -466,6 +468,115 @@ class CleanupOutcome {
   }
 }
 
+/// One confirmed cleanup from `cleanup_log` (§6). [bytes] is what MediaStore
+/// reported before the dialog.
+class CleanupEntry {
+  CleanupEntry({
+    required this.tsMillis,
+    required this.kind,
+    required this.count,
+    required this.bytes,
+  });
+
+  int tsMillis;
+
+  CleanupKind kind;
+
+  int count;
+
+  int bytes;
+
+  List<Object?> _toList() {
+    return <Object?>[tsMillis, kind, count, bytes];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static CleanupEntry decode(Object result) {
+    result as List<Object?>;
+    return CleanupEntry(
+      tsMillis: result[0]! as int,
+      kind: result[1]! as CleanupKind,
+      count: result[2]! as int,
+      bytes: result[3]! as int,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! CleanupEntry || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(tsMillis, other.tsMillis) &&
+        _deepEquals(kind, other.kind) &&
+        _deepEquals(count, other.count) &&
+        _deepEquals(bytes, other.bytes);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'CleanupEntry(tsMillis: $tsMillis, kind: $kind, count: $count, bytes: $bytes)';
+  }
+}
+
+/// [freedBytes] sums only the permanent deletes: a trashed file still takes space.
+class CleanupHistory {
+  CleanupHistory({required this.freedBytes, required this.entries});
+
+  int freedBytes;
+
+  /// Newest first.
+  List<CleanupEntry> entries;
+
+  List<Object?> _toList() {
+    return <Object?>[freedBytes, entries];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static CleanupHistory decode(Object result) {
+    result as List<Object?>;
+    return CleanupHistory(
+      freedBytes: result[0]! as int,
+      entries: (result[1]! as List<Object?>).cast<CleanupEntry>(),
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! CleanupHistory || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(freedBytes, other.freedBytes) &&
+        _deepEquals(entries, other.entries);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'CleanupHistory(freedBytes: $freedBytes, entries: $entries)';
+  }
+}
+
 /// Each scan ends with exactly one [ScanResult], [ScanCancelled] or [ScanFailed].
 sealed class ScanEvent {}
 
@@ -674,38 +785,47 @@ class _PigeonCodec extends StandardMessageCodec {
     } else if (value is ScanFailure) {
       buffer.putUint8(132);
       writeValue(buffer, value.index);
-    } else if (value is NotificationPermission) {
+    } else if (value is CleanupKind) {
       buffer.putUint8(133);
       writeValue(buffer, value.index);
-    } else if (value is MediaPermission) {
+    } else if (value is NotificationPermission) {
       buffer.putUint8(134);
       writeValue(buffer, value.index);
-    } else if (value is StorageSummary) {
+    } else if (value is MediaPermission) {
       buffer.putUint8(135);
-      writeValue(buffer, value.encode());
-    } else if (value is DupGroup) {
+      writeValue(buffer, value.index);
+    } else if (value is StorageSummary) {
       buffer.putUint8(136);
       writeValue(buffer, value.encode());
-    } else if (value is MediaItem) {
+    } else if (value is DupGroup) {
       buffer.putUint8(137);
       writeValue(buffer, value.encode());
-    } else if (value is TrashItem) {
+    } else if (value is MediaItem) {
       buffer.putUint8(138);
       writeValue(buffer, value.encode());
-    } else if (value is CleanupOutcome) {
+    } else if (value is TrashItem) {
       buffer.putUint8(139);
       writeValue(buffer, value.encode());
-    } else if (value is ScanProgress) {
+    } else if (value is CleanupOutcome) {
       buffer.putUint8(140);
       writeValue(buffer, value.encode());
-    } else if (value is ScanResult) {
+    } else if (value is CleanupEntry) {
       buffer.putUint8(141);
       writeValue(buffer, value.encode());
-    } else if (value is ScanCancelled) {
+    } else if (value is CleanupHistory) {
       buffer.putUint8(142);
       writeValue(buffer, value.encode());
-    } else if (value is ScanFailed) {
+    } else if (value is ScanProgress) {
       buffer.putUint8(143);
+      writeValue(buffer, value.encode());
+    } else if (value is ScanResult) {
+      buffer.putUint8(144);
+      writeValue(buffer, value.encode());
+    } else if (value is ScanCancelled) {
+      buffer.putUint8(145);
+      writeValue(buffer, value.encode());
+    } else if (value is ScanFailed) {
+      buffer.putUint8(146);
       writeValue(buffer, value.encode());
     } else {
       super.writeValue(buffer, value);
@@ -729,27 +849,34 @@ class _PigeonCodec extends StandardMessageCodec {
         return value == null ? null : ScanFailure.values[value];
       case 133:
         final value = readValue(buffer) as int?;
-        return value == null ? null : NotificationPermission.values[value];
+        return value == null ? null : CleanupKind.values[value];
       case 134:
         final value = readValue(buffer) as int?;
-        return value == null ? null : MediaPermission.values[value];
+        return value == null ? null : NotificationPermission.values[value];
       case 135:
-        return StorageSummary.decode(readValue(buffer)!);
+        final value = readValue(buffer) as int?;
+        return value == null ? null : MediaPermission.values[value];
       case 136:
-        return DupGroup.decode(readValue(buffer)!);
+        return StorageSummary.decode(readValue(buffer)!);
       case 137:
-        return MediaItem.decode(readValue(buffer)!);
+        return DupGroup.decode(readValue(buffer)!);
       case 138:
-        return TrashItem.decode(readValue(buffer)!);
+        return MediaItem.decode(readValue(buffer)!);
       case 139:
-        return CleanupOutcome.decode(readValue(buffer)!);
+        return TrashItem.decode(readValue(buffer)!);
       case 140:
-        return ScanProgress.decode(readValue(buffer)!);
+        return CleanupOutcome.decode(readValue(buffer)!);
       case 141:
-        return ScanResult.decode(readValue(buffer)!);
+        return CleanupEntry.decode(readValue(buffer)!);
       case 142:
-        return ScanCancelled.decode(readValue(buffer)!);
+        return CleanupHistory.decode(readValue(buffer)!);
       case 143:
+        return ScanProgress.decode(readValue(buffer)!);
+      case 144:
+        return ScanResult.decode(readValue(buffer)!);
+      case 145:
+        return ScanCancelled.decode(readValue(buffer)!);
+      case 146:
         return ScanFailed.decode(readValue(buffer)!);
       default:
         return super.readValueOfType(type, buffer);
@@ -1001,6 +1128,24 @@ class CoreHostApi {
       isNullValid: false,
     );
     return (pigeonVar_replyValue! as List<Object?>).cast<TrashItem>();
+  }
+
+  Future<CleanupHistory> cleanupHistory() async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.keepsift.CoreHostApi.cleanupHistory$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
+    return pigeonVar_replyValue! as CleanupHistory;
   }
 }
 

@@ -940,4 +940,31 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get trashDeleteFailed =>
       'Suppression impossible. La liste a été relue.';
+
+  @override
+  String get historyFreedNote =>
+      'libérés par suppression définitive. Le déplacement vers la corbeille n’est pas compté.';
+
+  @override
+  String historyDetails(String date, String size) {
+    return '$date · $size';
+  }
+
+  @override
+  String historyDetailsFreed(String date, String size) {
+    return '$date · $size libérés';
+  }
+
+  @override
+  String get historyEmptyTitle => 'Aucun nettoyage pour l’instant';
+
+  @override
+  String get historyEmptyBody =>
+      'Chaque suppression ou restauration est notée ici.';
+
+  @override
+  String get historyErrorTitle => 'Impossible de lire l’historique';
+
+  @override
+  String get historyErrorBody => 'Vos photos ne sont pas touchées.';
 }

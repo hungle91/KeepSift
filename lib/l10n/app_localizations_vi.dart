@@ -851,4 +851,31 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get trashDeleteFailed => 'Không xoá được. Danh sách đã được đọc lại.';
+
+  @override
+  String get historyFreedNote =>
+      'đã giải phóng bằng xoá vĩnh viễn. Không tính phần chuyển vào thùng rác.';
+
+  @override
+  String historyDetails(String date, String size) {
+    return '$date · $size';
+  }
+
+  @override
+  String historyDetailsFreed(String date, String size) {
+    return '$date · giải phóng $size';
+  }
+
+  @override
+  String get historyEmptyTitle => 'Chưa có lần dọn nào';
+
+  @override
+  String get historyEmptyBody =>
+      'Mỗi lần xoá hoặc khôi phục sẽ được ghi ở đây.';
+
+  @override
+  String get historyErrorTitle => 'Không đọc được lịch sử';
+
+  @override
+  String get historyErrorBody => 'Ảnh của bạn không bị ảnh hưởng.';
 }

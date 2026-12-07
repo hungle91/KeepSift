@@ -898,4 +898,30 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get trashDeleteFailed => 'मिटाया नहीं जा सका। सूची दोबारा पढ़ी गई है।';
+
+  @override
+  String get historyFreedNote =>
+      'हमेशा के लिए मिटाने से खाली हुआ। ट्रैश में भेजना गिना नहीं जाता।';
+
+  @override
+  String historyDetails(String date, String size) {
+    return '$date · $size';
+  }
+
+  @override
+  String historyDetailsFreed(String date, String size) {
+    return '$date · $size खाली हुआ';
+  }
+
+  @override
+  String get historyEmptyTitle => 'अभी तक कोई सफ़ाई नहीं';
+
+  @override
+  String get historyEmptyBody => 'हर मिटाना या वापस लाना यहाँ दर्ज होता है।';
+
+  @override
+  String get historyErrorTitle => 'इतिहास पढ़ा नहीं जा सका';
+
+  @override
+  String get historyErrorBody => 'आपकी फ़ोटो पर कोई असर नहीं पड़ा।';
 }

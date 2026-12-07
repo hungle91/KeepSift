@@ -178,5 +178,12 @@
   "trashRestoreButton": "복원",
   "trashActionsButton": "삭제 또는 복원",
   "trashDeleted": "{count, plural, other{항목 {count}개를 영구 삭제함}} · {size} 확보",
-  "trashDeleteFailed": "삭제하지 못했습니다. 목록을 다시 불러왔습니다."
+  "trashDeleteFailed": "삭제하지 못했습니다. 목록을 다시 불러왔습니다.",
+  "historyFreedNote": "완전히 삭제해 확보함. 휴지통으로 옮긴 분량은 포함되지 않습니다.",
+  "historyDetails": "{date} · {size}",
+  "historyDetailsFreed": "{date} · {size} 확보",
+  "historyEmptyTitle": "아직 정리한 기록이 없음",
+  "historyEmptyBody": "삭제하거나 복원할 때마다 여기에 기록됩니다.",
+  "historyErrorTitle": "기록을 읽지 못함",
+  "historyErrorBody": "사진에는 영향이 없습니다."
 }

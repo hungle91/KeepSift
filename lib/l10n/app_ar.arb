@@ -178,5 +178,12 @@
   "trashRestoreButton": "استعادة",
   "trashActionsButton": "حذف أو استعادة",
   "trashDeleted": "{count, plural, zero{تم حذف {count} عنصر نهائيًا} one{تم حذف عنصر واحد نهائيًا} two{تم حذف عنصرين نهائيًا} few{تم حذف {count} عناصر نهائيًا} many{تم حذف {count} عنصرًا نهائيًا} other{تم حذف {count} عنصر نهائيًا}} · تم تحرير {size}",
-  "trashDeleteFailed": "تعذّر الحذف. تمت قراءة القائمة من جديد."
+  "trashDeleteFailed": "تعذّر الحذف. تمت قراءة القائمة من جديد.",
+  "historyFreedNote": "تم تحريرها بالحذف النهائي. النقل إلى المهملات غير محتسب.",
+  "historyDetails": "{date} · {size}",
+  "historyDetailsFreed": "{date} · تم تحرير {size}",
+  "historyEmptyTitle": "لا توجد عمليات تنظيف بعد",
+  "historyEmptyBody": "تُسجَّل هنا كل عملية حذف أو استعادة.",
+  "historyErrorTitle": "تعذّرت قراءة السجل",
+  "historyErrorBody": "صورك لم تتأثر."
 }

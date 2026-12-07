@@ -178,5 +178,12 @@
   "trashRestoreButton": "Pulihkan",
   "trashActionsButton": "Padam atau pulihkan",
   "trashDeleted": "{count, plural, other{{count} item dipadamkan secara kekal}} · {size} dikosongkan",
-  "trashDeleteFailed": "Tidak dapat memadam. Senarai telah dibaca semula."
+  "trashDeleteFailed": "Tidak dapat memadam. Senarai telah dibaca semula.",
+  "historyFreedNote": "dikosongkan melalui pemadaman kekal. Pengalihan ke sampah tidak dikira.",
+  "historyDetails": "{date} · {size}",
+  "historyDetailsFreed": "{date} · {size} dikosongkan",
+  "historyEmptyTitle": "Belum ada pembersihan",
+  "historyEmptyBody": "Setiap pemadaman atau pemulihan direkodkan di sini.",
+  "historyErrorTitle": "Tidak dapat membaca sejarah",
+  "historyErrorBody": "Foto anda tidak terjejas."
 }

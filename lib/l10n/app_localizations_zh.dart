@@ -828,6 +828,31 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get trashDeleteFailed => '无法删除。列表已重新读取。';
+
+  @override
+  String get historyFreedNote => '通过永久删除释放。移到回收站的不计入。';
+
+  @override
+  String historyDetails(String date, String size) {
+    return '$date · $size';
+  }
+
+  @override
+  String historyDetailsFreed(String date, String size) {
+    return '$date · 已释放 $size';
+  }
+
+  @override
+  String get historyEmptyTitle => '还没有清理记录';
+
+  @override
+  String get historyEmptyBody => '每次删除或恢复都会记录在这里。';
+
+  @override
+  String get historyErrorTitle => '无法读取清理记录';
+
+  @override
+  String get historyErrorBody => '你的照片不受影响。';
 }
 
 /// The translations for Chinese, as used in Taiwan, using the Han script (`zh_Hant_TW`).
@@ -1653,4 +1678,29 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get trashDeleteFailed => '無法刪除。清單已重新讀取。';
+
+  @override
+  String get historyFreedNote => '透過永久刪除釋出。移到垃圾桶的不計入。';
+
+  @override
+  String historyDetails(String date, String size) {
+    return '$date · $size';
+  }
+
+  @override
+  String historyDetailsFreed(String date, String size) {
+    return '$date · 已釋出 $size';
+  }
+
+  @override
+  String get historyEmptyTitle => '還沒有清理紀錄';
+
+  @override
+  String get historyEmptyBody => '每次刪除或復原都會記錄在這裡。';
+
+  @override
+  String get historyErrorTitle => '無法讀取清理紀錄';
+
+  @override
+  String get historyErrorBody => '你的照片不受影響。';
 }

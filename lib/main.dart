@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'data/cleanup_repository.dart';
 import 'data/core_api.g.dart';
+import 'data/history_repository.dart';
 import 'data/media_repository.dart';
 import 'data/permission_repository.dart';
 import 'data/scan_repository.dart';
@@ -61,6 +62,7 @@ class KeepSiftApp extends StatelessWidget {
     this.media,
     this.permissions,
     this.cleanup,
+    this.history,
     this.settings,
   });
 
@@ -70,6 +72,7 @@ class KeepSiftApp extends StatelessWidget {
   final MediaRepository? media;
   final PermissionRepository? permissions;
   final CleanupRepository? cleanup;
+  final HistoryRepository? history;
 
   /// Null skips onboarding: only tests leave it out.
   final SettingsRepository? settings;
@@ -85,6 +88,7 @@ class KeepSiftApp extends StatelessWidget {
               permissions ?? PermissionRepository(PermissionHostApi()),
         ),
         Provider(create: (_) => cleanup ?? CleanupRepository(CoreHostApi())),
+        Provider(create: (_) => history ?? HistoryRepository(CoreHostApi())),
         if (settings != null) Provider.value(value: settings!),
         ChangeNotifierProvider(
           create: (context) =>

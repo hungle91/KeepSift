@@ -1100,5 +1100,49 @@
   "trashDeleteFailed": "Couldn't delete. The list has been read again.",
   "@trashDeleteFailed": {
     "description": "Short message at the bottom of the Trash tab when deleting for good failed. It must not say that nothing was deleted: some items may be gone, so the list was read again from the system. Max 80 characters."
+  },
+  "historyFreedNote": "freed by deleting for good. Moving to the trash is not counted.",
+  "@historyFreedNote": {
+    "description": "Line under the big freed size on the cleanup history screen: only permanent deletes count, moving to the trash does not. Starts lowercase because it reads on from the size. Wraps. Max 90 characters."
+  },
+  "historyDetails": "{date} · {size}",
+  "@historyDetails": {
+    "description": "Second line of a trash or restore entry on the cleanup history screen: its date, already formatted, and its size, already formatted with its unit. Max 40 characters.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailsFreed": "{date} · freed {size}",
+  "@historyDetailsFreed": {
+    "description": "Second line of a permanent-delete entry on the cleanup history screen: its date, already formatted, and the size it freed, already formatted with its unit. Max 40 characters.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "historyEmptyTitle": "No cleanups yet",
+  "@historyEmptyTitle": {
+    "description": "Title of the cleanup history screen when nothing has been cleaned yet. Max 40 characters."
+  },
+  "historyEmptyBody": "Every delete or restore is recorded here.",
+  "@historyEmptyBody": {
+    "description": "Sentence under the empty title of the cleanup history screen. Max 60 characters."
+  },
+  "historyErrorTitle": "Couldn’t read the history",
+  "@historyErrorTitle": {
+    "description": "Title of the error state of the cleanup history screen when the log could not be read. Max 40 characters."
+  },
+  "historyErrorBody": "Your photos are not affected.",
+  "@historyErrorBody": {
+    "description": "Sentence under the error title of the cleanup history screen: reading failed and the photos are safe. Max 60 characters."
   }
 }

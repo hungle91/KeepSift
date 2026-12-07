@@ -108,6 +108,27 @@ class CleanupOutcome {
   int doneBytes;
 }
 
+enum CleanupKind { trash, deletePermanently, restore }
+
+/// One confirmed cleanup from `cleanup_log` (§6). [bytes] is what MediaStore
+/// reported before the dialog.
+class CleanupEntry {
+  CleanupEntry(this.tsMillis, this.kind, this.count, this.bytes);
+  int tsMillis;
+  CleanupKind kind;
+  int count;
+  int bytes;
+}
+
+/// [freedBytes] sums only the permanent deletes: a trashed file still takes space.
+class CleanupHistory {
+  CleanupHistory(this.freedBytes, this.entries);
+  int freedBytes;
+
+  /// Newest first.
+  List<CleanupEntry> entries;
+}
+
 /// Each scan ends with exactly one [ScanResult], [ScanCancelled] or [ScanFailed].
 sealed class ScanEvent {}
 
@@ -189,6 +210,9 @@ abstract class CoreHostApi {
   /// with photo and video access, else only those this app created.
   @async
   List<TrashItem> trashItems();
+
+  @async
+  CleanupHistory cleanupHistory();
 }
 
 /// [notRequired]: Android before 13, where notifications need no permission.

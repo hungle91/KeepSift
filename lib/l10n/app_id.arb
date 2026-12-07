@@ -178,5 +178,12 @@
   "trashRestoreButton": "Pulihkan",
   "trashActionsButton": "Hapus atau pulihkan",
   "trashDeleted": "{count, plural, other{{count} item dihapus permanen}} · {size} dibebaskan",
-  "trashDeleteFailed": "Tidak dapat menghapus. Daftar telah dibaca ulang."
+  "trashDeleteFailed": "Tidak dapat menghapus. Daftar telah dibaca ulang.",
+  "historyFreedNote": "dibebaskan dengan hapus permanen. Memindahkan ke sampah tidak dihitung.",
+  "historyDetails": "{date} · {size}",
+  "historyDetailsFreed": "{date} · {size} dibebaskan",
+  "historyEmptyTitle": "Belum ada pembersihan",
+  "historyEmptyBody": "Setiap penghapusan atau pemulihan dicatat di sini.",
+  "historyErrorTitle": "Tidak dapat membaca riwayat",
+  "historyErrorBody": "Foto Anda tidak terpengaruh."
 }

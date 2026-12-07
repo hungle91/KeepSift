@@ -88,4 +88,7 @@ interface CleanupLogDao {
 
     @Query("SELECT * FROM cleanup_log ORDER BY ts DESC, id DESC")
     fun all(): List<CleanupEntry>
+
+    @Query("SELECT COALESCE(SUM(bytes), 0) FROM cleanup_log WHERE action = 'DELETE_PERMANENTLY'")
+    fun freedBytes(): Long
 }

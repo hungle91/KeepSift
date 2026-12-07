@@ -1222,6 +1222,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t delete. The list has been read again.'**
   String get trashDeleteFailed;
+
+  /// Line under the big freed size on the cleanup history screen: only permanent deletes count, moving to the trash does not. Starts lowercase because it reads on from the size. Wraps. Max 90 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'freed by deleting for good. Moving to the trash is not counted.'**
+  String get historyFreedNote;
+
+  /// Second line of a trash or restore entry on the cleanup history screen: its date, already formatted, and its size, already formatted with its unit. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{date} · {size}'**
+  String historyDetails(String date, String size);
+
+  /// Second line of a permanent-delete entry on the cleanup history screen: its date, already formatted, and the size it freed, already formatted with its unit. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{date} · freed {size}'**
+  String historyDetailsFreed(String date, String size);
+
+  /// Title of the cleanup history screen when nothing has been cleaned yet. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'No cleanups yet'**
+  String get historyEmptyTitle;
+
+  /// Sentence under the empty title of the cleanup history screen. Max 60 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Every delete or restore is recorded here.'**
+  String get historyEmptyBody;
+
+  /// Title of the error state of the cleanup history screen when the log could not be read. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t read the history'**
+  String get historyErrorTitle;
+
+  /// Sentence under the error title of the cleanup history screen: reading failed and the photos are safe. Max 60 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Your photos are not affected.'**
+  String get historyErrorBody;
 }
 
 class _AppLocalizationsDelegate

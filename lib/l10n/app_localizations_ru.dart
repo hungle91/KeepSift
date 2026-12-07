@@ -959,4 +959,31 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get trashDeleteFailed => 'Не удалось удалить. Список прочитан заново.';
+
+  @override
+  String get historyFreedNote =>
+      'освобождено окончательным удалением. Перемещение в корзину не учитывается.';
+
+  @override
+  String historyDetails(String date, String size) {
+    return '$date · $size';
+  }
+
+  @override
+  String historyDetailsFreed(String date, String size) {
+    return '$date · освобождено $size';
+  }
+
+  @override
+  String get historyEmptyTitle => 'Очисток ещё не было';
+
+  @override
+  String get historyEmptyBody =>
+      'Каждое удаление и восстановление записывается здесь.';
+
+  @override
+  String get historyErrorTitle => 'Не удалось прочитать историю';
+
+  @override
+  String get historyErrorBody => 'Ваши фотографии не затронуты.';
 }

@@ -178,5 +178,12 @@
   "trashRestoreButton": "वापस लाएँ",
   "trashActionsButton": "मिटाएँ या वापस लाएँ",
   "trashDeleted": "{count, plural, one{{count} आइटम हमेशा के लिए मिटाया गया} other{{count} आइटम हमेशा के लिए मिटाए गए}} · {size} खाली हुआ",
-  "trashDeleteFailed": "मिटाया नहीं जा सका। सूची दोबारा पढ़ी गई है।"
+  "trashDeleteFailed": "मिटाया नहीं जा सका। सूची दोबारा पढ़ी गई है।",
+  "historyFreedNote": "हमेशा के लिए मिटाने से खाली हुआ। ट्रैश में भेजना गिना नहीं जाता।",
+  "historyDetails": "{date} · {size}",
+  "historyDetailsFreed": "{date} · {size} खाली हुआ",
+  "historyEmptyTitle": "अभी तक कोई सफ़ाई नहीं",
+  "historyEmptyBody": "हर मिटाना या वापस लाना यहाँ दर्ज होता है।",
+  "historyErrorTitle": "इतिहास पढ़ा नहीं जा सका",
+  "historyErrorBody": "आपकी फ़ोटो पर कोई असर नहीं पड़ा।"
 }

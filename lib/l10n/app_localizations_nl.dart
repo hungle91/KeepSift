@@ -907,4 +907,31 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get trashDeleteFailed =>
       'Verwijderen is mislukt. De lijst is opnieuw geladen.';
+
+  @override
+  String get historyFreedNote =>
+      'vrijgemaakt door definitief te verwijderen. Verplaatsen naar de prullenbak telt niet mee.';
+
+  @override
+  String historyDetails(String date, String size) {
+    return '$date · $size';
+  }
+
+  @override
+  String historyDetailsFreed(String date, String size) {
+    return '$date · $size vrijgemaakt';
+  }
+
+  @override
+  String get historyEmptyTitle => 'Nog niets opgeruimd';
+
+  @override
+  String get historyEmptyBody =>
+      'Elke verwijdering of terugzetting wordt hier vastgelegd.';
+
+  @override
+  String get historyErrorTitle => 'Kan de geschiedenis niet lezen';
+
+  @override
+  String get historyErrorBody => 'Je foto’s zijn niet aangetast.';
 }

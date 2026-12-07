@@ -178,5 +178,12 @@
   "trashRestoreButton": "Terugzetten",
   "trashActionsButton": "Verwijderen of terugzetten",
   "trashDeleted": "{count, plural, one{{count} item definitief verwijderd} other{{count} items definitief verwijderd}} · {size} vrijgemaakt",
-  "trashDeleteFailed": "Verwijderen is mislukt. De lijst is opnieuw geladen."
+  "trashDeleteFailed": "Verwijderen is mislukt. De lijst is opnieuw geladen.",
+  "historyFreedNote": "vrijgemaakt door definitief te verwijderen. Verplaatsen naar de prullenbak telt niet mee.",
+  "historyDetails": "{date} · {size}",
+  "historyDetailsFreed": "{date} · {size} vrijgemaakt",
+  "historyEmptyTitle": "Nog niets opgeruimd",
+  "historyEmptyBody": "Elke verwijdering of terugzetting wordt hier vastgelegd.",
+  "historyErrorTitle": "Kan de geschiedenis niet lezen",
+  "historyErrorBody": "Je foto’s zijn niet aangetast."
 }

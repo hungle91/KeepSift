@@ -939,4 +939,31 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get trashDeleteFailed =>
       'Impossibile eliminare. L’elenco è stato riletto.';
+
+  @override
+  String get historyFreedNote =>
+      'liberati con l’eliminazione definitiva. Lo spostamento nel cestino non conta.';
+
+  @override
+  String historyDetails(String date, String size) {
+    return '$date · $size';
+  }
+
+  @override
+  String historyDetailsFreed(String date, String size) {
+    return '$date · $size liberati';
+  }
+
+  @override
+  String get historyEmptyTitle => 'Ancora nessuna pulizia';
+
+  @override
+  String get historyEmptyBody =>
+      'Ogni eliminazione o ripristino viene registrato qui.';
+
+  @override
+  String get historyErrorTitle => 'Impossibile leggere la cronologia';
+
+  @override
+  String get historyErrorBody => 'Le tue foto non sono state toccate.';
 }

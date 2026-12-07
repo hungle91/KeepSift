@@ -178,5 +178,12 @@
   "trashRestoreButton": "Restaurar",
   "trashActionsButton": "Eliminar o restaurar",
   "trashDeleted": "{count, plural, one{{count} elemento eliminado definitivamente} many{{count} de elementos eliminados definitivamente} other{{count} elementos eliminados definitivamente}} · {size} liberados",
-  "trashDeleteFailed": "No se pudo eliminar. La lista se ha vuelto a leer."
+  "trashDeleteFailed": "No se pudo eliminar. La lista se ha vuelto a leer.",
+  "historyFreedNote": "liberados al eliminar definitivamente. Mover a la papelera no cuenta.",
+  "historyDetails": "{date} · {size}",
+  "historyDetailsFreed": "{date} · {size} liberados",
+  "historyEmptyTitle": "Aún no hay limpiezas",
+  "historyEmptyBody": "Cada eliminación o restauración se anota aquí.",
+  "historyErrorTitle": "No se pudo leer el historial",
+  "historyErrorBody": "Tus fotos no se han visto afectadas."
 }

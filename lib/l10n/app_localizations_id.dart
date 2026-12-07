@@ -857,4 +857,31 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get trashDeleteFailed =>
       'Tidak dapat menghapus. Daftar telah dibaca ulang.';
+
+  @override
+  String get historyFreedNote =>
+      'dibebaskan dengan hapus permanen. Memindahkan ke sampah tidak dihitung.';
+
+  @override
+  String historyDetails(String date, String size) {
+    return '$date · $size';
+  }
+
+  @override
+  String historyDetailsFreed(String date, String size) {
+    return '$date · $size dibebaskan';
+  }
+
+  @override
+  String get historyEmptyTitle => 'Belum ada pembersihan';
+
+  @override
+  String get historyEmptyBody =>
+      'Setiap penghapusan atau pemulihan dicatat di sini.';
+
+  @override
+  String get historyErrorTitle => 'Tidak dapat membaca riwayat';
+
+  @override
+  String get historyErrorBody => 'Foto Anda tidak terpengaruh.';
 }

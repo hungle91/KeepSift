@@ -178,5 +178,12 @@
   "trashRestoreButton": "Restaurer",
   "trashActionsButton": "Supprimer ou restaurer",
   "trashDeleted": "{count, plural, one{{count} élément supprimé définitivement} many{{count} d’éléments supprimés définitivement} other{{count} éléments supprimés définitivement}} · {size} libérés",
-  "trashDeleteFailed": "Suppression impossible. La liste a été relue."
+  "trashDeleteFailed": "Suppression impossible. La liste a été relue.",
+  "historyFreedNote": "libérés par suppression définitive. Le déplacement vers la corbeille n’est pas compté.",
+  "historyDetails": "{date} · {size}",
+  "historyDetailsFreed": "{date} · {size} libérés",
+  "historyEmptyTitle": "Aucun nettoyage pour l’instant",
+  "historyEmptyBody": "Chaque suppression ou restauration est notée ici.",
+  "historyErrorTitle": "Impossible de lire l’historique",
+  "historyErrorBody": "Vos photos ne sont pas touchées."
 }
