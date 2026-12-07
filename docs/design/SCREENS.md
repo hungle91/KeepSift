@@ -75,7 +75,7 @@ Tính năng: F03, F23, F24, F25, F30, F31, F32, F34, F40, F41, F53. Mockup: [s04
 
 **Tương tác**
 
-- Ô chọn của thẻ: chọn hoặc bỏ mọi ảnh trừ ảnh "Giữ" (một chạm). Ô có hai trạng thái: đánh dấu khi mọi ảnh trừ ảnh "Giữ" đang được chọn, còn lại bỏ dấu; trạng thái "chọn một phần" chưa vẽ cho đến khi S05 cho chọn từng ảnh `[DECISION]`.
+- Ô chọn của thẻ: chọn hoặc bỏ mọi ảnh trừ ảnh "Giữ" (một chạm). Ô có hai trạng thái: đánh dấu khi mọi ảnh trừ ảnh "Giữ" đang được chọn, còn lại bỏ dấu; trạng thái "chọn một phần" chưa vẽ cho đến khi S05 cho chọn từng ảnh `[DECISION]`. Ảnh "Giữ" của bất kỳ nhóm nào không bao giờ vào lựa chọn, kể cả khi nó còn nằm trong nhóm khác.
 - Chạm thẻ: S05 (đổi ảnh giữ, chọn từng ảnh). Chạm ảnh: S06.
 - Nhóm nhiều hơn 3 ảnh: hiện 2 ảnh, ô thứ ba ghi "+N", mở S05.
 - Hai nút xoá mở thẳng hộp thoại hệ thống. Đồng ý thì sang S09; huỷ thì ở lại, giữ lựa chọn.

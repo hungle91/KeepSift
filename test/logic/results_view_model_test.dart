@@ -295,6 +295,47 @@ void main() {
       expect(model.isSelected(5), isFalse);
       expect(model.skippedCount, 0);
     });
+
+    group('with groups that share a photo', () {
+      // Native puts no photo in two groups (scanGroups); these break that on purpose.
+      // 3 is kept in group 2 but removable in group 1; 6 is kept in group 3 but
+      // removable in group 4; 1 is removable in groups 1 and 5.
+      setUp(() async {
+        scanRepository.emit(
+          ScanResult(
+            groups: [
+              dup(1, GroupType.exact, [1, 2, 3], keep: 2),
+              dup(2, GroupType.exact, [3, 4], keep: 3),
+              dup(3, GroupType.exact, [6, 8], keep: 6),
+              dup(4, GroupType.burst, [6, 7], keep: 7),
+              dup(5, GroupType.exact, [1, 5], keep: 5),
+            ],
+            bytesReclaimable: 1,
+            scannedCount: 8,
+            skippedCount: 0,
+          ),
+        );
+        await settle();
+      });
+
+      test('a photo kept in one group is not preselected by another', () {
+        expect(model.isSelected(3), isFalse);
+        expect(model.groupChecked(model.groups[0]), isTrue);
+      });
+
+      test('a photo kept in one group is not selected by toggling another', () {
+        model.toggleGroup(model.groups[3]);
+
+        expect(model.isSelected(6), isFalse);
+        expect(model.isSelected(7), isFalse);
+        expect(model.groupChecked(model.groups[3]), isFalse);
+      });
+
+      test('a photo in two groups counts once', () {
+        expect(model.selectedCount, 3);
+        expect(model.selectedBytes, 100 + 400 + 800);
+      });
+    });
   });
 
   group('filter', () {

@@ -54,6 +54,7 @@ class ResultsViewModel extends ChangeNotifier {
   var _generation = 0;
 
   var _groups = <ResultGroup>[];
+  var _keepers = <int>{};
   final _selected = <int>{};
 
   var filter = ResultFilter.all;
@@ -89,21 +90,28 @@ class ResultsViewModel extends ChangeNotifier {
 
   int get selectedBytes => what_if.selectedBytes(_sizesOfSelected());
 
-  Iterable<int> _sizesOfSelected() sync* {
-    for (final g in _groups) {
-      for (final item in g.removable) {
-        if (_selected.contains(item.id)) yield item.sizeBytes;
-      }
-    }
+  Iterable<int> _sizesOfSelected() {
+    final sizes = {
+      for (final g in _groups)
+        for (final item in g.removable) item.id: item.sizeBytes,
+    };
+    return _selected.map((id) => sizes[id]!);
   }
+
+  /// All but the kept photo, and never a photo another group keeps, so the
+  /// selection holds no kept photo even if native ever put one in two groups.
+  Iterable<int> _selectable(ResultGroup group) =>
+      group.removable.map((i) => i.id).where((id) => !_keepers.contains(id));
 
   bool isSelected(int mediaId) => _selected.contains(mediaId);
 
-  bool groupChecked(ResultGroup group) =>
-      group.removable.every((i) => _selected.contains(i.id));
+  bool groupChecked(ResultGroup group) {
+    final ids = _selectable(group);
+    return ids.isNotEmpty && ids.every(_selected.contains);
+  }
 
   void toggleGroup(ResultGroup group) {
-    final ids = group.removable.map((i) => i.id);
+    final ids = _selectable(group);
     if (groupChecked(group)) {
       _selected.removeAll(ids);
     } else {
@@ -182,11 +190,12 @@ class ResultsViewModel extends ChangeNotifier {
             bytesReclaimable: g.bytesReclaimable,
           ),
     ];
+    _keepers = {for (final g in _groups) g.keeper.id};
     _selected
       ..clear()
       ..addAll([
         for (final g in _groups)
-          if (g.type == GroupType.exact) ...g.removable.map((i) => i.id),
+          if (g.type == GroupType.exact) ..._selectable(g),
       ]);
     _notify();
   }
