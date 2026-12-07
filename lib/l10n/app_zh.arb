@@ -160,5 +160,16 @@
   "cleanupRestoring": "正在恢复",
   "cleanupRestored": "{count, plural, other{已恢复 {count} 项}}",
   "cleanupRestorePartial": "{done, plural, other{已恢复 {done} 项，}}{left, plural, other{{left} 项仍在回收站}}",
-  "cleanupRestoreFailed": "无法恢复。这些项目仍在回收站中。"
+  "cleanupRestoreFailed": "无法恢复。这些项目仍在回收站中。",
+  "trashHeldNote": "在回收站中，仍占用空间。系统最多 30 天后将其永久删除。",
+  "historyTitle": "清理记录",
+  "trashItemDetails": "{size} · {days, plural, other{剩余 {days} 天}}",
+  "trashItemPhoto": "照片",
+  "trashItemVideo": "视频",
+  "trashEmptyTitle": "回收站为空",
+  "trashEmptyBody": "移到这里的项目可在 30 天内恢复。",
+  "trashErrorTitle": "无法读取回收站",
+  "trashErrorBody": "没有任何更改。",
+  "trashNoAccessTitle": "未允许访问照片和视频",
+  "trashNoAccessBody": "允许访问后即可查看回收站中的内容及其占用的空间。"
 }

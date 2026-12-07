@@ -160,5 +160,16 @@
   "cleanupRestoring": "正在復原",
   "cleanupRestored": "{count, plural, other{已復原 {count} 個項目}}",
   "cleanupRestorePartial": "{done, plural, other{已復原 {done} 個項目，}}{left, plural, other{{left} 個仍在垃圾桶}}",
-  "cleanupRestoreFailed": "無法復原。這些項目仍在垃圾桶中。"
+  "cleanupRestoreFailed": "無法復原。這些項目仍在垃圾桶中。",
+  "trashHeldNote": "在垃圾桶中，仍佔用空間。系統最多 30 天後會將其永久刪除。",
+  "historyTitle": "清理紀錄",
+  "trashItemDetails": "{size} · {days, plural, other{剩餘 {days} 天}}",
+  "trashItemPhoto": "相片",
+  "trashItemVideo": "影片",
+  "trashEmptyTitle": "垃圾桶是空的",
+  "trashEmptyBody": "移到這裡的項目可在 30 天內復原。",
+  "trashErrorTitle": "無法讀取垃圾桶",
+  "trashErrorBody": "沒有任何變更。",
+  "trashNoAccessTitle": "尚未允許存取相片和影片",
+  "trashNoAccessBody": "允許存取後即可查看垃圾桶中的內容及其佔用的空間。"
 }

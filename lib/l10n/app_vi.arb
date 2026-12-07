@@ -160,5 +160,16 @@
   "cleanupRestoring": "Đang khôi phục",
   "cleanupRestored": "{count, plural, other{Đã khôi phục {count} mục}}",
   "cleanupRestorePartial": "{done, plural, other{Đã khôi phục {done} mục, }}{left, plural, other{{left} mục vẫn ở thùng rác}}",
-  "cleanupRestoreFailed": "Không khôi phục được. Các mục vẫn ở thùng rác."
+  "cleanupRestoreFailed": "Không khôi phục được. Các mục vẫn ở thùng rác.",
+  "trashHeldNote": "đang giữ trong thùng rác, vẫn chiếm chỗ. Hệ thống xoá vĩnh viễn sau tối đa 30 ngày.",
+  "historyTitle": "Lịch sử dọn",
+  "trashItemDetails": "{size} · {days, plural, other{còn {days} ngày}}",
+  "trashItemPhoto": "Ảnh",
+  "trashItemVideo": "Video",
+  "trashEmptyTitle": "Thùng rác trống",
+  "trashEmptyBody": "Mục bạn chuyển vào đây khôi phục được trong 30 ngày.",
+  "trashErrorTitle": "Không đọc được thùng rác",
+  "trashErrorBody": "Chưa có gì bị thay đổi.",
+  "trashNoAccessTitle": "Chưa cho phép xem ảnh và video",
+  "trashNoAccessBody": "Cho phép để thấy các mục trong thùng rác và dung lượng chúng đang giữ."
 }

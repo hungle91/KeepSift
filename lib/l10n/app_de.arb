@@ -160,5 +160,16 @@
   "cleanupRestoring": "Wird wiederhergestellt",
   "cleanupRestored": "{count, plural, one{{count} Element wiederhergestellt} other{{count} Elemente wiederhergestellt}}",
   "cleanupRestorePartial": "{done, plural, one{{done} Element wiederhergestellt, } other{{done} Elemente wiederhergestellt, }}{left, plural, one{{left} noch im Papierkorb} other{{left} noch im Papierkorb}}",
-  "cleanupRestoreFailed": "Wiederherstellen fehlgeschlagen. Die Elemente sind noch im Papierkorb."
+  "cleanupRestoreFailed": "Wiederherstellen fehlgeschlagen. Die Elemente sind noch im Papierkorb.",
+  "trashHeldNote": "im Papierkorb, belegt weiterhin Speicher. Das System löscht es nach spätestens 30 Tagen endgültig.",
+  "historyTitle": "Bereinigungsverlauf",
+  "trashItemDetails": "{size} · {days, plural, one{noch {days} Tag} other{noch {days} Tage}}",
+  "trashItemPhoto": "Foto",
+  "trashItemVideo": "Video",
+  "trashEmptyTitle": "Der Papierkorb ist leer",
+  "trashEmptyBody": "Was du hierher verschiebst, kannst du 30 Tage lang wiederherstellen.",
+  "trashErrorTitle": "Papierkorb konnte nicht gelesen werden",
+  "trashErrorBody": "Es wurde nichts geändert.",
+  "trashNoAccessTitle": "Kein Zugriff auf Fotos und Videos",
+  "trashNoAccessBody": "Erlaube den Zugriff, um den Inhalt des Papierkorbs und seinen Speicherplatz zu sehen."
 }

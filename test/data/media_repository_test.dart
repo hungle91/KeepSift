@@ -12,7 +12,7 @@ class _Api extends CoreHostApi {
   final failing = <int>{};
 
   @override
-  Future<Uint8List?> thumbnail(int mediaId, int size) async {
+  Future<Uint8List?> thumbnail(int mediaId, int size, bool video) async {
     calls.add(mediaId);
     if (failing.contains(mediaId)) throw StateError('bridge');
     return missing.contains(mediaId) ? null : Uint8List.fromList([mediaId]);

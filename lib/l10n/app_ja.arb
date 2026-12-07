@@ -160,5 +160,16 @@
   "cleanupRestoring": "復元しています",
   "cleanupRestored": "{count, plural, other{{count} 件を復元しました}}",
   "cleanupRestorePartial": "{done, plural, other{{done} 件を復元、}}{left, plural, other{{left} 件はゴミ箱に残っています}}",
-  "cleanupRestoreFailed": "復元できませんでした。項目はゴミ箱に残っています。"
+  "cleanupRestoreFailed": "復元できませんでした。項目はゴミ箱に残っています。",
+  "trashHeldNote": "がゴミ箱にあり、まだ容量を使っています。システムが最長 30 日後に完全に削除します。",
+  "historyTitle": "クリーンアップ履歴",
+  "trashItemDetails": "{size} · {days, plural, other{残り {days} 日}}",
+  "trashItemPhoto": "写真",
+  "trashItemVideo": "動画",
+  "trashEmptyTitle": "ゴミ箱は空です",
+  "trashEmptyBody": "ここに移動した項目は 30 日間復元できます。",
+  "trashErrorTitle": "ゴミ箱を読み込めませんでした",
+  "trashErrorBody": "何も変更されていません。",
+  "trashNoAccessTitle": "写真と動画へのアクセスがオフです",
+  "trashNoAccessBody": "アクセスを許可すると、ゴミ箱の中身と使用容量を確認できます。"
 }

@@ -769,4 +769,46 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get cleanupRestoreFailed => 'กู้คืนไม่ได้ รายการยังอยู่ในถังขยะ';
+
+  @override
+  String get trashHeldNote =>
+      'อยู่ในถังขยะ ยังใช้พื้นที่อยู่ ระบบจะลบถาวรภายใน 30 วัน';
+
+  @override
+  String get historyTitle => 'ประวัติการล้าง';
+
+  @override
+  String trashItemDetails(String size, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'เหลือ $days วัน',
+    );
+    return '$size · $_temp0';
+  }
+
+  @override
+  String get trashItemPhoto => 'รูปภาพ';
+
+  @override
+  String get trashItemVideo => 'วิดีโอ';
+
+  @override
+  String get trashEmptyTitle => 'ถังขยะว่างเปล่า';
+
+  @override
+  String get trashEmptyBody => 'รายการที่ย้ายมาที่นี่กู้คืนได้ภายใน 30 วัน';
+
+  @override
+  String get trashErrorTitle => 'อ่านถังขยะไม่ได้';
+
+  @override
+  String get trashErrorBody => 'ยังไม่มีอะไรเปลี่ยนแปลง';
+
+  @override
+  String get trashNoAccessTitle => 'ยังไม่ได้อนุญาตให้เข้าถึงรูปภาพและวิดีโอ';
+
+  @override
+  String get trashNoAccessBody =>
+      'อนุญาตเพื่อดูว่ามีอะไรในถังขยะและใช้พื้นที่เท่าใด';
 }

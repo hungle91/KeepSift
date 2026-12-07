@@ -160,5 +160,16 @@
   "cleanupRestoring": "Terugzetten",
   "cleanupRestored": "{count, plural, one{{count} item teruggezet} other{{count} items teruggezet}}",
   "cleanupRestorePartial": "{done, plural, one{{done} item teruggezet, } other{{done} items teruggezet, }}{left, plural, one{{left} nog in de prullenbak} other{{left} nog in de prullenbak}}",
-  "cleanupRestoreFailed": "Terugzetten is mislukt. De items staan nog in de prullenbak."
+  "cleanupRestoreFailed": "Terugzetten is mislukt. De items staan nog in de prullenbak.",
+  "trashHeldNote": "in de prullenbak, neemt nog ruimte in. Het systeem verwijdert het definitief na hooguit 30 dagen.",
+  "historyTitle": "Opschoongeschiedenis",
+  "trashItemDetails": "{size} · {days, plural, one{nog {days} dag} other{nog {days} dagen}}",
+  "trashItemPhoto": "Foto",
+  "trashItemVideo": "Video",
+  "trashEmptyTitle": "De prullenbak is leeg",
+  "trashEmptyBody": "Items die je hierheen verplaatst, kun je 30 dagen terugzetten.",
+  "trashErrorTitle": "Kan de prullenbak niet lezen",
+  "trashErrorBody": "Er is niets gewijzigd.",
+  "trashNoAccessTitle": "Geen toegang tot foto’s en video’s",
+  "trashNoAccessBody": "Geef toegang om te zien wat er in de prullenbak staat en hoeveel ruimte het inneemt."
 }

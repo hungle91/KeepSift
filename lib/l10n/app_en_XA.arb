@@ -160,5 +160,16 @@
   "cleanupRestoring": "[Ŕéšţöŕîñĝ~~]",
   "cleanupRestored": "[{count, plural, one{Ŕéšţöŕéð {count} îţéɱ} other{Ŕéšţöŕéð {count} îţéɱš}}~~~~]",
   "cleanupRestorePartial": "[{done, plural, one{Ŕéšţöŕéð {done} îţéɱ, } other{Ŕéšţöŕéð {done} îţéɱš, }}{left, plural, one{{left} šţîļļ îñ ţĥé ţŕåšĥ} other{{left} šţîļļ îñ ţĥé ţŕåšĥ}}~~~~~~~~~~~]",
-  "cleanupRestoreFailed": "[Çöûļðñ'ţ ŕéšţöŕé. Ţĥé îţéɱš åŕé šţîļļ îñ ţĥé ţŕåšĥ.~~~~~~~~~~~~~~~~]"
+  "cleanupRestoreFailed": "[Çöûļðñ'ţ ŕéšţöŕé. Ţĥé îţéɱš åŕé šţîļļ îñ ţĥé ţŕåšĥ.~~~~~~~~~~~~~~~~]",
+  "trashHeldNote": "[ĥéļð îñ ţĥé ţŕåšĥ, šţîļļ ţåķîñĝ ûþ šþåçé. Ţĥé šýšţéɱ ðéļéţéš îţ þéŕɱåñéñţļý åƒţéŕ 30 ðåýš åţ ɱöšţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+  "historyTitle": "[Çļéåñûþ ĥîšţöŕý~~~~]",
+  "trashItemDetails": "[{size} · {days, plural, one{{days} ðåý ļéƒţ} other{{days} ðåýš ļéƒţ}}~~~]",
+  "trashItemPhoto": "[Þĥöţö]",
+  "trashItemVideo": "[Ṽîðéö]",
+  "trashEmptyTitle": "[Ţĥé ţŕåšĥ îš éɱþţý~~~~~]",
+  "trashEmptyBody": "[Îţéɱš ýöû ɱöṽé ĥéŕé çåñ ƀé ŕéšţöŕéð ƒöŕ 30 ðåýš.~~~~~~~~~~~~~~~]",
+  "trashErrorTitle": "[Çöûļðñ’ţ ŕéåð ţĥé ţŕåšĥ~~~~~~~]",
+  "trashErrorBody": "[Ñöţĥîñĝ ĥåš çĥåñĝéð.~~~~~]",
+  "trashNoAccessTitle": "[Þĥöţö åñð ṽîðéö åççéšš îš öƒƒ~~~~~~~~~]",
+  "trashNoAccessBody": "[Åļļöŵ åççéšš ţö šéé ŵĥåţ îš îñ ţĥé ţŕåšĥ åñð ĥöŵ ɱûçĥ šþåçé îţ ĥöļðš.~~~~~~~~~~~~~~~~~~~~~~~]"
 }

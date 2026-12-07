@@ -83,6 +83,20 @@ class MediaItem {
   int height;
 }
 
+/// A photo or video in the system trash, as far as this app can read it (§5.4).
+class TrashItem {
+  TrashItem(this.id, this.isVideo, this.sizeBytes, this.expiresAtMillis, this.name);
+  int id;
+  bool isVideo;
+  int sizeBytes;
+
+  /// When the system deletes it; null when MediaStore does not say.
+  int? expiresAtMillis;
+
+  /// The file name without the trash prefix; null when MediaStore has none.
+  String? name;
+}
+
 /// What one system dialog did (§5.4). An id the system no longer had, or had
 /// already moved, is in neither list.
 class CleanupOutcome {
@@ -153,7 +167,7 @@ abstract class CoreHostApi {
 
   /// A JPEG of at most [size] px a side, or null when the system cannot make one.
   @async
-  Uint8List? thumbnail(int mediaId, int size);
+  Uint8List? thumbnail(int mediaId, int size, bool video);
 
   /// One system dialog for at most 2000 ids; null when the user dismisses it.
   /// Opens no dialog when none of [mediaIds] is left to move. Drops the moved
@@ -170,6 +184,11 @@ abstract class CoreHostApi {
 
   @async
   CleanupOutcome? deletePermanently(List<int> mediaIds);
+
+  /// The photos and videos in the system trash this app can read: all of them
+  /// with photo and video access, else only those this app created.
+  @async
+  List<TrashItem> trashItems();
 }
 
 /// [notRequired]: Android before 13, where notifications need no permission.

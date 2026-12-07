@@ -854,4 +854,49 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get cleanupRestoreFailed =>
       'Impossibile ripristinare. Gli elementi sono ancora nel cestino.';
+
+  @override
+  String get trashHeldNote =>
+      'nel cestino, occupa ancora spazio. Il sistema lo elimina definitivamente entro 30 giorni al massimo.';
+
+  @override
+  String get historyTitle => 'Cronologia pulizia';
+
+  @override
+  String trashItemDetails(String size, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'ancora $days giorni',
+      many: 'ancora $days di giorni',
+      one: 'ancora $days giorno',
+    );
+    return '$size · $_temp0';
+  }
+
+  @override
+  String get trashItemPhoto => 'Foto';
+
+  @override
+  String get trashItemVideo => 'Video';
+
+  @override
+  String get trashEmptyTitle => 'Il cestino è vuoto';
+
+  @override
+  String get trashEmptyBody =>
+      'Gli elementi spostati qui si possono ripristinare per 30 giorni.';
+
+  @override
+  String get trashErrorTitle => 'Impossibile leggere il cestino';
+
+  @override
+  String get trashErrorBody => 'Non è cambiato nulla.';
+
+  @override
+  String get trashNoAccessTitle => 'Accesso a foto e video non consentito';
+
+  @override
+  String get trashNoAccessBody =>
+      'Consenti l’accesso per vedere cosa c’è nel cestino e quanto spazio occupa.';
 }

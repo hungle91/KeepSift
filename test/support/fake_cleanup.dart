@@ -26,6 +26,19 @@ class FakeCleanupRepository implements CleanupRepository {
   Future<CleanupOutcome?> deletePermanently(List<int> ids) =>
       _answer(CleanupAction.deletePermanently, ids);
 
+  /// What [trashItems] gives: a list, an [Exception] to throw, or a [Future].
+  Object trashContents = <TrashItem>[];
+  var trashReads = 0;
+
+  @override
+  Future<List<TrashItem>> trashItems() async {
+    trashReads++;
+    final answer = trashContents;
+    if (answer is Exception) throw answer;
+    if (answer is Future<List<TrashItem>>) return answer;
+    return answer as List<TrashItem>;
+  }
+
   /// As [answers], for [restore]. Past the end, every id comes back.
   final restoreAnswers = <Object?>[];
   final restoreCalls = <List<int>>[];

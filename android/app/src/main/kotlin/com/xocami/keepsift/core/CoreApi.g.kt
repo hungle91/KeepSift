@@ -478,6 +478,65 @@ data class MediaItem (
 }
 
 /**
+ * A photo or video in the system trash, as far as this app can read it (§5.4).
+ *
+ * Generated class from Pigeon that represents data sent in messages.
+ */
+data class TrashItem (
+  val id: Long,
+  val isVideo: Boolean,
+  val sizeBytes: Long,
+  /** When the system deletes it; null when MediaStore does not say. */
+  val expiresAtMillis: Long? = null,
+  /** The file name without the trash prefix; null when MediaStore has none. */
+  val name: String? = null
+)
+ {
+  companion object {
+    fun fromList(pigeonVar_list: List<Any?>): TrashItem {
+      val id = pigeonVar_list[0] as Long
+      val isVideo = pigeonVar_list[1] as Boolean
+      val sizeBytes = pigeonVar_list[2] as Long
+      val expiresAtMillis = pigeonVar_list[3] as Long?
+      val name = pigeonVar_list[4] as String?
+      return TrashItem(id, isVideo, sizeBytes, expiresAtMillis, name)
+    }
+  }
+  fun toList(): List<Any?> {
+    return listOf(
+      id,
+      isVideo,
+      sizeBytes,
+      expiresAtMillis,
+      name,
+    )
+  }
+  override fun equals(other: Any?): Boolean {
+    if (other == null || other.javaClass != javaClass) {
+      return false
+    }
+    if (this === other) {
+      return true
+    }
+    val other = other as TrashItem
+    return CoreApiPigeonUtils.deepEquals(this.id, other.id) && CoreApiPigeonUtils.deepEquals(this.isVideo, other.isVideo) && CoreApiPigeonUtils.deepEquals(this.sizeBytes, other.sizeBytes) && CoreApiPigeonUtils.deepEquals(this.expiresAtMillis, other.expiresAtMillis) && CoreApiPigeonUtils.deepEquals(this.name, other.name)
+  }
+
+  override fun hashCode(): Int {
+    var result = javaClass.hashCode()
+    result = 31 * result + CoreApiPigeonUtils.deepHash(this.id)
+    result = 31 * result + CoreApiPigeonUtils.deepHash(this.isVideo)
+    result = 31 * result + CoreApiPigeonUtils.deepHash(this.sizeBytes)
+    result = 31 * result + CoreApiPigeonUtils.deepHash(this.expiresAtMillis)
+    result = 31 * result + CoreApiPigeonUtils.deepHash(this.name)
+    return result
+  }
+  override fun toString(): String {
+    return "TrashItem(id=$id, isVideo=$isVideo, sizeBytes=$sizeBytes, expiresAtMillis=$expiresAtMillis, name=$name)"
+  }
+}
+
+/**
  * What one system dialog did (§5.4). An id the system no longer had, or had
  * already moved, is in neither list.
  *
@@ -750,25 +809,30 @@ private open class CoreApiPigeonCodec : StandardMessageCodec() {
       }
       138.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          CleanupOutcome.fromList(it)
+          TrashItem.fromList(it)
         }
       }
       139.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          ScanProgress.fromList(it)
+          CleanupOutcome.fromList(it)
         }
       }
       140.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          ScanResult.fromList(it)
+          ScanProgress.fromList(it)
         }
       }
       141.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          ScanCancelled.fromList(it)
+          ScanResult.fromList(it)
         }
       }
       142.toByte() -> {
+        (readValue(buffer) as? List<Any?>)?.let {
+          ScanCancelled.fromList(it)
+        }
+      }
+      143.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
           ScanFailed.fromList(it)
         }
@@ -814,24 +878,28 @@ private open class CoreApiPigeonCodec : StandardMessageCodec() {
         stream.write(137)
         writeValue(stream, value.toList())
       }
-      is CleanupOutcome -> {
+      is TrashItem -> {
         stream.write(138)
         writeValue(stream, value.toList())
       }
-      is ScanProgress -> {
+      is CleanupOutcome -> {
         stream.write(139)
         writeValue(stream, value.toList())
       }
-      is ScanResult -> {
+      is ScanProgress -> {
         stream.write(140)
         writeValue(stream, value.toList())
       }
-      is ScanCancelled -> {
+      is ScanResult -> {
         stream.write(141)
         writeValue(stream, value.toList())
       }
-      is ScanFailed -> {
+      is ScanCancelled -> {
         stream.write(142)
+        writeValue(stream, value.toList())
+      }
+      is ScanFailed -> {
+        stream.write(143)
         writeValue(stream, value.toList())
       }
       else -> super.writeValue(stream, value)
@@ -862,7 +930,7 @@ interface CoreHostApi {
   /** The indexed photos among [ids], in no fixed order; an id no longer in the index is left out. */
   suspend fun mediaItems(ids: List<Long>): List<MediaItem>
   /** A JPEG of at most [size] px a side, or null when the system cannot make one. */
-  suspend fun thumbnail(mediaId: Long, size: Long): ByteArray?
+  suspend fun thumbnail(mediaId: Long, size: Long, video: Boolean): ByteArray?
   /**
    * One system dialog for at most 2000 ids; null when the user dismisses it.
    * Opens no dialog when none of [mediaIds] is left to move. Drops the moved
@@ -877,6 +945,11 @@ interface CoreHostApi {
    */
   suspend fun restore(mediaIds: List<Long>): CleanupOutcome?
   suspend fun deletePermanently(mediaIds: List<Long>): CleanupOutcome?
+  /**
+   * The photos and videos in the system trash this app can read: all of them
+   * with photo and video access, else only those this app created.
+   */
+  suspend fun trashItems(): List<TrashItem>
 
   companion object {
     /** The codec used by CoreHostApi. */
@@ -996,9 +1069,10 @@ interface CoreHostApi {
             val args = message as List<Any?>
             val mediaIdArg = args[0] as Long
             val sizeArg = args[1] as Long
+            val videoArg = args[2] as Boolean
             CoroutineScope(Dispatchers.Main).launch {
               val wrapped: List<Any?> = try {
-                listOf(api.thumbnail(mediaIdArg, sizeArg))
+                listOf(api.thumbnail(mediaIdArg, sizeArg, videoArg))
               } catch (exception: Throwable) {
                 CoreApiPigeonUtils.wrapError(exception)
               }
@@ -1056,6 +1130,23 @@ interface CoreHostApi {
             CoroutineScope(Dispatchers.Main).launch {
               val wrapped: List<Any?> = try {
                 listOf(api.deletePermanently(mediaIdsArg))
+              } catch (exception: Throwable) {
+                CoreApiPigeonUtils.wrapError(exception)
+              }
+              reply.reply(wrapped)
+            }
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.keepsift.CoreHostApi.trashItems$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { _, reply ->
+            CoroutineScope(Dispatchers.Main).launch {
+              val wrapped: List<Any?> = try {
+                listOf(api.trashItems())
               } catch (exception: Throwable) {
                 CoreApiPigeonUtils.wrapError(exception)
               }

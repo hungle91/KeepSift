@@ -15,4 +15,7 @@ class CleanupRepository {
 
   /// As [trash], for [CoreHostApi.restore]: out of the trash again.
   Future<CleanupOutcome?> restore(List<int> ids) => _api.restore(ids);
+
+  /// What the system trash holds, as far as this app can read it.
+  Future<List<TrashItem>> trashItems() => _api.trashItems();
 }

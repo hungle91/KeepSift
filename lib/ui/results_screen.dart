@@ -63,7 +63,7 @@ class ResultsScreen extends StatelessWidget {
                     )
                   : l10n.resultsScanned(model.scannedCount),
               actionLabel: l10n.resultsHomeButton,
-              outlinedAction: true,
+              action: StateAction.outlined,
               onAction: () =>
                   Navigator.of(context).popUntil((route) => route.isFirst),
             ),
@@ -114,7 +114,7 @@ class _Results extends StatelessWidget {
                         : l10n.resultsFilterEmptyBurst,
                     body: l10n.resultsFilterEmptyBody,
                     actionLabel: l10n.resultsShowAll,
-                    outlinedAction: true,
+                    action: StateAction.outlined,
                     onAction: () => model.setFilter(ResultFilter.all),
                   ),
                 )

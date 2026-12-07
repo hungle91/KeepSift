@@ -825,4 +825,48 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get cleanupRestoreFailed =>
       'Terugzetten is mislukt. De items staan nog in de prullenbak.';
+
+  @override
+  String get trashHeldNote =>
+      'in de prullenbak, neemt nog ruimte in. Het systeem verwijdert het definitief na hooguit 30 dagen.';
+
+  @override
+  String get historyTitle => 'Opschoongeschiedenis';
+
+  @override
+  String trashItemDetails(String size, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'nog $days dagen',
+      one: 'nog $days dag',
+    );
+    return '$size · $_temp0';
+  }
+
+  @override
+  String get trashItemPhoto => 'Foto';
+
+  @override
+  String get trashItemVideo => 'Video';
+
+  @override
+  String get trashEmptyTitle => 'De prullenbak is leeg';
+
+  @override
+  String get trashEmptyBody =>
+      'Items die je hierheen verplaatst, kun je 30 dagen terugzetten.';
+
+  @override
+  String get trashErrorTitle => 'Kan de prullenbak niet lezen';
+
+  @override
+  String get trashErrorBody => 'Er is niets gewijzigd.';
+
+  @override
+  String get trashNoAccessTitle => 'Geen toegang tot foto’s en video’s';
+
+  @override
+  String get trashNoAccessBody =>
+      'Geef toegang om te zien wat er in de prullenbak staat en hoeveel ruimte het inneemt.';
 }

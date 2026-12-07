@@ -753,6 +753,46 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get cleanupRestoreFailed => '无法恢复。这些项目仍在回收站中。';
+
+  @override
+  String get trashHeldNote => '在回收站中，仍占用空间。系统最多 30 天后将其永久删除。';
+
+  @override
+  String get historyTitle => '清理记录';
+
+  @override
+  String trashItemDetails(String size, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '剩余 $days 天',
+    );
+    return '$size · $_temp0';
+  }
+
+  @override
+  String get trashItemPhoto => '照片';
+
+  @override
+  String get trashItemVideo => '视频';
+
+  @override
+  String get trashEmptyTitle => '回收站为空';
+
+  @override
+  String get trashEmptyBody => '移到这里的项目可在 30 天内恢复。';
+
+  @override
+  String get trashErrorTitle => '无法读取回收站';
+
+  @override
+  String get trashErrorBody => '没有任何更改。';
+
+  @override
+  String get trashNoAccessTitle => '未允许访问照片和视频';
+
+  @override
+  String get trashNoAccessBody => '允许访问后即可查看回收站中的内容及其占用的空间。';
 }
 
 /// The translations for Chinese, as used in Taiwan, using the Han script (`zh_Hant_TW`).
@@ -1503,4 +1543,44 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get cleanupRestoreFailed => '無法復原。這些項目仍在垃圾桶中。';
+
+  @override
+  String get trashHeldNote => '在垃圾桶中，仍佔用空間。系統最多 30 天後會將其永久刪除。';
+
+  @override
+  String get historyTitle => '清理紀錄';
+
+  @override
+  String trashItemDetails(String size, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '剩餘 $days 天',
+    );
+    return '$size · $_temp0';
+  }
+
+  @override
+  String get trashItemPhoto => '相片';
+
+  @override
+  String get trashItemVideo => '影片';
+
+  @override
+  String get trashEmptyTitle => '垃圾桶是空的';
+
+  @override
+  String get trashEmptyBody => '移到這裡的項目可在 30 天內復原。';
+
+  @override
+  String get trashErrorTitle => '無法讀取垃圾桶';
+
+  @override
+  String get trashErrorBody => '沒有任何變更。';
+
+  @override
+  String get trashNoAccessTitle => '尚未允許存取相片和影片';
+
+  @override
+  String get trashNoAccessBody => '允許存取後即可查看垃圾桶中的內容及其佔用的空間。';
 }

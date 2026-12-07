@@ -850,4 +850,49 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get cleanupRestoreFailed =>
       'Não foi possível restaurar. Os itens continuam na lixeira.';
+
+  @override
+  String get trashHeldNote =>
+      'na lixeira, ainda ocupa espaço. O sistema exclui definitivamente em até 30 dias.';
+
+  @override
+  String get historyTitle => 'Histórico de limpeza';
+
+  @override
+  String trashItemDetails(String size, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'restam $days dias',
+      many: 'restam $days de dias',
+      one: 'resta $days dia',
+    );
+    return '$size · $_temp0';
+  }
+
+  @override
+  String get trashItemPhoto => 'Foto';
+
+  @override
+  String get trashItemVideo => 'Vídeo';
+
+  @override
+  String get trashEmptyTitle => 'A lixeira está vazia';
+
+  @override
+  String get trashEmptyBody =>
+      'Os itens movidos para cá podem ser restaurados por 30 dias.';
+
+  @override
+  String get trashErrorTitle => 'Não foi possível ler a lixeira';
+
+  @override
+  String get trashErrorBody => 'Nada foi alterado.';
+
+  @override
+  String get trashNoAccessTitle => 'Acesso a fotos e vídeos desativado';
+
+  @override
+  String get trashNoAccessBody =>
+      'Permita o acesso para ver o que está na lixeira e quanto espaço ocupa.';
 }

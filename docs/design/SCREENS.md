@@ -186,6 +186,14 @@ Tính năng: F43, F44, F45. Mockup: [s10-trash.html](prototype/s10-trash.html).
 - **Trạng thái:** loading, rỗng, lỗi; thành công báo bằng `SnackBar` và cập nhật tổng.
 - **Chữ rất lớn:** thanh hành động thu gọn theo C04.
 - **Tương tác:** cả hai hành động mở hộp thoại hệ thống; huỷ thì giữ lựa chọn.
+- **Đã dựng (#52)** `[DECISION]`:
+  - Danh sách là mọi ảnh và video app đọc được trong thùng rác hệ thống (FEATURE_MATRIX Q7). Mục chuyển vào sau cùng đứng đầu: `DATE_EXPIRES` giảm dần, trùng thì theo id, mục không có hạn xuống cuối. Tổng "đang giữ" là tổng dung lượng các mục đó.
+  - Mỗi hàng có ảnh nhỏ 56 dp (lỗi thì hiện biểu tượng), tên tệp, dung lượng và "còn N ngày". Số ngày được làm tròn lên và thấp nhất là 1; mục không có hạn chỉ hiện dung lượng. Không có tên thì hiện "Ảnh" hoặc "Video". Chạm hàng không làm gì.
+  - Đọc lại khi tab được mở, mỗi lần chọn lại tab, khi app trở lại trong lúc tab đang hiện, và khi quyền ảnh đổi. Chỉ lần đọc đầu hiện khung xám; đọc lại lỗi thì giữ danh sách cũ, không báo gì. Không có kéo để làm mới.
+  - Chưa cho phép xem ảnh: `StateView` "Chưa cho phép xem ảnh và video" với nút "Cấp quyền", không có danh sách hay tổng. Khi đó MediaStore chỉ trả tệp do KeepSift tạo ra, không có ảnh người dùng đã chuyển vào, nên danh sách và tổng sẽ sai. Quyền giới hạn: `LimitedAccessBanner` trên danh sách, và cả ở trạng thái rỗng.
+  - Chỉ đọc bộ nhớ trong, như số liệu S02 và chỉ mục (§5.1): thùng rác trên thẻ nhớ không chiếm chỗ của máy.
+  - "Lịch sử dọn" mở S11, hiện chỉ có app bar (#55).
+- **Hiện trạng:** chưa có ô chọn, "Chọn tất cả" và thanh hành động (#53), dù mockup đã vẽ.
 
 ## S11 – Lịch sử dọn
 

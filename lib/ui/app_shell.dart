@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 
 import '../l10n/app_localizations.dart';
 import '../logic/scan_view_model.dart';
+import '../logic/trash_view_model.dart';
 import 'home_screen.dart';
 import 'scan_screen.dart';
 import 'settings_screen.dart';
@@ -43,6 +44,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) => _openScanIfAsked());
+    if (_tab == AppShell.trashTab) _readTrash();
   }
 
   @override
@@ -53,8 +55,13 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) _openScanIfAsked();
+    if (state != AppLifecycleState.resumed) return;
+    _openScanIfAsked();
+    if (_tab == AppShell.trashTab) _readTrash();
   }
+
+  /// The trash changes outside the app, so S10 reads it each time it shows.
+  void _readTrash() => unawaited(context.read<TrashViewModel>().refresh());
 
   /// A tap on the scan notification (N01) opens S03, unless it is on top already.
   Future<void> _openScanIfAsked() async {
@@ -71,7 +78,10 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
     if (!scanOnTop) unawaited(navigator.push(ScanScreen.page()));
   }
 
-  void _select(int tab) => setState(() => _tab = tab);
+  void _select(int tab) {
+    setState(() => _tab = tab);
+    if (tab == AppShell.trashTab) _readTrash();
+  }
 
   @override
   Widget build(BuildContext context) => PopScope(

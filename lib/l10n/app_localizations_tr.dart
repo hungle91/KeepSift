@@ -819,4 +819,48 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get cleanupRestoreFailed =>
       'Geri yüklenemedi. Öğeler hâlâ çöp kutusunda.';
+
+  @override
+  String get trashHeldNote =>
+      'çöp kutusunda, hâlâ yer kaplıyor. Sistem en geç 30 gün sonra kalıcı olarak siler.';
+
+  @override
+  String get historyTitle => 'Temizlik geçmişi';
+
+  @override
+  String trashItemDetails(String size, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days gün kaldı',
+      one: '$days gün kaldı',
+    );
+    return '$size · $_temp0';
+  }
+
+  @override
+  String get trashItemPhoto => 'Fotoğraf';
+
+  @override
+  String get trashItemVideo => 'Video';
+
+  @override
+  String get trashEmptyTitle => 'Çöp kutusu boş';
+
+  @override
+  String get trashEmptyBody =>
+      'Buraya taşıdığın öğeleri 30 gün boyunca geri yükleyebilirsin.';
+
+  @override
+  String get trashErrorTitle => 'Çöp kutusu okunamadı';
+
+  @override
+  String get trashErrorBody => 'Hiçbir şey değişmedi.';
+
+  @override
+  String get trashNoAccessTitle => 'Fotoğraf ve video erişimi kapalı';
+
+  @override
+  String get trashNoAccessBody =>
+      'Çöp kutusunda ne olduğunu ve ne kadar yer kapladığını görmek için erişime izin ver.';
 }

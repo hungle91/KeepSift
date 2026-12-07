@@ -872,4 +872,50 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get cleanupRestoreFailed =>
       'Не удалось восстановить. Элементы остались в корзине.';
+
+  @override
+  String get trashHeldNote =>
+      'в корзине и всё ещё занимает место. Система удалит это навсегда не позже чем через 30 дней.';
+
+  @override
+  String get historyTitle => 'История очистки';
+
+  @override
+  String trashItemDetails(String size, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'осталось $days дня',
+      many: 'осталось $days дней',
+      few: 'осталось $days дня',
+      one: 'остался $days день',
+    );
+    return '$size · $_temp0';
+  }
+
+  @override
+  String get trashItemPhoto => 'Фото';
+
+  @override
+  String get trashItemVideo => 'Видео';
+
+  @override
+  String get trashEmptyTitle => 'Корзина пуста';
+
+  @override
+  String get trashEmptyBody =>
+      'Перемещённые сюда элементы можно восстановить в течение 30 дней.';
+
+  @override
+  String get trashErrorTitle => 'Не удалось прочитать корзину';
+
+  @override
+  String get trashErrorBody => 'Ничего не изменилось.';
+
+  @override
+  String get trashNoAccessTitle => 'Нет доступа к фото и видео';
+
+  @override
+  String get trashNoAccessBody =>
+      'Разрешите доступ, чтобы увидеть содержимое корзины и занятое место.';
 }

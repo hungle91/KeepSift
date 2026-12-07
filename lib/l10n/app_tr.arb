@@ -160,5 +160,16 @@
   "cleanupRestoring": "Geri yükleniyor",
   "cleanupRestored": "{count, plural, one{{count} öğe geri yüklendi} other{{count} öğe geri yüklendi}}",
   "cleanupRestorePartial": "{done, plural, one{{done} öğe geri yüklendi, } other{{done} öğe geri yüklendi, }}{left, plural, one{{left} öğe hâlâ çöp kutusunda} other{{left} öğe hâlâ çöp kutusunda}}",
-  "cleanupRestoreFailed": "Geri yüklenemedi. Öğeler hâlâ çöp kutusunda."
+  "cleanupRestoreFailed": "Geri yüklenemedi. Öğeler hâlâ çöp kutusunda.",
+  "trashHeldNote": "çöp kutusunda, hâlâ yer kaplıyor. Sistem en geç 30 gün sonra kalıcı olarak siler.",
+  "historyTitle": "Temizlik geçmişi",
+  "trashItemDetails": "{size} · {days, plural, one{{days} gün kaldı} other{{days} gün kaldı}}",
+  "trashItemPhoto": "Fotoğraf",
+  "trashItemVideo": "Video",
+  "trashEmptyTitle": "Çöp kutusu boş",
+  "trashEmptyBody": "Buraya taşıdığın öğeleri 30 gün boyunca geri yükleyebilirsin.",
+  "trashErrorTitle": "Çöp kutusu okunamadı",
+  "trashErrorBody": "Hiçbir şey değişmedi.",
+  "trashNoAccessTitle": "Fotoğraf ve video erişimi kapalı",
+  "trashNoAccessBody": "Çöp kutusunda ne olduğunu ve ne kadar yer kapladığını görmek için erişime izin ver."
 }

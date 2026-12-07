@@ -160,5 +160,16 @@
   "cleanupRestoring": "جارٍ الاستعادة",
   "cleanupRestored": "{count, plural, zero{تمت استعادة {count} عنصر} one{تمت استعادة عنصر واحد} two{تمت استعادة عنصرين} few{تمت استعادة {count} عناصر} many{تمت استعادة {count} عنصرًا} other{تمت استعادة {count} عنصر}}",
   "cleanupRestorePartial": "{done, plural, zero{تمت استعادة {done} عنصر، } one{تمت استعادة عنصر واحد، } two{تمت استعادة عنصرين، } few{تمت استعادة {done} عناصر، } many{تمت استعادة {done} عنصرًا، } other{تمت استعادة {done} عنصر، }}{left, plural, zero{وبقي {left} في المهملات} one{وبقي عنصر واحد في المهملات} two{وبقي عنصران في المهملات} few{وبقيت {left} عناصر في المهملات} many{وبقي {left} عنصرًا في المهملات} other{وبقي {left} عنصر في المهملات}}",
-  "cleanupRestoreFailed": "تعذّرت الاستعادة. لا تزال العناصر في المهملات."
+  "cleanupRestoreFailed": "تعذّرت الاستعادة. لا تزال العناصر في المهملات.",
+  "trashHeldNote": "محجوزة في المهملات وما زالت تشغل مساحة. يحذفها النظام نهائيًا بعد 30 يومًا على الأكثر.",
+  "historyTitle": "سجل التنظيف",
+  "trashItemDetails": "{size} · {days, plural, zero{متبقٍ {days} يوم} one{متبقٍ يوم واحد} two{متبقٍ يومان} few{متبقٍ {days} أيام} many{متبقٍ {days} يومًا} other{متبقٍ {days} يوم}}",
+  "trashItemPhoto": "صورة",
+  "trashItemVideo": "فيديو",
+  "trashEmptyTitle": "المهملات فارغة",
+  "trashEmptyBody": "يمكن استعادة العناصر التي تنقلها إلى هنا خلال 30 يومًا.",
+  "trashErrorTitle": "تعذّرت قراءة المهملات",
+  "trashErrorBody": "لم يتغيّر شيء.",
+  "trashNoAccessTitle": "الوصول إلى الصور والفيديو غير مسموح",
+  "trashNoAccessBody": "اسمح بالوصول لرؤية ما في المهملات والمساحة التي تشغلها."
 }

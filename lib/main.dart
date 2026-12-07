@@ -14,6 +14,7 @@ import 'l10n/app_localizations.dart';
 import 'logic/media_permission_view_model.dart';
 import 'logic/results_view_model.dart';
 import 'logic/scan_view_model.dart';
+import 'logic/trash_view_model.dart';
 import 'ui/app_shell.dart';
 import 'ui/onboarding_screen.dart';
 import 'ui/theme.dart';
@@ -94,6 +95,13 @@ class KeepSiftApp extends StatelessWidget {
         ChangeNotifierProvider(
           create: (_) =>
               ScanViewModel(scan ?? ScanRepository(CoreHostApi()))..load(),
+        ),
+        // Lazy: read first when the Trash tab opens.
+        ChangeNotifierProvider(
+          create: (context) => TrashViewModel(
+            context.read<CleanupRepository>(),
+            context.read<MediaPermissionViewModel>(),
+          ),
         ),
         // Lazy: created by S04 on first open; S05 and S07 share its selection.
         ChangeNotifierProvider(

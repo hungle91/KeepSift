@@ -68,7 +68,7 @@ class GroupScreen extends StatelessWidget {
               title: l10n.groupEmptyTitle,
               body: l10n.groupEmptyBody,
               actionLabel: l10n.groupEmptyButton,
-              outlinedAction: true,
+              action: StateAction.outlined,
               onAction: () => Navigator.of(context).pop(),
             ),
             _ => _Group(model, group),

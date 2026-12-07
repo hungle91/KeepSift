@@ -62,6 +62,9 @@ Thêm vào các bước trên:
 | `DATE_EXPIRES` | Đọc được, 30 ngày sau lúc chuyển vào | Đọc được, 30 ngày sau lúc chuyển vào; mục quá hạn đã bị hệ thống xoá khi đọc lại 2 ngày sau | chưa thử |
 | `RELATIVE_PATH` | Đổi thành `.trash-storage/<đường dẫn cũ>` | Không đổi | chưa thử |
 | Quyền một phần | chưa thử | chưa thử | chưa thử |
+| `DISPLAY_NAME` có tiền tố `.trashed-` (S10 bỏ đi) | chưa thử | chưa thử | chưa thử |
+| `loadThumbnail` cho ảnh trong thùng rác | chưa thử | chưa thử | chưa thử |
+| `loadThumbnail` cho video trong thùng rác | chưa thử | chưa thử | chưa thử |
 
 "App khác" trên emulator là `adb shell` (đặt `is_trashed=1` cho ảnh do shell tạo). Trên Xiaomi là Google Photos và Thư viện Xiaomi thật: ảnh A (1 806 839 byte) chuyển bằng Google Photos và ảnh B (1 786 395 byte) bằng Thư viện, nhận ra bằng `size` và giờ trong `expires`. Cả hai mang `OWNER_PACKAGE_NAME` = `com.android.camera`: cột này là app tạo tệp, không phải app đã chuyển vào thùng rác, nên không biết được mục nào do app nào chuyển. Chưa thử: quyền một phần, âm thanh, thẻ nhớ.
 

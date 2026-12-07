@@ -778,4 +778,47 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get cleanupRestoreFailed =>
       'Tidak dapat memulihkan. Item masih di sampah.';
+
+  @override
+  String get trashHeldNote =>
+      'di sampah, masih memakan ruang. Sistem menghapusnya permanen paling lama setelah 30 hari.';
+
+  @override
+  String get historyTitle => 'Riwayat pembersihan';
+
+  @override
+  String trashItemDetails(String size, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'sisa $days hari',
+    );
+    return '$size · $_temp0';
+  }
+
+  @override
+  String get trashItemPhoto => 'Foto';
+
+  @override
+  String get trashItemVideo => 'Video';
+
+  @override
+  String get trashEmptyTitle => 'Sampah kosong';
+
+  @override
+  String get trashEmptyBody =>
+      'Item yang Anda pindahkan ke sini dapat dipulihkan selama 30 hari.';
+
+  @override
+  String get trashErrorTitle => 'Tidak dapat membaca sampah';
+
+  @override
+  String get trashErrorBody => 'Tidak ada yang berubah.';
+
+  @override
+  String get trashNoAccessTitle => 'Akses foto dan video nonaktif';
+
+  @override
+  String get trashNoAccessBody =>
+      'Izinkan akses untuk melihat isi sampah dan ruang yang dipakainya.';
 }

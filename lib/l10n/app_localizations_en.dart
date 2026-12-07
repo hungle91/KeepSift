@@ -816,6 +816,50 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get cleanupRestoreFailed =>
       'Couldn\'t restore. The items are still in the trash.';
+
+  @override
+  String get trashHeldNote =>
+      'held in the trash, still taking up space. The system deletes it permanently after 30 days at most.';
+
+  @override
+  String get historyTitle => 'Cleanup history';
+
+  @override
+  String trashItemDetails(String size, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days left',
+      one: '$days day left',
+    );
+    return '$size · $_temp0';
+  }
+
+  @override
+  String get trashItemPhoto => 'Photo';
+
+  @override
+  String get trashItemVideo => 'Video';
+
+  @override
+  String get trashEmptyTitle => 'The trash is empty';
+
+  @override
+  String get trashEmptyBody =>
+      'Items you move here can be restored for 30 days.';
+
+  @override
+  String get trashErrorTitle => 'Couldn’t read the trash';
+
+  @override
+  String get trashErrorBody => 'Nothing has changed.';
+
+  @override
+  String get trashNoAccessTitle => 'Photo and video access is off';
+
+  @override
+  String get trashNoAccessBody =>
+      'Allow access to see what is in the trash and how much space it holds.';
 }
 
 /// The translations for English (`en_XA`).
@@ -1640,4 +1684,48 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
   @override
   String get cleanupRestoreFailed =>
       '[Çöûļðñ\'ţ ŕéšţöŕé. Ţĥé îţéɱš åŕé šţîļļ îñ ţĥé ţŕåšĥ.~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get trashHeldNote =>
+      '[ĥéļð îñ ţĥé ţŕåšĥ, šţîļļ ţåķîñĝ ûþ šþåçé. Ţĥé šýšţéɱ ðéļéţéš îţ þéŕɱåñéñţļý åƒţéŕ 30 ðåýš åţ ɱöšţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get historyTitle => '[Çļéåñûþ ĥîšţöŕý~~~~]';
+
+  @override
+  String trashItemDetails(String size, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days ðåýš ļéƒţ',
+      one: '$days ðåý ļéƒţ',
+    );
+    return '[$size · $_temp0~~~]';
+  }
+
+  @override
+  String get trashItemPhoto => '[Þĥöţö]';
+
+  @override
+  String get trashItemVideo => '[Ṽîðéö]';
+
+  @override
+  String get trashEmptyTitle => '[Ţĥé ţŕåšĥ îš éɱþţý~~~~~]';
+
+  @override
+  String get trashEmptyBody =>
+      '[Îţéɱš ýöû ɱöṽé ĥéŕé çåñ ƀé ŕéšţöŕéð ƒöŕ 30 ðåýš.~~~~~~~~~~~~~~~]';
+
+  @override
+  String get trashErrorTitle => '[Çöûļðñ’ţ ŕéåð ţĥé ţŕåšĥ~~~~~~~]';
+
+  @override
+  String get trashErrorBody => '[Ñöţĥîñĝ ĥåš çĥåñĝéð.~~~~~]';
+
+  @override
+  String get trashNoAccessTitle => '[Þĥöţö åñð ṽîðéö åççéšš îš öƒƒ~~~~~~~~~]';
+
+  @override
+  String get trashNoAccessBody =>
+      '[Åļļöŵ åççéšš ţö šéé ŵĥåţ îš îñ ţĥé ţŕåšĥ åñð ĥöŵ ɱûçĥ šþåçé îţ ĥöļðš.~~~~~~~~~~~~~~~~~~~~~~~]';
 }

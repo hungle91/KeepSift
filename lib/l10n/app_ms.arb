@@ -160,5 +160,16 @@
   "cleanupRestoring": "Memulihkan",
   "cleanupRestored": "{count, plural, other{{count} item dipulihkan}}",
   "cleanupRestorePartial": "{done, plural, other{{done} item dipulihkan, }}{left, plural, other{{left} masih dalam sampah}}",
-  "cleanupRestoreFailed": "Tidak dapat memulihkan. Item masih dalam sampah."
+  "cleanupRestoreFailed": "Tidak dapat memulihkan. Item masih dalam sampah.",
+  "trashHeldNote": "dalam sampah, masih menggunakan ruang. Sistem memadamnya secara kekal selepas paling lama 30 hari.",
+  "historyTitle": "Sejarah pembersihan",
+  "trashItemDetails": "{size} · {days, plural, other{tinggal {days} hari}}",
+  "trashItemPhoto": "Foto",
+  "trashItemVideo": "Video",
+  "trashEmptyTitle": "Sampah kosong",
+  "trashEmptyBody": "Item yang anda alihkan ke sini boleh dipulihkan selama 30 hari.",
+  "trashErrorTitle": "Tidak dapat membaca sampah",
+  "trashErrorBody": "Tiada apa yang berubah.",
+  "trashNoAccessTitle": "Akses foto dan video dimatikan",
+  "trashNoAccessBody": "Benarkan akses untuk melihat isi sampah dan ruang yang digunakannya."
 }

@@ -160,5 +160,16 @@
   "cleanupRestoring": "Restauration",
   "cleanupRestored": "{count, plural, one{{count} élément restauré} many{{count} d’éléments restaurés} other{{count} éléments restaurés}}",
   "cleanupRestorePartial": "{done, plural, one{{done} élément restauré, } many{{done} d’éléments restaurés, } other{{done} éléments restaurés, }}{left, plural, one{{left} toujours dans la corbeille} many{{left} toujours dans la corbeille} other{{left} toujours dans la corbeille}}",
-  "cleanupRestoreFailed": "Restauration impossible. Les éléments sont toujours dans la corbeille."
+  "cleanupRestoreFailed": "Restauration impossible. Les éléments sont toujours dans la corbeille.",
+  "trashHeldNote": "dans la corbeille, occupe encore de l’espace. Le système le supprime définitivement sous 30 jours.",
+  "historyTitle": "Historique du nettoyage",
+  "trashItemDetails": "{size} · {days, plural, one{encore {days} jour} many{encore {days} de jours} other{encore {days} jours}}",
+  "trashItemPhoto": "Photo",
+  "trashItemVideo": "Vidéo",
+  "trashEmptyTitle": "La corbeille est vide",
+  "trashEmptyBody": "Les éléments déplacés ici peuvent être restaurés pendant 30 jours.",
+  "trashErrorTitle": "Impossible de lire la corbeille",
+  "trashErrorBody": "Rien n’a été modifié.",
+  "trashNoAccessTitle": "Accès aux photos et vidéos désactivé",
+  "trashNoAccessBody": "Autorisez l’accès pour voir le contenu de la corbeille et l’espace occupé."
 }

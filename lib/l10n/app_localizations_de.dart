@@ -825,4 +825,48 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get cleanupRestoreFailed =>
       'Wiederherstellen fehlgeschlagen. Die Elemente sind noch im Papierkorb.';
+
+  @override
+  String get trashHeldNote =>
+      'im Papierkorb, belegt weiterhin Speicher. Das System löscht es nach spätestens 30 Tagen endgültig.';
+
+  @override
+  String get historyTitle => 'Bereinigungsverlauf';
+
+  @override
+  String trashItemDetails(String size, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'noch $days Tage',
+      one: 'noch $days Tag',
+    );
+    return '$size · $_temp0';
+  }
+
+  @override
+  String get trashItemPhoto => 'Foto';
+
+  @override
+  String get trashItemVideo => 'Video';
+
+  @override
+  String get trashEmptyTitle => 'Der Papierkorb ist leer';
+
+  @override
+  String get trashEmptyBody =>
+      'Was du hierher verschiebst, kannst du 30 Tage lang wiederherstellen.';
+
+  @override
+  String get trashErrorTitle => 'Papierkorb konnte nicht gelesen werden';
+
+  @override
+  String get trashErrorBody => 'Es wurde nichts geändert.';
+
+  @override
+  String get trashNoAccessTitle => 'Kein Zugriff auf Fotos und Videos';
+
+  @override
+  String get trashNoAccessBody =>
+      'Erlaube den Zugriff, um den Inhalt des Papierkorbs und seinen Speicherplatz zu sehen.';
 }

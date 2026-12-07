@@ -160,5 +160,16 @@
   "cleanupRestoring": "Restaurando",
   "cleanupRestored": "{count, plural, one{{count} elemento restaurado} many{{count} de elementos restaurados} other{{count} elementos restaurados}}",
   "cleanupRestorePartial": "{done, plural, one{{done} elemento restaurado, } many{{done} de elementos restaurados, } other{{done} elementos restaurados, }}{left, plural, one{{left} sigue en la papelera} many{{left} siguen en la papelera} other{{left} siguen en la papelera}}",
-  "cleanupRestoreFailed": "No se pudo restaurar. Los elementos siguen en la papelera."
+  "cleanupRestoreFailed": "No se pudo restaurar. Los elementos siguen en la papelera.",
+  "trashHeldNote": "en la papelera, todavía ocupa espacio. El sistema lo elimina definitivamente en 30 días como máximo.",
+  "historyTitle": "Historial de limpieza",
+  "trashItemDetails": "{size} · {days, plural, one{queda {days} día} many{quedan {days} de días} other{quedan {days} días}}",
+  "trashItemPhoto": "Foto",
+  "trashItemVideo": "Vídeo",
+  "trashEmptyTitle": "La papelera está vacía",
+  "trashEmptyBody": "Lo que muevas aquí se puede restaurar durante 30 días.",
+  "trashErrorTitle": "No se pudo leer la papelera",
+  "trashErrorBody": "No se ha cambiado nada.",
+  "trashNoAccessTitle": "Sin acceso a fotos y vídeos",
+  "trashNoAccessBody": "Permite el acceso para ver qué hay en la papelera y cuánto espacio ocupa."
 }

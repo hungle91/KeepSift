@@ -817,4 +817,48 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get cleanupRestoreFailed =>
       'वापस नहीं लाया जा सका। आइटम अभी भी ट्रैश में हैं।';
+
+  @override
+  String get trashHeldNote =>
+      'ट्रैश में रखा है, अब भी जगह ले रहा है। सिस्टम इसे ज़्यादा से ज़्यादा 30 दिन बाद हमेशा के लिए मिटा देता है।';
+
+  @override
+  String get historyTitle => 'सफ़ाई का इतिहास';
+
+  @override
+  String trashItemDetails(String size, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days दिन बाकी',
+      one: '$days दिन बाकी',
+    );
+    return '$size · $_temp0';
+  }
+
+  @override
+  String get trashItemPhoto => 'फ़ोटो';
+
+  @override
+  String get trashItemVideo => 'वीडियो';
+
+  @override
+  String get trashEmptyTitle => 'ट्रैश खाली है';
+
+  @override
+  String get trashEmptyBody =>
+      'यहाँ भेजे गए आइटम 30 दिन तक वापस लाए जा सकते हैं।';
+
+  @override
+  String get trashErrorTitle => 'ट्रैश पढ़ा नहीं जा सका';
+
+  @override
+  String get trashErrorBody => 'कुछ भी नहीं बदला गया।';
+
+  @override
+  String get trashNoAccessTitle => 'फ़ोटो और वीडियो की अनुमति नहीं है';
+
+  @override
+  String get trashNoAccessBody =>
+      'ट्रैश में क्या है और वह कितनी जगह ले रहा है, यह देखने के लिए अनुमति दें।';
 }

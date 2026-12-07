@@ -342,6 +342,73 @@ class MediaItem {
   }
 }
 
+/// A photo or video in the system trash, as far as this app can read it (§5.4).
+class TrashItem {
+  TrashItem({
+    required this.id,
+    required this.isVideo,
+    required this.sizeBytes,
+    this.expiresAtMillis,
+    this.name,
+  });
+
+  int id;
+
+  bool isVideo;
+
+  int sizeBytes;
+
+  /// When the system deletes it; null when MediaStore does not say.
+  int? expiresAtMillis;
+
+  /// The file name without the trash prefix; null when MediaStore has none.
+  String? name;
+
+  List<Object?> _toList() {
+    return <Object?>[id, isVideo, sizeBytes, expiresAtMillis, name];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static TrashItem decode(Object result) {
+    result as List<Object?>;
+    return TrashItem(
+      id: result[0]! as int,
+      isVideo: result[1]! as bool,
+      sizeBytes: result[2]! as int,
+      expiresAtMillis: result[3] as int?,
+      name: result[4] as String?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! TrashItem || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(id, other.id) &&
+        _deepEquals(isVideo, other.isVideo) &&
+        _deepEquals(sizeBytes, other.sizeBytes) &&
+        _deepEquals(expiresAtMillis, other.expiresAtMillis) &&
+        _deepEquals(name, other.name);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'TrashItem(id: $id, isVideo: $isVideo, sizeBytes: $sizeBytes, expiresAtMillis: $expiresAtMillis, name: $name)';
+  }
+}
+
 /// What one system dialog did (§5.4). An id the system no longer had, or had
 /// already moved, is in neither list.
 class CleanupOutcome {
@@ -622,20 +689,23 @@ class _PigeonCodec extends StandardMessageCodec {
     } else if (value is MediaItem) {
       buffer.putUint8(137);
       writeValue(buffer, value.encode());
-    } else if (value is CleanupOutcome) {
+    } else if (value is TrashItem) {
       buffer.putUint8(138);
       writeValue(buffer, value.encode());
-    } else if (value is ScanProgress) {
+    } else if (value is CleanupOutcome) {
       buffer.putUint8(139);
       writeValue(buffer, value.encode());
-    } else if (value is ScanResult) {
+    } else if (value is ScanProgress) {
       buffer.putUint8(140);
       writeValue(buffer, value.encode());
-    } else if (value is ScanCancelled) {
+    } else if (value is ScanResult) {
       buffer.putUint8(141);
       writeValue(buffer, value.encode());
-    } else if (value is ScanFailed) {
+    } else if (value is ScanCancelled) {
       buffer.putUint8(142);
+      writeValue(buffer, value.encode());
+    } else if (value is ScanFailed) {
+      buffer.putUint8(143);
       writeValue(buffer, value.encode());
     } else {
       super.writeValue(buffer, value);
@@ -670,14 +740,16 @@ class _PigeonCodec extends StandardMessageCodec {
       case 137:
         return MediaItem.decode(readValue(buffer)!);
       case 138:
-        return CleanupOutcome.decode(readValue(buffer)!);
+        return TrashItem.decode(readValue(buffer)!);
       case 139:
-        return ScanProgress.decode(readValue(buffer)!);
+        return CleanupOutcome.decode(readValue(buffer)!);
       case 140:
-        return ScanResult.decode(readValue(buffer)!);
+        return ScanProgress.decode(readValue(buffer)!);
       case 141:
-        return ScanCancelled.decode(readValue(buffer)!);
+        return ScanResult.decode(readValue(buffer)!);
       case 142:
+        return ScanCancelled.decode(readValue(buffer)!);
+      case 143:
         return ScanFailed.decode(readValue(buffer)!);
       default:
         return super.readValueOfType(type, buffer);
@@ -824,7 +896,7 @@ class CoreHostApi {
   }
 
   /// A JPEG of at most [size] px a side, or null when the system cannot make one.
-  Future<Uint8List?> thumbnail(int mediaId, int size) async {
+  Future<Uint8List?> thumbnail(int mediaId, int size, bool video) async {
     final pigeonVar_channelName =
         'dev.flutter.pigeon.keepsift.CoreHostApi.thumbnail$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
@@ -833,7 +905,7 @@ class CoreHostApi {
       binaryMessenger: pigeonVar_binaryMessenger,
     );
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[mediaId, size],
+      <Object?>[mediaId, size, video],
     );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
@@ -909,6 +981,26 @@ class CoreHostApi {
       isNullValid: true,
     );
     return pigeonVar_replyValue as CleanupOutcome?;
+  }
+
+  /// The photos and videos in the system trash this app can read: all of them
+  /// with photo and video access, else only those this app created.
+  Future<List<TrashItem>> trashItems() async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.keepsift.CoreHostApi.trashItems$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
+    return (pigeonVar_replyValue! as List<Object?>).cast<TrashItem>();
   }
 }
 

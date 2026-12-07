@@ -160,5 +160,16 @@
   "cleanupRestoring": "Восстановление",
   "cleanupRestored": "{count, plural, one{Восстановлен {count} элемент} few{Восстановлено {count} элемента} many{Восстановлено {count} элементов} other{Восстановлено {count} элемента}}",
   "cleanupRestorePartial": "{done, plural, one{Восстановлен {done} элемент, } few{Восстановлено {done} элемента, } many{Восстановлено {done} элементов, } other{Восстановлено {done} элемента, }}{left, plural, one{{left} остался в корзине} few{{left} осталось в корзине} many{{left} осталось в корзине} other{{left} осталось в корзине}}",
-  "cleanupRestoreFailed": "Не удалось восстановить. Элементы остались в корзине."
+  "cleanupRestoreFailed": "Не удалось восстановить. Элементы остались в корзине.",
+  "trashHeldNote": "в корзине и всё ещё занимает место. Система удалит это навсегда не позже чем через 30 дней.",
+  "historyTitle": "История очистки",
+  "trashItemDetails": "{size} · {days, plural, one{остался {days} день} few{осталось {days} дня} many{осталось {days} дней} other{осталось {days} дня}}",
+  "trashItemPhoto": "Фото",
+  "trashItemVideo": "Видео",
+  "trashEmptyTitle": "Корзина пуста",
+  "trashEmptyBody": "Перемещённые сюда элементы можно восстановить в течение 30 дней.",
+  "trashErrorTitle": "Не удалось прочитать корзину",
+  "trashErrorBody": "Ничего не изменилось.",
+  "trashNoAccessTitle": "Нет доступа к фото и видео",
+  "trashNoAccessBody": "Разрешите доступ, чтобы увидеть содержимое корзины и занятое место."
 }

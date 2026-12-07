@@ -165,9 +165,11 @@ class MediaImage extends StatefulWidget {
     this.iconOnError = false,
     this.size = MediaRepository.thumbnailSize,
     this.fit = BoxFit.cover,
+    this.video = false,
   });
 
   final int mediaId;
+  final bool video;
   final bool iconOnError;
   final int size;
   final BoxFit fit;
@@ -188,6 +190,7 @@ class _MediaImageState extends State<MediaImage> {
   Future<Uint8List?> _load() => context.read<MediaRepository>().thumbnail(
     widget.mediaId,
     size: widget.size,
+    video: widget.video,
   );
 
   @override

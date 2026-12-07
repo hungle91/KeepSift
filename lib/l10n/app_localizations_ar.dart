@@ -920,4 +920,52 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get cleanupRestoreFailed =>
       'تعذّرت الاستعادة. لا تزال العناصر في المهملات.';
+
+  @override
+  String get trashHeldNote =>
+      'محجوزة في المهملات وما زالت تشغل مساحة. يحذفها النظام نهائيًا بعد 30 يومًا على الأكثر.';
+
+  @override
+  String get historyTitle => 'سجل التنظيف';
+
+  @override
+  String trashItemDetails(String size, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'متبقٍ $days يوم',
+      many: 'متبقٍ $days يومًا',
+      few: 'متبقٍ $days أيام',
+      two: 'متبقٍ يومان',
+      one: 'متبقٍ يوم واحد',
+      zero: 'متبقٍ $days يوم',
+    );
+    return '$size · $_temp0';
+  }
+
+  @override
+  String get trashItemPhoto => 'صورة';
+
+  @override
+  String get trashItemVideo => 'فيديو';
+
+  @override
+  String get trashEmptyTitle => 'المهملات فارغة';
+
+  @override
+  String get trashEmptyBody =>
+      'يمكن استعادة العناصر التي تنقلها إلى هنا خلال 30 يومًا.';
+
+  @override
+  String get trashErrorTitle => 'تعذّرت قراءة المهملات';
+
+  @override
+  String get trashErrorBody => 'لم يتغيّر شيء.';
+
+  @override
+  String get trashNoAccessTitle => 'الوصول إلى الصور والفيديو غير مسموح';
+
+  @override
+  String get trashNoAccessBody =>
+      'اسمح بالوصول لرؤية ما في المهملات والمساحة التي تشغلها.';
 }

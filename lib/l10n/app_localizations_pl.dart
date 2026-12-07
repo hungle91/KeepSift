@@ -875,4 +875,50 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get cleanupRestoreFailed =>
       'Nie udało się przywrócić. Elementy nadal są w koszu.';
+
+  @override
+  String get trashHeldNote =>
+      'w koszu, nadal zajmuje miejsce. System usuwa je trwale najpóźniej po 30 dniach.';
+
+  @override
+  String get historyTitle => 'Historia czyszczenia';
+
+  @override
+  String trashItemDetails(String size, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'zostało $days dnia',
+      many: 'zostało $days dni',
+      few: 'zostały $days dni',
+      one: 'został $days dzień',
+    );
+    return '$size · $_temp0';
+  }
+
+  @override
+  String get trashItemPhoto => 'Zdjęcie';
+
+  @override
+  String get trashItemVideo => 'Film';
+
+  @override
+  String get trashEmptyTitle => 'Kosz jest pusty';
+
+  @override
+  String get trashEmptyBody =>
+      'Elementy przeniesione tutaj można przywrócić przez 30 dni.';
+
+  @override
+  String get trashErrorTitle => 'Nie udało się odczytać kosza';
+
+  @override
+  String get trashErrorBody => 'Nic nie zostało zmienione.';
+
+  @override
+  String get trashNoAccessTitle => 'Brak dostępu do zdjęć i filmów';
+
+  @override
+  String get trashNoAccessBody =>
+      'Zezwól na dostęp, aby zobaczyć zawartość kosza i zajmowane miejsce.';
 }

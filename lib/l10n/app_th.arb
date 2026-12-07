@@ -160,5 +160,16 @@
   "cleanupRestoring": "กำลังกู้คืน",
   "cleanupRestored": "{count, plural, other{กู้คืน {count} รายการแล้ว}}",
   "cleanupRestorePartial": "{done, plural, other{กู้คืนแล้ว {done} รายการ }}{left, plural, other{ยังอยู่ในถังขยะ {left} รายการ}}",
-  "cleanupRestoreFailed": "กู้คืนไม่ได้ รายการยังอยู่ในถังขยะ"
+  "cleanupRestoreFailed": "กู้คืนไม่ได้ รายการยังอยู่ในถังขยะ",
+  "trashHeldNote": "อยู่ในถังขยะ ยังใช้พื้นที่อยู่ ระบบจะลบถาวรภายใน 30 วัน",
+  "historyTitle": "ประวัติการล้าง",
+  "trashItemDetails": "{size} · {days, plural, other{เหลือ {days} วัน}}",
+  "trashItemPhoto": "รูปภาพ",
+  "trashItemVideo": "วิดีโอ",
+  "trashEmptyTitle": "ถังขยะว่างเปล่า",
+  "trashEmptyBody": "รายการที่ย้ายมาที่นี่กู้คืนได้ภายใน 30 วัน",
+  "trashErrorTitle": "อ่านถังขยะไม่ได้",
+  "trashErrorBody": "ยังไม่มีอะไรเปลี่ยนแปลง",
+  "trashNoAccessTitle": "ยังไม่ได้อนุญาตให้เข้าถึงรูปภาพและวิดีโอ",
+  "trashNoAccessBody": "อนุญาตเพื่อดูว่ามีอะไรในถังขยะและใช้พื้นที่เท่าใด"
 }

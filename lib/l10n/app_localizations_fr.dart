@@ -855,4 +855,49 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get cleanupRestoreFailed =>
       'Restauration impossible. Les éléments sont toujours dans la corbeille.';
+
+  @override
+  String get trashHeldNote =>
+      'dans la corbeille, occupe encore de l’espace. Le système le supprime définitivement sous 30 jours.';
+
+  @override
+  String get historyTitle => 'Historique du nettoyage';
+
+  @override
+  String trashItemDetails(String size, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'encore $days jours',
+      many: 'encore $days de jours',
+      one: 'encore $days jour',
+    );
+    return '$size · $_temp0';
+  }
+
+  @override
+  String get trashItemPhoto => 'Photo';
+
+  @override
+  String get trashItemVideo => 'Vidéo';
+
+  @override
+  String get trashEmptyTitle => 'La corbeille est vide';
+
+  @override
+  String get trashEmptyBody =>
+      'Les éléments déplacés ici peuvent être restaurés pendant 30 jours.';
+
+  @override
+  String get trashErrorTitle => 'Impossible de lire la corbeille';
+
+  @override
+  String get trashErrorBody => 'Rien n’a été modifié.';
+
+  @override
+  String get trashNoAccessTitle => 'Accès aux photos et vidéos désactivé';
+
+  @override
+  String get trashNoAccessBody =>
+      'Autorisez l’accès pour voir le contenu de la corbeille et l’espace occupé.';
 }

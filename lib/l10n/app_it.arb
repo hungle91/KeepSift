@@ -160,5 +160,16 @@
   "cleanupRestoring": "Ripristino",
   "cleanupRestored": "{count, plural, one{{count} elemento ripristinato} many{{count} di elementi ripristinati} other{{count} elementi ripristinati}}",
   "cleanupRestorePartial": "{done, plural, one{{done} elemento ripristinato, } many{{done} di elementi ripristinati, } other{{done} elementi ripristinati, }}{left, plural, one{{left} ancora nel cestino} many{{left} ancora nel cestino} other{{left} ancora nel cestino}}",
-  "cleanupRestoreFailed": "Impossibile ripristinare. Gli elementi sono ancora nel cestino."
+  "cleanupRestoreFailed": "Impossibile ripristinare. Gli elementi sono ancora nel cestino.",
+  "trashHeldNote": "nel cestino, occupa ancora spazio. Il sistema lo elimina definitivamente entro 30 giorni al massimo.",
+  "historyTitle": "Cronologia pulizia",
+  "trashItemDetails": "{size} · {days, plural, one{ancora {days} giorno} many{ancora {days} di giorni} other{ancora {days} giorni}}",
+  "trashItemPhoto": "Foto",
+  "trashItemVideo": "Video",
+  "trashEmptyTitle": "Il cestino è vuoto",
+  "trashEmptyBody": "Gli elementi spostati qui si possono ripristinare per 30 giorni.",
+  "trashErrorTitle": "Impossibile leggere il cestino",
+  "trashErrorBody": "Non è cambiato nulla.",
+  "trashNoAccessTitle": "Accesso a foto e video non consentito",
+  "trashNoAccessBody": "Consenti l’accesso per vedere cosa c’è nel cestino e quanto spazio occupa."
 }

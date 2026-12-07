@@ -102,7 +102,7 @@ class _CompareScreenState extends State<CompareScreen> {
               title: l10n.compareErrorTitle,
               body: l10n.compareErrorBody,
               actionLabel: l10n.compareBack,
-              outlinedAction: true,
+              action: StateAction.outlined,
               onAction: () => Navigator.of(context).pop(),
             );
           }
@@ -305,7 +305,7 @@ class _PhotoState extends State<_Photo> {
                             title: l10n.compareErrorTitle,
                             body: l10n.compareErrorBody,
                             actionLabel: l10n.compareBack,
-                            outlinedAction: true,
+                            action: StateAction.outlined,
                             onAction: () => Navigator.of(context).pop(),
                           ),
                         ),

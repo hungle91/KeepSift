@@ -2,6 +2,17 @@ import 'package:material_ui/material_ui.dart';
 
 import 'theme.dart';
 
+/// How loud the one button of a [StateView] is.
+enum StateAction {
+  filled,
+
+  /// For a screen whose state is not a failure.
+  outlined,
+
+  /// A link to another screen, not a way out of this state.
+  text,
+}
+
 /// C08. At most one button.
 class StateView extends StatelessWidget {
   const StateView({
@@ -11,7 +22,7 @@ class StateView extends StatelessWidget {
     required this.body,
     this.actionLabel,
     this.onAction,
-    this.outlinedAction = false,
+    this.action = StateAction.filled,
   });
 
   final IconData icon;
@@ -20,8 +31,7 @@ class StateView extends StatelessWidget {
   final String? actionLabel;
   final VoidCallback? onAction;
 
-  /// A quieter button for a screen whose state is not a failure.
-  final bool outlinedAction;
+  final StateAction action;
 
   @override
   Widget build(BuildContext context) {
@@ -45,16 +55,21 @@ class StateView extends StatelessWidget {
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyMedium!.copyWith(color: muted),
             ),
-            if (actionLabel != null)
-              outlinedAction
-                  ? OutlinedButton(
-                      onPressed: onAction,
-                      child: Text(actionLabel!),
-                    )
-                  : FilledButton(
-                      onPressed: onAction,
-                      child: Text(actionLabel!),
-                    ),
+            if (actionLabel case final label?)
+              switch (action) {
+                StateAction.filled => FilledButton(
+                  onPressed: onAction,
+                  child: Text(label),
+                ),
+                StateAction.outlined => OutlinedButton(
+                  onPressed: onAction,
+                  child: Text(label),
+                ),
+                StateAction.text => TextButton(
+                  onPressed: onAction,
+                  child: Text(label),
+                ),
+              },
           ],
         ),
       ),

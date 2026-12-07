@@ -1,12 +1,16 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:keepsift/l10n/app_localizations.dart';
+import 'package:keepsift/logic/media_permission_view_model.dart';
 import 'package:keepsift/logic/scan_view_model.dart';
+import 'package:keepsift/logic/trash_view_model.dart';
 import 'package:keepsift/main.dart';
 import 'package:keepsift/ui/app_shell.dart';
 import 'package:keepsift/ui/home_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import 'support/fake_cleanup.dart';
+import 'support/fake_permissions.dart';
 import 'support/fake_scan.dart';
 
 Finder inBar(String label) =>
@@ -104,8 +108,18 @@ void main() {
     final scroll = ScrollController();
     addTearDown(scroll.dispose);
     await tester.pumpWidget(
-      ChangeNotifierProvider(
-        create: (_) => ScanViewModel(FakeScanRepository()),
+      MultiProvider(
+        providers: [
+          ChangeNotifierProvider(
+            create: (_) => ScanViewModel(FakeScanRepository()),
+          ),
+          ChangeNotifierProvider(
+            create: (_) => TrashViewModel(
+              FakeCleanupRepository(),
+              MediaPermissionViewModel(FakePermissions()),
+            ),
+          ),
+        ],
         child: MaterialApp(
           localizationsDelegates: const [
             AppLocalizations.delegate,

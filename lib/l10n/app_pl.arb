@@ -160,5 +160,16 @@
   "cleanupRestoring": "Przywracanie",
   "cleanupRestored": "{count, plural, one{Przywrócono {count} element} few{Przywrócono {count} elementy} many{Przywrócono {count} elementów} other{Przywrócono {count} elementu}}",
   "cleanupRestorePartial": "{done, plural, one{Przywrócono {done} element, } few{Przywrócono {done} elementy, } many{Przywrócono {done} elementów, } other{Przywrócono {done} elementu, }}{left, plural, one{{left} nadal w koszu} few{{left} nadal w koszu} many{{left} nadal w koszu} other{{left} nadal w koszu}}",
-  "cleanupRestoreFailed": "Nie udało się przywrócić. Elementy nadal są w koszu."
+  "cleanupRestoreFailed": "Nie udało się przywrócić. Elementy nadal są w koszu.",
+  "trashHeldNote": "w koszu, nadal zajmuje miejsce. System usuwa je trwale najpóźniej po 30 dniach.",
+  "historyTitle": "Historia czyszczenia",
+  "trashItemDetails": "{size} · {days, plural, one{został {days} dzień} few{zostały {days} dni} many{zostało {days} dni} other{zostało {days} dnia}}",
+  "trashItemPhoto": "Zdjęcie",
+  "trashItemVideo": "Film",
+  "trashEmptyTitle": "Kosz jest pusty",
+  "trashEmptyBody": "Elementy przeniesione tutaj można przywrócić przez 30 dni.",
+  "trashErrorTitle": "Nie udało się odczytać kosza",
+  "trashErrorBody": "Nic nie zostało zmienione.",
+  "trashNoAccessTitle": "Brak dostępu do zdjęć i filmów",
+  "trashNoAccessBody": "Zezwól na dostęp, aby zobaczyć zawartość kosza i zajmowane miejsce."
 }

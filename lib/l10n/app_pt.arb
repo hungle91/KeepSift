@@ -160,5 +160,16 @@
   "cleanupRestoring": "Restaurando",
   "cleanupRestored": "{count, plural, one{{count} item restaurado} many{{count} de itens restaurados} other{{count} itens restaurados}}",
   "cleanupRestorePartial": "{done, plural, one{{done} item restaurado, } many{{done} de itens restaurados, } other{{done} itens restaurados, }}{left, plural, one{{left} continua na lixeira} many{{left} continuam na lixeira} other{{left} continuam na lixeira}}",
-  "cleanupRestoreFailed": "Não foi possível restaurar. Os itens continuam na lixeira."
+  "cleanupRestoreFailed": "Não foi possível restaurar. Os itens continuam na lixeira.",
+  "trashHeldNote": "na lixeira, ainda ocupa espaço. O sistema exclui definitivamente em até 30 dias.",
+  "historyTitle": "Histórico de limpeza",
+  "trashItemDetails": "{size} · {days, plural, one{resta {days} dia} many{restam {days} de dias} other{restam {days} dias}}",
+  "trashItemPhoto": "Foto",
+  "trashItemVideo": "Vídeo",
+  "trashEmptyTitle": "A lixeira está vazia",
+  "trashEmptyBody": "Os itens movidos para cá podem ser restaurados por 30 dias.",
+  "trashErrorTitle": "Não foi possível ler a lixeira",
+  "trashErrorBody": "Nada foi alterado.",
+  "trashNoAccessTitle": "Acesso a fotos e vídeos desativado",
+  "trashNoAccessBody": "Permita o acesso para ver o que está na lixeira e quanto espaço ocupa."
 }

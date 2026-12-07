@@ -34,8 +34,10 @@ class CoreHostApiImpl(
 
     override suspend fun mediaItems(ids: List<Long>): List<MediaItem> = withContext(Dispatchers.IO) { media.items(ids) }
 
-    override suspend fun thumbnail(mediaId: Long, size: Long): ByteArray? =
-        withContext(Dispatchers.IO) { media.thumbnail(mediaId, size.toInt()) }
+    override suspend fun thumbnail(mediaId: Long, size: Long, video: Boolean): ByteArray? =
+        withContext(Dispatchers.IO) { media.thumbnail(mediaId, size.toInt(), video) }
+
+    override suspend fun trashItems(): List<TrashItem> = withContext(Dispatchers.IO) { media.trash() }
 
     override suspend fun trash(mediaIds: List<Long>): CleanupOutcome? = actions.trash(mediaIds)
 

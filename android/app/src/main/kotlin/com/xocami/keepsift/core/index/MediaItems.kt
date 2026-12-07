@@ -4,9 +4,12 @@ import android.content.ContentResolver
 import android.content.ContentUris
 import android.graphics.Bitmap
 import android.net.Uri
+import android.os.Bundle
 import android.provider.MediaStore
+import android.provider.MediaStore.Files.FileColumns
 import android.util.Size
 import com.xocami.keepsift.core.MediaItem
+import com.xocami.keepsift.core.TrashItem
 import com.xocami.keepsift.core.db.KeepSiftDatabase
 import com.xocami.keepsift.core.db.MediaEntry
 import java.io.ByteArrayOutputStream
@@ -18,16 +21,55 @@ private const val THUMBNAIL_QUALITY = 85
 class MediaItems(private val db: KeepSiftDatabase, private val resolver: ContentResolver) {
     fun items(ids: List<Long>): List<MediaItem> = db.mediaIndex().byIds(ids).map(MediaEntry::toItem)
 
-    /** Null when the photo is gone or the system cannot make a thumbnail. */
-    fun thumbnail(id: Long, size: Int): ByteArray? = try {
-        val bitmap = resolver.loadThumbnail(uriOf(id), Size(size, size), null)
+    /** Null when the photo or video is gone or the system cannot make a thumbnail. */
+    fun thumbnail(id: Long, size: Int, video: Boolean): ByteArray? = try {
+        val uri = if (video) ContentUris.withAppendedId(VIDEOS, id) else uriOf(id)
+        val bitmap = resolver.loadThumbnail(uri, Size(size, size), null)
         ByteArrayOutputStream().also { bitmap.compress(Bitmap.CompressFormat.JPEG, THUMBNAIL_QUALITY, it) }.toByteArray()
     } catch (e: IOException) {
         null
     }
+
+    /** The photos and videos in the system trash that MediaStore shows this app (§5.4). */
+    fun trash(): List<TrashItem> {
+        val args = Bundle().apply {
+            putString(
+                ContentResolver.QUERY_ARG_SQL_SELECTION,
+                "${FileColumns.MEDIA_TYPE} IN (${FileColumns.MEDIA_TYPE_IMAGE}, ${FileColumns.MEDIA_TYPE_VIDEO})",
+            )
+            putInt(MediaStore.QUERY_ARG_MATCH_TRASHED, MediaStore.MATCH_ONLY)
+        }
+        val columns = arrayOf(
+            FileColumns._ID,
+            FileColumns.MEDIA_TYPE,
+            FileColumns.SIZE,
+            FileColumns.DATE_EXPIRES,
+            FileColumns.DISPLAY_NAME,
+        )
+        // Null would read as an empty trash, so it fails instead.
+        return checkNotNull(resolver.query(MediaStore.Files.getContentUri(VOLUME), columns, args, null)) {
+            "MediaStore query returned null"
+        }.use {
+            buildList {
+                while (it.moveToNext()) {
+                    add(
+                        TrashItem(
+                            id = it.getLong(0),
+                            isVideo = it.getInt(1) == FileColumns.MEDIA_TYPE_VIDEO,
+                            sizeBytes = if (it.isNull(2)) 0 else it.getLong(2),
+                            expiresAtMillis = if (it.isNull(3)) null else it.getLong(3) * 1000,
+                            name = trashName(it.getString(4)),
+                        ),
+                    )
+                }
+            }
+        }
+    }
 }
 
 internal val IMAGES: Uri = MediaStore.Images.Media.getContentUri(VOLUME)
+
+private val VIDEOS: Uri = MediaStore.Video.Media.getContentUri(VOLUME)
 
 internal fun uriOf(id: Long): Uri = ContentUris.withAppendedId(IMAGES, id)
 

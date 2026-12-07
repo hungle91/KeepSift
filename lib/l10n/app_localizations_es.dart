@@ -849,4 +849,49 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get cleanupRestoreFailed =>
       'No se pudo restaurar. Los elementos siguen en la papelera.';
+
+  @override
+  String get trashHeldNote =>
+      'en la papelera, todavía ocupa espacio. El sistema lo elimina definitivamente en 30 días como máximo.';
+
+  @override
+  String get historyTitle => 'Historial de limpieza';
+
+  @override
+  String trashItemDetails(String size, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'quedan $days días',
+      many: 'quedan $days de días',
+      one: 'queda $days día',
+    );
+    return '$size · $_temp0';
+  }
+
+  @override
+  String get trashItemPhoto => 'Foto';
+
+  @override
+  String get trashItemVideo => 'Vídeo';
+
+  @override
+  String get trashEmptyTitle => 'La papelera está vacía';
+
+  @override
+  String get trashEmptyBody =>
+      'Lo que muevas aquí se puede restaurar durante 30 días.';
+
+  @override
+  String get trashErrorTitle => 'No se pudo leer la papelera';
+
+  @override
+  String get trashErrorBody => 'No se ha cambiado nada.';
+
+  @override
+  String get trashNoAccessTitle => 'Sin acceso a fotos y vídeos';
+
+  @override
+  String get trashNoAccessBody =>
+      'Permite el acceso para ver qué hay en la papelera y cuánto espacio ocupa.';
 }

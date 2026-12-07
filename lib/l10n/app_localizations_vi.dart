@@ -773,4 +773,47 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get cleanupRestoreFailed =>
       'Không khôi phục được. Các mục vẫn ở thùng rác.';
+
+  @override
+  String get trashHeldNote =>
+      'đang giữ trong thùng rác, vẫn chiếm chỗ. Hệ thống xoá vĩnh viễn sau tối đa 30 ngày.';
+
+  @override
+  String get historyTitle => 'Lịch sử dọn';
+
+  @override
+  String trashItemDetails(String size, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'còn $days ngày',
+    );
+    return '$size · $_temp0';
+  }
+
+  @override
+  String get trashItemPhoto => 'Ảnh';
+
+  @override
+  String get trashItemVideo => 'Video';
+
+  @override
+  String get trashEmptyTitle => 'Thùng rác trống';
+
+  @override
+  String get trashEmptyBody =>
+      'Mục bạn chuyển vào đây khôi phục được trong 30 ngày.';
+
+  @override
+  String get trashErrorTitle => 'Không đọc được thùng rác';
+
+  @override
+  String get trashErrorBody => 'Chưa có gì bị thay đổi.';
+
+  @override
+  String get trashNoAccessTitle => 'Chưa cho phép xem ảnh và video';
+
+  @override
+  String get trashNoAccessBody =>
+      'Cho phép để thấy các mục trong thùng rác và dung lượng chúng đang giữ.';
 }

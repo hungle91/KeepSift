@@ -755,4 +755,44 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get cleanupRestoreFailed => '복원하지 못했습니다. 항목이 아직 휴지통에 있습니다.';
+
+  @override
+  String get trashHeldNote => '휴지통에 있으며 아직 공간을 차지합니다. 시스템이 최대 30일 후 영구 삭제합니다.';
+
+  @override
+  String get historyTitle => '정리 기록';
+
+  @override
+  String trashItemDetails(String size, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days일 남음',
+    );
+    return '$size · $_temp0';
+  }
+
+  @override
+  String get trashItemPhoto => '사진';
+
+  @override
+  String get trashItemVideo => '동영상';
+
+  @override
+  String get trashEmptyTitle => '휴지통이 비어 있음';
+
+  @override
+  String get trashEmptyBody => '여기로 이동한 항목은 30일 동안 복원할 수 있습니다.';
+
+  @override
+  String get trashErrorTitle => '휴지통을 읽지 못함';
+
+  @override
+  String get trashErrorBody => '변경된 내용이 없습니다.';
+
+  @override
+  String get trashNoAccessTitle => '사진 및 동영상 접근이 꺼져 있음';
+
+  @override
+  String get trashNoAccessBody => '접근을 허용하면 휴지통에 있는 항목과 차지하는 공간을 볼 수 있습니다.';
 }

@@ -17,10 +17,14 @@ class MediaRepository {
   Future<List<MediaItem>> items(List<int> ids) => _api.mediaItems(ids);
 
   /// Null when native cannot make one; a miss is not cached, so a later ask retries.
-  Future<Uint8List?> thumbnail(int mediaId, {int size = thumbnailSize}) {
+  Future<Uint8List?> thumbnail(
+    int mediaId, {
+    int size = thumbnailSize,
+    bool video = false,
+  }) {
     final key = (mediaId, size);
     final cached = _thumbnails.remove(key);
-    final future = cached ?? _load(key);
+    final future = cached ?? _load(key, video);
     _thumbnails[key] = future;
     if (_thumbnails.length > _cacheLimit) {
       _thumbnails.remove(_thumbnails.keys.first);
@@ -32,15 +36,15 @@ class MediaRepository {
   /// would be megabytes each.
   Future<Uint8List?> photo(int mediaId) async {
     try {
-      return await _api.thumbnail(mediaId, photoSize);
+      return await _api.thumbnail(mediaId, photoSize, false);
     } catch (_) {
       return null;
     }
   }
 
-  Future<Uint8List?> _load((int, int) key) async {
+  Future<Uint8List?> _load((int, int) key, bool video) async {
     try {
-      final bytes = await _api.thumbnail(key.$1, key.$2);
+      final bytes = await _api.thumbnail(key.$1, key.$2, video);
       if (bytes == null) _thumbnails.remove(key);
       return bytes;
     } catch (_) {

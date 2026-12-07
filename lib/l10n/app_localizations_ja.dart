@@ -753,4 +753,44 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get cleanupRestoreFailed => '復元できませんでした。項目はゴミ箱に残っています。';
+
+  @override
+  String get trashHeldNote => 'がゴミ箱にあり、まだ容量を使っています。システムが最長 30 日後に完全に削除します。';
+
+  @override
+  String get historyTitle => 'クリーンアップ履歴';
+
+  @override
+  String trashItemDetails(String size, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '残り $days 日',
+    );
+    return '$size · $_temp0';
+  }
+
+  @override
+  String get trashItemPhoto => '写真';
+
+  @override
+  String get trashItemVideo => '動画';
+
+  @override
+  String get trashEmptyTitle => 'ゴミ箱は空です';
+
+  @override
+  String get trashEmptyBody => 'ここに移動した項目は 30 日間復元できます。';
+
+  @override
+  String get trashErrorTitle => 'ゴミ箱を読み込めませんでした';
+
+  @override
+  String get trashErrorBody => '何も変更されていません。';
+
+  @override
+  String get trashNoAccessTitle => '写真と動画へのアクセスがオフです';
+
+  @override
+  String get trashNoAccessBody => 'アクセスを許可すると、ゴミ箱の中身と使用容量を確認できます。';
 }

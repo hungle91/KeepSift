@@ -1114,6 +1114,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t restore. The items are still in the trash.'**
   String get cleanupRestoreFailed;
+
+  /// Line under the big size at the top of the Trash tab: that size is held in the system trash and still uses space until the system deletes it permanently, after at most 30 days. Starts lowercase because it reads on from the size. Wraps. Max 110 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'held in the trash, still taking up space. The system deletes it permanently after 30 days at most.'**
+  String get trashHeldNote;
+
+  /// Button on the Trash tab, and title of the screen it opens: the list of past cleanups. Max 30 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Cleanup history'**
+  String get historyTitle;
+
+  /// Second line of an item on the Trash tab: its size, already formatted with its unit (e.g. "6.2 MB"), and the whole days left before the system deletes it permanently. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} · {days, plural, one{{days} day left} other{{days} days left}}'**
+  String trashItemDetails(String size, int days);
+
+  /// Name shown for a photo in the Trash tab when the system gives no file name. Max 20 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get trashItemPhoto;
+
+  /// Name shown for a video in the Trash tab when the system gives no file name. Max 20 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Video'**
+  String get trashItemVideo;
+
+  /// Title of the empty state of the Trash tab. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'The trash is empty'**
+  String get trashEmptyTitle;
+
+  /// Sentence under the title of the empty Trash tab: items moved to the trash can be restored for 30 days. Wraps, centered. Max 100 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Items you move here can be restored for 30 days.'**
+  String get trashEmptyBody;
+
+  /// Title of the error state of the Trash tab when the trash could not be read. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t read the trash'**
+  String get trashErrorTitle;
+
+  /// Sentence under the error title on the Trash tab: reading failed and nothing was changed. Max 60 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing has changed.'**
+  String get trashErrorBody;
+
+  /// Title of the Trash tab while photo and video access is not allowed: without it the system shows none of the trash. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo and video access is off'**
+  String get trashNoAccessTitle;
+
+  /// Sentence under that title: allowing access shows what the trash holds and how much space it takes. An Allow access button follows. Wraps, centered. Max 100 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow access to see what is in the trash and how much space it holds.'**
+  String get trashNoAccessBody;
 }
 
 class _AppLocalizationsDelegate
