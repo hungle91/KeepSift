@@ -357,7 +357,7 @@ Chỉ sự kiện cần ra quyết định: `scan_started/completed(mode, count,
 
 **Đã chốt (2026-12-05): tên `KeepSift`, package `com.xocami.keepsift`.** Tên không dịch.
 
-Chủ dự án đã tra `KeepSift` trên Google Play, Apple App Store và Google Search, chưa thấy ai dùng. Tìm nhanh trên web cũng không thấy trùng tên. WIPO Global Brand Database, USPTO, EUIPO và Cục Sở hữu trí tuệ Việt Nam: chưa có ghi nhận đã tra `[HYP]` (#121).
+Chủ dự án đã tra `KeepSift` trên Google Play, Apple App Store và Google Search, chưa thấy ai dùng. Tìm nhanh trên web cũng không thấy trùng tên. WIPO Global Brand Database, USPTO, EUIPO và Cục Sở hữu trí tuệ Việt Nam: chủ dự án đã tra (2026-12-08, 20:00), chưa thấy ai dùng tên `KeepSift` (#121).
 
 Tên tạm trước đó, `SpaceSense`, bị bỏ vì:
 
@@ -466,7 +466,7 @@ Riêng `zh-HK` và `zh-MO`, Flutter mặc định chọn giản thể, lệch v�
 - **Pseudo-locale** (chuỗi kéo dài + ký tự có dấu) để phát hiện cắt chữ và chuỗi hardcode. `tool/gen_pseudo.dart` sinh `app_en_XA.arb` từ `app_en.arb`; chỉ bản debug dùng được. Bật bằng `flutter run --dart-define=PSEUDO_LOCALE=true`: chữ nào của app không nằm trong `[...]` là hardcode (chữ có sẵn của Material vẫn là tiếng Anh thường), mất dấu `]` là bị cắt.
 - **Golden/screenshot test** cho các màn chính ở `en`, `de` (dài), `ru` (dài, cyrillic), `ar` (RTL), `ja` (CJK), `th` (không khoảng trắng), `hi` (Devanagari), `zh_Hant_TW`. Đã làm (`test/golden/screens_golden_test.dart`, #78): S02, S04, S05, S09, S10, S16 × 8 locale × cỡ chữ 1× và 2× trên màn 360×760, ảnh ở `test/golden/goldens/`, chạy trong `flutter test` của CI; sai khác dưới 3% điểm ảnh được bỏ qua vì Windows và Linux vẽ lệch nhau tới 2,3% (đo trên CI), nên ảnh chỉ bắt được khối bị dời chỗ; lỗi tràn chữ và lật RTL do các khẳng định còn lại bắt. Chữ trong test là font Ahem (một ô vuông mỗi ký tự, rộng hơn mọi font thật) nên ảnh kiểm bố cục, tràn chữ và lật RTL, không kiểm hình chữ; bộ kiểm còn khẳng định không có lỗi tràn và, ở `ar`, thanh dung lượng bắt đầu từ bên phải và chữ của thanh What-if chạy phải sang trái. Sau khi đổi giao diện hay ARB làm màn đổi, chạy `flutter test test/golden --update-goldens`, xem ảnh khác, rồi commit.
 - Kiểm tra thủ công: đổi ngôn ngữ ngay trong app, đổi từ Cài đặt hệ thống, thiết bị có ngôn ngữ ngoài 20 ngôn ngữ (phải về `en`), cỡ chữ lớn nhất, thông báo của `RuleWorker` đúng ngôn ngữ app.
-- Kiểm tra unit: định dạng dung lượng, số nhiều của ru/pl/ar tại các giá trị biên (1, 2, 5, 11, 21, 100).
+- Kiểm tra unit: định dạng dung lượng, số nhiều của ru/pl/ar tại các giá trị biên (1, 2, 5, 11, 21, 100). Đã làm (#79): `test/logic/plural_test.dart` lấy 10 chuỗi chỉ gồm một `plural` ở `ru`, `pl`, `ar` tại 0, 1, 2, 5, 11, 21, 100, đối chiếu nhánh được chọn với dạng CLDR của từng số và đòi đủ các dạng; `test/logic/format_size_test.dart` có thêm `ru` và `pl`.
 
 ### 16.9 Phân tích (analytics) và vận hành
 

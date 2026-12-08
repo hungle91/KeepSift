@@ -33,7 +33,7 @@ void main() {
     );
   });
 
-  test('formats en, de, ar and hi at the unit boundaries', () {
+  test('formats en, de, ar, hi, ru and pl at the unit boundaries', () {
     const sizes = [
       0,
       999,
@@ -57,6 +57,25 @@ void main() {
         '123,456.7 غ.ب',
       ],
       'hi': ['0 B', '999 B', '1 kB', '4.1 MB', '1 GB', '1 GB', '1,23,456.7 GB'],
+      // Russian and Polish group digits with a no-break space too.
+      'ru': [
+        '0 Б',
+        '999 Б',
+        '1 кБ',
+        '4,1 МБ',
+        '1 ГБ',
+        '1 ГБ',
+        '123${nbsp}456,7 ГБ',
+      ],
+      'pl': [
+        '0 B',
+        '999 B',
+        '1 kB',
+        '4,1 MB',
+        '1 GB',
+        '1 GB',
+        '123${nbsp}456,7 GB',
+      ],
     };
     for (final MapEntry(key: locale, value: texts) in expected.entries) {
       final l10n = lookupAppLocalizations(Locale(locale));
