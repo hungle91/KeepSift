@@ -34,6 +34,7 @@ android {
         versionName = flutter.versionName
         // Real AdMob app ID (docs/PLAY_CONSOLE_SETUP.md); debug overrides it with Google's test ID.
         manifestPlaceholders["admobAppId"] = "ca-app-pub-6788084596628041~4586015095"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     // In-app language picker needs every language installed (SYSTEM_DESIGN §16.2).
@@ -95,6 +96,12 @@ dependencies {
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.robolectric:robolectric:4.18.1")
     testImplementation("androidx.test:core:1.7.0")
+    androidTestImplementation("junit:junit:4.13.2")
+    androidTestImplementation("androidx.test:core:1.7.0")
+    androidTestImplementation("androidx.test:runner:1.7.0")
+    androidTestImplementation("androidx.test:rules:1.7.0")
+    androidTestImplementation("androidx.test.ext:junit:1.3.0")
+    androidTestImplementation("androidx.test.uiautomator:uiautomator:2.3.0")
 }
 
 // DHashCalibrationTest runs only with -Pdataset=<dir> (docs/DHASH_CALIBRATION.md).
