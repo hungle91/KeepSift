@@ -454,7 +454,7 @@ Riêng `zh-HK` và `zh-MO`, Flutter mặc định chọn giản thể, lệch v�
 
 ### 16.7 Quy trình dịch và kiểm soát chất lượng
 
-1. Viết `app_en.arb` hoàn chỉnh (khoảng vài trăm chuỗi `[HYP]`), có mô tả ngữ cảnh và bảng thuật ngữ (thùng rác, nhóm ảnh, giữ, xoá vĩnh viễn, giải phóng…).
+1. Viết `app_en.arb` hoàn chỉnh (khoảng vài trăm chuỗi `[HYP]`), có mô tả ngữ cảnh (cả placeholder) và bảng thuật ngữ (thùng rác, nhóm ảnh, giữ, xoá vĩnh viễn, giải phóng…, xem [TRANSLATION_GLOSSARY.md](TRANSLATION_GLOSSARY.md)).
 2. Dịch máy 19 ngôn ngữ còn lại, giữ nhất quán thuật ngữ bằng bảng thuật ngữ.
 3. **Nhóm ưu tiên** (thị trường mục tiêu của báo cáo: Mỹ, Anh, Canada, Úc, châu Âu): `en, es, fr, de, pt, it, nl, pl` cộng `vi` (thị trường nhà phát triển) – thuê hoặc nhờ người bản ngữ rà soát trước khi phát hành, đặc biệt các màn xoá, thùng rác, quyền, paywall.
 4. Nhóm còn lại (`zh, zh_TW, ja, ko, ru, ar, hi, id, th, ms, tr`): dịch máy + kiểm tra tự động; rà soát bản ngữ sau phát hành theo dữ liệu người dùng. Ghi nhận đây là rủi ro chất lượng có chủ đích `[HYP]`.

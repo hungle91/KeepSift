@@ -23,6 +23,7 @@ KeepSift is an offline-first Android storage analyzer: show what fills the phone
 - [docs/design/USER_FLOWS.md](docs/design/USER_FLOWS.md): navigation structure, screen codes `S..` and user flows in Mermaid (in Vietnamese). Read before adding a screen or changing navigation.
 - [docs/design/DESIGN_SYSTEM.md](docs/design/DESIGN_SYSTEM.md): chosen visual direction, token usage and shared components, extending DESIGN_TOKENS.md (in Vietnamese). Read before building a component.
 - [docs/design/SCREENS.md](docs/design/SCREENS.md): per-screen layout, components, states and interactions, with HTML mockups in `docs/design/prototype/` (in Vietnamese). Read before building a screen.
+- [docs/TRANSLATION_GLOSSARY.md](docs/TRANSLATION_GLOSSARY.md): the glossary terms in the 20 languages as they stand in the ARB files, with the rules for keeping one word per concept (in Vietnamese). Read before adding or reviewing a translation.
 - [docs/DHASH_CALIBRATION.md](docs/DHASH_CALIBRATION.md): dHash precision/recall by T and W on the synthetic photo set, how to rerun it, and the T, W choice for §5.3 (in Vietnamese).
 - [docs/TRASH_DEVICE_TEST.md](docs/TRASH_DEVICE_TEST.md): how to run the debug-only trash probe, per-device results for trash, restore, delete and trash listing, the batch limit, and restore and delete of videos and other apps' photos from S10 (in Vietnamese).
 - [docs/CATEGORY_DEVICE_TEST.md](docs/CATEGORY_DEVICE_TEST.md): how S07 was checked against the real MediaStore and what was seen, emulator only so far (in Vietnamese).

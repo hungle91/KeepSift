@@ -1777,14 +1777,14 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   String get cleanupDeleteFailed => '刪除時發生錯誤。請重新掃描以更新清單。';
 
   @override
-  String get cleanupRestoring => '正在復原';
+  String get cleanupRestoring => '正在還原';
 
   @override
   String cleanupRestored(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '已復原 $count 個項目',
+      other: '已還原 $count 個項目',
     );
     return '$_temp0';
   }
@@ -1794,7 +1794,7 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
     String _temp0 = intl.Intl.pluralLogic(
       done,
       locale: localeName,
-      other: '已復原 $done 個項目，',
+      other: '已還原 $done 個項目，',
     );
     String _temp1 = intl.Intl.pluralLogic(
       left,
@@ -1805,7 +1805,7 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   }
 
   @override
-  String get cleanupRestoreFailed => '無法復原。這些項目仍在垃圾桶中。';
+  String get cleanupRestoreFailed => '無法還原。這些項目仍在垃圾桶中。';
 
   @override
   String get trashHeldNote => '在垃圾桶中，仍佔用空間。系統最多 30 天後會將其永久刪除。';
@@ -1833,7 +1833,7 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   String get trashEmptyTitle => '垃圾桶是空的';
 
   @override
-  String get trashEmptyBody => '移到這裡的項目可在 30 天內復原。';
+  String get trashEmptyBody => '移到這裡的項目可在 30 天內還原。';
 
   @override
   String get trashErrorTitle => '無法讀取垃圾桶';
@@ -1924,10 +1924,10 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   String get trashBarLabel => '已選項目';
 
   @override
-  String get trashRestoreButton => '復原';
+  String get trashRestoreButton => '還原';
 
   @override
-  String get trashActionsButton => '刪除或復原';
+  String get trashActionsButton => '刪除或還原';
 
   @override
   String trashDeleted(int count, String size) {
@@ -1959,7 +1959,7 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   String get historyEmptyTitle => '還沒有清理紀錄';
 
   @override
-  String get historyEmptyBody => '每次刪除或復原都會記錄在這裡。';
+  String get historyEmptyBody => '每次刪除或還原都會記錄在這裡。';
 
   @override
   String get historyErrorTitle => '無法讀取清理紀錄';

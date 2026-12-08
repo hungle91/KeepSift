@@ -306,7 +306,7 @@ abstract class AppLocalizations {
   /// **'Not allowed'**
   String get categoryNoPermission;
 
-  /// Screen-reader label of the storage bar on Home, reading every category size. The sizes are already formatted with their units. {audio} is a size or the phrase for "not measured".
+  /// Screen-reader label of the storage bar on Home, reading every category size. The sizes are already formatted with their units. {audio} is a size or the phrase for "not measured". Read aloud, never shown; no length limit.
   ///
   /// In en, this message translates to:
   /// **'Photos {images}, videos {videos}, audio {audio}, other {other}, free {free}'**
@@ -624,7 +624,7 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{Looked at {count} photo} other{Looked at {count} photos}}'**
   String resultsScanned(int count);
 
-  /// Joins two already translated parts of a line on the scan result screen with a middle dot. Keep the dot and the spaces unless the language uses another separator.
+  /// Joins two already translated parts of a line on the scan result screen with a middle dot. Keep the dot and the spaces unless the language uses another separator. Adds only the separator, so no limit of its own.
   ///
   /// In en, this message translates to:
   /// **'{first} · {second}'**
@@ -1445,7 +1445,7 @@ abstract class AppLocalizations {
   /// **'KeepSift translation error'**
   String get translationReportSubject;
 
-  /// Body of the email the translation report row opens: labels the user fills in, then the app language tag and version filled in by the app. Keep the line breaks and the --- line.
+  /// Body of the email the translation report row opens: labels the user fills in, then the app language tag and version filled in by the app. Keep the line breaks and the --- line. Opens in the email app; no length limit.
   ///
   /// In en, this message translates to:
   /// **'Screen:\n\nText that is wrong:\n\nBetter text:\n\n---\nApp language: {language}\nApp version: {version}'**

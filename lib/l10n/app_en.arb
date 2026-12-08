@@ -30,7 +30,9 @@
     "description": "First sentence of the reason line (§5.3) on a duplicate group card; the keeper sentence follows. Similar group of {count} photos. Wraps on the card. Max 70 characters.",
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "int",
+        "description": "Number of items or photos",
+        "example": "3"
       }
     }
   },
@@ -43,7 +45,9 @@
     "description": "Second sentence of the reason line (§5.3): why this photo is the keeper. Follows the group sentence. The keeper is the camera original (in DCIM); {bucket} is its folder name, e.g. Camera. Wraps on the card. Max 70 characters.",
     "placeholders": {
       "bucket": {
-        "type": "String"
+        "type": "String",
+        "description": "Folder name of the kept photo",
+        "example": "DCIM"
       }
     }
   },
@@ -56,7 +60,9 @@
     "description": "Second sentence of the reason line (§5.3): why this photo is the keeper. Follows the group sentence. The keeper is clearly sharper; {size} is its file size, e.g. \"4.1 MB\". Wraps on the card. Max 70 characters.",
     "placeholders": {
       "size": {
-        "type": "String"
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "4.1 MB"
       }
     }
   },
@@ -65,7 +71,9 @@
     "description": "Second sentence of the reason line (§5.3): why this photo is the keeper. Follows the group sentence. The keeper is the biggest file; {size} is its file size. Wraps on the card. Max 70 characters.",
     "placeholders": {
       "size": {
-        "type": "String"
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "4.1 MB"
       }
     }
   },
@@ -78,7 +86,9 @@
     "description": "File size with its unit, base 1000 (§16.4). {value} is already formatted for the locale. Bytes. Max 6 characters besides the number.",
     "placeholders": {
       "value": {
-        "type": "String"
+        "type": "String",
+        "description": "Number already formatted for the locale",
+        "example": "4.1"
       }
     }
   },
@@ -87,7 +97,9 @@
     "description": "File size with its unit, base 1000 (§16.4). {value} is already formatted for the locale. Kilobytes. Max 6 characters besides the number.",
     "placeholders": {
       "value": {
-        "type": "String"
+        "type": "String",
+        "description": "Number already formatted for the locale",
+        "example": "4.1"
       }
     }
   },
@@ -96,7 +108,9 @@
     "description": "File size with its unit, base 1000 (§16.4). {value} is already formatted for the locale. Megabytes. Max 6 characters besides the number.",
     "placeholders": {
       "value": {
-        "type": "String"
+        "type": "String",
+        "description": "Number already formatted for the locale",
+        "example": "4.1"
       }
     }
   },
@@ -105,7 +119,9 @@
     "description": "File size with its unit, base 1000 (§16.4). {value} is already formatted for the locale. Gigabytes. Max 6 characters besides the number.",
     "placeholders": {
       "value": {
-        "type": "String"
+        "type": "String",
+        "description": "Number already formatted for the locale",
+        "example": "4.1"
       }
     }
   },
@@ -114,10 +130,14 @@
     "description": "Joins the group sentence and the keeper sentence of a reason (§5.3), both already translated. Keep the usual space, or none, between two sentences. No limit of its own; each sentence has one.",
     "placeholders": {
       "group": {
-        "type": "String"
+        "type": "String",
+        "description": "Translated group sentence",
+        "example": "3 photos taken within 2 seconds."
       },
       "keeper": {
-        "type": "String"
+        "type": "String",
+        "description": "Translated keeper sentence",
+        "example": "The kept photo is the sharpest, 4.1 MB."
       }
     }
   },
@@ -126,10 +146,14 @@
     "description": "First sentence of the reason line (§5.3) on a duplicate group card; the keeper sentence follows. Burst group: {count} photos taken within {seconds} seconds from first to last. Wraps on the card. Max 70 characters.",
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "int",
+        "description": "Number of items or photos",
+        "example": "3"
       },
       "seconds": {
-        "type": "int"
+        "type": "int",
+        "description": "Seconds, 1 to 59",
+        "example": "2"
       }
     }
   },
@@ -138,10 +162,14 @@
     "description": "First sentence of the reason line (§5.3) on a duplicate group card; the keeper sentence follows. Burst group: {count} photos taken within {minutes} minutes from first to last. Wraps on the card. Max 70 characters.",
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "int",
+        "description": "Number of items or photos",
+        "example": "3"
       },
       "minutes": {
-        "type": "int"
+        "type": "int",
+        "description": "Minutes, 1 to 59",
+        "example": "5"
       }
     }
   },
@@ -150,10 +178,14 @@
     "description": "First sentence of the reason line (§5.3) on a duplicate group card; the keeper sentence follows. Burst group: {count} photos taken within {hours} hours from first to last. Wraps on the card. Max 70 characters.",
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "int",
+        "description": "Number of items or photos",
+        "example": "3"
       },
       "hours": {
-        "type": "int"
+        "type": "int",
+        "description": "Hours, 1 or more",
+        "example": "2"
       }
     }
   },
@@ -162,7 +194,9 @@
     "description": "Big number at the top of Home: how much storage is free. {size} is already formatted with its unit, e.g. \"9.4 GB\". Max 30 characters.",
     "placeholders": {
       "size": {
-        "type": "String"
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "4.1 MB"
       }
     }
   },
@@ -171,10 +205,14 @@
     "description": "Line under the big number on Home: used storage out of total. {used} and {total} are already formatted with their units, e.g. \"118.6 GB\". Max 40 characters.",
     "placeholders": {
       "used": {
-        "type": "String"
+        "type": "String",
+        "description": "Used storage, formatted",
+        "example": "64 GB"
       },
       "total": {
-        "type": "String"
+        "type": "String",
+        "description": "Total storage, formatted",
+        "example": "128 GB"
       }
     }
   },
@@ -200,22 +238,32 @@
   },
   "rulerLabel": "Photos {images}, videos {videos}, audio {audio}, other {other}, free {free}",
   "@rulerLabel": {
-    "description": "Screen-reader label of the storage bar on Home, reading every category size. The sizes are already formatted with their units. {audio} is a size or the phrase for \"not measured\".",
+    "description": "Screen-reader label of the storage bar on Home, reading every category size. The sizes are already formatted with their units. {audio} is a size or the phrase for \"not measured\". Read aloud, never shown; no length limit.",
     "placeholders": {
       "images": {
-        "type": "String"
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "40 GB"
       },
       "videos": {
-        "type": "String"
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "20 GB"
       },
       "audio": {
-        "type": "String"
+        "type": "String",
+        "description": "Formatted size with its unit, or the phrase for not measured",
+        "example": "2 GB"
       },
       "other": {
-        "type": "String"
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "30 GB"
       },
       "free": {
-        "type": "String"
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "12 GB"
       }
     }
   },
@@ -299,13 +347,19 @@
     "x-native": true,
     "placeholders": {
       "stage": {
-        "type": "String"
+        "type": "String",
+        "description": "Name of the current scan stage",
+        "example": "Indexing your library"
       },
       "done": {
-        "type": "String"
+        "type": "String",
+        "description": "Items processed so far, formatted",
+        "example": "1,200"
       },
       "total": {
-        "type": "String"
+        "type": "String",
+        "description": "Items to process, formatted",
+        "example": "5,000"
       }
     }
   },
@@ -340,11 +394,15 @@
     "placeholders": {
       "done": {
         "type": "int",
-        "format": "decimalPattern"
+        "format": "decimalPattern",
+        "description": "Items processed so far",
+        "example": "1200"
       },
       "total": {
         "type": "int",
-        "format": "decimalPattern"
+        "format": "decimalPattern",
+        "description": "Items to process",
+        "example": "5000"
       }
     }
   },
@@ -401,10 +459,14 @@
     "description": "Title of the tappable card on Home that opens the last scan result. {count} duplicate groups (exact, burst and similar) that can free {size} (already formatted, e.g. 640 MB). Wraps. Max 50 characters.",
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "int",
+        "description": "Number of items or photos",
+        "example": "3"
       },
       "size": {
-        "type": "String"
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "4.1 MB"
       }
     }
   },
@@ -417,7 +479,9 @@
     "description": "Title of the outlined card on Home that opens the Trash tab, shown while the system trash holds items. {size} is the size still held, already formatted (e.g. 1.2 GB). Wraps. Max 50 characters.",
     "placeholders": {
       "size": {
-        "type": "String"
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "4.1 MB"
       }
     }
   },
@@ -458,7 +522,9 @@
     "description": "Line under the big reclaimable size on the scan result screen, first part: it follows a size such as 950 MB, so it reads 950 MB can be freed from 19 groups. Wraps. Max 40 characters.",
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "int",
+        "description": "Number of items or photos",
+        "example": "3"
       }
     }
   },
@@ -467,7 +533,9 @@
     "description": "Second part of the line under the big size, and of the empty result line: items the scan could not read and left out. Shown only when {count} is above zero. Wraps. Max 40 characters.",
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "int",
+        "description": "Number of items or photos",
+        "example": "3"
       }
     }
   },
@@ -476,19 +544,25 @@
     "description": "First part of the line of the empty scan result: how many photos the scan looked at. Wraps. Max 40 characters.",
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "int",
+        "description": "Number of items or photos",
+        "example": "3"
       }
     }
   },
   "resultsJoin": "{first} · {second}",
   "@resultsJoin": {
-    "description": "Joins two already translated parts of a line on the scan result screen with a middle dot. Keep the dot and the spaces unless the language uses another separator.",
+    "description": "Joins two already translated parts of a line on the scan result screen with a middle dot. Keep the dot and the spaces unless the language uses another separator. Adds only the separator, so no limit of its own.",
     "placeholders": {
       "first": {
-        "type": "String"
+        "type": "String",
+        "description": "Already translated part of the line",
+        "example": "3 groups"
       },
       "second": {
-        "type": "String"
+        "type": "String",
+        "description": "Already translated part of the line",
+        "example": "Looked at 120 photos"
       }
     }
   },
@@ -513,7 +587,9 @@
     "description": "Title of a card of identical photos. {size} is the space the group frees, already formatted, e.g. 210 MB. Wraps. Max 40 characters.",
     "placeholders": {
       "size": {
-        "type": "String"
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "4.1 MB"
       }
     }
   },
@@ -522,7 +598,9 @@
     "description": "Title of a card of burst photos. {size} is the space the group frees, already formatted, e.g. 96 MB. Wraps. Max 40 characters.",
     "placeholders": {
       "size": {
-        "type": "String"
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "4.1 MB"
       }
     }
   },
@@ -539,10 +617,14 @@
     "description": "Screen-reader label of a photo in a group card. {position} counts from 1. {state}: kept is the photo that stays, selected is picked for cleaning, other is not picked. Max 50 characters.",
     "placeholders": {
       "position": {
-        "type": "int"
+        "type": "int",
+        "description": "Position in the group, counted from 1",
+        "example": "2"
       },
       "state": {
-        "type": "String"
+        "type": "String",
+        "description": "State of the photo, see the message description",
+        "example": "kept"
       }
     }
   },
@@ -551,7 +633,9 @@
     "description": "Screen-reader label of the last tile of a group card that opens the whole group; the tile itself shows +{count}. Max 40 characters.",
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "int",
+        "description": "Number of items or photos",
+        "example": "3"
       }
     }
   },
@@ -596,10 +680,14 @@
     "description": "Total line of the bar at the bottom of the screen: how many items are selected and the space they take, {size} already formatted. Wraps. Max 40 characters.",
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "int",
+        "description": "Number of items or photos",
+        "example": "3"
       },
       "size": {
-        "type": "String"
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "4.1 MB"
       }
     }
   },
@@ -608,7 +696,9 @@
     "description": "Sentence in the selection bar: moved items stay in the trash and still use {size} (already formatted) until deleted for good. Wraps. Max 90 characters.",
     "placeholders": {
       "size": {
-        "type": "String"
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "4.1 MB"
       }
     }
   },
@@ -621,7 +711,9 @@
     "description": "Button of the selection bar: deletes the selected photos for good. {size} is already formatted. Wraps. Max 50 characters.",
     "placeholders": {
       "size": {
-        "type": "String"
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "4.1 MB"
       }
     }
   },
@@ -630,7 +722,9 @@
     "description": "Button of the compact selection bar for very large text; it opens a sheet with the two actions. Wraps. Max 30 characters.",
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "int",
+        "description": "Number of items or photos",
+        "example": "3"
       }
     }
   },
@@ -667,7 +761,9 @@
     "description": "Title of the Other sheet on Home: the amount of the rest of used space. {size} is already formatted, e.g. \"33.6 GB\". Max 50 characters.",
     "placeholders": {
       "size": {
-        "type": "String"
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "4.1 MB"
       }
     }
   },
@@ -712,10 +808,14 @@
     "description": "App bar title of the photo compare screen. {position} counts from 1 and includes the kept photo. Max 30 characters.",
     "placeholders": {
       "position": {
-        "type": "int"
+        "type": "int",
+        "description": "Position in the group, counted from 1",
+        "example": "2"
       },
       "total": {
-        "type": "int"
+        "type": "int",
+        "description": "Photos in the comparison",
+        "example": "4"
       }
     }
   },
@@ -749,17 +849,25 @@
     "description": "Line under a photo: pixel size, file size and time of day. Max 60 characters.",
     "placeholders": {
       "width": {
-        "type": "int"
+        "type": "int",
+        "description": "Width in pixels",
+        "example": "4032"
       },
       "height": {
-        "type": "int"
+        "type": "int",
+        "description": "Height in pixels",
+        "example": "3024"
       },
       "size": {
-        "type": "String"
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "4.1 MB"
       },
       "when": {
         "type": "DateTime",
-        "format": "Hms"
+        "format": "Hms",
+        "description": "Date or time, formatted for the locale",
+        "example": "Jan 5, 2026"
       }
     }
   },
@@ -767,17 +875,25 @@
     "description": "Line under a photo: pixel size, file size and date. Max 60 characters.",
     "placeholders": {
       "width": {
-        "type": "int"
+        "type": "int",
+        "description": "Width in pixels",
+        "example": "4032"
       },
       "height": {
-        "type": "int"
+        "type": "int",
+        "description": "Height in pixels",
+        "example": "3024"
       },
       "size": {
-        "type": "String"
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "4.1 MB"
       },
       "when": {
         "type": "DateTime",
-        "format": "yMd"
+        "format": "yMd",
+        "description": "Date or time, formatted for the locale",
+        "example": "Jan 5, 2026"
       }
     }
   },
@@ -786,7 +902,9 @@
     "description": "Number of photos in a group, in the app bar title of the group screen after the group type. Max 20 characters.",
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "int",
+        "description": "Number of items or photos",
+        "example": "3"
       }
     }
   },
@@ -803,7 +921,9 @@
     "description": "Screen-reader label of the checkbox of a photo in a group. {position} counts from 1. Max 30 characters.",
     "placeholders": {
       "position": {
-        "type": "int"
+        "type": "int",
+        "description": "Position in the group, counted from 1",
+        "example": "2"
       }
     }
   },
@@ -812,10 +932,14 @@
     "description": "Screen-reader label of a photo in a group; tapping opens it. {state}: kept is the photo that stays. {position} counts from 1. Max 40 characters.",
     "placeholders": {
       "position": {
-        "type": "int"
+        "type": "int",
+        "description": "Position in the group, counted from 1",
+        "example": "2"
       },
       "state": {
-        "type": "String"
+        "type": "String",
+        "description": "State of the photo, see the message description",
+        "example": "kept"
       }
     }
   },
@@ -825,14 +949,20 @@
     "placeholders": {
       "date": {
         "type": "DateTime",
-        "format": "yMd"
+        "format": "yMd",
+        "description": "Date, formatted for the locale",
+        "example": "Jan 5, 2026"
       },
       "time": {
         "type": "DateTime",
-        "format": "jm"
+        "format": "jm",
+        "description": "Time of day, formatted for the locale",
+        "example": "3:42 PM"
       },
       "size": {
-        "type": "String"
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "4.1 MB"
       }
     }
   },
@@ -842,17 +972,25 @@
     "placeholders": {
       "date": {
         "type": "DateTime",
-        "format": "yMd"
+        "format": "yMd",
+        "description": "Date, formatted for the locale",
+        "example": "Jan 5, 2026"
       },
       "time": {
         "type": "DateTime",
-        "format": "jm"
+        "format": "jm",
+        "description": "Time of day, formatted for the locale",
+        "example": "3:42 PM"
       },
       "size": {
-        "type": "String"
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "4.1 MB"
       },
       "folder": {
-        "type": "String"
+        "type": "String",
+        "description": "Folder name of the photo",
+        "example": "Camera"
       }
     }
   },
@@ -885,7 +1023,9 @@
     "description": "Title of the cleanup result screen after {count} items went to the trash. Wraps. Max 50 characters.",
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "int",
+        "description": "Number of items or photos",
+        "example": "3"
       }
     }
   },
@@ -898,10 +1038,14 @@
     "description": "Title of the cleanup result screen when some items could not be moved: {done} moved, {left} still in place. Wraps. Max 50 characters.",
     "placeholders": {
       "done": {
-        "type": "int"
+        "type": "int",
+        "description": "Items that were moved",
+        "example": "5"
       },
       "left": {
-        "type": "int"
+        "type": "int",
+        "description": "Items still left",
+        "example": "2"
       }
     }
   },
@@ -910,7 +1054,9 @@
     "description": "Line under the title when {count} items could not be moved to the trash; they were not touched. Wraps. Max 100 characters.",
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "int",
+        "description": "Number of items or photos",
+        "example": "3"
       }
     }
   },
@@ -935,7 +1081,9 @@
     "description": "Button on the cleanup result screen: tries again to move or delete the {count} items that could not be. Max 30 characters.",
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "int",
+        "description": "Number of items or photos",
+        "example": "3"
       }
     }
   },
@@ -956,7 +1104,9 @@
     "description": "Title of the cleanup result screen after {count} items were deleted for good, not moved to the trash. Wraps. Max 50 characters.",
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "int",
+        "description": "Number of items or photos",
+        "example": "3"
       }
     }
   },
@@ -965,10 +1115,14 @@
     "description": "Line under the title of the cleanup result screen after a permanent delete: the phone's free space, read again from the system, out of its total. Both are already formatted with their unit, e.g. \"10.0 GB\" and \"128 GB\". Wraps. Max 60 characters.",
     "placeholders": {
       "free": {
-        "type": "String"
+        "type": "String",
+        "description": "Free storage, formatted",
+        "example": "12 GB"
       },
       "total": {
-        "type": "String"
+        "type": "String",
+        "description": "Total storage, formatted",
+        "example": "128 GB"
       }
     }
   },
@@ -977,10 +1131,14 @@
     "description": "Title of the cleanup result screen, and short message at the bottom of the Trash tab, when some items could not be deleted permanently: {done} deleted, {left} still in place. Wraps. Max 50 characters.",
     "placeholders": {
       "done": {
-        "type": "int"
+        "type": "int",
+        "description": "Items that were deleted",
+        "example": "5"
       },
       "left": {
-        "type": "int"
+        "type": "int",
+        "description": "Items still left",
+        "example": "2"
       }
     }
   },
@@ -989,7 +1147,9 @@
     "description": "Line under the title when {count} items could not be deleted permanently; they were not touched. Wraps. Max 100 characters.",
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "int",
+        "description": "Number of items or photos",
+        "example": "3"
       }
     }
   },
@@ -1010,7 +1170,9 @@
     "description": "Short message at the bottom of the scan result screen after an undo, or of the Trash tab after a restore, brought {count} items back from the trash. Max 60 characters.",
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "int",
+        "description": "Number of items or photos",
+        "example": "3"
       }
     }
   },
@@ -1019,10 +1181,14 @@
     "description": "Short message at the bottom of the scan result screen after an undo, or of the Trash tab after a restore, when some items stayed in the trash: {done} restored, {left} still in the trash. Max 80 characters.",
     "placeholders": {
       "done": {
-        "type": "int"
+        "type": "int",
+        "description": "Items that were restored",
+        "example": "5"
       },
       "left": {
-        "type": "int"
+        "type": "int",
+        "description": "Items still left",
+        "example": "2"
       }
     }
   },
@@ -1043,10 +1209,14 @@
     "description": "Second line of an item on the Trash tab: its size, already formatted with its unit (e.g. \"6.2 MB\"), and the whole days left before the system deletes it permanently. Max 40 characters.",
     "placeholders": {
       "size": {
-        "type": "String"
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "4.1 MB"
       },
       "days": {
-        "type": "int"
+        "type": "int",
+        "description": "Days left in the trash, 1 to 30",
+        "example": "12"
       }
     }
   },
@@ -1087,10 +1257,14 @@
     "description": "App bar title of the photo or video list: the category name and the total size of the whole list, already formatted (e.g. \"38.7 GB\"). Max 30 characters.",
     "placeholders": {
       "name": {
-        "type": "String"
+        "type": "String",
+        "description": "Category name",
+        "example": "Photos"
       },
       "size": {
-        "type": "String"
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "4.1 MB"
       }
     }
   },
@@ -1103,10 +1277,14 @@
     "description": "Second line of an item in the photo or video list: its size, already formatted with its unit (e.g. \"2.4 GB\"), and its date, already formatted for the locale. Max 40 characters.",
     "placeholders": {
       "size": {
-        "type": "String"
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "4.1 MB"
       },
       "date": {
-        "type": "String"
+        "type": "String",
+        "description": "Date, formatted for the locale",
+        "example": "Jan 5, 2026"
       }
     }
   },
@@ -1115,7 +1293,9 @@
     "description": "Spoken label of the checkbox at the end of a row in the photo or video list; {name} is the file name. Not shown. Max 40 characters.",
     "placeholders": {
       "name": {
-        "type": "String"
+        "type": "String",
+        "description": "Display name of the item",
+        "example": "IMG_0042.jpg"
       }
     }
   },
@@ -1184,10 +1364,14 @@
     "description": "Total line of the bar at the bottom of the Trash tab: how many photos and videos in the trash are selected and the space they take, {size} already formatted. Wraps. Max 40 characters.",
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "int",
+        "description": "Number of items or photos",
+        "example": "3"
       },
       "size": {
-        "type": "String"
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "4.1 MB"
       }
     }
   },
@@ -1208,10 +1392,14 @@
     "description": "Short message at the bottom of the Trash tab after {count} items were deleted for good from the trash, and the space that freed, {size} already formatted. Max 70 characters.",
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "int",
+        "description": "Number of items or photos",
+        "example": "3"
       },
       "size": {
-        "type": "String"
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "4.1 MB"
       }
     }
   },
@@ -1228,10 +1416,14 @@
     "description": "Second line of a trash or restore entry on the cleanup history screen: its date, already formatted, and its size, already formatted with its unit. Max 40 characters.",
     "placeholders": {
       "date": {
-        "type": "String"
+        "type": "String",
+        "description": "Date, formatted for the locale",
+        "example": "Jan 5, 2026"
       },
       "size": {
-        "type": "String"
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "4.1 MB"
       }
     }
   },
@@ -1240,10 +1432,14 @@
     "description": "Second line of a permanent-delete entry on the cleanup history screen: its date, already formatted, and the size it freed, already formatted with its unit. Max 40 characters.",
     "placeholders": {
       "date": {
-        "type": "String"
+        "type": "String",
+        "description": "Date, formatted for the locale",
+        "example": "Jan 5, 2026"
       },
       "size": {
-        "type": "String"
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "4.1 MB"
       }
     }
   },
@@ -1293,7 +1489,7 @@
   },
   "translationReportBody": "Screen:\n\nText that is wrong:\n\nBetter text:\n\n---\nApp language: {language}\nApp version: {version}",
   "@translationReportBody": {
-    "description": "Body of the email the translation report row opens: labels the user fills in, then the app language tag and version filled in by the app. Keep the line breaks and the --- line.",
+    "description": "Body of the email the translation report row opens: labels the user fills in, then the app language tag and version filled in by the app. Keep the line breaks and the --- line. Opens in the email app; no length limit.",
     "placeholders": {
       "language": {
         "type": "String",
