@@ -5,11 +5,12 @@ import 'package:flutter/foundation.dart';
 
 import '../data/core_api.g.dart';
 import '../data/media_repository.dart';
+import '../data/permission_repository.dart';
 import 'media_permission_view_model.dart';
 
 enum CategoryStatus { loading, failed, empty, ready }
 
-/// The photos or videos of S07, largest first, read from MediaStore a page at
+/// The photos, videos or audio of S07, largest first, read from MediaStore a page at
 /// a time (SCREENS S07). At the app root, one per kind, so the selection
 /// survives leaving the screen.
 class CategoryViewModel extends ChangeNotifier {
@@ -153,6 +154,7 @@ class CategoryViewModel extends ChangeNotifier {
   }
 
   /// Access decides which items MediaStore shows, so a change reads again.
+  /// For audio this is audio access.
   void _onAccess() {
     final changed = _seenAccess != _access.state;
     _seenAccess = _access.state;
@@ -171,20 +173,40 @@ class CategoryViewModel extends ChangeNotifier {
   }
 }
 
-/// The two lists of S07, kept for the life of the app.
+/// The three lists of S07 and the audio access only S07 asks for, kept for the
+/// life of the app.
 class CategoryViewModels {
-  CategoryViewModels(MediaRepository media, MediaPermissionViewModel access)
-    : image = CategoryViewModel(CategoryKind.image, media, access),
-      video = CategoryViewModel(CategoryKind.video, media, access);
+  CategoryViewModels(
+    MediaRepository media,
+    MediaPermissionViewModel access,
+    PermissionRepository permissions,
+  ) : this._(media, access, MediaPermissionViewModel.audio(permissions));
+
+  CategoryViewModels._(
+    MediaRepository media,
+    MediaPermissionViewModel access,
+    this.audioAccess,
+  ) : image = CategoryViewModel(CategoryKind.image, media, access),
+      video = CategoryViewModel(CategoryKind.video, media, access),
+      audio = CategoryViewModel(CategoryKind.audio, media, audioAccess);
 
   final CategoryViewModel image;
   final CategoryViewModel video;
+  final CategoryViewModel audio;
 
-  CategoryViewModel of(CategoryKind kind) =>
-      kind == CategoryKind.video ? video : image;
+  /// Read on every resume, but asked for only by S07 for audio (§5.1).
+  final MediaPermissionViewModel audioAccess;
+
+  CategoryViewModel of(CategoryKind kind) => switch (kind) {
+    CategoryKind.image => image,
+    CategoryKind.video => video,
+    CategoryKind.audio => audio,
+  };
 
   void dispose() {
     image.dispose();
     video.dispose();
+    audio.dispose();
+    audioAccess.dispose();
   }
 }

@@ -952,6 +952,20 @@ class AppLocalizationsFr extends AppLocalizations {
       'Autorisez l’accès pour lister vos photos et vidéos par taille.';
 
   @override
+  String get categoryAudioNoAccessTitle => 'Accès à l’audio désactivé';
+
+  @override
+  String get categoryAudioNoAccessBody =>
+      'Utilisé uniquement pour cette liste. Le reste de l’app fonctionne normalement.';
+
+  @override
+  String get categoryEmptyAudioTitle => 'Aucun fichier audio';
+
+  @override
+  String get categoryEmptyAudioBody =>
+      'Les fichiers audio de ce téléphone apparaîtront ici.';
+
+  @override
   String get trashSelectAll => 'Tout sélectionner';
 
   @override

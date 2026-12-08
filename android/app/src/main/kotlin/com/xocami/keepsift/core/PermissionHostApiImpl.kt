@@ -8,6 +8,8 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
+import com.xocami.keepsift.core.index.audioPermissionName
+import com.xocami.keepsift.core.index.hasAudioAccess
 import com.xocami.keepsift.core.index.visualAccess
 import com.xocami.keepsift.core.index.visualPermissions
 import kotlinx.coroutines.CompletableDeferred
@@ -16,27 +18,29 @@ class PermissionHostApiImpl(private val activity: Activity) : PermissionHostApi 
     private val prefs = activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
     private var pending: CompletableDeferred<NotificationPermission>? = null
     private var pendingMedia: CompletableDeferred<MediaPermission>? = null
+    private var pendingAudio: CompletableDeferred<MediaPermission>? = null
 
     override fun mediaPermission(): MediaPermission {
         val state = activity.visualAccess()
         if (state == MediaPermission.GRANTED) return state
         // Limited access reads it too, to record the rationale its first answer shows.
-        val gone = dialogGone()
+        val gone = dialogGone(visualPermissions().first(), MEDIA_REFUSED)
         return if (state == MediaPermission.DENIED && gone) MediaPermission.PERMANENTLY_DENIED else state
     }
 
-    override fun mediaNeedsSettings(): Boolean = activity.visualAccess() != MediaPermission.GRANTED && dialogGone()
+    override fun mediaNeedsSettings(): Boolean =
+        activity.visualAccess() != MediaPermission.GRANTED && dialogGone(visualPermissions().first(), MEDIA_REFUSED)
 
     // The system asks for a rationale from the first refusal, or the first limited answer, until the last, after
     // which its dialog is gone, or with limited access offers only the photo picker.
     // A dismissed first dialog leaves no rationale either, so only a rationale seen before means the dialog is gone.
     // The flag outlives a later grant: a dialog that may still show is better answered by settings than not at all.
-    private fun dialogGone(): Boolean {
-        if (activity.shouldShowRequestPermissionRationale(visualPermissions().first())) {
-            prefs.edit().putBoolean(MEDIA_REFUSED, true).apply()
+    private fun dialogGone(permission: String, refusedKey: String): Boolean {
+        if (activity.shouldShowRequestPermissionRationale(permission)) {
+            prefs.edit().putBoolean(refusedKey, true).apply()
             return false
         }
-        return prefs.getBoolean(MEDIA_REFUSED, false)
+        return prefs.getBoolean(refusedKey, false)
     }
 
     override suspend fun requestMediaPermission(): MediaPermission {
@@ -45,6 +49,21 @@ class PermissionHostApiImpl(private val activity: Activity) : PermissionHostApi 
         val result = CompletableDeferred<MediaPermission>()
         pendingMedia = result
         activity.requestPermissions(visualPermissions(), MEDIA_REQUEST_CODE)
+        return result.await()
+    }
+
+    override fun audioPermission(): MediaPermission = when {
+        activity.hasAudioAccess() -> MediaPermission.GRANTED
+        dialogGone(audioPermissionName(), AUDIO_REFUSED) -> MediaPermission.PERMANENTLY_DENIED
+        else -> MediaPermission.DENIED
+    }
+
+    override suspend fun requestAudioPermission(): MediaPermission {
+        val state = audioPermission()
+        if (state != MediaPermission.DENIED || pendingAudio != null) return state
+        val result = CompletableDeferred<MediaPermission>()
+        pendingAudio = result
+        activity.requestPermissions(arrayOf(audioPermissionName()), AUDIO_REQUEST_CODE)
         return result.await()
     }
 
@@ -82,6 +101,10 @@ class PermissionHostApiImpl(private val activity: Activity) : PermissionHostApi 
                 pendingMedia?.complete(mediaPermission())
                 pendingMedia = null
             }
+            AUDIO_REQUEST_CODE -> {
+                pendingAudio?.complete(audioPermission())
+                pendingAudio = null
+            }
         }
     }
 
@@ -89,8 +112,10 @@ class PermissionHostApiImpl(private val activity: Activity) : PermissionHostApi 
         const val PERMISSION = Manifest.permission.POST_NOTIFICATIONS
         const val REQUEST_CODE = 4301
         const val MEDIA_REQUEST_CODE = 4302
+        const val AUDIO_REQUEST_CODE = 4303
         const val PREFS = "permissions"
         const val ASKED = "notification_asked"
         const val MEDIA_REFUSED = "media_refused"
+        const val AUDIO_REFUSED = "audio_refused"
     }
 }

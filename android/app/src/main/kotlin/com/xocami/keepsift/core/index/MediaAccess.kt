@@ -38,10 +38,11 @@ internal fun Context.visualAccess(): MediaPermission {
     }
 }
 
-internal fun Context.hasAudioAccess(): Boolean = granted(
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-        Manifest.permission.READ_MEDIA_AUDIO
-    } else {
-        Manifest.permission.READ_EXTERNAL_STORAGE
-    },
-)
+/** What to request for audio access; on Android 11–12 the same permission as photos and videos. */
+internal fun audioPermissionName(): String = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+    Manifest.permission.READ_MEDIA_AUDIO
+} else {
+    Manifest.permission.READ_EXTERNAL_STORAGE
+}
+
+internal fun Context.hasAudioAccess(): Boolean = granted(audioPermissionName())

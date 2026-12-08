@@ -108,7 +108,7 @@ enum GroupType { exact, burst, similar }
 /// [noAccess]: photo and video access is missing, so the index was left as it was (§5.1).
 enum ScanFailure { noAccess, failed }
 
-enum CategoryKind { image, video }
+enum CategoryKind { image, video, audio }
 
 enum CleanupKind { trash, deletePermanently, restore }
 
@@ -1167,8 +1167,8 @@ class CoreHostApi {
     return pigeonVar_replyValue! as CategoryPage;
   }
 
-  /// Opens the photo or video in the system viewer; false when no app can.
-  Future<bool> openMedia(int mediaId, bool video) async {
+  /// Opens the item in the system viewer or player; false when no app can.
+  Future<bool> openMedia(int mediaId, CategoryKind kind) async {
     final pigeonVar_channelName =
         'dev.flutter.pigeon.keepsift.CoreHostApi.openMedia$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
@@ -1177,7 +1177,7 @@ class CoreHostApi {
       binaryMessenger: pigeonVar_binaryMessenger,
     );
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[mediaId, video],
+      <Object?>[mediaId, kind],
     );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
@@ -1388,6 +1388,44 @@ class PermissionHostApi {
       isNullValid: false,
     );
     return pigeonVar_replyValue! as bool;
+  }
+
+  /// Audio, asked for only when the user opens the audio category (§5.1);
+  /// never [MediaPermission.limited].
+  Future<MediaPermission> audioPermission() async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.keepsift.PermissionHostApi.audioPermission$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
+    return pigeonVar_replyValue! as MediaPermission;
+  }
+
+  Future<MediaPermission> requestAudioPermission() async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.keepsift.PermissionHostApi.requestAudioPermission$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
+    return pigeonVar_replyValue! as MediaPermission;
   }
 
   Future<NotificationPermission> notificationPermission() async {

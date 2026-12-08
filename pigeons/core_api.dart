@@ -83,7 +83,7 @@ class MediaItem {
   int height;
 }
 
-enum CategoryKind { image, video }
+enum CategoryKind { image, video, audio }
 
 /// A row of S07. [name] is null when MediaStore has none.
 class CategoryItem {
@@ -216,8 +216,8 @@ abstract class CoreHostApi {
     int limit,
   );
 
-  /// Opens the photo or video in the system viewer; false when no app can.
-  bool openMedia(int mediaId, bool video);
+  /// Opens the item in the system viewer or player; false when no app can.
+  bool openMedia(int mediaId, CategoryKind kind);
 
   /// A JPEG of at most [size] px a side, or null when the system cannot make one.
   @async
@@ -268,6 +268,13 @@ abstract class PermissionHostApi {
   /// video: the system dialog is gone, or with limited access it offers only
   /// the photo picker.
   bool mediaNeedsSettings();
+
+  /// Audio, asked for only when the user opens the audio category (§5.1);
+  /// never [MediaPermission.limited].
+  MediaPermission audioPermission();
+
+  @async
+  MediaPermission requestAudioPermission();
 
   NotificationPermission notificationPermission();
 

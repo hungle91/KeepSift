@@ -171,11 +171,12 @@ Tính năng: F05, F34, F40, F41, F90. Mockup: [s07-category.html](prototype/s07-
 - **Tương tác:** chạm hàng mở S06 hoặc trình phát của hệ thống (video, âm thanh); chạm ô chọn để chọn.
 
 - **Đã dựng (#57)** `[DECISION]`:
-  - Mở từ hàng Ảnh hoặc Video trên S02 (`ui/category_screen.dart`). Âm thanh và lọc theo album chưa có; hàng Âm thanh chưa chạm được, chờ #58.
+  - Mở từ hàng Ảnh, Video hoặc Âm thanh trên S02 (`ui/category_screen.dart`). Lọc theo album chưa có.
   - Danh sách đọc thẳng từ MediaStore bộ nhớ trong (`CoreHostApi.categoryPage`, `core/index/MediaItems.kt`), không qua `media_index`: có tên tệp, luôn tươi và dùng được trước lần quét đầu. Xếp `_size` giảm dần rồi `_id`, phân trang con trỏ `(size, id)`, 100 mục một trang; nạp trang kế khi còn 20 hàng nữa tới cuối. Trang đầu trả thêm tổng số mục và tổng dung lượng của mọi mục app đọc được, nên khi quyền giới hạn con số trên app bar nhỏ hơn hàng danh mục trên S02. Tiêu đề chỉ hiện tổng khi danh sách sẵn sàng.
   - Một `CategoryViewModel` mỗi loại ở gốc app (`CategoryViewModels`) giữ danh sách và lựa chọn, nên rời màn rồi quay lại vẫn còn chọn. Mỗi lần mở, khi app trở lại và khi quyền ảnh đổi thì đọc lại từ đầu, đủ số mục đã tải, và lựa chọn chỉ giữ các id còn trong lần đọc đó; mục mới không tự được chọn. Đọc lại lỗi thì giữ danh sách cũ.
   - Hàng: ảnh nhỏ 56 dp (lỗi thì hiện biểu tượng), tên tối đa 2 dòng (bọc LTR để dấu chấm của phần đuôi không đảo trong `ar`; chưa có tên thì "Ảnh" hoặc "Video"), dòng "dung lượng · ngày" tự xuống dòng, cao tối thiểu 72 dp. Chạm hàng mở S06 một ảnh (chỉ xem, chưa có ô chọn trong S06) hoặc, với video, trình phát hệ thống qua `openMedia` (`ACTION_VIEW`); không app nào mở được thì `SnackBar`. Chạm ô chọn chỉ đổi lựa chọn. Không có "Chọn tất cả" vì chỉ chọn được mục đã tải.
   - Ba trạng thái ngoài mockup gốc, đã thêm vào mockup: chưa cho phép ảnh và video (`StateView` như S10, không có danh sách), hàng vòng tải ở cuối khi đang nạp trang kế, và hàng "Không tải thêm được" kèm "Thử lại" khi trang kế lỗi.
+  - Âm thanh (#58): quyền âm thanh chỉ xin ở đây. Mỗi lần mở, S07 đọc quyền; còn từ chối thường thì hiện hộp thoại hệ thống một lần (Android 13+ `READ_MEDIA_AUDIO`, Android 11–12 `READ_EXTERNAL_STORAGE`, đã có cùng quyền ảnh). Từ chối hoặc từ chối vĩnh viễn thì hiện `StateView` "chưa cho phép âm thanh"; nút xin lại, hoặc mở cài đặt app khi hệ thống không còn hiện hộp thoại. App trở lại thì chỉ đọc lại quyền, không tự xin. Danh sách chỉ xem: hàng có biểu tượng `audiotrack` (DESIGN_SYSTEM) thay ảnh nhỏ (không lấy ảnh bìa), không ô chọn, không `WhatIfBar` (chọn và dọn âm thanh ở #126); chạm hàng mở trình phát hệ thống qua `openMedia`. Không có banner quyền giới hạn (chỉ áp cho ảnh và video). Về S02 thì S02 đọc lại số liệu, nên dung lượng âm thanh hiện ngay khi vừa cấp quyền.
   - Dọn: `WhatIfBar` và hai nút như S04, qua `runCategoryCleanup`. Mục chuyển đi hoặc xoá bị bỏ khỏi danh sách, khỏi lựa chọn và khỏi tổng, và S04 bỏ cùng các ảnh đó khỏi nhóm. Sau Undo ở S09, S07 đọc lại từ MediaStore và S04 đọc lại kết quả đã lưu như sau khôi phục ở S10. Hộp thoại bị huỷ thì giữ nguyên danh sách và lựa chọn.
 
 ## S08 – Phần "Khác"
@@ -184,6 +185,7 @@ Tính năng: F11. Mockup: [s08-other.html](prototype/s08-other.html).
 
 - **Bố cục:** bottom sheet: tổng, cách tính, gồm những gì, vì sao không liệt kê được.
 - **Trạng thái:** thêm đoạn cảnh báo và "Cho phép tất cả" khi quyền giới hạn hoặc thiếu quyền âm thanh. Không có loading hay lỗi (số liệu đã có từ S02).
+- **Đã dựng** `[DECISION]`: "Cho phép tất cả" chỉ hiện khi quyền ảnh giới hạn; quyền âm thanh chỉ xin từ S07 (#58).
 - **Tương tác:** vuốt xuống, chạm nền hoặc "Đã hiểu" để đóng.
 
 ## S10 – Thùng rác

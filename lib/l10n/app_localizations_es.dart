@@ -944,6 +944,20 @@ class AppLocalizationsEs extends AppLocalizations {
       'Permite el acceso para ver tus fotos y vídeos ordenados por tamaño.';
 
   @override
+  String get categoryAudioNoAccessTitle => 'Sin acceso al audio';
+
+  @override
+  String get categoryAudioNoAccessBody =>
+      'Solo se usa para esta lista. El resto de la app funciona con normalidad.';
+
+  @override
+  String get categoryEmptyAudioTitle => 'Aún no hay archivos de audio';
+
+  @override
+  String get categoryEmptyAudioBody =>
+      'Los archivos de audio de este teléfono aparecerán aquí.';
+
+  @override
   String get trashSelectAll => 'Seleccionar todo';
 
   @override

@@ -35,7 +35,7 @@ class MediaItems(private val db: KeepSiftDatabase, private val resolver: Content
 
     /** [limit] items of the category after the keyset, read from MediaStore, so what the app may see is all there is (S07). */
     fun categoryPage(kind: CategoryKind, afterSize: Long?, afterId: Long?, limit: Int): CategoryPage {
-        val uri = if (kind == CategoryKind.VIDEO) VIDEOS else IMAGES
+        val uri = collectionOf(kind)
         val keyset = keysetSelection(afterSize, afterId)
         val args = Bundle().apply {
             keyset?.let {
@@ -63,7 +63,7 @@ class MediaItems(private val db: KeepSiftDatabase, private val resolver: Content
                         CategoryItem(
                             media = MediaItem(
                                 id = id,
-                                uri = uriOf(id, kind == CategoryKind.VIDEO).toString(),
+                                uri = ContentUris.withAppendedId(uri, id).toString(),
                                 sizeBytes = if (it.isNull(1)) 0 else it.getLong(1),
                                 dateMillis = if (!it.isNull(2)) it.getLong(2) else it.getLong(3) * 1000,
                                 folder = it.getString(5),
@@ -133,7 +133,15 @@ internal val IMAGES: Uri = MediaStore.Images.Media.getContentUri(VOLUME)
 
 internal val VIDEOS: Uri = MediaStore.Video.Media.getContentUri(VOLUME)
 
+internal val AUDIO: Uri = MediaStore.Audio.Media.getContentUri(VOLUME)
+
 internal val FILES: Uri = MediaStore.Files.getContentUri(VOLUME)
+
+internal fun collectionOf(kind: CategoryKind): Uri = when (kind) {
+    CategoryKind.IMAGE -> IMAGES
+    CategoryKind.VIDEO -> VIDEOS
+    CategoryKind.AUDIO -> AUDIO
+}
 
 internal fun uriOf(id: Long, video: Boolean = false): Uri = ContentUris.withAppendedId(if (video) VIDEOS else IMAGES, id)
 

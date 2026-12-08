@@ -258,7 +258,8 @@ enum class ScanFailure(val raw: Int) {
 
 enum class CategoryKind(val raw: Int) {
   IMAGE(0),
-  VIDEO(1);
+  VIDEO(1),
+  AUDIO(2);
 
   companion object {
     private val pigeonValues = values()
@@ -1212,8 +1213,8 @@ interface CoreHostApi {
    * page when both are null. Totals come with the first page only.
    */
   suspend fun categoryPage(kind: CategoryKind, afterSize: Long?, afterId: Long?, limit: Long): CategoryPage
-  /** Opens the photo or video in the system viewer; false when no app can. */
-  fun openMedia(mediaId: Long, video: Boolean): Boolean
+  /** Opens the item in the system viewer or player; false when no app can. */
+  fun openMedia(mediaId: Long, kind: CategoryKind): Boolean
   /** A JPEG of at most [size] px a side, or null when the system cannot make one. */
   suspend fun thumbnail(mediaId: Long, size: Long, video: Boolean): ByteArray?
   /**
@@ -1376,9 +1377,9 @@ interface CoreHostApi {
           channel.setMessageHandler { message, reply ->
             val args = message as List<Any?>
             val mediaIdArg = args[0] as Long
-            val videoArg = args[1] as Boolean
+            val kindArg = args[1] as CategoryKind
             val wrapped: List<Any?> = try {
-              listOf(api.openMedia(mediaIdArg, videoArg))
+              listOf(api.openMedia(mediaIdArg, kindArg))
             } catch (exception: Throwable) {
               CoreApiPigeonUtils.wrapError(exception)
             }
@@ -1514,6 +1515,12 @@ interface PermissionHostApi {
    * the photo picker.
    */
   fun mediaNeedsSettings(): Boolean
+  /**
+   * Audio, asked for only when the user opens the audio category (§5.1);
+   * never [MediaPermission.limited].
+   */
+  fun audioPermission(): MediaPermission
+  suspend fun requestAudioPermission(): MediaPermission
   fun notificationPermission(): NotificationPermission
   suspend fun requestNotificationPermission(): NotificationPermission
   /** The system settings page of this app. */
@@ -1570,6 +1577,38 @@ interface PermissionHostApi {
               CoreApiPigeonUtils.wrapError(exception)
             }
             reply.reply(wrapped)
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.keepsift.PermissionHostApi.audioPermission$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { _, reply ->
+            val wrapped: List<Any?> = try {
+              listOf(api.audioPermission())
+            } catch (exception: Throwable) {
+              CoreApiPigeonUtils.wrapError(exception)
+            }
+            reply.reply(wrapped)
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.keepsift.PermissionHostApi.requestAudioPermission$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { _, reply ->
+            CoroutineScope(Dispatchers.Main).launch {
+              val wrapped: List<Any?> = try {
+                listOf(api.requestAudioPermission())
+              } catch (exception: Throwable) {
+                CoreApiPigeonUtils.wrapError(exception)
+              }
+              reply.reply(wrapped)
+            }
           }
         } else {
           channel.setMessageHandler(null)

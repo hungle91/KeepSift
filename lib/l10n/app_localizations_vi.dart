@@ -864,6 +864,19 @@ class AppLocalizationsVi extends AppLocalizations {
       'Cho phép truy cập để xem ảnh và video theo dung lượng.';
 
   @override
+  String get categoryAudioNoAccessTitle => 'Cần quyền xem tệp âm thanh';
+
+  @override
+  String get categoryAudioNoAccessBody =>
+      'Chỉ dùng cho danh mục này. Phần khác của app vẫn chạy bình thường.';
+
+  @override
+  String get categoryEmptyAudioTitle => 'Chưa có tệp âm thanh';
+
+  @override
+  String get categoryEmptyAudioBody => 'Tệp âm thanh trên máy sẽ hiện ở đây.';
+
+  @override
   String get trashSelectAll => 'Chọn tất cả';
 
   @override
