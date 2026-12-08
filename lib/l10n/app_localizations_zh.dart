@@ -852,6 +852,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get categoryEmptyAudioBody => '这部手机上的音频文件会显示在这里。';
 
   @override
+  String get categoryItemAudio => '音频文件';
+
+  @override
   String get trashSelectAll => '全选';
 
   @override
@@ -1757,6 +1760,9 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get categoryEmptyAudioBody => '這支手機上的音訊檔案會顯示在這裡。';
+
+  @override
+  String get categoryItemAudio => '音訊檔案';
 
   @override
   String get trashSelectAll => '全選';

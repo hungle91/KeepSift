@@ -189,6 +189,7 @@
   "categoryAudioNoAccessBody": "僅用於這份清單。應用程式的其他部分照常運作。",
   "categoryEmptyAudioTitle": "還沒有音訊檔案",
   "categoryEmptyAudioBody": "這支手機上的音訊檔案會顯示在這裡。",
+  "categoryItemAudio": "音訊檔案",
   "trashSelectAll": "全選",
   "trashSelected": "{count, plural, other{已選 {count} 個項目}} · {size}",
   "trashBarLabel": "已選項目",

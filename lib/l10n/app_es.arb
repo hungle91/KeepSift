@@ -189,6 +189,7 @@
   "categoryAudioNoAccessBody": "Solo se usa para esta lista. El resto de la app funciona con normalidad.",
   "categoryEmptyAudioTitle": "Aún no hay archivos de audio",
   "categoryEmptyAudioBody": "Los archivos de audio de este teléfono aparecerán aquí.",
+  "categoryItemAudio": "Archivo de audio",
   "trashSelectAll": "Seleccionar todo",
   "trashSelected": "{count, plural, one{{count} elemento seleccionado} many{{count} de elementos seleccionados} other{{count} elementos seleccionados}} · {size}",
   "trashBarLabel": "Elementos seleccionados",

@@ -875,6 +875,9 @@ class AppLocalizationsTh extends AppLocalizations {
       'ไฟล์เสียงในโทรศัพท์เครื่องนี้จะแสดงที่นี่';
 
   @override
+  String get categoryItemAudio => 'ไฟล์เสียง';
+
+  @override
   String get trashSelectAll => 'เลือกทั้งหมด';
 
   @override

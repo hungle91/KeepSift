@@ -884,6 +884,9 @@ class AppLocalizationsMs extends AppLocalizations {
       'Fail audio pada telefon ini akan muncul di sini.';
 
   @override
+  String get categoryItemAudio => 'Fail audio';
+
+  @override
   String get trashSelectAll => 'Pilih semua';
 
   @override

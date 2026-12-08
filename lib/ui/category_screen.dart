@@ -10,7 +10,6 @@ import '../l10n/app_localizations.dart';
 import '../logic/category_view_model.dart';
 import '../logic/cleanup_view_model.dart';
 import '../logic/format_size.dart';
-import '../logic/media_permission_view_model.dart';
 import 'cleanup_screen.dart';
 import 'compare_screen.dart';
 import 'limited_access_banner.dart';
@@ -22,6 +21,51 @@ import 'what_if_bar.dart';
 
 /// Items of the list still ahead of the user when the next page is asked for.
 const _prefetch = 20;
+
+/// What S07 says and draws for one kind.
+typedef _KindText = ({
+  String label,
+  String item,
+  IconData icon,
+  String emptyTitle,
+  String emptyBody,
+  IconData noAccessIcon,
+  String noAccessTitle,
+  String noAccessBody,
+});
+
+_KindText _textOf(CategoryKind kind, AppLocalizations l10n) => switch (kind) {
+  CategoryKind.image => (
+    label: l10n.categoryImages,
+    item: l10n.trashItemPhoto,
+    icon: Icons.image,
+    emptyTitle: l10n.categoryEmptyPhotosTitle,
+    emptyBody: l10n.categoryEmptyPhotosBody,
+    noAccessIcon: Icons.image,
+    noAccessTitle: l10n.trashNoAccessTitle,
+    noAccessBody: l10n.categoryNoAccessBody,
+  ),
+  CategoryKind.video => (
+    label: l10n.categoryVideos,
+    item: l10n.trashItemVideo,
+    icon: Icons.play_arrow,
+    emptyTitle: l10n.categoryEmptyVideosTitle,
+    emptyBody: l10n.categoryEmptyVideosBody,
+    noAccessIcon: Icons.image,
+    noAccessTitle: l10n.trashNoAccessTitle,
+    noAccessBody: l10n.categoryNoAccessBody,
+  ),
+  CategoryKind.audio => (
+    label: l10n.categoryAudio,
+    item: l10n.categoryItemAudio,
+    icon: Icons.audiotrack,
+    emptyTitle: l10n.categoryEmptyAudioTitle,
+    emptyBody: l10n.categoryEmptyAudioBody,
+    noAccessIcon: Icons.audiotrack,
+    noAccessTitle: l10n.categoryAudioNoAccessTitle,
+    noAccessBody: l10n.categoryAudioNoAccessBody,
+  ),
+};
 
 /// S07 for photos, videos or audio (SCREENS S07). Audio is view only: it asks
 /// for audio access when it opens and has no selection.
@@ -41,51 +85,24 @@ class CategoryScreen extends StatefulWidget {
 
 class _CategoryScreenState extends State<CategoryScreen>
     with WidgetsBindingObserver {
-  late final CategoryViewModels _models = context.read<CategoryViewModels>();
-  late final CategoryViewModel _model = _models.of(widget.kind);
-  late final _audio = widget.kind == CategoryKind.audio;
-  late final MediaPermissionViewModel _access = _audio
-      ? _models.audioAccess
-      : context.read<MediaPermissionViewModel>();
+  late final CategoryViewModel _model = context.read<CategoryViewModels>().of(
+    widget.kind,
+  );
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    WidgetsBinding.instance.addPostFrameCallback((_) => _refresh(ask: true));
+    WidgetsBinding.instance.addPostFrameCallback((_) => _open(ask: true));
   }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) _refresh();
+    if (state == AppLifecycleState.resumed) _open();
   }
 
-  /// Audio is read only with audio access; [ask] puts the system dialog up
-  /// once while access is plainly denied.
-  void _refresh({bool ask = false}) => unawaited(_read(ask));
-
-  Future<void> _read(bool ask) async {
-    if (!mounted) return;
-    if (_audio) {
-      await _access.refresh();
-      if (ask && _access.state == MediaPermission.denied) {
-        await _access.grant();
-      }
-      if (_access.state != MediaPermission.granted) {
-        // A failed read leaves no state; grey blocks would then stay forever.
-        if (mounted && !_accessUnknown) setState(() => _accessUnknown = true);
-        return;
-      }
-    }
-    if (mounted) await _model.refresh();
-  }
-
-  /// Audio access could not be read; shown as not allowed.
-  var _accessUnknown = false;
-
-  Future<void> _grantAudio() async {
-    await _access.grant();
-    _refresh();
+  void _open({bool ask = false}) {
+    if (mounted) unawaited(_model.open(ask: ask));
   }
 
   @override
@@ -97,35 +114,28 @@ class _CategoryScreenState extends State<CategoryScreen>
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final name = switch (widget.kind) {
-      CategoryKind.image => l10n.categoryImages,
-      CategoryKind.video => l10n.categoryVideos,
-      CategoryKind.audio => l10n.categoryAudio,
-    };
+    final text = _textOf(widget.kind, l10n);
     return ListenableBuilder(
-      listenable: Listenable.merge([_model, _access]),
+      listenable: _model,
       builder: (context, _) {
-        final denied =
-            _access.state == MediaPermission.denied ||
-            _access.state == MediaPermission.permanentlyDenied ||
-            _audio && _access.state == null && _accessUnknown;
+        final denied = _model.accessDenied;
         final ready = !denied && _model.status == CategoryStatus.ready;
         return Scaffold(
           appBar: AppBar(
             title: Text(
               ready
                   ? l10n.categoryTitle(
-                      name,
+                      text.label,
                       formatSize(l10n, _model.totalBytes),
                     )
-                  : name,
+                  : text.label,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
           ),
           body: Column(
             children: [
-              Expanded(child: _body(context, denied)),
+              Expanded(child: _body(context, text, denied)),
               if (ready && _model.selectedCount > 0)
                 WhatIfBar(
                   count: _model.selectedCount,
@@ -145,24 +155,17 @@ class _CategoryScreenState extends State<CategoryScreen>
     );
   }
 
-  Widget _body(BuildContext context, bool denied) {
+  Widget _body(BuildContext context, _KindText text, bool denied) {
     final l10n = AppLocalizations.of(context);
     return switch (_model.status) {
       // Without access MediaStore shows only files KeepSift created, so a
       // list and total would mislead.
-      _ when denied && _audio => StateView(
-        icon: Icons.audiotrack,
-        title: l10n.categoryAudioNoAccessTitle,
-        body: l10n.categoryAudioNoAccessBody,
-        actionLabel: l10n.homeNoAccessButton,
-        onAction: _grantAudio,
-      ),
       _ when denied => StateView(
-        icon: Icons.image,
-        title: l10n.trashNoAccessTitle,
-        body: l10n.categoryNoAccessBody,
+        icon: text.noAccessIcon,
+        title: text.noAccessTitle,
+        body: text.noAccessBody,
         actionLabel: l10n.homeNoAccessButton,
-        onAction: _access.grant,
+        onAction: _model.grantAccess,
       ),
       CategoryStatus.loading => const Skeleton([
         (20, 1),
@@ -180,8 +183,7 @@ class _CategoryScreenState extends State<CategoryScreen>
       ),
       CategoryStatus.empty => Column(
         children: [
-          // Limited access covers photos and videos, never audio.
-          if (!_audio)
+          if (_model.showsLimitedBanner)
             const Padding(
               padding: EdgeInsetsDirectional.fromSTEB(
                 Space.s16,
@@ -192,31 +194,19 @@ class _CategoryScreenState extends State<CategoryScreen>
               child: LimitedAccessBanner(),
             ),
           Expanded(
-            child: switch (widget.kind) {
-              CategoryKind.image => StateView(
-                icon: Icons.image,
-                title: l10n.categoryEmptyPhotosTitle,
-                body: l10n.categoryEmptyPhotosBody,
-              ),
-              CategoryKind.video => StateView(
-                icon: Icons.play_arrow,
-                title: l10n.categoryEmptyVideosTitle,
-                body: l10n.categoryEmptyVideosBody,
-              ),
-              CategoryKind.audio => StateView(
-                icon: Icons.audiotrack,
-                title: l10n.categoryEmptyAudioTitle,
-                body: l10n.categoryEmptyAudioBody,
-              ),
-            },
+            child: StateView(
+              icon: text.icon,
+              title: text.emptyTitle,
+              body: text.emptyBody,
+            ),
           ),
         ],
       ),
-      CategoryStatus.ready => _list(context),
+      CategoryStatus.ready => _list(context, text),
     };
   }
 
-  Widget _list(BuildContext context) {
+  Widget _list(BuildContext context, _KindText text) {
     final items = _model.items;
     final footer = _model.hasMore || _model.moreFailed ? 1 : 0;
     return ListView.builder(
@@ -228,7 +218,9 @@ class _CategoryScreenState extends State<CategoryScreen>
       ),
       itemCount: items.length + 1 + footer,
       itemBuilder: (context, i) {
-        if (i == 0) return _Header(banner: !_audio);
+        if (i == 0) {
+          return _Header(showLimitedBanner: _model.showsLimitedBanner);
+        }
         if (i > items.length) return _Footer(_model);
         final index = i - 1;
         if (index >= items.length - _prefetch &&
@@ -242,6 +234,8 @@ class _CategoryScreenState extends State<CategoryScreen>
         return _Row(
           item,
           kind: widget.kind,
+          text: text,
+          selectable: _model.selectable,
           selected: _model.isSelected(item.media.id),
           onToggle: () => _model.toggle(item.media.id),
         );
@@ -251,9 +245,9 @@ class _CategoryScreenState extends State<CategoryScreen>
 }
 
 class _Header extends StatelessWidget {
-  const _Header({required this.banner});
+  const _Header({required this.showLimitedBanner});
 
-  final bool banner;
+  final bool showLimitedBanner;
 
   @override
   Widget build(BuildContext context) {
@@ -261,7 +255,7 @@ class _Header extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (banner)
+        if (showLimitedBanner)
           const Padding(
             padding: EdgeInsets.only(bottom: Space.s8),
             child: LimitedAccessBanner(),
@@ -313,12 +307,16 @@ class _Row extends StatelessWidget {
   const _Row(
     this.item, {
     required this.kind,
+    required this.text,
+    required this.selectable,
     required this.selected,
     required this.onToggle,
   });
 
   final CategoryItem item;
   final CategoryKind kind;
+  final _KindText text;
+  final bool selectable;
   final bool selected;
   final VoidCallback onToggle;
 
@@ -344,13 +342,7 @@ class _Row extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final media = item.media;
-    final name =
-        item.name ??
-        switch (kind) {
-          CategoryKind.image => l10n.trashItemPhoto,
-          CategoryKind.video => l10n.trashItemVideo,
-          CategoryKind.audio => l10n.categoryAudio,
-        };
+    final name = item.name ?? text.item;
     final date = DateFormat.yMd(l10n.localeName)
         .format(DateTime.fromMillisecondsSinceEpoch(media.dateMillis));
     return Row(
@@ -373,7 +365,7 @@ class _Row extends StatelessWidget {
                           dimension: 56,
                           child: kind == CategoryKind.audio
                               ? Icon(
-                                  Icons.audiotrack,
+                                  text.icon,
                                   color: theme.colorScheme.onSurfaceVariant,
                                 )
                               : MediaImage(
@@ -413,8 +405,7 @@ class _Row extends StatelessWidget {
             ),
           ),
         ),
-        // Audio cannot be cleaned up yet (#126).
-        if (kind != CategoryKind.audio)
+        if (selectable)
           Checkbox(
             value: selected,
             onChanged: (_) => onToggle(),

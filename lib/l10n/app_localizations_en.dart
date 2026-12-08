@@ -924,6 +924,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Audio files on this phone will show up here.';
 
   @override
+  String get categoryItemAudio => 'Audio file';
+
+  @override
   String get trashSelectAll => 'Select all';
 
   @override
@@ -1916,6 +1919,9 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
   @override
   String get categoryEmptyAudioBody =>
       '[Åûðîö ƒîļéš öñ ţĥîš þĥöñé ŵîļļ šĥöŵ ûþ ĥéŕé.~~~~~~~~~~~~~~]';
+
+  @override
+  String get categoryItemAudio => '[Åûðîö ƒîļé~~]';
 
   @override
   String get trashSelectAll => '[Šéļéçţ åļļ~~]';

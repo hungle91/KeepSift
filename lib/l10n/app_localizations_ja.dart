@@ -852,6 +852,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get categoryEmptyAudioBody => 'このスマートフォンの音声ファイルがここに表示されます。';
 
   @override
+  String get categoryItemAudio => '音声ファイル';
+
+  @override
   String get trashSelectAll => 'すべて選択';
 
   @override

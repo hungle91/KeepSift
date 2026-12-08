@@ -1283,6 +1283,12 @@ abstract class AppLocalizations {
   /// **'Audio files on this phone will show up here.'**
   String get categoryEmptyAudioBody;
 
+  /// Name shown for an audio file in the audio list when it has no file name. Max 30 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio file'**
+  String get categoryItemAudio;
+
   /// Row with a checkbox above the list on the Trash tab: selects every item in the trash, or clears the selection once all are selected. Max 30 characters.
   ///
   /// In en, this message translates to:

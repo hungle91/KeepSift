@@ -77,7 +77,7 @@ Future<void> openCategory(
 FakeMediaRepository videos(List<CategoryItem> list) =>
     FakeMediaRepository()..categories[CategoryKind.video] = list;
 
-FakeMediaRepository audio(List<CategoryItem> list) =>
+FakeMediaRepository audioMedia(List<CategoryItem> list) =>
     FakeMediaRepository()..categories[CategoryKind.audio] = list;
 
 List<CategoryItem> tracks(int n) => [
@@ -418,7 +418,7 @@ void main() {
       tester,
     ) async {
       final permissions = FakePermissions();
-      final media = audio(tracks(2));
+      final media = audioMedia(tracks(2));
       await openCategory(
         tester,
         kind: CategoryKind.audio,
@@ -449,7 +449,7 @@ void main() {
       await openCategory(
         tester,
         kind: CategoryKind.audio,
-        media: audio(tracks(1)),
+        media: audioMedia(tracks(1)),
         permissions: permissions,
       );
       await tester.pumpAndSettle();
@@ -462,7 +462,7 @@ void main() {
     testWidgets('refused explains, and the button asks again', (tester) async {
       final permissions = FakePermissions()
         ..afterAudioRequest = MediaPermission.denied;
-      final media = audio(tracks(1));
+      final media = audioMedia(tracks(1));
       await openCategory(
         tester,
         kind: CategoryKind.audio,
@@ -510,7 +510,7 @@ void main() {
       await openCategory(
         tester,
         kind: CategoryKind.audio,
-        media: audio(tracks(1)),
+        media: audioMedia(tracks(1)),
         permissions: permissions,
       );
       await tester.pumpAndSettle();
@@ -552,7 +552,7 @@ void main() {
     });
 
     testWidgets('a failed read shows the error', (tester) async {
-      final media = audio(tracks(1))..pageError = StateError('bridge');
+      final media = audioMedia(tracks(1))..pageError = StateError('bridge');
       await openCategory(tester, kind: CategoryKind.audio, media: media);
       await tester.pumpAndSettle();
       expect(find.text(en.categoryErrorTitle), findsOneWidget);
@@ -568,7 +568,7 @@ void main() {
       await openCategory(
         tester,
         kind: CategoryKind.audio,
-        media: audio(tracks(1)),
+        media: audioMedia(tracks(1)),
         storage: storage,
       );
       await tester.pumpAndSettle();
@@ -598,7 +598,7 @@ void main() {
         await openCategory(
           tester,
           kind: CategoryKind.audio,
-          media: audio([
+          media: audioMedia([
             sampleCategoryItem(
               1,
               size: 90000000,

@@ -189,6 +189,7 @@
   "categoryAudioNoAccessBody": "Alleen voor deze lijst. De rest van de app werkt gewoon.",
   "categoryEmptyAudioTitle": "Nog geen audiobestanden",
   "categoryEmptyAudioBody": "Audiobestanden op deze telefoon verschijnen hier.",
+  "categoryItemAudio": "Audiobestand",
   "trashSelectAll": "Alles selecteren",
   "trashSelected": "{count, plural, one{{count} item geselecteerd} other{{count} items geselecteerd}} · {size}",
   "trashBarLabel": "Geselecteerde items",

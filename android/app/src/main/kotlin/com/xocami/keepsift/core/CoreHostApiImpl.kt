@@ -1,13 +1,12 @@
 package com.xocami.keepsift.core
 
 import android.content.ActivityNotFoundException
-import android.content.ContentUris
 import android.content.Context
 import android.content.Intent
 import com.xocami.keepsift.core.action.ActionExecutor
 import com.xocami.keepsift.core.db.KeepSiftDatabase
 import com.xocami.keepsift.core.index.MediaItems
-import com.xocami.keepsift.core.index.collectionOf
+import com.xocami.keepsift.core.index.uriOf
 import com.xocami.keepsift.core.scan.Scanner
 import com.xocami.keepsift.core.stats.StorageStatsProvider
 import kotlinx.coroutines.Dispatchers
@@ -42,7 +41,7 @@ class CoreHostApiImpl(
         withContext(Dispatchers.IO) { media.categoryPage(kind, afterSize, afterId, limit.toInt()) }
 
     override fun openMedia(mediaId: Long, kind: CategoryKind): Boolean {
-        val uri = ContentUris.withAppendedId(collectionOf(kind), mediaId)
+        val uri = uriOf(mediaId, kind)
         val view = Intent(Intent.ACTION_VIEW)
             .setDataAndType(uri, context.contentResolver.getType(uri))
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)

@@ -1032,6 +1032,9 @@ class AppLocalizationsAr extends AppLocalizations {
       'ستظهر هنا الملفات الصوتية الموجودة على هذا الهاتف.';
 
   @override
+  String get categoryItemAudio => 'ملف صوتي';
+
+  @override
   String get trashSelectAll => 'تحديد الكل';
 
   @override

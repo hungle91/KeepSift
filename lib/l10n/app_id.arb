@@ -189,6 +189,7 @@
   "categoryAudioNoAccessBody": "Hanya untuk daftar ini. Bagian lain aplikasi tetap berjalan seperti biasa.",
   "categoryEmptyAudioTitle": "Belum ada file audio",
   "categoryEmptyAudioBody": "File audio di ponsel ini akan muncul di sini.",
+  "categoryItemAudio": "File audio",
   "trashSelectAll": "Pilih semua",
   "trashSelected": "{count, plural, other{{count} item dipilih}} · {size}",
   "trashBarLabel": "Item dipilih",

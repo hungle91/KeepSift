@@ -877,6 +877,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get categoryEmptyAudioBody => 'Tệp âm thanh trên máy sẽ hiện ở đây.';
 
   @override
+  String get categoryItemAudio => 'Tệp âm thanh';
+
+  @override
   String get trashSelectAll => 'Chọn tất cả';
 
   @override

@@ -886,6 +886,9 @@ class AppLocalizationsId extends AppLocalizations {
       'File audio di ponsel ini akan muncul di sini.';
 
   @override
+  String get categoryItemAudio => 'File audio';
+
+  @override
   String get trashSelectAll => 'Pilih semua';
 
   @override

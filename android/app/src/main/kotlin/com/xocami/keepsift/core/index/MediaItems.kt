@@ -63,9 +63,14 @@ class MediaItems(private val db: KeepSiftDatabase, private val resolver: Content
                         CategoryItem(
                             media = MediaItem(
                                 id = id,
-                                uri = ContentUris.withAppendedId(uri, id).toString(),
+                                uri = uriOf(id, kind).toString(),
                                 sizeBytes = if (it.isNull(1)) 0 else it.getLong(1),
-                                dateMillis = if (!it.isNull(2)) it.getLong(2) else it.getLong(3) * 1000,
+                                // Audio shows when the file last changed (#58).
+                                dateMillis = if (kind != CategoryKind.AUDIO && !it.isNull(2)) {
+                                    it.getLong(2)
+                                } else {
+                                    it.getLong(3) * 1000
+                                },
                                 folder = it.getString(5),
                                 width = it.getLong(6),
                                 height = it.getLong(7),
@@ -143,7 +148,9 @@ internal fun collectionOf(kind: CategoryKind): Uri = when (kind) {
     CategoryKind.AUDIO -> AUDIO
 }
 
-internal fun uriOf(id: Long, video: Boolean = false): Uri = ContentUris.withAppendedId(if (video) VIDEOS else IMAGES, id)
+internal fun uriOf(id: Long, kind: CategoryKind = CategoryKind.IMAGE): Uri = ContentUris.withAppendedId(collectionOf(kind), id)
+
+internal fun uriOf(id: Long, video: Boolean): Uri = uriOf(id, if (video) CategoryKind.VIDEO else CategoryKind.IMAGE)
 
 internal fun MediaEntry.toItem() = MediaItem(
     id = mediaId,

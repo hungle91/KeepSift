@@ -1146,6 +1146,10 @@
   "@categoryEmptyAudioBody": {
     "description": "Sentence under that title. Wraps, centered. Max 80 characters."
   },
+  "categoryItemAudio": "Audio file",
+  "@categoryItemAudio": {
+    "description": "Name shown for an audio file in the audio list when it has no file name. Max 30 characters."
+  },
   "trashSelectAll": "Select all",
   "@trashSelectAll": {
     "description": "Row with a checkbox above the list on the Trash tab: selects every item in the trash, or clears the selection once all are selected. Max 30 characters."

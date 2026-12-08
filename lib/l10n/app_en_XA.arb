@@ -189,6 +189,7 @@
   "categoryAudioNoAccessBody": "[Ûšéð öñļý ƒöŕ ţĥîš ļîšţ. Ţĥé ŕéšţ öƒ ţĥé åþþ ŵöŕķš åš ûšûåļ.~~~~~~~~~~~~~~~~~~~]",
   "categoryEmptyAudioTitle": "[Ñö åûðîö ƒîļéš ýéţ~~~~~]",
   "categoryEmptyAudioBody": "[Åûðîö ƒîļéš öñ ţĥîš þĥöñé ŵîļļ šĥöŵ ûþ ĥéŕé.~~~~~~~~~~~~~~]",
+  "categoryItemAudio": "[Åûðîö ƒîļé~~]",
   "trashSelectAll": "[Šéļéçţ åļļ~~]",
   "trashSelected": "[{count, plural, one{{count} îţéɱ šéļéçţéð} other{{count} îţéɱš šéļéçţéð}} · {size}~~~~~]",
   "trashBarLabel": "[Šéļéçţéð îţéɱš~~~]",

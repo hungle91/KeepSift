@@ -189,6 +189,7 @@
   "categoryAudioNoAccessBody": "Нужен только для этого списка. Остальное приложение работает как обычно.",
   "categoryEmptyAudioTitle": "Аудиофайлов пока нет",
   "categoryEmptyAudioBody": "Аудиофайлы с этого телефона появятся здесь.",
+  "categoryItemAudio": "Аудиофайл",
   "trashSelectAll": "Выбрать все",
   "trashSelected": "{count, plural, one{Выбран {count} элемент} few{Выбрано {count} элемента} many{Выбрано {count} элементов} other{Выбрано {count} элемента}} · {size}",
   "trashBarLabel": "Выбранные элементы",

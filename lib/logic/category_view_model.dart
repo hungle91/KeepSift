@@ -73,6 +73,48 @@ class CategoryViewModel extends ChangeNotifier {
 
   bool isSelected(int id) => _selected.contains(id);
 
+  /// Audio is view only until it can be cleaned up (#126).
+  bool get selectable => kind != CategoryKind.audio;
+
+  /// Limited access covers photos and videos, never audio.
+  bool get showsLimitedBanner => kind != CategoryKind.audio;
+
+  /// Set when audio access could not be read at all, so the screen shows
+  /// "not allowed" rather than grey blocks forever.
+  var _accessUnreadable = false;
+
+  /// Whether access hides the list; MediaStore would show only KeepSift's own
+  /// files.
+  bool get accessDenied => switch (_access.state) {
+    MediaPermission.denied || MediaPermission.permanentlyDenied => true,
+    null => _accessUnreadable,
+    _ => false,
+  };
+
+  /// Reads the list once access allows it. Audio access is read first and,
+  /// with [ask], asked for once while plainly denied (§5.1).
+  Future<void> open({bool ask = false}) async {
+    if (kind == CategoryKind.audio) {
+      await _access.refresh();
+      if (ask && _access.state == MediaPermission.denied) {
+        await _access.grant();
+      }
+      _accessUnreadable = _access.state == null;
+      if (_access.state != MediaPermission.granted) return _notify();
+    }
+    _opened = true;
+    if (!accessDenied) await refresh();
+  }
+
+  /// The list was asked for at least once; until then access changes read nothing.
+  var _opened = false;
+
+  /// The allow-access button: the system dialog or app settings, then a read.
+  Future<void> grantAccess() async {
+    await _access.grant();
+    await open();
+  }
+
   void toggle(int id) {
     if (!_selected.remove(id)) _selected.add(id);
     _notify();
@@ -91,6 +133,7 @@ class CategoryViewModel extends ChangeNotifier {
       _reading ??= _read().whenComplete(() => _reading = null);
 
   Future<void> _read() async {
+    _opened = true;
     if (_failed) {
       _failed = false;
       _notify();
@@ -153,12 +196,13 @@ class CategoryViewModel extends ChangeNotifier {
     if (_hasMore && items.length < pageSize) unawaited(refresh());
   }
 
-  /// Access decides which items MediaStore shows, so a change reads again.
-  /// For audio this is audio access.
+  /// Access decides which items MediaStore shows, so a change reads again,
+  /// unless it hides the list.
   void _onAccess() {
-    final changed = _seenAccess != _access.state;
+    if (_seenAccess == _access.state) return;
     _seenAccess = _access.state;
-    if (changed && (_items != null || _failed)) unawaited(refresh());
+    _notify();
+    if (_opened && !accessDenied) unawaited(refresh());
   }
 
   void _notify() {

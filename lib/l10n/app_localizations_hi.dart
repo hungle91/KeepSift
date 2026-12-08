@@ -922,6 +922,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get categoryEmptyAudioBody => 'इस फ़ोन की ऑडियो फ़ाइलें यहाँ दिखेंगी।';
 
   @override
+  String get categoryItemAudio => 'ऑडियो फ़ाइल';
+
+  @override
   String get trashSelectAll => 'सभी चुनें';
 
   @override

@@ -933,6 +933,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Audiodateien auf diesem Telefon erscheinen hier.';
 
   @override
+  String get categoryItemAudio => 'Audiodatei';
+
+  @override
   String get trashSelectAll => 'Alle auswählen';
 
   @override

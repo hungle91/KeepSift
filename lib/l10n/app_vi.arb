@@ -189,6 +189,7 @@
   "categoryAudioNoAccessBody": "Chỉ dùng cho danh mục này. Phần khác của app vẫn chạy bình thường.",
   "categoryEmptyAudioTitle": "Chưa có tệp âm thanh",
   "categoryEmptyAudioBody": "Tệp âm thanh trên máy sẽ hiện ở đây.",
+  "categoryItemAudio": "Tệp âm thanh",
   "trashSelectAll": "Chọn tất cả",
   "trashSelected": "{count, plural, other{Đã chọn {count} mục}} · {size}",
   "trashBarLabel": "Mục đã chọn",

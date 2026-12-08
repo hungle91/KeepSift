@@ -189,6 +189,7 @@
   "categoryAudioNoAccessBody": "この一覧にのみ使います。アプリのほかの機能はそのまま使えます。",
   "categoryEmptyAudioTitle": "音声ファイルはまだありません",
   "categoryEmptyAudioBody": "このスマートフォンの音声ファイルがここに表示されます。",
+  "categoryItemAudio": "音声ファイル",
   "trashSelectAll": "すべて選択",
   "trashSelected": "{count, plural, other{{count} 件を選択中}} · {size}",
   "trashBarLabel": "選択した項目",

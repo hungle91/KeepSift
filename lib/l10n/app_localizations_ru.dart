@@ -982,6 +982,9 @@ class AppLocalizationsRu extends AppLocalizations {
       'Аудиофайлы с этого телефона появятся здесь.';
 
   @override
+  String get categoryItemAudio => 'Аудиофайл';
+
+  @override
   String get trashSelectAll => 'Выбрать все';
 
   @override

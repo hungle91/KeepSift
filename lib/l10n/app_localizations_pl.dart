@@ -987,6 +987,9 @@ class AppLocalizationsPl extends AppLocalizations {
       'Pliki dźwiękowe z tego telefonu pojawią się tutaj.';
 
   @override
+  String get categoryItemAudio => 'Plik dźwiękowy';
+
+  @override
   String get trashSelectAll => 'Zaznacz wszystko';
 
   @override

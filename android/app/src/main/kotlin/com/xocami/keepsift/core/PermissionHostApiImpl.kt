@@ -24,17 +24,19 @@ class PermissionHostApiImpl(private val activity: Activity) : PermissionHostApi 
         val state = activity.visualAccess()
         if (state == MediaPermission.GRANTED) return state
         // Limited access reads it too, to record the rationale its first answer shows.
-        val gone = dialogGone(visualPermissions().first(), MEDIA_REFUSED)
+        val gone = mediaDialogGone()
         return if (state == MediaPermission.DENIED && gone) MediaPermission.PERMANENTLY_DENIED else state
     }
 
     override fun mediaNeedsSettings(): Boolean =
-        activity.visualAccess() != MediaPermission.GRANTED && dialogGone(visualPermissions().first(), MEDIA_REFUSED)
+        activity.visualAccess() != MediaPermission.GRANTED && mediaDialogGone()
 
     // The system asks for a rationale from the first refusal, or the first limited answer, until the last, after
     // which its dialog is gone, or with limited access offers only the photo picker.
     // A dismissed first dialog leaves no rationale either, so only a rationale seen before means the dialog is gone.
     // The flag outlives a later grant: a dialog that may still show is better answered by settings than not at all.
+    private fun mediaDialogGone() = dialogGone(visualPermissions().first(), MEDIA_REFUSED)
+
     private fun dialogGone(permission: String, refusedKey: String): Boolean {
         if (activity.shouldShowRequestPermissionRationale(permission)) {
             prefs.edit().putBoolean(refusedKey, true).apply()

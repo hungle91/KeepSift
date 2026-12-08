@@ -189,6 +189,7 @@
   "categoryAudioNoAccessBody": "이 목록에만 사용됩니다. 앱의 다른 기능은 그대로 작동합니다.",
   "categoryEmptyAudioTitle": "아직 오디오 파일이 없습니다",
   "categoryEmptyAudioBody": "이 휴대전화의 오디오 파일이 여기에 표시됩니다.",
+  "categoryItemAudio": "오디오 파일",
   "trashSelectAll": "모두 선택",
   "trashSelected": "{count, plural, other{항목 {count}개 선택됨}} · {size}",
   "trashBarLabel": "선택한 항목",

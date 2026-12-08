@@ -933,6 +933,9 @@ class AppLocalizationsNl extends AppLocalizations {
       'Audiobestanden op deze telefoon verschijnen hier.';
 
   @override
+  String get categoryItemAudio => 'Audiobestand';
+
+  @override
   String get trashSelectAll => 'Alles selecteren';
 
   @override

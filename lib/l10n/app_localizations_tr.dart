@@ -927,6 +927,9 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bu telefondaki ses dosyaları burada görünür.';
 
   @override
+  String get categoryItemAudio => 'Ses dosyası';
+
+  @override
   String get trashSelectAll => 'Tümünü seç';
 
   @override

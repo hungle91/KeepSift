@@ -854,6 +854,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get categoryEmptyAudioBody => '이 휴대전화의 오디오 파일이 여기에 표시됩니다.';
 
   @override
+  String get categoryItemAudio => '오디오 파일';
+
+  @override
   String get trashSelectAll => '모두 선택';
 
   @override

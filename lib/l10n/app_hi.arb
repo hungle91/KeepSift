@@ -189,6 +189,7 @@
   "categoryAudioNoAccessBody": "सिर्फ़ इस सूची के लिए। ऐप का बाकी हिस्सा पहले की तरह चलता है।",
   "categoryEmptyAudioTitle": "अभी कोई ऑडियो फ़ाइल नहीं है",
   "categoryEmptyAudioBody": "इस फ़ोन की ऑडियो फ़ाइलें यहाँ दिखेंगी।",
+  "categoryItemAudio": "ऑडियो फ़ाइल",
   "trashSelectAll": "सभी चुनें",
   "trashSelected": "{count, plural, one{{count} आइटम चुना गया} other{{count} आइटम चुने गए}} · {size}",
   "trashBarLabel": "चुने गए आइटम",

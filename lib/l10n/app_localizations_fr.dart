@@ -966,6 +966,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les fichiers audio de ce téléphone apparaîtront ici.';
 
   @override
+  String get categoryItemAudio => 'Fichier audio';
+
+  @override
   String get trashSelectAll => 'Tout sélectionner';
 
   @override

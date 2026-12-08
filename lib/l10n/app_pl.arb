@@ -189,6 +189,7 @@
   "categoryAudioNoAccessBody": "Tylko dla tej listy. Reszta aplikacji działa normalnie.",
   "categoryEmptyAudioTitle": "Brak plików dźwiękowych",
   "categoryEmptyAudioBody": "Pliki dźwiękowe z tego telefonu pojawią się tutaj.",
+  "categoryItemAudio": "Plik dźwiękowy",
   "trashSelectAll": "Zaznacz wszystko",
   "trashSelected": "{count, plural, one{Wybrano {count} element} few{Wybrano {count} elementy} many{Wybrano {count} elementów} other{Wybrano {count} elementu}} · {size}",
   "trashBarLabel": "Zaznaczone elementy",
