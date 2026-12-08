@@ -130,6 +130,11 @@ Future<void> _run(BuildContext context, {required bool delete}) async {
   final results = context.read<ResultsViewModel>();
   final messenger = ScaffoldMessenger.of(context);
   final l10n = AppLocalizations.of(context);
+  // Audio is in no group on S04, so restoring only audio leaves S04 as it is.
+  final audio = {
+    for (final item in model.items)
+      if (item.kind == CategoryKind.audio) item.id,
+  };
   final outcome = await (delete
       ? model.deleteSelected()
       : model.restoreSelected());
@@ -138,7 +143,7 @@ Future<void> _run(BuildContext context, {required bool delete}) async {
     if (delete) {
       // A photo another app moved to the trash may still be in a group on S04.
       results.removeItems(outcome.doneIds);
-    } else {
+    } else if (outcome.doneIds.any((id) => !audio.contains(id))) {
       unawaited(results.reload());
     }
   }
@@ -253,29 +258,13 @@ class _Row extends StatelessWidget {
             child: Row(
               spacing: 12,
               children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(Radii.sm),
-                  child: ColoredBox(
-                    color: theme.colorScheme.surfaceContainerHigh,
-                    child: SizedBox.square(
-                      dimension: 56,
-                      child: MediaImage(
-                        item.id,
-                        video: item.isVideo,
-                        iconOnError: true,
-                      ),
-                    ),
-                  ),
-                ),
+                ListThumb(item.id, item.kind),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        item.name ??
-                            (item.isVideo
-                                ? l10n.trashItemVideo
-                                : l10n.trashItemPhoto),
+                        item.name ?? unnamedItem(l10n, item.kind),
                         style: theme.textTheme.bodyLarge,
                       ),
                       Text(

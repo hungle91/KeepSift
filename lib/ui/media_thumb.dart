@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../data/core_api.g.dart';
 import '../data/media_repository.dart';
 import '../l10n/app_localizations.dart';
 import 'theme.dart';
@@ -155,6 +156,46 @@ class _Tile extends StatelessWidget {
     );
   }
 }
+
+/// Audio files have no picture; this stands in for one (DESIGN_SYSTEM).
+const audioIcon = Icons.audiotrack;
+
+/// The 56 dp picture at the start of a list row (S07, S10): the thumbnail of a
+/// photo or video, the audio icon for audio, which has none.
+class ListThumb extends StatelessWidget {
+  const ListThumb(this.mediaId, this.kind, {super.key});
+
+  final int mediaId;
+  final CategoryKind kind;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(Radii.sm),
+      child: ColoredBox(
+        color: scheme.surfaceContainerHigh,
+        child: SizedBox.square(
+          dimension: 56,
+          child: kind == CategoryKind.audio
+              ? Icon(audioIcon, color: scheme.onSurfaceVariant)
+              : MediaImage(
+                  mediaId,
+                  video: kind == CategoryKind.video,
+                  iconOnError: true,
+                ),
+        ),
+      ),
+    );
+  }
+}
+
+/// What a list row calls an item MediaStore gives no file name.
+String unnamedItem(AppLocalizations l10n, CategoryKind kind) => switch (kind) {
+  CategoryKind.image => l10n.trashItemPhoto,
+  CategoryKind.video => l10n.trashItemVideo,
+  CategoryKind.audio => l10n.categoryItemAudio,
+};
 
 /// The thumbnail of a photo, cropped to fill. With [iconOnError] a failed
 /// thumbnail draws an icon; otherwise it stays blank.

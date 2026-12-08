@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../data/cleanup_repository.dart';
+import '../data/core_api.g.dart' show CategoryKind;
 import '../data/storage_repository.dart';
 import '../l10n/app_localizations.dart';
 import '../logic/category_view_model.dart';
@@ -33,7 +34,8 @@ Future<void> runCleanup(BuildContext context, CleanupAction action) {
 
 /// As [runCleanup], for the selection of S07. S04 may hold the same photos in
 /// a group, so it drops them too; after an undo it reads the stored result
-/// again, as after a restore on S10.
+/// again, as after a restore on S10. Audio is in no group, so S04 keeps its
+/// state then.
 Future<void> runCategoryCleanup(
   BuildContext context,
   CleanupAction action,
@@ -50,7 +52,7 @@ Future<void> runCategoryCleanup(
     },
     onRestored: (_) {
       unawaited(category.refresh());
-      unawaited(results.reload());
+      if (category.kind != CategoryKind.audio) unawaited(results.reload());
     },
   );
 }

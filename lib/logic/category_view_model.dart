@@ -73,9 +73,6 @@ class CategoryViewModel extends ChangeNotifier {
 
   bool isSelected(int id) => _selected.contains(id);
 
-  /// Audio is view only until it can be cleaned up (#126).
-  bool get selectable => kind != CategoryKind.audio;
-
   /// Limited access covers photos and videos, never audio.
   bool get showsLimitedBanner => kind != CategoryKind.audio;
 

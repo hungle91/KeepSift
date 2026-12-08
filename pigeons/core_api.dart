@@ -102,11 +102,12 @@ class CategoryPage {
   int? totalBytes;
 }
 
-/// A photo or video in the system trash, as far as this app can read it (§5.4).
+/// A photo, video or audio file in the system trash, as far as this app can
+/// read it (§5.4).
 class TrashItem {
-  TrashItem(this.id, this.isVideo, this.sizeBytes, this.expiresAtMillis, this.name);
+  TrashItem(this.id, this.kind, this.sizeBytes, this.expiresAtMillis, this.name);
   int id;
-  bool isVideo;
+  CategoryKind kind;
   int sizeBytes;
 
   /// When the system deletes it; null when MediaStore does not say.

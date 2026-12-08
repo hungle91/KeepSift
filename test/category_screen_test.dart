@@ -414,9 +414,7 @@ void main() {
   }
 
   group('audio', () {
-    testWidgets('opening asks once; granted lists by size, view only', (
-      tester,
-    ) async {
+    testWidgets('opening asks once; granted lists by size', (tester) async {
       final permissions = FakePermissions();
       final media = audioMedia(tracks(2));
       await openCategory(
@@ -432,12 +430,66 @@ void main() {
       expect(find.text('Audio · ${formatSize(en, 179997000)}'), findsOneWidget);
       expect(file('Track_1.mp3'), findsOneWidget);
       expect(find.byIcon(Icons.audiotrack), findsNWidgets(2));
-      expect(find.byType(Checkbox), findsNothing);
+      expect(find.byType(Checkbox), findsNWidgets(2));
       expect(find.byType(WhatIfBar), findsNothing);
 
       await tester.tap(file('Track_2.mp3'));
       await tester.pumpAndSettle();
       expect(media.opened, [(id: 2, kind: CategoryKind.audio)]);
+    });
+
+    testWidgets('picked audio moves to the trash and opens S09', (
+      tester,
+    ) async {
+      final cleanup = FakeCleanupRepository();
+      await openCategory(
+        tester,
+        kind: CategoryKind.audio,
+        media: audioMedia(tracks(3)),
+        permissions: FakePermissions()..audioState = MediaPermission.granted,
+        cleanup: cleanup,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(checkboxOf('Track_2.mp3'));
+      await tester.pumpAndSettle();
+      expect(tester.widget<WhatIfBar>(find.byType(WhatIfBar)).count, 1);
+
+      await tester.tap(find.text(en.whatIfTrashButton));
+      await tester.pumpAndSettle();
+
+      expect(cleanup.calls, [
+        [2],
+      ]);
+      expect(cleanup.actions, [CleanupAction.trash]);
+      expect(find.text('Done'), findsOneWidget);
+    });
+
+    testWidgets('Undo on S09 restores audio and reads the list again', (
+      tester,
+    ) async {
+      final cleanup = FakeCleanupRepository();
+      final media = audioMedia(tracks(2));
+      await openCategory(
+        tester,
+        kind: CategoryKind.audio,
+        media: media,
+        permissions: FakePermissions()..audioState = MediaPermission.granted,
+        cleanup: cleanup,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(checkboxOf('Track_1.mp3'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(en.whatIfTrashButton));
+      await tester.pumpAndSettle();
+      final reads = media.pageCalls.length;
+
+      await tester.tap(find.widgetWithText(OutlinedButton, 'Undo'));
+      await tester.pumpAndSettle();
+
+      expect(cleanup.restoreCalls, [
+        [1],
+      ]);
+      expect(media.pageCalls.length, reads + 1);
     });
 
     testWidgets('already granted asks nothing; no photo banner', (

@@ -25,7 +25,6 @@ const _prefetch = 20;
 /// What S07 says and draws for one kind.
 typedef _KindText = ({
   String label,
-  String item,
   IconData icon,
   String emptyTitle,
   String emptyBody,
@@ -37,7 +36,6 @@ typedef _KindText = ({
 _KindText _textOf(CategoryKind kind, AppLocalizations l10n) => switch (kind) {
   CategoryKind.image => (
     label: l10n.categoryImages,
-    item: l10n.trashItemPhoto,
     icon: Icons.image,
     emptyTitle: l10n.categoryEmptyPhotosTitle,
     emptyBody: l10n.categoryEmptyPhotosBody,
@@ -47,7 +45,6 @@ _KindText _textOf(CategoryKind kind, AppLocalizations l10n) => switch (kind) {
   ),
   CategoryKind.video => (
     label: l10n.categoryVideos,
-    item: l10n.trashItemVideo,
     icon: Icons.play_arrow,
     emptyTitle: l10n.categoryEmptyVideosTitle,
     emptyBody: l10n.categoryEmptyVideosBody,
@@ -57,18 +54,17 @@ _KindText _textOf(CategoryKind kind, AppLocalizations l10n) => switch (kind) {
   ),
   CategoryKind.audio => (
     label: l10n.categoryAudio,
-    item: l10n.categoryItemAudio,
-    icon: Icons.audiotrack,
+    icon: audioIcon,
     emptyTitle: l10n.categoryEmptyAudioTitle,
     emptyBody: l10n.categoryEmptyAudioBody,
-    noAccessIcon: Icons.audiotrack,
+    noAccessIcon: audioIcon,
     noAccessTitle: l10n.categoryAudioNoAccessTitle,
     noAccessBody: l10n.categoryAudioNoAccessBody,
   ),
 };
 
-/// S07 for photos, videos or audio (SCREENS S07). Audio is view only: it asks
-/// for audio access when it opens and has no selection.
+/// S07 for photos, videos or audio (SCREENS S07). Audio asks for audio access
+/// when it opens.
 class CategoryScreen extends StatefulWidget {
   const CategoryScreen(this.kind, {super.key});
 
@@ -234,8 +230,6 @@ class _CategoryScreenState extends State<CategoryScreen>
         return _Row(
           item,
           kind: widget.kind,
-          text: text,
-          selectable: _model.selectable,
           selected: _model.isSelected(item.media.id),
           onToggle: () => _model.toggle(item.media.id),
         );
@@ -307,16 +301,12 @@ class _Row extends StatelessWidget {
   const _Row(
     this.item, {
     required this.kind,
-    required this.text,
-    required this.selectable,
     required this.selected,
     required this.onToggle,
   });
 
   final CategoryItem item;
   final CategoryKind kind;
-  final _KindText text;
-  final bool selectable;
   final bool selected;
   final VoidCallback onToggle;
 
@@ -342,7 +332,7 @@ class _Row extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final media = item.media;
-    final name = item.name ?? text.item;
+    final name = item.name ?? unnamedItem(l10n, kind);
     final date = DateFormat.yMd(l10n.localeName)
         .format(DateTime.fromMillisecondsSinceEpoch(media.dateMillis));
     return Row(
@@ -357,25 +347,7 @@ class _Row extends StatelessWidget {
                 child: Row(
                   spacing: 12,
                   children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(Radii.sm),
-                      child: ColoredBox(
-                        color: theme.colorScheme.surfaceContainerHigh,
-                        child: SizedBox.square(
-                          dimension: 56,
-                          child: kind == CategoryKind.audio
-                              ? Icon(
-                                  text.icon,
-                                  color: theme.colorScheme.onSurfaceVariant,
-                                )
-                              : MediaImage(
-                                  media.id,
-                                  video: kind == CategoryKind.video,
-                                  iconOnError: true,
-                                ),
-                        ),
-                      ),
-                    ),
+                    ListThumb(media.id, kind),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -405,12 +377,11 @@ class _Row extends StatelessWidget {
             ),
           ),
         ),
-        if (selectable)
-          Checkbox(
-            value: selected,
-            onChanged: (_) => onToggle(),
-            semanticLabel: l10n.categorySelectItem(name),
-          ),
+        Checkbox(
+          value: selected,
+          onChanged: (_) => onToggle(),
+          semanticLabel: l10n.categorySelectItem(name),
+        ),
       ],
     );
   }
