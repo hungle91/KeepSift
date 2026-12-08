@@ -4,7 +4,9 @@ import 'package:keepsift/data/history_repository.dart';
 import 'package:keepsift/data/privacy_policy.dart';
 import 'package:keepsift/data/settings_repository.dart';
 import 'package:keepsift/l10n/app_localizations.dart';
+import 'package:keepsift/data/entitlement_repository.dart';
 import 'package:keepsift/logic/ads_service.dart';
+import 'package:keepsift/logic/entitlement_view_model.dart';
 import 'package:keepsift/logic/locale_view_model.dart';
 import 'package:keepsift/logic/settings_view_model.dart';
 import 'package:keepsift/ui/history_screen.dart';
@@ -15,6 +17,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'support/fake_billing.dart';
 import 'support/fake_consent_client.dart';
 import 'support/fake_history.dart';
 import 'support/fake_locale.dart';
@@ -24,6 +27,7 @@ late SharedPreferences prefs;
 late SettingsViewModel model;
 late FakeConsentClient consent;
 late AdsService ads;
+EntitlementViewModel? entitlement;
 var online = true;
 final opened = <Uri>[];
 
@@ -58,6 +62,7 @@ Future<void> openSettings(
         ),
         ChangeNotifierProvider<SettingsViewModel?>.value(value: model),
         ChangeNotifierProvider<AdsService?>.value(value: ads),
+        ChangeNotifierProvider<EntitlementViewModel?>.value(value: entitlement),
         ChangeNotifierProvider(
           create: (_) =>
               LocaleViewModel(FakeLocaleRepository(appLocale), appLocale),
@@ -85,6 +90,7 @@ void main() {
     opened.clear();
     consent = FakeConsentClient();
     ads = AdsService(consent);
+    entitlement = null;
     model = SettingsViewModel(
       SettingsRepository(prefs),
       isOnline: () async => online,
@@ -213,6 +219,20 @@ void main() {
     await tester.pump();
 
     expect(consent.calls.last, 'options');
+  });
+
+  testWidgets('Pro hides Ad privacy choices', (tester) async {
+    await prefs.setBool('pro_owned', true);
+    entitlement = EntitlementViewModel(
+      EntitlementRepository(FakeBilling(), FakePlayPurchases(), prefs),
+    );
+    addTearDown(entitlement!.dispose);
+    consent.optionsRequired = true;
+    await ads.start();
+    await openSettings(tester);
+
+    expect(entitlement!.isPro, isTrue);
+    expect(adChoices, findsNothing);
   });
 
   testWidgets('Ad privacy choices offline shows its banner and retries', (

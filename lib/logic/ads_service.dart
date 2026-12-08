@@ -4,10 +4,14 @@ import '../data/consent_client.dart';
 
 /// UMP and Mobile Ads start-up (SD §7.1, §8). [start] runs once S02 shows,
 /// never on S01, and the Mobile Ads SDK starts only once UMP allows ads.
+/// Pro has no ads, so neither UMP nor the SDK runs for it (§8).
 class AdsService extends ChangeNotifier {
-  AdsService(this._client);
+  AdsService(this._client, {bool Function()? isPro}) : _isPro = isPro ?? _free;
 
   final ConsentClient _client;
+  final bool Function() _isPro;
+
+  static bool _free() => false;
 
   bool _started = false;
   bool _initialized = false;
@@ -16,7 +20,7 @@ class AdsService extends ChangeNotifier {
   bool privacyOptionsRequired = false;
 
   Future<void> start() async {
-    if (_started) return;
+    if (_started || _isPro()) return;
     _started = true;
     try {
       await _client.update();

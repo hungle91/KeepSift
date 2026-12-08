@@ -79,4 +79,17 @@ void main() {
 
     expect(model.privacyOptionsRequired, isTrue);
   });
+
+  test('Pro runs neither UMP nor Mobile Ads', () async {
+    var pro = true;
+    model = AdsService(consent, isPro: () => pro);
+    await model.start();
+
+    expect(consent.calls, isEmpty);
+
+    pro = false;
+    await model.start();
+
+    expect(consent.calls, ['update', 'form', 'init']);
+  });
 }
