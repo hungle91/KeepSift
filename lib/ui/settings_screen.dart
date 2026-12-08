@@ -84,7 +84,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                         OfflineLink.adChoices => l10n.settingsAdChoicesOffline,
                       },
                       actionLabel: l10n.retryButton,
-                      onAction: model.retryOffline,
+                      onAction: () => model.retryOffline(l10n.localeName),
                     ),
                   ),
                 if (entitlement != null) ...[
@@ -137,7 +137,10 @@ class _SettingsScreenState extends State<SettingsScreen>
                     title: l10n.settingsAdChoices,
                     onTap: model.openAdChoices,
                   ),
-                _Row(title: l10n.onboardingPolicyLink, onTap: model.openPolicy),
+                _Row(
+                  title: l10n.onboardingPolicyLink,
+                  onTap: () => model.openPolicy(l10n.localeName),
+                ),
                 _Row(
                   title: l10n.translationReportTitle,
                   onTap: () => model.reportTranslation(l10n),
