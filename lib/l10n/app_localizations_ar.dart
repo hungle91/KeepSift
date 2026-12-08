@@ -351,6 +351,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get suggestionDuplicatesBody => 'نتيجة آخر عملية فحص';
 
   @override
+  String suggestionTrashTitle(String size) {
+    return 'سلة المهملات تحتفظ بـ $size';
+  }
+
+  @override
+  String get suggestionTrashBody => 'ما زالت تشغل مساحة حتى تحذفها نهائيًا';
+
+  @override
   String get neverScannedTitle => 'لم يتم الفحص بعد';
 
   @override
@@ -590,6 +598,14 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get otherSheetLimitedWarning =>
       'ما زال هذا الجزء يتضمن صورًا وصوتًا لا يُسمح للتطبيق بالوصول إليها.';
+
+  @override
+  String get otherSheetPhotosWarning =>
+      'ما زال هذا الجزء يتضمن صورًا وفيديوهات لا يُسمح للتطبيق بالوصول إليها.';
+
+  @override
+  String get otherSheetAudioWarning =>
+      'ما زال هذا الجزء يتضمن صوتًا لا يُسمح للتطبيق بالوصول إليه.';
 
   @override
   String get otherSheetGotIt => 'فهمت';

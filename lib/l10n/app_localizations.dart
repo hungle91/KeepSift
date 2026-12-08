@@ -552,6 +552,18 @@ abstract class AppLocalizations {
   /// **'From the last scan'**
   String get suggestionDuplicatesBody;
 
+  /// Title of the outlined card on Home that opens the Trash tab, shown while the system trash holds items. {size} is the size still held, already formatted (e.g. 1.2 GB). Wraps. Max 50 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Trash holds {size}'**
+  String suggestionTrashTitle(String size);
+
+  /// One line under the title of the trash card on Home: the items still use space until they are deleted for good. Wraps. Max 60 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Still takes up space until you delete it for good'**
+  String get suggestionTrashBody;
+
   /// Title of the card on Home shown before any scan has finished. Max 34 characters.
   ///
   /// In en, this message translates to:
@@ -834,11 +846,23 @@ abstract class AppLocalizations {
   /// **'KeepSift does not ask for permission to list this part.'**
   String get otherSheetNoListing;
 
-  /// Text of the Other sheet on Home (SYSTEM_DESIGN §5.2). Wraps. Max 120 characters.
+  /// Text of the Other sheet on Home (SYSTEM_DESIGN §5.2) when photo access is limited and audio access is missing. Wraps. Max 120 characters.
   ///
   /// In en, this message translates to:
   /// **'It still includes photos and audio the app is not allowed to see.'**
   String get otherSheetLimitedWarning;
+
+  /// Text of the Other sheet on Home (SYSTEM_DESIGN §5.2) when photo access is limited and audio access is granted. Wraps. Max 120 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'It still includes photos and videos the app is not allowed to see.'**
+  String get otherSheetPhotosWarning;
+
+  /// Text of the Other sheet on Home (SYSTEM_DESIGN §5.2) when only audio access is missing. Wraps. Max 120 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'It still includes audio the app is not allowed to see.'**
+  String get otherSheetAudioWarning;
 
   /// Text of the Other sheet on Home (SYSTEM_DESIGN §5.2). Wraps. Max 120 characters.
   ///

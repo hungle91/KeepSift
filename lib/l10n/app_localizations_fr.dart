@@ -332,6 +332,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get suggestionDuplicatesBody => 'Résultat de la dernière analyse';
 
   @override
+  String suggestionTrashTitle(String size) {
+    return 'La corbeille conserve $size';
+  }
+
+  @override
+  String get suggestionTrashBody =>
+      'Occupe encore de la place jusqu’à la suppression définitive';
+
+  @override
   String get neverScannedTitle => 'Pas encore analysé';
 
   @override
@@ -558,6 +567,14 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get otherSheetLimitedWarning =>
       'Cette partie comprend encore des photos et de l\'audio que l\'app n\'est pas autorisée à voir.';
+
+  @override
+  String get otherSheetPhotosWarning =>
+      'Cette partie comprend encore des photos et des vidéos que l\'app n\'est pas autorisée à voir.';
+
+  @override
+  String get otherSheetAudioWarning =>
+      'Cette partie comprend encore de l\'audio que l\'app n\'est pas autorisée à voir.';
 
   @override
   String get otherSheetGotIt => 'Compris';

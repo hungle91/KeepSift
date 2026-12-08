@@ -30,7 +30,7 @@ Thẻ kết quả đọc từ kết quả quét đã lưu (số nhóm và dung l
 | Trạng thái | Hiển thị |
 |---|---|
 | Thành công | Như trên |
-| Rỗng (chưa quét) | Thẻ "Chưa quét lần nào" thay các thẻ gợi ý; quét xong mà không có nhóm thì thẻ "Không có ảnh trùng". Thẻ thùng rác ẩn khi thùng rác trống |
+| Rỗng (chưa quét) | Thẻ "Chưa quét lần nào" thay thẻ kết quả quét; quét xong mà không có nhóm thì thẻ "Không có ảnh trùng". Thẻ thùng rác (viền) vẫn hiện dưới đó khi thùng rác có mục, kể cả chưa quét; ẩn khi thùng rác trống |
 | Loading | Khung xám theo bố cục, chỉ hiện sau 1 giây; giữ nút Quét ẩn đến khi biết quyền; đọc quyền lỗi lần đầu thì tính là chưa có quyền `[DECISION]` |
 | Đang quét | Thẻ tiến trình trên cùng; nút đổi thành "Xem tiến trình" |
 | Chưa có quyền | Vẫn hiện tổng và dung lượng trống; `StateView` kèm "Cấp quyền" thay danh mục và nút Quét |
@@ -185,7 +185,7 @@ Tính năng: F11. Mockup: [s08-other.html](prototype/s08-other.html).
 
 - **Bố cục:** bottom sheet: tổng, cách tính, gồm những gì, vì sao không liệt kê được.
 - **Trạng thái:** thêm đoạn cảnh báo và "Cho phép tất cả" khi quyền giới hạn hoặc thiếu quyền âm thanh. Không có loading hay lỗi (số liệu đã có từ S02).
-- **Đã dựng** `[DECISION]`: "Cho phép tất cả" chỉ hiện khi quyền ảnh giới hạn; quyền âm thanh chỉ xin từ S07 (#58).
+- **Đã dựng** `[DECISION]`: "Cho phép tất cả" chỉ hiện khi quyền ảnh giới hạn. Chỉ thiếu quyền âm thanh thì sheet có đoạn cảnh báo và "Đã hiểu", không có nút xin quyền: quyền âm thanh chỉ xin khi mở mục Âm thanh ở S07 (#58). Câu cảnh báo nói đúng phần app chưa thấy: ảnh và video (quyền ảnh giới hạn), âm thanh (thiếu quyền âm thanh), hoặc ảnh và âm thanh (cả hai). Các nút xếp cột, rộng hết sheet, cao tối thiểu 48dp; lề sheet 24 trên, 16 hai bên và dưới.
 - **Tương tác:** vuốt xuống, chạm nền hoặc "Đã hiểu" để đóng.
 
 ## S10 – Thùng rác

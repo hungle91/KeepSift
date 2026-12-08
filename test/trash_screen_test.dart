@@ -168,7 +168,8 @@ void main() {
     final cleanup = FakeCleanupRepository();
     await openTrash(tester, cleanup: cleanup);
     await tester.pumpAndSettle();
-    expect(cleanup.trashReads, 1);
+    // Home, built in the same shell, reads the trash on its own.
+    final opened = cleanup.trashReads;
 
     cleanup.trashContents = [trashed(1, name: 'IMG_1.jpg')];
     await tester.tap(inBar('Home'));
@@ -176,7 +177,7 @@ void main() {
     await tester.tap(inBar('Trash'));
     await tester.pumpAndSettle();
 
-    expect(cleanup.trashReads, 2);
+    expect(cleanup.trashReads, opened + 1);
     expect(find.text('IMG_1.jpg'), findsOneWidget);
   });
 

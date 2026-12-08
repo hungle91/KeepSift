@@ -26,6 +26,10 @@ class AppShell extends StatefulWidget {
   static Route<void> page({required int tab}) =>
       MaterialPageRoute(builder: (_) => AppShell(initialTab: tab));
 
+  /// Switches the shell [context] sits in to [tab], for a screen inside a tab.
+  static void select(BuildContext context, int tab) =>
+      context.findAncestorStateOfType<_AppShellState>()!._select(tab);
+
   /// One per tab. Replaced only by tests, which need content that scrolls.
   final List<Widget> screens;
   final int initialTab;

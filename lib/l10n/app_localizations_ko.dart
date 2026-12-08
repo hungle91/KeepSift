@@ -289,6 +289,14 @@ class AppLocalizationsKo extends AppLocalizations {
   String get suggestionDuplicatesBody => '마지막 검사 결과';
 
   @override
+  String suggestionTrashTitle(String size) {
+    return '휴지통에 $size 남아 있음';
+  }
+
+  @override
+  String get suggestionTrashBody => '완전히 삭제하기 전까지 공간을 차지합니다';
+
+  @override
   String get neverScannedTitle => '아직 검사하지 않음';
 
   @override
@@ -494,6 +502,14 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get otherSheetLimitedWarning =>
       '이 부분에는 앱이 볼 수 없도록 허용되지 않은 사진과 오디오가 아직 포함되어 있습니다.';
+
+  @override
+  String get otherSheetPhotosWarning =>
+      '이 부분에는 앱이 볼 수 없도록 허용되지 않은 사진과 동영상이 아직 포함되어 있습니다.';
+
+  @override
+  String get otherSheetAudioWarning =>
+      '이 부분에는 앱이 볼 수 없도록 허용되지 않은 오디오가 아직 포함되어 있습니다.';
 
   @override
   String get otherSheetGotIt => '확인';

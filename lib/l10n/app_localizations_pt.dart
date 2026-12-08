@@ -329,6 +329,15 @@ class AppLocalizationsPt extends AppLocalizations {
   String get suggestionDuplicatesBody => 'Resultado da última verificação';
 
   @override
+  String suggestionTrashTitle(String size) {
+    return 'A lixeira guarda $size';
+  }
+
+  @override
+  String get suggestionTrashBody =>
+      'Continua ocupando espaço até você excluir definitivamente';
+
+  @override
   String get neverScannedTitle => 'Ainda não verificado';
 
   @override
@@ -554,6 +563,14 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get otherSheetLimitedWarning =>
       'Esta parte ainda inclui fotos e áudio que o app não tem permissão para ver.';
+
+  @override
+  String get otherSheetPhotosWarning =>
+      'Esta parte ainda inclui fotos e vídeos que o app não tem permissão para ver.';
+
+  @override
+  String get otherSheetAudioWarning =>
+      'Esta parte ainda inclui áudio que o app não tem permissão para ver.';
 
   @override
   String get otherSheetGotIt => 'Entendi';

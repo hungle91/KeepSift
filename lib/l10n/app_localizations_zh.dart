@@ -289,6 +289,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get suggestionDuplicatesBody => '上次扫描的结果';
 
   @override
+  String suggestionTrashTitle(String size) {
+    return '回收站占用 $size';
+  }
+
+  @override
+  String get suggestionTrashBody => '在彻底删除前仍占用空间';
+
+  @override
   String get neverScannedTitle => '尚未扫描';
 
   @override
@@ -492,6 +500,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get otherSheetLimitedWarning => '这部分仍包含应用无权查看的照片和音频。';
+
+  @override
+  String get otherSheetPhotosWarning => '这部分仍包含应用无权查看的照片和视频。';
+
+  @override
+  String get otherSheetAudioWarning => '这部分仍包含应用无权查看的音频。';
 
   @override
   String get otherSheetGotIt => '知道了';
@@ -1219,6 +1233,14 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   String get suggestionDuplicatesBody => '上次掃描的結果';
 
   @override
+  String suggestionTrashTitle(String size) {
+    return '垃圾桶仍佔用 $size';
+  }
+
+  @override
+  String get suggestionTrashBody => '在永久刪除前仍會佔用空間';
+
+  @override
   String get neverScannedTitle => '尚未掃描';
 
   @override
@@ -1422,6 +1444,12 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get otherSheetLimitedWarning => '這部分仍包含應用程式無權查看的照片和音訊。';
+
+  @override
+  String get otherSheetPhotosWarning => '這部分仍包含應用程式無權查看的照片和影片。';
+
+  @override
+  String get otherSheetAudioWarning => '這部分仍包含應用程式無權查看的音訊。';
 
   @override
   String get otherSheetGotIt => '我知道了';

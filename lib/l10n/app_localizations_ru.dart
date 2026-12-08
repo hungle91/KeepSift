@@ -337,6 +337,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get suggestionDuplicatesBody => 'Результат последнего сканирования';
 
   @override
+  String suggestionTrashTitle(String size) {
+    return 'В корзине $size';
+  }
+
+  @override
+  String get suggestionTrashBody =>
+      'Занимает место, пока вы не удалите его окончательно';
+
+  @override
   String get neverScannedTitle => 'Сканирование ещё не выполнялось';
 
   @override
@@ -568,6 +577,14 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get otherSheetLimitedWarning =>
       'Здесь всё ещё учтены фото и аудио, которые приложение не может видеть.';
+
+  @override
+  String get otherSheetPhotosWarning =>
+      'Здесь всё ещё учтены фото и видео, которые приложение не может видеть.';
+
+  @override
+  String get otherSheetAudioWarning =>
+      'Здесь всё ещё учтено аудио, которое приложение не может видеть.';
 
   @override
   String get otherSheetGotIt => 'Понятно';

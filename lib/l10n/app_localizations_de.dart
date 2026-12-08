@@ -323,6 +323,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get suggestionDuplicatesBody => 'Ergebnis des letzten Scans';
 
   @override
+  String suggestionTrashTitle(String size) {
+    return 'Papierkorb belegt $size';
+  }
+
+  @override
+  String get suggestionTrashBody =>
+      'Belegt weiterhin Speicher, bis du endgültig löschst';
+
+  @override
   String get neverScannedTitle => 'Noch nicht gescannt';
 
   @override
@@ -541,6 +550,14 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get otherSheetLimitedWarning =>
       'Dieser Teil enthält noch Fotos und Audio, die die App nicht sehen darf.';
+
+  @override
+  String get otherSheetPhotosWarning =>
+      'Dieser Teil enthält noch Fotos und Videos, die die App nicht sehen darf.';
+
+  @override
+  String get otherSheetAudioWarning =>
+      'Dieser Teil enthält noch Audio, das die App nicht sehen darf.';
 
   @override
   String get otherSheetGotIt => 'Verstanden';

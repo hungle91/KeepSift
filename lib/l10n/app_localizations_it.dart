@@ -330,6 +330,15 @@ class AppLocalizationsIt extends AppLocalizations {
   String get suggestionDuplicatesBody => 'Risultato dell\'ultima scansione';
 
   @override
+  String suggestionTrashTitle(String size) {
+    return 'Il cestino occupa $size';
+  }
+
+  @override
+  String get suggestionTrashBody =>
+      'Occupa ancora spazio finché non lo elimini definitivamente';
+
+  @override
   String get neverScannedTitle => 'Nessuna scansione ancora';
 
   @override
@@ -557,6 +566,14 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get otherSheetLimitedWarning =>
       'Questa parte include ancora foto e audio che l\'app non può vedere.';
+
+  @override
+  String get otherSheetPhotosWarning =>
+      'Questa parte include ancora foto e video che l\'app non può vedere.';
+
+  @override
+  String get otherSheetAudioWarning =>
+      'Questa parte include ancora audio che l\'app non può vedere.';
 
   @override
   String get otherSheetGotIt => 'Ho capito';

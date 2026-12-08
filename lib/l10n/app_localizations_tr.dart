@@ -322,6 +322,15 @@ class AppLocalizationsTr extends AppLocalizations {
   String get suggestionDuplicatesBody => 'Son taramanın sonucu';
 
   @override
+  String suggestionTrashTitle(String size) {
+    return 'Çöp kutusunda $size var';
+  }
+
+  @override
+  String get suggestionTrashBody =>
+      'Kalıcı olarak silinene kadar yer kaplamaya devam eder';
+
+  @override
   String get neverScannedTitle => 'Henüz taranmadı';
 
   @override
@@ -540,6 +549,14 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get otherSheetLimitedWarning =>
       'Bu bölüm, uygulamanın görmesine izin verilmeyen fotoğraf ve sesleri hâlâ içeriyor.';
+
+  @override
+  String get otherSheetPhotosWarning =>
+      'Bu bölüm, uygulamanın görmesine izin verilmeyen fotoğraf ve videoları hâlâ içeriyor.';
+
+  @override
+  String get otherSheetAudioWarning =>
+      'Bu bölüm, uygulamanın görmesine izin verilmeyen sesleri hâlâ içeriyor.';
 
   @override
   String get otherSheetGotIt => 'Anladım';

@@ -321,6 +321,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get suggestionDuplicatesBody => 'From the last scan';
 
   @override
+  String suggestionTrashTitle(String size) {
+    return 'Trash holds $size';
+  }
+
+  @override
+  String get suggestionTrashBody =>
+      'Still takes up space until you delete it for good';
+
+  @override
   String get neverScannedTitle => 'Not scanned yet';
 
   @override
@@ -539,6 +548,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get otherSheetLimitedWarning =>
       'It still includes photos and audio the app is not allowed to see.';
+
+  @override
+  String get otherSheetPhotosWarning =>
+      'It still includes photos and videos the app is not allowed to see.';
+
+  @override
+  String get otherSheetAudioWarning =>
+      'It still includes audio the app is not allowed to see.';
 
   @override
   String get otherSheetGotIt => 'Got it';
@@ -1333,6 +1350,15 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
   String get suggestionDuplicatesBody => '[Ƒŕöɱ ţĥé ļåšţ šçåñ~~~~~]';
 
   @override
+  String suggestionTrashTitle(String size) {
+    return '[Ţŕåšĥ ĥöļðš $size~~~]';
+  }
+
+  @override
+  String get suggestionTrashBody =>
+      '[Šţîļļ ţåķéš ûþ šþåçé ûñţîļ ýöû ðéļéţé îţ ƒöŕ ĝööð~~~~~~~~~~~~~~~~]';
+
+  @override
   String get neverScannedTitle => '[Ñöţ šçåññéð ýéţ~~~~]';
 
   @override
@@ -1554,6 +1580,14 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
   @override
   String get otherSheetLimitedWarning =>
       '[Îţ šţîļļ îñçļûðéš þĥöţöš åñð åûðîö ţĥé åþþ îš ñöţ åļļöŵéð ţö šéé.~~~~~~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get otherSheetPhotosWarning =>
+      '[Îţ šţîļļ îñçļûðéš þĥöţöš åñð ṽîðéöš ţĥé åþþ îš ñöţ åļļöŵéð ţö šéé.~~~~~~~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get otherSheetAudioWarning =>
+      '[Îţ šţîļļ îñçļûðéš åûðîö ţĥé åþþ îš ñöţ åļļöŵéð ţö šéé.~~~~~~~~~~~~~~~~~]';
 
   @override
   String get otherSheetGotIt => '[Ĝöţ îţ~]';

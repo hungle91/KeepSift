@@ -18,10 +18,10 @@ Future<void> showOtherSheet(
   useSafeArea: true,
   builder: (context) => SingleChildScrollView(
     padding: const EdgeInsetsDirectional.fromSTEB(
+      Space.s16,
       Space.s24,
-      Space.s24,
-      Space.s24,
-      Space.s24,
+      Space.s16,
+      Space.s16,
     ),
     child: _OtherSheetBody(bytes: bytes, audioMissing: audioMissing),
   ),
@@ -40,9 +40,10 @@ class _OtherSheetBody extends StatelessWidget {
     final muted = theme.colorScheme.onSurfaceVariant;
     final access = context.watch<MediaPermissionViewModel>();
     final limited = access.state == MediaPermission.limited;
+    final button = TextButton.styleFrom(minimumSize: const Size.fromHeight(48));
     return Column(
       mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: 12,
       children: [
         Semantics(
@@ -68,24 +69,23 @@ class _OtherSheetBody extends StatelessWidget {
         ),
         if (limited || audioMissing)
           Text(
-            l10n.otherSheetLimitedWarning,
+            limited && audioMissing
+                ? l10n.otherSheetLimitedWarning
+                : limited
+                ? l10n.otherSheetPhotosWarning
+                : l10n.otherSheetAudioWarning,
             style: theme.textTheme.bodyMedium,
           ),
-        Wrap(
-          alignment: WrapAlignment.end,
-          spacing: Space.s8,
-          runSpacing: Space.s8,
-          children: [
-            if (limited)
-              TextButton(
-                onPressed: access.grant,
-                child: Text(l10n.limitedAccessAllowAll),
-              ),
-            OutlinedButton(
-              onPressed: () => Navigator.of(context).pop(),
-              child: Text(l10n.otherSheetGotIt),
-            ),
-          ],
+        if (limited)
+          TextButton(
+            onPressed: access.grant,
+            style: button,
+            child: Text(l10n.limitedAccessAllowAll),
+          ),
+        OutlinedButton(
+          onPressed: () => Navigator.of(context).pop(),
+          style: button,
+          child: Text(l10n.otherSheetGotIt),
         ),
       ],
     );

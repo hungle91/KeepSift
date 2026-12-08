@@ -295,6 +295,14 @@ class AppLocalizationsTh extends AppLocalizations {
   String get suggestionDuplicatesBody => 'ผลการสแกนครั้งล่าสุด';
 
   @override
+  String suggestionTrashTitle(String size) {
+    return 'ถังขยะเก็บ $size อยู่';
+  }
+
+  @override
+  String get suggestionTrashBody => 'ยังกินพื้นที่จนกว่าจะลบถาวร';
+
+  @override
   String get neverScannedTitle => 'ยังไม่เคยสแกน';
 
   @override
@@ -506,6 +514,14 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get otherSheetLimitedWarning =>
       'ส่วนนี้ยังรวมรูปและเสียงที่แอปไม่ได้รับอนุญาตให้เห็นอยู่';
+
+  @override
+  String get otherSheetPhotosWarning =>
+      'ส่วนนี้ยังรวมรูปและวิดีโอที่แอปไม่ได้รับอนุญาตให้เห็นอยู่';
+
+  @override
+  String get otherSheetAudioWarning =>
+      'ส่วนนี้ยังรวมเสียงที่แอปไม่ได้รับอนุญาตให้เห็นอยู่';
 
   @override
   String get otherSheetGotIt => 'เข้าใจแล้ว';

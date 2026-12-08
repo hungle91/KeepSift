@@ -323,6 +323,15 @@ class AppLocalizationsNl extends AppLocalizations {
   String get suggestionDuplicatesBody => 'Resultaat van de laatste scan';
 
   @override
+  String suggestionTrashTitle(String size) {
+    return 'Prullenbak houdt $size vast';
+  }
+
+  @override
+  String get suggestionTrashBody =>
+      'Neemt nog ruimte in tot je het definitief verwijdert';
+
+  @override
   String get neverScannedTitle => 'Nog niet gescand';
 
   @override
@@ -542,6 +551,14 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get otherSheetLimitedWarning =>
       'Dit deel bevat nog foto\'s en audio die de app niet mag zien.';
+
+  @override
+  String get otherSheetPhotosWarning =>
+      'Dit deel bevat nog foto\'s en video\'s die de app niet mag zien.';
+
+  @override
+  String get otherSheetAudioWarning =>
+      'Dit deel bevat nog audio die de app niet mag zien.';
 
   @override
   String get otherSheetGotIt => 'Begrepen';

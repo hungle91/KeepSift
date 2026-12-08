@@ -300,6 +300,15 @@ class AppLocalizationsId extends AppLocalizations {
   String get suggestionDuplicatesBody => 'Hasil pemindaian terakhir';
 
   @override
+  String suggestionTrashTitle(String size) {
+    return 'Sampah menyimpan $size';
+  }
+
+  @override
+  String get suggestionTrashBody =>
+      'Masih memakai ruang sampai dihapus permanen';
+
+  @override
   String get neverScannedTitle => 'Belum pernah dipindai';
 
   @override
@@ -513,6 +522,14 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get otherSheetLimitedWarning =>
       'Bagian ini masih mencakup foto dan audio yang belum diizinkan untuk dilihat aplikasi.';
+
+  @override
+  String get otherSheetPhotosWarning =>
+      'Bagian ini masih mencakup foto dan video yang belum diizinkan untuk dilihat aplikasi.';
+
+  @override
+  String get otherSheetAudioWarning =>
+      'Bagian ini masih mencakup audio yang belum diizinkan untuk dilihat aplikasi.';
 
   @override
   String get otherSheetGotIt => 'Mengerti';

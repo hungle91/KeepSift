@@ -9,9 +9,16 @@ import 'support/fake_storage.dart';
 
 final otherRow = find.text('Apps, system and other');
 final sheetTitle = find.textContaining('Apps, system and other ·');
-final warning = find.text(
+final bothWarning = find.text(
   'It still includes photos and audio the app is not allowed to see.',
 );
+final photosWarning = find.text(
+  'It still includes photos and videos the app is not allowed to see.',
+);
+final audioWarning = find.text(
+  'It still includes audio the app is not allowed to see.',
+);
+final anyWarning = find.textContaining('It still includes');
 final sheet = find.byType(BottomSheet);
 final allowAll = find.descendant(
   of: sheet,
@@ -76,25 +83,28 @@ void main() {
     await pumpHome(tester, FakePermissions());
     await openSheet(tester);
 
-    expect(warning, findsNothing);
+    expect(anyWarning, findsNothing);
     expect(allowAll, findsNothing);
   });
 
-  testWidgets('limited access: warning and Allow all asks again', (
+  testWidgets('limited access: photo warning and Allow all asks again', (
     tester,
   ) async {
     final permissions = FakePermissions()..mediaState = MediaPermission.limited;
     await pumpHome(tester, permissions);
     await openSheet(tester);
 
-    expect(warning, findsOneWidget);
+    expect(photosWarning, findsOneWidget);
+    expect(anyWarning, findsOneWidget);
     await tester.tap(allowAll);
     await tester.pumpAndSettle();
 
     expect(permissions.mediaRequests, 1);
   });
 
-  testWidgets('audio not granted: warning shown, no Allow all', (tester) async {
+  testWidgets('audio not granted: audio warning only, no Allow all', (
+    tester,
+  ) async {
     await pumpHome(
       tester,
       FakePermissions(),
@@ -102,8 +112,23 @@ void main() {
     );
     await openSheet(tester);
 
-    expect(warning, findsOneWidget);
+    expect(audioWarning, findsOneWidget);
+    expect(anyWarning, findsOneWidget);
     expect(allowAll, findsNothing);
+  });
+
+  testWidgets('limited access and audio not granted: warning names both', (
+    tester,
+  ) async {
+    await pumpHome(
+      tester,
+      FakePermissions()..mediaState = MediaPermission.limited,
+      summary: sampleSummary(audio: null),
+    );
+    await openSheet(tester);
+
+    expect(bothWarning, findsOneWidget);
+    expect(allowAll, findsOneWidget);
   });
 
   testWidgets('Got it closes the sheet', (tester) async {

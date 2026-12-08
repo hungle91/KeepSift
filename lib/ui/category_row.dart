@@ -33,24 +33,24 @@ class CategoryRow extends StatelessWidget {
             horizontal: Space.s16,
             vertical: Space.s4,
           ),
-          child: Row(
-            spacing: 12,
-            children: [
-              DecoratedBox(
-                decoration: BoxDecoration(
-                  color: color,
-                  borderRadius: BorderRadius.circular(Radii.xs),
+          child: LayoutBuilder(
+            builder: (context, constraints) => Row(
+              spacing: 12,
+              children: [
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: color,
+                    borderRadius: BorderRadius.circular(Radii.xs),
+                  ),
+                  child: const SizedBox.square(dimension: 12),
                 ),
-                child: const SizedBox.square(dimension: 12),
-              ),
-              Expanded(
-                flex: 3,
-                child: Text(label, style: theme.textTheme.bodyLarge),
-              ),
-              Expanded(
-                flex: 2,
-                child: Align(
-                  alignment: AlignmentDirectional.centerEnd,
+                Expanded(child: Text(label, style: theme.textTheme.bodyLarge)),
+                // The value keeps its own width, up to half the row, so a
+                // size never breaks between number and unit.
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: constraints.maxWidth / 2,
+                  ),
                   child: Text(
                     value,
                     textAlign: TextAlign.end,
@@ -59,9 +59,9 @@ class CategoryRow extends StatelessWidget {
                     ),
                   ),
                 ),
-              ),
-              Icon(info ? Icons.info_outlined : Icons.chevron_right),
-            ],
+                Icon(info ? Icons.info_outlined : Icons.chevron_right),
+              ],
+            ),
           ),
         ),
       ),

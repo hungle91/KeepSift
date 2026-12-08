@@ -320,6 +320,14 @@ class AppLocalizationsHi extends AppLocalizations {
   String get suggestionDuplicatesBody => 'पिछले स्कैन का परिणाम';
 
   @override
+  String suggestionTrashTitle(String size) {
+    return 'ट्रैश में $size है';
+  }
+
+  @override
+  String get suggestionTrashBody => 'स्थायी रूप से हटाने तक यह जगह घेरता रहेगा';
+
+  @override
   String get neverScannedTitle => 'अभी तक स्कैन नहीं हुआ';
 
   @override
@@ -539,6 +547,14 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get otherSheetLimitedWarning =>
       'इस हिस्से में अब भी वे फ़ोटो और ऑडियो शामिल हैं जिन्हें ऐप देखने की अनुमति नहीं है।';
+
+  @override
+  String get otherSheetPhotosWarning =>
+      'इस हिस्से में अब भी वे फ़ोटो और वीडियो शामिल हैं जिन्हें ऐप देखने की अनुमति नहीं है।';
+
+  @override
+  String get otherSheetAudioWarning =>
+      'इस हिस्से में अब भी वह ऑडियो शामिल है जिसे ऐप देखने की अनुमति नहीं है।';
 
   @override
   String get otherSheetGotIt => 'समझ गया';

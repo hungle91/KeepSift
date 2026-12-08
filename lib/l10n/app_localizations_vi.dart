@@ -295,6 +295,14 @@ class AppLocalizationsVi extends AppLocalizations {
   String get suggestionDuplicatesBody => 'Kết quả lần quét gần nhất';
 
   @override
+  String suggestionTrashTitle(String size) {
+    return 'Thùng rác đang giữ $size';
+  }
+
+  @override
+  String get suggestionTrashBody => 'Vẫn chiếm chỗ đến khi xoá hẳn';
+
+  @override
   String get neverScannedTitle => 'Chưa quét lần nào';
 
   @override
@@ -508,6 +516,14 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get otherSheetLimitedWarning =>
       'Hiện phần này còn gồm ảnh và âm thanh mà app chưa được phép xem.';
+
+  @override
+  String get otherSheetPhotosWarning =>
+      'Hiện phần này còn gồm ảnh và video mà app chưa được phép xem.';
+
+  @override
+  String get otherSheetAudioWarning =>
+      'Hiện phần này còn gồm âm thanh mà app chưa được phép xem.';
 
   @override
   String get otherSheetGotIt => 'Đã hiểu';
