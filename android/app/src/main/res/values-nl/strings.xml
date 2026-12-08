@@ -4,10 +4,10 @@
     <string name="appTitle">KeepSift</string>
     <string name="scanStageIndexing">Bibliotheek indexeren</string>
     <string name="scanStageQuickHash">Inhoud vergelijken</string>
-    <string name="scanStageFullHash">Identieke foto\'s bevestigen</string>
+    <string name="scanStageFullHash">Identieke foto’s bevestigen</string>
     <string name="scanStageBurst">Serieopnamen zoeken</string>
     <string name="scanCancelButton">Annuleren</string>
-    <string name="scanNotificationTitle">Foto\'s scannen</string>
+    <string name="scanNotificationTitle">Foto’s scannen</string>
     <string name="scanNotificationProgress">%1$s · %2$s / %3$s</string>
     <string name="scanNotificationChannel">Scanvoortgang</string>
 </resources>
