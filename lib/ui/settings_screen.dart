@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../data/entitlement_repository.dart';
 import '../l10n/app_localizations.dart';
 import '../logic/ads_service.dart';
 import '../logic/entitlement_view_model.dart';
@@ -8,6 +9,7 @@ import '../logic/locale_view_model.dart';
 import '../logic/settings_view_model.dart';
 import 'history_screen.dart';
 import 'language_screen.dart';
+import 'pro_screen.dart';
 import 'status_banner.dart';
 import 'theme.dart';
 
@@ -40,6 +42,18 @@ class _SettingsScreenState extends State<SettingsScreen>
     }
   }
 
+  Future<void> _restore(EntitlementViewModel entitlement) async {
+    final result = await entitlement.restorePurchase();
+    if (!mounted) return;
+    final l10n = AppLocalizations.of(context);
+    final text = switch (result) {
+      RestoreResult.restored => l10n.proRestoredSnack,
+      RestoreResult.notFound => l10n.proNotFound,
+      RestoreResult.failed => l10n.proRestoreFailed,
+    };
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -47,7 +61,8 @@ class _SettingsScreenState extends State<SettingsScreen>
     final model = context.watch<SettingsViewModel?>();
     final language = context.watch<LocaleViewModel>().language;
     final ads = context.watch<AdsService?>();
-    final pro = context.watch<EntitlementViewModel?>()?.isPro ?? false;
+    final entitlement = context.watch<EntitlementViewModel?>();
+    final pro = entitlement?.isPro ?? false;
     return Scaffold(
       appBar: AppBar(title: Text(l10n.navSettings)),
       body: model == null
@@ -71,6 +86,30 @@ class _SettingsScreenState extends State<SettingsScreen>
                       onAction: model.retryOffline,
                     ),
                   ),
+                if (entitlement != null) ...[
+                  if (pro)
+                    ListTile(
+                      minTileHeight: 64,
+                      title: Text(l10n.proTitle),
+                      subtitle: Text(l10n.settingsProOwned),
+                    )
+                  else ...[
+                    _Row(
+                      title: l10n.proTitle,
+                      subtitle: Text(
+                        entitlement.status == ProStatus.pending
+                            ? l10n.settingsProPending
+                            : l10n.settingsProSubtitle,
+                      ),
+                      onTap: () => Navigator.of(context).push(ProScreen.page()),
+                    ),
+                    ListTile(
+                      minTileHeight: 64,
+                      title: Text(l10n.proRestoreButton),
+                      onTap: () => _restore(entitlement),
+                    ),
+                  ],
+                ],
                 _Row(
                   title: l10n.languageTitle,
                   subtitle: language == null

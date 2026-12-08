@@ -11,8 +11,10 @@ import 'package:keepsift/logic/locale_view_model.dart';
 import 'package:keepsift/logic/settings_view_model.dart';
 import 'package:keepsift/ui/history_screen.dart';
 import 'package:keepsift/ui/language_screen.dart';
+import 'package:keepsift/ui/pro_screen.dart';
 import 'package:keepsift/ui/settings_screen.dart';
 import 'package:keepsift/ui/theme.dart';
+import 'package:in_app_purchase_android/billing_client_wrappers.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -298,5 +300,83 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(banner, findsOneWidget);
     expect(find.text('Try again'), findsOneWidget);
+  });
+
+  group('Pro rows', () {
+    late FakeBilling billing;
+    late FakePlayPurchases play;
+
+    Future<void> openWithPro(WidgetTester tester) async {
+      billing = FakeBilling();
+      play = FakePlayPurchases();
+      entitlement = EntitlementViewModel(
+        EntitlementRepository(billing, play, prefs),
+      );
+      addTearDown(entitlement!.dispose);
+      await openSettings(tester);
+    }
+
+    final proRow = find.text('KeepSift Pro');
+    final restore = find.text('Restore purchase');
+
+    testWidgets('free shows both rows first, and the first opens S16', (
+      tester,
+    ) async {
+      await openWithPro(tester);
+
+      expect(find.text('No ads, one-time purchase'), findsOneWidget);
+      expect(
+        tester.getTopLeft(restore).dy,
+        lessThan(tester.getTopLeft(language).dy),
+      );
+      await tester.tap(proRow);
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ProScreen), findsOneWidget);
+    });
+
+    testWidgets('a pending purchase says so and keeps Restore', (tester) async {
+      await openWithPro(tester);
+      billing.send([playPurchase(state: PurchaseStateWrapper.pending)]);
+      await tester.runAsync(pumpEventQueue);
+      await tester.pump();
+
+      expect(find.text('Waiting for Google Play to confirm'), findsOneWidget);
+      expect(restore, findsOneWidget);
+    });
+
+    testWidgets('Pro shows an inert row and no Restore', (tester) async {
+      await prefs.setBool('pro_owned', true);
+      await openWithPro(tester);
+
+      expect(find.text('Unlocked. No ads.'), findsOneWidget);
+      expect(restore, findsNothing);
+      await tester.tap(proRow);
+      await tester.pumpAndSettle();
+      expect(find.byType(ProScreen), findsNothing);
+    });
+
+    testWidgets('Restore with nothing to find says so', (tester) async {
+      await openWithPro(tester);
+      await tester.tap(restore);
+      await tester.runAsync(pumpEventQueue);
+      await tester.pump();
+
+      expect(find.text('No purchase found on this account.'), findsOneWidget);
+    });
+
+    testWidgets('Restore that finds the purchase unlocks the row', (
+      tester,
+    ) async {
+      await openWithPro(tester);
+      play.past = [playPurchase(acknowledged: true)];
+      await tester.tap(restore);
+      await tester.runAsync(pumpEventQueue);
+      await tester.pump();
+
+      expect(find.text('Pro restored'), findsOneWidget);
+      expect(find.text('Unlocked. No ads.'), findsOneWidget);
+      expect(restore, findsNothing);
+    });
   });
 }

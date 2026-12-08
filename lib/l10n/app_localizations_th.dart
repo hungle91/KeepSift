@@ -980,4 +980,88 @@ class AppLocalizationsTh extends AppLocalizations {
   String translationReportBody(String language, String version) {
     return 'หน้าจอ:\n\nข้อความที่ผิด:\n\nข้อความที่ควรเป็น:\n\n---\nภาษาของแอป: $language\nเวอร์ชันแอป: $version';
   }
+
+  @override
+  String get proTitle => 'KeepSift Pro';
+
+  @override
+  String get proTagline => 'ซื้อครั้งเดียว ไม่มีค่าสมัครสมาชิก';
+
+  @override
+  String get proColFeature => 'ฟีเจอร์';
+
+  @override
+  String get proColFree => 'Free';
+
+  @override
+  String get proColPro => 'Pro';
+
+  @override
+  String get proIncluded => 'รวมอยู่';
+
+  @override
+  String get proFeatureAnalysis => 'วิเคราะห์พื้นที่ What-if เหตุผล';
+
+  @override
+  String get proFeatureDuplicates => 'รูปซ้ำและรูปถ่ายต่อเนื่อง';
+
+  @override
+  String get proFeatureAds => 'โฆษณา';
+
+  @override
+  String get proAdsFree => 'มี';
+
+  @override
+  String get proAdsPro => 'ไม่มี';
+
+  @override
+  String proBuyButton(String price) {
+    return 'ซื้อครั้งเดียว · $price';
+  }
+
+  @override
+  String get proPriceLoading => 'กำลังดึงราคา…';
+
+  @override
+  String get proPriceError => 'ดึงราคาไม่ได้ ตรวจสอบการเชื่อมต่อเครือข่าย';
+
+  @override
+  String get proPending =>
+      'รายการซื้อรอดำเนินการ Pro จะเปิดเมื่อ Google Play ยืนยัน';
+
+  @override
+  String get proNotFound => 'ไม่พบรายการซื้อในบัญชีนี้';
+
+  @override
+  String get proRestoreFailed => 'เชื่อมต่อ Google Play ไม่ได้ ลองอีกครั้ง';
+
+  @override
+  String get proBuyFailed => 'ซื้อไม่สำเร็จ ลองอีกครั้ง';
+
+  @override
+  String get proSuccessTitle => 'เปิด KeepSift Pro แล้ว';
+
+  @override
+  String get proSuccessBody => 'ปิดโฆษณาแล้ว';
+
+  @override
+  String get proContinue => 'ต่อไป';
+
+  @override
+  String get proRestoreButton => 'กู้คืนการซื้อ';
+
+  @override
+  String get proClose => 'ปิด';
+
+  @override
+  String get settingsProSubtitle => 'ไม่มีโฆษณา ซื้อครั้งเดียว';
+
+  @override
+  String get settingsProOwned => 'เปิดใช้แล้ว ไม่มีโฆษณา';
+
+  @override
+  String get settingsProPending => 'กำลังรอ Google Play ยืนยัน';
+
+  @override
+  String get proRestoredSnack => 'กู้คืน Pro แล้ว';
 }

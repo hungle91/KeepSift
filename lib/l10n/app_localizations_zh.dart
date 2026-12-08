@@ -953,6 +953,89 @@ class AppLocalizationsZh extends AppLocalizations {
   String translationReportBody(String language, String version) {
     return '页面：\n\n有误的文字：\n\n建议改为：\n\n---\n应用语言：$language\n应用版本：$version';
   }
+
+  @override
+  String get proTitle => 'KeepSift Pro';
+
+  @override
+  String get proTagline => '一次购买，无需订阅。';
+
+  @override
+  String get proColFeature => '功能';
+
+  @override
+  String get proColFree => 'Free';
+
+  @override
+  String get proColPro => 'Pro';
+
+  @override
+  String get proIncluded => '包含';
+
+  @override
+  String get proFeatureAnalysis => '存储分析、What-if、理由';
+
+  @override
+  String get proFeatureDuplicates => '重复照片和连拍照片';
+
+  @override
+  String get proFeatureAds => '广告';
+
+  @override
+  String get proAdsFree => '有';
+
+  @override
+  String get proAdsPro => '无';
+
+  @override
+  String proBuyButton(String price) {
+    return '一次购买 · $price';
+  }
+
+  @override
+  String get proPriceLoading => '正在获取价格…';
+
+  @override
+  String get proPriceError => '无法获取价格。请检查网络连接。';
+
+  @override
+  String get proPending => '购买待处理。Google Play 确认后将开通 Pro。';
+
+  @override
+  String get proNotFound => '此账号下未找到购买记录。';
+
+  @override
+  String get proRestoreFailed => '无法连接 Google Play。请重试。';
+
+  @override
+  String get proBuyFailed => '购买未能完成。请重试。';
+
+  @override
+  String get proSuccessTitle => 'KeepSift Pro 已开通';
+
+  @override
+  String get proSuccessBody => '广告已关闭。';
+
+  @override
+  String get proContinue => '继续';
+
+  @override
+  String get proRestoreButton => '恢复购买';
+
+  @override
+  String get proClose => '关闭';
+
+  @override
+  String get settingsProSubtitle => '无广告，一次购买';
+
+  @override
+  String get settingsProOwned => '已开通。无广告。';
+
+  @override
+  String get settingsProPending => '等待 Google Play 确认';
+
+  @override
+  String get proRestoredSnack => '已恢复 Pro';
 }
 
 /// The translations for Chinese, as used in Taiwan, using the Han script (`zh_Hant_TW`).
@@ -1903,4 +1986,87 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   String translationReportBody(String language, String version) {
     return '畫面：\n\n有誤的文字：\n\n建議改為：\n\n---\n應用程式語言：$language\n應用程式版本：$version';
   }
+
+  @override
+  String get proTitle => 'KeepSift Pro';
+
+  @override
+  String get proTagline => '一次購買，無需訂閱。';
+
+  @override
+  String get proColFeature => '功能';
+
+  @override
+  String get proColFree => 'Free';
+
+  @override
+  String get proColPro => 'Pro';
+
+  @override
+  String get proIncluded => '包含';
+
+  @override
+  String get proFeatureAnalysis => '儲存空間分析、What-if、理由';
+
+  @override
+  String get proFeatureDuplicates => '重複相片與連拍相片';
+
+  @override
+  String get proFeatureAds => '廣告';
+
+  @override
+  String get proAdsFree => '有';
+
+  @override
+  String get proAdsPro => '無';
+
+  @override
+  String proBuyButton(String price) {
+    return '一次購買 · $price';
+  }
+
+  @override
+  String get proPriceLoading => '正在取得價格…';
+
+  @override
+  String get proPriceError => '無法取得價格。請檢查網路連線。';
+
+  @override
+  String get proPending => '購買待處理。Google Play 確認後會開通 Pro。';
+
+  @override
+  String get proNotFound => '此帳戶下找不到購買紀錄。';
+
+  @override
+  String get proRestoreFailed => '無法連線至 Google Play。請再試一次。';
+
+  @override
+  String get proBuyFailed => '購買未能完成。請再試一次。';
+
+  @override
+  String get proSuccessTitle => 'KeepSift Pro 已開通';
+
+  @override
+  String get proSuccessBody => '廣告已關閉。';
+
+  @override
+  String get proContinue => '繼續';
+
+  @override
+  String get proRestoreButton => '還原購買';
+
+  @override
+  String get proClose => '關閉';
+
+  @override
+  String get settingsProSubtitle => '無廣告，一次購買';
+
+  @override
+  String get settingsProOwned => '已開通。無廣告。';
+
+  @override
+  String get settingsProPending => '等待 Google Play 確認';
+
+  @override
+  String get proRestoredSnack => '已還原 Pro';
 }

@@ -995,4 +995,90 @@ class AppLocalizationsId extends AppLocalizations {
   String translationReportBody(String language, String version) {
     return 'Layar:\n\nTeks yang salah:\n\nTeks yang lebih baik:\n\n---\nBahasa aplikasi: $language\nVersi aplikasi: $version';
   }
+
+  @override
+  String get proTitle => 'KeepSift Pro';
+
+  @override
+  String get proTagline => 'Beli sekali, tanpa langganan.';
+
+  @override
+  String get proColFeature => 'Fitur';
+
+  @override
+  String get proColFree => 'Free';
+
+  @override
+  String get proColPro => 'Pro';
+
+  @override
+  String get proIncluded => 'Termasuk';
+
+  @override
+  String get proFeatureAnalysis => 'Analisis penyimpanan, What-if, alasan';
+
+  @override
+  String get proFeatureDuplicates => 'Foto duplikat dan jepretan beruntun';
+
+  @override
+  String get proFeatureAds => 'Iklan';
+
+  @override
+  String get proAdsFree => 'Ya';
+
+  @override
+  String get proAdsPro => 'Tidak';
+
+  @override
+  String proBuyButton(String price) {
+    return 'Beli sekali · $price';
+  }
+
+  @override
+  String get proPriceLoading => 'Mengambil harga…';
+
+  @override
+  String get proPriceError =>
+      'Tidak bisa mengambil harga. Periksa koneksi jaringan.';
+
+  @override
+  String get proPending =>
+      'Pembelian tertunda. Pro aktif setelah Google Play mengonfirmasi.';
+
+  @override
+  String get proNotFound => 'Tidak ada pembelian di akun ini.';
+
+  @override
+  String get proRestoreFailed =>
+      'Tidak bisa terhubung ke Google Play. Coba lagi.';
+
+  @override
+  String get proBuyFailed => 'Pembelian tidak berhasil. Coba lagi.';
+
+  @override
+  String get proSuccessTitle => 'KeepSift Pro aktif';
+
+  @override
+  String get proSuccessBody => 'Iklan dimatikan.';
+
+  @override
+  String get proContinue => 'Lanjut';
+
+  @override
+  String get proRestoreButton => 'Pulihkan pembelian';
+
+  @override
+  String get proClose => 'Tutup';
+
+  @override
+  String get settingsProSubtitle => 'Tanpa iklan, sekali beli';
+
+  @override
+  String get settingsProOwned => 'Aktif. Tanpa iklan.';
+
+  @override
+  String get settingsProPending => 'Menunggu konfirmasi Google Play';
+
+  @override
+  String get proRestoredSnack => 'Pro dipulihkan';
 }

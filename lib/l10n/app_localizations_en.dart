@@ -1034,6 +1034,91 @@ class AppLocalizationsEn extends AppLocalizations {
   String translationReportBody(String language, String version) {
     return 'Screen:\n\nText that is wrong:\n\nBetter text:\n\n---\nApp language: $language\nApp version: $version';
   }
+
+  @override
+  String get proTitle => 'KeepSift Pro';
+
+  @override
+  String get proTagline => 'One purchase, no subscription.';
+
+  @override
+  String get proColFeature => 'Feature';
+
+  @override
+  String get proColFree => 'Free';
+
+  @override
+  String get proColPro => 'Pro';
+
+  @override
+  String get proIncluded => 'Included';
+
+  @override
+  String get proFeatureAnalysis => 'Storage analysis, What-if, reasons';
+
+  @override
+  String get proFeatureDuplicates => 'Duplicate and burst photos';
+
+  @override
+  String get proFeatureAds => 'Ads';
+
+  @override
+  String get proAdsFree => 'Yes';
+
+  @override
+  String get proAdsPro => 'No';
+
+  @override
+  String proBuyButton(String price) {
+    return 'Buy once · $price';
+  }
+
+  @override
+  String get proPriceLoading => 'Getting price…';
+
+  @override
+  String get proPriceError =>
+      'Couldn’t get the price. Check your network connection.';
+
+  @override
+  String get proPending =>
+      'Purchase pending. Pro unlocks when Google Play confirms.';
+
+  @override
+  String get proNotFound => 'No purchase found on this account.';
+
+  @override
+  String get proRestoreFailed => 'Couldn’t reach Google Play. Try again.';
+
+  @override
+  String get proBuyFailed => 'Couldn’t complete the purchase. Try again.';
+
+  @override
+  String get proSuccessTitle => 'KeepSift Pro is on';
+
+  @override
+  String get proSuccessBody => 'Ads are off.';
+
+  @override
+  String get proContinue => 'Continue';
+
+  @override
+  String get proRestoreButton => 'Restore purchase';
+
+  @override
+  String get proClose => 'Close';
+
+  @override
+  String get settingsProSubtitle => 'No ads, one-time purchase';
+
+  @override
+  String get settingsProOwned => 'Unlocked. No ads.';
+
+  @override
+  String get settingsProPending => 'Waiting for Google Play to confirm';
+
+  @override
+  String get proRestoredSnack => 'Pro restored';
 }
 
 /// The translations for English (`en_XA`).
@@ -2077,4 +2162,93 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
   String translationReportBody(String language, String version) {
     return '[Šçŕééñ:\n\nŢéẋţ ţĥåţ îš ŵŕöñĝ:\n\nƁéţţéŕ ţéẋţ:\n\n---\nÅþþ ļåñĝûåĝé: $language\nÅþþ ṽéŕšîöñ: $version~~~~~~~~~~~~~~~~~~~~~~~~~]';
   }
+
+  @override
+  String get proTitle => '[ĶééþŠîƒţ Þŕö~~~]';
+
+  @override
+  String get proTagline => '[Öñé þûŕçĥåšé, ñö šûƀšçŕîþţîöñ.~~~~~~~~~]';
+
+  @override
+  String get proColFeature => '[Ƒéåţûŕé~]';
+
+  @override
+  String get proColFree => '[Ƒŕéé]';
+
+  @override
+  String get proColPro => '[Þŕö]';
+
+  @override
+  String get proIncluded => '[Îñçļûðéð~]';
+
+  @override
+  String get proFeatureAnalysis =>
+      '[Šţöŕåĝé åñåļýšîš, Ŵĥåţ-îƒ, ŕéåšöñš~~~~~~~~~~]';
+
+  @override
+  String get proFeatureDuplicates => '[Ðûþļîçåţé åñð ƀûŕšţ þĥöţöš~~~~~~~~]';
+
+  @override
+  String get proFeatureAds => '[Åðš]';
+
+  @override
+  String get proAdsFree => '[Ýéš]';
+
+  @override
+  String get proAdsPro => '[Ñö]';
+
+  @override
+  String proBuyButton(String price) {
+    return '[Ɓûý öñçé · $price~~]';
+  }
+
+  @override
+  String get proPriceLoading => '[Ĝéţţîñĝ þŕîçé…~~~]';
+
+  @override
+  String get proPriceError =>
+      '[Çöûļðñ’ţ ĝéţ ţĥé þŕîçé. Çĥéçķ ýöûŕ ñéţŵöŕķ çöññéçţîöñ.~~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get proPending =>
+      '[Þûŕçĥåšé þéñðîñĝ. Þŕö ûñļöçķš ŵĥéñ Ĝööĝļé Þļåý çöñƒîŕɱš.~~~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get proNotFound => '[Ñö þûŕçĥåšé ƒöûñð öñ ţĥîš åççöûñţ.~~~~~~~~~~]';
+
+  @override
+  String get proRestoreFailed =>
+      '[Çöûļðñ’ţ ŕéåçĥ Ĝööĝļé Þļåý. Ţŕý åĝåîñ.~~~~~~~~~~~~]';
+
+  @override
+  String get proBuyFailed =>
+      '[Çöûļðñ’ţ çöɱþļéţé ţĥé þûŕçĥåšé. Ţŕý åĝåîñ.~~~~~~~~~~~~~]';
+
+  @override
+  String get proSuccessTitle => '[ĶééþŠîƒţ Þŕö îš öñ~~~~~]';
+
+  @override
+  String get proSuccessBody => '[Åðš åŕé öƒƒ.~~~]';
+
+  @override
+  String get proContinue => '[Çöñţîñûé~]';
+
+  @override
+  String get proRestoreButton => '[Ŕéšţöŕé þûŕçĥåšé~~~~]';
+
+  @override
+  String get proClose => '[Çļöšé]';
+
+  @override
+  String get settingsProSubtitle => '[Ñö åðš, öñé-ţîɱé þûŕçĥåšé~~~~~~~]';
+
+  @override
+  String get settingsProOwned => '[Ûñļöçķéð. Ñö åðš.~~~~]';
+
+  @override
+  String get settingsProPending =>
+      '[Ŵåîţîñĝ ƒöŕ Ĝööĝļé Þļåý ţö çöñƒîŕɱ~~~~~~~~~~]';
+
+  @override
+  String get proRestoredSnack => '[Þŕö ŕéšţöŕéð~~~]';
 }

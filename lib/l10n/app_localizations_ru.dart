@@ -1096,4 +1096,90 @@ class AppLocalizationsRu extends AppLocalizations {
   String translationReportBody(String language, String version) {
     return 'Экран:\n\nНеверный текст:\n\nКак лучше:\n\n---\nЯзык приложения: $language\nВерсия приложения: $version';
   }
+
+  @override
+  String get proTitle => 'KeepSift Pro';
+
+  @override
+  String get proTagline => 'Разовая покупка, без подписки.';
+
+  @override
+  String get proColFeature => 'Функция';
+
+  @override
+  String get proColFree => 'Free';
+
+  @override
+  String get proColPro => 'Pro';
+
+  @override
+  String get proIncluded => 'Включено';
+
+  @override
+  String get proFeatureAnalysis => 'Анализ памяти, What-if, причины';
+
+  @override
+  String get proFeatureDuplicates => 'Дубликаты и серийные снимки';
+
+  @override
+  String get proFeatureAds => 'Реклама';
+
+  @override
+  String get proAdsFree => 'Да';
+
+  @override
+  String get proAdsPro => 'Нет';
+
+  @override
+  String proBuyButton(String price) {
+    return 'Купить один раз · $price';
+  }
+
+  @override
+  String get proPriceLoading => 'Получение цены…';
+
+  @override
+  String get proPriceError =>
+      'Не удалось получить цену. Проверьте подключение к сети.';
+
+  @override
+  String get proPending =>
+      'Покупка в обработке. Pro включится, когда Google Play подтвердит.';
+
+  @override
+  String get proNotFound => 'На этом аккаунте покупок не найдено.';
+
+  @override
+  String get proRestoreFailed =>
+      'Не удалось связаться с Google Play. Повторите попытку.';
+
+  @override
+  String get proBuyFailed => 'Не удалось завершить покупку. Повторите попытку.';
+
+  @override
+  String get proSuccessTitle => 'KeepSift Pro включён';
+
+  @override
+  String get proSuccessBody => 'Реклама отключена.';
+
+  @override
+  String get proContinue => 'Продолжить';
+
+  @override
+  String get proRestoreButton => 'Восстановить покупку';
+
+  @override
+  String get proClose => 'Закрыть';
+
+  @override
+  String get settingsProSubtitle => 'Без рекламы, разовая покупка';
+
+  @override
+  String get settingsProOwned => 'Включено. Без рекламы.';
+
+  @override
+  String get settingsProPending => 'Ожидание подтверждения Google Play';
+
+  @override
+  String get proRestoredSnack => 'Pro восстановлен';
 }

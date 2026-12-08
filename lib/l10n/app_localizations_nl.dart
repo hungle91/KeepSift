@@ -1044,4 +1044,90 @@ class AppLocalizationsNl extends AppLocalizations {
   String translationReportBody(String language, String version) {
     return 'Scherm:\n\nFoute tekst:\n\nBetere tekst:\n\n---\nApp-taal: $language\nApp-versie: $version';
   }
+
+  @override
+  String get proTitle => 'KeepSift Pro';
+
+  @override
+  String get proTagline => 'Eenmalige aankoop, geen abonnement.';
+
+  @override
+  String get proColFeature => 'Functie';
+
+  @override
+  String get proColFree => 'Free';
+
+  @override
+  String get proColPro => 'Pro';
+
+  @override
+  String get proIncluded => 'Inbegrepen';
+
+  @override
+  String get proFeatureAnalysis => 'Opslaganalyse, What-if, redenen';
+
+  @override
+  String get proFeatureDuplicates => 'Dubbele foto’s en serie-opnamen';
+
+  @override
+  String get proFeatureAds => 'Advertenties';
+
+  @override
+  String get proAdsFree => 'Ja';
+
+  @override
+  String get proAdsPro => 'Nee';
+
+  @override
+  String proBuyButton(String price) {
+    return 'Eenmalig kopen · $price';
+  }
+
+  @override
+  String get proPriceLoading => 'Prijs ophalen…';
+
+  @override
+  String get proPriceError =>
+      'Kan de prijs niet ophalen. Controleer je netwerkverbinding.';
+
+  @override
+  String get proPending =>
+      'Aankoop in behandeling. Pro wordt actief zodra Google Play bevestigt.';
+
+  @override
+  String get proNotFound => 'Geen aankoop gevonden op dit account.';
+
+  @override
+  String get proRestoreFailed =>
+      'Google Play is niet bereikbaar. Probeer het opnieuw.';
+
+  @override
+  String get proBuyFailed => 'De aankoop is mislukt. Probeer het opnieuw.';
+
+  @override
+  String get proSuccessTitle => 'KeepSift Pro is actief';
+
+  @override
+  String get proSuccessBody => 'Advertenties staan uit.';
+
+  @override
+  String get proContinue => 'Doorgaan';
+
+  @override
+  String get proRestoreButton => 'Aankoop herstellen';
+
+  @override
+  String get proClose => 'Sluiten';
+
+  @override
+  String get settingsProSubtitle => 'Geen advertenties, eenmalige aankoop';
+
+  @override
+  String get settingsProOwned => 'Ontgrendeld. Geen advertenties.';
+
+  @override
+  String get settingsProPending => 'Wachten op bevestiging van Google Play';
+
+  @override
+  String get proRestoredSnack => 'Pro hersteld';
 }

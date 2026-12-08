@@ -957,4 +957,87 @@ class AppLocalizationsKo extends AppLocalizations {
   String translationReportBody(String language, String version) {
     return '화면:\n\n잘못된 문구:\n\n더 나은 문구:\n\n---\n앱 언어: $language\n앱 버전: $version';
   }
+
+  @override
+  String get proTitle => 'KeepSift Pro';
+
+  @override
+  String get proTagline => '한 번 결제, 구독 없음.';
+
+  @override
+  String get proColFeature => '기능';
+
+  @override
+  String get proColFree => 'Free';
+
+  @override
+  String get proColPro => 'Pro';
+
+  @override
+  String get proIncluded => '포함';
+
+  @override
+  String get proFeatureAnalysis => '저장공간 분석, What-if, 이유';
+
+  @override
+  String get proFeatureDuplicates => '중복 사진 및 연속 촬영 사진';
+
+  @override
+  String get proFeatureAds => '광고';
+
+  @override
+  String get proAdsFree => '있음';
+
+  @override
+  String get proAdsPro => '없음';
+
+  @override
+  String proBuyButton(String price) {
+    return '한 번 구매 · $price';
+  }
+
+  @override
+  String get proPriceLoading => '가격을 가져오는 중…';
+
+  @override
+  String get proPriceError => '가격을 가져오지 못했습니다. 네트워크 연결을 확인하세요.';
+
+  @override
+  String get proPending => '결제 대기 중입니다. Google Play가 확인하면 Pro가 열립니다.';
+
+  @override
+  String get proNotFound => '이 계정에서 구매 내역을 찾지 못했습니다.';
+
+  @override
+  String get proRestoreFailed => 'Google Play에 연결하지 못했습니다. 다시 시도하세요.';
+
+  @override
+  String get proBuyFailed => '구매를 완료하지 못했습니다. 다시 시도하세요.';
+
+  @override
+  String get proSuccessTitle => 'KeepSift Pro가 켜졌습니다';
+
+  @override
+  String get proSuccessBody => '광고가 꺼졌습니다.';
+
+  @override
+  String get proContinue => '계속';
+
+  @override
+  String get proRestoreButton => '구매 복원';
+
+  @override
+  String get proClose => '닫기';
+
+  @override
+  String get settingsProSubtitle => '광고 없음, 한 번만 결제';
+
+  @override
+  String get settingsProOwned => '열렸습니다. 광고 없음.';
+
+  @override
+  String get settingsProPending => 'Google Play 확인 대기 중';
+
+  @override
+  String get proRestoredSnack => 'Pro를 복원했습니다';
 }

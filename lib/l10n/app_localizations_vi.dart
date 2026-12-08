@@ -984,4 +984,88 @@ class AppLocalizationsVi extends AppLocalizations {
   String translationReportBody(String language, String version) {
     return 'Màn hình:\n\nChữ bị sai:\n\nNên sửa thành:\n\n---\nNgôn ngữ app: $language\nPhiên bản app: $version';
   }
+
+  @override
+  String get proTitle => 'KeepSift Pro';
+
+  @override
+  String get proTagline => 'Mua một lần, không thuê bao.';
+
+  @override
+  String get proColFeature => 'Tính năng';
+
+  @override
+  String get proColFree => 'Free';
+
+  @override
+  String get proColPro => 'Pro';
+
+  @override
+  String get proIncluded => 'Có';
+
+  @override
+  String get proFeatureAnalysis => 'Phân tích dung lượng, What-if, lý do';
+
+  @override
+  String get proFeatureDuplicates => 'Ảnh trùng và chụp liên tiếp';
+
+  @override
+  String get proFeatureAds => 'Quảng cáo';
+
+  @override
+  String get proAdsFree => 'Có';
+
+  @override
+  String get proAdsPro => 'Không';
+
+  @override
+  String proBuyButton(String price) {
+    return 'Mua một lần · $price';
+  }
+
+  @override
+  String get proPriceLoading => 'Đang lấy giá…';
+
+  @override
+  String get proPriceError => 'Không lấy được giá. Kiểm tra kết nối mạng.';
+
+  @override
+  String get proPending =>
+      'Giao dịch đang chờ. Pro mở khi Google Play xác nhận.';
+
+  @override
+  String get proNotFound => 'Không tìm thấy giao dịch mua trên tài khoản này.';
+
+  @override
+  String get proRestoreFailed => 'Không kết nối được Google Play. Hãy thử lại.';
+
+  @override
+  String get proBuyFailed => 'Không mua được. Hãy thử lại.';
+
+  @override
+  String get proSuccessTitle => 'Đã mở KeepSift Pro';
+
+  @override
+  String get proSuccessBody => 'Quảng cáo đã tắt.';
+
+  @override
+  String get proContinue => 'Tiếp tục';
+
+  @override
+  String get proRestoreButton => 'Khôi phục giao dịch mua';
+
+  @override
+  String get proClose => 'Đóng';
+
+  @override
+  String get settingsProSubtitle => 'Bỏ quảng cáo, mua một lần';
+
+  @override
+  String get settingsProOwned => 'Đã mở. Không quảng cáo.';
+
+  @override
+  String get settingsProPending => 'Đang chờ Google Play xác nhận';
+
+  @override
+  String get proRestoredSnack => 'Đã khôi phục Pro';
 }

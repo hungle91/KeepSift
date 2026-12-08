@@ -953,4 +953,87 @@ class AppLocalizationsJa extends AppLocalizations {
   String translationReportBody(String language, String version) {
     return '画面:\n\n誤っている文言:\n\n正しい文言:\n\n---\nアプリの言語: $language\nアプリのバージョン: $version';
   }
+
+  @override
+  String get proTitle => 'KeepSift Pro';
+
+  @override
+  String get proTagline => '1回のお支払い、サブスクなし。';
+
+  @override
+  String get proColFeature => '機能';
+
+  @override
+  String get proColFree => 'Free';
+
+  @override
+  String get proColPro => 'Pro';
+
+  @override
+  String get proIncluded => '含まれる';
+
+  @override
+  String get proFeatureAnalysis => '容量分析、What-if、理由';
+
+  @override
+  String get proFeatureDuplicates => '重複写真と連写写真';
+
+  @override
+  String get proFeatureAds => '広告';
+
+  @override
+  String get proAdsFree => 'あり';
+
+  @override
+  String get proAdsPro => 'なし';
+
+  @override
+  String proBuyButton(String price) {
+    return '1回購入 · $price';
+  }
+
+  @override
+  String get proPriceLoading => '価格を取得中…';
+
+  @override
+  String get proPriceError => '価格を取得できませんでした。ネットワーク接続を確認してください。';
+
+  @override
+  String get proPending => '購入は保留中です。Google Play の確認後に Pro が有効になります。';
+
+  @override
+  String get proNotFound => 'このアカウントに購入履歴が見つかりません。';
+
+  @override
+  String get proRestoreFailed => 'Google Play に接続できません。もう一度お試しください。';
+
+  @override
+  String get proBuyFailed => '購入を完了できませんでした。もう一度お試しください。';
+
+  @override
+  String get proSuccessTitle => 'KeepSift Pro が有効です';
+
+  @override
+  String get proSuccessBody => '広告はオフです。';
+
+  @override
+  String get proContinue => '続ける';
+
+  @override
+  String get proRestoreButton => '購入を復元';
+
+  @override
+  String get proClose => '閉じる';
+
+  @override
+  String get settingsProSubtitle => '広告なし、1回のみの購入';
+
+  @override
+  String get settingsProOwned => '有効です。広告なし。';
+
+  @override
+  String get settingsProPending => 'Google Play の確認待ち';
+
+  @override
+  String get proRestoredSnack => 'Pro を復元しました';
 }

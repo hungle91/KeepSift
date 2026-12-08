@@ -1102,4 +1102,91 @@ class AppLocalizationsPl extends AppLocalizations {
   String translationReportBody(String language, String version) {
     return 'Ekran:\n\nBłędny tekst:\n\nLepszy tekst:\n\n---\nJęzyk aplikacji: $language\nWersja aplikacji: $version';
   }
+
+  @override
+  String get proTitle => 'KeepSift Pro';
+
+  @override
+  String get proTagline => 'Jednorazowy zakup, bez subskrypcji.';
+
+  @override
+  String get proColFeature => 'Funkcja';
+
+  @override
+  String get proColFree => 'Free';
+
+  @override
+  String get proColPro => 'Pro';
+
+  @override
+  String get proIncluded => 'Wliczone';
+
+  @override
+  String get proFeatureAnalysis => 'Analiza miejsca, What-if, powody';
+
+  @override
+  String get proFeatureDuplicates => 'Duplikaty i zdjęcia seryjne';
+
+  @override
+  String get proFeatureAds => 'Reklamy';
+
+  @override
+  String get proAdsFree => 'Tak';
+
+  @override
+  String get proAdsPro => 'Nie';
+
+  @override
+  String proBuyButton(String price) {
+    return 'Kup jednorazowo · $price';
+  }
+
+  @override
+  String get proPriceLoading => 'Pobieranie ceny…';
+
+  @override
+  String get proPriceError =>
+      'Nie udało się pobrać ceny. Sprawdź połączenie z siecią.';
+
+  @override
+  String get proPending =>
+      'Zakup oczekuje. Pro odblokuje się po potwierdzeniu przez Google Play.';
+
+  @override
+  String get proNotFound => 'Nie znaleziono zakupu na tym koncie.';
+
+  @override
+  String get proRestoreFailed =>
+      'Nie można połączyć się z Google Play. Spróbuj ponownie.';
+
+  @override
+  String get proBuyFailed =>
+      'Nie udało się dokończyć zakupu. Spróbuj ponownie.';
+
+  @override
+  String get proSuccessTitle => 'KeepSift Pro jest włączony';
+
+  @override
+  String get proSuccessBody => 'Reklamy są wyłączone.';
+
+  @override
+  String get proContinue => 'Dalej';
+
+  @override
+  String get proRestoreButton => 'Przywróć zakup';
+
+  @override
+  String get proClose => 'Zamknij';
+
+  @override
+  String get settingsProSubtitle => 'Bez reklam, jednorazowy zakup';
+
+  @override
+  String get settingsProOwned => 'Odblokowano. Bez reklam.';
+
+  @override
+  String get settingsProPending => 'Czekam na potwierdzenie Google Play';
+
+  @override
+  String get proRestoredSnack => 'Przywrócono Pro';
 }

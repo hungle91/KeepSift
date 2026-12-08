@@ -1030,4 +1030,89 @@ class AppLocalizationsHi extends AppLocalizations {
   String translationReportBody(String language, String version) {
     return 'स्क्रीन:\n\nगलत टेक्स्ट:\n\nबेहतर टेक्स्ट:\n\n---\nऐप की भाषा: $language\nऐप का वर्शन: $version';
   }
+
+  @override
+  String get proTitle => 'KeepSift Pro';
+
+  @override
+  String get proTagline => 'एक बार खरीदें, सदस्यता नहीं।';
+
+  @override
+  String get proColFeature => 'सुविधा';
+
+  @override
+  String get proColFree => 'Free';
+
+  @override
+  String get proColPro => 'Pro';
+
+  @override
+  String get proIncluded => 'शामिल';
+
+  @override
+  String get proFeatureAnalysis => 'स्टोरेज विश्लेषण, What-if, कारण';
+
+  @override
+  String get proFeatureDuplicates => 'डुप्लिकेट और बर्स्ट फ़ोटो';
+
+  @override
+  String get proFeatureAds => 'विज्ञापन';
+
+  @override
+  String get proAdsFree => 'हाँ';
+
+  @override
+  String get proAdsPro => 'नहीं';
+
+  @override
+  String proBuyButton(String price) {
+    return 'एक बार खरीदें · $price';
+  }
+
+  @override
+  String get proPriceLoading => 'कीमत ली जा रही है…';
+
+  @override
+  String get proPriceError => 'कीमत नहीं मिल सकी। नेटवर्क कनेक्शन जाँचें।';
+
+  @override
+  String get proPending =>
+      'खरीदारी लंबित है। Google Play की पुष्टि होते ही Pro चालू होगा।';
+
+  @override
+  String get proNotFound => 'इस खाते पर कोई खरीदारी नहीं मिली।';
+
+  @override
+  String get proRestoreFailed =>
+      'Google Play से संपर्क नहीं हो सका। फिर कोशिश करें।';
+
+  @override
+  String get proBuyFailed => 'खरीदारी पूरी नहीं हो सकी। फिर कोशिश करें।';
+
+  @override
+  String get proSuccessTitle => 'KeepSift Pro चालू है';
+
+  @override
+  String get proSuccessBody => 'विज्ञापन बंद हैं।';
+
+  @override
+  String get proContinue => 'जारी रखें';
+
+  @override
+  String get proRestoreButton => 'खरीदारी बहाल करें';
+
+  @override
+  String get proClose => 'बंद करें';
+
+  @override
+  String get settingsProSubtitle => 'विज्ञापन नहीं, एक बार की खरीदारी';
+
+  @override
+  String get settingsProOwned => 'चालू हो गया। विज्ञापन नहीं।';
+
+  @override
+  String get settingsProPending => 'Google Play की पुष्टि का इंतज़ार';
+
+  @override
+  String get proRestoredSnack => 'Pro बहाल हो गया';
 }

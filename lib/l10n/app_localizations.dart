@@ -1444,6 +1444,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Screen:\n\nText that is wrong:\n\nBetter text:\n\n---\nApp language: {language}\nApp version: {version}'**
   String translationReportBody(String language, String version);
+
+  /// Title of the Pro screen and the Pro row in settings. Keep the app name KeepSift untranslated. Max 20 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'KeepSift Pro'**
+  String get proTitle;
+
+  /// Line under the title of the Pro screen: Pro is a single purchase, not a subscription. Max 50 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'One purchase, no subscription.'**
+  String get proTagline;
+
+  /// Header of the first column of the Free/Pro table. Max 20 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Feature'**
+  String get proColFeature;
+
+  /// Header of the Free column of the Free/Pro table. Plan name, kept as Free in every language. Max 12 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get proColFree;
+
+  /// Header of the Pro column of the Free/Pro table. Plan name, kept as Pro in every language. Max 12 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Pro'**
+  String get proColPro;
+
+  /// Screen-reader label of the check mark in a table cell: the plan includes the feature. Max 20 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Included'**
+  String get proIncluded;
+
+  /// Row of the Free/Pro table: storage analysis, the What-if preview and the reasons. Max 45 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage analysis, What-if, reasons'**
+  String get proFeatureAnalysis;
+
+  /// Row of the Free/Pro table: duplicate photos and burst photos. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate and burst photos'**
+  String get proFeatureDuplicates;
+
+  /// Row of the Free/Pro table: advertising. Max 20 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Ads'**
+  String get proFeatureAds;
+
+  /// Cell of the Ads row under Free: the plan shows ads. Max 12 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get proAdsFree;
+
+  /// Cell of the Ads row under Pro: the plan shows no ads. Max 12 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get proAdsPro;
+
+  /// Button that buys Pro once. The price comes from Google Play with its currency, e.g. "$4.99". Max 30 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy once · {price}'**
+  String proBuyButton(String price);
+
+  /// Label of the disabled buy button while the price loads. Max 25 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting price…'**
+  String get proPriceLoading;
+
+  /// Banner on the Pro screen when Google Play gave no price, offline or otherwise. Followed by a Try again button. Max 70 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t get the price. Check your network connection.'**
+  String get proPriceError;
+
+  /// Banner on the Pro screen while the purchase waits for Google Play to confirm it. Max 70 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase pending. Pro unlocks when Google Play confirms.'**
+  String get proPending;
+
+  /// Banner or message after Restore purchase when Google Play holds no Pro purchase for the account. Max 60 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'No purchase found on this account.'**
+  String get proNotFound;
+
+  /// Banner or message after Restore purchase when Google Play did not answer. Max 60 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t reach Google Play. Try again.'**
+  String get proRestoreFailed;
+
+  /// Banner on the Pro screen when the purchase failed for a reason other than the user canceling. Followed by a Try again button. Max 60 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t complete the purchase. Try again.'**
+  String get proBuyFailed;
+
+  /// Heading of the Pro screen once Pro is unlocked. Keep the app name KeepSift untranslated. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'KeepSift Pro is on'**
+  String get proSuccessTitle;
+
+  /// Line under the heading once Pro is unlocked: ads are off. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Ads are off.'**
+  String get proSuccessBody;
+
+  /// Button that closes the Pro screen once Pro is unlocked. Max 20 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get proContinue;
+
+  /// Text button, and settings row, that asks Google Play for earlier purchases. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchase'**
+  String get proRestoreButton;
+
+  /// Screen-reader label of the button that closes the Pro screen. Max 20 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get proClose;
+
+  /// Subtitle of the Pro row in settings while Pro is not bought. Max 45 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'No ads, one-time purchase'**
+  String get settingsProSubtitle;
+
+  /// Subtitle of the Pro row in settings once Pro is unlocked. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlocked. No ads.'**
+  String get settingsProOwned;
+
+  /// Subtitle of the Pro row in settings while the purchase waits for Google Play. Max 45 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for Google Play to confirm'**
+  String get settingsProPending;
+
+  /// Message after Restore purchase found the Pro purchase. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Pro restored'**
+  String get proRestoredSnack;
 }
 
 class _AppLocalizationsDelegate

@@ -1037,4 +1037,88 @@ class AppLocalizationsTr extends AppLocalizations {
   String translationReportBody(String language, String version) {
     return 'Ekran:\n\nHatalı metin:\n\nDaha iyi metin:\n\n---\nUygulama dili: $language\nUygulama sürümü: $version';
   }
+
+  @override
+  String get proTitle => 'KeepSift Pro';
+
+  @override
+  String get proTagline => 'Tek seferlik satın alma, abonelik yok.';
+
+  @override
+  String get proColFeature => 'Özellik';
+
+  @override
+  String get proColFree => 'Free';
+
+  @override
+  String get proColPro => 'Pro';
+
+  @override
+  String get proIncluded => 'Dahil';
+
+  @override
+  String get proFeatureAnalysis => 'Depolama analizi, What-if, nedenler';
+
+  @override
+  String get proFeatureDuplicates => 'Yinelenen ve seri çekim fotoğraflar';
+
+  @override
+  String get proFeatureAds => 'Reklamlar';
+
+  @override
+  String get proAdsFree => 'Var';
+
+  @override
+  String get proAdsPro => 'Yok';
+
+  @override
+  String proBuyButton(String price) {
+    return 'Bir kez satın al · $price';
+  }
+
+  @override
+  String get proPriceLoading => 'Fiyat alınıyor…';
+
+  @override
+  String get proPriceError => 'Fiyat alınamadı. Ağ bağlantını kontrol et.';
+
+  @override
+  String get proPending =>
+      'Satın alma beklemede. Pro, Google Play onaylayınca açılır.';
+
+  @override
+  String get proNotFound => 'Bu hesapta satın alma bulunamadı.';
+
+  @override
+  String get proRestoreFailed => 'Google Play’e ulaşılamadı. Tekrar dene.';
+
+  @override
+  String get proBuyFailed => 'Satın alma tamamlanamadı. Tekrar dene.';
+
+  @override
+  String get proSuccessTitle => 'KeepSift Pro açık';
+
+  @override
+  String get proSuccessBody => 'Reklamlar kapalı.';
+
+  @override
+  String get proContinue => 'Devam';
+
+  @override
+  String get proRestoreButton => 'Satın almayı geri yükle';
+
+  @override
+  String get proClose => 'Kapat';
+
+  @override
+  String get settingsProSubtitle => 'Reklamsız, tek seferlik satın alma';
+
+  @override
+  String get settingsProOwned => 'Açıldı. Reklam yok.';
+
+  @override
+  String get settingsProPending => 'Google Play onayı bekleniyor';
+
+  @override
+  String get proRestoredSnack => 'Pro geri yüklendi';
 }

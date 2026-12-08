@@ -1072,4 +1072,91 @@ class AppLocalizationsPt extends AppLocalizations {
   String translationReportBody(String language, String version) {
     return 'Tela:\n\nTexto errado:\n\nTexto melhor:\n\n---\nIdioma do app: $language\nVersão do app: $version';
   }
+
+  @override
+  String get proTitle => 'KeepSift Pro';
+
+  @override
+  String get proTagline => 'Compra única, sem assinatura.';
+
+  @override
+  String get proColFeature => 'Recurso';
+
+  @override
+  String get proColFree => 'Free';
+
+  @override
+  String get proColPro => 'Pro';
+
+  @override
+  String get proIncluded => 'Incluído';
+
+  @override
+  String get proFeatureAnalysis => 'Análise de espaço, What-if, motivos';
+
+  @override
+  String get proFeatureDuplicates => 'Fotos duplicadas e em sequência';
+
+  @override
+  String get proFeatureAds => 'Anúncios';
+
+  @override
+  String get proAdsFree => 'Sim';
+
+  @override
+  String get proAdsPro => 'Não';
+
+  @override
+  String proBuyButton(String price) {
+    return 'Comprar uma vez · $price';
+  }
+
+  @override
+  String get proPriceLoading => 'Obtendo o preço…';
+
+  @override
+  String get proPriceError =>
+      'Não foi possível obter o preço. Verifique sua conexão de rede.';
+
+  @override
+  String get proPending =>
+      'Compra pendente. O Pro é liberado quando o Google Play confirmar.';
+
+  @override
+  String get proNotFound => 'Nenhuma compra encontrada nesta conta.';
+
+  @override
+  String get proRestoreFailed =>
+      'Não foi possível acessar o Google Play. Tente novamente.';
+
+  @override
+  String get proBuyFailed =>
+      'Não foi possível concluir a compra. Tente novamente.';
+
+  @override
+  String get proSuccessTitle => 'KeepSift Pro ativado';
+
+  @override
+  String get proSuccessBody => 'Os anúncios estão desativados.';
+
+  @override
+  String get proContinue => 'Continuar';
+
+  @override
+  String get proRestoreButton => 'Restaurar compra';
+
+  @override
+  String get proClose => 'Fechar';
+
+  @override
+  String get settingsProSubtitle => 'Sem anúncios, compra única';
+
+  @override
+  String get settingsProOwned => 'Ativado. Sem anúncios.';
+
+  @override
+  String get settingsProPending => 'Aguardando a confirmação do Google Play';
+
+  @override
+  String get proRestoredSnack => 'Pro restaurado';
 }

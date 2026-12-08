@@ -1300,5 +1300,119 @@
         "example": "1.0.0 (1)"
       }
     }
+  },
+  "proTitle": "KeepSift Pro",
+  "@proTitle": {
+    "description": "Title of the Pro screen and the Pro row in settings. Keep the app name KeepSift untranslated. Max 20 characters."
+  },
+  "proTagline": "One purchase, no subscription.",
+  "@proTagline": {
+    "description": "Line under the title of the Pro screen: Pro is a single purchase, not a subscription. Max 50 characters."
+  },
+  "proColFeature": "Feature",
+  "@proColFeature": {
+    "description": "Header of the first column of the Free/Pro table. Max 20 characters."
+  },
+  "proColFree": "Free",
+  "@proColFree": {
+    "description": "Header of the Free column of the Free/Pro table. Plan name, kept as Free in every language. Max 12 characters."
+  },
+  "proColPro": "Pro",
+  "@proColPro": {
+    "description": "Header of the Pro column of the Free/Pro table. Plan name, kept as Pro in every language. Max 12 characters."
+  },
+  "proIncluded": "Included",
+  "@proIncluded": {
+    "description": "Screen-reader label of the check mark in a table cell: the plan includes the feature. Max 20 characters."
+  },
+  "proFeatureAnalysis": "Storage analysis, What-if, reasons",
+  "@proFeatureAnalysis": {
+    "description": "Row of the Free/Pro table: storage analysis, the What-if preview and the reasons. Max 45 characters."
+  },
+  "proFeatureDuplicates": "Duplicate and burst photos",
+  "@proFeatureDuplicates": {
+    "description": "Row of the Free/Pro table: duplicate photos and burst photos. Max 40 characters."
+  },
+  "proFeatureAds": "Ads",
+  "@proFeatureAds": {
+    "description": "Row of the Free/Pro table: advertising. Max 20 characters."
+  },
+  "proAdsFree": "Yes",
+  "@proAdsFree": {
+    "description": "Cell of the Ads row under Free: the plan shows ads. Max 12 characters."
+  },
+  "proAdsPro": "No",
+  "@proAdsPro": {
+    "description": "Cell of the Ads row under Pro: the plan shows no ads. Max 12 characters."
+  },
+  "proBuyButton": "Buy once · {price}",
+  "@proBuyButton": {
+    "description": "Button that buys Pro once. The price comes from Google Play with its currency, e.g. \"$4.99\". Max 30 characters.",
+    "placeholders": {
+      "price": {
+        "type": "String",
+        "example": "$4.99"
+      }
+    }
+  },
+  "proPriceLoading": "Getting price…",
+  "@proPriceLoading": {
+    "description": "Label of the disabled buy button while the price loads. Max 25 characters."
+  },
+  "proPriceError": "Couldn’t get the price. Check your network connection.",
+  "@proPriceError": {
+    "description": "Banner on the Pro screen when Google Play gave no price, offline or otherwise. Followed by a Try again button. Max 70 characters."
+  },
+  "proPending": "Purchase pending. Pro unlocks when Google Play confirms.",
+  "@proPending": {
+    "description": "Banner on the Pro screen while the purchase waits for Google Play to confirm it. Max 70 characters."
+  },
+  "proNotFound": "No purchase found on this account.",
+  "@proNotFound": {
+    "description": "Banner or message after Restore purchase when Google Play holds no Pro purchase for the account. Max 60 characters."
+  },
+  "proRestoreFailed": "Couldn’t reach Google Play. Try again.",
+  "@proRestoreFailed": {
+    "description": "Banner or message after Restore purchase when Google Play did not answer. Max 60 characters."
+  },
+  "proBuyFailed": "Couldn’t complete the purchase. Try again.",
+  "@proBuyFailed": {
+    "description": "Banner on the Pro screen when the purchase failed for a reason other than the user canceling. Followed by a Try again button. Max 60 characters."
+  },
+  "proSuccessTitle": "KeepSift Pro is on",
+  "@proSuccessTitle": {
+    "description": "Heading of the Pro screen once Pro is unlocked. Keep the app name KeepSift untranslated. Max 40 characters."
+  },
+  "proSuccessBody": "Ads are off.",
+  "@proSuccessBody": {
+    "description": "Line under the heading once Pro is unlocked: ads are off. Max 40 characters."
+  },
+  "proContinue": "Continue",
+  "@proContinue": {
+    "description": "Button that closes the Pro screen once Pro is unlocked. Max 20 characters."
+  },
+  "proRestoreButton": "Restore purchase",
+  "@proRestoreButton": {
+    "description": "Text button, and settings row, that asks Google Play for earlier purchases. Max 40 characters."
+  },
+  "proClose": "Close",
+  "@proClose": {
+    "description": "Screen-reader label of the button that closes the Pro screen. Max 20 characters."
+  },
+  "settingsProSubtitle": "No ads, one-time purchase",
+  "@settingsProSubtitle": {
+    "description": "Subtitle of the Pro row in settings while Pro is not bought. Max 45 characters."
+  },
+  "settingsProOwned": "Unlocked. No ads.",
+  "@settingsProOwned": {
+    "description": "Subtitle of the Pro row in settings once Pro is unlocked. Max 40 characters."
+  },
+  "settingsProPending": "Waiting for Google Play to confirm",
+  "@settingsProPending": {
+    "description": "Subtitle of the Pro row in settings while the purchase waits for Google Play. Max 45 characters."
+  },
+  "proRestoredSnack": "Pro restored",
+  "@proRestoredSnack": {
+    "description": "Message after Restore purchase found the Pro purchase. Max 40 characters."
   }
 }

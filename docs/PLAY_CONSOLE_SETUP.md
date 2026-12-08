@@ -70,7 +70,7 @@ Kiểm tra: cài từ link Internal testing bằng tài khoản tester, `Product
 
 ### Thử mua bằng license tester (#66)
 
-Billing chỉ chạy với bản cài từ Play (link Internal testing), đúng `applicationId` và chữ ký upload, trên máy đăng nhập tài khoản license tester. Bản `flutter run` hay emulator không có Play Store không lấy được giá. Màn S16 (#67) chưa có, nên các bước dưới cần S16 hoặc một bản debug gọi `EntitlementViewModel`.
+Billing chỉ chạy với bản cài từ Play (link Internal testing), đúng `applicationId` và chữ ký upload, trên máy đăng nhập tài khoản license tester. Bản `flutter run` hay emulator không có Play Store không lấy được giá. Mở S16 từ Cài đặt, mục "KeepSift Pro" (#67), để lấy giá, mua và khôi phục.
 
 | Bước | Kỳ vọng |
 |---|---|

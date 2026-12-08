@@ -1076,4 +1076,89 @@ class AppLocalizationsIt extends AppLocalizations {
   String translationReportBody(String language, String version) {
     return 'Schermata:\n\nTesto sbagliato:\n\nTesto migliore:\n\n---\nLingua dell’app: $language\nVersione dell’app: $version';
   }
+
+  @override
+  String get proTitle => 'KeepSift Pro';
+
+  @override
+  String get proTagline => 'Un solo acquisto, nessun abbonamento.';
+
+  @override
+  String get proColFeature => 'Funzione';
+
+  @override
+  String get proColFree => 'Free';
+
+  @override
+  String get proColPro => 'Pro';
+
+  @override
+  String get proIncluded => 'Incluso';
+
+  @override
+  String get proFeatureAnalysis => 'Analisi dello spazio, What-if, motivi';
+
+  @override
+  String get proFeatureDuplicates => 'Foto duplicate e scatti a raffica';
+
+  @override
+  String get proFeatureAds => 'Annunci';
+
+  @override
+  String get proAdsFree => 'Sì';
+
+  @override
+  String get proAdsPro => 'No';
+
+  @override
+  String proBuyButton(String price) {
+    return 'Acquista una volta · $price';
+  }
+
+  @override
+  String get proPriceLoading => 'Recupero del prezzo…';
+
+  @override
+  String get proPriceError =>
+      'Impossibile ottenere il prezzo. Controlla la connessione di rete.';
+
+  @override
+  String get proPending =>
+      'Acquisto in sospeso. Pro si attiva quando Google Play conferma.';
+
+  @override
+  String get proNotFound => 'Nessun acquisto trovato su questo account.';
+
+  @override
+  String get proRestoreFailed => 'Impossibile contattare Google Play. Riprova.';
+
+  @override
+  String get proBuyFailed => 'Impossibile completare l’acquisto. Riprova.';
+
+  @override
+  String get proSuccessTitle => 'KeepSift Pro è attivo';
+
+  @override
+  String get proSuccessBody => 'Gli annunci sono disattivati.';
+
+  @override
+  String get proContinue => 'Continua';
+
+  @override
+  String get proRestoreButton => 'Ripristina acquisto';
+
+  @override
+  String get proClose => 'Chiudi';
+
+  @override
+  String get settingsProSubtitle => 'Senza annunci, acquisto unico';
+
+  @override
+  String get settingsProOwned => 'Attivato. Senza annunci.';
+
+  @override
+  String get settingsProPending => 'In attesa della conferma di Google Play';
+
+  @override
+  String get proRestoredSnack => 'Pro ripristinato';
 }

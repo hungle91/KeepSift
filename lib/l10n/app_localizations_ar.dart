@@ -1148,4 +1148,88 @@ class AppLocalizationsAr extends AppLocalizations {
   String translationReportBody(String language, String version) {
     return 'الشاشة:\n\nالنص الخاطئ:\n\nالنص الأفضل:\n\n---\nلغة التطبيق: $language\nإصدار التطبيق: $version';
   }
+
+  @override
+  String get proTitle => 'KeepSift Pro';
+
+  @override
+  String get proTagline => 'عملية شراء واحدة، بلا اشتراك.';
+
+  @override
+  String get proColFeature => 'الميزة';
+
+  @override
+  String get proColFree => 'Free';
+
+  @override
+  String get proColPro => 'Pro';
+
+  @override
+  String get proIncluded => 'مشمول';
+
+  @override
+  String get proFeatureAnalysis => 'تحليل المساحة، What-if، الأسباب';
+
+  @override
+  String get proFeatureDuplicates => 'الصور المكررة والمتتابعة';
+
+  @override
+  String get proFeatureAds => 'الإعلانات';
+
+  @override
+  String get proAdsFree => 'نعم';
+
+  @override
+  String get proAdsPro => 'لا';
+
+  @override
+  String proBuyButton(String price) {
+    return 'اشترِ مرة واحدة · $price';
+  }
+
+  @override
+  String get proPriceLoading => 'جارٍ جلب السعر…';
+
+  @override
+  String get proPriceError => 'تعذّر جلب السعر. تحقق من اتصال الشبكة.';
+
+  @override
+  String get proPending =>
+      'عملية الشراء قيد الانتظار. يُفعَّل Pro عندما يؤكدها Google Play.';
+
+  @override
+  String get proNotFound => 'لم يتم العثور على عملية شراء في هذا الحساب.';
+
+  @override
+  String get proRestoreFailed => 'تعذّر الاتصال بـ Google Play. حاول مرة أخرى.';
+
+  @override
+  String get proBuyFailed => 'تعذّر إتمام الشراء. حاول مرة أخرى.';
+
+  @override
+  String get proSuccessTitle => 'تم تفعيل KeepSift Pro';
+
+  @override
+  String get proSuccessBody => 'الإعلانات متوقفة.';
+
+  @override
+  String get proContinue => 'متابعة';
+
+  @override
+  String get proRestoreButton => 'استعادة عملية الشراء';
+
+  @override
+  String get proClose => 'إغلاق';
+
+  @override
+  String get settingsProSubtitle => 'بلا إعلانات، شراء لمرة واحدة';
+
+  @override
+  String get settingsProOwned => 'تم التفعيل. بلا إعلانات.';
+
+  @override
+  String get settingsProPending => 'بانتظار تأكيد Google Play';
+
+  @override
+  String get proRestoredSnack => 'تمت استعادة Pro';
 }
