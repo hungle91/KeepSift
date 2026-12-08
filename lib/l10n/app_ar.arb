@@ -93,6 +93,7 @@
   "thumbMoreLabel": "{count, plural, zero{عرض {count} صورة أخرى} one{عرض صورة أخرى} two{عرض صورتين أخريين} few{عرض {count} صور أخرى} many{عرض {count} صورة أخرى} other{عرض {count} صورة أخرى}}",
   "resultsEmptyTitle": "لم يتم العثور على صور مكررة",
   "resultsHomeButton": "العودة إلى الرئيسية",
+  "adLabel": "إعلان",
   "resultsErrorBody": "تعذّرت قراءة نتيجة الفحص. لم يتم حذف أي شيء.",
   "resultsRescanButton": "فحص مرة أخرى",
   "resultsFilterEmptyExact": "لم تبقَ مجموعات متطابقة",

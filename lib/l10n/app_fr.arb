@@ -93,6 +93,7 @@
   "thumbMoreLabel": "{count, plural, one{Voir {count} photo de plus} many{Voir {count} de photos de plus} other{Voir {count} photos de plus}}",
   "resultsEmptyTitle": "Aucune photo en double trouvée",
   "resultsHomeButton": "Retour à l’accueil",
+  "adLabel": "Annonce",
   "resultsErrorBody": "Impossible de lire le résultat de l’analyse. Rien n’a été supprimé.",
   "resultsRescanButton": "Analyser à nouveau",
   "resultsFilterEmptyExact": "Plus aucun groupe identique",

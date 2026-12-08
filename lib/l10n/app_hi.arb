@@ -93,6 +93,7 @@
   "thumbMoreLabel": "{count, plural, one{{count} और फ़ोटो दिखाएँ} other{{count} और फ़ोटो दिखाएँ}}",
   "resultsEmptyTitle": "कोई डुप्लिकेट फ़ोटो नहीं मिली",
   "resultsHomeButton": "होम पर वापस जाएँ",
+  "adLabel": "विज्ञापन",
   "resultsErrorBody": "स्कैन का नतीजा पढ़ा नहीं जा सका। कुछ भी नहीं हटाया गया।",
   "resultsRescanButton": "फिर से स्कैन करें",
   "resultsFilterEmptyExact": "कोई एक जैसा समूह नहीं बचा",

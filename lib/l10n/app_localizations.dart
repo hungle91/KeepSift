@@ -702,6 +702,12 @@ abstract class AppLocalizations {
   /// **'Back to Home'**
   String get resultsHomeButton;
 
+  /// Small label above a banner ad on the scan result (S04). Max 16 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad'**
+  String get adLabel;
+
   /// Sentence of the scan result screen when the result cannot be read; it says nothing was deleted. Wraps. Max 80 characters.
   ///
   /// In en, this message translates to:

@@ -459,6 +459,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get resultsHomeButton => 'Voltar ao Início';
 
   @override
+  String get adLabel => 'Anúncio';
+
+  @override
   String get resultsErrorBody =>
       'Não foi possível ler o resultado da verificação. Nada foi excluído.';
 

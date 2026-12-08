@@ -93,6 +93,7 @@
   "thumbMoreLabel": "{count, plural, one{Ver {count} foto más} many{Ver {count} de fotos más} other{Ver {count} fotos más}}",
   "resultsEmptyTitle": "No se encontraron fotos duplicadas",
   "resultsHomeButton": "Volver a Inicio",
+  "adLabel": "Anuncio",
   "resultsErrorBody": "No se pudo leer el resultado del análisis. No se eliminó nada.",
   "resultsRescanButton": "Analizar de nuevo",
   "resultsFilterEmptyExact": "Ya no quedan grupos idénticos",

@@ -447,6 +447,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get resultsHomeButton => 'Back to Home';
 
   @override
+  String get adLabel => 'Ad';
+
+  @override
   String get resultsErrorBody =>
       'Could not read the scan result. Nothing was deleted.';
 
@@ -1482,6 +1485,9 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
   @override
   String get resultsHomeButton => '[Ɓåçķ ţö Ĥöɱé~~~]';
+
+  @override
+  String get adLabel => '[Åð]';
 
   @override
   String get resultsErrorBody =>

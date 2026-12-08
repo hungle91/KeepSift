@@ -93,6 +93,7 @@
   "thumbMoreLabel": "{count, plural, other{再顯示 {count} 張相片}}",
   "resultsEmptyTitle": "未發現重複相片",
   "resultsHomeButton": "返回首頁",
+  "adLabel": "廣告",
   "resultsErrorBody": "無法讀取掃描結果。未刪除任何內容。",
   "resultsRescanButton": "重新掃描",
   "resultsFilterEmptyExact": "沒有 100% 相同的群組了",

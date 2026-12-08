@@ -422,6 +422,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get resultsHomeButton => 'Kembali ke Beranda';
 
   @override
+  String get adLabel => 'Iklan';
+
+  @override
   String get resultsErrorBody =>
       'Hasil pemindaian tidak dapat dibaca. Tidak ada yang dihapus.';
 

@@ -16,6 +16,9 @@ class AdsService extends ChangeNotifier {
   bool _started = false;
   bool _initialized = false;
 
+  /// UMP allows ads and the SDK is up: banners may load.
+  bool adsReady = false;
+
   /// S17 shows "Ad privacy choices" only when UMP asks for it.
   bool privacyOptionsRequired = false;
 
@@ -43,6 +46,11 @@ class AdsService extends ChangeNotifier {
     await _settle();
   }
 
+  BannerHandle loadBanner({
+    required VoidCallback onLoaded,
+    required VoidCallback onFailed,
+  }) => _client.loadBanner(onLoaded: onLoaded, onFailed: onFailed);
+
   Future<void> _settle() async {
     try {
       privacyOptionsRequired = await _client.privacyOptionsRequired();
@@ -52,6 +60,8 @@ class AdsService extends ChangeNotifier {
       if (!_initialized && await _client.canRequestAds()) {
         await _client.initializeAds();
         _initialized = true;
+        adsReady = true;
+        notifyListeners();
       }
     } catch (_) {
       // The next settle, or the next launch, tries again.

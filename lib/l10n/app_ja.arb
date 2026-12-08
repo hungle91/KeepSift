@@ -93,6 +93,7 @@
   "thumbMoreLabel": "{count, plural, other{さらに {count} 枚を表示}}",
   "resultsEmptyTitle": "重複する写真は見つかりませんでした",
   "resultsHomeButton": "ホームに戻る",
+  "adLabel": "広告",
   "resultsErrorBody": "スキャン結果を読み込めませんでした。何も削除されていません。",
   "resultsRescanButton": "もう一度スキャン",
   "resultsFilterEmptyExact": "100% 同一のグループはもうありません",

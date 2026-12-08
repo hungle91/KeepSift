@@ -449,6 +449,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get resultsHomeButton => 'Zurück zum Start';
 
   @override
+  String get adLabel => 'Anzeige';
+
+  @override
   String get resultsErrorBody =>
       'Das Scan-Ergebnis konnte nicht gelesen werden. Es wurde nichts gelöscht.';
 

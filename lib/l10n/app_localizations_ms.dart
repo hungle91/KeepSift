@@ -422,6 +422,9 @@ class AppLocalizationsMs extends AppLocalizations {
   String get resultsHomeButton => 'Kembali ke Utama';
 
   @override
+  String get adLabel => 'Iklan';
+
+  @override
   String get resultsErrorBody =>
       'Hasil imbasan tidak dapat dibaca. Tiada apa yang dipadam.';
 

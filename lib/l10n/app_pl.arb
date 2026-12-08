@@ -93,6 +93,7 @@
   "thumbMoreLabel": "{count, plural, one{Pokaż jeszcze {count} zdjęcie} few{Pokaż jeszcze {count} zdjęcia} many{Pokaż jeszcze {count} zdjęć} other{Pokaż jeszcze {count} zdjęcia}}",
   "resultsEmptyTitle": "Nie znaleziono zduplikowanych zdjęć",
   "resultsHomeButton": "Wróć do ekranu głównego",
+  "adLabel": "Reklama",
   "resultsErrorBody": "Nie można odczytać wyniku skanowania. Nic nie zostało usunięte.",
   "resultsRescanButton": "Skanuj ponownie",
   "resultsFilterEmptyExact": "Nie zostały żadne grupy identyczne",

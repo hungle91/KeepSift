@@ -563,6 +563,10 @@
   "@resultsHomeButton": {
     "description": "Button on the empty scan result that returns to Home. Max 24 characters."
   },
+  "adLabel": "Ad",
+  "@adLabel": {
+    "description": "Small label above a banner ad on the scan result (S04). Max 16 characters."
+  },
   "resultsErrorBody": "Could not read the scan result. Nothing was deleted.",
   "@resultsErrorBody": {
     "description": "Sentence of the scan result screen when the result cannot be read; it says nothing was deleted. Wraps. Max 80 characters."

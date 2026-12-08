@@ -445,6 +445,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get resultsHomeButton => 'होम पर वापस जाएँ';
 
   @override
+  String get adLabel => 'विज्ञापन';
+
+  @override
   String get resultsErrorBody =>
       'स्कैन का नतीजा पढ़ा नहीं जा सका। कुछ भी नहीं हटाया गया।';
 

@@ -408,6 +408,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get resultsHomeButton => '홈으로 돌아가기';
 
   @override
+  String get adLabel => '광고';
+
+  @override
   String get resultsErrorBody => '검사 결과를 읽을 수 없습니다. 삭제된 항목은 없습니다.';
 
   @override

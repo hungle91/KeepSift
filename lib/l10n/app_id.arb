@@ -93,6 +93,7 @@
   "thumbMoreLabel": "{count, plural, other{Tampilkan {count} foto lagi}}",
   "resultsEmptyTitle": "Tidak ada foto duplikat",
   "resultsHomeButton": "Kembali ke Beranda",
+  "adLabel": "Iklan",
   "resultsErrorBody": "Hasil pemindaian tidak dapat dibaca. Tidak ada yang dihapus.",
   "resultsRescanButton": "Pindai lagi",
   "resultsFilterEmptyExact": "Tidak ada grup identik tersisa",

@@ -473,6 +473,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get resultsHomeButton => 'Wróć do ekranu głównego';
 
   @override
+  String get adLabel => 'Reklama';
+
+  @override
   String get resultsErrorBody =>
       'Nie można odczytać wyniku skanowania. Nic nie zostało usunięte.';
 

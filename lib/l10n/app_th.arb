@@ -93,6 +93,7 @@
   "thumbMoreLabel": "{count, plural, other{ดูอีก {count} รูป}}",
   "resultsEmptyTitle": "ไม่พบรูปซ้ำ",
   "resultsHomeButton": "กลับหน้าแรก",
+  "adLabel": "โฆษณา",
   "resultsErrorBody": "อ่านผลการสแกนไม่ได้ ยังไม่มีอะไรถูกลบ",
   "resultsRescanButton": "สแกนอีกครั้ง",
   "resultsFilterEmptyExact": "ไม่เหลือกลุ่มที่เหมือนกัน 100%",

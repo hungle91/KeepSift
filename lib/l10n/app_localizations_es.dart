@@ -462,6 +462,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get resultsHomeButton => 'Volver a Inicio';
 
   @override
+  String get adLabel => 'Anuncio';
+
+  @override
   String get resultsErrorBody =>
       'No se pudo leer el resultado del análisis. No se eliminó nada.';
 

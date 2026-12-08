@@ -93,6 +93,7 @@
   "thumbMoreLabel": "[{count, plural, one{Šĥöŵ {count} ɱöŕé þĥöţö} other{Šĥöŵ {count} ɱöŕé þĥöţöš}}~~~~]",
   "resultsEmptyTitle": "[Ñö ðûþļîçåţé þĥöţöš ƒöûñð~~~~~~~]",
   "resultsHomeButton": "[Ɓåçķ ţö Ĥöɱé~~~]",
+  "adLabel": "[Åð]",
   "resultsErrorBody": "[Çöûļð ñöţ ŕéåð ţĥé šçåñ ŕéšûļţ. Ñöţĥîñĝ ŵåš ðéļéţéð.~~~~~~~~~~~~~~~~~]",
   "resultsRescanButton": "[Šçåñ åĝåîñ~~]",
   "resultsFilterEmptyExact": "[Ñö îðéñţîçåļ ĝŕöûþš ļéƒţ~~~~~~~]",
