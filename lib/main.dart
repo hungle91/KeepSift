@@ -16,6 +16,7 @@ import 'data/media_repository.dart';
 import 'data/permission_repository.dart';
 import 'data/scan_repository.dart';
 import 'data/settings_repository.dart';
+import 'data/telemetry_client.dart';
 import 'data/storage_repository.dart';
 import 'l10n/app_localizations.dart';
 import 'logic/ads_service.dart';
@@ -45,6 +46,10 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
   final prefs = await SharedPreferences.getInstance();
+  final settings = SettingsRepository(prefs);
+  await const TelemetryClient()
+      .setEnabled(settings.analyticsEnabled)
+      .catchError((_) {});
   final billing = InAppPurchase.instance;
   final entitlement = EntitlementRepository(
     billing,
@@ -56,7 +61,7 @@ Future<void> main() async {
   final tag = await locales.appLocale().catchError((_) => null);
   runApp(
     KeepSiftApp(
-      settings: SettingsRepository(prefs),
+      settings: settings,
       entitlement: entitlement,
       locales: locales,
       appLocale: tag,
@@ -140,6 +145,7 @@ class KeepSiftApp extends StatelessWidget {
             create: (context) => SettingsViewModel(
               settings!,
               showAdChoices: context.read<AdsService>().openPrivacyOptions,
+              applyConsent: const TelemetryClient().setEnabled,
             ),
           ),
         ],

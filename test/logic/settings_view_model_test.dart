@@ -73,6 +73,47 @@ void main() {
     expect(model.analytics, isFalse);
   });
 
+  group('collection follows the switch', () {
+    final applied = <bool>[];
+    SettingsViewModel withConsent([SettingsRepository? repository]) =>
+        SettingsViewModel(
+          repository ?? SettingsRepository(prefs),
+          applyConsent: (enabled) async => applied.add(enabled),
+        );
+
+    setUp(applied.clear);
+
+    test('nothing is applied before the user touches the switch', () {
+      withConsent();
+      expect(applied, isEmpty);
+    });
+
+    test('on and off take effect at once', () async {
+      final model = withConsent();
+      await model.setAnalytics(true);
+      await model.setAnalytics(false);
+
+      expect(applied, [true, false]);
+    });
+
+    test('a failed save keeps collection at the saved value', () async {
+      final model = withConsent(_FailingSettings(prefs));
+      await model.setAnalytics(true);
+
+      expect(applied, [false]);
+    });
+
+    test('a failing client does not break the switch', () async {
+      final model = SettingsViewModel(
+        SettingsRepository(prefs),
+        applyConsent: (_) => Future.error(Exception('no firebase')),
+      );
+      await model.setAnalytics(true);
+
+      expect(model.analytics, isTrue);
+    });
+  });
+
   test('the policy opens when online', () async {
     final model = build();
     await model.openPolicy();

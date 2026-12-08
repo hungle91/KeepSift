@@ -20,8 +20,10 @@ class SettingsViewModel extends ChangeNotifier {
     Future<void> Function(Uri uri)? openUrl,
     Future<String> Function()? appVersion,
     Future<void> Function()? showAdChoices,
+    Future<void> Function(bool enabled)? applyConsent,
   }) : analytics = _settings.analyticsEnabled,
        _showAdChoices = showAdChoices ?? _none,
+       _applyConsent = applyConsent ?? ((_) async {}),
        _isOnline = isOnline ?? _hasNetwork,
        _openUrl = openUrl ?? _launch,
        _appVersion = appVersion ?? support.appVersion;
@@ -31,6 +33,7 @@ class SettingsViewModel extends ChangeNotifier {
   final Future<void> Function(Uri uri) _openUrl;
   final Future<String> Function() _appVersion;
   final Future<void> Function() _showAdChoices;
+  final Future<void> Function(bool enabled) _applyConsent;
 
   bool analytics;
   OfflineLink? offline;
@@ -46,6 +49,7 @@ class SettingsViewModel extends ChangeNotifier {
       launchUrl(uri, mode: LaunchMode.externalApplication);
 
   /// The switch shows the value that was saved: a failed write puts it back.
+  /// Collection follows the saved value at once.
   Future<void> setAnalytics(bool value) async {
     final saved = analytics;
     analytics = value;
@@ -58,6 +62,9 @@ class SettingsViewModel extends ChangeNotifier {
       analytics = saved;
       notifyListeners();
     }
+    try {
+      await _applyConsent(analytics);
+    } catch (_) {}
   }
 
   Future<void> openPolicy() => _whenOnline(
