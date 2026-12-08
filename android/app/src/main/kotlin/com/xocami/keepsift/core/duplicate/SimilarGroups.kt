@@ -1,6 +1,8 @@
 package com.xocami.keepsift.core.duplicate
 
+import com.xocami.keepsift.core.db.HASH_VERSION
 import com.xocami.keepsift.core.db.HashEntry
+import com.xocami.keepsift.core.db.KeepSiftDatabase
 import com.xocami.keepsift.core.db.MediaEntry
 import kotlin.math.max
 import kotlin.math.min
@@ -27,6 +29,13 @@ internal fun similarPhoto(entry: MediaEntry, hashes: HashEntry?): SimilarPhoto? 
     return SimilarPhoto(entry.mediaId, dhash, entry.width, entry.height, entry.dateTaken)
 }
 
+/** The photos of [ids] stage 2 can compare, as the index and `hash_cache` have them now. */
+internal fun comparablePhotos(db: KeepSiftDatabase, ids: List<Long>): List<SimilarPhoto> {
+    val index = db.mediaIndex().all().associateBy { it.mediaId }
+    val hashes = db.hashCache().valid(HASH_VERSION).associateBy { it.mediaId }
+    return ids.distinct().mapNotNull { id -> index[id]?.let { similarPhoto(it, hashes[id]) } }
+}
+
 /** Hamming ≤ T, same orientation, and aspect ratios within [MAX_ASPECT_RATIO] of each other (§5.3 step 4). */
 internal fun canPair(a: SimilarPhoto, b: SimilarPhoto): Boolean = hamming(a.dhash, b.dhash) <= MAX_HAMMING && sameShape(a, b)
 
@@ -42,27 +51,40 @@ private fun fitTogether(a: SimilarPhoto, b: SimilarPhoto) = hamming(a.dhash, b.d
 
 /**
  * Groups of at least two ids, each sorted, ordered by first id (§5.3 step 5). Pairs that [canPair] join
- * closest first; two groups merge only if the result has at most [MAX_GROUP_SIZE] photos and every two
- * of them [fitTogether], so a chain of slowly changing photos or shapes is cut.
+ * closest first, then by lower id, then by higher id.
  */
 internal fun similarGroups(candidates: List<Pair<SimilarPhoto, SimilarPhoto>>): List<List<Long>> {
     val edges = candidates
         .filter { (a, b) -> canPair(a, b) }
         .map { (a, b) -> Triple(hamming(a.dhash, b.dhash), minOf(a, b, compareBy { it.id }), maxOf(a, b, compareBy { it.id })) }
         .sortedWith(compareBy({ it.first }, { it.second.id }, { it.third.id }))
-    val groupOf = mutableMapOf<Long, MutableList<SimilarPhoto>>()
-    fun group(photo: SimilarPhoto) = groupOf.getOrPut(photo.id) { mutableListOf(photo) }
+    val merger = GroupMerger()
+    for ((_, a, b) in edges) merger.join(a, b)
+    return merger.groups()
+}
 
-    for ((_, a, b) in edges) {
+/**
+ * Builds groups from pairs that [canPair], which the caller gives in the order of [similarGroups]. Two
+ * groups merge only if the result has at most [MAX_GROUP_SIZE] photos and every two of them
+ * [fitTogether], so a chain of slowly changing photos or shapes is cut.
+ */
+internal class GroupMerger {
+    private val groupOf = mutableMapOf<Long, MutableList<SimilarPhoto>>()
+
+    private fun group(photo: SimilarPhoto) = groupOf.getOrPut(photo.id) { mutableListOf(photo) }
+
+    fun join(a: SimilarPhoto, b: SimilarPhoto) {
         val ga = group(a)
         val gb = group(b)
-        if (ga === gb || ga.size + gb.size > MAX_GROUP_SIZE) continue
-        if (!ga.all { x -> gb.all { y -> fitTogether(x, y) } }) continue
+        if (ga === gb || ga.size + gb.size > MAX_GROUP_SIZE) return
+        if (!ga.all { x -> gb.all { y -> fitTogether(x, y) } }) return
         val (into, from) = if (ga.size >= gb.size) ga to gb else gb to ga
         into += from
         from.forEach { groupOf[it.id] = into }
     }
-    return groupOf.values.distinct()
+
+    /** Groups of at least two ids, each sorted, ordered by first id. */
+    fun groups(): List<List<Long>> = groupOf.values.distinct()
         .filter { it.size >= 2 }
         .map { group -> group.map { it.id }.sorted() }
         .sortedBy { it.first() }
