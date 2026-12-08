@@ -98,9 +98,9 @@ object TestMedia {
         val drain = thread { ParcelFileDescriptor.AutoCloseInputStream(output).use { it.readBytes() } }
         ParcelFileDescriptor.AutoCloseOutputStream(input).use { it.write(bytes) }
         drain.join()
-        // A file the shell writes gets an empty row until it is scanned.
-        shell("am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/$FOLDER$name")
-        return waitFor("$name to reach MediaStore") {
+        // A file the shell writes gets an empty row until it is scanned; one broadcast can be lost on a cold emulator, so each poll sends it again.
+        return waitFor("$name to reach MediaStore", timeoutMs = 45_000) {
+            shell("am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/$FOLDER$name")
             val row = shell(
                 "content query --uri content://media/external/images/media --projection _id:_size:width " +
                     "--where _display_name='$name'",
