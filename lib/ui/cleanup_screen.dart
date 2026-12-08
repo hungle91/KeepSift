@@ -8,6 +8,7 @@ import '../data/core_api.g.dart' show CategoryKind;
 import '../data/storage_repository.dart';
 import '../l10n/app_localizations.dart';
 import '../logic/category_view_model.dart';
+import '../logic/ads_service.dart';
 import '../logic/cleanup_view_model.dart';
 import '../logic/format_size.dart';
 import '../logic/results_view_model.dart';
@@ -78,6 +79,7 @@ Future<void> _runCleanup(
     onRemoved: onRemoved,
     onRestored: onRestored,
   );
+  final ads = context.read<AdsService?>();
   final results = context.read<ResultsViewModel>();
   results.cleaning = true;
   final CleanupStart start;
@@ -87,6 +89,7 @@ Future<void> _runCleanup(
     results.cleaning = false;
   }
   if (start == CleanupStart.confirmed) {
+    unawaited(ads?.preloadInterstitial());
     unawaited(
       navigator.pushAndRemoveUntil(
         CleanupScreen.page(cleanup),
@@ -309,11 +312,7 @@ class _Result extends StatelessWidget {
                 ),
               ],
               FilledButton(
-                onPressed: idle
-                    ? () =>
-                          Navigator.of(context)
-                              .popUntil((route) => route.isFirst)
-                    : null,
+                onPressed: idle ? () => _done(context) : null,
                 style: FilledButton.styleFrom(
                   minimumSize: const Size.fromHeight(56),
                   textStyle: theme.textTheme.titleMedium,
@@ -330,6 +329,12 @@ class _Result extends StatelessWidget {
 
 /// "Undo" on S09: back to S04 once the first dialog is agreed to; a dismissed
 /// or failed one stays here (SCREENS S09).
+Future<void> _done(BuildContext context) async {
+  final navigator = Navigator.of(context);
+  await context.read<AdsService?>()?.showInterstitial();
+  navigator.popUntil((route) => route.isFirst);
+}
+
 Future<void> _undo(BuildContext context, CleanupViewModel model) async {
   final navigator = Navigator.of(context);
   final messenger = ScaffoldMessenger.of(context);

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 import 'package:keepsift/data/consent_client.dart';
 
@@ -39,6 +41,16 @@ class FakeConsentClient implements ConsentClient {
     calls.add('init');
   }
 
+  /// Interstitial loads asked for; a test completes each one.
+  final interstitials = <FakeInterstitial>[];
+
+  @override
+  Future<Interstitial> loadInterstitial() {
+    final ad = FakeInterstitial();
+    interstitials.add(ad);
+    return ad.loaded.future;
+  }
+
   /// Banners asked for; a test calls [BannerRequest.loaded] or [BannerRequest.failed].
   final banners = <BannerRequest>[];
 
@@ -62,4 +74,22 @@ class BannerRequest {
   final VoidCallback loaded;
   final VoidCallback failed;
   bool disposed = false;
+}
+
+class FakeInterstitial implements Interstitial {
+  final loaded = Completer<Interstitial>();
+  final dismissed = Completer<void>();
+  bool shown = false;
+  bool disposed = false;
+
+  void load() => loaded.complete(this);
+
+  @override
+  Future<void> show() {
+    shown = true;
+    return dismissed.future;
+  }
+
+  @override
+  void dispose() => disposed = true;
 }

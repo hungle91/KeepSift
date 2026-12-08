@@ -47,6 +47,44 @@ class AdsService extends ChangeNotifier {
     await _settle();
   }
 
+  Interstitial? _interstitial;
+  bool _loadingInterstitial = false;
+  bool _interstitialShown = false;
+
+  /// Starts loading the ad S09 shows after "Done"; never waits for it (§8).
+  Future<void> preloadInterstitial() async {
+    if (!_adsReady ||
+        _isPro() ||
+        _interstitialShown ||
+        _loadingInterstitial ||
+        _interstitial != null) {
+      return;
+    }
+    _loadingInterstitial = true;
+    try {
+      _interstitial = await _client.loadInterstitial();
+    } catch (_) {
+      // No ad this time; "Done" goes on without one.
+    } finally {
+      _loadingInterstitial = false;
+    }
+  }
+
+  /// At most once per session, and only an ad that is already loaded.
+  Future<void> showInterstitial() async {
+    final ad = _interstitial;
+    if (ad == null || _interstitialShown || _isPro()) return;
+    _interstitial = null;
+    _interstitialShown = true;
+    try {
+      await ad.show();
+    } catch (_) {
+      // The ad failed to show; "Done" goes on.
+    } finally {
+      ad.dispose();
+    }
+  }
+
   BannerHandle loadBanner({
     required VoidCallback onLoaded,
     required VoidCallback onFailed,

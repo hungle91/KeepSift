@@ -108,7 +108,7 @@ Tính năng: F42, F44, F54. Mockup: [s09-cleanup-result.html](prototype/s09-clea
 
 **Tương tác**
 
-- "Xong": interstitial (Free, tối đa 1 lần mỗi phiên, bỏ qua nếu chưa tải được) rồi về S02.
+- "Xong": interstitial (Free, tối đa 1 lần mỗi phiên, bỏ qua nếu chưa tải được) rồi về S02. Quảng cáo bắt đầu tải khi người dùng đồng ý hộp thoại đầu (`AdsService.preloadInterstitial`, chỉ khi UMP cho phép và không phải Pro); "Xong" chỉ hiện quảng cáo đã tải xong, không chờ; hiện xong (đóng hoặc lỗi hiện) mới về S02 `[DECISION]`. "Phiên" là một lần chạy tiến trình app.
 - "Hoàn tác": hộp thoại hệ thống khôi phục mọi mục đã chuyển ở lần dọn này (mọi lô và mọi lần "Thử lại"), rồi về S04 (thay mọi màn trên S02, kể cả khi lần dọn bắt đầu từ S05). Mục không chuyển được thì không đụng tới.
   - S04 trở lại như trước khi dọn: nhóm có lại ảnh đã khôi phục, giữ ảnh "Giữ" người dùng đã chọn, và các ảnh đó được chọn lại. S04 hiện `SnackBar` "Đã khôi phục N mục", hoặc "Đã khôi phục X mục, Y mục vẫn ở thùng rác" khi thiếu; không còn mục nào để khôi phục thì không hiện gì.
   - Huỷ hộp thoại đầu: ở lại S09, không báo gì. Lỗi ở lô đầu: ở lại S09 với `SnackBar` "Không khôi phục được. Các mục vẫn ở thùng rác.", bấm lại được.
@@ -121,7 +121,7 @@ Tính năng: F42, F44, F54. Mockup: [s09-cleanup-result.html](prototype/s09-clea
 - Lỗi một phần gồm mục hệ thống không chuyển được và các lô sau bị huỷ. "Thử lại N mục" mở lại hộp thoại cho đúng các mục đó; số liệu cộng dồn, hết lỗi thì sang trạng thái thành công, huỷ thì giữ nguyên.
 - Chuỗi dùng "mục" thay cho "ảnh" vì S07 và S13 dùng lại màn này `[DECISION]`; `whatIfSelected` và `whatIfCleanButton` đã đổi theo ở #57.
 - Chữ trên 150%: hai số của `ResultSummary` xếp dọc thay vì cạnh nhau, để số dung lượng không bị cắt `[DECISION]`.
-- Hiện trạng: "Xong" chưa có interstitial (#69); "Dọn thùng rác" mở tab Thùng rác, chưa có nội dung (#52).
+- Hiện trạng: "Dọn thùng rác" mở tab Thùng rác, chưa có nội dung (#52).
 
 ## S01 – Onboarding
 
