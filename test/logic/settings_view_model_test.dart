@@ -16,10 +16,15 @@ late SharedPreferences prefs;
 var online = true;
 final opened = <Uri>[];
 
+var openFails = false;
+
 SettingsViewModel build([SettingsRepository? repository]) => SettingsViewModel(
   repository ?? SettingsRepository(prefs),
   isOnline: () async => online,
-  openUrl: (uri) async => opened.add(uri),
+  openUrl: (uri) async {
+    if (openFails) throw Exception('no browser');
+    opened.add(uri);
+  },
 );
 
 void main() {
@@ -27,6 +32,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     prefs = await SharedPreferences.getInstance();
     online = true;
+    openFails = false;
     opened.clear();
   });
 
@@ -59,6 +65,14 @@ void main() {
     await model.openPolicy();
 
     expect(opened, [Uri.parse(privacyPolicyUrl)]);
+    expect(model.policyOffline, isFalse);
+  });
+
+  test('a phone with no browser leaves the page as it was', () async {
+    openFails = true;
+    final model = build();
+    await model.openPolicy();
+
     expect(model.policyOffline, isFalse);
   });
 

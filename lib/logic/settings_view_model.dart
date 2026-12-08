@@ -50,7 +50,12 @@ class SettingsViewModel extends ChangeNotifier {
       policyOffline = !online;
       notifyListeners();
     }
-    if (online) await _openUrl(Uri.parse(privacyPolicyUrl));
+    if (!online) return;
+    try {
+      await _openUrl(Uri.parse(privacyPolicyUrl));
+    } catch (_) {
+      // No app can open the link (no browser): nothing to show or retry.
+    }
   }
 
   /// On resume: a banner left from an earlier try goes once the network is back.

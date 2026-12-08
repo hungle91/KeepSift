@@ -86,6 +86,7 @@ class _Row extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ListTile(
+    minTileHeight: 64,
     title: Text(title),
     trailing: const Icon(Icons.chevron_right),
     onTap: onTap,
