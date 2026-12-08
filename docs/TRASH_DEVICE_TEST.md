@@ -62,9 +62,9 @@ Thêm vào các bước trên:
 | `DATE_EXPIRES` | Đọc được, 30 ngày sau lúc chuyển vào | Đọc được, 30 ngày sau lúc chuyển vào; mục quá hạn đã bị hệ thống xoá khi đọc lại 2 ngày sau | chưa thử |
 | `RELATIVE_PATH` | Đổi thành `.trash-storage/<đường dẫn cũ>` | Không đổi | chưa thử |
 | Quyền một phần | chưa thử | chưa thử | chưa thử |
-| `DISPLAY_NAME` có tiền tố `.trashed-` (S10 bỏ đi) | chưa thử | chưa thử | chưa thử |
-| `loadThumbnail` cho ảnh trong thùng rác | Được (PNG do shell tạo, #53) | chưa thử | chưa thử |
-| `loadThumbnail` cho video trong thùng rác | Được với video thật (3,3 giây, 965 kB, quay bằng `screenrecord` lúc màn hình đang cuộn), cả qua S10 lẫn `content read .../video/media/<id>/thumbnail`. Video quay màn hình tĩnh có `duration=0` thì không ra ảnh kể cả khi chưa vào thùng rác: MediaStore ném `NullPointerException` trong `ThumbnailUtils.createVideoThumbnail`; S10 hiện biểu tượng (#53) | chưa thử | chưa thử |
+| `DISPLAY_NAME` có tiền tố `.trashed-` (S10 bỏ đi) | chưa thử | S10 hiện tên gốc; chưa biết cột có tiền tố hay không | chưa thử |
+| `loadThumbnail` cho ảnh trong thùng rác | Được (PNG do shell tạo, #53) | Được (PNG do shell tạo, qua S10, #48) | chưa thử |
+| `loadThumbnail` cho video trong thùng rác | Được với video thật (3,3 giây, 965 kB, quay bằng `screenrecord` lúc màn hình đang cuộn), cả qua S10 lẫn `content read .../video/media/<id>/thumbnail`. Video quay màn hình tĩnh có `duration=0` thì không ra ảnh kể cả khi chưa vào thùng rác: MediaStore ném `NullPointerException` trong `ThumbnailUtils.createVideoThumbnail`; S10 hiện biểu tượng (#53) | Được (video `screenrecord` 3 giây, 1,5 MB, qua S10, #48) | chưa thử |
 
 "App khác" trên emulator là `adb shell` (đặt `is_trashed=1` cho ảnh do shell tạo). Trên Xiaomi là Google Photos và Thư viện Xiaomi thật: ảnh A (1 806 839 byte) chuyển bằng Google Photos và ảnh B (1 786 395 byte) bằng Thư viện, nhận ra bằng `size` và giờ trong `expires`. Cả hai mang `OWNER_PACKAGE_NAME` = `com.android.camera`: cột này là app tạo tệp, không phải app đã chuyển vào thùng rác, nên không biết được mục nào do app nào chuyển. Chưa thử: quyền một phần, âm thanh, thẻ nhớ.
 
@@ -90,16 +90,18 @@ Hai video (29 053 byte mỗi cái) và hai ảnh PNG (1 761 785 byte mỗi cái)
 
 | Mục | Emulator `Pixel_10_Pro`, Android 17 (API 37) | Xiaomi 13T, Android 16 | Android 11 |
 |---|---|---|---|
-| Hộp thoại khôi phục, video lẫn ảnh | "Allow KeepSift to move 2 items out of trash?", Deny / Allow | chưa thử | chưa thử |
-| Hộp thoại xoá, video lẫn ảnh | "Allow KeepSift to delete 2 items?", Deny / Allow | chưa thử | chưa thử |
-| Từ chối | Không đổi gì, lựa chọn giữ nguyên, không có `SnackBar` | chưa thử | chưa thử |
-| Khôi phục, đồng ý | Cả hai ra khỏi thùng rác (`is_trashed=0`); danh sách và tổng cập nhật; `SnackBar` "Restored 2 items" | chưa thử | chưa thử |
+| Hộp thoại khôi phục, video lẫn ảnh | "Allow KeepSift to move 2 items out of trash?", Deny / Allow | "Cho phép KeepSift chuyển 2 mục ra khỏi thùng rác?", Từ chối / Cho phép | chưa thử |
+| Hộp thoại xoá, video lẫn ảnh | "Allow KeepSift to delete 2 items?", Deny / Allow | Mới thử một ảnh: "Cho phép KeepSift xoá ảnh này?", Từ chối / Cho phép | chưa thử |
+| Từ chối | Không đổi gì, lựa chọn giữ nguyên, không có `SnackBar` | Như emulator (khôi phục) | chưa thử |
+| Khôi phục, đồng ý | Cả hai ra khỏi thùng rác (`is_trashed=0`); danh sách và tổng cập nhật; `SnackBar` "Restored 2 items" | Như emulator; `SnackBar` "Đã khôi phục 2 mục" | chưa thử |
 | `media_index` sau khôi phục | Có cả hai, loại `VIDEO` và `IMAGE` | chưa thử | chưa thử |
-| `cleanup_log` sau khôi phục | `RESTORE`, 2 mục, 1 790 838 byte (đúng tổng `SIZE`) | chưa thử | chưa thử |
-| Xoá vĩnh viễn, đồng ý | Cả hai mất; S10 về trạng thái rỗng; `SnackBar` "Deleted 2 items permanently · freed 1.8 MB" | chưa thử | chưa thử |
-| `cleanup_log` sau xoá | `DELETE_PERMANENTLY`, 2 mục, 1 790 838 byte, dù hai mục chưa từng nằm trong `media_index` | chưa thử | chưa thử |
+| `cleanup_log` sau khôi phục | `RESTORE`, 2 mục, 1 790 838 byte (đúng tổng `SIZE`) | S11: "Đã khôi phục 2 mục", 1,5 MB (18 935 + 1 499 591 byte) | chưa thử |
+| Xoá vĩnh viễn, đồng ý | Cả hai mất; S10 về trạng thái rỗng; `SnackBar` "Deleted 2 items permanently · freed 1.8 MB" | Một ảnh 23 068 489 byte mất; `SnackBar` "Đã xoá vĩnh viễn 1 mục · giải phóng 23,1 MB" | chưa thử |
+| `cleanup_log` sau xoá | `DELETE_PERMANENTLY`, 2 mục, 1 790 838 byte, dù hai mục chưa từng nằm trong `media_index` | S11: "Đã xoá vĩnh viễn 1 mục", giải phóng 23,1 MB | chưa thử |
 
-Chưa thử: lô trên 2000 mục từ S10, kết quả một phần, quyền một phần, mục do Google Photos hay thư viện của hãng chuyển vào, và mọi thứ trên máy thật.
+Xiaomi 13T (`2306EPN60G`, Android 16), ngày 2026-12-08 (#48): mục thử là một ảnh `screencap` và một video `screenrecord` do `adb shell` tạo, đưa vào thùng rác bằng `content update ... is_trashed:i:1` như trên; ảnh xoá là PNG 23 MB đẩy bằng `adb push`, chuyển vào thùng rác từ S07 rồi xoá ở S10. `media_index` không đọc trên máy này.
+
+Chưa thử: lô trên 2000 mục từ S10, kết quả một phần, quyền một phần, mục do Google Photos hay thư viện của hãng chuyển vào, xoá video từ S10 trên máy thật, và Android 11.
 
 ## Cách xử lý đề xuất
 

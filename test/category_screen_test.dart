@@ -11,6 +11,7 @@ import 'package:keepsift/ui/category_row.dart';
 import 'package:keepsift/ui/category_screen.dart';
 import 'package:keepsift/ui/compare_screen.dart';
 import 'package:keepsift/ui/limited_access_banner.dart';
+import 'package:keepsift/ui/results_screen.dart';
 import 'package:keepsift/ui/skeleton.dart';
 import 'package:keepsift/ui/what_if_bar.dart';
 import 'package:material_ui/material_ui.dart';
@@ -333,7 +334,7 @@ void main() {
     expect(find.text('Done'), findsOneWidget);
   });
 
-  testWidgets('Undo on S09 reads the category again', (tester) async {
+  testWidgets('Undo on S09 opens S07 again and reads it', (tester) async {
     final cleanup = FakeCleanupRepository();
     final media = videos(items(3));
     await openCategory(
@@ -356,6 +357,9 @@ void main() {
       [1],
     ]);
     expect(media.pageCalls.length, reads + 1);
+    expect(find.byType(CategoryScreen), findsOneWidget);
+    expect(find.byType(ResultsScreen), findsNothing);
+    expect(find.text(en.cleanupRestored(1)), findsOneWidget);
   });
 
   testWidgets('a dismissed dialog keeps the list and the selection', (
@@ -490,6 +494,8 @@ void main() {
         [1],
       ]);
       expect(media.pageCalls.length, reads + 1);
+      expect(find.byType(CategoryScreen), findsOneWidget);
+      expect(find.byType(ResultsScreen), findsNothing);
     });
 
     testWidgets('already granted asks nothing; no photo banner', (

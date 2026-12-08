@@ -109,10 +109,10 @@ Tính năng: F42, F44, F54. Mockup: [s09-cleanup-result.html](prototype/s09-clea
 **Tương tác**
 
 - "Xong": interstitial (Free, tối đa 1 lần mỗi phiên, bỏ qua nếu chưa tải được) rồi về S02.
-- "Hoàn tác": hộp thoại hệ thống khôi phục mọi mục đã chuyển ở lần dọn này (mọi lô và mọi lần "Thử lại"), rồi về S04 (thay mọi màn trên S02, kể cả khi lần dọn bắt đầu từ S05). Mục không chuyển được thì không đụng tới.
+- "Hoàn tác": hộp thoại hệ thống khôi phục mọi mục đã chuyển ở lần dọn này (mọi lô và mọi lần "Thử lại"), rồi về màn danh sách nơi lần dọn bắt đầu, thay mọi màn trên S02: S04 (kể cả khi bắt đầu từ S05), hoặc S07 cùng loại (#48). Mục không chuyển được thì không đụng tới.
   - S04 trở lại như trước khi dọn: nhóm có lại ảnh đã khôi phục, giữ ảnh "Giữ" người dùng đã chọn, và các ảnh đó được chọn lại. S04 hiện `SnackBar` "Đã khôi phục N mục", hoặc "Đã khôi phục X mục, Y mục vẫn ở thùng rác" khi thiếu; không còn mục nào để khôi phục thì không hiện gì.
   - Huỷ hộp thoại đầu: ở lại S09, không báo gì. Lỗi ở lô đầu: ở lại S09 với `SnackBar` "Không khôi phục được. Các mục vẫn ở thùng rác.", bấm lại được.
-  - Trên 2000 mục: mỗi lô một hộp thoại; sau lô đầu, loading "Đang khôi phục" và Back chờ đến khi xong. Huỷ một lô sau thì nó và các lô còn lại ở trong thùng rác; lỗi ở lô sau chỉ giữ lô đó. Cả hai vẫn sang S04 với thông báo thiếu.
+  - Trên 2000 mục: mỗi lô một hộp thoại; sau lô đầu, loading "Đang khôi phục" và Back chờ đến khi xong. Huỷ một lô sau thì nó và các lô còn lại ở trong thùng rác; lỗi ở lô sau chỉ giữ lô đó. Cả hai vẫn sang S04 hoặc S07 với thông báo thiếu.
   - Mục đã tự ra khỏi thùng rác (khôi phục ở app thư viện) tính là đã khôi phục; mục đã mất bị bỏ qua, không báo. Không có interstitial.
 - "Dọn thùng rác": S10.
 - Nút Back của hệ thống: về S02, không quảng cáo.
@@ -121,7 +121,7 @@ Tính năng: F42, F44, F54. Mockup: [s09-cleanup-result.html](prototype/s09-clea
 - Lỗi một phần gồm mục hệ thống không chuyển được và các lô sau bị huỷ. "Thử lại N mục" mở lại hộp thoại cho đúng các mục đó; số liệu cộng dồn, hết lỗi thì sang trạng thái thành công, huỷ thì giữ nguyên.
 - Chuỗi dùng "mục" thay cho "ảnh" vì S07 và S13 dùng lại màn này `[DECISION]`; `whatIfSelected` và `whatIfCleanButton` đã đổi theo ở #57.
 - Chữ trên 150%: hai số của `ResultSummary` xếp dọc thay vì cạnh nhau, để số dung lượng không bị cắt `[DECISION]`.
-- Hiện trạng: "Xong" chưa có interstitial (#69); "Dọn thùng rác" mở tab Thùng rác, chưa có nội dung (#52).
+- Hiện trạng: "Xong" chưa có interstitial (#69).
 
 ## S01 – Onboarding
 
@@ -177,7 +177,7 @@ Tính năng: F05, F34, F40, F41, F90. Mockup: [s07-category.html](prototype/s07-
   - Hàng: ảnh nhỏ 56 dp (lỗi thì hiện biểu tượng), tên tối đa 2 dòng (bọc LTR để dấu chấm của phần đuôi không đảo trong `ar`; chưa có tên thì "Ảnh" hoặc "Video"), dòng "dung lượng · ngày" tự xuống dòng, cao tối thiểu 72 dp. Chạm hàng mở S06 một ảnh (chỉ xem, chưa có ô chọn trong S06) hoặc, với video, trình phát hệ thống qua `openMedia` (`ACTION_VIEW`); không app nào mở được thì `SnackBar`. Chạm ô chọn chỉ đổi lựa chọn. Không có "Chọn tất cả" vì chỉ chọn được mục đã tải.
   - Ba trạng thái ngoài mockup gốc, đã thêm vào mockup: chưa cho phép ảnh và video (`StateView` như S10, không có danh sách), hàng vòng tải ở cuối khi đang nạp trang kế, và hàng "Không tải thêm được" kèm "Thử lại" khi trang kế lỗi.
   - Âm thanh (#58): quyền âm thanh chỉ xin ở đây. Mỗi lần mở, S07 đọc quyền; còn từ chối thường thì hiện hộp thoại hệ thống một lần (Android 13+ `READ_MEDIA_AUDIO`, Android 11–12 `READ_EXTERNAL_STORAGE`, đã có cùng quyền ảnh). Từ chối hoặc từ chối vĩnh viễn thì hiện `StateView` "chưa cho phép âm thanh"; nút xin lại, hoặc mở cài đặt app khi hệ thống không còn hiện hộp thoại. App trở lại thì chỉ đọc lại quyền, không tự xin. Hàng có biểu tượng `audiotrack` (DESIGN_SYSTEM) thay ảnh nhỏ (không lấy ảnh bìa, `ListThumb`), ngày là `DATE_MODIFIED`, chưa có tên thì "Tệp âm thanh"; chạm hàng mở trình phát hệ thống qua `openMedia`. Chọn, `WhatIfBar` và hai nút dọn như ảnh và video (#126). Không có banner quyền giới hạn (chỉ áp cho ảnh và video). Không đọc được quyền âm thanh thì hiện như chưa cho phép, không để khung xám mãi. Khi quyền (ảnh, video hoặc âm thanh) bị thu hồi, S07 không đọc lại danh sách cho đến khi được cho phép lại. Về S02 thì S02 đọc lại số liệu, nên dung lượng âm thanh hiện ngay khi vừa cấp quyền.
-  - Dọn: `WhatIfBar` và hai nút như S04, qua `runCategoryCleanup`. Mục chuyển đi hoặc xoá bị bỏ khỏi danh sách, khỏi lựa chọn và khỏi tổng, và S04 bỏ cùng các ảnh đó khỏi nhóm. Sau Undo ở S09, S07 đọc lại từ MediaStore và S04 đọc lại kết quả đã lưu như sau khôi phục ở S10. Hộp thoại bị huỷ thì giữ nguyên danh sách và lựa chọn.
+  - Dọn: `WhatIfBar` và hai nút như S04, qua `runCategoryCleanup`. Mục chuyển đi hoặc xoá bị bỏ khỏi danh sách, khỏi lựa chọn và khỏi tổng, và S04 bỏ cùng các ảnh đó khỏi nhóm. "Hoàn tác" ở S09 mở lại S07 cùng loại (thay mọi màn trên S02, không mở S04), S07 đọc lại từ MediaStore, và S04 đọc lại kết quả đã lưu như sau khôi phục ở S10 (trừ âm thanh). Hộp thoại bị huỷ thì giữ nguyên danh sách và lựa chọn.
 
 ## S08 – Phần "Khác"
 
@@ -215,7 +215,7 @@ Tính năng: F43, F44, F45. Mockup: [s10-trash.html](prototype/s10-trash.html).
     - Chưa mục nào xong: "Không khôi phục được. Các mục vẫn ở thùng rác.", hoặc "Không xoá được. Danh sách đã được đọc lại." Câu sau không nói "chưa xoá gì" vì lô bị lỗi có thể đã xoá (§5.4).
     - Huỷ hộp thoại đầu: không báo gì, giữ lựa chọn. Huỷ ở lô sau: dừng, chỉ báo số đã xong, mục chưa làm vẫn được chọn. Lô bị lỗi cũng dừng các lô sau nó.
   - Trước hộp thoại đầu, thùng rác được đọc lại: mục app khác đã khôi phục từ lần đọc trước không bị hỏi. Đọc lỗi thì không mở hộp thoại và báo như "chưa mục nào xong". Sau mỗi thao tác, danh sách và tổng được đọc lại từ hệ thống.
-  - Ảnh hưởng tới S04 và S02: sau khi khôi phục, S04 đọc lại kết quả quét đã lưu (nhóm của ảnh vừa khôi phục quay lại nếu chưa có lần quét mới), nên ảnh giữ và lựa chọn người dùng đã đổi ở S04 trở về mặc định. Sau khi xoá vĩnh viễn, mục đã xoá chỉ bị bỏ khỏi các nhóm, lựa chọn ở S04 giữ nguyên.
+  - Ảnh hưởng tới S04 và S02: sau khi khôi phục, S04 đọc lại kết quả quét đã lưu (nhóm của ảnh vừa khôi phục quay lại nếu chưa có lần quét mới và app chưa khởi động lại kể từ lần dọn đã bỏ ảnh đó, §5.4), nên ảnh giữ và lựa chọn người dùng đã đổi ở S04 trở về mặc định. Sau khi xoá vĩnh viễn, mục đã xoá chỉ bị bỏ khỏi các nhóm, lựa chọn ở S04 giữ nguyên.
 
 ## S11 – Lịch sử dọn
 
