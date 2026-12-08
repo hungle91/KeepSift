@@ -416,6 +416,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get resultsHomeButton => 'Về Trang chủ';
 
   @override
+  String get adLabel => 'Quảng cáo';
+
+  @override
   String get resultsErrorBody =>
       'Không đọc được kết quả quét. Chưa có gì bị xoá.';
 

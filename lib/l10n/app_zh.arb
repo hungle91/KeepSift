@@ -93,6 +93,7 @@
   "thumbMoreLabel": "{count, plural, other{再显示 {count} 张照片}}",
   "resultsEmptyTitle": "未发现重复照片",
   "resultsHomeButton": "返回首页",
+  "adLabel": "广告",
   "resultsErrorBody": "无法读取扫描结果。未删除任何内容。",
   "resultsRescanButton": "重新扫描",
   "resultsFilterEmptyExact": "没有 100% 相同的分组了",

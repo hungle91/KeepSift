@@ -449,6 +449,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get resultsHomeButton => 'Terug naar Home';
 
   @override
+  String get adLabel => 'Advertentie';
+
+  @override
   String get resultsErrorBody =>
       'Het scanresultaat kon niet worden gelezen. Er is niets verwijderd.';
 

@@ -93,6 +93,7 @@
   "thumbMoreLabel": "{count, plural, one{{count} andere foto tonen} other{{count} andere foto's tonen}}",
   "resultsEmptyTitle": "Geen dubbele foto's gevonden",
   "resultsHomeButton": "Terug naar Home",
+  "adLabel": "Advertentie",
   "resultsErrorBody": "Het scanresultaat kon niet worden gelezen. Er is niets verwijderd.",
   "resultsRescanButton": "Opnieuw scannen",
   "resultsFilterEmptyExact": "Geen identieke groepen meer",

@@ -93,6 +93,7 @@
   "thumbMoreLabel": "{count, plural, one{Показать ещё {count} снимок} few{Показать ещё {count} снимка} many{Показать ещё {count} снимков} other{Показать ещё {count} снимка}}",
   "resultsEmptyTitle": "Дубликаты снимков не найдены",
   "resultsHomeButton": "Назад на главную",
+  "adLabel": "Реклама",
   "resultsErrorBody": "Не удалось прочитать результат сканирования. Ничего не удалено.",
   "resultsRescanButton": "Сканировать снова",
   "resultsFilterEmptyExact": "Больше нет одинаковых групп",

@@ -8,6 +8,7 @@ import '../logic/cleanup_view_model.dart';
 import '../logic/format_size.dart';
 import '../logic/results_view_model.dart';
 import '../logic/scan_view_model.dart';
+import 'ad_slot.dart';
 import 'cleanup_screen.dart';
 import 'compare_screen.dart';
 import 'dup_group_card.dart';
@@ -132,7 +133,7 @@ class _Results extends StatelessWidget {
                         const SizedBox(height: Space.s16),
                     itemBuilder: (context, index) {
                       final group = visible[index];
-                      return DupGroupCard(
+                      final card = DupGroupCard(
                         key: ValueKey(group.id),
                         group: group,
                         isSelected: model.isSelected,
@@ -149,6 +150,10 @@ class _Results extends StatelessWidget {
                           ),
                         ),
                       );
+                      // After the second group, so far from the two cleanup buttons.
+                      return index == 1
+                          ? Column(children: [card, const AdSlot()])
+                          : card;
                     },
                   ),
                 ),

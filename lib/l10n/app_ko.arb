@@ -93,6 +93,7 @@
   "thumbMoreLabel": "{count, plural, other{사진 {count}장 더 보기}}",
   "resultsEmptyTitle": "중복 사진을 찾지 못했습니다",
   "resultsHomeButton": "홈으로 돌아가기",
+  "adLabel": "광고",
   "resultsErrorBody": "검사 결과를 읽을 수 없습니다. 삭제된 항목은 없습니다.",
   "resultsRescanButton": "다시 검사",
   "resultsFilterEmptyExact": "100% 동일 그룹이 더 없습니다",

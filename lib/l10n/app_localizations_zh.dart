@@ -407,6 +407,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get resultsHomeButton => '返回首页';
 
   @override
+  String get adLabel => '广告';
+
+  @override
   String get resultsErrorBody => '无法读取扫描结果。未删除任何内容。';
 
   @override
@@ -1438,6 +1441,9 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get resultsHomeButton => '返回首頁';
+
+  @override
+  String get adLabel => '廣告';
 
   @override
   String get resultsErrorBody => '無法讀取掃描結果。未刪除任何內容。';

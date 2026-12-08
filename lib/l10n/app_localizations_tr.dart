@@ -448,6 +448,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get resultsHomeButton => 'Ana sayfaya dön';
 
   @override
+  String get adLabel => 'Reklam';
+
+  @override
   String get resultsErrorBody =>
       'Tarama sonucu okunamadı. Hiçbir şey silinmedi.';
 

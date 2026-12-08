@@ -93,6 +93,7 @@
   "thumbMoreLabel": "{count, plural, one{Ver mais {count} foto} many{Ver mais {count} de fotos} other{Ver mais {count} fotos}}",
   "resultsEmptyTitle": "Nenhuma foto duplicada encontrada",
   "resultsHomeButton": "Voltar ao Início",
+  "adLabel": "Anúncio",
   "resultsErrorBody": "Não foi possível ler o resultado da verificação. Nada foi excluído.",
   "resultsRescanButton": "Verificar de novo",
   "resultsFilterEmptyExact": "Não restam grupos idênticos",

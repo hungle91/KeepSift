@@ -471,6 +471,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get resultsHomeButton => 'Назад на главную';
 
   @override
+  String get adLabel => 'Реклама';
+
+  @override
   String get resultsErrorBody =>
       'Не удалось прочитать результат сканирования. Ничего не удалено.';
 

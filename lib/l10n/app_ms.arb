@@ -93,6 +93,7 @@
   "thumbMoreLabel": "{count, plural, other{Tunjuk {count} foto lagi}}",
   "resultsEmptyTitle": "Tiada foto pendua ditemui",
   "resultsHomeButton": "Kembali ke Utama",
+  "adLabel": "Iklan",
   "resultsErrorBody": "Hasil imbasan tidak dapat dibaca. Tiada apa yang dipadam.",
   "resultsRescanButton": "Imbas semula",
   "resultsFilterEmptyExact": "Tiada kumpulan serupa lagi",

@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:keepsift/data/consent_client.dart';
 
 /// UMP and Mobile Ads without the plugin; [calls] records the order.
@@ -37,4 +38,28 @@ class FakeConsentClient implements ConsentClient {
     if (initFails) throw Exception('init');
     calls.add('init');
   }
+
+  /// Banners asked for; a test calls [BannerRequest.loaded] or [BannerRequest.failed].
+  final banners = <BannerRequest>[];
+
+  @override
+  BannerHandle loadBanner({
+    required VoidCallback onLoaded,
+    required VoidCallback onFailed,
+  }) {
+    final request = BannerRequest(onLoaded, onFailed);
+    banners.add(request);
+    return BannerHandle(
+      const SizedBox(key: Key('banner'), width: 320, height: 50),
+      () => request.disposed = true,
+    );
+  }
+}
+
+class BannerRequest {
+  BannerRequest(this.loaded, this.failed);
+
+  final VoidCallback loaded;
+  final VoidCallback failed;
+  bool disposed = false;
 }

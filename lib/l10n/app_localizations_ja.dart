@@ -407,6 +407,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get resultsHomeButton => 'ホームに戻る';
 
   @override
+  String get adLabel => '広告';
+
+  @override
   String get resultsErrorBody => 'スキャン結果を読み込めませんでした。何も削除されていません。';
 
   @override

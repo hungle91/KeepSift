@@ -93,6 +93,7 @@
   "thumbMoreLabel": "{count, plural, one{{count} fotoğraf daha göster} other{{count} fotoğraf daha göster}}",
   "resultsEmptyTitle": "Yinelenen fotoğraf bulunamadı",
   "resultsHomeButton": "Ana sayfaya dön",
+  "adLabel": "Reklam",
   "resultsErrorBody": "Tarama sonucu okunamadı. Hiçbir şey silinmedi.",
   "resultsRescanButton": "Yeniden tara",
   "resultsFilterEmptyExact": "Aynı grup kalmadı",

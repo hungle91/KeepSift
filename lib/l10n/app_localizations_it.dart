@@ -461,6 +461,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get resultsHomeButton => 'Torna alla Home';
 
   @override
+  String get adLabel => 'Annuncio';
+
+  @override
   String get resultsErrorBody =>
       'Impossibile leggere il risultato della scansione. Non è stato eliminato nulla.';
 

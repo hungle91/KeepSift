@@ -491,6 +491,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get resultsHomeButton => 'العودة إلى الرئيسية';
 
   @override
+  String get adLabel => 'إعلان';
+
+  @override
   String get resultsErrorBody => 'تعذّرت قراءة نتيجة الفحص. لم يتم حذف أي شيء.';
 
   @override

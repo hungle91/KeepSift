@@ -416,6 +416,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get resultsHomeButton => 'กลับหน้าแรก';
 
   @override
+  String get adLabel => 'โฆษณา';
+
+  @override
   String get resultsErrorBody => 'อ่านผลการสแกนไม่ได้ ยังไม่มีอะไรถูกลบ';
 
   @override

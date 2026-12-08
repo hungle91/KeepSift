@@ -93,6 +93,7 @@
   "thumbMoreLabel": "{count, plural, other{Xem thêm {count} ảnh}}",
   "resultsEmptyTitle": "Không tìm thấy ảnh trùng",
   "resultsHomeButton": "Về Trang chủ",
+  "adLabel": "Quảng cáo",
   "resultsErrorBody": "Không đọc được kết quả quét. Chưa có gì bị xoá.",
   "resultsRescanButton": "Quét lại",
   "resultsFilterEmptyExact": "Không còn nhóm trùng 100%",

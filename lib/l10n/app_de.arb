@@ -93,6 +93,7 @@
   "thumbMoreLabel": "{count, plural, one{{count} weiteres Foto anzeigen} other{{count} weitere Fotos anzeigen}}",
   "resultsEmptyTitle": "Keine doppelten Fotos gefunden",
   "resultsHomeButton": "Zurück zum Start",
+  "adLabel": "Anzeige",
   "resultsErrorBody": "Das Scan-Ergebnis konnte nicht gelesen werden. Es wurde nichts gelöscht.",
   "resultsRescanButton": "Erneut scannen",
   "resultsFilterEmptyExact": "Keine identischen Gruppen mehr",
