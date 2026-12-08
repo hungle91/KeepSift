@@ -78,7 +78,14 @@ Future<void> _runCleanup(
     onRemoved: onRemoved,
     onRestored: onRestored,
   );
-  final start = await cleanup.start(ids);
+  final results = context.read<ResultsViewModel>();
+  results.cleaning = true;
+  final CleanupStart start;
+  try {
+    start = await cleanup.start(ids);
+  } finally {
+    results.cleaning = false;
+  }
   if (start == CleanupStart.confirmed) {
     unawaited(
       navigator.pushAndRemoveUntil(

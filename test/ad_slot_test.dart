@@ -3,6 +3,7 @@ import 'package:keepsift/data/entitlement_repository.dart';
 import 'package:keepsift/l10n/app_localizations.dart';
 import 'package:keepsift/logic/ads_service.dart';
 import 'package:keepsift/logic/entitlement_view_model.dart';
+import 'package:keepsift/logic/results_view_model.dart';
 import 'package:keepsift/logic/scan_view_model.dart';
 import 'package:keepsift/ui/ad_slot.dart';
 import 'package:keepsift/ui/theme.dart';
@@ -12,11 +13,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fake_billing.dart';
 import 'support/fake_consent_client.dart';
+import 'support/fake_media.dart';
 import 'support/fake_scan.dart';
 
 late FakeConsentClient consent;
 late AdsService ads;
 late ScanViewModel scan;
+late ResultsViewModel results;
 EntitlementViewModel? entitlement;
 
 final label = find.text('Ad');
@@ -37,6 +40,7 @@ Future<void> pumpSlot(
         ChangeNotifierProvider<AdsService?>.value(value: ads),
         ChangeNotifierProvider<EntitlementViewModel?>.value(value: entitlement),
         ChangeNotifierProvider.value(value: scan),
+        ChangeNotifierProvider.value(value: results),
       ],
       child: MaterialApp(
         localizationsDelegates: const [
@@ -59,9 +63,13 @@ void main() {
     consent = FakeConsentClient();
     ads = AdsService(consent);
     scan = ScanViewModel(FakeScanRepository());
+    results = ResultsViewModel(scan, FakeMediaRepository());
     entitlement = null;
   });
-  tearDown(() => scan.dispose());
+  tearDown(() {
+    results.dispose();
+    scan.dispose();
+  });
 
   testWidgets('no banner is asked for before ads are ready', (tester) async {
     await pumpSlot(tester);
@@ -138,6 +146,27 @@ void main() {
 
     expect(label, findsNothing);
     expect(consent.banners.single.disposed, isTrue);
+  });
+
+  testWidgets('an open cleanup dialog hides the banner and frees it', (
+    tester,
+  ) async {
+    await ads.start();
+    await pumpSlot(tester);
+    consent.banners.single.loaded();
+    await tester.pump();
+
+    results.cleaning = true;
+    await tester.pump();
+
+    expect(label, findsNothing);
+    expect(consent.banners.single.disposed, isTrue);
+
+    results.cleaning = false;
+    await tester.pump();
+
+    expect(consent.banners, hasLength(2));
+    expect(label, findsOneWidget);
   });
 
   testWidgets('leaving the screen frees the banner', (tester) async {

@@ -107,6 +107,16 @@ class ResultsViewModel extends ChangeNotifier {
 
   var filter = ResultFilter.all;
 
+  /// A cleanup dialog is open over S04; the ad slot stays away meanwhile.
+  bool get cleaning => _cleaning;
+  var _cleaning = false;
+
+  set cleaning(bool value) {
+    if (_cleaning == value) return;
+    _cleaning = value;
+    notifyListeners();
+  }
+
   List<ResultGroup> get groups => _groups;
 
   ResultsStatus get status {

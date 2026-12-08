@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:keepsift/data/core_api.g.dart';
+import 'package:keepsift/data/settings_repository.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:keepsift/main.dart';
 import 'package:keepsift/ui/compare_screen.dart';
 import 'package:keepsift/ui/dup_group_card.dart';
@@ -15,6 +17,7 @@ import 'package:keepsift/ui/what_if_bar.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'support/fake_cleanup.dart';
+import 'support/fake_consent_client.dart';
 import 'support/fake_media.dart';
 import 'support/fake_permissions.dart';
 import 'support/fake_scan.dart';
@@ -71,6 +74,7 @@ Future<void> openResults(
   FakePermissions? permissions,
   FakeCleanupRepository? cleanup,
   FakeStorage? storage,
+  FakeConsentClient? consent,
   Locale locale = const Locale('en'),
   double textScale = 1,
   Size size = const Size(400, 2400),
@@ -82,8 +86,15 @@ Future<void> openResults(
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
+  SettingsRepository? settings;
+  if (consent != null) {
+    SharedPreferences.setMockInitialValues({'onboarding_seen': true});
+    settings = SettingsRepository(await SharedPreferences.getInstance());
+  }
   await tester.pumpWidget(
     KeepSiftApp(
+      settings: settings,
+      consent: consent,
       storage: storage ?? FakeStorage(),
       scan: FakeScanRepository(stored: stored ?? threeGroups()),
       media: media ?? mediaFor(10),
@@ -104,6 +115,42 @@ final card = find.byType(DupGroupCard);
 Finder chip(String label) => find.widgetWithText(FilterChip, label);
 
 void main() {
+  testWidgets('the ad slot sits after the second group, once ads are on', (
+    tester,
+  ) async {
+    final consent = FakeConsentClient();
+    await openResults(tester, consent: consent);
+    await tester.pump();
+    consent.banners.single.loaded();
+    await tester.pump();
+
+    final label = find.text('Ad');
+    expect(label, findsOneWidget);
+    final y = tester.getTopLeft(label).dy;
+    expect(y, greaterThan(tester.getBottomLeft(card.at(1)).dy));
+    expect(y, lessThan(tester.getTopLeft(card.at(2)).dy));
+  });
+
+  testWidgets('one group: no ad slot', (tester) async {
+    final consent = FakeConsentClient();
+    await openResults(
+      tester,
+      consent: consent,
+      stored: ScanResult(
+        groups: [
+          dup(1, GroupType.exact, [1, 2], 84000000),
+        ],
+        bytesReclaimable: 84000000,
+        scannedCount: 10,
+        skippedCount: 0,
+      ),
+    );
+    await tester.pump();
+
+    expect(find.text('Ad'), findsNothing);
+    expect(consent.banners, isEmpty);
+  });
+
   testWidgets(
     'success: figure, summary, chips, cards by size, exact selected',
     (tester) async {
