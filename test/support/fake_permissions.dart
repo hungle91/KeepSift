@@ -16,6 +16,9 @@ class FakePermissions implements PermissionRepository {
   MediaPermission afterMediaRequest = MediaPermission.granted;
   var settingsOpened = 0;
 
+  /// With limited access, the system offers only its photo picker.
+  var pickerOnly = false;
+
   /// Media reads and requests throw, as a broken bridge would.
   var failReads = false;
 
@@ -30,6 +33,13 @@ class FakePermissions implements PermissionRepository {
     if (failReads) throw StateError('bridge');
     mediaRequests++;
     return mediaState = afterMediaRequest;
+  }
+
+  @override
+  Future<bool> mediaNeedsSettings() async {
+    if (failReads) throw StateError('bridge');
+    return mediaState == MediaPermission.permanentlyDenied ||
+        mediaState == MediaPermission.limited && pickerOnly;
   }
 
   @override

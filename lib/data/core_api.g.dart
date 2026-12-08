@@ -1369,6 +1369,27 @@ class PermissionHostApi {
     return pigeonVar_replyValue! as MediaPermission;
   }
 
+  /// Whether only the app's settings page can still grant every photo and
+  /// video: the system dialog is gone, or with limited access it offers only
+  /// the photo picker.
+  Future<bool> mediaNeedsSettings() async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.keepsift.PermissionHostApi.mediaNeedsSettings$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
+    return pigeonVar_replyValue! as bool;
+  }
+
   Future<NotificationPermission> notificationPermission() async {
     final pigeonVar_channelName =
         'dev.flutter.pigeon.keepsift.PermissionHostApi.notificationPermission$pigeonVar_messageChannelSuffix';

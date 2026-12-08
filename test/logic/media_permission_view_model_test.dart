@@ -54,6 +54,16 @@ void main() {
     expect(permissions.settingsOpened, 1);
   });
 
+  test('grant when limited to the picker opens app settings', () async {
+    permissions.mediaState = MediaPermission.limited;
+    permissions.pickerOnly = true;
+
+    await model.grant();
+
+    expect(permissions.mediaRequests, 0);
+    expect(permissions.settingsOpened, 1);
+  });
+
   test('grant before the first read asks the system', () async {
     await model.grant();
 

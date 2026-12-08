@@ -57,6 +57,39 @@ class PermissionHostApiImplTest {
 
     @Test
     @Config(sdk = [34])
+    fun `limited access needs settings once the dialog offers only the picker`() {
+        grant(SELECTED)
+        rationale(true)
+        assertEquals(false, api.mediaNeedsSettings())
+        rationale(false)
+        assertEquals(MediaPermission.LIMITED, api.mediaPermission())
+        assertEquals(true, api.mediaNeedsSettings())
+    }
+
+    @Test
+    @Config(sdk = [34])
+    fun `a first limited answer records the rationale`() {
+        grant(SELECTED)
+        rationale(true)
+        api.mediaPermission()
+        rationale(false)
+        assertEquals(true, PermissionHostApiImpl(activity).mediaNeedsSettings())
+    }
+
+    @Test
+    @Config(sdk = [34])
+    fun `settings are needed only when the dialog is gone`() {
+        assertEquals(false, api.mediaNeedsSettings())
+        rationale(true)
+        assertEquals(false, api.mediaNeedsSettings())
+        rationale(false)
+        assertEquals(true, api.mediaNeedsSettings())
+        grant(IMAGES, VIDEO)
+        assertEquals(false, api.mediaNeedsSettings())
+    }
+
+    @Test
+    @Config(sdk = [34])
     fun `a refusal is remembered after a grant`() {
         rationale(true)
         api.mediaPermission()
