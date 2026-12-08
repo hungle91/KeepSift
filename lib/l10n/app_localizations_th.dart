@@ -919,4 +919,8 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get historyErrorBody => 'รูปภาพของคุณไม่ได้รับผลกระทบ';
+
+  @override
+  String get settingsPolicyOffline =>
+      'ไม่มีเครือข่าย จึงยังเปิดนโยบายความเป็นส่วนตัวไม่ได้';
 }

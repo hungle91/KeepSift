@@ -1010,4 +1010,8 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get historyErrorBody => 'Suas fotos não foram afetadas.';
+
+  @override
+  String get settingsPolicyOffline =>
+      'Sem rede, então ainda não dá para abrir a política de privacidade.';
 }

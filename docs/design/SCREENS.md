@@ -274,6 +274,7 @@ Tính năng: F27, F52, F72, F74, F81. Mockup: [s17-settings.html](prototype/s17-
 
 - **Bố cục:** Pro và khôi phục mua; Ngôn ngữ; Độ nhạy (Pro, GĐ 1.5); Nhắc dọn (GĐ 2); Lịch sử dọn; Gửi dữ liệu ẩn danh; Lựa chọn quảng cáo (chỉ khi UMP yêu cầu, ẩn với Pro); Chính sách; Báo lỗi bản dịch.
 - **Trạng thái:** offline khi mở liên kết thì hiện banner. Không có loading, rỗng.
+- **Bản MVP (#60):** chỉ hiện các mục đã phát hành: Lịch sử dọn, Gửi dữ liệu ẩn danh, Chính sách. Mục của giai đoạn sau không hiện, không có "sắp ra mắt"; Ngôn ngữ thêm cùng S18 (#61). Công tắc dùng chung giá trị với S01. Offline: không mở liên kết, hiện banner với "Thử lại"; banner mất khi mở được hoặc khi app resume mà đã có mạng.
 - **Tương tác:** "Báo lỗi bản dịch" mở email soạn sẵn ngôn ngữ và khoá chuỗi.
 - **Nhắc dọn** (GĐ 2): bật lần đầu xin quyền thông báo. Từ chối thì công tắc vẫn tắt, banner kèm "Mở cài đặt".
 

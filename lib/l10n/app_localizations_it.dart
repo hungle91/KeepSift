@@ -1014,4 +1014,8 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get historyErrorBody => 'Le tue foto non sono state toccate.';
+
+  @override
+  String get settingsPolicyOffline =>
+      'Nessuna rete, quindi l’informativa sulla privacy non si apre.';
 }

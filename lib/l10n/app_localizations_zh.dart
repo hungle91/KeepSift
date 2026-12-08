@@ -898,6 +898,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get historyErrorBody => '你的照片不受影响。';
+
+  @override
+  String get settingsPolicyOffline => '没有网络，暂时无法打开隐私政策。';
 }
 
 /// The translations for Chinese, as used in Taiwan, using the Han script (`zh_Hant_TW`).
@@ -1793,4 +1796,7 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get historyErrorBody => '你的照片不受影響。';
+
+  @override
+  String get settingsPolicyOffline => '沒有網路，暫時無法開啟隱私權政策。';
 }

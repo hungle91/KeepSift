@@ -198,5 +198,6 @@
   "historyEmptyTitle": "Nie było jeszcze czyszczenia",
   "historyEmptyBody": "Każde usunięcie i przywrócenie jest zapisywane tutaj.",
   "historyErrorTitle": "Nie udało się odczytać historii",
-  "historyErrorBody": "Twoje zdjęcia nie ucierpiały."
+  "historyErrorBody": "Twoje zdjęcia nie ucierpiały.",
+  "settingsPolicyOffline": "Brak sieci, więc nie można otworzyć polityki prywatności."
 }

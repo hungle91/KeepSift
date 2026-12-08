@@ -1087,4 +1087,8 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get historyErrorBody => 'صورك لم تتأثر.';
+
+  @override
+  String get settingsPolicyOffline =>
+      'لا يوجد اتصال بالشبكة، لذا تعذّر فتح سياسة الخصوصية.';
 }

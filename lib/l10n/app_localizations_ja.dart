@@ -898,4 +898,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get historyErrorBody => '写真には影響ありません。';
+
+  @override
+  String get settingsPolicyOffline => 'ネットワークに接続されていないため、プライバシーポリシーを開けません。';
 }

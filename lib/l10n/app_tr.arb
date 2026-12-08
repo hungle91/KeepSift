@@ -198,5 +198,6 @@
   "historyEmptyTitle": "Henüz temizlik yok",
   "historyEmptyBody": "Her silme veya geri yükleme burada kaydedilir.",
   "historyErrorTitle": "Geçmiş okunamadı",
-  "historyErrorBody": "Fotoğraflarına dokunulmadı."
+  "historyErrorBody": "Fotoğraflarına dokunulmadı.",
+  "settingsPolicyOffline": "Ağ yok, bu yüzden gizlilik politikası henüz açılamıyor."
 }

@@ -900,4 +900,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get historyErrorBody => '사진에는 영향이 없습니다.';
+
+  @override
+  String get settingsPolicyOffline => '네트워크에 연결되지 않아 개인정보 처리방침을 열 수 없습니다.';
 }

@@ -1034,4 +1034,8 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get historyErrorBody => 'Ваши фотографии не затронуты.';
+
+  @override
+  String get settingsPolicyOffline =>
+      'Нет сети, поэтому политику конфиденциальности пока не открыть.';
 }

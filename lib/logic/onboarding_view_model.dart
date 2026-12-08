@@ -6,20 +6,12 @@ import 'media_permission_view_model.dart';
 /// S01. Either button ends onboarding; a refused or failed permission request
 /// leads to S02 without access like "Later" does.
 class OnboardingViewModel extends ChangeNotifier {
-  OnboardingViewModel(this._settings, this._access)
-    : analytics = _settings.analyticsEnabled;
+  OnboardingViewModel(this._settings, this._access);
 
   final SettingsRepository _settings;
   final MediaPermissionViewModel _access;
 
-  bool analytics;
   bool busy = false;
-
-  Future<void> setAnalytics(bool value) async {
-    analytics = value;
-    notifyListeners();
-    await _settings.setAnalyticsEnabled(value);
-  }
 
   Future<void> finish({required bool requestAccess}) async {
     if (busy) return;

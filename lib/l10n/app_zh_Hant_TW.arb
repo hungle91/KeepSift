@@ -198,5 +198,6 @@
   "historyEmptyTitle": "還沒有清理紀錄",
   "historyEmptyBody": "每次刪除或復原都會記錄在這裡。",
   "historyErrorTitle": "無法讀取清理紀錄",
-  "historyErrorBody": "你的照片不受影響。"
+  "historyErrorBody": "你的照片不受影響。",
+  "settingsPolicyOffline": "沒有網路，暫時無法開啟隱私權政策。"
 }

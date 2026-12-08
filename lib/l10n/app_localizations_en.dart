@@ -972,6 +972,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get historyErrorBody => 'Your photos are not affected.';
+
+  @override
+  String get settingsPolicyOffline =>
+      'No network, so the privacy policy can’t open yet.';
 }
 
 /// The translations for English (`en_XA`).
@@ -1953,4 +1957,8 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
   @override
   String get historyErrorBody => '[Ýöûŕ þĥöţöš åŕé ñöţ åƒƒéçţéð.~~~~~~~~~]';
+
+  @override
+  String get settingsPolicyOffline =>
+      '[Ñö ñéţŵöŕķ, šö ţĥé þŕîṽåçý þöļîçý çåñ’ţ öþéñ ýéţ.~~~~~~~~~~~~~~~~]';
 }

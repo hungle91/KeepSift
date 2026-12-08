@@ -198,5 +198,6 @@
   "historyEmptyTitle": "ยังไม่มีการล้างข้อมูล",
   "historyEmptyBody": "ทุกครั้งที่ลบหรือกู้คืนจะบันทึกไว้ที่นี่",
   "historyErrorTitle": "อ่านประวัติไม่ได้",
-  "historyErrorBody": "รูปภาพของคุณไม่ได้รับผลกระทบ"
+  "historyErrorBody": "รูปภาพของคุณไม่ได้รับผลกระทบ",
+  "settingsPolicyOffline": "ไม่มีเครือข่าย จึงยังเปิดนโยบายความเป็นส่วนตัวไม่ได้"
 }

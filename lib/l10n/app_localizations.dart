@@ -1342,6 +1342,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your photos are not affected.'**
   String get historyErrorBody;
+
+  /// Notice on the settings screen when the privacy policy cannot open because the phone has no network; a Try again button sits under it. Wraps. Max 70 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'No network, so the privacy policy can’t open yet.'**
+  String get settingsPolicyOffline;
 }
 
 class _AppLocalizationsDelegate

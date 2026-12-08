@@ -933,4 +933,8 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get historyErrorBody => 'Foto Anda tidak terpengaruh.';
+
+  @override
+  String get settingsPolicyOffline =>
+      'Tidak ada jaringan, jadi kebijakan privasi belum bisa dibuka.';
 }

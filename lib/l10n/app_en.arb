@@ -1217,5 +1217,9 @@
   "historyErrorBody": "Your photos are not affected.",
   "@historyErrorBody": {
     "description": "Sentence under the error title of the cleanup history screen: reading failed and the photos are safe. Max 60 characters."
+  },
+  "settingsPolicyOffline": "No network, so the privacy policy can’t open yet.",
+  "@settingsPolicyOffline": {
+    "description": "Notice on the settings screen when the privacy policy cannot open because the phone has no network; a Try again button sits under it. Wraps. Max 70 characters."
   }
 }

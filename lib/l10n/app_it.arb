@@ -198,5 +198,6 @@
   "historyEmptyTitle": "Ancora nessuna pulizia",
   "historyEmptyBody": "Ogni eliminazione o ripristino viene registrato qui.",
   "historyErrorTitle": "Impossibile leggere la cronologia",
-  "historyErrorBody": "Le tue foto non sono state toccate."
+  "historyErrorBody": "Le tue foto non sono state toccate.",
+  "settingsPolicyOffline": "Nessuna rete, quindi l’informativa sulla privacy non si apre."
 }

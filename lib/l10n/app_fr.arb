@@ -198,5 +198,6 @@
   "historyEmptyTitle": "Aucun nettoyage pour l’instant",
   "historyEmptyBody": "Chaque suppression ou restauration est notée ici.",
   "historyErrorTitle": "Impossible de lire l’historique",
-  "historyErrorBody": "Vos photos ne sont pas touchées."
+  "historyErrorBody": "Vos photos ne sont pas touchées.",
+  "settingsPolicyOffline": "Pas de réseau : impossible d’ouvrir la politique de confidentialité."
 }

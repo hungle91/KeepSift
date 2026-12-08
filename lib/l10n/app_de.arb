@@ -198,5 +198,6 @@
   "historyEmptyTitle": "Noch nichts aufgeräumt",
   "historyEmptyBody": "Jedes Löschen und Wiederherstellen wird hier festgehalten.",
   "historyErrorTitle": "Verlauf konnte nicht gelesen werden",
-  "historyErrorBody": "Deine Fotos sind nicht betroffen."
+  "historyErrorBody": "Deine Fotos sind nicht betroffen.",
+  "settingsPolicyOffline": "Kein Netz, daher lässt sich die Datenschutzerklärung nicht öffnen."
 }

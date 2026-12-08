@@ -975,4 +975,8 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get historyErrorBody => 'Fotoğraflarına dokunulmadı.';
+
+  @override
+  String get settingsPolicyOffline =>
+      'Ağ yok, bu yüzden gizlilik politikası henüz açılamıyor.';
 }

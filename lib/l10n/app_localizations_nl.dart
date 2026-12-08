@@ -982,4 +982,8 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get historyErrorBody => 'Je foto’s zijn niet aangetast.';
+
+  @override
+  String get settingsPolicyOffline =>
+      'Geen netwerk, dus het privacybeleid kan nog niet worden geopend.';
 }

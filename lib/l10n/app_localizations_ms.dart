@@ -931,4 +931,8 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get historyErrorBody => 'Foto anda tidak terjejas.';
+
+  @override
+  String get settingsPolicyOffline =>
+      'Tiada rangkaian, jadi dasar privasi belum dapat dibuka.';
 }

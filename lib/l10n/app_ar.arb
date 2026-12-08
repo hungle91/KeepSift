@@ -198,5 +198,6 @@
   "historyEmptyTitle": "لا توجد عمليات تنظيف بعد",
   "historyEmptyBody": "تُسجَّل هنا كل عملية حذف أو استعادة.",
   "historyErrorTitle": "تعذّرت قراءة السجل",
-  "historyErrorBody": "صورك لم تتأثر."
+  "historyErrorBody": "صورك لم تتأثر.",
+  "settingsPolicyOffline": "لا يوجد اتصال بالشبكة، لذا تعذّر فتح سياسة الخصوصية."
 }

@@ -1017,4 +1017,8 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get historyErrorBody => 'Vos photos ne sont pas touchées.';
+
+  @override
+  String get settingsPolicyOffline =>
+      'Pas de réseau : impossible d’ouvrir la politique de confidentialité.';
 }

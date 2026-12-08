@@ -198,5 +198,6 @@
   "historyEmptyTitle": "Aún no hay limpiezas",
   "historyEmptyBody": "Cada eliminación o restauración se anota aquí.",
   "historyErrorTitle": "No se pudo leer el historial",
-  "historyErrorBody": "Tus fotos no se han visto afectadas."
+  "historyErrorBody": "Tus fotos no se han visto afectadas.",
+  "settingsPolicyOffline": "Sin red, así que aún no se puede abrir la política de privacidad."
 }

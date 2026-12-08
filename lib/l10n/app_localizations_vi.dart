@@ -924,4 +924,8 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get historyErrorBody => 'Ảnh của bạn không bị ảnh hưởng.';
+
+  @override
+  String get settingsPolicyOffline =>
+      'Không có mạng nên chưa mở được chính sách quyền riêng tư.';
 }

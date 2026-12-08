@@ -970,4 +970,8 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get historyErrorBody => 'आपकी फ़ोटो पर कोई असर नहीं पड़ा।';
+
+  @override
+  String get settingsPolicyOffline =>
+      'नेटवर्क नहीं है, इसलिए गोपनीयता नीति अभी नहीं खुल सकती।';
 }

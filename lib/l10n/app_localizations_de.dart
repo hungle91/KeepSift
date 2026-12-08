@@ -982,4 +982,8 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get historyErrorBody => 'Deine Fotos sind nicht betroffen.';
+
+  @override
+  String get settingsPolicyOffline =>
+      'Kein Netz, daher lässt sich die Datenschutzerklärung nicht öffnen.';
 }
