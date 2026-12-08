@@ -118,10 +118,21 @@ class KeepSiftApp extends StatelessWidget {
         ),
         Provider(create: (_) => cleanup ?? CleanupRepository(CoreHostApi())),
         Provider(create: (_) => history ?? HistoryRepository(CoreHostApi())),
+        if (entitlement != null)
+          // Eager: a purchase finishing while the app is open must unlock and
+          // be acknowledged even before any screen asks about Pro.
+          ChangeNotifierProvider(
+            lazy: false,
+            create: (_) => EntitlementViewModel(entitlement!)..refresh(),
+          ),
         if (settings != null) ...[
           Provider.value(value: settings!),
           ChangeNotifierProvider(
-            create: (_) => AdsService(consent ?? const ConsentClient()),
+            create: (context) => AdsService(
+              consent ?? const ConsentClient(),
+              isPro: () =>
+                  context.read<EntitlementViewModel?>()?.isPro ?? false,
+            ),
           ),
           ChangeNotifierProvider(
             create: (context) => SettingsViewModel(
@@ -130,13 +141,6 @@ class KeepSiftApp extends StatelessWidget {
             ),
           ),
         ],
-        if (entitlement != null)
-          // Eager: a purchase finishing while the app is open must unlock and
-          // be acknowledged even before any screen asks about Pro.
-          ChangeNotifierProvider(
-            lazy: false,
-            create: (_) => EntitlementViewModel(entitlement!)..refresh(),
-          ),
         ChangeNotifierProvider(
           create: (context) =>
               MediaPermissionViewModel(context.read<PermissionRepository>())

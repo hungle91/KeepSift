@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../l10n/app_localizations.dart';
 import '../logic/ads_service.dart';
+import '../logic/entitlement_view_model.dart';
 import '../logic/locale_view_model.dart';
 import '../logic/settings_view_model.dart';
 import 'history_screen.dart';
@@ -46,6 +47,7 @@ class _SettingsScreenState extends State<SettingsScreen>
     final model = context.watch<SettingsViewModel?>();
     final language = context.watch<LocaleViewModel>().language;
     final ads = context.watch<AdsService?>();
+    final pro = context.watch<EntitlementViewModel?>()?.isPro ?? false;
     return Scaffold(
       appBar: AppBar(title: Text(l10n.navSettings)),
       body: model == null
@@ -87,7 +89,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                   value: model.analytics,
                   onChanged: model.setAnalytics,
                 ),
-                if (ads?.privacyOptionsRequired ?? false)
+                if (!pro && (ads?.privacyOptionsRequired ?? false))
                   _Row(
                     title: l10n.settingsAdChoices,
                     onTap: model.openAdChoices,
