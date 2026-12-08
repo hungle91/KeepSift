@@ -12,7 +12,7 @@ Tham chiếu: [SYSTEM_DESIGN.md](SYSTEM_DESIGN.md) §7.6, §8, D7. Phạm vi: t�
 | Sản phẩm | `pro_lifetime`, one-time product, một purchase option "Buy", không consume (D7) |
 | Giá khởi điểm | 4,99 USD `[HYP]`, thử giá ở #109 |
 | Ad unit | `banner_results`, `interstitial_after_cleanup` |
-| UMP | Chỉ GDPR message (EU/UK), bật "Manage options" |
+| UMP | GDPR message (EU/UK), bật "Manage options"; US state regulations message cho mọi bang được hỗ trợ (chính sách quyền riêng tư §3.1, §8 dựa vào nó) |
 | Ký | Play App Signing; upload keystore tạo ở bước 2 |
 | Tester | 1–3 tài khoản, vừa là internal tester vừa là license tester; email chỉ nằm trong Play Console |
 
@@ -127,12 +127,24 @@ Vào app KeepSift → **Đơn vị quảng cáo** (Ad units) → **Thêm đơn v
 5. Mục nhà cung cấp quảng cáo (ad partners): để danh sách mặc định của Google.
 6. Mục ngôn ngữ: giữ mặc định (Google đã dịch sẵn).
 7. **Xuất bản** (Publish). Trạng thái phải là **Đang hoạt động** (Published).
-8. Chỉ làm GDPR. Bỏ qua "Các quy định của tiểu bang Hoa Kỳ" (US states) và IDFA (iOS).
+8. Bỏ qua IDFA (iOS). Thông báo cho các bang Hoa Kỳ ở mục 6.5.
 
-### 6.5 Kiểm tra
+### 6.5 Thông điệp UMP (các bang Hoa Kỳ)
+
+Quảng cáo cá nhân hoá có thể bị luật các bang (CCPA/CPRA và các luật tương tự) coi là "bán" hoặc "chia sẻ" dữ liệu; chính sách quyền riêng tư (`docs/legal/privacy-policy/`, §3.1, §8) hứa người dùng ở đó từ chối được qua "Ad privacy choices". Code không cần đổi: dòng đó trên S17 hiện khi UMP báo `privacyOptionsRequired`.
+
+1. **Quyền riêng tư và nhắn tin** → thẻ **Các quy định của tiểu bang Hoa Kỳ** (US state regulations) → **Tạo thông báo**.
+2. Chọn app **KeepSift**.
+3. Chọn áp dụng cho mọi tiểu bang được hỗ trợ, hiện tại và sau này, thay vì chọn từng bang.
+4. Giữ chữ mặc định "Do Not Sell or Share My Personal Information" và ngôn ngữ mặc định.
+5. **Xuất bản**. Trạng thái phải là **Đang hoạt động**.
+
+Tên nút và thẻ ở trên viết theo tài liệu trợ giúp của AdMob, chưa đối chiếu với giao diện thật `[HYP]`. Cả hai thông báo có thể đòi URL chính sách quyền riêng tư của app, nên phải host `docs/legal/` trước (#85).
+
+### 6.6 Kiểm tra
 
 - Thẻ Ứng dụng liệt kê KeepSift với hai ad unit.
-- Thẻ Quyền riêng tư và nhắn tin cho thấy thông báo GDPR đang hoạt động.
+- Thẻ Quyền riêng tư và nhắn tin cho thấy thông báo GDPR và thông báo các bang Hoa Kỳ đang hoạt động.
 - Bảng ID cuối tài liệu đã điền đủ ba ID.
 
 `google_mobile_ads`, AdMob app ID trong manifest và luồng UMP đã có (#65). App ID đi qua `manifestPlaceholders["admobAppId"]` trong `android/app/build.gradle.kts`: debug dùng test App ID của Google `ca-app-pub-3940256099942544~3347511713`, release dùng ID thật. Thiếu AdMob app ID trong manifest thì app crash lúc khởi động. Ad unit luôn là test ID khi dev; ID thật chỉ vào build release (#68, #69, #83). Đã thử trên emulator Pixel 10 Pro (2026-12-08) với `--dart-define=UMP_EEA=true`: test App ID hiện biểu mẫu GDPR "Publisher Test Ads" trên S02 (không trên S01), emulator tự là máy test nên không cần `UMP_TEST_DEVICE`, Mobile Ads khởi tạo sau khi bấm Consent, và dòng "Ad privacy choices" trên S17 mở lại biểu mẫu.

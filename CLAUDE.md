@@ -31,6 +31,8 @@ KeepSift is an offline-first Android storage analyzer: show what fills the phone
 - [docs/THUMBNAIL_BENCHMARK.md](docs/THUMBNAIL_BENCHMARK.md): how to run the debug-only `loadThumbnail` benchmark and its results, emulator only so far (in Vietnamese).
 - [docs/PLAY_DATA_SAFETY.md](docs/PLAY_DATA_SAFETY.md): draft Data safety answers and the photo/video permission declaration for Play Console (in Vietnamese). Update when a permission, SDK or analytics event changes.
 - [docs/PLAY_CONSOLE_SETUP.md](docs/PLAY_CONSOLE_SETUP.md): steps and decisions to create the Play Console app, the `pro_lifetime` product, the AdMob app and ad units, and the upload keystore signing (in Vietnamese). Holds the AdMob IDs once created.
+- [docs/legal/privacy-policy/en.md](docs/legal/privacy-policy/en.md): the public privacy policy, one file per app language in `docs/legal/privacy-policy/` (`<code>.md` as in the ARB file names). `en.md` is authoritative; the other 19 are AI translations, back-translated and checked for es, fr, de, pt, it, nl, pl and vi only. Change `en.md` first, then every translation, when a permission, SDK, analytics event or console setting in PLAY_DATA_SAFETY.md changes. Not hosted yet.
+- [docs/legal/terms-of-use/en.md](docs/legal/terms-of-use/en.md): the Terms of Use, one file per app language in `docs/legal/terms-of-use/`, with the same translation rules. Not linked from the app yet.
 - [docs/APK_FEATURE_ANALYSIS.md](docs/APK_FEATURE_ANALYSIS.md): background research on competitor APKs behind the product and scope choices (in Vietnamese).
 - [docs/agents/issue-tracker.md](docs/agents/issue-tracker.md): how skills read and write GitHub issues.
 - [docs/agents/triage-labels.md](docs/agents/triage-labels.md): triage role to label mapping.
