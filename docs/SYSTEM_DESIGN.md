@@ -419,7 +419,8 @@ Riêng `zh-HK` và `zh-MO`, Flutter mặc định chọn giản thể, lệch v�
   - API 33, khởi động nguội với `ja`: khung hình đầu đã là tiếng Nhật.
   - API 33, giả lập lên đời bằng prefs `app_locale` chứa `fr` và `LocaleManager` rỗng: lần mở đầu chuyển sang `[fr]`, xoá prefs.
   - API 30, chọn `ar`: prefs `app_locale` chứa `ar`, app chuyển RTL, khởi động nguội vẫn tiếng Ả Rập, N01 khi quét hiện tiếng Ả Rập. Chọn "Theo hệ thống" xoá tag.
-  - Chưa thử trên máy hãng và Android 12 `[HYP]`.
+  - Xiaomi 13T, HyperOS 3.0, Android 16 (bản debug, ngôn ngữ hệ thống `vi-VN`), cùng pid và `ActivityRecord` suốt các lần đổi: chọn `ar` trong S18 cho `[ar]` và RTL; KeepSift có trong Cài đặt → Ngôn ngữ ứng dụng của HyperOS, chọn `Deutsch (Österreich)` ở đó thì S18 đánh dấu Deutsch, "Theo chế độ mặc định của hệ thống" thì đánh dấu "Theo hệ thống"; `sw`, `zh-Hant-HK`, `fr-CA` đặt bằng `cmd locale` đánh dấu English, 繁體中文, Français; khởi động nguội với `ja` ra tiếng Nhật; `ar` ở cỡ chữ 2.0 không tràn trên S17, S18.
+  - Chưa thử Android 12 `[HYP]`.
 - Chuỗi native (thông báo N01) trên Android 11–12 lấy từ context đã đặt locale (`AppLocale.localized`); Android 13+ tự theo ngôn ngữ app.
 - **AAB: tắt tách gói theo ngôn ngữ** (`bundle { language { enableSplit = false } }`) để người dùng chọn được ngôn ngữ không có trên danh sách ngôn ngữ thiết bị. Đánh đổi: tăng kích thước tải vài trăm KB `[HYP]`.
 - Tên thương hiệu **KeepSift không dịch**; tiêu đề và mô tả trên Play có bản địa hoá riêng (§16.6).
