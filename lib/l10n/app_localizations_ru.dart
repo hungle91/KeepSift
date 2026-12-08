@@ -41,29 +41,29 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get reasonKeepFavorite => 'Сохраняемый снимок в избранном.';
+  String get reasonKeepFavorite => 'Оставляемый снимок в избранном.';
 
   @override
   String reasonKeepOriginal(String bucket) {
-    return 'Сохраняемый снимок — оригинал в папке $bucket.';
+    return 'Оставляемый снимок — оригинал в папке $bucket.';
   }
 
   @override
   String get reasonKeepHighestResolution =>
-      'У сохраняемого снимка самое высокое разрешение.';
+      'У оставляемого снимка самое высокое разрешение.';
 
   @override
   String reasonKeepSharpest(String size) {
-    return 'Сохраняемый снимок самый чёткий, $size.';
+    return 'Оставляемый снимок самый чёткий, $size.';
   }
 
   @override
   String reasonKeepLargest(String size) {
-    return 'Сохраняемый снимок самый большой, $size.';
+    return 'Оставляемый снимок самый большой, $size.';
   }
 
   @override
-  String get reasonKeepEarliest => 'Сохраняемый снимок — самая ранняя копия.';
+  String get reasonKeepEarliest => 'Оставляемый снимок — самая ранняя копия.';
 
   @override
   String sizeBytes(String value) {
@@ -343,7 +343,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get suggestionTrashBody =>
-      'Занимает место, пока вы не удалите его окончательно';
+      'Занимает место, пока вы не очистите корзину';
 
   @override
   String get neverScannedTitle => 'Сканирование ещё не выполнялось';
@@ -436,7 +436,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get groupSelectLabel => 'Выбрать все снимки, кроме сохраняемого';
+  String get groupSelectLabel => 'Выбрать все снимки, кроме оставляемого';
 
   @override
   String get thumbKeep => 'Оставить';
@@ -507,7 +507,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String whatIfTrashNote(String size) {
-    return 'В корзине $size продолжают занимать место, пока вы не удалите их насовсем.';
+    return 'Элементы в корзине продолжают занимать $size, пока вы не удалите их навсегда.';
   }
 
   @override
@@ -516,7 +516,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String whatIfDeleteButton(String size) {
-    return 'Удалить насовсем · сразу освободить $size';
+    return 'Удалить навсегда · сразу освободить $size';
   }
 
   @override
@@ -550,14 +550,14 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get audioNotGrantedNote =>
-      'Доступ к аудио не разрешён, поэтому эта часть входит в «Приложения, система и прочее».';
+      'Доступ к аудио не разрешён, поэтому эта часть входит в «Приложения, система и другое».';
 
   @override
   String get viewProgressButton => 'Смотреть прогресс';
 
   @override
   String otherSheetTitle(String size) {
-    return 'Приложения, система и прочее · $size';
+    return 'Приложения, система и другое · $size';
   }
 
   @override
@@ -705,7 +705,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get groupErrorBody => 'Ничего не удалено.';
 
   @override
-  String get compareKeepLower => 'Оставить нижнее фото вместо этого';
+  String get compareKeepLower => 'Оставить вместо него нижнее фото';
 
   @override
   String cleanupTrashedTitle(int count) {
@@ -722,7 +722,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get cleanupTrashedBody =>
-      'Место не освободится, пока вы не очистите корзину или не пройдёт до 30 дней.';
+      'Место освободится, только когда вы очистите корзину, или не позже чем через 30 дней.';
 
   @override
   String cleanupPartialTitle(int done, int left) {
@@ -992,7 +992,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get categoryAudioNoAccessBody =>
-      'Нужен только для этого списка. Остальное приложение работает как обычно.';
+      'Нужен только для этого списка. Остальные функции приложения работают как обычно.';
 
   @override
   String get categoryEmptyAudioTitle => 'Аудиофайлов пока нет';
@@ -1047,7 +1047,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get historyFreedNote =>
-      'освобождено окончательным удалением. Перемещение в корзину не учитывается.';
+      'освобождено при удалении навсегда. Перемещение в корзину не учитывается.';
 
   @override
   String historyDetails(String date, String size) {

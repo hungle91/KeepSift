@@ -335,10 +335,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get neverScannedBody =>
-      'Yinelenen ve seri çekim fotoğrafları bulmak için tara. Fotoğraflar cihazından asla çıkmaz.';
+      'Yinelenen ve seri çekim fotoğrafları bulmak için tarayın. Fotoğraflar cihazınızdan asla çıkmaz.';
 
   @override
-  String get noDuplicatesTitle => 'Yinelenen bulunamadı';
+  String get noDuplicatesTitle => 'Yinelenen fotoğraf bulunamadı';
 
   @override
   String get noDuplicatesBody =>
@@ -346,7 +346,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get limitedAccessBanner =>
-      'Yalnızca bazı fotoğraflara izin verdin. Sayılar ve tarama sonuçları eksik.';
+      'Yalnızca bazı fotoğraflara izin verdiniz. Sayılar ve tarama sonuçları eksik.';
 
   @override
   String get limitedAccessAllowAll => 'Tümüne izin ver';
@@ -359,8 +359,8 @@ class AppLocalizationsTr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count gruptan kazanılabilir',
-      one: '$count gruptan kazanılabilir',
+      other: '$count gruptan boşaltılabilir',
+      one: '$count gruptan boşaltılabilir',
     );
     return '$_temp0';
   }
@@ -458,7 +458,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get resultsRescanButton => 'Yeniden tara';
 
   @override
-  String get resultsFilterEmptyExact => 'Aynı grup kalmadı';
+  String get resultsFilterEmptyExact => 'Birebir aynı fotoğraf grubu kalmadı';
 
   @override
   String get resultsFilterEmptyBurst => 'Seri çekim grubu kalmadı';
@@ -482,7 +482,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String whatIfTrashNote(String size) {
-    return 'Çöp kutusunda $size, kalıcı olarak silene kadar yer kaplamaya devam eder.';
+    return 'Çöp kutusunda $size, siz kalıcı olarak silene kadar yer kaplamaya devam eder.';
   }
 
   @override
@@ -618,7 +618,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get groupFallbackTitle => 'Fotoğraf grubu';
 
   @override
-  String get groupKeepThis => 'Bu fotoğrafı tut';
+  String get groupKeepThis => 'Bu fotoğrafı sakla';
 
   @override
   String groupSelectPhoto(int position) {
@@ -628,7 +628,7 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String groupPhotoLabel(int position, String state) {
     String _temp0 = intl.Intl.selectLogic(state, {
-      'kept': '$position. fotoğrafı göster, tutulan',
+      'kept': '$position. fotoğrafı göster, saklanan',
       'other': '$position. fotoğrafı göster',
     });
     return '$_temp0';
@@ -676,7 +676,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get groupErrorBody => 'Hiçbir şey silinmedi.';
 
   @override
-  String get compareKeepLower => 'Bunun yerine alttaki fotoğrafı tut';
+  String get compareKeepLower => 'Bunun yerine alttaki fotoğrafı sakla';
 
   @override
   String cleanupTrashedTitle(int count) {
@@ -752,7 +752,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get cleanupTrashFailed =>
-      'Çöp kutusuna hiçbir şey taşınmadı. Tekrar dene.';
+      'Çöp kutusuna hiçbir şey taşınmadı. Tekrar deneyin.';
 
   @override
   String cleanupDeletedTitle(int count) {
@@ -803,7 +803,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get cleanupDeleteFailed =>
-      'Silinirken bir sorun oluştu. Listeyi güncellemek için yeniden tara.';
+      'Silinirken bir sorun oluştu. Listeyi güncellemek için yeniden tarayın.';
 
   @override
   String get cleanupRestoring => 'Geri yükleniyor';
@@ -869,7 +869,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get trashEmptyBody =>
-      'Buraya taşıdığın öğeleri 30 gün boyunca geri yükleyebilirsin.';
+      'Buraya taşıdığınız öğeleri 30 gün boyunca geri yükleyebilirsiniz.';
 
   @override
   String get trashErrorTitle => 'Çöp kutusu okunamadı';
@@ -882,7 +882,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get trashNoAccessBody =>
-      'Çöp kutusunda ne olduğunu ve ne kadar yer kapladığını görmek için erişime izin ver.';
+      'Çöp kutusunda ne olduğunu ve ne kadar yer kapladığını görmek için erişime izin verin.';
 
   @override
   String categoryTitle(String name, String size) {
@@ -1011,7 +1011,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get historyErrorTitle => 'Geçmiş okunamadı';
 
   @override
-  String get historyErrorBody => 'Fotoğraflarına dokunulmadı.';
+  String get historyErrorBody => 'Fotoğraflarınıza dokunulmadı.';
 
   @override
   String get settingsPolicyOffline =>
@@ -1083,7 +1083,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get proPriceLoading => 'Fiyat alınıyor…';
 
   @override
-  String get proPriceError => 'Fiyat alınamadı. Ağ bağlantını kontrol et.';
+  String get proPriceError => 'Fiyat alınamadı. Ağ bağlantınızı kontrol edin.';
 
   @override
   String get proPending =>
@@ -1093,10 +1093,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get proNotFound => 'Bu hesapta satın alma bulunamadı.';
 
   @override
-  String get proRestoreFailed => 'Google Play’e ulaşılamadı. Tekrar dene.';
+  String get proRestoreFailed => 'Google Play’e ulaşılamadı. Tekrar deneyin.';
 
   @override
-  String get proBuyFailed => 'Satın alma tamamlanamadı. Tekrar dene.';
+  String get proBuyFailed => 'Satın alma tamamlanamadı. Tekrar deneyin.';
 
   @override
   String get proSuccessTitle => 'KeepSift Pro açık';
@@ -1117,7 +1117,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsProSubtitle => 'Reklamsız, tek seferlik satın alma';
 
   @override
-  String get settingsProOwned => 'Açıldı. Reklam yok.';
+  String get settingsProOwned => 'Kilidi açıldı. Reklam yok.';
 
   @override
   String get settingsProPending => 'Google Play onayı bekleniyor';

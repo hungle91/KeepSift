@@ -339,12 +339,12 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String suggestionTrashTitle(String size) {
-    return 'W koszu zajmuje $size';
+    return 'Kosz zajmuje $size';
   }
 
   @override
   String get suggestionTrashBody =>
-      'Nadal zajmuje miejsce, dopóki nie usuniesz na stałe';
+      'Nadal zajmuje miejsce, dopóki nie opróżnisz kosza';
 
   @override
   String get neverScannedTitle => 'Jeszcze nie skanowano';
@@ -433,7 +433,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String groupTitleBurst(String size) {
-    return 'Seria · zwalnia $size';
+    return 'Zdjęcia seryjne · zwalnia $size';
   }
 
   @override
@@ -500,17 +500,17 @@ class AppLocalizationsPl extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Wybrano $count elementu',
-      many: 'Wybrano $count elementów',
-      few: 'Wybrano $count elementy',
-      one: 'Wybrano $count element',
+      other: 'Zaznaczono $count elementu',
+      many: 'Zaznaczono $count elementów',
+      few: 'Zaznaczono $count elementy',
+      one: 'Zaznaczono $count element',
     );
     return '$_temp0 · $size';
   }
 
   @override
   String whatIfTrashNote(String size) {
-    return 'W koszu $size nadal zajmują miejsce, dopóki nie usuniesz ich na stałe.';
+    return 'Elementy w koszu nadal zajmują $size, dopóki nie usuniesz ich trwale.';
   }
 
   @override
@@ -518,7 +518,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String whatIfDeleteButton(String size) {
-    return 'Usuń na stałe · zwolnij $size od razu';
+    return 'Usuń trwale · zwolnij $size od razu';
   }
 
   @override
@@ -654,7 +654,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String groupSelectPhoto(int position) {
-    return 'Wybierz zdjęcie $position';
+    return 'Zaznacz zdjęcie $position';
   }
 
   @override
@@ -708,7 +708,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get groupErrorBody => 'Nic nie zostało usunięte.';
 
   @override
-  String get compareKeepLower => 'Zachowaj dolne zdjęcie zamiast tego';
+  String get compareKeepLower => 'Zamiast tego zachowaj dolne zdjęcie';
 
   @override
   String cleanupTrashedTitle(int count) {
@@ -725,7 +725,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get cleanupTrashedBody =>
-      'Miejsce nie zwolni się, dopóki nie opróżnisz kosza albo nie minie najwyżej 30 dni.';
+      'Miejsce zwolni się dopiero po opróżnieniu kosza albo najpóźniej po 30 dniach.';
 
   @override
   String cleanupPartialTitle(int done, int left) {
@@ -778,10 +778,10 @@ class AppLocalizationsPl extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Ponów $count elementu',
-      many: 'Ponów $count elementów',
-      few: 'Ponów $count elementy',
-      one: 'Ponów $count element',
+      other: 'Ponów dla $count elementu',
+      many: 'Ponów dla $count elementów',
+      few: 'Ponów dla $count elementów',
+      one: 'Ponów dla $count elementu',
     );
     return '$_temp0';
   }
@@ -1017,10 +1017,10 @@ class AppLocalizationsPl extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Wybrano $count elementu',
-      many: 'Wybrano $count elementów',
-      few: 'Wybrano $count elementy',
-      one: 'Wybrano $count element',
+      other: 'Zaznaczono $count elementu',
+      many: 'Zaznaczono $count elementów',
+      few: 'Zaznaczono $count elementy',
+      one: 'Zaznaczono $count element',
     );
     return '$_temp0 · $size';
   }
@@ -1083,11 +1083,11 @@ class AppLocalizationsPl extends AppLocalizations {
       'Brak sieci, więc nie można otworzyć polityki prywatności.';
 
   @override
-  String get settingsAdChoices => 'Wybory prywatności reklam';
+  String get settingsAdChoices => 'Ustawienia prywatności reklam';
 
   @override
   String get settingsAdChoicesOffline =>
-      'Brak sieci, więc nie można otworzyć wyborów prywatności reklam.';
+      'Brak sieci, więc nie można otworzyć ustawień prywatności reklam.';
 
   @override
   String get languageTitle => 'Język';
@@ -1188,7 +1188,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get settingsProOwned => 'Odblokowano. Bez reklam.';
 
   @override
-  String get settingsProPending => 'Czekam na potwierdzenie Google Play';
+  String get settingsProPending => 'Oczekiwanie na potwierdzenie z Google Play';
 
   @override
   String get proRestoredSnack => 'Przywrócono Pro';

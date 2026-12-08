@@ -7,7 +7,7 @@
     <string name="scanStageFullHash">Identische Fotos bestätigen</string>
     <string name="scanStageBurst">Serienbilder suchen</string>
     <string name="scanCancelButton">Abbrechen</string>
-    <string name="scanNotificationTitle">Fotos werden durchsucht</string>
+    <string name="scanNotificationTitle">Fotos werden gescannt</string>
     <string name="scanNotificationProgress">%1$s · %2$s / %3$s</string>
-    <string name="scanNotificationChannel">Fortschritt der Suche</string>
+    <string name="scanNotificationChannel">Scan-Fortschritt</string>
 </resources>

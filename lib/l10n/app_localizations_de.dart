@@ -196,7 +196,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get loadingLabel => 'Wird geladen';
 
   @override
-  String get scanTitle => 'Wird durchsucht';
+  String get scanTitle => 'Wird gescannt';
 
   @override
   String get scanPreparing => 'Wird vorbereitet';
@@ -215,11 +215,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get scanBackgroundNotify =>
-      'Du kannst den Bildschirm verlassen. Die Suche läuft weiter, auch in der Benachrichtigung.';
+      'Du kannst den Bildschirm verlassen. Der Scan läuft weiter, auch in der Benachrichtigung.';
 
   @override
   String get scanBackground =>
-      'Du kannst den Bildschirm verlassen. Die Suche läuft weiter.';
+      'Du kannst den Bildschirm verlassen. Der Scan läuft weiter.';
 
   @override
   String get scanNotifyButton => 'Fortschritt in Benachrichtigung zeigen';
@@ -228,7 +228,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get scanCancelButton => 'Abbrechen';
 
   @override
-  String get scanNotificationTitle => 'Fotos werden durchsucht';
+  String get scanNotificationTitle => 'Fotos werden gescannt';
 
   @override
   String scanNotificationProgress(String stage, String done, String total) {
@@ -236,10 +236,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get scanNotificationChannel => 'Fortschritt der Suche';
+  String get scanNotificationChannel => 'Scan-Fortschritt';
 
   @override
-  String get scanErrorTitle => 'Suche gestoppt';
+  String get scanErrorTitle => 'Scan gestoppt';
 
   @override
   String get scanNoAccessBody =>
@@ -247,13 +247,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get scanFailedBody =>
-      'Bei der Suche ist ein Fehler aufgetreten. Es wurde nichts gelöscht.';
+      'Beim Scan ist ein Fehler aufgetreten. Es wurde nichts gelöscht.';
 
   @override
   String get scanGrantAccessButton => 'Zugriff erneut erlauben';
 
   @override
-  String get scanProgressLabel => 'Fortschritt der Suche';
+  String get scanProgressLabel => 'Scan-Fortschritt';
 
   @override
   String scanProgress(int done, int total) {
@@ -269,7 +269,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get onboardingTitle => 'Sehen, warum Ihr Handy voll ist';
+  String get onboardingTitle => 'Sieh, warum dein Handy voll ist';
 
   @override
   String get onboardingPermissionTitle => 'Zugriff auf Fotos und Videos nötig';
@@ -279,18 +279,18 @@ class AppLocalizationsDe extends AppLocalizations {
       'Um Speicher zu messen und Duplikate zu finden.';
 
   @override
-  String get onboardingPrivacyTitle => 'Fotos verlassen Ihr Handy nie';
+  String get onboardingPrivacyTitle => 'Fotos verlassen dein Handy nie';
 
   @override
   String get onboardingPrivacyBody =>
       'Die gesamte Analyse läuft auf dem Handy.';
 
   @override
-  String get onboardingControlTitle => 'Sie entscheiden, was gelöscht wird';
+  String get onboardingControlTitle => 'Du entscheidest, was gelöscht wird';
 
   @override
   String get onboardingControlBody =>
-      'Nichts wird ohne Ihre Bestätigung gelöscht.';
+      'Nichts wird ohne deine Bestätigung gelöscht.';
 
   @override
   String get onboardingAnalyticsTitle => 'Anonyme Daten senden';
@@ -329,7 +329,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get suggestionTrashBody =>
-      'Belegt weiterhin Speicher, bis du endgültig löschst';
+      'Belegt weiterhin Speicher, bis du alles endgültig löschst';
 
   @override
   String get neverScannedTitle => 'Noch nicht gescannt';
@@ -347,7 +347,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get limitedAccessBanner =>
-      'Du hast nur einige Fotos freigegeben. Zahlen und Scan-Ergebnisse sind unvollständig.';
+      'Du hast nur einige Fotos erlaubt. Zahlen und Scan-Ergebnisse sind unvollständig.';
 
   @override
   String get limitedAccessAllowAll => 'Alle erlauben';
@@ -487,7 +487,8 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get whatIfTrashButton => 'In den Papierkorb · 30 Tage rückgängig';
+  String get whatIfTrashButton =>
+      'In den Papierkorb · 30 Tage rückgängig machbar';
 
   @override
   String whatIfDeleteButton(String size) {
@@ -678,7 +679,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get groupErrorBody => 'Es wurde nichts gelöscht.';
 
   @override
-  String get compareKeepLower => 'Untere Foto stattdessen behalten';
+  String get compareKeepLower => 'Stattdessen das untere Foto behalten';
 
   @override
   String cleanupTrashedTitle(int count) {
@@ -1008,7 +1009,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get historyEmptyTitle => 'Noch nichts aufgeräumt';
+  String get historyEmptyTitle => 'Noch nichts bereinigt';
 
   @override
   String get historyEmptyBody =>
@@ -1067,10 +1068,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get proIncluded => 'Enthalten';
 
   @override
-  String get proFeatureAnalysis => 'Speicheranalyse, Was-wäre-wenn, Gründe';
+  String get proFeatureAnalysis => 'Speicheranalyse, What-if, Gründe';
 
   @override
-  String get proFeatureDuplicates => 'Doppelte und Serienfotos';
+  String get proFeatureDuplicates => 'Doppelte Fotos und Serienbilder';
 
   @override
   String get proFeatureAds => 'Werbung';

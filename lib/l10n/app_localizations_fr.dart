@@ -333,7 +333,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String suggestionTrashTitle(String size) {
-    return 'La corbeille conserve $size';
+    return 'La corbeille occupe $size';
   }
 
   @override
@@ -369,9 +369,9 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'peuvent être libérés depuis $count groupes',
-      many: 'peuvent être libérés depuis $count de groupes',
-      one: 'peuvent être libérés depuis $count groupe',
+      other: 'peuvent être libérés dans $count groupes',
+      many: 'peuvent être libérés dans $count de groupes',
+      one: 'peuvent être libérés dans $count groupe',
     );
     return '$_temp0';
   }
@@ -432,7 +432,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Sélectionner toutes les photos sauf celle conservée';
 
   @override
-  String get thumbKeep => 'Garder';
+  String get thumbKeep => 'Conserver';
 
   @override
   String thumbLabel(int position, String state) {
@@ -638,7 +638,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get groupFallbackTitle => 'Groupe de photos';
 
   @override
-  String get groupKeepThis => 'Garder cette photo';
+  String get groupKeepThis => 'Conserver cette photo';
 
   @override
   String groupSelectPhoto(int position) {
@@ -696,7 +696,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get groupErrorBody => 'Rien n’a été supprimé.';
 
   @override
-  String get compareKeepLower => 'Garder la photo du bas à la place';
+  String get compareKeepLower => 'Conserver la photo du bas à la place';
 
   @override
   String cleanupTrashedTitle(int count) {
@@ -878,7 +878,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get trashHeldNote =>
-      'dans la corbeille, occupe encore de l’espace. Le système le supprime définitivement sous 30 jours.';
+      'dans la corbeille, occupent encore de l’espace. Le système les supprime définitivement sous 30 jours.';
 
   @override
   String get historyTitle => 'Historique du nettoyage';

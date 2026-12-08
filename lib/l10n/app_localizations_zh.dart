@@ -699,7 +699,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '已永久删除 $count 项',
+      other: '已彻底删除 $count 项',
     );
     return '$_temp0';
   }
@@ -772,7 +772,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cleanupRestoreFailed => '无法恢复。这些项目仍在回收站中。';
 
   @override
-  String get trashHeldNote => '在回收站中，仍占用空间。系统最多 30 天后将其永久删除。';
+  String get trashHeldNote => '在回收站中，仍占用空间。系统最多 30 天后将其彻底删除。';
 
   @override
   String get historyTitle => '清理记录';
@@ -898,7 +898,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '已永久删除 $count 项',
+      other: '已彻底删除 $count 项',
     );
     return '$_temp0 · 已释放 $size';
   }
@@ -907,7 +907,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get trashDeleteFailed => '无法删除。列表已重新读取。';
 
   @override
-  String get historyFreedNote => '通过永久删除释放。移到回收站的不计入。';
+  String get historyFreedNote => '通过彻底删除释放。移到回收站的不计入。';
 
   @override
   String historyDetails(String date, String size) {
@@ -1068,34 +1068,34 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count 張相似照片。',
+      other: '$count 張相似相片。',
     );
     return '$_temp0';
   }
 
   @override
-  String get reasonKeepFavorite => '保留的照片已加入最愛。';
+  String get reasonKeepFavorite => '保留的相片已加入最愛。';
 
   @override
   String reasonKeepOriginal(String bucket) {
-    return '保留的照片是 $bucket 中的原始照片。';
+    return '保留的相片是 $bucket 中的原始相片。';
   }
 
   @override
-  String get reasonKeepHighestResolution => '保留的照片解析度最高。';
+  String get reasonKeepHighestResolution => '保留的相片解析度最高。';
 
   @override
   String reasonKeepSharpest(String size) {
-    return '保留的照片最清晰，$size。';
+    return '保留的相片最清晰，$size。';
   }
 
   @override
   String reasonKeepLargest(String size) {
-    return '保留的照片最大，$size。';
+    return '保留的相片最大，$size。';
   }
 
   @override
-  String get reasonKeepEarliest => '保留的照片是最早的副本。';
+  String get reasonKeepEarliest => '保留的相片是最早的副本。';
 
   @override
   String sizeBytes(String value) {
@@ -1129,7 +1129,7 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
       locale: localeName,
       other: '$seconds 秒',
     );
-    return '$_temp0內拍攝的 $count 張照片。';
+    return '$_temp0內拍攝的 $count 張相片。';
   }
 
   @override
@@ -1139,7 +1139,7 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
       locale: localeName,
       other: '$minutes 分鐘',
     );
-    return '$_temp0內拍攝的 $count 張照片。';
+    return '$_temp0內拍攝的 $count 張相片。';
   }
 
   @override
@@ -1149,7 +1149,7 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
       locale: localeName,
       other: '$hours 小時',
     );
-    return '$_temp0內拍攝的 $count 張照片。';
+    return '$_temp0內拍攝的 $count 張相片。';
   }
 
   @override
@@ -1192,7 +1192,7 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   String get rulerAudioNotMeasured => '未測量';
 
   @override
-  String get storageErrorBanner => '無法讀取儲存空間。正在顯示上次的數據。';
+  String get storageErrorBanner => '無法讀取儲存空間。正在顯示上次的數值。';
 
   @override
   String get storageErrorTitle => '無法讀取儲存空間';
@@ -1316,7 +1316,7 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count 組重複照片 · $size',
+      other: '$count 組重複相片 · $size',
     );
     return '$_temp0';
   }
@@ -1336,16 +1336,16 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   String get neverScannedTitle => '尚未掃描';
 
   @override
-  String get neverScannedBody => '掃描以找出重複照片和連拍照片。照片不會離開你的裝置。';
+  String get neverScannedBody => '掃描以找出重複相片和連拍相片。相片不會離開你的裝置。';
 
   @override
   String get noDuplicatesTitle => '未發現重複';
 
   @override
-  String get noDuplicatesBody => '上次掃描沒有發現重複照片或連拍照片。';
+  String get noDuplicatesBody => '上次掃描沒有發現重複相片或連拍相片。';
 
   @override
-  String get limitedAccessBanner => '你只允許了部分照片。數據和掃描結果不完整。';
+  String get limitedAccessBanner => '你只允許存取部分相片。數值和掃描結果不完整。';
 
   @override
   String get limitedAccessAllowAll => '全部允許';
@@ -1512,18 +1512,18 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   String get homeNoAccessButton => '授予權限';
 
   @override
-  String get audioNotGrantedNote => '未授予音訊權限，因此這部分計入「應用程式、系統和其他」。';
+  String get audioNotGrantedNote => '未授予音訊權限，因此這部分計入「應用程式、系統及其他」。';
 
   @override
   String get viewProgressButton => '查看進度';
 
   @override
   String otherSheetTitle(String size) {
-    return '應用程式、系統與其他 · $size';
+    return '應用程式、系統及其他 · $size';
   }
 
   @override
-  String get otherSheetIntro => '這是已用空間扣除照片、影片和音訊後的剩餘部分。包括：';
+  String get otherSheetIntro => '這是已用空間扣除相片、影片和音訊後的剩餘部分。包括：';
 
   @override
   String get otherSheetApps => '應用程式及其資料';
@@ -1538,10 +1538,10 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   String get otherSheetNoListing => 'KeepSift 不會為列出這部分內容而要求權限。';
 
   @override
-  String get otherSheetLimitedWarning => '這部分仍包含應用程式無權查看的照片和音訊。';
+  String get otherSheetLimitedWarning => '這部分仍包含應用程式無權查看的相片和音訊。';
 
   @override
-  String get otherSheetPhotosWarning => '這部分仍包含應用程式無權查看的照片和影片。';
+  String get otherSheetPhotosWarning => '這部分仍包含應用程式無權查看的相片和影片。';
 
   @override
   String get otherSheetAudioWarning => '這部分仍包含應用程式無權查看的音訊。';
@@ -1555,7 +1555,7 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   }
 
   @override
-  String get compareTitleSingle => '照片';
+  String get compareTitleSingle => '相片';
 
   @override
   String get comparePrevious => '上一張';
@@ -1564,7 +1564,7 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   String get compareNext => '下一張';
 
   @override
-  String get compareErrorTitle => '無法開啟照片';
+  String get compareErrorTitle => '無法開啟相片';
 
   @override
   String get compareErrorBody => '檔案可能已被刪除或損毀。';
@@ -1593,27 +1593,27 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count 張照片',
+      other: '$count 張相片',
     );
     return '$_temp0';
   }
 
   @override
-  String get groupFallbackTitle => '照片群組';
+  String get groupFallbackTitle => '相片群組';
 
   @override
-  String get groupKeepThis => '保留這張照片';
+  String get groupKeepThis => '保留這張相片';
 
   @override
   String groupSelectPhoto(int position) {
-    return '選取第 $position 張照片';
+    return '選取第 $position 張相片';
   }
 
   @override
   String groupPhotoLabel(int position, String state) {
     String _temp0 = intl.Intl.selectLogic(state, {
-      'kept': '檢視第 $position 張照片，已保留',
-      'other': '檢視第 $position 張照片',
+      'kept': '檢視第 $position 張相片，已保留',
+      'other': '檢視第 $position 張相片',
     });
     return '$_temp0';
   }
@@ -1647,7 +1647,7 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   String get groupEmptyTitle => '這個群組已不存在';
 
   @override
-  String get groupEmptyBody => '照片已在別處被刪除或修改。';
+  String get groupEmptyBody => '相片已在別處被刪除或修改。';
 
   @override
   String get groupEmptyButton => '返回結果';
@@ -1659,7 +1659,7 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   String get groupErrorBody => '沒有刪除任何內容。';
 
   @override
-  String get compareKeepLower => '改為保留下面的照片';
+  String get compareKeepLower => '改為保留下面的相片';
 
   @override
   String cleanupTrashedTitle(int count) {
@@ -1965,7 +1965,7 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   String get historyErrorTitle => '無法讀取清理紀錄';
 
   @override
-  String get historyErrorBody => '你的照片不受影響。';
+  String get historyErrorBody => '你的相片不受影響。';
 
   @override
   String get settingsPolicyOffline => '沒有網路，暫時無法開啟隱私權政策。';
@@ -1980,7 +1980,7 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   String get languageTitle => '語言';
 
   @override
-  String get languageSystem => '跟隨系統';
+  String get languageSystem => '系統預設';
 
   @override
   String get translationReportTitle => '回報翻譯錯誤';

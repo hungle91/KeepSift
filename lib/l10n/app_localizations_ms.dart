@@ -32,7 +32,7 @@ class AppLocalizationsMs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count foto serupa.',
+      other: '$count foto hampir serupa.',
     );
     return '$_temp0';
   }
@@ -178,7 +178,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get scanTitle => 'Mengimbas';
 
   @override
-  String get scanPreparing => 'Bersiap';
+  String get scanPreparing => 'Sedang bersedia';
 
   @override
   String get scanStageIndexing => 'Mengindeks pustaka';
@@ -194,7 +194,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get scanBackgroundNotify =>
-      'Anda boleh tinggalkan skrin ini. Imbasan terus berjalan dan ada dalam pemberitahuan.';
+      'Anda boleh meninggalkan skrin ini. Imbasan terus berjalan dan ada dalam pemberitahuan.';
 
   @override
   String get scanBackground =>
@@ -297,11 +297,11 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
-  String get suggestionDuplicatesBody => 'Keputusan imbasan terakhir';
+  String get suggestionDuplicatesBody => 'Hasil imbasan terakhir';
 
   @override
   String suggestionTrashTitle(String size) {
-    return 'Tong sampah menyimpan $size';
+    return '$size ditahan dalam sampah';
   }
 
   @override
@@ -347,7 +347,7 @@ class AppLocalizationsMs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count item tidak boleh dibaca dilangkau',
+      other: '$count item tidak terbaca dilangkau',
     );
     return '$_temp0';
   }
@@ -487,21 +487,21 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get homeNoAccessBody =>
-      'Benarkan akses untuk mencari pendua. Foto tidak keluar dari telefon.';
+      'Benarkan akses untuk mencari pendua. Foto tidak pernah keluar dari telefon.';
 
   @override
   String get homeNoAccessButton => 'Beri kebenaran';
 
   @override
   String get audioNotGrantedNote =>
-      'Kebenaran audio belum diberi, jadi bahagian ini dikira dalam “Apl, sistem dan lain-lain”.';
+      'Kebenaran audio belum diberi, jadi bahagian ini dikira dalam “Aplikasi, sistem dan lain-lain”.';
 
   @override
   String get viewProgressButton => 'Lihat kemajuan';
 
   @override
   String otherSheetTitle(String size) {
-    return 'Apl, sistem dan lain-lain · $size';
+    return 'Aplikasi, sistem dan lain-lain · $size';
   }
 
   @override
@@ -637,7 +637,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get groupEmptyBody => 'Foto telah dipadam atau diubah di tempat lain.';
 
   @override
-  String get groupEmptyButton => 'Kembali ke keputusan';
+  String get groupEmptyButton => 'Kembali ke hasil';
 
   @override
   String get groupErrorTitle => 'Kumpulan ini tidak dapat dibaca';
@@ -660,7 +660,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get cleanupTrashedBody =>
-      'Ruang belum bertambah sehingga anda mengosongkan sampah, atau selewat-lewatnya 30 hari.';
+      'Tiada ruang dibebaskan sehingga anda mengosongkan sampah, atau selewat-lewatnya selepas 30 hari.';
 
   @override
   String cleanupPartialTitle(int done, int left) {
@@ -800,7 +800,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get trashHeldNote =>
-      'dalam sampah, masih menggunakan ruang. Sistem memadamnya secara kekal selepas paling lama 30 hari.';
+      'ditahan dalam sampah, masih menggunakan ruang. Sistem memadamnya secara kekal selepas paling lama 30 hari.';
 
   @override
   String get historyTitle => 'Sejarah pembersihan';
@@ -935,7 +935,7 @@ class AppLocalizationsMs extends AppLocalizations {
       locale: localeName,
       other: '$count item dipadamkan secara kekal',
     );
-    return '$_temp0 · $size dikosongkan';
+    return '$_temp0 · $size dibebaskan';
   }
 
   @override
@@ -944,7 +944,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get historyFreedNote =>
-      'dikosongkan melalui pemadaman kekal. Pengalihan ke sampah tidak dikira.';
+      'dibebaskan melalui pemadaman kekal. Pengalihan ke sampah tidak dikira.';
 
   @override
   String historyDetails(String date, String size) {
@@ -953,7 +953,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String historyDetailsFreed(String date, String size) {
-    return '$date · $size dikosongkan';
+    return '$date · $size dibebaskan';
   }
 
   @override
@@ -1019,7 +1019,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get proFeatureAnalysis => 'Analisis storan, What-if, sebab';
 
   @override
-  String get proFeatureDuplicates => 'Foto pendua dan bidikan berturut-turut';
+  String get proFeatureDuplicates => 'Foto pendua dan foto berturutan';
 
   @override
   String get proFeatureAds => 'Iklan';
@@ -1040,7 +1040,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get proPriceError =>
-      'Tidak dapat mendapatkan harga. Semak sambungan rangkaian.';
+      'Tidak dapat memuatkan harga. Semak sambungan rangkaian.';
 
   @override
   String get proPending =>
@@ -1075,7 +1075,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get settingsProSubtitle => 'Tanpa iklan, beli sekali';
 
   @override
-  String get settingsProOwned => 'Dibuka. Tiada iklan.';
+  String get settingsProOwned => 'Aktif. Tiada iklan.';
 
   @override
   String get settingsProPending => 'Menunggu pengesahan Google Play';

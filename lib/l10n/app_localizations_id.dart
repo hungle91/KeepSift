@@ -301,7 +301,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String suggestionTrashTitle(String size) {
-    return 'Sampah menyimpan $size';
+    return '$size ditahan di sampah';
   }
 
   @override
@@ -313,14 +313,14 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get neverScannedBody =>
-      'Pindai untuk menemukan foto duplikat dan foto beruntun. Foto tidak pernah keluar dari perangkat Anda.';
+      'Pindai untuk menemukan foto duplikat dan foto berurutan. Foto tidak pernah keluar dari perangkat Anda.';
 
   @override
   String get noDuplicatesTitle => 'Tidak ada duplikat';
 
   @override
   String get noDuplicatesBody =>
-      'Pemindaian terakhir tidak menemukan foto duplikat atau beruntun.';
+      'Pemindaian terakhir tidak menemukan foto duplikat atau foto berurutan.';
 
   @override
   String get limitedAccessBanner =>
@@ -460,7 +460,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get whatIfTrashButton =>
-      'Pindahkan ke sampah · batalkan dalam 30 hari';
+      'Pindahkan ke sampah · urungkan dalam 30 hari';
 
   @override
   String whatIfDeleteButton(String size) {
@@ -520,7 +520,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get otherSheetNoListing =>
-      'KeepSift tidak meminta izin untuk mendaftar bagian ini.';
+      'KeepSift tidak meminta izin untuk merinci bagian ini.';
 
   @override
   String get otherSheetLimitedWarning =>
@@ -661,7 +661,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get cleanupTrashedBody =>
-      'Ruang belum bertambah sampai Anda mengosongkan sampah, atau paling lama 30 hari.';
+      'Tidak ada ruang yang dibebaskan sampai Anda mengosongkan sampah, atau paling lama setelah 30 hari.';
 
   @override
   String cleanupPartialTitle(int done, int left) {
@@ -801,7 +801,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get trashHeldNote =>
-      'di sampah, masih memakan ruang. Sistem menghapusnya permanen paling lama setelah 30 hari.';
+      'ditahan di sampah, masih memakai ruang. Sistem menghapusnya permanen paling lama setelah 30 hari.';
 
   @override
   String get historyTitle => 'Riwayat pembersihan';
@@ -1021,7 +1021,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get proFeatureAnalysis => 'Analisis penyimpanan, What-if, alasan';
 
   @override
-  String get proFeatureDuplicates => 'Foto duplikat dan jepretan beruntun';
+  String get proFeatureDuplicates => 'Foto duplikat dan foto berurutan';
 
   @override
   String get proFeatureAds => 'Iklan';

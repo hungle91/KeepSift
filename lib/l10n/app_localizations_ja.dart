@@ -212,7 +212,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get scanNotificationChannel => 'スキャンの進捗';
 
   @override
-  String get scanErrorTitle => 'スキャンを停止しました';
+  String get scanErrorTitle => 'スキャンが停止しました';
 
   @override
   String get scanNoAccessBody => '写真へのアクセスが取り消されました。何も削除されていません。';
@@ -300,13 +300,14 @@ class AppLocalizationsJa extends AppLocalizations {
   String get neverScannedTitle => 'まだスキャンしていません';
 
   @override
-  String get neverScannedBody => 'スキャンして、重複写真や連写写真を見つけましょう。写真が端末の外に出ることはありません。';
+  String get neverScannedBody =>
+      'スキャンして、重複写真や連続撮影の写真を見つけましょう。写真が端末の外に出ることはありません。';
 
   @override
   String get noDuplicatesTitle => '重複は見つかりませんでした';
 
   @override
-  String get noDuplicatesBody => '前回のスキャンでは、重複写真も連写写真も見つかりませんでした。';
+  String get noDuplicatesBody => '前回のスキャンでは、重複写真も連続撮影の写真も見つかりませんでした。';
 
   @override
   String get limitedAccessBanner => '一部の写真のみ許可されています。数値とスキャン結果は不完全です。';
@@ -455,7 +456,7 @@ class AppLocalizationsJa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count 件を整理',
+      other: '$count 件をクリーンアップ',
     );
     return '$_temp0';
   }
@@ -772,7 +773,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get cleanupRestoreFailed => '復元できませんでした。項目はゴミ箱に残っています。';
 
   @override
-  String get trashHeldNote => 'がゴミ箱にあり、まだ容量を使っています。システムが最長 30 日後に完全に削除します。';
+  String get trashHeldNote => 'ゴミ箱に残っていて、まだ容量を使っています。システムが最長 30 日後に完全に削除します。';
 
   @override
   String get historyTitle => 'クリーンアップ履歴';
@@ -907,7 +908,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get trashDeleteFailed => '削除できませんでした。リストを読み込み直しました。';
 
   @override
-  String get historyFreedNote => 'を完全削除で解放しました。ゴミ箱への移動は含みません。';
+  String get historyFreedNote => '完全に削除して解放した容量です。ゴミ箱への移動は含みません。';
 
   @override
   String historyDetails(String date, String size) {
@@ -920,7 +921,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get historyEmptyTitle => 'まだ整理していません';
+  String get historyEmptyTitle => 'クリーンアップ履歴はまだありません';
 
   @override
   String get historyEmptyBody => '削除や復元をするたびにここへ記録されます。';
@@ -961,7 +962,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get proTitle => 'KeepSift Pro';
 
   @override
-  String get proTagline => '1回のお支払い、サブスクなし。';
+  String get proTagline => '1回限りの購入、サブスクリプションなし。';
 
   @override
   String get proColFeature => '機能';
@@ -979,7 +980,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get proFeatureAnalysis => '容量分析、What-if、理由';
 
   @override
-  String get proFeatureDuplicates => '重複写真と連写写真';
+  String get proFeatureDuplicates => '重複写真と連続撮影の写真';
 
   @override
   String get proFeatureAds => '広告';
@@ -992,7 +993,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String proBuyButton(String price) {
-    return '1回購入 · $price';
+    return '1回限りの購入 · $price';
   }
 
   @override

@@ -42,7 +42,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String reasonKeepOriginal(String bucket) {
-    return 'Giữ bản gốc trong $bucket.';
+    return 'Ảnh được giữ là bản gốc trong $bucket.';
   }
 
   @override
@@ -300,7 +300,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get suggestionTrashBody => 'Vẫn chiếm chỗ đến khi xoá hẳn';
+  String get suggestionTrashBody => 'Vẫn chiếm chỗ đến khi xoá vĩnh viễn';
 
   @override
   String get neverScannedTitle => 'Chưa quét lần nào';
@@ -449,7 +449,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String whatIfTrashNote(String size) {
-    return 'Trong thùng rác, $size vẫn chiếm chỗ đến khi xoá hẳn.';
+    return 'Trong thùng rác, $size vẫn chiếm chỗ đến khi xoá vĩnh viễn.';
   }
 
   @override
@@ -641,7 +641,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get groupErrorBody => 'Chưa có gì bị xoá.';
 
   @override
-  String get compareKeepLower => 'Giữ ảnh dưới thay thế';
+  String get compareKeepLower => 'Giữ ảnh dưới thay cho ảnh trên';
 
   @override
   String cleanupTrashedTitle(int count) {
@@ -1034,7 +1034,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get proPending =>
-      'Giao dịch đang chờ. Pro mở khi Google Play xác nhận.';
+      'Giao dịch đang chờ. Pro sẽ mở khoá khi Google Play xác nhận.';
 
   @override
   String get proNotFound => 'Không tìm thấy giao dịch mua trên tài khoản này.';
@@ -1046,7 +1046,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get proBuyFailed => 'Không mua được. Hãy thử lại.';
 
   @override
-  String get proSuccessTitle => 'Đã mở KeepSift Pro';
+  String get proSuccessTitle => 'Đã mở khoá KeepSift Pro';
 
   @override
   String get proSuccessBody => 'Quảng cáo đã tắt.';
@@ -1064,7 +1064,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsProSubtitle => 'Bỏ quảng cáo, mua một lần';
 
   @override
-  String get settingsProOwned => 'Đã mở. Không quảng cáo.';
+  String get settingsProOwned => 'Đã mở khoá. Không quảng cáo.';
 
   @override
   String get settingsProPending => 'Đang chờ Google Play xác nhận';

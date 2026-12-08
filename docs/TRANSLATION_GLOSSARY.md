@@ -21,14 +21,14 @@ Bảng thuật ngữ của SYSTEM_DESIGN §16.7 mục 1: mỗi thuật ngữ c�
 | `en` | Trash | Keep | Restore | Undo | Freed now | Held in the trash | Empty the trash |
 | `vi` | Thùng rác | Giữ | Khôi phục | Hoàn tác | Đã giải phóng ngay | Đang giữ trong thùng rác | Dọn thùng rác |
 | `es` | Papelera | Conservar | Restaurar | Deshacer | Liberado ya | Ocupado en la papelera | Vaciar la papelera |
-| `fr` | Corbeille | Garder | Restaurer | Annuler | Libéré maintenant | Occupé dans la corbeille | Vider la corbeille |
+| `fr` | Corbeille | Conserver | Restaurer | Annuler | Libéré maintenant | Occupé dans la corbeille | Vider la corbeille |
 | `de` | Papierkorb | Behalten | Wiederherstellen | Rückgängig | Sofort frei | Im Papierkorb belegt | Papierkorb leeren |
 | `pt` | Lixeira | Manter | Restaurar | Desfazer | Liberado agora | Ocupado na lixeira | Esvaziar a lixeira |
 | `it` | Cestino | Tieni | Ripristina | Annulla | Liberato subito | Occupato nel cestino | Svuota il cestino |
 | `nl` | Prullenbak | Bewaren | Terugzetten | Ongedaan maken | Nu vrijgemaakt | Bezet in prullenbak | Prullenbak legen |
 | `pl` | Kosz | Zachowaj | Przywróć | Cofnij | Zwolnione od razu | Zajęte w koszu | Opróżnij kosz |
 | `zh` | 回收站 | 保留 | 恢复 | 撤销 | 已立即释放 | 回收站中占用 | 清空回收站 |
-| `zh_Hant_TW` | 垃圾桶 | 保留 | 復原 | 復原 | 已立即釋出 | 垃圾桶中佔用 | 清空垃圾桶 |
+| `zh_Hant_TW` | 垃圾桶 | 保留 | 還原 | 復原 | 已立即釋出 | 垃圾桶中佔用 | 清空垃圾桶 |
 | `ja` | ゴミ箱 | 残す | 復元 | 元に戻す | すぐに解放 | ゴミ箱で保持中 | ゴミ箱を空にする |
 | `ko` | 휴지통 | 유지 | 복원 | 실행취소 | 바로 확보됨 | 휴지통에 보관 중 | 휴지통 비우기 |
 | `ru` | Корзина | Оставить | Восстановить | Отменить | Освобождено сразу | Занято в корзине | Очистить корзину |
@@ -50,12 +50,12 @@ Khoá nguồn: Thùng rác = `navTrash` ("Trash"), Ảnh giữ = `thumbKeep` ("K
 | `es` | Analizar | Grupo de fotos | 100 % idénticas | Ráfagas | Fotos | Vídeos | Audio | Apps, sistema y otros |
 | `fr` | Analyser | Groupe de photos | 100 % identiques | Rafales | Photos | Vidéos | Audio | Applis, système et autres |
 | `de` | Scannen | Fotogruppe | 100 % identisch | Serienbilder | Fotos | Videos | Audio | Apps, System und Sonstiges |
-| `pt` | Analisar | Grupo de fotos | 100% idênticas | Rajadas | Fotos | Vídeos | Áudio | Apps, sistema e outros |
+| `pt` | Verificar | Grupo de fotos | 100% idênticas | Rajadas | Fotos | Vídeos | Áudio | Apps, sistema e outros |
 | `it` | Scansiona | Gruppo di foto | Identiche al 100% | Scatti in sequenza | Foto | Video | Audio | App, sistema e altro |
 | `nl` | Scannen | Fotogroep | 100% identiek | Serieopnamen | Foto’s | Video’s | Audio | Apps, systeem en overig |
 | `pl` | Skanuj | Grupa zdjęć | 100% identyczne | Zdjęcia seryjne | Zdjęcia | Filmy | Dźwięk | Aplikacje, system i inne |
 | `zh` | 扫描 | 照片组 | 100% 相同 | 连拍 | 照片 | 视频 | 音频 | 应用、系统和其他 |
-| `zh_Hant_TW` | 掃描 | 照片群組 | 100% 相同 | 連拍 | 相片 | 影片 | 音訊 | 應用程式、系統及其他 |
+| `zh_Hant_TW` | 掃描 | 相片群組 | 100% 相同 | 連拍 | 相片 | 影片 | 音訊 | 應用程式、系統及其他 |
 | `ja` | スキャン | 写真グループ | 100% 同一 | 連続撮影 | 写真 | 動画 | 音声 | アプリ、システム、その他 |
 | `ko` | 스캔 | 사진 그룹 | 100% 동일 | 연속 촬영 | 사진 | 동영상 | 오디오 | 앱, 시스템 및 기타 |
 | `ru` | Сканировать | Группа фото | 100% одинаковые | Серийные снимки | Фото | Видео | Аудио | Приложения, система и другое |
@@ -76,19 +76,19 @@ Khoá nguồn: Quét = `scanButton` ("Scan"), Nhóm = `groupFallbackTitle` ("Pho
 | `vi` | Chuyển vào thùng rác · hoàn tác trong 30 ngày | Xoá vĩnh viễn · giải phóng ngay {size} | Lịch sử dọn | KeepSift Pro | Khôi phục giao dịch mua |
 | `es` | Mover a la papelera · deshacer en 30 días | Eliminar definitivamente · libera {size} ya | Historial de limpieza | KeepSift Pro | Restaurar compra |
 | `fr` | Mettre à la corbeille · annulation sous 30 jours | Supprimer définitivement · libère {size} maintenant | Historique du nettoyage | KeepSift Pro | Restaurer l’achat |
-| `de` | In den Papierkorb · 30 Tage rückgängig | Endgültig löschen · {size} sofort frei | Bereinigungsverlauf | KeepSift Pro | Kauf wiederherstellen |
+| `de` | In den Papierkorb · 30 Tage rückgängig machbar | Endgültig löschen · {size} sofort frei | Bereinigungsverlauf | KeepSift Pro | Kauf wiederherstellen |
 | `pt` | Mover para a lixeira · desfazer em até 30 dias | Excluir de vez · libera {size} agora | Histórico de limpeza | KeepSift Pro | Restaurar compra |
 | `it` | Sposta nel cestino · annulla entro 30 giorni | Elimina definitivamente · libera {size} subito | Cronologia pulizia | KeepSift Pro | Ripristina acquisto |
 | `nl` | Naar prullenbak · ongedaan maken binnen 30 dagen | Definitief verwijderen · maakt nu {size} vrij | Opschoongeschiedenis | KeepSift Pro | Aankoop herstellen |
-| `pl` | Przenieś do kosza · cofnij w ciągu 30 dni | Usuń na stałe · zwolnij {size} od razu | Historia czyszczenia | KeepSift Pro | Przywróć zakup |
+| `pl` | Przenieś do kosza · cofnij w ciągu 30 dni | Usuń trwale · zwolnij {size} od razu | Historia czyszczenia | KeepSift Pro | Przywróć zakup |
 | `zh` | 移至回收站 · 30 天内可撤销 | 彻底删除 · 立即释放 {size} | 清理记录 | KeepSift Pro | 恢复购买 |
 | `zh_Hant_TW` | 移至垃圾桶 · 30 天內可復原 | 永久刪除 · 立即釋出 {size} | 清理紀錄 | KeepSift Pro | 還原購買 |
 | `ja` | ゴミ箱へ移動 · 30日以内に元に戻せます | 完全に削除 · {size} をすぐに解放 | クリーンアップ履歴 | KeepSift Pro | 購入を復元 |
-| `ko` | 휴지통으로 이동 · 30일 안에 되돌리기 | 완전히 삭제 · 지금 {size} 확보 | 정리 기록 | KeepSift Pro | 구매 복원 |
-| `ru` | Переместить в корзину · отмена в течение 30 дней | Удалить насовсем · сразу освободить {size} | История очистки | KeepSift Pro | Восстановить покупку |
+| `ko` | 휴지통으로 이동 · 30일 안에 실행취소 가능 | 완전히 삭제 · 지금 {size} 확보 | 정리 기록 | KeepSift Pro | 구매 복원 |
+| `ru` | Переместить в корзину · отмена в течение 30 дней | Удалить навсегда · сразу освободить {size} | История очистки | KeepSift Pro | Восстановить покупку |
 | `ar` | نقل إلى المهملات · تراجع خلال 30 يومًا | حذف نهائي · تحرير {size} الآن | سجل التنظيف | KeepSift Pro | استعادة عملية الشراء |
 | `hi` | ट्रैश में भेजें · 30 दिन में वापस लाएँ | हमेशा के लिए हटाएँ · अभी {size} खाली करें | सफ़ाई का इतिहास | KeepSift Pro | खरीदारी बहाल करें |
-| `id` | Pindahkan ke sampah · batalkan dalam 30 hari | Hapus permanen · bebaskan {size} sekarang | Riwayat pembersihan | KeepSift Pro | Pulihkan pembelian |
+| `id` | Pindahkan ke sampah · urungkan dalam 30 hari | Hapus permanen · bebaskan {size} sekarang | Riwayat pembersihan | KeepSift Pro | Pulihkan pembelian |
 | `th` | ย้ายไปถังขยะ · เลิกทำได้ใน 30 วัน | ลบถาวร · ได้คืน {size} ทันที | ประวัติการล้าง | KeepSift Pro | กู้คืนการซื้อ |
 | `ms` | Alih ke sampah · buat asal dalam 30 hari | Padam kekal · bebaskan {size} sekarang | Sejarah pembersihan | KeepSift Pro | Pulihkan pembelian |
 | `tr` | Çöp kutusuna taşı · 30 gün içinde geri al | Kalıcı olarak sil · hemen {size} boşalt | Temizlik geçmişi | KeepSift Pro | Satın almayı geri yükle |

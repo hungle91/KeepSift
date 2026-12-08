@@ -13,7 +13,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get appTitle => 'KeepSift';
 
   @override
-  String get scanButton => 'Analisar';
+  String get scanButton => 'Verificar';
 
   @override
   String get navHome => 'Início';
@@ -218,7 +218,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get scanStageFullHash => 'Confirmando fotos idênticas';
 
   @override
-  String get scanStageBurst => 'Procurando fotos em sequência';
+  String get scanStageBurst => 'Procurando rajadas';
 
   @override
   String get scanBackgroundNotify =>
@@ -335,21 +335,21 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get suggestionTrashBody =>
-      'Continua ocupando espaço até você excluir definitivamente';
+      'Continua ocupando espaço até você excluir de vez';
 
   @override
   String get neverScannedTitle => 'Ainda não verificado';
 
   @override
   String get neverScannedBody =>
-      'Verifique para encontrar fotos duplicadas e sequências. As fotos nunca saem do seu dispositivo.';
+      'Verifique para encontrar fotos duplicadas e rajadas. As fotos nunca saem do seu dispositivo.';
 
   @override
   String get noDuplicatesTitle => 'Nenhuma duplicata encontrada';
 
   @override
   String get noDuplicatesBody =>
-      'A última verificação não encontrou fotos duplicadas nem sequências.';
+      'A última verificação não encontrou fotos duplicadas nem rajadas.';
 
   @override
   String get limitedAccessBanner =>
@@ -390,9 +390,9 @@ class AppLocalizationsPt extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count fotos analisadas',
-      many: '$count de fotos analisadas',
-      one: '$count foto analisada',
+      other: '$count fotos verificadas',
+      many: '$count de fotos verificadas',
+      one: '$count foto verificada',
     );
     return '$_temp0';
   }
@@ -529,7 +529,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get homeNoAccessBody =>
-      'Permita o acesso para encontrar duplicadas. As fotos nunca saem do celular.';
+      'Permita o acesso para encontrar duplicatas. As fotos nunca saem do celular.';
 
   @override
   String get homeNoAccessButton => 'Permitir acesso';
@@ -548,7 +548,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get otherSheetIntro =>
-      'É o restante do espaço usado depois de tirar fotos, vídeos e áudio. Inclui:';
+      'É o restante do espaço usado depois de descontar fotos, vídeos e áudio. Inclui:';
 
   @override
   String get otherSheetApps => 'Apps e os dados deles';
@@ -689,10 +689,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get groupErrorTitle => 'Não foi possível ler este grupo';
 
   @override
-  String get groupErrorBody => 'Nada foi apagado.';
+  String get groupErrorBody => 'Nada foi excluído.';
 
   @override
-  String get compareKeepLower => 'Manter a foto de baixo no lugar';
+  String get compareKeepLower => 'Manter a foto de baixo';
 
   @override
   String cleanupTrashedTitle(int count) {
@@ -708,7 +708,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get cleanupTrashedBody =>
-      'Nenhum espaço é liberado até você esvaziar a lixeira, ou em até 30 dias.';
+      'Nenhum espaço é liberado até você esvaziar a lixeira, ou depois de no máximo 30 dias.';
 
   @override
   String cleanupPartialTitle(int done, int left) {
@@ -873,7 +873,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get trashHeldNote =>
-      'na lixeira, ainda ocupa espaço. O sistema exclui definitivamente em até 30 dias.';
+      'na lixeira, ainda ocupam espaço. O sistema exclui permanentemente em até 30 dias.';
 
   @override
   String get historyTitle => 'Histórico de limpeza';
@@ -1073,7 +1073,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String translationReportBody(String language, String version) {
-    return 'Tela:\n\nTexto errado:\n\nTexto melhor:\n\n---\nIdioma do app: $language\nVersão do app: $version';
+    return 'Tela:\n\nTexto errado:\n\nTexto sugerido:\n\n---\nIdioma do app: $language\nVersão do app: $version';
   }
 
   @override
@@ -1098,7 +1098,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get proFeatureAnalysis => 'Análise de espaço, What-if, motivos';
 
   @override
-  String get proFeatureDuplicates => 'Fotos duplicadas e em sequência';
+  String get proFeatureDuplicates => 'Fotos duplicadas e em rajada';
 
   @override
   String get proFeatureAds => 'Anúncios';
@@ -1123,7 +1123,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get proPending =>
-      'Compra pendente. O Pro é liberado quando o Google Play confirmar.';
+      'Compra pendente. O Pro é ativado quando o Google Play confirmar.';
 
   @override
   String get proNotFound => 'Nenhuma compra encontrada nesta conta.';

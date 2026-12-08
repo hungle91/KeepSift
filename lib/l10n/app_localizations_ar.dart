@@ -317,7 +317,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get onboardingControlBody => 'لا يُحذف شيء قبل أن تؤكد.';
 
   @override
-  String get onboardingAnalyticsTitle => 'إرسال بيانات مجهولة';
+  String get onboardingAnalyticsTitle => 'إرسال بيانات مجهولة الهوية';
 
   @override
   String get onboardingAnalyticsBody =>
@@ -352,7 +352,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String suggestionTrashTitle(String size) {
-    return 'سلة المهملات تحتفظ بـ $size';
+    return 'المهملات تحتفظ بـ $size';
   }
 
   @override
@@ -386,12 +386,12 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'يمكن تحرير المساحة من $count مجموعة',
-      many: 'يمكن تحرير المساحة من $count مجموعة',
-      few: 'يمكن تحرير المساحة من $count مجموعات',
-      two: 'يمكن تحرير المساحة من مجموعتين',
-      one: 'يمكن تحرير المساحة من مجموعة واحدة',
-      zero: 'يمكن تحرير المساحة من $count مجموعة',
+      other: 'يمكن تحريرها من $count مجموعة',
+      many: 'يمكن تحريرها من $count مجموعة',
+      few: 'يمكن تحريرها من $count مجموعات',
+      two: 'يمكن تحريرها من مجموعتين',
+      one: 'يمكن تحريرها من مجموعة واحدة',
+      zero: 'يمكن تحريرها من $count مجموعة',
     );
     return '$_temp0';
   }
@@ -579,7 +579,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String otherSheetTitle(String size) {
-    return 'التطبيقات والنظام والأخرى · $size';
+    return 'التطبيقات والنظام وأخرى · $size';
   }
 
   @override
@@ -942,7 +942,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get trashHeldNote =>
-      'محجوزة في المهملات وما زالت تشغل مساحة. يحذفها النظام نهائيًا بعد 30 يومًا على الأكثر.';
+      'محفوظة في المهملات وما زالت تشغل مساحة. يحذفها النظام نهائيًا بعد 30 يومًا على الأكثر.';
 
   @override
   String get historyTitle => 'سجل التنظيف';

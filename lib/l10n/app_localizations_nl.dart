@@ -297,7 +297,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get onboardingAnalyticsBody =>
-      'Aantal keer gebruik en fouten, geen bestandsnamen of foto\'s.';
+      'Gebruikscijfers en fouten, geen bestandsnamen of foto’s.';
 
   @override
   String get onboardingPolicyLink => 'Privacybeleid';
@@ -324,7 +324,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String suggestionTrashTitle(String size) {
-    return 'Prullenbak houdt $size vast';
+    return 'Prullenbak bevat $size';
   }
 
   @override
@@ -483,7 +483,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String whatIfTrashNote(String size) {
-    return 'In de prullenbak nemen $size nog ruimte in tot je ze definitief verwijdert.';
+    return 'In de prullenbak neemt $size nog ruimte in tot je het definitief verwijdert.';
   }
 
   @override
@@ -678,7 +678,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get groupErrorBody => 'Er is niets verwijderd.';
 
   @override
-  String get compareKeepLower => 'Onderste foto bewaren in plaats daarvan';
+  String get compareKeepLower => 'In plaats daarvan de onderste bewaren';
 
   @override
   String cleanupTrashedTitle(int count) {
@@ -1012,7 +1012,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get historyEmptyBody =>
-      'Elke verwijdering of terugzetting wordt hier vastgelegd.';
+      'Alles wat je verwijdert of terugzet, wordt hier vastgelegd.';
 
   @override
   String get historyErrorTitle => 'Kan de geschiedenis niet lezen';
@@ -1029,7 +1029,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get settingsAdChoicesOffline =>
-      'Geen netwerk, dus de privacykeuzes voor advertenties openen nog niet.';
+      'Geen netwerk: privacykeuzes voor advertenties kunnen nog niet worden geopend.';
 
   @override
   String get languageTitle => 'Taal';
@@ -1070,7 +1070,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get proFeatureAnalysis => 'Opslaganalyse, What-if, redenen';
 
   @override
-  String get proFeatureDuplicates => 'Dubbele foto’s en serie-opnamen';
+  String get proFeatureDuplicates => 'Dubbele foto’s en serieopnamen';
 
   @override
   String get proFeatureAds => 'Advertenties';

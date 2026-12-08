@@ -40,29 +40,29 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get reasonKeepFavorite => 'La foto mantenuta è tra i preferiti.';
+  String get reasonKeepFavorite => 'La foto da tenere è tra i preferiti.';
 
   @override
   String reasonKeepOriginal(String bucket) {
-    return 'La foto mantenuta è l\'originale in $bucket.';
+    return 'La foto da tenere è l\'originale in $bucket.';
   }
 
   @override
   String get reasonKeepHighestResolution =>
-      'La foto mantenuta ha la risoluzione più alta.';
+      'La foto da tenere ha la risoluzione più alta.';
 
   @override
   String reasonKeepSharpest(String size) {
-    return 'La foto mantenuta è la più nitida, $size.';
+    return 'La foto da tenere è la più nitida, $size.';
   }
 
   @override
   String reasonKeepLargest(String size) {
-    return 'La foto mantenuta è la più grande, $size.';
+    return 'La foto da tenere è la più grande, $size.';
   }
 
   @override
-  String get reasonKeepEarliest => 'La foto mantenuta è la copia più vecchia.';
+  String get reasonKeepEarliest => 'La foto da tenere è la copia più vecchia.';
 
   @override
   String sizeBytes(String value) {
@@ -257,7 +257,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Si è verificato un errore durante la scansione. Non è stato eliminato nulla.';
 
   @override
-  String get scanGrantAccessButton => 'Riconsenti l\'accesso';
+  String get scanGrantAccessButton => 'Consenti di nuovo';
 
   @override
   String get scanProgressLabel => 'Avanzamento della scansione';
@@ -647,7 +647,7 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String groupPhotoLabel(int position, String state) {
     String _temp0 = intl.Intl.selectLogic(state, {
-      'kept': 'Vedi foto $position, mantenuta',
+      'kept': 'Vedi foto $position, da tenere',
       'other': 'Vedi foto $position',
     });
     return '$_temp0';
@@ -877,7 +877,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get trashHeldNote =>
-      'nel cestino, occupa ancora spazio. Il sistema lo elimina definitivamente entro 30 giorni al massimo.';
+      'nel cestino, occupano ancora spazio. Il sistema li elimina definitivamente entro 30 giorni al massimo.';
 
   @override
   String get historyTitle => 'Cronologia pulizia';
@@ -1102,7 +1102,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get proFeatureAnalysis => 'Analisi dello spazio, What-if, motivi';
 
   @override
-  String get proFeatureDuplicates => 'Foto duplicate e scatti a raffica';
+  String get proFeatureDuplicates => 'Foto duplicate e scatti in sequenza';
 
   @override
   String get proFeatureAds => 'Annunci';

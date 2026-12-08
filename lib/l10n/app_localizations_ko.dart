@@ -38,28 +38,28 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get reasonKeepFavorite => '남길 사진은 즐겨찾기 사진입니다.';
+  String get reasonKeepFavorite => '유지할 사진은 즐겨찾기 사진입니다.';
 
   @override
   String reasonKeepOriginal(String bucket) {
-    return '남길 사진은 $bucket의 원본입니다.';
+    return '유지할 사진은 $bucket의 원본입니다.';
   }
 
   @override
-  String get reasonKeepHighestResolution => '남길 사진의 해상도가 가장 높습니다.';
+  String get reasonKeepHighestResolution => '유지할 사진의 해상도가 가장 높습니다.';
 
   @override
   String reasonKeepSharpest(String size) {
-    return '남길 사진이 가장 선명합니다($size).';
+    return '유지할 사진이 가장 선명합니다($size).';
   }
 
   @override
   String reasonKeepLargest(String size) {
-    return '남길 사진이 가장 큽니다($size).';
+    return '유지할 사진이 가장 큽니다($size).';
   }
 
   @override
-  String get reasonKeepEarliest => '남길 사진은 가장 오래된 사본입니다.';
+  String get reasonKeepEarliest => '유지할 사진은 가장 오래된 사본입니다.';
 
   @override
   String sizeBytes(String value) {
@@ -171,7 +171,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get loadingLabel => '로드 중';
 
   @override
-  String get scanTitle => '검사 중';
+  String get scanTitle => '스캔 중';
 
   @override
   String get scanPreparing => '준비 중';
@@ -189,10 +189,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get scanStageBurst => '연속 촬영 사진 찾는 중';
 
   @override
-  String get scanBackgroundNotify => '이 화면을 나가도 됩니다. 검사는 계속되며 알림에 표시됩니다.';
+  String get scanBackgroundNotify => '이 화면을 나가도 됩니다. 스캔은 계속되며 알림에 표시됩니다.';
 
   @override
-  String get scanBackground => '이 화면을 나가도 됩니다. 검사는 계속됩니다.';
+  String get scanBackground => '이 화면을 나가도 됩니다. 스캔은 계속됩니다.';
 
   @override
   String get scanNotifyButton => '알림에 진행 상황 표시';
@@ -201,7 +201,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get scanCancelButton => '취소';
 
   @override
-  String get scanNotificationTitle => '사진 검사 중';
+  String get scanNotificationTitle => '사진 스캔 중';
 
   @override
   String scanNotificationProgress(String stage, String done, String total) {
@@ -209,22 +209,22 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get scanNotificationChannel => '검사 진행률';
+  String get scanNotificationChannel => '스캔 진행률';
 
   @override
-  String get scanErrorTitle => '검사가 중단되었습니다';
+  String get scanErrorTitle => '스캔이 중단되었습니다';
 
   @override
   String get scanNoAccessBody => '사진 접근 권한이 해제되었습니다. 삭제된 항목은 없습니다.';
 
   @override
-  String get scanFailedBody => '검사 중 오류가 발생했습니다. 삭제된 항목은 없습니다.';
+  String get scanFailedBody => '스캔 중 오류가 발생했습니다. 삭제된 항목은 없습니다.';
 
   @override
   String get scanGrantAccessButton => '권한 다시 허용';
 
   @override
-  String get scanProgressLabel => '검사 진행률';
+  String get scanProgressLabel => '스캔 진행률';
 
   @override
   String scanProgress(int done, int total) {
@@ -243,28 +243,28 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onboardingTitle => '휴대폰이 가득 찬 이유 확인하기';
 
   @override
-  String get onboardingPermissionTitle => '사진 및 동영상 접근 권한이 필요해요';
+  String get onboardingPermissionTitle => '사진 및 동영상 접근 권한이 필요합니다';
 
   @override
-  String get onboardingPermissionBody => '용량을 측정하고 중복을 찾기 위해서예요.';
+  String get onboardingPermissionBody => '용량을 측정하고 중복 사진을 찾는 데 사용합니다.';
 
   @override
-  String get onboardingPrivacyTitle => '사진은 휴대폰 밖으로 나가지 않아요';
+  String get onboardingPrivacyTitle => '사진은 휴대전화 밖으로 나가지 않습니다';
 
   @override
-  String get onboardingPrivacyBody => '모든 분석은 휴대폰에서 실행돼요.';
+  String get onboardingPrivacyBody => '모든 분석은 휴대전화에서 실행됩니다.';
 
   @override
-  String get onboardingControlTitle => '삭제할 항목은 직접 결정해요';
+  String get onboardingControlTitle => '삭제할 항목은 직접 결정합니다';
 
   @override
-  String get onboardingControlBody => '확인하기 전에는 아무것도 삭제되지 않아요.';
+  String get onboardingControlBody => '확인하기 전에는 아무것도 삭제되지 않습니다.';
 
   @override
   String get onboardingAnalyticsTitle => '익명 데이터 보내기';
 
   @override
-  String get onboardingAnalyticsBody => '사용 횟수와 오류만 보내며 파일 이름이나 사진은 포함되지 않아요.';
+  String get onboardingAnalyticsBody => '사용 횟수와 오류만 보내며 파일 이름이나 사진은 포함되지 않습니다.';
 
   @override
   String get onboardingPolicyLink => '개인정보 처리방침';
@@ -280,13 +280,13 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '중복 사진 $count개 그룹 · $size',
+      other: '중복 사진 그룹 $count개 · $size',
     );
     return '$_temp0';
   }
 
   @override
-  String get suggestionDuplicatesBody => '마지막 검사 결과';
+  String get suggestionDuplicatesBody => '마지막 스캔 결과';
 
   @override
   String suggestionTrashTitle(String size) {
@@ -297,26 +297,26 @@ class AppLocalizationsKo extends AppLocalizations {
   String get suggestionTrashBody => '완전히 삭제하기 전까지 공간을 차지합니다';
 
   @override
-  String get neverScannedTitle => '아직 검사하지 않음';
+  String get neverScannedTitle => '아직 스캔하지 않음';
 
   @override
   String get neverScannedBody =>
-      '검사하여 중복 사진과 연속 촬영 사진을 찾아보세요. 사진은 기기를 벗어나지 않습니다.';
+      '스캔하여 중복 사진과 연속 촬영 사진을 찾아보세요. 사진은 기기를 벗어나지 않습니다.';
 
   @override
   String get noDuplicatesTitle => '중복 항목이 없습니다';
 
   @override
-  String get noDuplicatesBody => '마지막 검사에서 중복 사진이나 연속 촬영 사진을 찾지 못했습니다.';
+  String get noDuplicatesBody => '마지막 스캔에서 중복 사진이나 연속 촬영 사진을 찾지 못했습니다.';
 
   @override
-  String get limitedAccessBanner => '일부 사진만 허용했습니다. 수치와 검사 결과가 완전하지 않습니다.';
+  String get limitedAccessBanner => '일부 사진만 허용했습니다. 수치와 스캔 결과가 완전하지 않습니다.';
 
   @override
   String get limitedAccessAllowAll => '모두 허용';
 
   @override
-  String get resultsTitle => '검사 결과';
+  String get resultsTitle => '스캔 결과';
 
   @override
   String resultsGroups(int count) {
@@ -376,7 +376,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get groupSelectLabel => '남길 사진을 제외하고 모두 선택';
+  String get groupSelectLabel => '유지할 사진을 제외하고 모두 선택';
 
   @override
   String get thumbKeep => '유지';
@@ -411,10 +411,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get adLabel => '광고';
 
   @override
-  String get resultsErrorBody => '검사 결과를 읽을 수 없습니다. 삭제된 항목은 없습니다.';
+  String get resultsErrorBody => '스캔 결과를 읽을 수 없습니다. 삭제된 항목은 없습니다.';
 
   @override
-  String get resultsRescanButton => '다시 검사';
+  String get resultsRescanButton => '다시 스캔';
 
   @override
   String get resultsFilterEmptyExact => '100% 동일 그룹이 더 없습니다';
@@ -444,7 +444,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get whatIfTrashButton => '휴지통으로 이동 · 30일 안에 되돌리기';
+  String get whatIfTrashButton => '휴지통으로 이동 · 30일 안에 실행취소 가능';
 
   @override
   String whatIfDeleteButton(String size) {
@@ -504,15 +504,15 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get otherSheetLimitedWarning =>
-      '이 부분에는 앱이 볼 수 없도록 허용되지 않은 사진과 오디오가 아직 포함되어 있습니다.';
+      '이 부분에는 앱이 볼 수 있도록 허용되지 않은 사진과 오디오가 아직 포함되어 있습니다.';
 
   @override
   String get otherSheetPhotosWarning =>
-      '이 부분에는 앱이 볼 수 없도록 허용되지 않은 사진과 동영상이 아직 포함되어 있습니다.';
+      '이 부분에는 앱이 볼 수 있도록 허용되지 않은 사진과 동영상이 아직 포함되어 있습니다.';
 
   @override
   String get otherSheetAudioWarning =>
-      '이 부분에는 앱이 볼 수 없도록 허용되지 않은 오디오가 아직 포함되어 있습니다.';
+      '이 부분에는 앱이 볼 수 있도록 허용되지 않은 오디오가 아직 포함되어 있습니다.';
 
   @override
   String get otherSheetGotIt => '확인';
@@ -640,7 +640,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get cleanupTrashedBody => '휴지통을 비우거나 최대 30일이 지나기 전까지는 공간이 늘지 않습니다.';
+  String get cleanupTrashedBody => '휴지통을 비우거나 최대 30일이 지나기 전까지는 여유 공간이 늘지 않습니다.';
 
   @override
   String cleanupPartialTitle(int done, int left) {
@@ -703,7 +703,7 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '항목 $count개를 영구 삭제함',
+      other: '항목 $count개를 완전히 삭제함',
     );
     return '$_temp0';
   }
@@ -776,7 +776,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get cleanupRestoreFailed => '복원하지 못했습니다. 항목이 아직 휴지통에 있습니다.';
 
   @override
-  String get trashHeldNote => '휴지통에 있으며 아직 공간을 차지합니다. 시스템이 최대 30일 후 영구 삭제합니다.';
+  String get trashHeldNote => '휴지통에 있으며 아직 공간을 차지합니다. 시스템이 최대 30일 후 완전히 삭제합니다.';
 
   @override
   String get historyTitle => '정리 기록';
@@ -902,7 +902,7 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '항목 $count개를 영구 삭제함',
+      other: '항목 $count개를 완전히 삭제함',
     );
     return '$_temp0 · $size 확보';
   }
@@ -911,7 +911,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get trashDeleteFailed => '삭제하지 못했습니다. 목록을 다시 불러왔습니다.';
 
   @override
-  String get historyFreedNote => '완전히 삭제해 확보함. 휴지통으로 옮긴 분량은 포함되지 않습니다.';
+  String get historyFreedNote => '완전히 삭제해 확보한 공간입니다. 휴지통으로 이동한 항목은 포함되지 않습니다.';
 
   @override
   String historyDetails(String date, String size) {
@@ -939,10 +939,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsPolicyOffline => '네트워크에 연결되지 않아 개인정보 처리방침을 열 수 없습니다.';
 
   @override
-  String get settingsAdChoices => '광고 개인정보 선택';
+  String get settingsAdChoices => '광고 개인정보 보호 선택사항';
 
   @override
-  String get settingsAdChoicesOffline => '네트워크에 연결되지 않아 광고 개인정보 선택을 열 수 없습니다.';
+  String get settingsAdChoicesOffline =>
+      '네트워크에 연결되지 않아 광고 개인정보 보호 선택사항을 열 수 없습니다.';
 
   @override
   String get languageTitle => '언어';
@@ -1006,7 +1007,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get proPriceError => '가격을 가져오지 못했습니다. 네트워크 연결을 확인하세요.';
 
   @override
-  String get proPending => '결제 대기 중입니다. Google Play가 확인하면 Pro가 열립니다.';
+  String get proPending => '결제 대기 중입니다. Google Play에서 확인되면 Pro가 활성화됩니다.';
 
   @override
   String get proNotFound => '이 계정에서 구매 내역을 찾지 못했습니다.';
@@ -1018,7 +1019,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get proBuyFailed => '구매를 완료하지 못했습니다. 다시 시도하세요.';
 
   @override
-  String get proSuccessTitle => 'KeepSift Pro가 켜졌습니다';
+  String get proSuccessTitle => 'KeepSift Pro가 활성화되었습니다';
 
   @override
   String get proSuccessBody => '광고가 꺼졌습니다.';
@@ -1036,7 +1037,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsProSubtitle => '광고 없음, 한 번만 결제';
 
   @override
-  String get settingsProOwned => '열렸습니다. 광고 없음.';
+  String get settingsProOwned => '활성화됨. 광고 없음.';
 
   @override
   String get settingsProPending => 'Google Play 확인 대기 중';

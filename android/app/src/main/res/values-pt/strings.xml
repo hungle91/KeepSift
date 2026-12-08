@@ -5,7 +5,7 @@
     <string name="scanStageIndexing">Indexando a biblioteca</string>
     <string name="scanStageQuickHash">Comparando conteúdo</string>
     <string name="scanStageFullHash">Confirmando fotos idênticas</string>
-    <string name="scanStageBurst">Procurando fotos em sequência</string>
+    <string name="scanStageBurst">Procurando rajadas</string>
     <string name="scanCancelButton">Cancelar</string>
     <string name="scanNotificationTitle">Verificando fotos</string>
     <string name="scanNotificationProgress">%1$s · %2$s / %3$s</string>

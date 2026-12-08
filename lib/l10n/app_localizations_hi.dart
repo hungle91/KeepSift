@@ -290,7 +290,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get onboardingControlBody => 'आपकी पुष्टि के बिना कुछ भी नहीं हटता।';
 
   @override
-  String get onboardingAnalyticsTitle => 'अज्ञात डेटा भेजें';
+  String get onboardingAnalyticsTitle => 'गुमनाम डेटा भेजें';
 
   @override
   String get onboardingAnalyticsBody =>
@@ -325,21 +325,21 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get suggestionTrashBody => 'स्थायी रूप से हटाने तक यह जगह घेरता रहेगा';
+  String get suggestionTrashBody => 'हमेशा के लिए हटाने तक यह जगह घेरता रहेगा';
 
   @override
   String get neverScannedTitle => 'अभी तक स्कैन नहीं हुआ';
 
   @override
   String get neverScannedBody =>
-      'डुप्लिकेट और लगातार ली गई फ़ोटो खोजने के लिए स्कैन करें। फ़ोटो आपके डिवाइस से बाहर नहीं जातीं।';
+      'डुप्लिकेट और लगातार खींची गई फ़ोटो खोजने के लिए स्कैन करें। फ़ोटो आपके डिवाइस से बाहर नहीं जातीं।';
 
   @override
   String get noDuplicatesTitle => 'कोई डुप्लिकेट नहीं मिला';
 
   @override
   String get noDuplicatesBody =>
-      'पिछले स्कैन में कोई डुप्लिकेट या लगातार ली गई फ़ोटो नहीं मिली।';
+      'पिछले स्कैन में कोई डुप्लिकेट या लगातार खींची गई फ़ोटो नहीं मिली।';
 
   @override
   String get limitedAccessBanner =>
@@ -455,7 +455,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get resultsRescanButton => 'फिर से स्कैन करें';
 
   @override
-  String get resultsFilterEmptyExact => 'कोई एक जैसा समूह नहीं बचा';
+  String get resultsFilterEmptyExact => 'एक जैसी फ़ोटो का कोई समूह नहीं बचा';
 
   @override
   String get resultsFilterEmptyBurst =>
@@ -549,15 +549,15 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get otherSheetLimitedWarning =>
-      'इस हिस्से में अब भी वे फ़ोटो और ऑडियो शामिल हैं जिन्हें ऐप देखने की अनुमति नहीं है।';
+      'इस हिस्से में अब भी वे फ़ोटो और ऑडियो शामिल हैं जिन्हें देखने की अनुमति ऐप को नहीं है।';
 
   @override
   String get otherSheetPhotosWarning =>
-      'इस हिस्से में अब भी वे फ़ोटो और वीडियो शामिल हैं जिन्हें ऐप देखने की अनुमति नहीं है।';
+      'इस हिस्से में अब भी वे फ़ोटो और वीडियो शामिल हैं जिन्हें देखने की अनुमति ऐप को नहीं है।';
 
   @override
   String get otherSheetAudioWarning =>
-      'इस हिस्से में अब भी वह ऑडियो शामिल है जिसे ऐप देखने की अनुमति नहीं है।';
+      'इस हिस्से में अब भी वह ऑडियो शामिल है जिसे देखने की अनुमति ऐप को नहीं है।';
 
   @override
   String get otherSheetGotIt => 'समझ गया';
@@ -580,7 +580,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get compareErrorTitle => 'फ़ोटो नहीं खुल सकी';
 
   @override
-  String get compareErrorBody => 'फ़ाइल हट गई या खराब हो गई हो सकती है।';
+  String get compareErrorBody =>
+      'हो सकता है कि फ़ाइल हटा दी गई हो या खराब हो गई हो।';
 
   @override
   String get compareBack => 'वापस';
@@ -661,7 +662,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get groupEmptyTitle => 'यह समूह अब नहीं है';
 
   @override
-  String get groupEmptyBody => 'फ़ोटो कहीं और हटा दी गईं या बदल गईं।';
+  String get groupEmptyBody => 'फ़ोटो किसी और जगह से हटा दी गईं या बदल दी गईं।';
 
   @override
   String get groupEmptyButton => 'नतीजों पर वापस';
@@ -756,8 +757,8 @@ class AppLocalizationsHi extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count आइटम हमेशा के लिए मिटाए गए',
-      one: '$count आइटम हमेशा के लिए मिटाया गया',
+      other: '$count आइटम हमेशा के लिए हटाए गए',
+      one: '$count आइटम हमेशा के लिए हटाया गया',
     );
     return '$_temp0';
   }
@@ -772,8 +773,8 @@ class AppLocalizationsHi extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       done,
       locale: localeName,
-      other: '$done आइटम मिटाए गए, ',
-      one: '$done आइटम मिटाया गया, ',
+      other: '$done आइटम हटाए गए, ',
+      one: '$done आइटम हटाया गया, ',
     );
     String _temp1 = intl.Intl.pluralLogic(
       left,
@@ -789,18 +790,18 @@ class AppLocalizationsHi extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count आइटम नहीं मिटाए जा सके और अपनी जगह पर ही हैं।',
-      one: '$count आइटम नहीं मिटाया जा सका और अपनी जगह पर ही है।',
+      other: '$count आइटम नहीं हटाए जा सके और अपनी जगह पर ही हैं।',
+      one: '$count आइटम नहीं हटाया जा सका और अपनी जगह पर ही है।',
     );
     return '$_temp0';
   }
 
   @override
-  String get cleanupDeleting => 'मिटाया जा रहा है';
+  String get cleanupDeleting => 'हटाया जा रहा है';
 
   @override
   String get cleanupDeleteFailed =>
-      'मिटाते समय कोई गड़बड़ी हुई। सूची अपडेट करने के लिए फिर से स्कैन करें।';
+      'हटाते समय कोई गड़बड़ी हुई। सूची अपडेट करने के लिए फिर से स्कैन करें।';
 
   @override
   String get cleanupRestoring => 'वापस लाया जा रहा है';
@@ -839,7 +840,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get trashHeldNote =>
-      'ट्रैश में रखा है, अब भी जगह ले रहा है। सिस्टम इसे ज़्यादा से ज़्यादा 30 दिन बाद हमेशा के लिए मिटा देता है।';
+      'ट्रैश में रखा है, अब भी जगह ले रहा है। सिस्टम इसे ज़्यादा से ज़्यादा 30 दिन बाद हमेशा के लिए हटा देता है।';
 
   @override
   String get historyTitle => 'सफ़ाई का इतिहास';
@@ -964,25 +965,25 @@ class AppLocalizationsHi extends AppLocalizations {
   String get trashRestoreButton => 'वापस लाएँ';
 
   @override
-  String get trashActionsButton => 'मिटाएँ या वापस लाएँ';
+  String get trashActionsButton => 'हटाएँ या वापस लाएँ';
 
   @override
   String trashDeleted(int count, String size) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count आइटम हमेशा के लिए मिटाए गए',
-      one: '$count आइटम हमेशा के लिए मिटाया गया',
+      other: '$count आइटम हमेशा के लिए हटाए गए',
+      one: '$count आइटम हमेशा के लिए हटाया गया',
     );
     return '$_temp0 · $size खाली हुआ';
   }
 
   @override
-  String get trashDeleteFailed => 'मिटाया नहीं जा सका। सूची दोबारा पढ़ी गई है।';
+  String get trashDeleteFailed => 'हटाया नहीं जा सका। सूची दोबारा पढ़ी गई है।';
 
   @override
   String get historyFreedNote =>
-      'हमेशा के लिए मिटाने से खाली हुआ। ट्रैश में भेजना गिना नहीं जाता।';
+      'हमेशा के लिए हटाने से खाली हुआ। ट्रैश में भेजना गिना नहीं जाता।';
 
   @override
   String historyDetails(String date, String size) {
@@ -998,7 +999,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get historyEmptyTitle => 'अभी तक कोई सफ़ाई नहीं';
 
   @override
-  String get historyEmptyBody => 'हर मिटाना या वापस लाना यहाँ दर्ज होता है।';
+  String get historyEmptyBody => 'हर बार हटाना या वापस लाना यहाँ दर्ज होता है।';
 
   @override
   String get historyErrorTitle => 'इतिहास पढ़ा नहीं जा सका';
@@ -1056,7 +1057,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get proFeatureAnalysis => 'स्टोरेज विश्लेषण, What-if, कारण';
 
   @override
-  String get proFeatureDuplicates => 'डुप्लिकेट और बर्स्ट फ़ोटो';
+  String get proFeatureDuplicates => 'डुप्लिकेट और लगातार खींची गई फ़ोटो';
 
   @override
   String get proFeatureAds => 'विज्ञापन';

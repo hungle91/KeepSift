@@ -296,7 +296,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String suggestionTrashTitle(String size) {
-    return 'ถังขยะเก็บ $size อยู่';
+    return 'มี $size ค้างอยู่ในถังขยะ';
   }
 
   @override
@@ -331,7 +331,7 @@ class AppLocalizationsTh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'ได้พื้นที่คืนจาก $count กลุ่ม',
+      other: 'จะได้คืนจาก $count กลุ่ม',
     );
     return '$_temp0';
   }
@@ -487,14 +487,14 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get audioNotGrantedNote =>
-      'ยังไม่ได้อนุญาตเสียง ส่วนนี้จึงนับรวมใน “แอป ระบบ และอื่นๆ”';
+      'ยังไม่ได้อนุญาตเสียง ส่วนนี้จึงนับรวมใน “แอป ระบบ และอื่น ๆ”';
 
   @override
   String get viewProgressButton => 'ดูความคืบหน้า';
 
   @override
   String otherSheetTitle(String size) {
-    return 'แอป ระบบ และอื่นๆ · $size';
+    return 'แอป ระบบ และอื่น ๆ · $size';
   }
 
   @override
@@ -508,7 +508,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get otherSheetSystem => 'ระบบปฏิบัติการ';
 
   @override
-  String get otherSheetFiles => 'เอกสารและไฟล์อื่นๆ';
+  String get otherSheetFiles => 'เอกสารและไฟล์อื่น ๆ';
 
   @override
   String get otherSheetNoListing =>
@@ -791,7 +791,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get trashHeldNote =>
-      'อยู่ในถังขยะ ยังใช้พื้นที่อยู่ ระบบจะลบถาวรภายใน 30 วัน';
+      'ค้างอยู่ในถังขยะ ยังใช้พื้นที่อยู่ ระบบจะลบถาวรภายใน 30 วัน';
 
   @override
   String get historyTitle => 'ประวัติการล้าง';
@@ -925,14 +925,14 @@ class AppLocalizationsTh extends AppLocalizations {
       locale: localeName,
       other: 'ลบ $count รายการถาวรแล้ว',
     );
-    return '$_temp0 · เพิ่มพื้นที่ว่าง $size';
+    return '$_temp0 · ได้คืน $size';
   }
 
   @override
   String get trashDeleteFailed => 'ลบไม่ได้ อ่านรายการใหม่แล้ว';
 
   @override
-  String get historyFreedNote => 'ที่เพิ่มจากการลบถาวร ไม่นับการย้ายไปถังขยะ';
+  String get historyFreedNote => 'ได้คืนจากการลบถาวร ไม่นับการย้ายไปถังขยะ';
 
   @override
   String historyDetails(String date, String size) {
@@ -941,7 +941,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String historyDetailsFreed(String date, String size) {
-    return '$date · เพิ่มพื้นที่ว่าง $size';
+    return '$date · ได้คืน $size';
   }
 
   @override

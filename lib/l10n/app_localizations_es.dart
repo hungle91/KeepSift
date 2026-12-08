@@ -337,7 +337,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get suggestionTrashBody =>
-      'Sigue ocupando espacio hasta borrarlo para siempre';
+      'Sigue ocupando espacio hasta que lo elimines definitivamente';
 
   @override
   String get neverScannedTitle => 'Aún sin analizar';
@@ -466,7 +466,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get resultsErrorBody =>
-      'No se pudo leer el resultado del análisis. No se eliminó nada.';
+      'No se pudo leer el resultado del análisis. No se ha borrado nada.';
 
   @override
   String get resultsRescanButton => 'Analizar de nuevo';
@@ -550,7 +550,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get otherSheetIntro =>
-      'Es lo que queda del espacio usado tras restar fotos, videos y audio. Incluye:';
+      'Es lo que queda del espacio usado tras restar fotos, vídeos y audio. Incluye:';
 
   @override
   String get otherSheetApps => 'Apps y sus datos';
@@ -872,7 +872,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get trashHeldNote =>
-      'en la papelera, todavía ocupa espacio. El sistema lo elimina definitivamente en 30 días como máximo.';
+      'en la papelera, todavía ocupan espacio. El sistema los elimina definitivamente en 30 días como máximo.';
 
   @override
   String get historyTitle => 'Historial de limpieza';
@@ -1072,7 +1072,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String translationReportBody(String language, String version) {
-    return 'Pantalla:\n\nTexto incorrecto:\n\nTexto mejor:\n\n---\nIdioma de la app: $language\nVersión de la app: $version';
+    return 'Pantalla:\n\nTexto incorrecto:\n\nTexto propuesto:\n\n---\nIdioma de la app: $language\nVersión de la app: $version';
   }
 
   @override
