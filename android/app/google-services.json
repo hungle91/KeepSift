@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "898650915038",
+    "project_id": "xocami-keepsift",
+    "storage_bucket": "xocami-keepsift.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:898650915038:android:c75060bbc9c503817c824f",
+        "android_client_info": {
+          "package_name": "com.xocami.keepsift"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB-q_on8xTlMZEBoUdJMKIsVX_qveOiePQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
