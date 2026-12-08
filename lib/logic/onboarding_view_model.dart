@@ -18,7 +18,15 @@ class OnboardingViewModel extends ChangeNotifier {
   Future<void> setAnalytics(bool value) async {
     analytics = value;
     notifyListeners();
-    await _settings.setAnalyticsEnabled(value);
+    // The shown value must be the saved one (F74): back to it when the write fails.
+    var saved = false;
+    try {
+      saved = await _settings.setAnalyticsEnabled(value);
+    } catch (_) {}
+    if (!saved) {
+      analytics = _settings.analyticsEnabled;
+      notifyListeners();
+    }
   }
 
   Future<void> finish({required bool requestAccess}) async {

@@ -17,6 +17,7 @@ class SettingsRepository {
 
   Future<void> markOnboardingSeen() => _prefs.setBool(_onboardingSeen, true);
 
-  Future<void> setAnalyticsEnabled(bool value) =>
+  /// False when the platform could not write the value.
+  Future<bool> setAnalyticsEnabled(bool value) =>
       _prefs.setBool(_analytics, value);
 }
