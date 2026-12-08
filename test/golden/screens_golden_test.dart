@@ -38,9 +38,10 @@ const _locales = [
 
 const _size = Size(360, 760);
 
-/// Pixel differences between platforms (anti-aliasing) stay far below this;
-/// a moved or clipped text does not.
-const _tolerance = 0.005;
+/// Windows and Linux render the same screen up to 2.3% of the pixels apart
+/// (measured on CI), so the pictures catch a moved block, not a one-pixel
+/// shift; the overflow check and the RTL checks catch the rest.
+const _tolerance = 0.03;
 
 class _TolerantComparator extends LocalFileComparator {
   _TolerantComparator(super.testFile);
