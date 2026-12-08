@@ -28,6 +28,7 @@ KeepSift is an offline-first Android storage analyzer: show what fills the phone
 - [docs/CATEGORY_DEVICE_TEST.md](docs/CATEGORY_DEVICE_TEST.md): how S07 was checked against the real MediaStore and what was seen, emulator only so far (in Vietnamese).
 - [docs/THUMBNAIL_BENCHMARK.md](docs/THUMBNAIL_BENCHMARK.md): how to run the debug-only `loadThumbnail` benchmark and its results, emulator only so far (in Vietnamese).
 - [docs/PLAY_DATA_SAFETY.md](docs/PLAY_DATA_SAFETY.md): draft Data safety answers and the photo/video permission declaration for Play Console (in Vietnamese). Update when a permission, SDK or analytics event changes.
+- [docs/PLAY_CONSOLE_SETUP.md](docs/PLAY_CONSOLE_SETUP.md): steps and decisions to create the Play Console app, the `pro_lifetime` product, the AdMob app and ad units, and the upload keystore signing (in Vietnamese). Holds the AdMob IDs once created.
 - [docs/APK_FEATURE_ANALYSIS.md](docs/APK_FEATURE_ANALYSIS.md): background research on competitor APKs behind the product and scope choices (in Vietnamese).
 - [docs/agents/issue-tracker.md](docs/agents/issue-tracker.md): how skills read and write GitHub issues.
 - [docs/agents/triage-labels.md](docs/agents/triage-labels.md): triage role to label mapping.
