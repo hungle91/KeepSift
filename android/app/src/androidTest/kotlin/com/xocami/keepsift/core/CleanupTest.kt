@@ -32,7 +32,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import java.util.regex.Pattern
 
-/** Trash, restore and delete through the system dialog on the real MediaStore (§5.4, §11 item 4). */
 @RunWith(AndroidJUnit4::class)
 class CleanupTest {
     @get:Rule
@@ -74,13 +73,13 @@ class CleanupTest {
         assertTrue(photos[0] in indexed())
         assertEquals(listOf(photos[1]), media.trash().map { it.id }.filter(photos::contains))
 
+        assertEquals(photos.sorted(), stored(photos).sorted())
         val deleted = agreed { delete(photos) }
         assertEquals(photos, deleted.doneIds)
         assertTrue(stored(photos).isEmpty())
         assertFalse(indexed().any(photos::contains))
     }
 
-    /** Runs [action], agrees in the dialog it opens, and returns what it did. */
     private fun agreed(action: suspend ActionExecutor.() -> CleanupOutcome?): CleanupOutcome {
         val outcome = CoroutineScope(Dispatchers.Main).async { actions.action() }
         allow()
@@ -91,7 +90,7 @@ class CleanupTest {
         val device = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
         val button = TestMedia.waitFor("the system dialog") {
             device.findObject(By.res("android:id/button1"))
-                ?: device.findObject(By.text(Pattern.compile("allow", Pattern.CASE_INSENSITIVE)).clickable(true))
+                ?: device.findObject(By.text(Pattern.compile("^allow$", Pattern.CASE_INSENSITIVE)).clickable(true))
         }
         button.click()
     }

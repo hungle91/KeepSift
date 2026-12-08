@@ -29,7 +29,7 @@ class NoAccessTest {
         ActivityScenario.launch(ActionTestActivity::class.java).use {
             assertEquals(ScanFailed(ScanFailure.NO_ACCESS), TestMedia.scan())
             assertEquals(kept, Scanner.get(TestMedia.context).lastResult())
-            TestMedia.waitFor("the scan service to stop") { (!TestMedia.scanServiceRunning()).takeIf { it } }
+            TestMedia.awaitScanServiceStopped()
         }
     }
 }

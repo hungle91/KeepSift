@@ -14,9 +14,13 @@ pkg=com.xocami.keepsift
 sdk=$(adb shell getprop ro.build.version.sdk | tr -d '\r')
 if [ "$sdk" -ge 33 ]; then
   full="android.permission.READ_MEDIA_IMAGES android.permission.READ_MEDIA_VIDEO"
+  photo_op=READ_MEDIA_IMAGES
 else
   full=android.permission.READ_EXTERNAL_STORAGE
+  photo_op=READ_EXTERNAL_STORAGE
 fi
+# A test that crashed while photo access was off would leave it off; a reinstall keeps the mode.
+adb shell appops set --uid "$pkg" "$photo_op" allow
 selected=android.permission.READ_MEDIA_VISUAL_USER_SELECTED
 
 # am instrument exits 0 even when a test fails or the app crashes.

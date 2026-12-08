@@ -23,7 +23,6 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
-/** The standard scan on the real MediaStore, with full photo access (§11 item 4). */
 @RunWith(AndroidJUnit4::class)
 class ScanTest {
     @get:Rule
@@ -36,7 +35,7 @@ class ScanTest {
 
     @After
     fun tearDown() {
-        TestMedia.setPhotoOp("allow")
+        TestMedia.resetPhotoOp()
         TestMedia.clear()
     }
 
@@ -55,13 +54,14 @@ class ScanTest {
 
             val result = TestMedia.scan() as ScanResult
 
-            val groups = result.groups.associate { it.memberIds to it.type }
-            assertEquals(GroupType.EXACT, groups[exact.sorted()])
-            assertEquals(GroupType.BURST, groups[burst.sorted()])
-            assertFalse(result.groups.any { single in it.memberIds })
+            val ours = exact + burst + single
+            val groups = result.groups.filter { group -> group.memberIds.any(ours::contains) }
+                .map { it.type to it.memberIds }
+            assertEquals(setOf(GroupType.EXACT to exact.sorted(), GroupType.BURST to burst.sorted()), groups.toSet())
+            assertEquals(2, groups.size)
             assertEquals(before.scannedCount + 5, result.scannedCount)
             assertEquals(before.skippedCount, result.skippedCount)
-            TestMedia.waitFor("the scan service to stop") { (!TestMedia.scanServiceRunning()).takeIf { it } }
+            TestMedia.awaitScanServiceStopped()
         }
     }
 
@@ -75,7 +75,7 @@ class ScanTest {
         val indexer = MediaIndexer(TestMedia.context, db)
         val scan = StandardScan(
             db,
-            { cancel, onProgress -> indexer.refresh(cancel, onProgress).also { TestMedia.setPhotoOp("ignore") } },
+            { cancel, onProgress -> indexer.refresh(cancel, onProgress).also { TestMedia.denyPhotoOp() } },
             ExactGroupFinder(TestMedia.context, db),
             ThumbnailHasher(TestMedia.context, db),
         )

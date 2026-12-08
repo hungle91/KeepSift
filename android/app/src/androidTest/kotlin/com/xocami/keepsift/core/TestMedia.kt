@@ -33,7 +33,6 @@ import org.junit.Assume.assumeTrue
 /** Photos the tests put in MediaStore, all under [FOLDER], and the device state they need (docs/INSTRUMENTED_TEST.md). */
 object TestMedia {
     const val FOLDER = "Pictures/KeepSiftTest/"
-    private const val PACKAGE = "com.xocami.keepsift"
     private val images = MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
 
     private val instrumentation get() = InstrumentationRegistry.getInstrumentation()
@@ -44,7 +43,7 @@ object TestMedia {
             it.readBytes().decodeToString()
         }
 
-    /** A 640x480 JPEG drawn from [seed]; [shift] moves one shape a little, as between two burst shots. */
+    /** [shift] moves one shape a little, as between two burst shots. */
     fun jpeg(seed: Int, takenAt: String? = null, shift: Int = 0): ByteArray {
         val random = Random(seed)
         fun color() = Color.rgb(80 + random.nextInt(176), 80 + random.nextInt(176), 80 + random.nextInt(176))
@@ -112,22 +111,30 @@ object TestMedia {
         }
     }
 
-    /** Removes every test photo, in the trash or not. */
+    // Trashed copies stay in the folder under a .trashed- name, so they go too.
     fun clear() {
         shell("rm -rf /sdcard/$FOLDER")
     }
 
-    /** The app-op behind photo access, for the whole uid: a per-package mode is reset at once by the permission. */
-    fun setPhotoOp(mode: String) {
+    /** Photo access goes while the permission stays granted, which would kill the process if revoked. */
+    fun denyPhotoOp() = setPhotoOp("ignore")
+
+    // "default" leaves a uid mode of "ignore" in place.
+    fun resetPhotoOp() = setPhotoOp("allow")
+
+    // Per uid: the permission resets a per-package mode at once.
+    private fun setPhotoOp(mode: String) {
         val op = if (Build.VERSION.SDK_INT >= 33) "READ_MEDIA_IMAGES" else "READ_EXTERNAL_STORAGE"
-        shell("appops set --uid $PACKAGE $op $mode")
+        shell("appops set --uid ${context.packageName} $op $mode")
     }
 
     @Suppress("DEPRECATION")
-    fun scanServiceRunning(): Boolean = context.getSystemService(ActivityManager::class.java)
-        .getRunningServices(Int.MAX_VALUE).any { it.service.className == ScanService::class.java.name }
+    fun awaitScanServiceStopped() = waitFor("the scan service to stop") {
+        context.getSystemService(ActivityManager::class.java).getRunningServices(Int.MAX_VALUE)
+            .none { it.service.className == ScanService::class.java.name }
+            .takeIf { it }
+    }
 
-    /** Runs a scan through [Scanner] as the app does and returns the event that ended it. */
     fun scan(): ScanEvent {
         val scanner = Scanner.get(context)
         val ended = CountDownLatch(1)
@@ -144,6 +151,7 @@ object TestMedia {
 
             override fun endOfStream() = Unit
         }
+        // Scanner is main-thread only.
         Handler(Looper.getMainLooper()).post {
             scanner.onListen(null, PigeonEventSink(sink))
             scanner.start()

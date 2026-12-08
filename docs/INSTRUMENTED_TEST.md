@@ -4,10 +4,10 @@ Test Kotlin trong `android/app/src/androidTest/` chạy phần lõi native trên
 
 ## Test có gì
 
-| Lớp | Quyền ảnh lúc chạy | Kiểm gì |
+| Test | Quyền ảnh lúc chạy | Kiểm gì |
 |---|---|---|
-| `ScanTest.findsExactAndBurstGroupsAndSkipsNothing` | Đủ | Quét qua `Scanner` như app: một cặp trùng chính xác thành nhóm `EXACT`, hai ảnh chụp liên tiếp thành nhóm `BURST`, ảnh lẻ không vào nhóm nào, `scannedCount` tăng 5, `skippedCount` không tăng, `ScanService` dừng sau khi quét xong |
-| `ScanTest.photoAccessLostAfterIndexingSkipsWhatItCannotRead` | Đủ, mất sau giai đoạn INDEXING | Quét chạy tới cuối, `skippedCount` tăng đúng 2 (cặp ảnh của shell), cặp ảnh của app vẫn thành nhóm `EXACT` |
+| `ScanTest.findsExactAndBurstGroupsAndSkipsNothing` | Đủ | Quét qua `Scanner` như app: một cặp ảnh giống hệt thành nhóm trùng 100% (`EXACT`), hai ảnh chụp liên tiếp thành nhóm chụp liên tiếp (`BURST`), ảnh lẻ không vào nhóm nào và ảnh thử không vào nhóm nào khác, `scannedCount` tăng 5, `skippedCount` không tăng, `ScanService` dừng sau khi quét xong |
+| `ScanTest.photoAccessLostAfterIndexingSkipsWhatItCannotRead` | Đủ, mất sau giai đoạn INDEXING | Quét chạy tới cuối, `skippedCount` tăng đúng 2 (cặp ảnh của shell), cặp ảnh của app vẫn thành nhóm trùng 100% |
 | `CleanupTest` | Đủ | `ActionExecutor` chuyển 2 ảnh vào thùng rác, khôi phục 1, xoá vĩnh viễn cả 2, mỗi lần qua hộp thoại hệ thống; kiểm `trashItems`, `media_index` và MediaStore sau mỗi bước |
 | `NoAccessTest` | Không có | `startScan` kết thúc bằng `ScanFailed(NO_ACCESS)`, kết quả cũ còn nguyên, `ScanService` đã dừng, không crash |
 | `LimitedAccessTest` | Một phần, chưa chọn ảnh nào (Android 14+) | Chỉ ảnh của app vào `media_index`, ảnh của shell không bị đếm là bỏ qua |
@@ -50,7 +50,7 @@ Test ghi đè kết quả quét đã lưu và ghi thêm vào cache hash của ap
 ## Vì sao test làm như vậy
 
 - **Rút quyền giết tiến trình.** `pm revoke` hay rút quyền trong Cài đặt đều giết app, kể cả tiến trình đang chạy test. Vì vậy không có test nào rút quyền rồi xem app phản ứng thế nào: máy host đặt quyền trước mỗi lượt chạy.
-- **Mất quyền giữa lúc quét** được giả lập bằng `appops set --uid com.xocami.keepsift <op> ignore`, với `<op>` là `READ_MEDIA_IMAGES` từ Android 13 và `READ_EXTERNAL_STORAGE` trên Android 11–12. Lệnh này không giết tiến trình. Nếu đặt theo package (không có `--uid`) thì quyền đặt lại chế độ `allow` ngay, nên lệnh không có tác dụng.
+- **Mất quyền giữa lúc quét** được giả lập bằng `appops set --uid com.xocami.keepsift <op> ignore`, với `<op>` là `READ_MEDIA_IMAGES` từ Android 13 và `READ_EXTERNAL_STORAGE` trên Android 11–12. Lệnh này không giết tiến trình. Nếu đặt theo package (không có `--uid`) thì quyền đặt lại chế độ `allow` ngay, nên lệnh không có tác dụng. Để trả lại quyền thì đặt `allow`: chế độ `default` không xoá được `ignore` theo uid, và cài lại app cũng không xoá. Test làm việc này ở `@After`, script làm lại trước khi chạy, phòng khi lần chạy trước crash giữa chừng.
 - **Ảnh shell ghi bằng `cp`, `cat` hay `tee`** chỉ có một hàng rỗng trong MediaStore (`_size`, `width` là NULL) cho đến khi được quét. Test gửi broadcast `android.intent.action.MEDIA_SCANNER_SCAN_FILE` với đường dẫn file để ép quét. Cách này chạy được trên API 30, 33 và 35.
 - **Ngày chụp trong EXIF** phải có `OffsetTimeOriginal`. Khi chỉ có `DateTimeOriginal`, hai ảnh chụp liên tiếp không thành nhóm trên API 33; thêm offset `+00:00` thì thành nhóm.
 - **Hộp thoại trash, restore và delete** là `AlertDialog` của MediaProvider. Nút đồng ý có id `android:id/button1` trên API 30, 33 và 35. Test bấm theo id đó, và bấm theo chữ "Allow" (máy để tiếng Anh) nếu không tìm thấy id.
