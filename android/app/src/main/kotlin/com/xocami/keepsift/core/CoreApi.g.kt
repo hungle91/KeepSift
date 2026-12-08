@@ -1238,6 +1238,13 @@ interface CoreHostApi {
    */
   suspend fun trashItems(): List<TrashItem>
   suspend fun cleanupHistory(): CleanupHistory
+  /**
+   * The language picked for this app as a BCP 47 tag, or null to follow the
+   * system (§16.2). Android 13+ keeps it; before 13, the app does.
+   */
+  fun appLocale(): String?
+  /** Null follows the system. */
+  fun setAppLocale(tag: String?)
 
   companion object {
     /** The codec used by CoreHostApi. */
@@ -1497,6 +1504,39 @@ interface CoreHostApi {
               }
               reply.reply(wrapped)
             }
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.keepsift.CoreHostApi.appLocale$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { _, reply ->
+            val wrapped: List<Any?> = try {
+              listOf(api.appLocale())
+            } catch (exception: Throwable) {
+              CoreApiPigeonUtils.wrapError(exception)
+            }
+            reply.reply(wrapped)
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.keepsift.CoreHostApi.setAppLocale$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { message, reply ->
+            val args = message as List<Any?>
+            val tagArg = args[0] as String?
+            val wrapped: List<Any?> = try {
+              api.setAppLocale(tagArg)
+              listOf(null)
+            } catch (exception: Throwable) {
+              CoreApiPigeonUtils.wrapError(exception)
+            }
+            reply.reply(wrapped)
           }
         } else {
           channel.setMessageHandler(null)

@@ -1003,4 +1003,10 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get settingsPolicyOffline =>
       'Geen netwerk, dus het privacybeleid kan nog niet worden geopend.';
+
+  @override
+  String get languageTitle => 'Taal';
+
+  @override
+  String get languageSystem => 'Systeemstandaard';
 }

@@ -277,7 +277,7 @@ Tính năng: F27, F52, F72, F74, F81. Mockup: [s17-settings.html](prototype/s17-
 
 - **Bố cục:** Pro và khôi phục mua; Ngôn ngữ; Độ nhạy (Pro, GĐ 1.5); Nhắc dọn (GĐ 2); Lịch sử dọn; Gửi dữ liệu ẩn danh; Lựa chọn quảng cáo (chỉ khi UMP yêu cầu, ẩn với Pro); Chính sách; Báo lỗi bản dịch.
 - **Trạng thái:** offline khi mở liên kết thì hiện banner. Không có loading, rỗng.
-- **Bản MVP (#60):** chỉ hiện các mục đã phát hành: Lịch sử dọn, Gửi dữ liệu ẩn danh, Chính sách. Mục của giai đoạn sau không hiện, không có "sắp ra mắt"; Ngôn ngữ thêm cùng S18 (#61). Công tắc dùng chung giá trị với S01. Offline: không mở liên kết, hiện banner với "Thử lại"; banner mất khi mở được hoặc khi app resume mà đã có mạng.
+- **Bản MVP (#60, #61):** chỉ hiện các mục đã phát hành: Ngôn ngữ, Lịch sử dọn, Gửi dữ liệu ẩn danh, Chính sách. Mục của giai đoạn sau không hiện, không có "sắp ra mắt". Dòng Ngôn ngữ có dòng phụ "Theo hệ thống" hoặc tên bản địa của ngôn ngữ đang chọn, mở S18. Công tắc dùng chung giá trị với S01. Offline: không mở liên kết, hiện banner với "Thử lại"; banner mất khi mở được hoặc khi app resume mà đã có mạng.
 - **Tương tác:** "Báo lỗi bản dịch" mở email soạn sẵn ngôn ngữ và khoá chuỗi.
 - **Nhắc dọn** (GĐ 2): bật lần đầu xin quyền thông báo. Từ chối thì công tắc vẫn tắt, banner kèm "Mở cài đặt".
 
@@ -287,7 +287,7 @@ Tính năng: F70. Mockup: [s18-language.html](prototype/s18-language.html).
 
 - **Bố cục:** "Theo hệ thống" rồi 20 ngôn ngữ bằng tên bản địa.
 - **Trạng thái:** một trạng thái (dữ liệu nằm trong app).
-- **Tương tác:** chọn là áp dụng ngay; tiếng Ả Rập đổi sang RTL.
+- **Tương tác:** chọn là áp dụng ngay và ở lại S18 (tiêu đề đổi ngôn ngữ, Back về S17); tiếng Ả Rập đổi sang RTL. Ghi lỗi thì radio về lựa chọn cũ, không thông báo. Locale do Cài đặt hệ thống đặt mà không trùng một dòng (`fr-CA`, `zh-Hant-HK`) thì đánh dấu dòng có bản dịch đang hiện; ngoài 20 ngôn ngữ thì English.
 
 ## N01–N03 – Thông báo
 

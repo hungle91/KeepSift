@@ -204,5 +204,7 @@
   "historyEmptyBody": "Każde usunięcie i przywrócenie jest zapisywane tutaj.",
   "historyErrorTitle": "Nie udało się odczytać historii",
   "historyErrorBody": "Twoje zdjęcia nie ucierpiały.",
-  "settingsPolicyOffline": "Brak sieci, więc nie można otworzyć polityki prywatności."
+  "settingsPolicyOffline": "Brak sieci, więc nie można otworzyć polityki prywatności.",
+  "languageTitle": "Język",
+  "languageSystem": "Domyślny systemowy"
 }

@@ -1314,6 +1314,46 @@ class CoreHostApi {
     );
     return pigeonVar_replyValue! as CleanupHistory;
   }
+
+  /// The language picked for this app as a BCP 47 tag, or null to follow the
+  /// system (§16.2). Android 13+ keeps it; before 13, the app does.
+  Future<String?> appLocale() async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.keepsift.CoreHostApi.appLocale$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
+    return pigeonVar_replyValue as String?;
+  }
+
+  /// Null follows the system.
+  Future<void> setAppLocale(String? tag) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.keepsift.CoreHostApi.setAppLocale$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[tag],
+    );
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
+  }
 }
 
 class PermissionHostApi {

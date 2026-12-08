@@ -6,13 +6,16 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'data/cleanup_repository.dart';
 import 'data/core_api.g.dart';
 import 'data/history_repository.dart';
+import 'data/locale_repository.dart';
 import 'data/media_repository.dart';
 import 'data/permission_repository.dart';
 import 'data/scan_repository.dart';
 import 'data/settings_repository.dart';
 import 'data/storage_repository.dart';
 import 'l10n/app_localizations.dart';
+import 'logic/app_languages.dart';
 import 'logic/category_view_model.dart';
+import 'logic/locale_view_model.dart';
 import 'logic/media_permission_view_model.dart';
 import 'logic/results_view_model.dart';
 import 'logic/scan_view_model.dart';
@@ -31,29 +34,13 @@ List<Locale> appLocales({bool pseudo = kDebugMode}) => [
     if (pseudo || locale != pseudoLocale) locale,
 ];
 
-// Android reads Hong Kong and Macau Chinese without a script as Traditional;
-// Flutter alone would pick Simplified (SYSTEM_DESIGN §16.1). Only the first
-// Chinese entry changes: a later one would otherwise outrank it on script match.
-List<Locale>? _traditionalForHkMo(List<Locale>? preferred) {
-  final first = preferred?.indexWhere((l) => l.languageCode == 'zh') ?? -1;
-  if (first < 0) return preferred;
-  final locale = preferred![first];
-  if (locale.scriptCode != null ||
-      !const {'HK', 'MO'}.contains(locale.countryCode)) {
-    return preferred;
-  }
-  return [...preferred]
-    ..[first] = Locale.fromSubtags(
-      languageCode: 'zh',
-      scriptCode: 'Hant',
-      countryCode: locale.countryCode,
-    );
-}
-
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final settings = SettingsRepository(await SharedPreferences.getInstance());
-  runApp(KeepSiftApp(settings: settings));
+  final locales = LocaleRepository(CoreHostApi());
+  // Read before the first frame, so it never shows in the wrong language.
+  final tag = await locales.appLocale().catchError((_) => null);
+  runApp(KeepSiftApp(settings: settings, locales: locales, appLocale: tag));
 }
 
 class KeepSiftApp extends StatelessWidget {
@@ -66,6 +53,8 @@ class KeepSiftApp extends StatelessWidget {
     this.cleanup,
     this.history,
     this.settings,
+    this.locales,
+    this.appLocale,
   });
 
   /// Replaced only by tests.
@@ -79,10 +68,21 @@ class KeepSiftApp extends StatelessWidget {
   /// Null skips onboarding: only tests leave it out.
   final SettingsRepository? settings;
 
+  final LocaleRepository? locales;
+
+  /// The language Android kept, read before the app starts.
+  final String? appLocale;
+
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
+        ChangeNotifierProvider(
+          create: (_) => LocaleViewModel(
+            locales ?? LocaleRepository(CoreHostApi()),
+            appLocale,
+          ),
+        ),
         Provider(create: (_) => storage ?? StorageRepository(CoreHostApi())),
         Provider(create: (_) => media ?? MediaRepository(CoreHostApi())),
         Provider(
@@ -129,11 +129,13 @@ class KeepSiftApp extends StatelessWidget {
           ),
         ),
       ],
-      child: _app(),
+      child: Consumer<LocaleViewModel>(
+        builder: (_, model, _) => _app(model.locale),
+      ),
     );
   }
 
-  Widget _app() {
+  Widget _app(Locale? locale) {
     return MaterialApp(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       // Not AppLocalizations.localizationsDelegates: gen_l10n still lists the SDK's
@@ -142,10 +144,10 @@ class KeepSiftApp extends StatelessWidget {
         AppLocalizations.delegate,
         ...GlobalMaterialLocalizations.delegates,
       ],
-      locale: kDebugMode && _forcePseudo ? pseudoLocale : null,
+      locale: kDebugMode && _forcePseudo ? pseudoLocale : locale,
       supportedLocales: appLocales(),
       localeListResolutionCallback: (locales, supported) =>
-          basicLocaleListResolution(_traditionalForHkMo(locales), supported),
+          resolveLocale(locales, supported),
       theme: appTheme(Brightness.light),
       darkTheme: appTheme(Brightness.dark),
       home: settings?.onboardingSeen ?? true

@@ -1035,4 +1035,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingsPolicyOffline =>
       'Nessuna rete, quindi l’informativa sulla privacy non si apre.';
+
+  @override
+  String get languageTitle => 'Lingua';
+
+  @override
+  String get languageSystem => 'Predefinita di sistema';
 }

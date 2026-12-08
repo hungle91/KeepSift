@@ -990,4 +990,10 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get settingsPolicyOffline =>
       'नेटवर्क नहीं है, इसलिए गोपनीयता नीति अभी नहीं खुल सकती।';
+
+  @override
+  String get languageTitle => 'भाषा';
+
+  @override
+  String get languageSystem => 'सिस्टम डिफ़ॉल्ट';
 }

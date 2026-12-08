@@ -247,6 +247,13 @@ abstract class CoreHostApi {
 
   @async
   CleanupHistory cleanupHistory();
+
+  /// The language picked for this app as a BCP 47 tag, or null to follow the
+  /// system (§16.2). Android 13+ keeps it; before 13, the app does.
+  String? appLocale();
+
+  /// Null follows the system.
+  void setAppLocale(String? tag);
 }
 
 /// [notRequired]: Android before 13, where notifications need no permission.

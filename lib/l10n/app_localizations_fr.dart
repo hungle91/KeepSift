@@ -1038,4 +1038,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingsPolicyOffline =>
       'Pas de réseau : impossible d’ouvrir la politique de confidentialité.';
+
+  @override
+  String get languageTitle => 'Langue';
+
+  @override
+  String get languageSystem => 'Langue du système';
 }

@@ -204,5 +204,7 @@
   "historyEmptyBody": "每次删除或恢复都会记录在这里。",
   "historyErrorTitle": "无法读取清理记录",
   "historyErrorBody": "你的照片不受影响。",
-  "settingsPolicyOffline": "没有网络，暂时无法打开隐私政策。"
+  "settingsPolicyOffline": "没有网络，暂时无法打开隐私政策。",
+  "languageTitle": "语言",
+  "languageSystem": "跟随系统"
 }

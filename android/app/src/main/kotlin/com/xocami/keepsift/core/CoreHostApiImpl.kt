@@ -7,6 +7,7 @@ import com.xocami.keepsift.core.action.ActionExecutor
 import com.xocami.keepsift.core.db.KeepSiftDatabase
 import com.xocami.keepsift.core.index.MediaItems
 import com.xocami.keepsift.core.index.uriOf
+import com.xocami.keepsift.core.locale.AppLocale
 import com.xocami.keepsift.core.scan.Scanner
 import com.xocami.keepsift.core.stats.StorageStatsProvider
 import kotlinx.coroutines.Dispatchers
@@ -65,6 +66,10 @@ class CoreHostApiImpl(
     override suspend fun restore(mediaIds: List<Long>): CleanupOutcome? = actions.restore(mediaIds)
 
     override suspend fun deletePermanently(mediaIds: List<Long>): CleanupOutcome? = actions.delete(mediaIds)
+
+    override fun appLocale(): String? = AppLocale.get(context)
+
+    override fun setAppLocale(tag: String?) = AppLocale.set(context, tag)
 
     private fun unimplemented(): Nothing = throw FlutterError("unimplemented", "Not implemented yet", null)
 }

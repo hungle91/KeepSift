@@ -4,8 +4,10 @@ import 'package:keepsift/data/history_repository.dart';
 import 'package:keepsift/data/privacy_policy.dart';
 import 'package:keepsift/data/settings_repository.dart';
 import 'package:keepsift/l10n/app_localizations.dart';
+import 'package:keepsift/logic/locale_view_model.dart';
 import 'package:keepsift/logic/settings_view_model.dart';
 import 'package:keepsift/ui/history_screen.dart';
+import 'package:keepsift/ui/language_screen.dart';
 import 'package:keepsift/ui/settings_screen.dart';
 import 'package:keepsift/ui/theme.dart';
 import 'package:material_ui/material_ui.dart';
@@ -13,6 +15,7 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fake_history.dart';
+import 'support/fake_locale.dart';
 import 'support/lifecycle.dart';
 
 late SharedPreferences prefs;
@@ -23,12 +26,14 @@ final opened = <Uri>[];
 final switchFinder = find.byType(Switch);
 final policy = find.text('Privacy policy');
 final history = find.text('Cleanup history');
+final language = find.text('Language');
 final banner = find.text('No network, so the privacy policy can’t open yet.');
 
 Future<void> openSettings(
   WidgetTester tester, {
   Locale locale = const Locale('en'),
   double textScale = 1,
+  String? appLocale,
 }) async {
   tester.platformDispatcher.localesTestValue = [locale];
   addTearDown(tester.platformDispatcher.clearLocalesTestValue);
@@ -45,6 +50,10 @@ Future<void> openSettings(
             ..answers.add(CleanupHistory(entries: const [], freedBytes: 0)),
         ),
         ChangeNotifierProvider<SettingsViewModel?>.value(value: model),
+        ChangeNotifierProvider(
+          create: (_) =>
+              LocaleViewModel(FakeLocaleRepository(appLocale), appLocale),
+        ),
       ],
       child: MaterialApp(
         localizationsDelegates: const [
@@ -73,14 +82,21 @@ void main() {
     );
   });
 
-  testWidgets('shows the three shipped rows and nothing else', (tester) async {
+  testWidgets('shows the four shipped rows and nothing else', (tester) async {
     await openSettings(tester);
 
     expect(find.text('Settings'), findsOneWidget);
+    expect(language, findsOneWidget);
+    expect(find.text('System default'), findsOneWidget);
+    expect(
+      tester.getTopLeft(language).dy,
+      lessThan(tester.getTopLeft(history).dy),
+      reason: 'Language comes first',
+    );
     expect(history, findsOneWidget);
     expect(find.text('Send anonymous data'), findsOneWidget);
     expect(policy, findsOneWidget);
-    expect(find.byType(ListTile), findsNWidgets(3));
+    expect(find.byType(ListTile), findsNWidgets(4));
     expect(banner, findsNothing);
     expect(tester.widget<Switch>(switchFinder).value, isFalse);
   });
@@ -95,6 +111,17 @@ void main() {
 
     expect(tester.widget<Switch>(switchFinder).value, isFalse);
     expect(prefs.getBool('analytics_enabled'), isFalse);
+  });
+
+  testWidgets('Language shows the picked name and opens S18', (tester) async {
+    await openSettings(tester, appLocale: 'de');
+    expect(find.text('Deutsch'), findsOneWidget);
+    expect(find.text('System default'), findsNothing);
+
+    await tester.tap(language);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(LanguageScreen), findsOneWidget);
   });
 
   testWidgets('Cleanup history opens S11', (tester) async {

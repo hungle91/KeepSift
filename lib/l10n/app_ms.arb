@@ -204,5 +204,7 @@
   "historyEmptyBody": "Setiap pemadaman atau pemulihan direkodkan di sini.",
   "historyErrorTitle": "Tidak dapat membaca sejarah",
   "historyErrorBody": "Foto anda tidak terjejas.",
-  "settingsPolicyOffline": "Tiada rangkaian, jadi dasar privasi belum dapat dibuka."
+  "settingsPolicyOffline": "Tiada rangkaian, jadi dasar privasi belum dapat dibuka.",
+  "languageTitle": "Bahasa",
+  "languageSystem": "Lalai sistem"
 }

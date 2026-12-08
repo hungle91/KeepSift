@@ -391,17 +391,20 @@ Chọn bản dịch (kiểm trên emulator API 37, đặt ngôn ngữ theo từn
 | Locale hệ thống đưa xuống | Flutter | Native `values-*` |
 |---|---|---|
 | `zh-Hant`, `zh-Hant-TW`, `zh-Hant-HK`, `zh-Hant-MO`, `zh-TW` | `zh_Hant_TW` | `values-b+zh+Hant+TW` |
-| `zh-HK`, `zh-MO` (không có script) | `zh_Hant_TW` (nhờ `lib/main.dart`) | `values-b+zh+Hant+TW` |
+| `zh-HK`, `zh-MO` (không có script) | `zh_Hant_TW` (nhờ `lib/logic/app_languages.dart`) | `values-b+zh+Hant+TW` |
 | `zh`, `zh-CN`, `zh-Hans-CN` | `zh` | `values-b+zh+Hans` |
 | `id-ID`, `in-ID` (Android đổi thành `id-ID`) | `id` | `values-in` |
 
-Riêng `zh-HK` và `zh-MO`, Flutter mặc định chọn giản thể, lệch với native; `lib/main.dart` thêm script `Hant` trước khi chọn, chỉ cho mục tiếng Trung đầu tiên trong danh sách ngôn ngữ.
+Riêng `zh-HK` và `zh-MO`, Flutter mặc định chọn giản thể, lệch với native; `resolveLocale` trong `lib/logic/app_languages.dart` thêm script `Hant` trước khi chọn, chỉ cho mục tiếng Trung đầu tiên trong danh sách ngôn ngữ.
 
 ### 16.2 Cơ chế chọn ngôn ngữ
 
 - Mặc định theo ngôn ngữ hệ thống; nếu hệ thống không thuộc 20 ngôn ngữ → **`en`**. Thứ tự dự phòng: khớp đầy đủ → khớp ngôn ngữ (+script) → `en`.
 - Settings → **Ngôn ngữ**: danh sách 20 ngôn ngữ hiển thị bằng *tên bản địa* (cột 4), mục đầu "Theo hệ thống". Chọn xong áp dụng ngay, không khởi động lại thủ công.
-- Android 13+: khai báo `android:localeConfig` (`res/xml/locales_config.xml`) để hệ thống hiện KeepSift trong "Ngôn ngữ ứng dụng" của Cài đặt; Android thấp hơn dùng `AppCompatDelegate.setApplicationLocales` và `AppLocalesMetadataHolderService` (Avast khai báo đúng service này `[REA]`). Lựa chọn trong app và trong hệ thống phải đồng bộ một nguồn: dùng API ngôn ngữ ứng dụng của Android làm nguồn sự thật, Flutter đọc từ đó.
+- Android 13+: khai báo `android:localeConfig` (`res/xml/locales_config.xml`) để hệ thống hiện KeepSift trong "Ngôn ngữ ứng dụng" của Cài đặt. Lựa chọn trong app và trong hệ thống đồng bộ một nguồn: `LocaleManager.applicationLocales` là nguồn sự thật, Flutter đọc từ đó.
+- Android 11–12 không có `LocaleManager`. `MainActivity` là `FlutterActivity`, không phải `AppCompatActivity`, nên `AppCompatDelegate.setApplicationLocales` chỉ lưu mà không áp dụng; app không dùng appcompat mà tự lưu tag trong `SharedPreferences` (`app_locale`). Khi máy lên Android 13, lần đọc đầu chuyển tag đó sang `LocaleManager` (nếu hệ thống chưa có lựa chọn) rồi xoá.
+- Cài đặt nằm ở `core/locale/AppLocale.kt`; cầu là `CoreHostApi.appLocale`/`setAppLocale` với tag BCP-47 như trong `locales_config.xml`, null là theo hệ thống. `main()` đọc tag trước khung hình đầu; `LocaleViewModel` đặt `MaterialApp.locale` và đọc lại khi locale đổi hoặc app resume (người dùng đổi trong Cài đặt hệ thống). Manifest khai `configChanges` có `locale|layoutDirection` nên đổi ngôn ngữ không tạo lại activity `[HYP: chưa thử trên emulator và máy hãng]`.
+- Chuỗi native (thông báo N01) trên Android 11–12 lấy từ context đã đặt locale (`AppLocale.localized`); Android 13+ tự theo ngôn ngữ app.
 - **AAB: tắt tách gói theo ngôn ngữ** (`bundle { language { enableSplit = false } }`) để người dùng chọn được ngôn ngữ không có trên danh sách ngôn ngữ thiết bị. Đánh đổi: tăng kích thước tải vài trăm KB `[HYP]`.
 - Tên thương hiệu **KeepSift không dịch**; tiêu đề và mô tả trên Play có bản địa hoá riêng (§16.6).
 

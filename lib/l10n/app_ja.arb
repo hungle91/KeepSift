@@ -204,5 +204,7 @@
   "historyEmptyBody": "削除や復元をするたびにここへ記録されます。",
   "historyErrorTitle": "履歴を読み込めませんでした",
   "historyErrorBody": "写真には影響ありません。",
-  "settingsPolicyOffline": "ネットワークに接続されていないため、プライバシーポリシーを開けません。"
+  "settingsPolicyOffline": "ネットワークに接続されていないため、プライバシーポリシーを開けません。",
+  "languageTitle": "言語",
+  "languageSystem": "システムのデフォルト"
 }

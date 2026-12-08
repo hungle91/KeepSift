@@ -204,5 +204,7 @@
   "historyEmptyBody": "Setiap penghapusan atau pemulihan dicatat di sini.",
   "historyErrorTitle": "Tidak dapat membaca riwayat",
   "historyErrorBody": "Foto Anda tidak terpengaruh.",
-  "settingsPolicyOffline": "Tidak ada jaringan, jadi kebijakan privasi belum bisa dibuka."
+  "settingsPolicyOffline": "Tidak ada jaringan, jadi kebijakan privasi belum bisa dibuka.",
+  "languageTitle": "Bahasa",
+  "languageSystem": "Default sistem"
 }

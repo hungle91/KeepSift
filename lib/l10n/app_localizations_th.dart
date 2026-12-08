@@ -940,4 +940,10 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get settingsPolicyOffline =>
       'ไม่มีเครือข่าย จึงยังเปิดนโยบายความเป็นส่วนตัวไม่ได้';
+
+  @override
+  String get languageTitle => 'ภาษา';
+
+  @override
+  String get languageSystem => 'ค่าเริ่มต้นของระบบ';
 }

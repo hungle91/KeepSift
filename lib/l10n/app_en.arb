@@ -1241,5 +1241,13 @@
   "settingsPolicyOffline": "No network, so the privacy policy can’t open yet.",
   "@settingsPolicyOffline": {
     "description": "Notice on the settings screen when the privacy policy cannot open because the phone has no network; a Try again button sits under it. Wraps. Max 70 characters."
+  },
+  "languageTitle": "Language",
+  "@languageTitle": {
+    "description": "Settings row, and title of the screen it opens, where the user picks the app language. Max 30 characters."
+  },
+  "languageSystem": "System default",
+  "@languageSystem": {
+    "description": "First choice on the language screen, and the settings row subtitle while it is picked: the app follows the phone language. Max 40 characters."
   }
 }

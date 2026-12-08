@@ -204,5 +204,7 @@
   "historyEmptyBody": "ทุกครั้งที่ลบหรือกู้คืนจะบันทึกไว้ที่นี่",
   "historyErrorTitle": "อ่านประวัติไม่ได้",
   "historyErrorBody": "รูปภาพของคุณไม่ได้รับผลกระทบ",
-  "settingsPolicyOffline": "ไม่มีเครือข่าย จึงยังเปิดนโยบายความเป็นส่วนตัวไม่ได้"
+  "settingsPolicyOffline": "ไม่มีเครือข่าย จึงยังเปิดนโยบายความเป็นส่วนตัวไม่ได้",
+  "languageTitle": "ภาษา",
+  "languageSystem": "ค่าเริ่มต้นของระบบ"
 }

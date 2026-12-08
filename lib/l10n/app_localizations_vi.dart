@@ -944,4 +944,10 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get settingsPolicyOffline =>
       'Không có mạng nên chưa mở được chính sách quyền riêng tư.';
+
+  @override
+  String get languageTitle => 'Ngôn ngữ';
+
+  @override
+  String get languageSystem => 'Theo hệ thống';
 }

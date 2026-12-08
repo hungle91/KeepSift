@@ -916,6 +916,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsPolicyOffline => '没有网络，暂时无法打开隐私政策。';
+
+  @override
+  String get languageTitle => '语言';
+
+  @override
+  String get languageSystem => '跟随系统';
 }
 
 /// The translations for Chinese, as used in Taiwan, using the Han script (`zh_Hant_TW`).
@@ -1829,4 +1835,10 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get settingsPolicyOffline => '沒有網路，暫時無法開啟隱私權政策。';
+
+  @override
+  String get languageTitle => '語言';
+
+  @override
+  String get languageSystem => '跟隨系統';
 }

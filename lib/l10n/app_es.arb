@@ -204,5 +204,7 @@
   "historyEmptyBody": "Cada eliminación o restauración se anota aquí.",
   "historyErrorTitle": "No se pudo leer el historial",
   "historyErrorBody": "Tus fotos no se han visto afectadas.",
-  "settingsPolicyOffline": "Sin red, así que aún no se puede abrir la política de privacidad."
+  "settingsPolicyOffline": "Sin red, así que aún no se puede abrir la política de privacidad.",
+  "languageTitle": "Idioma",
+  "languageSystem": "Predeterminado del sistema"
 }

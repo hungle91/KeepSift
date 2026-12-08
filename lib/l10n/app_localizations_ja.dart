@@ -916,4 +916,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsPolicyOffline => 'ネットワークに接続されていないため、プライバシーポリシーを開けません。';
+
+  @override
+  String get languageTitle => '言語';
+
+  @override
+  String get languageSystem => 'システムのデフォルト';
 }

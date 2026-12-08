@@ -996,4 +996,10 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get settingsPolicyOffline =>
       'Ağ yok, bu yüzden gizlilik politikası henüz açılamıyor.';
+
+  @override
+  String get languageTitle => 'Dil';
+
+  @override
+  String get languageSystem => 'Sistem varsayılanı';
 }

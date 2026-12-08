@@ -952,4 +952,10 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get settingsPolicyOffline =>
       'Tiada rangkaian, jadi dasar privasi belum dapat dibuka.';
+
+  @override
+  String get languageTitle => 'Bahasa';
+
+  @override
+  String get languageSystem => 'Lalai sistem';
 }

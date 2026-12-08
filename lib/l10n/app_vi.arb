@@ -204,5 +204,7 @@
   "historyEmptyBody": "Mỗi lần xoá hoặc khôi phục sẽ được ghi ở đây.",
   "historyErrorTitle": "Không đọc được lịch sử",
   "historyErrorBody": "Ảnh của bạn không bị ảnh hưởng.",
-  "settingsPolicyOffline": "Không có mạng nên chưa mở được chính sách quyền riêng tư."
+  "settingsPolicyOffline": "Không có mạng nên chưa mở được chính sách quyền riêng tư.",
+  "languageTitle": "Ngôn ngữ",
+  "languageSystem": "Theo hệ thống"
 }

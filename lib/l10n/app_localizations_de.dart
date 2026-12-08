@@ -1003,4 +1003,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingsPolicyOffline =>
       'Kein Netz, daher lässt sich die Datenschutzerklärung nicht öffnen.';
+
+  @override
+  String get languageTitle => 'Sprache';
+
+  @override
+  String get languageSystem => 'Systemsprache';
 }

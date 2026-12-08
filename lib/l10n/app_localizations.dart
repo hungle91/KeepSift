@@ -1378,6 +1378,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No network, so the privacy policy can’t open yet.'**
   String get settingsPolicyOffline;
+
+  /// Settings row, and title of the screen it opens, where the user picks the app language. Max 30 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get languageTitle;
+
+  /// First choice on the language screen, and the settings row subtitle while it is picked: the app follows the phone language. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'System default'**
+  String get languageSystem;
 }
 
 class _AppLocalizationsDelegate

@@ -993,6 +993,12 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsPolicyOffline =>
       'No network, so the privacy policy can’t open yet.';
+
+  @override
+  String get languageTitle => 'Language';
+
+  @override
+  String get languageSystem => 'System default';
 }
 
 /// The translations for English (`en_XA`).
@@ -1995,4 +2001,10 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
   @override
   String get settingsPolicyOffline =>
       '[Ñö ñéţŵöŕķ, šö ţĥé þŕîṽåçý þöļîçý çåñ’ţ öþéñ ýéţ.~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get languageTitle => '[Ļåñĝûåĝé~]';
+
+  @override
+  String get languageSystem => '[Šýšţéɱ ðéƒåûļţ~~~]';
 }

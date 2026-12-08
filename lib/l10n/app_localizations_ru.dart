@@ -1055,4 +1055,10 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get settingsPolicyOffline =>
       'Нет сети, поэтому политику конфиденциальности пока не открыть.';
+
+  @override
+  String get languageTitle => 'Язык';
+
+  @override
+  String get languageSystem => 'Как в системе';
 }

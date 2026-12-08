@@ -1108,4 +1108,10 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get settingsPolicyOffline =>
       'لا يوجد اتصال بالشبكة، لذا تعذّر فتح سياسة الخصوصية.';
+
+  @override
+  String get languageTitle => 'اللغة';
+
+  @override
+  String get languageSystem => 'لغة النظام';
 }

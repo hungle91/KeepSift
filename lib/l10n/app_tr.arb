@@ -204,5 +204,7 @@
   "historyEmptyBody": "Her silme veya geri yükleme burada kaydedilir.",
   "historyErrorTitle": "Geçmiş okunamadı",
   "historyErrorBody": "Fotoğraflarına dokunulmadı.",
-  "settingsPolicyOffline": "Ağ yok, bu yüzden gizlilik politikası henüz açılamıyor."
+  "settingsPolicyOffline": "Ağ yok, bu yüzden gizlilik politikası henüz açılamıyor.",
+  "languageTitle": "Dil",
+  "languageSystem": "Sistem varsayılanı"
 }

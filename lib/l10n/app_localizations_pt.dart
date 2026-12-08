@@ -1031,4 +1031,10 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get settingsPolicyOffline =>
       'Sem rede, então ainda não dá para abrir a política de privacidade.';
+
+  @override
+  String get languageTitle => 'Idioma';
+
+  @override
+  String get languageSystem => 'Padrão do sistema';
 }

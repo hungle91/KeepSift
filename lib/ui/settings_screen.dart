@@ -2,8 +2,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../l10n/app_localizations.dart';
+import '../logic/locale_view_model.dart';
 import '../logic/settings_view_model.dart';
 import 'history_screen.dart';
+import 'language_screen.dart';
 import 'status_banner.dart';
 import 'theme.dart';
 
@@ -41,6 +43,7 @@ class _SettingsScreenState extends State<SettingsScreen>
     final l10n = AppLocalizations.of(context);
     // Null only when a test builds the app without settings.
     final model = context.watch<SettingsViewModel?>();
+    final language = context.watch<LocaleViewModel>().language;
     return Scaffold(
       appBar: AppBar(title: Text(l10n.navSettings)),
       body: model == null
@@ -62,6 +65,14 @@ class _SettingsScreenState extends State<SettingsScreen>
                     ),
                   ),
                 _Row(
+                  title: l10n.languageTitle,
+                  subtitle: language == null
+                      ? Text(l10n.languageSystem)
+                      : LanguageName(language),
+                  onTap: () =>
+                      Navigator.of(context).push(LanguageScreen.page()),
+                ),
+                _Row(
                   title: l10n.historyTitle,
                   onTap: () => Navigator.of(context).push(HistoryScreen.page()),
                 ),
@@ -79,15 +90,17 @@ class _SettingsScreenState extends State<SettingsScreen>
 }
 
 class _Row extends StatelessWidget {
-  const _Row({required this.title, required this.onTap});
+  const _Row({required this.title, this.subtitle, required this.onTap});
 
   final String title;
+  final Widget? subtitle;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) => ListTile(
     minTileHeight: 64,
     title: Text(title),
+    subtitle: subtitle,
     trailing: const Icon(Icons.chevron_right),
     onTap: onTap,
   );

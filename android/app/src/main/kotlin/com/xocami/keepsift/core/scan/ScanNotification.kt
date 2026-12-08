@@ -14,6 +14,7 @@ import com.xocami.keepsift.MainActivity
 import com.xocami.keepsift.R
 import com.xocami.keepsift.core.ScanProgress
 import com.xocami.keepsift.core.ScanStage
+import com.xocami.keepsift.core.locale.AppLocale
 import java.text.NumberFormat
 
 private const val TAG = "ScanNotification"
@@ -35,7 +36,7 @@ class ScanNotification(
 
     override fun start() {
         manager.createNotificationChannel(
-            NotificationChannel(CHANNEL, context.getString(R.string.scanNotificationChannel), NotificationManager.IMPORTANCE_LOW),
+            NotificationChannel(CHANNEL, AppLocale.localized(context).getString(R.string.scanNotificationChannel), NotificationManager.IMPORTANCE_LOW),
         )
         started = try {
             context.startForegroundService(service)
@@ -80,26 +81,27 @@ class ScanNotification(
             .setAction(ACTION_OPEN_SCAN)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
         val cancel = Intent(service).setAction(ScanService.ACTION_CANCEL)
+        val strings = AppLocale.localized(context)
         val builder = Notification.Builder(context, CHANNEL)
             .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle(context.getString(R.string.scanNotificationTitle))
+            .setContentTitle(strings.getString(R.string.scanNotificationTitle))
             .setOngoing(true)
             .setOnlyAlertOnce(true)
             .setContentIntent(PendingIntent.getActivity(context, 0, open, PendingIntent.FLAG_IMMUTABLE))
             .addAction(
                 Notification.Action.Builder(
                     null,
-                    context.getString(R.string.scanCancelButton),
+                    strings.getString(R.string.scanCancelButton),
                     PendingIntent.getService(context, 0, cancel, PendingIntent.FLAG_IMMUTABLE),
                 ).build(),
             )
         if (progress == null) return builder.setProgress(0, 0, true).build()
-        val stage = context.getString(stageName(progress.stage))
+        val stage = strings.getString(stageName(progress.stage))
         if (progress.total <= 0) return builder.setContentText(stage).setProgress(0, 0, true).build()
-        val format = NumberFormat.getIntegerInstance(context.resources.configuration.locales[0])
+        val format = NumberFormat.getIntegerInstance(strings.resources.configuration.locales[0])
         return builder
             .setContentText(
-                context.getString(R.string.scanNotificationProgress, stage, format.format(progress.done), format.format(progress.total)),
+                strings.getString(R.string.scanNotificationProgress, stage, format.format(progress.done), format.format(progress.total)),
             )
             .setProgress(progress.total.toInt(), progress.done.toInt(), false)
             .build()

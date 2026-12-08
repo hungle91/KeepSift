@@ -954,4 +954,10 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get settingsPolicyOffline =>
       'Tidak ada jaringan, jadi kebijakan privasi belum bisa dibuka.';
+
+  @override
+  String get languageTitle => 'Bahasa';
+
+  @override
+  String get languageSystem => 'Default sistem';
 }
