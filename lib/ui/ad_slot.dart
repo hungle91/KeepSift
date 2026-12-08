@@ -5,6 +5,7 @@ import '../data/consent_client.dart';
 import '../l10n/app_localizations.dart';
 import '../logic/ads_service.dart';
 import '../logic/entitlement_view_model.dart';
+import '../logic/results_view_model.dart';
 import '../logic/scan_view_model.dart';
 import 'theme.dart';
 
@@ -33,7 +34,8 @@ class _AdSlotState extends State<AdSlot> {
         ads != null &&
         ads.adsReady &&
         !(context.watch<EntitlementViewModel?>()?.isPro ?? false) &&
-        !context.watch<ScanViewModel>().running;
+        !context.watch<ScanViewModel>().running &&
+        !context.watch<ResultsViewModel>().cleaning;
     if (!eligible) {
       _release();
     } else if (_banner == null && !_failed) {
