@@ -946,4 +946,15 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get languageSystem => 'ค่าเริ่มต้นของระบบ';
+
+  @override
+  String get translationReportTitle => 'แจ้งคำแปลผิด';
+
+  @override
+  String get translationReportSubject => 'คำแปลผิดใน KeepSift';
+
+  @override
+  String translationReportBody(String language, String version) {
+    return 'หน้าจอ:\n\nข้อความที่ผิด:\n\nข้อความที่ควรเป็น:\n\n---\nภาษาของแอป: $language\nเวอร์ชันแอป: $version';
+  }
 }

@@ -1245,6 +1245,8 @@ interface CoreHostApi {
   fun appLocale(): String?
   /** Null follows the system. */
   fun setAppLocale(tag: String?)
+  /** `versionName (versionCode)`, for the translation report (§16.7). */
+  fun appVersion(): String
 
   companion object {
     /** The codec used by CoreHostApi. */
@@ -1533,6 +1535,21 @@ interface CoreHostApi {
             val wrapped: List<Any?> = try {
               api.setAppLocale(tagArg)
               listOf(null)
+            } catch (exception: Throwable) {
+              CoreApiPigeonUtils.wrapError(exception)
+            }
+            reply.reply(wrapped)
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.keepsift.CoreHostApi.appVersion$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { _, reply ->
+            val wrapped: List<Any?> = try {
+              listOf(api.appVersion())
             } catch (exception: Throwable) {
               CoreApiPigeonUtils.wrapError(exception)
             }

@@ -206,5 +206,8 @@
   "historyErrorBody": "Ваши фотографии не затронуты.",
   "settingsPolicyOffline": "Нет сети, поэтому политику конфиденциальности пока не открыть.",
   "languageTitle": "Язык",
-  "languageSystem": "Как в системе"
+  "languageSystem": "Как в системе",
+  "translationReportTitle": "Сообщить об ошибке перевода",
+  "translationReportSubject": "Ошибка перевода в KeepSift",
+  "translationReportBody": "Экран:\n\nНеверный текст:\n\nКак лучше:\n\n---\nЯзык приложения: {language}\nВерсия приложения: {version}"
 }

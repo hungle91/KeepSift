@@ -206,5 +206,8 @@
   "historyErrorBody": "사진에는 영향이 없습니다.",
   "settingsPolicyOffline": "네트워크에 연결되지 않아 개인정보 처리방침을 열 수 없습니다.",
   "languageTitle": "언어",
-  "languageSystem": "시스템 기본값"
+  "languageSystem": "시스템 기본값",
+  "translationReportTitle": "번역 오류 신고",
+  "translationReportSubject": "KeepSift 번역 오류",
+  "translationReportBody": "화면:\n\n잘못된 문구:\n\n더 나은 문구:\n\n---\n앱 언어: {language}\n앱 버전: {version}"
 }

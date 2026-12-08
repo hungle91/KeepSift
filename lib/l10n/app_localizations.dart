@@ -1390,6 +1390,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'System default'**
   String get languageSystem;
+
+  /// Settings row that opens an email to report a wrong or awkward translation. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a translation error'**
+  String get translationReportTitle;
+
+  /// Subject of the email the translation report row opens. Keep the app name KeepSift untranslated. Max 60 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'KeepSift translation error'**
+  String get translationReportSubject;
+
+  /// Body of the email the translation report row opens: labels the user fills in, then the app language tag and version filled in by the app. Keep the line breaks and the --- line.
+  ///
+  /// In en, this message translates to:
+  /// **'Screen:\n\nText that is wrong:\n\nBetter text:\n\n---\nApp language: {language}\nApp version: {version}'**
+  String translationReportBody(String language, String version);
 }
 
 class _AppLocalizationsDelegate

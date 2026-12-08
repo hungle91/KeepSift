@@ -1009,4 +1009,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get languageSystem => 'Systemsprache';
+
+  @override
+  String get translationReportTitle => 'Übersetzungsfehler melden';
+
+  @override
+  String get translationReportSubject => 'KeepSift-Übersetzungsfehler';
+
+  @override
+  String translationReportBody(String language, String version) {
+    return 'Bildschirm:\n\nFalscher Text:\n\nBesserer Text:\n\n---\nApp-Sprache: $language\nApp-Version: $version';
+  }
 }

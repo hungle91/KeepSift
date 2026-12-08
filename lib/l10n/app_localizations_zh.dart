@@ -922,6 +922,17 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get languageSystem => '跟随系统';
+
+  @override
+  String get translationReportTitle => '报告翻译错误';
+
+  @override
+  String get translationReportSubject => 'KeepSift 翻译错误';
+
+  @override
+  String translationReportBody(String language, String version) {
+    return '页面：\n\n有误的文字：\n\n建议改为：\n\n---\n应用语言：$language\n应用版本：$version';
+  }
 }
 
 /// The translations for Chinese, as used in Taiwan, using the Han script (`zh_Hant_TW`).
@@ -1841,4 +1852,15 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get languageSystem => '跟隨系統';
+
+  @override
+  String get translationReportTitle => '回報翻譯錯誤';
+
+  @override
+  String get translationReportSubject => 'KeepSift 翻譯錯誤';
+
+  @override
+  String translationReportBody(String language, String version) {
+    return '畫面：\n\n有誤的文字：\n\n建議改為：\n\n---\n應用程式語言：$language\n應用程式版本：$version';
+  }
 }

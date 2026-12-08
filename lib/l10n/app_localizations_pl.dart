@@ -1067,4 +1067,15 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get languageSystem => 'Domyślny systemowy';
+
+  @override
+  String get translationReportTitle => 'Zgłoś błąd tłumaczenia';
+
+  @override
+  String get translationReportSubject => 'Błąd tłumaczenia w KeepSift';
+
+  @override
+  String translationReportBody(String language, String version) {
+    return 'Ekran:\n\nBłędny tekst:\n\nLepszy tekst:\n\n---\nJęzyk aplikacji: $language\nWersja aplikacji: $version';
+  }
 }

@@ -996,4 +996,15 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get languageSystem => 'सिस्टम डिफ़ॉल्ट';
+
+  @override
+  String get translationReportTitle => 'अनुवाद की गलती बताएं';
+
+  @override
+  String get translationReportSubject => 'KeepSift अनुवाद की गलती';
+
+  @override
+  String translationReportBody(String language, String version) {
+    return 'स्क्रीन:\n\nगलत टेक्स्ट:\n\nबेहतर टेक्स्ट:\n\n---\nऐप की भाषा: $language\nऐप का वर्शन: $version';
+  }
 }

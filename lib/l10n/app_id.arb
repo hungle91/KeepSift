@@ -206,5 +206,8 @@
   "historyErrorBody": "Foto Anda tidak terpengaruh.",
   "settingsPolicyOffline": "Tidak ada jaringan, jadi kebijakan privasi belum bisa dibuka.",
   "languageTitle": "Bahasa",
-  "languageSystem": "Default sistem"
+  "languageSystem": "Default sistem",
+  "translationReportTitle": "Laporkan kesalahan terjemahan",
+  "translationReportSubject": "Kesalahan terjemahan KeepSift",
+  "translationReportBody": "Layar:\n\nTeks yang salah:\n\nTeks yang lebih baik:\n\n---\nBahasa aplikasi: {language}\nVersi aplikasi: {version}"
 }

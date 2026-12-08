@@ -27,6 +27,7 @@ final switchFinder = find.byType(Switch);
 final policy = find.text('Privacy policy');
 final history = find.text('Cleanup history');
 final language = find.text('Language');
+final report = find.text('Report a translation error');
 final banner = find.text('No network, so the privacy policy can’t open yet.');
 
 Future<void> openSettings(
@@ -79,10 +80,11 @@ void main() {
       SettingsRepository(prefs),
       isOnline: () async => online,
       openUrl: (uri) async => opened.add(uri),
+      appVersion: () async => '1.0.0 (1)',
     );
   });
 
-  testWidgets('shows the four shipped rows and nothing else', (tester) async {
+  testWidgets('shows the five shipped rows and nothing else', (tester) async {
     await openSettings(tester);
 
     expect(find.text('Settings'), findsOneWidget);
@@ -96,7 +98,13 @@ void main() {
     expect(history, findsOneWidget);
     expect(find.text('Send anonymous data'), findsOneWidget);
     expect(policy, findsOneWidget);
-    expect(find.byType(ListTile), findsNWidgets(4));
+    expect(report, findsOneWidget);
+    expect(
+      tester.getTopLeft(report).dy,
+      greaterThan(tester.getTopLeft(policy).dy),
+      reason: 'the translation report comes last',
+    );
+    expect(find.byType(ListTile), findsNWidgets(5));
     expect(banner, findsNothing);
     expect(tester.widget<Switch>(switchFinder).value, isFalse);
   });
@@ -138,6 +146,23 @@ void main() {
     await tester.pump();
 
     expect(opened, [Uri.parse(privacyPolicyUrl)]);
+    expect(banner, findsNothing);
+  });
+
+  testWidgets('the translation report opens an email, online or not', (
+    tester,
+  ) async {
+    online = false;
+    await openSettings(tester, locale: const Locale('vi'));
+    await tester.tap(find.text('Báo lỗi bản dịch'));
+    await tester.pump();
+
+    final uri = opened.single;
+    expect(uri.scheme, 'mailto');
+    expect(
+      Uri.splitQueryString(uri.query)['body'],
+      contains('Ngôn ngữ app: vi'),
+    );
     expect(banner, findsNothing);
   });
 

@@ -206,5 +206,8 @@
   "historyErrorBody": "写真には影響ありません。",
   "settingsPolicyOffline": "ネットワークに接続されていないため、プライバシーポリシーを開けません。",
   "languageTitle": "言語",
-  "languageSystem": "システムのデフォルト"
+  "languageSystem": "システムのデフォルト",
+  "translationReportTitle": "翻訳の誤りを報告",
+  "translationReportSubject": "KeepSift の翻訳の誤り",
+  "translationReportBody": "画面:\n\n誤っている文言:\n\n正しい文言:\n\n---\nアプリの言語: {language}\nアプリのバージョン: {version}"
 }

@@ -206,5 +206,8 @@
   "historyErrorBody": "รูปภาพของคุณไม่ได้รับผลกระทบ",
   "settingsPolicyOffline": "ไม่มีเครือข่าย จึงยังเปิดนโยบายความเป็นส่วนตัวไม่ได้",
   "languageTitle": "ภาษา",
-  "languageSystem": "ค่าเริ่มต้นของระบบ"
+  "languageSystem": "ค่าเริ่มต้นของระบบ",
+  "translationReportTitle": "แจ้งคำแปลผิด",
+  "translationReportSubject": "คำแปลผิดใน KeepSift",
+  "translationReportBody": "หน้าจอ:\n\nข้อความที่ผิด:\n\nข้อความที่ควรเป็น:\n\n---\nภาษาของแอป: {language}\nเวอร์ชันแอป: {version}"
 }

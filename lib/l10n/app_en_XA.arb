@@ -206,5 +206,8 @@
   "historyErrorBody": "[Ýöûŕ þĥöţöš åŕé ñöţ åƒƒéçţéð.~~~~~~~~~]",
   "settingsPolicyOffline": "[Ñö ñéţŵöŕķ, šö ţĥé þŕîṽåçý þöļîçý çåñ’ţ öþéñ ýéţ.~~~~~~~~~~~~~~~~]",
   "languageTitle": "[Ļåñĝûåĝé~]",
-  "languageSystem": "[Šýšţéɱ ðéƒåûļţ~~~]"
+  "languageSystem": "[Šýšţéɱ ðéƒåûļţ~~~]",
+  "translationReportTitle": "[Ŕéþöŕţ å ţŕåñšļåţîöñ éŕŕöŕ~~~~~~~~]",
+  "translationReportSubject": "[ĶééþŠîƒţ ţŕåñšļåţîöñ éŕŕöŕ~~~~~~~~]",
+  "translationReportBody": "[Šçŕééñ:\n\nŢéẋţ ţĥåţ îš ŵŕöñĝ:\n\nƁéţţéŕ ţéẋţ:\n\n---\nÅþþ ļåñĝûåĝé: {language}\nÅþþ ṽéŕšîöñ: {version}~~~~~~~~~~~~~~~~~~~~~~~~~]"
 }

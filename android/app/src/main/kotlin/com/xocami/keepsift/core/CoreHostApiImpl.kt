@@ -71,5 +71,8 @@ class CoreHostApiImpl(
 
     override fun setAppLocale(tag: String?) = AppLocale.set(context, tag)
 
+    override fun appVersion(): String =
+        context.packageManager.getPackageInfo(context.packageName, 0).let { "${it.versionName ?: "?"} (${it.longVersionCode})" }
+
     private fun unimplemented(): Nothing = throw FlutterError("unimplemented", "Not implemented yet", null)
 }

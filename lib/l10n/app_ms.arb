@@ -206,5 +206,8 @@
   "historyErrorBody": "Foto anda tidak terjejas.",
   "settingsPolicyOffline": "Tiada rangkaian, jadi dasar privasi belum dapat dibuka.",
   "languageTitle": "Bahasa",
-  "languageSystem": "Lalai sistem"
+  "languageSystem": "Lalai sistem",
+  "translationReportTitle": "Laporkan ralat terjemahan",
+  "translationReportSubject": "Ralat terjemahan KeepSift",
+  "translationReportBody": "Skrin:\n\nTeks yang salah:\n\nTeks yang lebih baik:\n\n---\nBahasa apl: {language}\nVersi apl: {version}"
 }

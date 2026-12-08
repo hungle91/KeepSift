@@ -206,5 +206,8 @@
   "historyErrorBody": "Deine Fotos sind nicht betroffen.",
   "settingsPolicyOffline": "Kein Netz, daher lässt sich die Datenschutzerklärung nicht öffnen.",
   "languageTitle": "Sprache",
-  "languageSystem": "Systemsprache"
+  "languageSystem": "Systemsprache",
+  "translationReportTitle": "Übersetzungsfehler melden",
+  "translationReportSubject": "KeepSift-Übersetzungsfehler",
+  "translationReportBody": "Bildschirm:\n\nFalscher Text:\n\nBesserer Text:\n\n---\nApp-Sprache: {language}\nApp-Version: {version}"
 }

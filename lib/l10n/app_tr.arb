@@ -206,5 +206,8 @@
   "historyErrorBody": "Fotoğraflarına dokunulmadı.",
   "settingsPolicyOffline": "Ağ yok, bu yüzden gizlilik politikası henüz açılamıyor.",
   "languageTitle": "Dil",
-  "languageSystem": "Sistem varsayılanı"
+  "languageSystem": "Sistem varsayılanı",
+  "translationReportTitle": "Çeviri hatası bildir",
+  "translationReportSubject": "KeepSift çeviri hatası",
+  "translationReportBody": "Ekran:\n\nHatalı metin:\n\nDaha iyi metin:\n\n---\nUygulama dili: {language}\nUygulama sürümü: {version}"
 }

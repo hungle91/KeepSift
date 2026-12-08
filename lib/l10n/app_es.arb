@@ -206,5 +206,8 @@
   "historyErrorBody": "Tus fotos no se han visto afectadas.",
   "settingsPolicyOffline": "Sin red, así que aún no se puede abrir la política de privacidad.",
   "languageTitle": "Idioma",
-  "languageSystem": "Predeterminado del sistema"
+  "languageSystem": "Predeterminado del sistema",
+  "translationReportTitle": "Informar de un error de traducción",
+  "translationReportSubject": "Error de traducción en KeepSift",
+  "translationReportBody": "Pantalla:\n\nTexto incorrecto:\n\nTexto mejor:\n\n---\nIdioma de la app: {language}\nVersión de la app: {version}"
 }

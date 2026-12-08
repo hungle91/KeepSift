@@ -1061,4 +1061,15 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get languageSystem => 'Как в системе';
+
+  @override
+  String get translationReportTitle => 'Сообщить об ошибке перевода';
+
+  @override
+  String get translationReportSubject => 'Ошибка перевода в KeepSift';
+
+  @override
+  String translationReportBody(String language, String version) {
+    return 'Экран:\n\nНеверный текст:\n\nКак лучше:\n\n---\nЯзык приложения: $language\nВерсия приложения: $version';
+  }
 }

@@ -1114,4 +1114,15 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get languageSystem => 'لغة النظام';
+
+  @override
+  String get translationReportTitle => 'الإبلاغ عن خطأ في الترجمة';
+
+  @override
+  String get translationReportSubject => 'خطأ في ترجمة KeepSift';
+
+  @override
+  String translationReportBody(String language, String version) {
+    return 'الشاشة:\n\nالنص الخاطئ:\n\nالنص الأفضل:\n\n---\nلغة التطبيق: $language\nإصدار التطبيق: $version';
+  }
 }

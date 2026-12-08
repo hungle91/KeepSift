@@ -924,4 +924,15 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get languageSystem => '시스템 기본값';
+
+  @override
+  String get translationReportTitle => '번역 오류 신고';
+
+  @override
+  String get translationReportSubject => 'KeepSift 번역 오류';
+
+  @override
+  String translationReportBody(String language, String version) {
+    return '화면:\n\n잘못된 문구:\n\n더 나은 문구:\n\n---\n앱 언어: $language\n앱 버전: $version';
+  }
 }

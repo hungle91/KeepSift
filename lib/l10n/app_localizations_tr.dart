@@ -1002,4 +1002,15 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get languageSystem => 'Sistem varsayılanı';
+
+  @override
+  String get translationReportTitle => 'Çeviri hatası bildir';
+
+  @override
+  String get translationReportSubject => 'KeepSift çeviri hatası';
+
+  @override
+  String translationReportBody(String language, String version) {
+    return 'Ekran:\n\nHatalı metin:\n\nDaha iyi metin:\n\n---\nUygulama dili: $language\nUygulama sürümü: $version';
+  }
 }

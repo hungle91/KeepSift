@@ -206,5 +206,8 @@
   "historyErrorBody": "आपकी फ़ोटो पर कोई असर नहीं पड़ा।",
   "settingsPolicyOffline": "नेटवर्क नहीं है, इसलिए गोपनीयता नीति अभी नहीं खुल सकती।",
   "languageTitle": "भाषा",
-  "languageSystem": "सिस्टम डिफ़ॉल्ट"
+  "languageSystem": "सिस्टम डिफ़ॉल्ट",
+  "translationReportTitle": "अनुवाद की गलती बताएं",
+  "translationReportSubject": "KeepSift अनुवाद की गलती",
+  "translationReportBody": "स्क्रीन:\n\nगलत टेक्स्ट:\n\nबेहतर टेक्स्ट:\n\n---\nऐप की भाषा: {language}\nऐप का वर्शन: {version}"
 }

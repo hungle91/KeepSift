@@ -1036,4 +1036,15 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get languageSystem => 'Predeterminado del sistema';
+
+  @override
+  String get translationReportTitle => 'Informar de un error de traducción';
+
+  @override
+  String get translationReportSubject => 'Error de traducción en KeepSift';
+
+  @override
+  String translationReportBody(String language, String version) {
+    return 'Pantalla:\n\nTexto incorrecto:\n\nTexto mejor:\n\n---\nIdioma de la app: $language\nVersión de la app: $version';
+  }
 }

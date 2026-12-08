@@ -206,5 +206,8 @@
   "historyErrorBody": "Je foto’s zijn niet aangetast.",
   "settingsPolicyOffline": "Geen netwerk, dus het privacybeleid kan nog niet worden geopend.",
   "languageTitle": "Taal",
-  "languageSystem": "Systeemstandaard"
+  "languageSystem": "Systeemstandaard",
+  "translationReportTitle": "Vertaalfout melden",
+  "translationReportSubject": "Vertaalfout in KeepSift",
+  "translationReportBody": "Scherm:\n\nFoute tekst:\n\nBetere tekst:\n\n---\nApp-taal: {language}\nApp-versie: {version}"
 }

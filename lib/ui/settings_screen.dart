@@ -83,6 +83,10 @@ class _SettingsScreenState extends State<SettingsScreen>
                   onChanged: model.setAnalytics,
                 ),
                 _Row(title: l10n.onboardingPolicyLink, onTap: model.openPolicy),
+                _Row(
+                  title: l10n.translationReportTitle,
+                  onTap: () => model.reportTranslation(l10n),
+                ),
               ],
             ),
     );

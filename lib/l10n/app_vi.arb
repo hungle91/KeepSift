@@ -206,5 +206,8 @@
   "historyErrorBody": "Ảnh của bạn không bị ảnh hưởng.",
   "settingsPolicyOffline": "Không có mạng nên chưa mở được chính sách quyền riêng tư.",
   "languageTitle": "Ngôn ngữ",
-  "languageSystem": "Theo hệ thống"
+  "languageSystem": "Theo hệ thống",
+  "translationReportTitle": "Báo lỗi bản dịch",
+  "translationReportSubject": "Lỗi bản dịch KeepSift",
+  "translationReportBody": "Màn hình:\n\nChữ bị sai:\n\nNên sửa thành:\n\n---\nNgôn ngữ app: {language}\nPhiên bản app: {version}"
 }

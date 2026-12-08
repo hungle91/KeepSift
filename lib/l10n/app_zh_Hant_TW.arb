@@ -206,5 +206,8 @@
   "historyErrorBody": "你的照片不受影響。",
   "settingsPolicyOffline": "沒有網路，暫時無法開啟隱私權政策。",
   "languageTitle": "語言",
-  "languageSystem": "跟隨系統"
+  "languageSystem": "跟隨系統",
+  "translationReportTitle": "回報翻譯錯誤",
+  "translationReportSubject": "KeepSift 翻譯錯誤",
+  "translationReportBody": "畫面：\n\n有誤的文字：\n\n建議改為：\n\n---\n應用程式語言：{language}\n應用程式版本：{version}"
 }

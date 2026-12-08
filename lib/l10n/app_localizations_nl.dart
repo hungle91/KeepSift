@@ -1009,4 +1009,15 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get languageSystem => 'Systeemstandaard';
+
+  @override
+  String get translationReportTitle => 'Vertaalfout melden';
+
+  @override
+  String get translationReportSubject => 'Vertaalfout in KeepSift';
+
+  @override
+  String translationReportBody(String language, String version) {
+    return 'Scherm:\n\nFoute tekst:\n\nBetere tekst:\n\n---\nApp-taal: $language\nApp-versie: $version';
+  }
 }

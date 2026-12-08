@@ -958,4 +958,15 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get languageSystem => 'Lalai sistem';
+
+  @override
+  String get translationReportTitle => 'Laporkan ralat terjemahan';
+
+  @override
+  String get translationReportSubject => 'Ralat terjemahan KeepSift';
+
+  @override
+  String translationReportBody(String language, String version) {
+    return 'Skrin:\n\nTeks yang salah:\n\nTeks yang lebih baik:\n\n---\nBahasa apl: $language\nVersi apl: $version';
+  }
 }

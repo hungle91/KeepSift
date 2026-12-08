@@ -1,7 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:keepsift/data/privacy_policy.dart';
 import 'package:keepsift/data/settings_repository.dart';
+import 'package:keepsift/data/support.dart';
+import 'package:keepsift/l10n/app_localizations.dart';
 import 'package:keepsift/logic/settings_view_model.dart';
+import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _FailingSettings extends SettingsRepository {
@@ -27,6 +30,7 @@ SettingsViewModel build([SettingsRepository? repository]) => SettingsViewModel(
     if (openFails) throw Exception('no browser');
     opened.add(uri);
   },
+  appVersion: () async => '1.2.0 (7)',
 );
 
 void main() {
@@ -125,5 +129,59 @@ void main() {
     await model.recheck();
 
     expect(model.policyOffline, isFalse);
+  });
+
+  test(
+    'the translation report opens an email with language and version',
+    () async {
+      final l10n = lookupAppLocalizations(const Locale('vi'));
+      await build().reportTranslation(l10n);
+
+      final uri = opened.single;
+      expect(uri.scheme, 'mailto');
+      expect(uri.path, supportEmail);
+      final query = Uri.splitQueryString(uri.query);
+      expect(query['subject'], l10n.translationReportSubject);
+      expect(query['body'], l10n.translationReportBody('vi', '1.2.0 (7)'));
+      expect(uri.query, isNot(contains('+')), reason: 'mail apps show + as is');
+    },
+  );
+
+  test('the translation report names the exact translation shown', () async {
+    await build().reportTranslation(
+      lookupAppLocalizations(
+        const Locale.fromSubtags(
+          languageCode: 'zh',
+          scriptCode: 'Hant',
+          countryCode: 'TW',
+        ),
+      ),
+    );
+
+    expect(
+      Uri.splitQueryString(opened.single.query)['body'],
+      contains('zh_Hant_TW'),
+    );
+  });
+
+  test('no email app or no version still leaves the page as it was', () async {
+    openFails = true;
+    await expectLater(
+      build().reportTranslation(lookupAppLocalizations(const Locale('en'))),
+      completes,
+    );
+    expect(opened, isEmpty);
+
+    final model = SettingsViewModel(
+      SettingsRepository(prefs),
+      openUrl: (uri) async => opened.add(uri),
+      appVersion: () => Future.error(Exception('no bridge')),
+    );
+    await model.reportTranslation(lookupAppLocalizations(const Locale('en')));
+
+    expect(
+      Uri.splitQueryString(opened.single.query)['body'],
+      contains('App version: ?'),
+    );
   });
 }

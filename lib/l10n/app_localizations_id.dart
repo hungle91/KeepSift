@@ -960,4 +960,15 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get languageSystem => 'Default sistem';
+
+  @override
+  String get translationReportTitle => 'Laporkan kesalahan terjemahan';
+
+  @override
+  String get translationReportSubject => 'Kesalahan terjemahan KeepSift';
+
+  @override
+  String translationReportBody(String language, String version) {
+    return 'Layar:\n\nTeks yang salah:\n\nTeks yang lebih baik:\n\n---\nBahasa aplikasi: $language\nVersi aplikasi: $version';
+  }
 }

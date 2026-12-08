@@ -206,5 +206,8 @@
   "historyErrorBody": "صورك لم تتأثر.",
   "settingsPolicyOffline": "لا يوجد اتصال بالشبكة، لذا تعذّر فتح سياسة الخصوصية.",
   "languageTitle": "اللغة",
-  "languageSystem": "لغة النظام"
+  "languageSystem": "لغة النظام",
+  "translationReportTitle": "الإبلاغ عن خطأ في الترجمة",
+  "translationReportSubject": "خطأ في ترجمة KeepSift",
+  "translationReportBody": "الشاشة:\n\nالنص الخاطئ:\n\nالنص الأفضل:\n\n---\nلغة التطبيق: {language}\nإصدار التطبيق: {version}"
 }

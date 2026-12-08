@@ -950,4 +950,15 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get languageSystem => 'Theo hệ thống';
+
+  @override
+  String get translationReportTitle => 'Báo lỗi bản dịch';
+
+  @override
+  String get translationReportSubject => 'Lỗi bản dịch KeepSift';
+
+  @override
+  String translationReportBody(String language, String version) {
+    return 'Màn hình:\n\nChữ bị sai:\n\nNên sửa thành:\n\n---\nNgôn ngữ app: $language\nPhiên bản app: $version';
+  }
 }

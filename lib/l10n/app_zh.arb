@@ -206,5 +206,8 @@
   "historyErrorBody": "你的照片不受影响。",
   "settingsPolicyOffline": "没有网络，暂时无法打开隐私政策。",
   "languageTitle": "语言",
-  "languageSystem": "跟随系统"
+  "languageSystem": "跟随系统",
+  "translationReportTitle": "报告翻译错误",
+  "translationReportSubject": "KeepSift 翻译错误",
+  "translationReportBody": "页面：\n\n有误的文字：\n\n建议改为：\n\n---\n应用语言：{language}\n应用版本：{version}"
 }

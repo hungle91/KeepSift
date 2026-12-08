@@ -254,6 +254,9 @@ abstract class CoreHostApi {
 
   /// Null follows the system.
   void setAppLocale(String? tag);
+
+  /// `versionName (versionCode)`, for the translation report (§16.7).
+  String appVersion();
 }
 
 /// [notRequired]: Android before 13, where notifications need no permission.

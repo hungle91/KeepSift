@@ -206,5 +206,8 @@
   "historyErrorBody": "Le tue foto non sono state toccate.",
   "settingsPolicyOffline": "Nessuna rete, quindi l’informativa sulla privacy non si apre.",
   "languageTitle": "Lingua",
-  "languageSystem": "Predefinita di sistema"
+  "languageSystem": "Predefinita di sistema",
+  "translationReportTitle": "Segnala un errore di traduzione",
+  "translationReportSubject": "Errore di traduzione in KeepSift",
+  "translationReportBody": "Schermata:\n\nTesto sbagliato:\n\nTesto migliore:\n\n---\nLingua dell’app: {language}\nVersione dell’app: {version}"
 }

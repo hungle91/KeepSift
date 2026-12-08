@@ -206,5 +206,8 @@
   "historyErrorBody": "Twoje zdjęcia nie ucierpiały.",
   "settingsPolicyOffline": "Brak sieci, więc nie można otworzyć polityki prywatności.",
   "languageTitle": "Język",
-  "languageSystem": "Domyślny systemowy"
+  "languageSystem": "Domyślny systemowy",
+  "translationReportTitle": "Zgłoś błąd tłumaczenia",
+  "translationReportSubject": "Błąd tłumaczenia w KeepSift",
+  "translationReportBody": "Ekran:\n\nBłędny tekst:\n\nLepszy tekst:\n\n---\nJęzyk aplikacji: {language}\nWersja aplikacji: {version}"
 }

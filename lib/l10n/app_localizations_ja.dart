@@ -922,4 +922,15 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get languageSystem => 'システムのデフォルト';
+
+  @override
+  String get translationReportTitle => '翻訳の誤りを報告';
+
+  @override
+  String get translationReportSubject => 'KeepSift の翻訳の誤り';
+
+  @override
+  String translationReportBody(String language, String version) {
+    return '画面:\n\n誤っている文言:\n\n正しい文言:\n\n---\nアプリの言語: $language\nアプリのバージョン: $version';
+  }
 }

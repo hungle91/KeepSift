@@ -999,6 +999,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get languageSystem => 'System default';
+
+  @override
+  String get translationReportTitle => 'Report a translation error';
+
+  @override
+  String get translationReportSubject => 'KeepSift translation error';
+
+  @override
+  String translationReportBody(String language, String version) {
+    return 'Screen:\n\nText that is wrong:\n\nBetter text:\n\n---\nApp language: $language\nApp version: $version';
+  }
 }
 
 /// The translations for English (`en_XA`).
@@ -2007,4 +2018,15 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
   @override
   String get languageSystem => '[Šýšţéɱ ðéƒåûļţ~~~]';
+
+  @override
+  String get translationReportTitle => '[Ŕéþöŕţ å ţŕåñšļåţîöñ éŕŕöŕ~~~~~~~~]';
+
+  @override
+  String get translationReportSubject => '[ĶééþŠîƒţ ţŕåñšļåţîöñ éŕŕöŕ~~~~~~~~]';
+
+  @override
+  String translationReportBody(String language, String version) {
+    return '[Šçŕééñ:\n\nŢéẋţ ţĥåţ îš ŵŕöñĝ:\n\nƁéţţéŕ ţéẋţ:\n\n---\nÅþþ ļåñĝûåĝé: $language\nÅþþ ṽéŕšîöñ: $version~~~~~~~~~~~~~~~~~~~~~~~~~]';
+  }
 }
