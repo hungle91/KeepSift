@@ -332,6 +332,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get suggestionDuplicatesBody => 'Résultat de la dernière analyse';
 
   @override
+  String suggestionTrashTitle(String size) {
+    return 'La corbeille conserve $size';
+  }
+
+  @override
+  String get suggestionTrashBody =>
+      'Occupe encore de la place jusqu’à la suppression définitive';
+
+  @override
   String get neverScannedTitle => 'Pas encore analysé';
 
   @override

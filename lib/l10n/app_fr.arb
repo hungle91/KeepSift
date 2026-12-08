@@ -68,6 +68,8 @@
   "onboardingAllow": "Autoriser l'accès aux photos et vidéos",
   "suggestionDuplicatesTitle": "{count, plural, one{{count} groupe de photos en double · {size}} many{{count} de groupes de photos en double · {size}} other{{count} groupes de photos en double · {size}}}",
   "suggestionDuplicatesBody": "Résultat de la dernière analyse",
+  "suggestionTrashTitle": "La corbeille conserve {size}",
+  "suggestionTrashBody": "Occupe encore de la place jusqu’à la suppression définitive",
   "neverScannedTitle": "Pas encore analysé",
   "neverScannedBody": "Lancez une analyse pour trouver les doublons et les rafales. Les photos ne quittent jamais votre appareil.",
   "noDuplicatesTitle": "Aucun doublon trouvé",

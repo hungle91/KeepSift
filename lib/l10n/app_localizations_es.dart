@@ -331,6 +331,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get suggestionDuplicatesBody => 'Resultado del último análisis';
 
   @override
+  String suggestionTrashTitle(String size) {
+    return 'La papelera ocupa $size';
+  }
+
+  @override
+  String get suggestionTrashBody =>
+      'Sigue ocupando espacio hasta borrarlo para siempre';
+
+  @override
   String get neverScannedTitle => 'Aún sin analizar';
 
   @override

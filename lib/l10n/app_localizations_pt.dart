@@ -329,6 +329,15 @@ class AppLocalizationsPt extends AppLocalizations {
   String get suggestionDuplicatesBody => 'Resultado da última verificação';
 
   @override
+  String suggestionTrashTitle(String size) {
+    return 'A lixeira guarda $size';
+  }
+
+  @override
+  String get suggestionTrashBody =>
+      'Continua ocupando espaço até você excluir definitivamente';
+
+  @override
   String get neverScannedTitle => 'Ainda não verificado';
 
   @override

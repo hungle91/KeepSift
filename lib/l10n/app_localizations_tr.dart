@@ -322,6 +322,15 @@ class AppLocalizationsTr extends AppLocalizations {
   String get suggestionDuplicatesBody => 'Son taramanın sonucu';
 
   @override
+  String suggestionTrashTitle(String size) {
+    return 'Çöp kutusunda $size var';
+  }
+
+  @override
+  String get suggestionTrashBody =>
+      'Kalıcı olarak silinene kadar yer kaplamaya devam eder';
+
+  @override
   String get neverScannedTitle => 'Henüz taranmadı';
 
   @override

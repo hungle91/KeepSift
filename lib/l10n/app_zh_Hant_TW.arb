@@ -68,6 +68,8 @@
   "onboardingAllow": "允許存取相片和影片",
   "suggestionDuplicatesTitle": "{count, plural, other{{count} 組重複照片 · {size}}}",
   "suggestionDuplicatesBody": "上次掃描的結果",
+  "suggestionTrashTitle": "垃圾桶仍佔用 {size}",
+  "suggestionTrashBody": "在永久刪除前仍會佔用空間",
   "neverScannedTitle": "尚未掃描",
   "neverScannedBody": "掃描以找出重複照片和連拍照片。照片不會離開你的裝置。",
   "noDuplicatesTitle": "未發現重複",

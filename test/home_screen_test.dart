@@ -3,10 +3,13 @@ import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:keepsift/data/core_api.g.dart';
 import 'package:keepsift/main.dart';
+import 'package:keepsift/ui/app_shell.dart';
 import 'package:keepsift/ui/storage_ruler.dart';
+import 'package:keepsift/ui/suggestion_card.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'support/fake_permissions.dart';
+import 'support/fake_cleanup.dart';
 import 'support/fake_scan.dart';
 import 'support/fake_storage.dart';
 import 'support/lifecycle.dart';
@@ -17,6 +20,7 @@ Future<void> pumpHome(
   Locale locale = const Locale('en'),
   Size size = const Size(400, 800),
   FakeScanRepository? scan,
+  FakeCleanupRepository? cleanup,
 }) async {
   tester.platformDispatcher.localesTestValue = [locale];
   addTearDown(tester.platformDispatcher.clearLocalesTestValue);
@@ -28,6 +32,7 @@ Future<void> pumpHome(
       storage: storage,
       scan: scan ?? FakeScanRepository(),
       permissions: FakePermissions(),
+      cleanup: cleanup ?? FakeCleanupRepository(),
     ),
   );
   await tester.pump();
@@ -381,6 +386,114 @@ void main() {
       );
     });
   }
+
+  group('trash suggestion', () {
+    TrashItem item(int id, int size) =>
+        TrashItem(id: id, kind: CategoryKind.image, sizeBytes: size);
+    const title = 'Trash holds 1.2 GB';
+    const body = 'Still takes up space until you delete it for good';
+
+    testWidgets('held trash: outlined card with the real size', (tester) async {
+      await pumpHome(
+        tester,
+        FakeStorage(),
+        cleanup: FakeCleanupRepository()
+          ..trashContents = [item(1, 700000000), item(2, 500000000)],
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text(title), findsOneWidget);
+      expect(find.text(body), findsOneWidget);
+    });
+
+    testWidgets('empty trash: no card', (tester) async {
+      await pumpHome(tester, FakeStorage(), cleanup: FakeCleanupRepository());
+      await tester.pumpAndSettle();
+
+      expect(find.text(body), findsNothing);
+    });
+
+    testWidgets('at most two cards: scan result and trash', (tester) async {
+      await pumpHome(
+        tester,
+        FakeStorage(),
+        scan: FakeScanRepository(stored: sampleResult()),
+        cleanup: FakeCleanupRepository()..trashContents = [item(1, 1200000000)],
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(SuggestionCard), findsNWidgets(2));
+      expect(find.text(title), findsOneWidget);
+    });
+
+    testWidgets('tap switches to the Trash tab', (tester) async {
+      await pumpHome(
+        tester,
+        FakeStorage(),
+        cleanup: FakeCleanupRepository()..trashContents = [item(1, 1200000000)],
+      );
+      await tester.pumpAndSettle();
+      await Scrollable.ensureVisible(
+        tester.element(find.text(title)),
+        alignment: 0.5,
+      );
+      await tester.pump();
+      await tester.tap(find.text(title));
+      await tester.pump(const Duration(seconds: 1));
+
+      // The tab changes in place: no second shell, and Back returns to Home.
+      expect(find.byType(AppShell, skipOffstage: false), findsOneWidget);
+      expect(find.text('Select all'), findsOneWidget);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.text(title), findsOneWidget);
+    });
+
+    testWidgets('a failed read shows no card', (tester) async {
+      await pumpHome(
+        tester,
+        FakeStorage(),
+        cleanup: FakeCleanupRepository()..trashContents = Exception('read'),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text(body), findsNothing);
+    });
+
+    testWidgets('Arabic at 200% text: the card lays out without exception', (
+      tester,
+    ) async {
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await pumpHome(
+        tester,
+        FakeStorage(),
+        locale: const Locale('ar'),
+        size: const Size(320, 640),
+        cleanup: FakeCleanupRepository()..trashContents = [item(1, 1200000000)],
+      );
+      await tester.pumpAndSettle();
+
+      await tester.scrollUntilVisible(
+        find.byType(SuggestionCard),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(tester.takeException(), isNull);
+      expect(find.byType(SuggestionCard), findsOneWidget);
+    });
+
+    testWidgets('the trash is read again on resume', (tester) async {
+      final cleanup = FakeCleanupRepository();
+      await pumpHome(tester, FakeStorage(), cleanup: cleanup);
+      await tester.pump();
+      final before = cleanup.trashReads;
+
+      await resume(tester);
+
+      expect(cleanup.trashReads, before + 1);
+    });
+  });
 }
 
 extension on StorageSummary {

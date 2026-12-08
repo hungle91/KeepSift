@@ -68,6 +68,8 @@
   "onboardingAllow": "Zugriff auf Fotos und Videos erlauben",
   "suggestionDuplicatesTitle": "{count, plural, one{{count} Gruppe doppelter Fotos · {size}} other{{count} Gruppen doppelter Fotos · {size}}}",
   "suggestionDuplicatesBody": "Ergebnis des letzten Scans",
+  "suggestionTrashTitle": "Papierkorb belegt {size}",
+  "suggestionTrashBody": "Belegt weiterhin Speicher, bis du endgültig löschst",
   "neverScannedTitle": "Noch nicht gescannt",
   "neverScannedBody": "Scanne, um doppelte Fotos und Serienbilder zu finden. Fotos verlassen dein Gerät nie.",
   "noDuplicatesTitle": "Keine Duplikate gefunden",

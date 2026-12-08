@@ -300,6 +300,15 @@ class AppLocalizationsMs extends AppLocalizations {
   String get suggestionDuplicatesBody => 'Keputusan imbasan terakhir';
 
   @override
+  String suggestionTrashTitle(String size) {
+    return 'Tong sampah menyimpan $size';
+  }
+
+  @override
+  String get suggestionTrashBody =>
+      'Masih memakan ruang sehingga dipadam kekal';
+
+  @override
   String get neverScannedTitle => 'Belum pernah diimbas';
 
   @override

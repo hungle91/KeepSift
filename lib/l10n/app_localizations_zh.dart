@@ -289,6 +289,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get suggestionDuplicatesBody => '上次扫描的结果';
 
   @override
+  String suggestionTrashTitle(String size) {
+    return '回收站占用 $size';
+  }
+
+  @override
+  String get suggestionTrashBody => '在彻底删除前仍占用空间';
+
+  @override
   String get neverScannedTitle => '尚未扫描';
 
   @override
@@ -1217,6 +1225,14 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get suggestionDuplicatesBody => '上次掃描的結果';
+
+  @override
+  String suggestionTrashTitle(String size) {
+    return '垃圾桶仍佔用 $size';
+  }
+
+  @override
+  String get suggestionTrashBody => '在永久刪除前仍會佔用空間';
 
   @override
   String get neverScannedTitle => '尚未掃描';

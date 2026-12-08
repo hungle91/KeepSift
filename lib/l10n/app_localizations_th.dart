@@ -295,6 +295,14 @@ class AppLocalizationsTh extends AppLocalizations {
   String get suggestionDuplicatesBody => 'ผลการสแกนครั้งล่าสุด';
 
   @override
+  String suggestionTrashTitle(String size) {
+    return 'ถังขยะเก็บ $size อยู่';
+  }
+
+  @override
+  String get suggestionTrashBody => 'ยังกินพื้นที่จนกว่าจะลบถาวร';
+
+  @override
   String get neverScannedTitle => 'ยังไม่เคยสแกน';
 
   @override

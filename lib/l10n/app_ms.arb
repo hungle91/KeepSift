@@ -68,6 +68,8 @@
   "onboardingAllow": "Benarkan akses ke foto dan video",
   "suggestionDuplicatesTitle": "{count, plural, other{{count} kumpulan foto pendua · {size}}}",
   "suggestionDuplicatesBody": "Keputusan imbasan terakhir",
+  "suggestionTrashTitle": "Tong sampah menyimpan {size}",
+  "suggestionTrashBody": "Masih memakan ruang sehingga dipadam kekal",
   "neverScannedTitle": "Belum pernah diimbas",
   "neverScannedBody": "Imbas untuk mencari foto pendua dan foto berturutan. Foto tidak pernah meninggalkan peranti anda.",
   "noDuplicatesTitle": "Tiada pendua ditemui",

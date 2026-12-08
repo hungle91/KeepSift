@@ -320,6 +320,14 @@ class AppLocalizationsHi extends AppLocalizations {
   String get suggestionDuplicatesBody => 'पिछले स्कैन का परिणाम';
 
   @override
+  String suggestionTrashTitle(String size) {
+    return 'ट्रैश में $size है';
+  }
+
+  @override
+  String get suggestionTrashBody => 'स्थायी रूप से हटाने तक यह जगह घेरता रहेगा';
+
+  @override
   String get neverScannedTitle => 'अभी तक स्कैन नहीं हुआ';
 
   @override

@@ -330,6 +330,15 @@ class AppLocalizationsIt extends AppLocalizations {
   String get suggestionDuplicatesBody => 'Risultato dell\'ultima scansione';
 
   @override
+  String suggestionTrashTitle(String size) {
+    return 'Il cestino occupa $size';
+  }
+
+  @override
+  String get suggestionTrashBody =>
+      'Occupa ancora spazio finché non lo elimini definitivamente';
+
+  @override
   String get neverScannedTitle => 'Nessuna scansione ancora';
 
   @override

@@ -351,6 +351,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get suggestionDuplicatesBody => 'نتيجة آخر عملية فحص';
 
   @override
+  String suggestionTrashTitle(String size) {
+    return 'سلة المهملات تحتفظ بـ $size';
+  }
+
+  @override
+  String get suggestionTrashBody => 'ما زالت تشغل مساحة حتى تحذفها نهائيًا';
+
+  @override
   String get neverScannedTitle => 'لم يتم الفحص بعد';
 
   @override

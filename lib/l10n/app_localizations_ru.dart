@@ -337,6 +337,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get suggestionDuplicatesBody => 'Результат последнего сканирования';
 
   @override
+  String suggestionTrashTitle(String size) {
+    return 'В корзине $size';
+  }
+
+  @override
+  String get suggestionTrashBody =>
+      'Занимает место, пока вы не удалите его окончательно';
+
+  @override
   String get neverScannedTitle => 'Сканирование ещё не выполнялось';
 
   @override
