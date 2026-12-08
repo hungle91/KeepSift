@@ -95,7 +95,9 @@ class _CompareScreenState extends State<CompareScreen> {
       body: FutureBuilder<Uint8List?>(
         future: _first,
         builder: (context, first) {
-          if (first.connectionState == ConnectionState.done &&
+          // Comparing, the kept photo's own frame shows its error.
+          if (!_compare &&
+              first.connectionState == ConnectionState.done &&
               first.data == null) {
             return StateView(
               icon: Icons.warning,
