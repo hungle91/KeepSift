@@ -1,7 +1,9 @@
 package com.xocami.keepsift.core.index
 
+import android.provider.MediaStore.Files.FileColumns
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
+import com.xocami.keepsift.core.CategoryKind
 import com.xocami.keepsift.core.db.KeepSiftDatabase
 import com.xocami.keepsift.core.db.MediaEntry
 import com.xocami.keepsift.core.db.MediaKind
@@ -74,5 +76,17 @@ class MediaItemsTest {
         db.mediaIndex().upsert((1L..1500L).map { entry(it) })
 
         assertEquals(1500, media.items((1L..1500L).toList()).size)
+    }
+
+    @Test
+    fun eachCleanableMediaTypeMapsToItsKind() {
+        assertEquals(CategoryKind.IMAGE, kindOfMediaType(FileColumns.MEDIA_TYPE_IMAGE))
+        assertEquals(CategoryKind.VIDEO, kindOfMediaType(FileColumns.MEDIA_TYPE_VIDEO))
+        assertEquals(CategoryKind.AUDIO, kindOfMediaType(FileColumns.MEDIA_TYPE_AUDIO))
+    }
+
+    @Test(expected = IllegalArgumentException::class)
+    fun aTypeOutsideTheCleanableOnesIsABug() {
+        kindOfMediaType(FileColumns.MEDIA_TYPE_NONE)
     }
 }

@@ -119,7 +119,7 @@ Tính năng: F42, F44, F54. Mockup: [s09-cleanup-result.html](prototype/s09-clea
 - Dung lượng trống mới sau khi xoá vĩnh viễn đọc lại từ hệ thống khi lô cuối xong; đọc lỗi thì bỏ dòng đó, không báo lỗi.
 - S09 mở khi người dùng đồng ý hộp thoại đầu tiên và thay mọi màn trên S02, nên Back không về danh sách cũ. Loading là thanh bất định, chỉ hiện khi còn lô sau (lựa chọn trên 2000 mục, §5.4).
 - Lỗi một phần gồm mục hệ thống không chuyển được và các lô sau bị huỷ. "Thử lại N mục" mở lại hộp thoại cho đúng các mục đó; số liệu cộng dồn, hết lỗi thì sang trạng thái thành công, huỷ thì giữ nguyên.
-- Chuỗi dùng "mục" thay cho "ảnh" vì S07 và S13 dùng lại màn này `[DECISION]`.
+- Chuỗi dùng "mục" thay cho "ảnh" vì S07 và S13 dùng lại màn này `[DECISION]`; `whatIfSelected` và `whatIfCleanButton` đã đổi theo ở #57.
 - Chữ trên 150%: hai số của `ResultSummary` xếp dọc thay vì cạnh nhau, để số dung lượng không bị cắt `[DECISION]`.
 - Hiện trạng: "Xong" chưa có interstitial (#69); "Dọn thùng rác" mở tab Thùng rác, chưa có nội dung (#52).
 
@@ -159,7 +159,7 @@ Tính năng: F33. Mockup: [s06-compare.html](prototype/s06-compare.html).
 - **Trạng thái:** loading khung xám; lỗi "Không mở được ảnh". Không có trạng thái rỗng.
 - **Tương tác:** vuốt ngang đổi ảnh so với ảnh "Giữ"; chụm để phóng to, hai ảnh phóng cùng vị trí `[HYP]`. Mọi thao tác vuốt có nút thay thế: "Ảnh trước", "Ảnh sau" ở cuối màn.
 - **Đã dựng** `[DECISION]`: nhận danh sách ảnh (ảnh giữ đầu tiên) và ảnh mở đầu; ảnh trên là ảnh giữ, ảnh dưới đổi bằng vuốt hoặc hai nút (tắt ở hai đầu); một ảnh thì không có nút. Tiêu đề "So sánh · vị trí / tổng"; một ảnh thì tiêu đề "Ảnh" vì chỉ mục chưa có tên tệp. Dòng thông tin: giờ khi so sánh, ngày khi xem một ảnh. Ảnh lớn lấy qua `thumbnail` cỡ 2048 px, không lưu đệm. Mỗi ảnh phóng riêng (chưa đồng bộ vị trí) `[HYP]`. Lỗi đọc một ảnh hiện `StateView` ngay trong ô ảnh đó.
-- **Chọn và đổi ảnh giữ** `[DECISION]`: mở từ nhóm (S04, S05) thì ảnh dưới có ô "Chọn ảnh này" và có nút "Giữ ảnh dưới thay thế", cùng `ResultsViewModel` với S04 và S05. Bấm nút thì ảnh dưới thành ảnh giữ, ảnh giữ cũ xuống làm ảnh dưới (trang đầu) và không được chọn. Mở một ảnh không qua nhóm thì chưa có ô chọn, chờ S07 (#48). Tiêu đề một ảnh là "Ảnh", không phải tên tệp, vì chỉ mục chưa lưu tên tệp.
+- **Chọn và đổi ảnh giữ** `[DECISION]`: mở từ nhóm (S04, S05) thì ảnh dưới có ô "Chọn ảnh này" và có nút "Giữ ảnh dưới thay thế", cùng `ResultsViewModel` với S04 và S05. Bấm nút thì ảnh dưới thành ảnh giữ, ảnh giữ cũ xuống làm ảnh dưới (trang đầu) và không được chọn. Mở một ảnh không qua nhóm thì chưa có ô chọn; S07 (#57) mở S06 theo cách này và cũng chưa thêm ô chọn. Tiêu đề một ảnh là "Ảnh", không phải tên tệp, vì chỉ mục chưa lưu tên tệp.
 
 ## S07 – Danh mục
 
@@ -170,12 +170,22 @@ Tính năng: F05, F34, F40, F41, F90. Mockup: [s07-category.html](prototype/s07-
 - **Lọc theo album** (từ S15, GĐ 2): app bar ghi tên album và dung lượng.
 - **Tương tác:** chạm hàng mở S06 hoặc trình phát của hệ thống (video, âm thanh); chạm ô chọn để chọn.
 
+- **Đã dựng (#57)** `[DECISION]`:
+  - Mở từ hàng Ảnh, Video hoặc Âm thanh trên S02 (`ui/category_screen.dart`). Lọc theo album chưa có.
+  - Danh sách đọc thẳng từ MediaStore bộ nhớ trong (`CoreHostApi.categoryPage`, `core/index/MediaItems.kt`), không qua `media_index`: có tên tệp, luôn tươi và dùng được trước lần quét đầu. Xếp `_size` giảm dần rồi `_id`, phân trang con trỏ `(size, id)`, 100 mục một trang; nạp trang kế khi còn 20 hàng nữa tới cuối. Trang đầu trả thêm tổng số mục và tổng dung lượng của mọi mục app đọc được, nên khi quyền giới hạn con số trên app bar nhỏ hơn hàng danh mục trên S02. Tiêu đề chỉ hiện tổng khi danh sách sẵn sàng.
+  - Một `CategoryViewModel` mỗi loại ở gốc app (`CategoryViewModels`) giữ danh sách và lựa chọn, nên rời màn rồi quay lại vẫn còn chọn. Mỗi lần mở, khi app trở lại và khi quyền ảnh đổi thì đọc lại từ đầu, đủ số mục đã tải, và lựa chọn chỉ giữ các id còn trong lần đọc đó; mục mới không tự được chọn. Đọc lại lỗi thì giữ danh sách cũ.
+  - Hàng: ảnh nhỏ 56 dp (lỗi thì hiện biểu tượng), tên tối đa 2 dòng (bọc LTR để dấu chấm của phần đuôi không đảo trong `ar`; chưa có tên thì "Ảnh" hoặc "Video"), dòng "dung lượng · ngày" tự xuống dòng, cao tối thiểu 72 dp. Chạm hàng mở S06 một ảnh (chỉ xem, chưa có ô chọn trong S06) hoặc, với video, trình phát hệ thống qua `openMedia` (`ACTION_VIEW`); không app nào mở được thì `SnackBar`. Chạm ô chọn chỉ đổi lựa chọn. Không có "Chọn tất cả" vì chỉ chọn được mục đã tải.
+  - Ba trạng thái ngoài mockup gốc, đã thêm vào mockup: chưa cho phép ảnh và video (`StateView` như S10, không có danh sách), hàng vòng tải ở cuối khi đang nạp trang kế, và hàng "Không tải thêm được" kèm "Thử lại" khi trang kế lỗi.
+  - Âm thanh (#58): quyền âm thanh chỉ xin ở đây. Mỗi lần mở, S07 đọc quyền; còn từ chối thường thì hiện hộp thoại hệ thống một lần (Android 13+ `READ_MEDIA_AUDIO`, Android 11–12 `READ_EXTERNAL_STORAGE`, đã có cùng quyền ảnh). Từ chối hoặc từ chối vĩnh viễn thì hiện `StateView` "chưa cho phép âm thanh"; nút xin lại, hoặc mở cài đặt app khi hệ thống không còn hiện hộp thoại. App trở lại thì chỉ đọc lại quyền, không tự xin. Hàng có biểu tượng `audiotrack` (DESIGN_SYSTEM) thay ảnh nhỏ (không lấy ảnh bìa, `ListThumb`), ngày là `DATE_MODIFIED`, chưa có tên thì "Tệp âm thanh"; chạm hàng mở trình phát hệ thống qua `openMedia`. Chọn, `WhatIfBar` và hai nút dọn như ảnh và video (#126). Không có banner quyền giới hạn (chỉ áp cho ảnh và video). Không đọc được quyền âm thanh thì hiện như chưa cho phép, không để khung xám mãi. Khi quyền (ảnh, video hoặc âm thanh) bị thu hồi, S07 không đọc lại danh sách cho đến khi được cho phép lại. Về S02 thì S02 đọc lại số liệu, nên dung lượng âm thanh hiện ngay khi vừa cấp quyền.
+  - Dọn: `WhatIfBar` và hai nút như S04, qua `runCategoryCleanup`. Mục chuyển đi hoặc xoá bị bỏ khỏi danh sách, khỏi lựa chọn và khỏi tổng, và S04 bỏ cùng các ảnh đó khỏi nhóm. Sau Undo ở S09, S07 đọc lại từ MediaStore và S04 đọc lại kết quả đã lưu như sau khôi phục ở S10. Hộp thoại bị huỷ thì giữ nguyên danh sách và lựa chọn.
+
 ## S08 – Phần "Khác"
 
 Tính năng: F11. Mockup: [s08-other.html](prototype/s08-other.html).
 
 - **Bố cục:** bottom sheet: tổng, cách tính, gồm những gì, vì sao không liệt kê được.
 - **Trạng thái:** thêm đoạn cảnh báo và "Cho phép tất cả" khi quyền giới hạn hoặc thiếu quyền âm thanh. Không có loading hay lỗi (số liệu đã có từ S02).
+- **Đã dựng** `[DECISION]`: "Cho phép tất cả" chỉ hiện khi quyền ảnh giới hạn; quyền âm thanh chỉ xin từ S07 (#58).
 - **Tương tác:** vuốt xuống, chạm nền hoặc "Đã hiểu" để đóng.
 
 ## S10 – Thùng rác
@@ -187,8 +197,9 @@ Tính năng: F43, F44, F45. Mockup: [s10-trash.html](prototype/s10-trash.html).
 - **Chữ rất lớn:** thanh hành động thu gọn theo C04.
 - **Tương tác:** cả hai hành động mở hộp thoại hệ thống; huỷ thì giữ lựa chọn.
 - **Đã dựng (#52)** `[DECISION]`:
-  - Danh sách là mọi ảnh và video app đọc được trong thùng rác hệ thống (FEATURE_MATRIX Q7). Mục chuyển vào sau cùng đứng đầu: `DATE_EXPIRES` giảm dần, trùng thì theo id, mục không có hạn xuống cuối. Tổng "đang giữ" là tổng dung lượng các mục đó.
-  - Mỗi hàng có ảnh nhỏ 56 dp (lỗi thì hiện biểu tượng), tên tệp, dung lượng và "còn N ngày". Số ngày được làm tròn lên và thấp nhất là 1; mục không có hạn chỉ hiện dung lượng. Không có tên thì hiện "Ảnh" hoặc "Video".
+  - Danh sách là mọi ảnh, video và âm thanh app đọc được trong thùng rác hệ thống (FEATURE_MATRIX Q7). Mục chuyển vào sau cùng đứng đầu: `DATE_EXPIRES` giảm dần, trùng thì theo id, mục không có hạn xuống cuối. Tổng "đang giữ" là tổng dung lượng các mục đó.
+  - Từ #126 danh sách gồm cả âm thanh, khi đã có quyền âm thanh (S10 không xin quyền này; chưa có thì MediaStore chỉ trả âm thanh do KeepSift tạo). Hàng âm thanh có biểu tượng `audiotrack` thay ảnh nhỏ. Khôi phục và xoá vĩnh viễn chạy chung đường với ảnh và video; khôi phục chỉ âm thanh thì S04 không đọc lại kết quả đã lưu, vì âm thanh không nằm trong nhóm nào. Chưa có quyền âm thanh thì tổng "đang giữ" thiếu phần âm thanh của app khác `[DECISION]`, và cấp quyền ở S07 chỉ hiện ở S10 khi tab được mở lại.
+  - Mỗi hàng có ảnh nhỏ 56 dp (lỗi thì hiện biểu tượng), tên tệp, dung lượng và "còn N ngày". Số ngày được làm tròn lên và thấp nhất là 1; mục không có hạn chỉ hiện dung lượng. Không có tên thì hiện "Ảnh", "Video" hoặc "Tệp âm thanh".
   - Đọc lại khi tab được mở, mỗi lần chọn lại tab, khi app trở lại trong lúc tab đang hiện, và khi quyền ảnh đổi. Chỉ lần đọc đầu hiện khung xám; đọc lại lỗi thì giữ danh sách cũ, không báo gì. Không có kéo để làm mới.
   - Chưa cho phép xem ảnh: `StateView` "Chưa cho phép xem ảnh và video" với nút "Cấp quyền", không có danh sách hay tổng. Khi đó MediaStore chỉ trả tệp do KeepSift tạo ra, không có ảnh người dùng đã chuyển vào, nên danh sách và tổng sẽ sai. Quyền giới hạn: `LimitedAccessBanner` trên danh sách, và cả ở trạng thái rỗng.
   - Chỉ đọc bộ nhớ trong, như số liệu S02 và chỉ mục (§5.1): thùng rác trên thẻ nhớ không chiếm chỗ của máy.
@@ -266,6 +277,7 @@ Tính năng: F27, F52, F72, F74, F81. Mockup: [s17-settings.html](prototype/s17-
 
 - **Bố cục:** Pro và khôi phục mua; Ngôn ngữ; Độ nhạy (Pro, GĐ 1.5); Nhắc dọn (GĐ 2); Lịch sử dọn; Gửi dữ liệu ẩn danh; Lựa chọn quảng cáo (chỉ khi UMP yêu cầu, ẩn với Pro); Chính sách; Báo lỗi bản dịch.
 - **Trạng thái:** offline khi mở liên kết thì hiện banner. Không có loading, rỗng.
+- **Bản MVP (#60):** chỉ hiện các mục đã phát hành: Lịch sử dọn, Gửi dữ liệu ẩn danh, Chính sách. Mục của giai đoạn sau không hiện, không có "sắp ra mắt"; Ngôn ngữ thêm cùng S18 (#61). Công tắc dùng chung giá trị với S01. Offline: không mở liên kết, hiện banner với "Thử lại"; banner mất khi mở được hoặc khi app resume mà đã có mạng.
 - **Tương tác:** "Báo lỗi bản dịch" mở email soạn sẵn ngôn ngữ và khoá chuỗi.
 - **Nhắc dọn** (GĐ 2): bật lần đầu xin quyền thông báo. Từ chối thì công tắc vẫn tắt, banner kèm "Mở cài đặt".
 

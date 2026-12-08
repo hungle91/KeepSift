@@ -505,12 +505,12 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count صورة محددة',
-      many: '$count صورة محددة',
-      few: '$count صور محددة',
-      two: 'صورتان محددتان',
-      one: 'صورة واحدة محددة',
-      zero: '$count صورة محددة',
+      other: '$count عنصر محدد',
+      many: '$count عنصرًا محددًا',
+      few: '$count عناصر محددة',
+      two: 'عنصران محددان',
+      one: 'عنصر واحد محدد',
+      zero: '$count عنصر محدد',
     );
     return '$_temp0 · $size';
   }
@@ -533,18 +533,18 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'تنظيف $count صورة',
-      many: 'تنظيف $count صورة',
-      few: 'تنظيف $count صور',
-      two: 'تنظيف صورتين',
-      one: 'تنظيف صورة واحدة',
-      zero: 'تنظيف $count صورة',
+      other: 'تنظيف $count عنصر',
+      many: 'تنظيف $count عنصرًا',
+      few: 'تنظيف $count عناصر',
+      two: 'تنظيف عنصرين',
+      one: 'تنظيف عنصر واحد',
+      zero: 'تنظيف $count عنصر',
     );
     return '$_temp0';
   }
 
   @override
-  String get whatIfBarLabel => 'الصور المحددة';
+  String get whatIfBarLabel => 'العناصر المحددة';
 
   @override
   String get whatIfClose => 'إغلاق';
@@ -970,6 +970,71 @@ class AppLocalizationsAr extends AppLocalizations {
       'اسمح بالوصول لرؤية ما في المهملات والمساحة التي تشغلها.';
 
   @override
+  String categoryTitle(String name, String size) {
+    return '$name · $size';
+  }
+
+  @override
+  String get categorySortNote => 'مرتبة حسب الحجم، الأكبر أولاً.';
+
+  @override
+  String categoryItemDetails(String size, String date) {
+    return '$size · $date';
+  }
+
+  @override
+  String categorySelectItem(String name) {
+    return 'تحديد $name';
+  }
+
+  @override
+  String get categoryEmptyPhotosTitle => 'لا توجد صور بعد';
+
+  @override
+  String get categoryEmptyPhotosBody =>
+      'ستظهر هنا الصور الموجودة على هذا الهاتف.';
+
+  @override
+  String get categoryEmptyVideosTitle => 'لا توجد مقاطع فيديو بعد';
+
+  @override
+  String get categoryEmptyVideosBody =>
+      'ستظهر هنا مقاطع الفيديو الموجودة على هذا الهاتف.';
+
+  @override
+  String get categoryErrorTitle => 'تعذّرت قراءة القائمة';
+
+  @override
+  String get categoryErrorBody => 'حاول مرة أخرى بعد قليل.';
+
+  @override
+  String get categoryMoreFailed => 'تعذّر تحميل المزيد';
+
+  @override
+  String get categoryOpenFailed => 'لا يوجد تطبيق يمكنه فتح هذا الملف.';
+
+  @override
+  String get categoryNoAccessBody =>
+      'اسمح بالوصول لعرض الصور ومقاطع الفيديو حسب الحجم.';
+
+  @override
+  String get categoryAudioNoAccessTitle => 'الوصول إلى الصوت غير مسموح';
+
+  @override
+  String get categoryAudioNoAccessBody =>
+      'يُستخدم لهذه القائمة فقط. باقي التطبيق يعمل كالمعتاد.';
+
+  @override
+  String get categoryEmptyAudioTitle => 'لا توجد ملفات صوتية بعد';
+
+  @override
+  String get categoryEmptyAudioBody =>
+      'ستظهر هنا الملفات الصوتية الموجودة على هذا الهاتف.';
+
+  @override
+  String get categoryItemAudio => 'ملف صوتي';
+
+  @override
   String get trashSelectAll => 'تحديد الكل';
 
   @override
@@ -1039,4 +1104,8 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get historyErrorBody => 'صورك لم تتأثر.';
+
+  @override
+  String get settingsPolicyOffline =>
+      'لا يوجد اتصال بالشبكة، لذا تعذّر فتح سياسة الخصوصية.';
 }

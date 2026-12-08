@@ -124,11 +124,12 @@ flowchart TD
 flowchart TD
   A[S02: chạm danh mục] --> B{Danh mục}
   B -->|Ảnh hoặc video| C["S07: sắp theo dung lượng"]
-  B -->|Âm thanh| D{Đã có quyền?}
+  B -->|Âm thanh| D{"S07 mở, đã có quyền?"}
   D -->|Chưa| E[Hộp thoại quyền âm thanh]
-  E -->|Đồng ý| C
+  E -->|Đồng ý| K["S07: âm thanh, chỉ xem<br/>chạm hàng mở trình phát"]
   E -->|Từ chối| F[S07 giải thích và nút cấp quyền]
-  D -->|Rồi| C
+  F -->|Cấp quyền| E
+  D -->|Rồi| K
   B -->|Khác| G["S08: ứng dụng, hệ thống và tệp khác<br/>không liệt kê được"]
   C --> H[Chọn mục, thanh What-if] --> I[Xoá như mục 4.2] --> J[S09]
 ```

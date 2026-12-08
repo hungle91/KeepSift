@@ -430,7 +430,7 @@ class AppLocalizationsTh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'เลือกไว้ $count รูป',
+      other: 'เลือกไว้ $count รายการ',
     );
     return '$_temp0 · $size';
   }
@@ -453,13 +453,13 @@ class AppLocalizationsTh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'ล้าง $count รูป',
+      other: 'ล้าง $count รายการ',
     );
     return '$_temp0';
   }
 
   @override
-  String get whatIfBarLabel => 'รูปที่เลือก';
+  String get whatIfBarLabel => 'รายการที่เลือก';
 
   @override
   String get whatIfClose => 'ปิด';
@@ -813,6 +813,71 @@ class AppLocalizationsTh extends AppLocalizations {
       'อนุญาตเพื่อดูว่ามีอะไรในถังขยะและใช้พื้นที่เท่าใด';
 
   @override
+  String categoryTitle(String name, String size) {
+    return '$name · $size';
+  }
+
+  @override
+  String get categorySortNote => 'เรียงตามขนาด ใหญ่สุดก่อน';
+
+  @override
+  String categoryItemDetails(String size, String date) {
+    return '$size · $date';
+  }
+
+  @override
+  String categorySelectItem(String name) {
+    return 'เลือก $name';
+  }
+
+  @override
+  String get categoryEmptyPhotosTitle => 'ยังไม่มีรูปภาพ';
+
+  @override
+  String get categoryEmptyPhotosBody =>
+      'รูปภาพในโทรศัพท์เครื่องนี้จะแสดงที่นี่';
+
+  @override
+  String get categoryEmptyVideosTitle => 'ยังไม่มีวิดีโอ';
+
+  @override
+  String get categoryEmptyVideosBody =>
+      'วิดีโอในโทรศัพท์เครื่องนี้จะแสดงที่นี่';
+
+  @override
+  String get categoryErrorTitle => 'อ่านรายการไม่ได้';
+
+  @override
+  String get categoryErrorBody => 'ลองอีกครั้งในอีกสักครู่';
+
+  @override
+  String get categoryMoreFailed => 'โหลดเพิ่มไม่ได้';
+
+  @override
+  String get categoryOpenFailed => 'ไม่มีแอปที่เปิดไฟล์นี้ได้';
+
+  @override
+  String get categoryNoAccessBody =>
+      'อนุญาตการเข้าถึงเพื่อดูรูปภาพและวิดีโอเรียงตามขนาด';
+
+  @override
+  String get categoryAudioNoAccessTitle => 'ยังไม่ได้อนุญาตให้เข้าถึงเสียง';
+
+  @override
+  String get categoryAudioNoAccessBody =>
+      'ใช้กับรายการนี้เท่านั้น ส่วนอื่นของแอปยังใช้งานได้ตามปกติ';
+
+  @override
+  String get categoryEmptyAudioTitle => 'ยังไม่มีไฟล์เสียง';
+
+  @override
+  String get categoryEmptyAudioBody =>
+      'ไฟล์เสียงในโทรศัพท์เครื่องนี้จะแสดงที่นี่';
+
+  @override
+  String get categoryItemAudio => 'ไฟล์เสียง';
+
+  @override
   String get trashSelectAll => 'เลือกทั้งหมด';
 
   @override
@@ -871,4 +936,8 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get historyErrorBody => 'รูปภาพของคุณไม่ได้รับผลกระทบ';
+
+  @override
+  String get settingsPolicyOffline =>
+      'ไม่มีเครือข่าย จึงยังเปิดนโยบายความเป็นส่วนตัวไม่ได้';
 }

@@ -1,0 +1,388 @@
+import 'dart:async';
+
+import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+
+import '../data/core_api.g.dart';
+import '../data/media_repository.dart';
+import '../l10n/app_localizations.dart';
+import '../logic/category_view_model.dart';
+import '../logic/cleanup_view_model.dart';
+import '../logic/format_size.dart';
+import 'cleanup_screen.dart';
+import 'compare_screen.dart';
+import 'limited_access_banner.dart';
+import 'media_thumb.dart';
+import 'skeleton.dart';
+import 'state_view.dart';
+import 'theme.dart';
+import 'what_if_bar.dart';
+
+/// Items of the list still ahead of the user when the next page is asked for.
+const _prefetch = 20;
+
+/// What S07 says and draws for one kind.
+typedef _KindText = ({
+  String label,
+  IconData icon,
+  String emptyTitle,
+  String emptyBody,
+  IconData noAccessIcon,
+  String noAccessTitle,
+  String noAccessBody,
+});
+
+_KindText _textOf(CategoryKind kind, AppLocalizations l10n) => switch (kind) {
+  CategoryKind.image => (
+    label: l10n.categoryImages,
+    icon: Icons.image,
+    emptyTitle: l10n.categoryEmptyPhotosTitle,
+    emptyBody: l10n.categoryEmptyPhotosBody,
+    noAccessIcon: Icons.image,
+    noAccessTitle: l10n.trashNoAccessTitle,
+    noAccessBody: l10n.categoryNoAccessBody,
+  ),
+  CategoryKind.video => (
+    label: l10n.categoryVideos,
+    icon: Icons.play_arrow,
+    emptyTitle: l10n.categoryEmptyVideosTitle,
+    emptyBody: l10n.categoryEmptyVideosBody,
+    noAccessIcon: Icons.image,
+    noAccessTitle: l10n.trashNoAccessTitle,
+    noAccessBody: l10n.categoryNoAccessBody,
+  ),
+  CategoryKind.audio => (
+    label: l10n.categoryAudio,
+    icon: audioIcon,
+    emptyTitle: l10n.categoryEmptyAudioTitle,
+    emptyBody: l10n.categoryEmptyAudioBody,
+    noAccessIcon: audioIcon,
+    noAccessTitle: l10n.categoryAudioNoAccessTitle,
+    noAccessBody: l10n.categoryAudioNoAccessBody,
+  ),
+};
+
+/// S07 for photos, videos or audio (SCREENS S07). Audio asks for audio access
+/// when it opens.
+class CategoryScreen extends StatefulWidget {
+  const CategoryScreen(this.kind, {super.key});
+
+  final CategoryKind kind;
+
+  static Route<void> page(CategoryKind kind) => MaterialPageRoute(
+    settings: const RouteSettings(name: 'category'),
+    builder: (_) => CategoryScreen(kind),
+  );
+
+  @override
+  State<CategoryScreen> createState() => _CategoryScreenState();
+}
+
+class _CategoryScreenState extends State<CategoryScreen>
+    with WidgetsBindingObserver {
+  late final CategoryViewModel _model = context.read<CategoryViewModels>().of(
+    widget.kind,
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _open(ask: true));
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _open();
+  }
+
+  void _open({bool ask = false}) {
+    if (mounted) unawaited(_model.open(ask: ask));
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final text = _textOf(widget.kind, l10n);
+    return ListenableBuilder(
+      listenable: _model,
+      builder: (context, _) {
+        final denied = _model.accessDenied;
+        final ready = !denied && _model.status == CategoryStatus.ready;
+        return Scaffold(
+          appBar: AppBar(
+            title: Text(
+              ready
+                  ? l10n.categoryTitle(
+                      text.label,
+                      formatSize(l10n, _model.totalBytes),
+                    )
+                  : text.label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+          body: Column(
+            children: [
+              Expanded(child: _body(context, text, denied)),
+              if (ready && _model.selectedCount > 0)
+                WhatIfBar(
+                  count: _model.selectedCount,
+                  bytes: _model.selectedBytes,
+                  onTrash: () =>
+                      runCategoryCleanup(context, CleanupAction.trash, _model),
+                  onDelete: () => runCategoryCleanup(
+                    context,
+                    CleanupAction.deletePermanently,
+                    _model,
+                  ),
+                ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _body(BuildContext context, _KindText text, bool denied) {
+    final l10n = AppLocalizations.of(context);
+    return switch (_model.status) {
+      // Without access MediaStore shows only files KeepSift created, so a
+      // list and total would mislead.
+      _ when denied => StateView(
+        icon: text.noAccessIcon,
+        title: text.noAccessTitle,
+        body: text.noAccessBody,
+        actionLabel: l10n.homeNoAccessButton,
+        onAction: _model.grantAccess,
+      ),
+      CategoryStatus.loading => const Skeleton([
+        (20, 1),
+        (56, 1),
+        (56, 1),
+        (56, 1),
+        (56, 1),
+      ]),
+      CategoryStatus.failed => StateView(
+        icon: Icons.warning,
+        title: l10n.categoryErrorTitle,
+        body: l10n.categoryErrorBody,
+        actionLabel: l10n.retryButton,
+        onAction: _model.refresh,
+      ),
+      CategoryStatus.empty => Column(
+        children: [
+          if (_model.showsLimitedBanner)
+            const Padding(
+              padding: EdgeInsetsDirectional.fromSTEB(
+                Space.s16,
+                Space.s8,
+                Space.s16,
+                Space.s8,
+              ),
+              child: LimitedAccessBanner(),
+            ),
+          Expanded(
+            child: StateView(
+              icon: text.icon,
+              title: text.emptyTitle,
+              body: text.emptyBody,
+            ),
+          ),
+        ],
+      ),
+      CategoryStatus.ready => _list(context, text),
+    };
+  }
+
+  Widget _list(BuildContext context, _KindText text) {
+    final items = _model.items;
+    final footer = _model.hasMore || _model.moreFailed ? 1 : 0;
+    return ListView.builder(
+      padding: const EdgeInsetsDirectional.fromSTEB(
+        Space.s16,
+        Space.s8,
+        Space.s16,
+        Space.s16,
+      ),
+      itemCount: items.length + 1 + footer,
+      itemBuilder: (context, i) {
+        if (i == 0) {
+          return _Header(showLimitedBanner: _model.showsLimitedBanner);
+        }
+        if (i > items.length) return _Footer(_model);
+        final index = i - 1;
+        if (index >= items.length - _prefetch &&
+            _model.hasMore &&
+            !_model.moreFailed) {
+          WidgetsBinding.instance.addPostFrameCallback(
+            (_) => unawaited(_model.loadMore()),
+          );
+        }
+        final item = items[index];
+        return _Row(
+          item,
+          kind: widget.kind,
+          selected: _model.isSelected(item.media.id),
+          onToggle: () => _model.toggle(item.media.id),
+        );
+      },
+    );
+  }
+}
+
+class _Header extends StatelessWidget {
+  const _Header({required this.showLimitedBanner});
+
+  final bool showLimitedBanner;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (showLimitedBanner)
+          const Padding(
+            padding: EdgeInsets.only(bottom: Space.s8),
+            child: LimitedAccessBanner(),
+          ),
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: Space.s8),
+          child: Text(
+            AppLocalizations.of(context).categorySortNote,
+            style: theme.textTheme.bodyMedium!.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _Footer extends StatelessWidget {
+  const _Footer(this.model);
+
+  final CategoryViewModel model;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    if (model.moreFailed) {
+      return Column(
+        children: [
+          Text(l10n.categoryMoreFailed, textAlign: TextAlign.center),
+          TextButton(
+            onPressed: model.loadMore,
+            style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
+            child: Text(l10n.retryButton),
+          ),
+        ],
+      );
+    }
+    return Padding(
+      padding: const EdgeInsets.all(Space.s16),
+      child: Center(
+        child: CircularProgressIndicator(semanticsLabel: l10n.loadingLabel),
+      ),
+    );
+  }
+}
+
+class _Row extends StatelessWidget {
+  const _Row(
+    this.item, {
+    required this.kind,
+    required this.selected,
+    required this.onToggle,
+  });
+
+  final CategoryItem item;
+  final CategoryKind kind;
+  final bool selected;
+  final VoidCallback onToggle;
+
+  Future<void> _open(BuildContext context) async {
+    final media = item.media;
+    if (kind == CategoryKind.image) {
+      unawaited(Navigator.of(context).push(CompareScreen.page([media])));
+      return;
+    }
+    final messenger = ScaffoldMessenger.of(context);
+    final failed = AppLocalizations.of(context).categoryOpenFailed;
+    var opened = false;
+    try {
+      opened = await context.read<MediaRepository>().openMedia(media.id, kind);
+    } catch (_) {
+      // A bridge error reads as no app to open it.
+    }
+    if (!opened) messenger.showSnackBar(SnackBar(content: Text(failed)));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final media = item.media;
+    final name = item.name ?? unnamedItem(l10n, kind);
+    final date = DateFormat.yMd(l10n.localeName)
+        .format(DateTime.fromMillisecondsSinceEpoch(media.dateMillis));
+    return Row(
+      children: [
+        Expanded(
+          child: InkWell(
+            onTap: () => _open(context),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 72),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: Space.s8),
+                child: Row(
+                  spacing: 12,
+                  children: [
+                    ListThumb(media.id, kind),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          // An isolate keeps the dot of the extension in place in RTL.
+                          Text(
+                            '\u{2066}$name\u{2069}',
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.bodyLarge,
+                          ),
+                          Text(
+                            l10n.categoryItemDetails(
+                              formatSize(l10n, media.sizeBytes),
+                              date,
+                            ),
+                            style: theme.textTheme.bodyMedium!.copyWith(
+                              color: theme.colorScheme.onSurfaceVariant,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+        Checkbox(
+          value: selected,
+          onChanged: (_) => onToggle(),
+          semanticLabel: l10n.categorySelectItem(name),
+        ),
+      ],
+    );
+  }
+}

@@ -1,0 +1,179 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:keepsift/data/core_api.g.dart';
+import 'package:keepsift/data/history_repository.dart';
+import 'package:keepsift/data/privacy_policy.dart';
+import 'package:keepsift/data/settings_repository.dart';
+import 'package:keepsift/l10n/app_localizations.dart';
+import 'package:keepsift/logic/settings_view_model.dart';
+import 'package:keepsift/ui/history_screen.dart';
+import 'package:keepsift/ui/settings_screen.dart';
+import 'package:keepsift/ui/theme.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'support/fake_history.dart';
+import 'support/lifecycle.dart';
+
+late SharedPreferences prefs;
+late SettingsViewModel model;
+var online = true;
+final opened = <Uri>[];
+
+final switchFinder = find.byType(Switch);
+final policy = find.text('Privacy policy');
+final history = find.text('Cleanup history');
+final banner = find.text('No network, so the privacy policy can’t open yet.');
+
+Future<void> openSettings(
+  WidgetTester tester, {
+  Locale locale = const Locale('en'),
+  double textScale = 1,
+}) async {
+  tester.platformDispatcher.localesTestValue = [locale];
+  addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+  tester.platformDispatcher.textScaleFactorTestValue = textScale;
+  addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+  tester.view.physicalSize = const Size(400, 800);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  await tester.pumpWidget(
+    MultiProvider(
+      providers: [
+        Provider<HistoryRepository>.value(
+          value: FakeHistoryRepository()
+            ..answers.add(CleanupHistory(entries: const [], freedBytes: 0)),
+        ),
+        ChangeNotifierProvider<SettingsViewModel?>.value(value: model),
+      ],
+      child: MaterialApp(
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          ...GlobalMaterialLocalizations.delegates,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        theme: appTheme(Brightness.light),
+        home: const SettingsScreen(),
+      ),
+    ),
+  );
+  await tester.pump();
+}
+
+void main() {
+  setUp(() async {
+    SharedPreferences.setMockInitialValues({});
+    prefs = await SharedPreferences.getInstance();
+    online = true;
+    opened.clear();
+    model = SettingsViewModel(
+      SettingsRepository(prefs),
+      isOnline: () async => online,
+      openUrl: (uri) async => opened.add(uri),
+    );
+  });
+
+  testWidgets('shows the three shipped rows and nothing else', (tester) async {
+    await openSettings(tester);
+
+    expect(find.text('Settings'), findsOneWidget);
+    expect(history, findsOneWidget);
+    expect(find.text('Send anonymous data'), findsOneWidget);
+    expect(policy, findsOneWidget);
+    expect(find.byType(ListTile), findsNWidgets(3));
+    expect(banner, findsNothing);
+    expect(tester.widget<Switch>(switchFinder).value, isFalse);
+  });
+
+  testWidgets('the switch shows and saves the shared value', (tester) async {
+    await model.setAnalytics(true);
+    await openSettings(tester);
+    expect(tester.widget<Switch>(switchFinder).value, isTrue);
+
+    await tester.tap(switchFinder);
+    await tester.pump();
+
+    expect(tester.widget<Switch>(switchFinder).value, isFalse);
+    expect(prefs.getBool('analytics_enabled'), isFalse);
+  });
+
+  testWidgets('Cleanup history opens S11', (tester) async {
+    await openSettings(tester);
+    await tester.tap(history);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(HistoryScreen), findsOneWidget);
+  });
+
+  testWidgets('the policy opens when online', (tester) async {
+    await openSettings(tester);
+    await tester.tap(policy);
+    await tester.pump();
+
+    expect(opened, [Uri.parse(privacyPolicyUrl)]);
+    expect(banner, findsNothing);
+  });
+
+  testWidgets('offline shows the banner, and Try again opens it later', (
+    tester,
+  ) async {
+    online = false;
+    await openSettings(tester);
+    await tester.tap(policy);
+    await tester.pump();
+
+    expect(opened, isEmpty);
+    expect(banner, findsOneWidget);
+
+    online = true;
+    await tester.tap(find.text('Try again'));
+    await tester.pump();
+
+    expect(opened, hasLength(1));
+    expect(banner, findsNothing);
+  });
+
+  testWidgets('the banner goes when the app resumes with a network', (
+    tester,
+  ) async {
+    online = false;
+    await openSettings(tester);
+    await tester.tap(policy);
+    await tester.pump();
+    expect(banner, findsOneWidget);
+
+    online = true;
+    leaveAndResume(tester);
+    await tester.pump();
+
+    expect(banner, findsNothing);
+    expect(opened, isEmpty);
+  });
+
+  testWidgets('Arabic lays out without overflow, switch at the end', (
+    tester,
+  ) async {
+    await openSettings(tester, locale: const Locale('ar'));
+
+    expect(tester.takeException(), isNull);
+    expect(tester.getRect(switchFinder).left, lessThan(200));
+    expect(
+      tester.getRect(find.byIcon(Icons.chevron_right).first).left,
+      lessThan(200),
+      reason: 'chevron sits at the end',
+    );
+  });
+
+  testWidgets('200% text and the banner lay out without overflow', (
+    tester,
+  ) async {
+    online = false;
+    await openSettings(tester, textScale: 2);
+    await tester.tap(policy);
+    await tester.pump();
+
+    expect(tester.takeException(), isNull);
+    expect(banner, findsOneWidget);
+    expect(find.text('Try again'), findsOneWidget);
+  });
+}

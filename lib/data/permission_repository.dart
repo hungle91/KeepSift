@@ -11,6 +11,10 @@ class PermissionRepository {
 
   Future<bool> mediaNeedsSettings() => _api.mediaNeedsSettings();
 
+  Future<MediaPermission> audio() => _api.audioPermission();
+
+  Future<MediaPermission> requestAudio() => _api.requestAudioPermission();
+
   Future<NotificationPermission> notification() =>
       _api.notificationPermission();
 

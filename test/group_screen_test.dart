@@ -49,7 +49,7 @@ void main() {
     tester,
   ) async {
     await openGroup(tester);
-    expect(find.textContaining('5 photos selected'), findsOneWidget);
+    expect(find.textContaining('5 items selected'), findsOneWidget);
 
     await tester.tap(keepButtons.at(1));
     await tester.pumpAndSettle();
@@ -61,7 +61,7 @@ void main() {
     ];
     expect(values.where((v) => v!).length, 3);
     expect(values.first, isFalse);
-    expect(find.textContaining('4 photos selected'), findsOneWidget);
+    expect(find.textContaining('4 items selected'), findsOneWidget);
     expect(find.textContaining('The kept photo'), findsNothing);
   });
 
@@ -71,11 +71,11 @@ void main() {
     await openGroup(tester);
     await tester.tap(boxes.first);
     await tester.pump();
-    expect(find.textContaining('4 photos selected'), findsOneWidget);
+    expect(find.textContaining('4 items selected'), findsOneWidget);
 
     await tester.pageBack();
     await tester.pumpAndSettle();
-    expect(find.textContaining('4 photos selected'), findsOneWidget);
+    expect(find.textContaining('4 items selected'), findsOneWidget);
   });
 
   testWidgets('a photo opens S06 on that photo', (tester) async {
@@ -110,7 +110,7 @@ void main() {
 
       await tester.pageBack();
       await tester.pumpAndSettle();
-      expect(find.textContaining('4 photos selected'), findsOneWidget);
+      expect(find.textContaining('4 items selected'), findsOneWidget);
     });
 
     testWidgets('Arabic at 200% text lays out without overflow', (
@@ -145,7 +145,7 @@ void main() {
 
       await tester.pageBack();
       await tester.pumpAndSettle();
-      expect(find.textContaining('4 photos selected'), findsOneWidget);
+      expect(find.textContaining('4 items selected'), findsOneWidget);
     });
   });
 

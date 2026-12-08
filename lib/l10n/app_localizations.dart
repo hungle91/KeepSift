@@ -726,13 +726,13 @@ abstract class AppLocalizations {
   /// **'Show all'**
   String get resultsShowAll;
 
-  /// Total line of the bar at the bottom of the screen: how many photos are selected and the space they take, {size} already formatted. Wraps. Max 40 characters.
+  /// Total line of the bar at the bottom of the screen: how many items are selected and the space they take, {size} already formatted. Wraps. Max 40 characters.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{{count} photo selected} other{{count} photos selected}} · {size}'**
+  /// **'{count, plural, one{{count} item selected} other{{count} items selected}} · {size}'**
   String whatIfSelected(int count, String size);
 
-  /// Sentence in the selection bar: moved photos stay in the trash and still use {size} (already formatted) until deleted for good. Wraps. Max 90 characters.
+  /// Sentence in the selection bar: moved items stay in the trash and still use {size} (already formatted) until deleted for good. Wraps. Max 90 characters.
   ///
   /// In en, this message translates to:
   /// **'In the trash, {size} still takes up space until you delete it for good.'**
@@ -753,13 +753,13 @@ abstract class AppLocalizations {
   /// Button of the compact selection bar for very large text; it opens a sheet with the two actions. Wraps. Max 30 characters.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{Clean up {count} photo} other{Clean up {count} photos}}'**
+  /// **'{count, plural, one{Clean up {count} item} other{Clean up {count} items}}'**
   String whatIfCleanButton(int count);
 
   /// Screen-reader label of the selection bar. Max 30 characters.
   ///
   /// In en, this message translates to:
-  /// **'Selected photos'**
+  /// **'Selected items'**
   String get whatIfBarLabel;
 
   /// Button that closes the sheet of the compact selection bar. Max 16 characters.
@@ -1181,6 +1181,114 @@ abstract class AppLocalizations {
   /// **'Allow access to see what is in the trash and how much space it holds.'**
   String get trashNoAccessBody;
 
+  /// App bar title of the photo or video list: the category name and the total size of the whole list, already formatted (e.g. "38.7 GB"). Max 30 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · {size}'**
+  String categoryTitle(String name, String size);
+
+  /// Line above the photo or video list: the order of the list. Wraps. Max 50 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Sorted by size, largest first.'**
+  String get categorySortNote;
+
+  /// Second line of an item in the photo or video list: its size, already formatted with its unit (e.g. "2.4 GB"), and its date, already formatted for the locale. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} · {date}'**
+  String categoryItemDetails(String size, String date);
+
+  /// Spoken label of the checkbox at the end of a row in the photo or video list; {name} is the file name. Not shown. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Select {name}'**
+  String categorySelectItem(String name);
+
+  /// Title of the photo list when the phone has no photo. Max 30 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'No photos yet'**
+  String get categoryEmptyPhotosTitle;
+
+  /// Sentence under that title. Wraps, centered. Max 80 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos on this phone will show up here.'**
+  String get categoryEmptyPhotosBody;
+
+  /// Title of the video list when the phone has no video. Max 30 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'No videos yet'**
+  String get categoryEmptyVideosTitle;
+
+  /// Sentence under that title. Wraps, centered. Max 80 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Videos on this phone will show up here.'**
+  String get categoryEmptyVideosBody;
+
+  /// Title of the error state of the photo or video list when it could not be read. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t read the list'**
+  String get categoryErrorTitle;
+
+  /// Sentence under that title. A Try again button follows. Wraps, centered. Max 60 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again in a moment.'**
+  String get categoryErrorBody;
+
+  /// Line at the end of the photo or video list when the next part could not be read; a Try again button follows. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load more'**
+  String get categoryMoreFailed;
+
+  /// Short message at the bottom of the screen when a tap on a video or audio file found no app to play it. Max 60 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'No app can open this file.'**
+  String get categoryOpenFailed;
+
+  /// Sentence under the title of the photo or video list while photo and video access is not allowed. An Allow access button follows. Wraps, centered. Max 100 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow access to list your photos and videos by size.'**
+  String get categoryNoAccessBody;
+
+  /// Title of the audio list while audio access is not allowed. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio access is off'**
+  String get categoryAudioNoAccessTitle;
+
+  /// Sentence under that title. An Allow access button follows. Wraps, centered. Max 100 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Used only for this list. The rest of the app works as usual.'**
+  String get categoryAudioNoAccessBody;
+
+  /// Title of the audio list when the phone has no audio file. Max 30 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'No audio files yet'**
+  String get categoryEmptyAudioTitle;
+
+  /// Sentence under that title. Wraps, centered. Max 80 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio files on this phone will show up here.'**
+  String get categoryEmptyAudioBody;
+
+  /// Name shown for an audio file in the audio list when it has no file name. Max 30 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio file'**
+  String get categoryItemAudio;
+
   /// Row with a checkbox above the list on the Trash tab: selects every item in the trash, or clears the selection once all are selected. Max 30 characters.
   ///
   /// In en, this message translates to:
@@ -1264,6 +1372,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your photos are not affected.'**
   String get historyErrorBody;
+
+  /// Notice on the settings screen when the privacy policy cannot open because the phone has no network; a Try again button sits under it. Wraps. Max 70 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'No network, so the privacy policy can’t open yet.'**
+  String get settingsPolicyOffline;
 }
 
 class _AppLocalizationsDelegate

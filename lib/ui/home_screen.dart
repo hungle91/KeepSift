@@ -14,6 +14,7 @@ import '../logic/other_bytes.dart';
 import '../logic/scan_stage_name.dart';
 import '../logic/scan_view_model.dart';
 import 'category_row.dart';
+import 'category_screen.dart';
 import 'limited_access_banner.dart';
 import 'other_sheet.dart';
 import 'results_screen.dart';
@@ -267,11 +268,17 @@ class _Categories extends StatelessWidget {
               color: colors.image,
               label: l10n.categoryImages,
               value: formatSize(l10n, summary.imageBytes),
+              onTap: () =>
+                  Navigator.of(context)
+                      .push(CategoryScreen.page(CategoryKind.image)),
             ),
             CategoryRow(
               color: colors.video,
               label: l10n.categoryVideos,
               value: formatSize(l10n, summary.videoBytes),
+              onTap: () =>
+                  Navigator.of(context)
+                      .push(CategoryScreen.page(CategoryKind.video)),
             ),
             CategoryRow(
               color: colors.audio,
@@ -279,6 +286,12 @@ class _Categories extends StatelessWidget {
               value: audio == null
                   ? l10n.categoryNoPermission
                   : formatSize(l10n, audio),
+              onTap: () async {
+                await Navigator.of(context)
+                    .push(CategoryScreen.page(CategoryKind.audio));
+                // S07 may have been granted audio access.
+                if (context.mounted) await context.read<HomeViewModel>().load();
+              },
             ),
             CategoryRow(
               color: colors.other,

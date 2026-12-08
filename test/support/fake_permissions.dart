@@ -22,6 +22,9 @@ class FakePermissions implements PermissionRepository {
   /// Media reads and requests throw, as a broken bridge would.
   var failReads = false;
 
+  /// Only the audio reads and requests throw.
+  var failAudioReads = false;
+
   @override
   Future<MediaPermission> media() async {
     if (failReads) throw StateError('bridge');
@@ -40,6 +43,25 @@ class FakePermissions implements PermissionRepository {
     if (failReads) throw StateError('bridge');
     return mediaState == MediaPermission.permanentlyDenied ||
         mediaState == MediaPermission.limited && pickerOnly;
+  }
+
+  MediaPermission audioState = MediaPermission.denied;
+  var audioRequests = 0;
+
+  /// What [requestAudio] leaves [audioState] as.
+  MediaPermission afterAudioRequest = MediaPermission.granted;
+
+  @override
+  Future<MediaPermission> audio() async {
+    if (failReads || failAudioReads) throw StateError('bridge');
+    return audioState;
+  }
+
+  @override
+  Future<MediaPermission> requestAudio() async {
+    if (failReads || failAudioReads) throw StateError('bridge');
+    audioRequests++;
+    return audioState = afterAudioRequest;
   }
 
   @override

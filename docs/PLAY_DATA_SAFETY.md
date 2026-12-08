@@ -2,7 +2,7 @@
 
 Soạn ngày 2026-12-05 cho issue #14. Nguồn: SYSTEM_DESIGN.md §7.1, §9, §13 và các trang chính sách ở cuối tài liệu (đọc cùng ngày). Đây là bản nháp: chủ dự án rà lại và tự nộp trên Play Console. Nhãn `[HYP]` là điều chưa xác minh.
 
-**Bản nháp mô tả MVP dự kiến, không phải bản build hiện tại.** Hiện chưa có SDK AdMob, UMP, Firebase hay Play Billing; manifest release chưa có `INTERNET`. Trước khi nộp phải đối chiếu lại với manifest đã gộp của bản release.
+**Bản nháp mô tả MVP dự kiến, không phải bản build hiện tại.** Hiện chưa có SDK AdMob, UMP, Firebase hay Play Billing; manifest release chưa có `INTERNET`; `connectivity_plus` (S17, kiểm tra mạng trước khi mở chính sách) gộp thêm `ACCESS_NETWORK_STATE`. Trước khi nộp phải đối chiếu lại với manifest đã gộp của bản release.
 
 ## 1. Quyền
 
@@ -15,7 +15,7 @@ Soạn ngày 2026-12-05 cho issue #14. Nguồn: SYSTEM_DESIGN.md §7.1, §9, §1
 | `POST_NOTIFICATIONS` | quy tắc tự dọn, nhắc hằng tháng, tiến trình quét | Có |
 | `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_DATA_SYNC` | quét tiếp khi app ra nền (SD §10), xem mục 5 | Có |
 | `MANAGE_MEDIA` | quy tắc tự dọn không hộp thoại, tuỳ chọn `[HYP]` | Chưa |
-| `INTERNET`, `ACCESS_NETWORK_STATE`, `AD_ID` | ads, billing, analytics | Chưa (chỉ `INTERNET` ở debug/profile) |
+| `INTERNET`, `ACCESS_NETWORK_STATE`, `AD_ID` | ads, billing, analytics | `ACCESS_NETWORK_STATE` đã có (qua `connectivity_plus`); `INTERNET` chưa (chỉ ở debug/profile) |
 
 Thư viện Play Billing dự kiến tự thêm `com.android.vending.BILLING` `[HYP]`. WorkManager cũng gộp thêm quyền của nó, chưa xác minh `[HYP]`.
 

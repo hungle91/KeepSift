@@ -422,7 +422,7 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '사진 $count장 선택됨',
+      other: '항목 $count개 선택됨',
     );
     return '$_temp0 · $size';
   }
@@ -445,13 +445,13 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '사진 $count장 정리',
+      other: '항목 $count개 정리',
     );
     return '$_temp0';
   }
 
   @override
-  String get whatIfBarLabel => '선택한 사진';
+  String get whatIfBarLabel => '선택한 항목';
 
   @override
   String get whatIfClose => '닫기';
@@ -797,6 +797,66 @@ class AppLocalizationsKo extends AppLocalizations {
   String get trashNoAccessBody => '접근을 허용하면 휴지통에 있는 항목과 차지하는 공간을 볼 수 있습니다.';
 
   @override
+  String categoryTitle(String name, String size) {
+    return '$name · $size';
+  }
+
+  @override
+  String get categorySortNote => '크기순, 큰 것부터 정렬됩니다.';
+
+  @override
+  String categoryItemDetails(String size, String date) {
+    return '$size · $date';
+  }
+
+  @override
+  String categorySelectItem(String name) {
+    return '$name 선택';
+  }
+
+  @override
+  String get categoryEmptyPhotosTitle => '아직 사진이 없습니다';
+
+  @override
+  String get categoryEmptyPhotosBody => '이 휴대전화의 사진이 여기에 표시됩니다.';
+
+  @override
+  String get categoryEmptyVideosTitle => '아직 동영상이 없습니다';
+
+  @override
+  String get categoryEmptyVideosBody => '이 휴대전화의 동영상이 여기에 표시됩니다.';
+
+  @override
+  String get categoryErrorTitle => '목록을 읽을 수 없습니다';
+
+  @override
+  String get categoryErrorBody => '잠시 후 다시 시도하세요.';
+
+  @override
+  String get categoryMoreFailed => '더 불러오지 못했습니다';
+
+  @override
+  String get categoryOpenFailed => '이 파일을 열 수 있는 앱이 없습니다.';
+
+  @override
+  String get categoryNoAccessBody => '접근을 허용하면 사진과 동영상을 크기순으로 볼 수 있습니다.';
+
+  @override
+  String get categoryAudioNoAccessTitle => '오디오 접근이 꺼져 있음';
+
+  @override
+  String get categoryAudioNoAccessBody => '이 목록에만 사용됩니다. 앱의 다른 기능은 그대로 작동합니다.';
+
+  @override
+  String get categoryEmptyAudioTitle => '아직 오디오 파일이 없습니다';
+
+  @override
+  String get categoryEmptyAudioBody => '이 휴대전화의 오디오 파일이 여기에 표시됩니다.';
+
+  @override
+  String get categoryItemAudio => '오디오 파일';
+
+  @override
   String get trashSelectAll => '모두 선택';
 
   @override
@@ -855,4 +915,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get historyErrorBody => '사진에는 영향이 없습니다.';
+
+  @override
+  String get settingsPolicyOffline => '네트워크에 연결되지 않아 개인정보 처리방침을 열 수 없습니다.';
 }

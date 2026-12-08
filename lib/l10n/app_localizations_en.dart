@@ -461,8 +461,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count photos selected',
-      one: '$count photo selected',
+      other: '$count items selected',
+      one: '$count item selected',
     );
     return '$_temp0 · $size';
   }
@@ -485,14 +485,14 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Clean up $count photos',
-      one: 'Clean up $count photo',
+      other: 'Clean up $count items',
+      one: 'Clean up $count item',
     );
     return '$_temp0';
   }
 
   @override
-  String get whatIfBarLabel => 'Selected photos';
+  String get whatIfBarLabel => 'Selected items';
 
   @override
   String get whatIfClose => 'Close';
@@ -862,6 +862,71 @@ class AppLocalizationsEn extends AppLocalizations {
       'Allow access to see what is in the trash and how much space it holds.';
 
   @override
+  String categoryTitle(String name, String size) {
+    return '$name · $size';
+  }
+
+  @override
+  String get categorySortNote => 'Sorted by size, largest first.';
+
+  @override
+  String categoryItemDetails(String size, String date) {
+    return '$size · $date';
+  }
+
+  @override
+  String categorySelectItem(String name) {
+    return 'Select $name';
+  }
+
+  @override
+  String get categoryEmptyPhotosTitle => 'No photos yet';
+
+  @override
+  String get categoryEmptyPhotosBody =>
+      'Photos on this phone will show up here.';
+
+  @override
+  String get categoryEmptyVideosTitle => 'No videos yet';
+
+  @override
+  String get categoryEmptyVideosBody =>
+      'Videos on this phone will show up here.';
+
+  @override
+  String get categoryErrorTitle => 'Couldn’t read the list';
+
+  @override
+  String get categoryErrorBody => 'Try again in a moment.';
+
+  @override
+  String get categoryMoreFailed => 'Couldn’t load more';
+
+  @override
+  String get categoryOpenFailed => 'No app can open this file.';
+
+  @override
+  String get categoryNoAccessBody =>
+      'Allow access to list your photos and videos by size.';
+
+  @override
+  String get categoryAudioNoAccessTitle => 'Audio access is off';
+
+  @override
+  String get categoryAudioNoAccessBody =>
+      'Used only for this list. The rest of the app works as usual.';
+
+  @override
+  String get categoryEmptyAudioTitle => 'No audio files yet';
+
+  @override
+  String get categoryEmptyAudioBody =>
+      'Audio files on this phone will show up here.';
+
+  @override
+  String get categoryItemAudio => 'Audio file';
+
+  @override
   String get trashSelectAll => 'Select all';
 
   @override
@@ -924,6 +989,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get historyErrorBody => 'Your photos are not affected.';
+
+  @override
+  String get settingsPolicyOffline =>
+      'No network, so the privacy policy can’t open yet.';
 }
 
 /// The translations for English (`en_XA`).
@@ -1389,8 +1458,8 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count þĥöţöš šéļéçţéð',
-      one: '$count þĥöţö šéļéçţéð',
+      other: '$count îţéɱš šéļéçţéð',
+      one: '$count îţéɱ šéļéçţéð',
     );
     return '[$_temp0 · $size~~~~~]';
   }
@@ -1414,14 +1483,14 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Çļéåñ ûþ $count þĥöţöš',
-      one: 'Çļéåñ ûþ $count þĥöţö',
+      other: 'Çļéåñ ûþ $count îţéɱš',
+      one: 'Çļéåñ ûþ $count îţéɱ',
     );
     return '[$_temp0~~~~]';
   }
 
   @override
-  String get whatIfBarLabel => '[Šéļéçţéð þĥöţöš~~~~]';
+  String get whatIfBarLabel => '[Šéļéçţéð îţéɱš~~~]';
 
   @override
   String get whatIfClose => '[Çļöšé]';
@@ -1794,6 +1863,71 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
       '[Åļļöŵ åççéšš ţö šéé ŵĥåţ îš îñ ţĥé ţŕåšĥ åñð ĥöŵ ɱûçĥ šþåçé îţ ĥöļðš.~~~~~~~~~~~~~~~~~~~~~~~]';
 
   @override
+  String categoryTitle(String name, String size) {
+    return '[$name · $size]';
+  }
+
+  @override
+  String get categorySortNote => '[Šöŕţéð ƀý šîžé, ļåŕĝéšţ ƒîŕšţ.~~~~~~~~~]';
+
+  @override
+  String categoryItemDetails(String size, String date) {
+    return '[$size · $date]';
+  }
+
+  @override
+  String categorySelectItem(String name) {
+    return '[Šéļéçţ $name~]';
+  }
+
+  @override
+  String get categoryEmptyPhotosTitle => '[Ñö þĥöţöš ýéţ~~~]';
+
+  @override
+  String get categoryEmptyPhotosBody =>
+      '[Þĥöţöš öñ ţĥîš þĥöñé ŵîļļ šĥöŵ ûþ ĥéŕé.~~~~~~~~~~~~]';
+
+  @override
+  String get categoryEmptyVideosTitle => '[Ñö ṽîðéöš ýéţ~~~]';
+
+  @override
+  String get categoryEmptyVideosBody =>
+      '[Ṽîðéöš öñ ţĥîš þĥöñé ŵîļļ šĥöŵ ûþ ĥéŕé.~~~~~~~~~~~~]';
+
+  @override
+  String get categoryErrorTitle => '[Çöûļðñ’ţ ŕéåð ţĥé ļîšţ~~~~~~]';
+
+  @override
+  String get categoryErrorBody => '[Ţŕý åĝåîñ îñ å ɱöɱéñţ.~~~~~~]';
+
+  @override
+  String get categoryMoreFailed => '[Çöûļðñ’ţ ļöåð ɱöŕé~~~~~]';
+
+  @override
+  String get categoryOpenFailed => '[Ñö åþþ çåñ öþéñ ţĥîš ƒîļé.~~~~~~~~]';
+
+  @override
+  String get categoryNoAccessBody =>
+      '[Åļļöŵ åççéšš ţö ļîšţ ýöûŕ þĥöţöš åñð ṽîðéöš ƀý šîžé.~~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get categoryAudioNoAccessTitle => '[Åûðîö åççéšš îš öƒƒ~~~~~]';
+
+  @override
+  String get categoryAudioNoAccessBody =>
+      '[Ûšéð öñļý ƒöŕ ţĥîš ļîšţ. Ţĥé ŕéšţ öƒ ţĥé åþþ ŵöŕķš åš ûšûåļ.~~~~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get categoryEmptyAudioTitle => '[Ñö åûðîö ƒîļéš ýéţ~~~~~]';
+
+  @override
+  String get categoryEmptyAudioBody =>
+      '[Åûðîö ƒîļéš öñ ţĥîš þĥöñé ŵîļļ šĥöŵ ûþ ĥéŕé.~~~~~~~~~~~~~~]';
+
+  @override
+  String get categoryItemAudio => '[Åûðîö ƒîļé~~]';
+
+  @override
   String get trashSelectAll => '[Šéļéçţ åļļ~~]';
 
   @override
@@ -1857,4 +1991,8 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
   @override
   String get historyErrorBody => '[Ýöûŕ þĥöţöš åŕé ñöţ åƒƒéçţéð.~~~~~~~~~]';
+
+  @override
+  String get settingsPolicyOffline =>
+      '[Ñö ñéţŵöŕķ, šö ţĥé þŕîṽåçý þöļîçý çåñ’ţ öþéñ ýéţ.~~~~~~~~~~~~~~~~]';
 }

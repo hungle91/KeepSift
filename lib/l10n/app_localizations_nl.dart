@@ -463,8 +463,8 @@ class AppLocalizationsNl extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count foto\'s geselecteerd',
-      one: '$count foto geselecteerd',
+      other: '$count items geselecteerd',
+      one: '$count item geselecteerd',
     );
     return '$_temp0 · $size';
   }
@@ -488,14 +488,14 @@ class AppLocalizationsNl extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count foto\'s opruimen',
-      one: '$count foto opruimen',
+      other: '$count items opruimen',
+      one: '$count item opruimen',
     );
     return '$_temp0';
   }
 
   @override
-  String get whatIfBarLabel => 'Geselecteerde foto\'s';
+  String get whatIfBarLabel => 'Geselecteerde items';
 
   @override
   String get whatIfClose => 'Sluiten';
@@ -871,6 +871,71 @@ class AppLocalizationsNl extends AppLocalizations {
       'Geef toegang om te zien wat er in de prullenbak staat en hoeveel ruimte het inneemt.';
 
   @override
+  String categoryTitle(String name, String size) {
+    return '$name · $size';
+  }
+
+  @override
+  String get categorySortNote => 'Gesorteerd op grootte, grootste eerst.';
+
+  @override
+  String categoryItemDetails(String size, String date) {
+    return '$size · $date';
+  }
+
+  @override
+  String categorySelectItem(String name) {
+    return '$name selecteren';
+  }
+
+  @override
+  String get categoryEmptyPhotosTitle => 'Nog geen foto’s';
+
+  @override
+  String get categoryEmptyPhotosBody =>
+      'Foto’s op deze telefoon verschijnen hier.';
+
+  @override
+  String get categoryEmptyVideosTitle => 'Nog geen video’s';
+
+  @override
+  String get categoryEmptyVideosBody =>
+      'Video’s op deze telefoon verschijnen hier.';
+
+  @override
+  String get categoryErrorTitle => 'De lijst kon niet worden gelezen';
+
+  @override
+  String get categoryErrorBody => 'Probeer het zo meteen opnieuw.';
+
+  @override
+  String get categoryMoreFailed => 'Meer laden is niet gelukt';
+
+  @override
+  String get categoryOpenFailed => 'Geen app kan dit bestand openen.';
+
+  @override
+  String get categoryNoAccessBody =>
+      'Geef toegang om je foto’s en video’s op grootte te tonen.';
+
+  @override
+  String get categoryAudioNoAccessTitle => 'Geen toegang tot audio';
+
+  @override
+  String get categoryAudioNoAccessBody =>
+      'Alleen voor deze lijst. De rest van de app werkt gewoon.';
+
+  @override
+  String get categoryEmptyAudioTitle => 'Nog geen audiobestanden';
+
+  @override
+  String get categoryEmptyAudioBody =>
+      'Audiobestanden op deze telefoon verschijnen hier.';
+
+  @override
+  String get categoryItemAudio => 'Audiobestand';
+
+  @override
   String get trashSelectAll => 'Alles selecteren';
 
   @override
@@ -934,4 +999,8 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get historyErrorBody => 'Je foto’s zijn niet aangetast.';
+
+  @override
+  String get settingsPolicyOffline =>
+      'Geen netwerk, dus het privacybeleid kan nog niet worden geopend.';
 }

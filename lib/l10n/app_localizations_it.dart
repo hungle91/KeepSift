@@ -476,9 +476,9 @@ class AppLocalizationsIt extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count foto selezionate',
-      many: '$count di foto selezionate',
-      one: '$count foto selezionata',
+      other: '$count elementi selezionati',
+      many: '$count di elementi selezionati',
+      one: '$count elemento selezionato',
     );
     return '$_temp0 · $size';
   }
@@ -502,15 +502,15 @@ class AppLocalizationsIt extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Pulisci $count foto',
-      many: 'Pulisci $count di foto',
-      one: 'Pulisci $count foto',
+      other: 'Pulisci $count elementi',
+      many: 'Pulisci $count di elementi',
+      one: 'Pulisci $count elemento',
     );
     return '$_temp0';
   }
 
   @override
-  String get whatIfBarLabel => 'Foto selezionate';
+  String get whatIfBarLabel => 'Elementi selezionati';
 
   @override
   String get whatIfClose => 'Chiudi';
@@ -901,6 +901,71 @@ class AppLocalizationsIt extends AppLocalizations {
       'Consenti l’accesso per vedere cosa c’è nel cestino e quanto spazio occupa.';
 
   @override
+  String categoryTitle(String name, String size) {
+    return '$name · $size';
+  }
+
+  @override
+  String get categorySortNote => 'In ordine di dimensione, dal più grande.';
+
+  @override
+  String categoryItemDetails(String size, String date) {
+    return '$size · $date';
+  }
+
+  @override
+  String categorySelectItem(String name) {
+    return 'Seleziona $name';
+  }
+
+  @override
+  String get categoryEmptyPhotosTitle => 'Ancora nessuna foto';
+
+  @override
+  String get categoryEmptyPhotosBody =>
+      'Le foto di questo telefono compariranno qui.';
+
+  @override
+  String get categoryEmptyVideosTitle => 'Ancora nessun video';
+
+  @override
+  String get categoryEmptyVideosBody =>
+      'I video di questo telefono compariranno qui.';
+
+  @override
+  String get categoryErrorTitle => 'Impossibile leggere l’elenco';
+
+  @override
+  String get categoryErrorBody => 'Riprova tra un momento.';
+
+  @override
+  String get categoryMoreFailed => 'Impossibile caricarne altri';
+
+  @override
+  String get categoryOpenFailed => 'Nessuna app può aprire questo file.';
+
+  @override
+  String get categoryNoAccessBody =>
+      'Consenti l’accesso per elencare foto e video per dimensione.';
+
+  @override
+  String get categoryAudioNoAccessTitle => 'Accesso all’audio non consentito';
+
+  @override
+  String get categoryAudioNoAccessBody =>
+      'Serve solo per questo elenco. Il resto dell’app funziona come sempre.';
+
+  @override
+  String get categoryEmptyAudioTitle => 'Ancora nessun file audio';
+
+  @override
+  String get categoryEmptyAudioBody =>
+      'I file audio di questo telefono compariranno qui.';
+
+  @override
+  String get categoryItemAudio => 'File audio';
+
+  @override
   String get trashSelectAll => 'Seleziona tutto';
 
   @override
@@ -966,4 +1031,8 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get historyErrorBody => 'Le tue foto non sono state toccate.';
+
+  @override
+  String get settingsPolicyOffline =>
+      'Nessuna rete, quindi l’informativa sulla privacy non si apre.';
 }

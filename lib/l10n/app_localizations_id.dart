@@ -436,7 +436,7 @@ class AppLocalizationsId extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count foto dipilih',
+      other: '$count item dipilih',
     );
     return '$_temp0 · $size';
   }
@@ -460,13 +460,13 @@ class AppLocalizationsId extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Bersihkan $count foto',
+      other: 'Bersihkan $count item',
     );
     return '$_temp0';
   }
 
   @override
-  String get whatIfBarLabel => 'Foto dipilih';
+  String get whatIfBarLabel => 'Item dipilih';
 
   @override
   String get whatIfClose => 'Tutup';
@@ -823,6 +823,72 @@ class AppLocalizationsId extends AppLocalizations {
       'Izinkan akses untuk melihat isi sampah dan ruang yang dipakainya.';
 
   @override
+  String categoryTitle(String name, String size) {
+    return '$name · $size';
+  }
+
+  @override
+  String get categorySortNote => 'Diurutkan menurut ukuran, terbesar dulu.';
+
+  @override
+  String categoryItemDetails(String size, String date) {
+    return '$size · $date';
+  }
+
+  @override
+  String categorySelectItem(String name) {
+    return 'Pilih $name';
+  }
+
+  @override
+  String get categoryEmptyPhotosTitle => 'Belum ada foto';
+
+  @override
+  String get categoryEmptyPhotosBody =>
+      'Foto di ponsel ini akan muncul di sini.';
+
+  @override
+  String get categoryEmptyVideosTitle => 'Belum ada video';
+
+  @override
+  String get categoryEmptyVideosBody =>
+      'Video di ponsel ini akan muncul di sini.';
+
+  @override
+  String get categoryErrorTitle => 'Daftar tidak dapat dibaca';
+
+  @override
+  String get categoryErrorBody => 'Coba lagi sebentar lagi.';
+
+  @override
+  String get categoryMoreFailed => 'Tidak dapat memuat lebih banyak';
+
+  @override
+  String get categoryOpenFailed =>
+      'Tidak ada aplikasi yang bisa membuka file ini.';
+
+  @override
+  String get categoryNoAccessBody =>
+      'Izinkan akses untuk menampilkan foto dan video menurut ukuran.';
+
+  @override
+  String get categoryAudioNoAccessTitle => 'Akses audio nonaktif';
+
+  @override
+  String get categoryAudioNoAccessBody =>
+      'Hanya untuk daftar ini. Bagian lain aplikasi tetap berjalan seperti biasa.';
+
+  @override
+  String get categoryEmptyAudioTitle => 'Belum ada file audio';
+
+  @override
+  String get categoryEmptyAudioBody =>
+      'File audio di ponsel ini akan muncul di sini.';
+
+  @override
+  String get categoryItemAudio => 'File audio';
+
+  @override
   String get trashSelectAll => 'Pilih semua';
 
   @override
@@ -884,4 +950,8 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get historyErrorBody => 'Foto Anda tidak terpengaruh.';
+
+  @override
+  String get settingsPolicyOffline =>
+      'Tidak ada jaringan, jadi kebijakan privasi belum bisa dibuka.';
 }

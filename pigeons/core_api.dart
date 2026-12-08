@@ -83,11 +83,31 @@ class MediaItem {
   int height;
 }
 
-/// A photo or video in the system trash, as far as this app can read it (§5.4).
+enum CategoryKind { image, video, audio }
+
+/// A row of S07. [name] is null when MediaStore has none.
+class CategoryItem {
+  CategoryItem(this.media, this.name);
+  MediaItem media;
+  String? name;
+}
+
+/// One page of a category, largest first. [totalCount] and [totalBytes] cover
+/// the whole category as MediaStore shows it to this app, and come with the
+/// first page only.
+class CategoryPage {
+  CategoryPage(this.items, this.totalCount, this.totalBytes);
+  List<CategoryItem> items;
+  int? totalCount;
+  int? totalBytes;
+}
+
+/// A photo, video or audio file in the system trash, as far as this app can
+/// read it (§5.4).
 class TrashItem {
-  TrashItem(this.id, this.isVideo, this.sizeBytes, this.expiresAtMillis, this.name);
+  TrashItem(this.id, this.kind, this.sizeBytes, this.expiresAtMillis, this.name);
   int id;
-  bool isVideo;
+  CategoryKind kind;
   int sizeBytes;
 
   /// When the system deletes it; null when MediaStore does not say.
@@ -186,6 +206,20 @@ abstract class CoreHostApi {
   @async
   List<MediaItem> mediaItems(List<int> ids);
 
+  /// Up to [limit] items of the category read from MediaStore, by size
+  /// descending then id, after the item ([afterSize], [afterId]); the first
+  /// page when both are null. Totals come with the first page only.
+  @async
+  CategoryPage categoryPage(
+    CategoryKind kind,
+    int? afterSize,
+    int? afterId,
+    int limit,
+  );
+
+  /// Opens the item in the system viewer or player; false when no app can.
+  bool openMedia(int mediaId, CategoryKind kind);
+
   /// A JPEG of at most [size] px a side, or null when the system cannot make one.
   @async
   Uint8List? thumbnail(int mediaId, int size, bool video);
@@ -235,6 +269,13 @@ abstract class PermissionHostApi {
   /// video: the system dialog is gone, or with limited access it offers only
   /// the photo picker.
   bool mediaNeedsSettings();
+
+  /// Audio, asked for only when the user opens the audio category (§5.1);
+  /// never [MediaPermission.limited].
+  MediaPermission audioPermission();
+
+  @async
+  MediaPermission requestAudioPermission();
 
   NotificationPermission notificationPermission();
 
