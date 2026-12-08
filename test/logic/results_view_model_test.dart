@@ -284,6 +284,18 @@ void main() {
       expect(model.groupChecked(model.groups[0]), isTrue);
     });
 
+    test('after a new kept photo, the group box can select the old one', () {
+      final exact = model.groupById(1)!;
+
+      model.setKeeper(exact, 1);
+      expect(model.groupChecked(exact), isFalse);
+
+      model.toggleGroup(exact);
+      expect(model.selectedIds, containsAll([2, 3]));
+      expect(model.isSelected(1), isFalse);
+      expect(model.groupChecked(exact), isTrue);
+    });
+
     test('a new result selects afresh', () async {
       model.toggleGroup(model.groups[0]);
       model.toggleGroup(model.groups[1]);
@@ -424,6 +436,17 @@ void main() {
       expect(model.groupById(3), isNull);
       expect(model.groups.map((g) => g.id), [1, 2]);
       expect(model.bytesReclaimable, 400 + 1500);
+    });
+
+    test('a group whose kept photo went elsewhere leaves the selection', () {
+      expect(model.isSelected(7), isTrue);
+
+      model.removeItems([6]);
+
+      expect(model.groupById(3), isNull);
+      expect(model.isSelected(7), isFalse);
+      expect(model.selectedIds, unorderedEquals([1, 3]));
+      expect(model.selectedBytes, 100 + 300);
     });
 
     test('a kept photo the user picked stays kept', () {

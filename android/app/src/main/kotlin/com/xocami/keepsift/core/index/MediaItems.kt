@@ -3,6 +3,7 @@ package com.xocami.keepsift.core.index
 import android.content.ContentResolver
 import android.content.ContentUris
 import android.graphics.Bitmap
+import android.graphics.ImageDecoder
 import android.net.Uri
 import android.os.Bundle
 import android.provider.MediaStore
@@ -18,6 +19,7 @@ import com.xocami.keepsift.core.db.KeepSiftDatabase
 import com.xocami.keepsift.core.db.MediaEntry
 import java.io.ByteArrayOutputStream
 import java.io.IOException
+import kotlin.math.roundToInt
 
 private const val THUMBNAIL_QUALITY = 85
 
@@ -26,9 +28,30 @@ class MediaItems(private val db: KeepSiftDatabase, private val resolver: Content
     fun items(ids: List<Long>): List<MediaItem> = db.mediaIndex().byIds(ids).map(MediaEntry::toItem)
 
     /** Null when the photo or video is gone or the system cannot make a thumbnail. */
-    fun thumbnail(id: Long, size: Int, video: Boolean): ByteArray? = try {
-        val bitmap = resolver.loadThumbnail(uriOf(id, video), Size(size, size), null)
-        ByteArrayOutputStream().also { bitmap.compress(Bitmap.CompressFormat.JPEG, THUMBNAIL_QUALITY, it) }.toByteArray()
+    fun thumbnail(id: Long, size: Int, video: Boolean): ByteArray? {
+        val uri = uriOf(id, video)
+        val system = try {
+            resolver.loadThumbnail(uri, Size(size, size), null)
+        } catch (e: IOException) {
+            null
+        }
+        // Some devices hand back their cached thumbnail whatever the size asked (192×144 on a
+        // Xiaomi with Android 16), too small to judge sharpness on S05 and S06.
+        val tooSmall = system == null || maxOf(system.width, system.height) < size / 2
+        val bitmap = (if (!video && tooSmall) decode(uri, size) else null) ?: system ?: return null
+        return ByteArrayOutputStream().also { bitmap.compress(Bitmap.CompressFormat.JPEG, THUMBNAIL_QUALITY, it) }.toByteArray()
+    }
+
+    /** The photo itself, scaled down to fit [size]; null when it cannot be read. */
+    private fun decode(uri: Uri, size: Int): Bitmap? = try {
+        ImageDecoder.decodeBitmap(ImageDecoder.createSource(resolver, uri)) { decoder, info, _ ->
+            val scale = minOf(1f, size.toFloat() / maxOf(info.size.width, info.size.height))
+            decoder.setTargetSize(
+                maxOf(1, (info.size.width * scale).roundToInt()),
+                maxOf(1, (info.size.height * scale).roundToInt()),
+            )
+            decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+        }
     } catch (e: IOException) {
         null
     }
