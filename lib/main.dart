@@ -1,3 +1,4 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
@@ -42,6 +43,7 @@ List<Locale> appLocales({bool pseudo = kDebugMode}) => [
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp();
   final prefs = await SharedPreferences.getInstance();
   final billing = InAppPurchase.instance;
   final entitlement = EntitlementRepository(

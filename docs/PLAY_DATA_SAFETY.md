@@ -2,7 +2,7 @@
 
 Soạn ngày 2026-12-05 cho issue #14. Nguồn: SYSTEM_DESIGN.md §7.1, §9, §13 và các trang chính sách ở cuối tài liệu (đọc cùng ngày). Đây là bản nháp: chủ dự án rà lại và tự nộp trên Play Console. Nhãn `[HYP]` là điều chưa xác minh.
 
-**Bản nháp mô tả MVP dự kiến, không phải bản build hiện tại.** Đã có `google_mobile_ads` (UMP, khởi tạo Mobile Ads, #65; chưa tải quảng cáo) và Play Billing (`in_app_purchase`, #66); chưa có Firebase. Manifest gộp (debug, 2026-12-08) có `INTERNET`, `ACCESS_NETWORK_STATE`, `AD_ID`, `ACCESS_ADSERVICES_AD_ID`, `ACCESS_ADSERVICES_ATTRIBUTION`, `ACCESS_ADSERVICES_TOPICS`, `WAKE_LOCK` và `com.android.vending.BILLING`. Trước khi nộp phải đối chiếu lại với manifest đã gộp của bản release.
+**Bản nháp mô tả MVP dự kiến, không phải bản build hiện tại.** Đã có `google_mobile_ads` (UMP, khởi tạo Mobile Ads, #65; chưa tải quảng cáo) Play Billing (`in_app_purchase`, #66) và Firebase Analytics, Crashlytics (`firebase_core/analytics/crashlytics`, #71; chưa ghi sự kiện, chưa có công tắc bật; ba `meta-data` trong manifest tắt thu thập, kể cả ad ID cho Analytics). Plugin Firebase không thêm quyền nào ngoài danh sách dưới đây (kiểm tra manifest gộp release 2026-12-08). Manifest gộp (debug, 2026-12-08) có `INTERNET`, `ACCESS_NETWORK_STATE`, `AD_ID`, `ACCESS_ADSERVICES_AD_ID`, `ACCESS_ADSERVICES_ATTRIBUTION`, `ACCESS_ADSERVICES_TOPICS`, `WAKE_LOCK` và `com.android.vending.BILLING`. Trước khi nộp phải đối chiếu lại với manifest đã gộp của bản release.
 
 ## 1. Quyền
 
