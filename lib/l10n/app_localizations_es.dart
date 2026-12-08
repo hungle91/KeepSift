@@ -251,11 +251,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get scanNoAccessBody =>
-      'Se retiró el acceso a las fotos. No se ha borrado nada.';
+      'Se retiró el acceso a las fotos. No se ha eliminado nada.';
 
   @override
   String get scanFailedBody =>
-      'Algo falló durante el análisis. No se ha borrado nada.';
+      'Algo falló durante el análisis. No se ha eliminado nada.';
 
   @override
   String get scanGrantAccessButton => 'Permitir acceso de nuevo';
@@ -294,10 +294,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Todo el análisis se hace en el teléfono.';
 
   @override
-  String get onboardingControlTitle => 'Tú decides qué borrar';
+  String get onboardingControlTitle => 'Tú decides qué eliminar';
 
   @override
-  String get onboardingControlBody => 'No se borra nada sin tu confirmación.';
+  String get onboardingControlBody => 'No se elimina nada sin tu confirmación.';
 
   @override
   String get onboardingAnalyticsTitle => 'Enviar datos anónimos';
@@ -466,7 +466,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get resultsErrorBody =>
-      'No se pudo leer el resultado del análisis. No se ha borrado nada.';
+      'No se pudo leer el resultado del análisis. No se ha eliminado nada.';
 
   @override
   String get resultsRescanButton => 'Analizar de nuevo';
@@ -599,7 +599,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get compareErrorBody =>
-      'Puede que el archivo se haya borrado o dañado.';
+      'Puede que el archivo se haya eliminado o dañado.';
 
   @override
   String get compareBack => 'Volver';
@@ -682,7 +682,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get groupEmptyBody =>
-      'Las fotos se borraron o cambiaron en otro sitio.';
+      'Las fotos se eliminaron o cambiaron en otro sitio.';
 
   @override
   String get groupEmptyButton => 'Volver a los resultados';
@@ -691,7 +691,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get groupErrorTitle => 'No se puede leer este grupo';
 
   @override
-  String get groupErrorBody => 'No se ha borrado nada.';
+  String get groupErrorBody => 'No se ha eliminado nada.';
 
   @override
   String get compareKeepLower => 'Conservar la foto de abajo';

@@ -44,7 +44,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String reasonKeepOriginal(String bucket) {
-    return 'La foto da tenere è l\'originale in $bucket.';
+    return 'La foto da tenere è l’originale in $bucket.';
   }
 
   @override
@@ -229,7 +229,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Puoi lasciare questa schermata. La scansione continua.';
 
   @override
-  String get scanNotifyButton => 'Mostra l\'avanzamento in una notifica';
+  String get scanNotifyButton => 'Mostra l’avanzamento in una notifica';
 
   @override
   String get scanCancelButton => 'Annulla';
@@ -250,7 +250,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get scanNoAccessBody =>
-      'L\'accesso alle foto è stato revocato. Non è stato eliminato nulla.';
+      'L’accesso alle foto è stato revocato. Non è stato eliminato nulla.';
 
   @override
   String get scanFailedBody =>
@@ -279,7 +279,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get onboardingTitle => 'Scopri perché il telefono è pieno';
 
   @override
-  String get onboardingPermissionTitle => 'Serve l\'accesso a foto e video';
+  String get onboardingPermissionTitle => 'Serve l’accesso a foto e video';
 
   @override
   String get onboardingPermissionBody =>
@@ -289,7 +289,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get onboardingPrivacyTitle => 'Le foto non lasciano mai il telefono';
 
   @override
-  String get onboardingPrivacyBody => 'Tutta l\'analisi avviene sul telefono.';
+  String get onboardingPrivacyBody => 'Tutta l’analisi avviene sul telefono.';
 
   @override
   String get onboardingControlTitle => 'Decidi tu cosa eliminare';
@@ -312,7 +312,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get onboardingLater => 'Più tardi';
 
   @override
-  String get onboardingAllow => 'Consenti l\'accesso a foto e video';
+  String get onboardingAllow => 'Consenti l’accesso a foto e video';
 
   @override
   String suggestionDuplicatesTitle(int count, String size) {
@@ -327,7 +327,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get suggestionDuplicatesBody => 'Risultato dell\'ultima scansione';
+  String get suggestionDuplicatesBody => 'Risultato dell’ultima scansione';
 
   @override
   String suggestionTrashTitle(String size) {
@@ -350,7 +350,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get noDuplicatesBody =>
-      'L\'ultima scansione non ha trovato foto duplicate né scatti in sequenza.';
+      'L’ultima scansione non ha trovato foto duplicate né scatti in sequenza.';
 
   @override
   String get limitedAccessBanner =>
@@ -532,7 +532,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get homeNoAccessBody =>
-      'Consenti l\'accesso per trovare i duplicati. Le foto non lasciano mai il telefono.';
+      'Consenti l’accesso per trovare i duplicati. Le foto non lasciano mai il telefono.';
 
   @override
   String get homeNoAccessButton => 'Consenti accesso';
@@ -568,15 +568,15 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get otherSheetLimitedWarning =>
-      'Questa parte include ancora foto e audio che l\'app non può vedere.';
+      'Questa parte include ancora foto e audio che l’app non può vedere.';
 
   @override
   String get otherSheetPhotosWarning =>
-      'Questa parte include ancora foto e video che l\'app non può vedere.';
+      'Questa parte include ancora foto e video che l’app non può vedere.';
 
   @override
   String get otherSheetAudioWarning =>
-      'Questa parte include ancora audio che l\'app non può vedere.';
+      'Questa parte include ancora audio che l’app non può vedere.';
 
   @override
   String get otherSheetGotIt => 'Ho capito';
@@ -695,7 +695,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get groupErrorBody => 'Non è stato eliminato nulla.';
 
   @override
-  String get compareKeepLower => 'Tieni la foto in basso';
+  String get compareKeepLower => 'Tieni invece la foto in basso';
 
   @override
   String cleanupTrashedTitle(int count) {
@@ -1115,7 +1115,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String proBuyButton(String price) {
-    return 'Acquista una volta · $price';
+    return 'Acquisto unico · $price';
   }
 
   @override

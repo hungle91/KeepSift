@@ -219,7 +219,8 @@ class AppLocalizationsVi extends AppLocalizations {
   String get scanErrorTitle => 'Quét bị dừng';
 
   @override
-  String get scanNoAccessBody => 'Quyền xem ảnh đã bị rút. Chưa có gì bị xoá.';
+  String get scanNoAccessBody =>
+      'Quyền truy cập ảnh đã bị thu hồi. Chưa có gì bị xoá.';
 
   @override
   String get scanFailedBody => 'Quá trình quét gặp lỗi. Chưa có gì bị xoá.';
@@ -755,7 +756,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get cleanupDeleting => 'Đang xoá';
+  String get cleanupDeleting => 'Đang xoá vĩnh viễn';
 
   @override
   String get cleanupDeleteFailed =>
@@ -918,7 +919,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get trashRestoreButton => 'Khôi phục';
 
   @override
-  String get trashActionsButton => 'Xoá hoặc khôi phục';
+  String get trashActionsButton => 'Xoá vĩnh viễn hoặc khôi phục';
 
   @override
   String trashDeleted(int count, String size) {
@@ -965,11 +966,11 @@ class AppLocalizationsVi extends AppLocalizations {
       'Không có mạng nên chưa mở được chính sách quyền riêng tư.';
 
   @override
-  String get settingsAdChoices => 'Lựa chọn quảng cáo';
+  String get settingsAdChoices => 'Lựa chọn quyền riêng tư về quảng cáo';
 
   @override
   String get settingsAdChoicesOffline =>
-      'Không có mạng nên chưa mở được lựa chọn quảng cáo.';
+      'Không có mạng nên chưa mở được lựa chọn quyền riêng tư về quảng cáo.';
 
   @override
   String get languageTitle => 'Ngôn ngữ';

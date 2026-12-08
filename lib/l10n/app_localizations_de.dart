@@ -757,7 +757,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get cleanupTrashFailed =>
-      'Es wurde nichts in den Papierkorb verschoben. Versuch es noch einmal.';
+      'Es wurde nichts in den Papierkorb verschoben. Versuche es noch einmal.';
 
   @override
   String cleanupDeletedTitle(int count) {
@@ -1059,7 +1059,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get proColFeature => 'Funktion';
 
   @override
-  String get proColFree => 'Free';
+  String get proColFree => 'Gratis';
 
   @override
   String get proColPro => 'Pro';
@@ -1096,7 +1096,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get proPending =>
-      'Kauf ausstehend. Pro startet, sobald Google Play bestätigt.';
+      'Kauf ausstehend. Pro wird aktiv, sobald Google Play bestätigt.';
 
   @override
   String get proNotFound => 'Auf diesem Konto wurde kein Kauf gefunden.';

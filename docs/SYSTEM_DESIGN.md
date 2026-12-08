@@ -456,7 +456,7 @@ Riêng `zh-HK` và `zh-MO`, Flutter mặc định chọn giản thể, lệch v�
 
 1. Viết `app_en.arb` hoàn chỉnh (khoảng vài trăm chuỗi `[HYP]`), có mô tả ngữ cảnh (cả placeholder) và bảng thuật ngữ (thùng rác, nhóm ảnh, giữ, xoá vĩnh viễn, giải phóng…, xem [TRANSLATION_GLOSSARY.md](TRANSLATION_GLOSSARY.md)).
 2. Dịch máy 19 ngôn ngữ còn lại, giữ nhất quán thuật ngữ bằng bảng thuật ngữ.
-3. **Nhóm ưu tiên** (thị trường mục tiêu của báo cáo: Mỹ, Anh, Canada, Úc, châu Âu): `en, es, fr, de, pt, it, nl, pl` cộng `vi` (thị trường nhà phát triển) – thuê hoặc nhờ người bản ngữ rà soát trước khi phát hành, đặc biệt các màn xoá, thùng rác, quyền, paywall.
+3. **Nhóm ưu tiên** (thị trường mục tiêu của báo cáo: Mỹ, Anh, Canada, Úc, châu Âu): `en, es, fr, de, pt, it, nl, pl` cộng `vi` (thị trường nhà phát triển) – thuê hoặc nhờ người bản ngữ rà soát trước khi phát hành, đặc biệt các màn xoá, thùng rác, quyền, paywall. `[DECISION]` Không có người bản ngữ: rà bằng AI (dịch ngược từng chuỗi, đối chiếu thuật ngữ), ghi kết quả ở [TRANSLATION_GLOSSARY.md](TRANSLATION_GLOSSARY.md); người bản ngữ rà sau phát hành qua nút "Báo lỗi bản dịch".
 4. Nhóm còn lại (`zh, zh_TW, ja, ko, ru, ar, hi, id, th, ms, tr`): dịch máy + kiểm tra tự động; rà soát bản ngữ sau phát hành theo dữ liệu người dùng. Ghi nhận đây là rủi ro chất lượng có chủ đích `[HYP]`.
 5. Nút "Báo lỗi bản dịch" trong Settings (mở email có sẵn ngôn ngữ app và phiên bản; người dùng tự ghi màn hình và chữ sai, không kèm khoá chuỗi, SCREENS S17) để thu thập sửa lỗi. Địa chỉ nhận: `support@xocami.com` (`supportEmail`, `lib/data/support.dart`).
 6. **CI**: kiểm tra mọi ARB có đủ khoá của `en`, placeholder khớp, đủ dạng số nhiều bắt buộc, không còn chuỗi thừa; cảnh báo chuỗi vượt giới hạn độ dài khai báo; chặn merge nếu thiếu.

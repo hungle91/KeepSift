@@ -41,7 +41,8 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get reasonKeepFavorite => 'Zachowane zdjęcie jest ulubione.';
+  String get reasonKeepFavorite =>
+      'Zachowane zdjęcie jest oznaczone jako ulubione.';
 
   @override
   String reasonKeepOriginal(String bucket) {
@@ -303,7 +304,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get onboardingControlBody =>
-      'Nic nie zniknie bez Twojego potwierdzenia.';
+      'Nic nie zostanie usunięte bez potwierdzenia.';
 
   @override
   String get onboardingAnalyticsTitle => 'Wysyłaj dane anonimowe';
@@ -483,11 +484,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get resultsRescanButton => 'Skanuj ponownie';
 
   @override
-  String get resultsFilterEmptyExact => 'Nie zostały żadne grupy identyczne';
+  String get resultsFilterEmptyExact => 'Nie ma już grup identycznych';
 
   @override
-  String get resultsFilterEmptyBurst =>
-      'Nie zostały żadne grupy zdjęć seryjnych';
+  String get resultsFilterEmptyBurst => 'Nie ma już grup zdjęć seryjnych';
 
   @override
   String get resultsFilterEmptyBody => 'Pozostałe grupy nadal są.';

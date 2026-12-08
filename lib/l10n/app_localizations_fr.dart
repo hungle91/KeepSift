@@ -412,14 +412,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get filterAll => 'Tous';
 
   @override
-  String get filterExact => '100 % identiques';
+  String get filterExact => '100 % identiques';
 
   @override
   String get filterBurst => 'Rafales';
 
   @override
   String groupTitleExact(String size) {
-    return '100 % identiques · libère $size';
+    return '100 % identiques · libère $size';
   }
 
   @override
@@ -498,7 +498,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String whatIfTrashNote(String size) {
-    return 'Dans la corbeille, $size occupent encore de l’espace jusqu’à la suppression définitive.';
+    return 'Dans la corbeille, $size occupe encore de l’espace jusqu’à la suppression définitive.';
   }
 
   @override
@@ -540,7 +540,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get audioNotGrantedNote =>
-      'L\'accès à l\'audio n\'est pas autorisé : cette part est comptée dans « Applis, système et autres ».';
+      'L\'accès à l\'audio n\'est pas autorisé : cette part est comptée dans « Applis, système et autres ».';
 
   @override
   String get viewProgressButton => 'Voir la progression';
@@ -552,7 +552,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get otherSheetIntro =>
-      'Il s\'agit du reste de l\'espace utilisé, après retrait des photos, vidéos et audio. Il comprend :';
+      'Il s\'agit du reste de l\'espace utilisé, après retrait des photos, vidéos et audio. Il comprend :';
 
   @override
   String get otherSheetApps => 'Applis et leurs données';
@@ -878,7 +878,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get trashHeldNote =>
-      'dans la corbeille, occupent encore de l’espace. Le système les supprime définitivement sous 30 jours.';
+      'dans la corbeille, occupant encore de l’espace. Le système les supprime définitivement après 30 jours au plus.';
 
   @override
   String get historyTitle => 'Historique du nettoyage';
@@ -1057,14 +1057,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingsPolicyOffline =>
-      'Pas de réseau : impossible d’ouvrir la politique de confidentialité.';
+      'Pas de réseau : impossible d’ouvrir la politique de confidentialité.';
 
   @override
   String get settingsAdChoices => 'Choix de confidentialité des annonces';
 
   @override
   String get settingsAdChoicesOffline =>
-      'Pas de réseau : impossible d’ouvrir les choix de confidentialité des annonces.';
+      'Pas de réseau : impossible d’ouvrir les choix de confidentialité des annonces.';
 
   @override
   String get languageTitle => 'Langue';
@@ -1080,7 +1080,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String translationReportBody(String language, String version) {
-    return 'Écran :\n\nTexte erroné :\n\nTexte correct :\n\n---\nLangue de l’app : $language\nVersion de l’app : $version';
+    return 'Écran :\n\nTexte erroné :\n\nTexte correct :\n\n---\nLangue de l’app : $language\nVersion de l’app : $version';
   }
 
   @override

@@ -866,8 +866,8 @@
       "when": {
         "type": "DateTime",
         "format": "Hms",
-        "description": "Date or time, formatted for the locale",
-        "example": "Jan 5, 2026"
+        "description": "Time of day, formatted for the locale",
+        "example": "3:42:10 PM"
       }
     }
   },
@@ -892,7 +892,7 @@
       "when": {
         "type": "DateTime",
         "format": "yMd",
-        "description": "Date or time, formatted for the locale",
+        "description": "Date, formatted for the locale",
         "example": "Jan 5, 2026"
       }
     }
@@ -1254,7 +1254,7 @@
   },
   "categoryTitle": "{name} · {size}",
   "@categoryTitle": {
-    "description": "App bar title of the photo or video list: the category name and the total size of the whole list, already formatted (e.g. \"38.7 GB\"). Max 30 characters.",
+    "description": "App bar title of the photo, video or audio list: the category name and the total size of the whole list, already formatted (e.g. \"38.7 GB\"). Max 30 characters.",
     "placeholders": {
       "name": {
         "type": "String",
@@ -1361,7 +1361,7 @@
   },
   "trashSelected": "{count, plural, one{{count} item selected} other{{count} items selected}} · {size}",
   "@trashSelected": {
-    "description": "Total line of the bar at the bottom of the Trash tab: how many photos and videos in the trash are selected and the space they take, {size} already formatted. Wraps. Max 40 characters.",
+    "description": "Total line of the bar at the bottom of the Trash tab: how many items in the trash are selected and the space they take, {size} already formatted. Wraps. Max 40 characters.",
     "placeholders": {
       "count": {
         "type": "int",

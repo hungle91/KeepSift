@@ -32,7 +32,7 @@ class AppLocalizationsNl extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count vergelijkbare foto\'s.',
+      other: '$count vergelijkbare foto’s.',
       one: '$count vergelijkbare foto.',
     );
     return '$_temp0';
@@ -52,12 +52,12 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String reasonKeepSharpest(String size) {
-    return 'De bewaarde foto is het scherpst, $size.';
+    return 'De bewaarde foto is de scherpste, $size.';
   }
 
   @override
   String reasonKeepLargest(String size) {
-    return 'De bewaarde foto is het grootst, $size.';
+    return 'De bewaarde foto is de grootste, $size.';
   }
 
   @override
@@ -93,7 +93,7 @@ class AppLocalizationsNl extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count foto\'s genomen binnen ',
+      other: '$count foto’s genomen binnen ',
       one: '$count foto genomen binnen ',
     );
     String _temp1 = intl.Intl.pluralLogic(
@@ -110,7 +110,7 @@ class AppLocalizationsNl extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count foto\'s genomen binnen ',
+      other: '$count foto’s genomen binnen ',
       one: '$count foto genomen binnen ',
     );
     String _temp1 = intl.Intl.pluralLogic(
@@ -127,7 +127,7 @@ class AppLocalizationsNl extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count foto\'s genomen binnen ',
+      other: '$count foto’s genomen binnen ',
       one: '$count foto genomen binnen ',
     );
     String _temp1 = intl.Intl.pluralLogic(
@@ -208,7 +208,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get scanStageQuickHash => 'Inhoud vergelijken';
 
   @override
-  String get scanStageFullHash => 'Identieke foto\'s bevestigen';
+  String get scanStageFullHash => 'Identieke foto’s bevestigen';
 
   @override
   String get scanStageBurst => 'Serieopnamen zoeken';
@@ -228,7 +228,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get scanCancelButton => 'Annuleren';
 
   @override
-  String get scanNotificationTitle => 'Foto\'s scannen';
+  String get scanNotificationTitle => 'Foto’s scannen';
 
   @override
   String scanNotificationProgress(String stage, String done, String total) {
@@ -243,7 +243,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get scanNoAccessBody =>
-      'De toegang tot foto\'s is ingetrokken. Er is niets verwijderd.';
+      'De toegang tot foto’s is ingetrokken. Er is niets verwijderd.';
 
   @override
   String get scanFailedBody =>
@@ -272,15 +272,14 @@ class AppLocalizationsNl extends AppLocalizations {
   String get onboardingTitle => 'Zie waarom je telefoon vol is';
 
   @override
-  String get onboardingPermissionTitle =>
-      'Toegang tot foto\'s en video\'s nodig';
+  String get onboardingPermissionTitle => 'Toegang tot foto’s en video’s nodig';
 
   @override
   String get onboardingPermissionBody =>
       'Om ruimte te meten en dubbele bestanden te vinden.';
 
   @override
-  String get onboardingPrivacyTitle => 'Foto\'s verlaten je telefoon nooit';
+  String get onboardingPrivacyTitle => 'Foto’s verlaten je telefoon nooit';
 
   @override
   String get onboardingPrivacyBody => 'Alle analyse gebeurt op de telefoon.';
@@ -306,15 +305,15 @@ class AppLocalizationsNl extends AppLocalizations {
   String get onboardingLater => 'Later';
 
   @override
-  String get onboardingAllow => 'Toegang tot foto\'s en video\'s toestaan';
+  String get onboardingAllow => 'Toegang tot foto’s en video’s toestaan';
 
   @override
   String suggestionDuplicatesTitle(int count, String size) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count groepen dubbele foto\'s · $size',
-      one: '$count groep dubbele foto\'s · $size',
+      other: '$count groepen dubbele foto’s · $size',
+      one: '$count groep dubbele foto’s · $size',
     );
     return '$_temp0';
   }
@@ -336,18 +335,18 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get neverScannedBody =>
-      'Scan om dubbele foto\'s en serieopnamen te vinden. Foto\'s verlaten je apparaat nooit.';
+      'Scan om dubbele foto’s en serieopnamen te vinden. Foto’s verlaten je apparaat nooit.';
 
   @override
   String get noDuplicatesTitle => 'Geen duplicaten gevonden';
 
   @override
   String get noDuplicatesBody =>
-      'De laatste scan vond geen dubbele foto\'s of serieopnamen.';
+      'De laatste scan vond geen dubbele foto’s of serieopnamen.';
 
   @override
   String get limitedAccessBanner =>
-      'Je hebt maar enkele foto\'s toegestaan. Cijfers en scanresultaten zijn onvolledig.';
+      'Je hebt maar enkele foto’s toegestaan. Cijfers en scanresultaten zijn onvolledig.';
 
   @override
   String get limitedAccessAllowAll => 'Alles toestaan';
@@ -382,7 +381,7 @@ class AppLocalizationsNl extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count foto\'s bekeken',
+      other: '$count foto’s bekeken',
       one: '$count foto bekeken',
     );
     return '$_temp0';
@@ -416,7 +415,7 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get groupSelectLabel => 'Alle foto\'s selecteren behalve de bewaarde';
+  String get groupSelectLabel => 'Alle foto’s selecteren behalve de bewaarde';
 
   @override
   String get thumbKeep => 'Bewaren';
@@ -436,14 +435,14 @@ class AppLocalizationsNl extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count andere foto\'s tonen',
+      other: '$count andere foto’s tonen',
       one: '$count andere foto tonen',
     );
     return '$_temp0';
   }
 
   @override
-  String get resultsEmptyTitle => 'Geen dubbele foto\'s gevonden';
+  String get resultsEmptyTitle => 'Geen dubbele foto’s gevonden';
 
   @override
   String get resultsHomeButton => 'Terug naar Home';
@@ -513,11 +512,11 @@ class AppLocalizationsNl extends AppLocalizations {
   String get whatIfClose => 'Sluiten';
 
   @override
-  String get homeNoAccessTitle => 'Geen toegang tot foto\'s';
+  String get homeNoAccessTitle => 'Geen toegang tot foto’s';
 
   @override
   String get homeNoAccessBody =>
-      'Sta toegang toe om dubbele foto\'s te vinden. Foto\'s verlaten je telefoon nooit.';
+      'Sta toegang toe om dubbele foto’s te vinden. Foto’s verlaten je telefoon nooit.';
 
   @override
   String get homeNoAccessButton => 'Toegang toestaan';
@@ -536,7 +535,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get otherSheetIntro =>
-      'Dit is het deel van de gebruikte ruimte dat overblijft na aftrek van foto\'s, video\'s en audio. Het bevat:';
+      'Dit is het deel van de gebruikte ruimte dat overblijft na aftrek van foto’s, video’s en audio. Het bevat:';
 
   @override
   String get otherSheetApps => 'Apps en hun gegevens';
@@ -553,11 +552,11 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get otherSheetLimitedWarning =>
-      'Dit deel bevat nog foto\'s en audio die de app niet mag zien.';
+      'Dit deel bevat nog foto’s en audio die de app niet mag zien.';
 
   @override
   String get otherSheetPhotosWarning =>
-      'Dit deel bevat nog foto\'s en video\'s die de app niet mag zien.';
+      'Dit deel bevat nog foto’s en video’s die de app niet mag zien.';
 
   @override
   String get otherSheetAudioWarning =>

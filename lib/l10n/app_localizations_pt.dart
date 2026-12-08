@@ -194,7 +194,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get storageErrorBody =>
-      'Ocorreu um erro ao ler o armazenamento do telefone. Tente novamente.';
+      'Ocorreu um erro ao ler o armazenamento do celular. Tente novamente.';
 
   @override
   String get retryButton => 'Tentar novamente';
@@ -292,10 +292,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get onboardingPrivacyBody => 'Toda a análise roda no celular.';
 
   @override
-  String get onboardingControlTitle => 'Você decide o que apagar';
+  String get onboardingControlTitle => 'Você decide o que excluir';
 
   @override
-  String get onboardingControlBody => 'Nada é apagado sem a sua confirmação.';
+  String get onboardingControlBody => 'Nada é excluído sem a sua confirmação.';
 
   @override
   String get onboardingAnalyticsTitle => 'Enviar dados anônimos';
@@ -590,14 +590,14 @@ class AppLocalizationsPt extends AppLocalizations {
   String get comparePrevious => 'Foto anterior';
 
   @override
-  String get compareNext => 'Foto seguinte';
+  String get compareNext => 'Próxima foto';
 
   @override
   String get compareErrorTitle => 'Não foi possível abrir a foto';
 
   @override
   String get compareErrorBody =>
-      'O arquivo pode ter sido apagado ou estar danificado.';
+      'O arquivo pode ter sido excluído ou estar danificado.';
 
   @override
   String get compareBack => 'Voltar';
@@ -680,7 +680,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get groupEmptyBody =>
-      'As fotos foram apagadas ou alteradas em outro lugar.';
+      'As fotos foram excluídas ou alteradas em outro lugar.';
 
   @override
   String get groupEmptyButton => 'Voltar aos resultados';
@@ -939,14 +939,14 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get categoryEmptyPhotosBody =>
-      'As fotos deste telefone vão aparecer aqui.';
+      'As fotos deste celular vão aparecer aqui.';
 
   @override
   String get categoryEmptyVideosTitle => 'Ainda não há vídeos';
 
   @override
   String get categoryEmptyVideosBody =>
-      'Os vídeos deste telefone vão aparecer aqui.';
+      'Os vídeos deste celular vão aparecer aqui.';
 
   @override
   String get categoryErrorTitle => 'Não foi possível ler a lista';
@@ -976,7 +976,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get categoryEmptyAudioBody =>
-      'Os arquivos de áudio deste telefone vão aparecer aqui.';
+      'Os arquivos de áudio deste celular vão aparecer aqui.';
 
   @override
   String get categoryItemAudio => 'Arquivo de áudio';

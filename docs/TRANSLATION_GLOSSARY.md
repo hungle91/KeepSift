@@ -94,3 +94,21 @@ Khoá nguồn: Quét = `scanButton` ("Scan"), Nhóm = `groupFallbackTitle` ("Pho
 | `tr` | Çöp kutusuna taşı · 30 gün içinde geri al | Kalıcı olarak sil · hemen {size} boşalt | Temizlik geçmişi | KeepSift Pro | Satın almayı geri yükle |
 
 Khoá nguồn: Chuyển vào thùng rác = `whatIfTrashButton` ("Move to trash · undo within 30 days"), Xoá vĩnh viễn = `whatIfDeleteButton` ("Delete for good · free {size} now"), Lịch sử dọn = `historyTitle` ("Cleanup history"), Pro = `proTitle` ("KeepSift Pro"), Khôi phục giao dịch mua = `proRestoreButton` ("Restore purchase").
+
+## Ngôn ngữ đã rà soát
+
+Không có người bản ngữ, nên nhóm ưu tiên của SYSTEM_DESIGN §16.7 mục 3 được **rà bằng AI** (một agent riêng cho mỗi ngôn ngữ) ngày 2026-12-08, không phải rà bản ngữ. Mỗi agent dịch ngược từng chuỗi về tiếng Anh để so với `app_en.arb`, kiểm tra thuật ngữ theo bảng trên, độ dài theo `@description` và dạng số nhiều, ưu tiên màn dọn, thùng rác, quyền và paywall. Rà bản ngữ thật vẫn chưa làm; lỗi sẽ đến từ nút "Báo lỗi bản dịch" (S17) sau phát hành.
+
+| Ngôn ngữ | Cách rà | Số chuỗi sửa | Nội dung chính |
+|---|---|---|---|
+| `en` | AI | 0 (4 mô tả) | Không có lỗi trong chuỗi; sửa mô tả `categoryTitle`, `trashSelected`, `compareInfo*` |
+| `es` | AI | 8 | Thống nhất *eliminar* thay cho *borrar* |
+| `fr` | AI | 9 | Hợp số ít sau kích thước (`occupe`), khoảng trắng không ngắt trước dấu câu |
+| `de` | AI | 3 | `Gratis` thay `Free`, `Pro wird aktiv`, "Versuche" |
+| `pt` | AI | 9 | Thống nhất *excluir*, *celular*, *Próxima foto* (Brazil) |
+| `it` | AI | 14 | `compareKeepLower` giữ "invece", `Acquisto unico`, dấu nháy cong |
+| `nl` | AI | 25 | `de scherpste`, `de grootste`, dấu nháy cong |
+| `pl` | AI | 4 | `onboardingControlBody` rõ là xoá, câu "Nie ma już grup…" |
+| `vi` | AI | 5 | `Đang xoá vĩnh viễn`, `Xoá vĩnh viễn hoặc khôi phục`, quyền riêng tư về quảng cáo |
+
+Các ngôn ngữ còn lại (`zh`, `zh_Hant_TW`, `ja`, `ko`, `ru`, `ar`, `hi`, `id`, `th`, `ms`, `tr`) chưa rà; riêng `zh_Hant_TW` đã sửa khôi phục và hoàn tác (#75).

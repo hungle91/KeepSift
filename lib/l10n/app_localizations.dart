@@ -1211,7 +1211,7 @@ abstract class AppLocalizations {
   /// **'Allow access to see what is in the trash and how much space it holds.'**
   String get trashNoAccessBody;
 
-  /// App bar title of the photo or video list: the category name and the total size of the whole list, already formatted (e.g. "38.7 GB"). Max 30 characters.
+  /// App bar title of the photo, video or audio list: the category name and the total size of the whole list, already formatted (e.g. "38.7 GB"). Max 30 characters.
   ///
   /// In en, this message translates to:
   /// **'{name} · {size}'**
@@ -1325,7 +1325,7 @@ abstract class AppLocalizations {
   /// **'Select all'**
   String get trashSelectAll;
 
-  /// Total line of the bar at the bottom of the Trash tab: how many photos and videos in the trash are selected and the space they take, {size} already formatted. Wraps. Max 40 characters.
+  /// Total line of the bar at the bottom of the Trash tab: how many items in the trash are selected and the space they take, {size} already formatted. Wraps. Max 40 characters.
   ///
   /// In en, this message translates to:
   /// **'{count, plural, one{{count} item selected} other{{count} items selected}} · {size}'**
