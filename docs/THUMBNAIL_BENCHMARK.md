@@ -45,6 +45,7 @@ Emulator `Pixel_10_Pro` (`sdk_gphone16k_x86_64`, API 37, 4 lõi, 4 GB RAM) trên
 - **Bộ nhớ app:** PSS 33–47 MB trong cả bốn lượt, không tăng theo số ảnh (đo mỗi 100 ảnh).
 - **Bộ nhớ MediaProvider** (tiến trình tạo thumbnail): chỉ lấy trước và sau mỗi lượt, 37–54 MB; chưa lấy đỉnh trong lúc chạy.
 - **Kích thước trả về:** yêu cầu 256×256 cho ảnh 4000×3000 nhận được 333×250.
+- **Máy thật Xiaomi 2306EPN60G, Android 16 (2026-12-08):** `loadThumbnail` trả 192×144 (ảnh dọc 144×192) cho ảnh máy ảnh 4096×3072, dù yêu cầu 256, 768 hay 2048. Vì vậy `MediaItems.thumbnail` giải mã ảnh gốc bằng `ImageDecoder` khi thumbnail hệ thống nhỏ hơn nửa cỡ yêu cầu (S05, S06); ảnh 256 px trong danh sách vẫn dùng thumbnail hệ thống. Chưa đo thời gian trên máy này.
 
 ## Giới hạn
 

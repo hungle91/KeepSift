@@ -184,12 +184,14 @@ class ResultsViewModel extends ChangeNotifier {
     final item = group.removable.where((i) => i.id == mediaId).firstOrNull;
     if (item == null) return;
     group._keep(item);
+    _keepers = {for (final g in _groups) g.keeper.id};
     _selected.remove(mediaId);
     _notify();
   }
 
   /// Drops [ids] that left the library in a cleanup. The kept photos the user
-  /// picked and the rest of the selection stay; S02 reads the shrunk result.
+  /// picked and the rest of the selection stay, except photos of a group that
+  /// went with them; S02 reads the shrunk result.
   void removeItems(List<int> ids) {
     final gone = ids.toSet();
     _groups = [
@@ -197,7 +199,9 @@ class ResultsViewModel extends ChangeNotifier {
         if (g._survives(gone)) g,
     ];
     _keepers = {for (final g in _groups) g.keeper.id};
-    _selected.removeAll(gone);
+    // A group whose kept photo went elsewhere (S07) drops out; its photos may
+    // now be the last copy, so they must not stay selected out of sight.
+    _selected.retainAll({for (final g in _groups) ..._selectable(g)});
     _notify();
     unawaited(_scan.refresh());
   }
