@@ -1124,11 +1124,31 @@
   },
   "categoryOpenFailed": "No app can open this file.",
   "@categoryOpenFailed": {
-    "description": "Short message at the bottom of the screen when a tap on a video found no app to play it. Max 60 characters."
+    "description": "Short message at the bottom of the screen when a tap on a video or audio file found no app to play it. Max 60 characters."
   },
   "categoryNoAccessBody": "Allow access to list your photos and videos by size.",
   "@categoryNoAccessBody": {
     "description": "Sentence under the title of the photo or video list while photo and video access is not allowed. An Allow access button follows. Wraps, centered. Max 100 characters."
+  },
+  "categoryAudioNoAccessTitle": "Audio access is off",
+  "@categoryAudioNoAccessTitle": {
+    "description": "Title of the audio list while audio access is not allowed. Max 40 characters."
+  },
+  "categoryAudioNoAccessBody": "Used only for this list. The rest of the app works as usual.",
+  "@categoryAudioNoAccessBody": {
+    "description": "Sentence under that title. An Allow access button follows. Wraps, centered. Max 100 characters."
+  },
+  "categoryEmptyAudioTitle": "No audio files yet",
+  "@categoryEmptyAudioTitle": {
+    "description": "Title of the audio list when the phone has no audio file. Max 30 characters."
+  },
+  "categoryEmptyAudioBody": "Audio files on this phone will show up here.",
+  "@categoryEmptyAudioBody": {
+    "description": "Sentence under that title. Wraps, centered. Max 80 characters."
+  },
+  "categoryItemAudio": "Audio file",
+  "@categoryItemAudio": {
+    "description": "Name shown for an audio file in the audio list when it has no file name. Max 30 characters."
   },
   "trashSelectAll": "Select all",
   "@trashSelectAll": {

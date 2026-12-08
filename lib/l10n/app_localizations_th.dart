@@ -861,6 +861,23 @@ class AppLocalizationsTh extends AppLocalizations {
       'อนุญาตการเข้าถึงเพื่อดูรูปภาพและวิดีโอเรียงตามขนาด';
 
   @override
+  String get categoryAudioNoAccessTitle => 'ยังไม่ได้อนุญาตให้เข้าถึงเสียง';
+
+  @override
+  String get categoryAudioNoAccessBody =>
+      'ใช้กับรายการนี้เท่านั้น ส่วนอื่นของแอปยังใช้งานได้ตามปกติ';
+
+  @override
+  String get categoryEmptyAudioTitle => 'ยังไม่มีไฟล์เสียง';
+
+  @override
+  String get categoryEmptyAudioBody =>
+      'ไฟล์เสียงในโทรศัพท์เครื่องนี้จะแสดงที่นี่';
+
+  @override
+  String get categoryItemAudio => 'ไฟล์เสียง';
+
+  @override
   String get trashSelectAll => 'เลือกทั้งหมด';
 
   @override

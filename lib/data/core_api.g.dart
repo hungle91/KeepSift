@@ -108,7 +108,7 @@ enum GroupType { exact, burst, similar }
 /// [noAccess]: photo and video access is missing, so the index was left as it was (§5.1).
 enum ScanFailure { noAccess, failed }
 
-enum CategoryKind { image, video }
+enum CategoryKind { image, video, audio }
 
 enum CleanupKind { trash, deletePermanently, restore }
 
@@ -445,11 +445,12 @@ class CategoryPage {
   }
 }
 
-/// A photo or video in the system trash, as far as this app can read it (§5.4).
+/// A photo, video or audio file in the system trash, as far as this app can
+/// read it (§5.4).
 class TrashItem {
   TrashItem({
     required this.id,
-    required this.isVideo,
+    required this.kind,
     required this.sizeBytes,
     this.expiresAtMillis,
     this.name,
@@ -457,7 +458,7 @@ class TrashItem {
 
   int id;
 
-  bool isVideo;
+  CategoryKind kind;
 
   int sizeBytes;
 
@@ -468,7 +469,7 @@ class TrashItem {
   String? name;
 
   List<Object?> _toList() {
-    return <Object?>[id, isVideo, sizeBytes, expiresAtMillis, name];
+    return <Object?>[id, kind, sizeBytes, expiresAtMillis, name];
   }
 
   Object encode() {
@@ -479,7 +480,7 @@ class TrashItem {
     result as List<Object?>;
     return TrashItem(
       id: result[0]! as int,
-      isVideo: result[1]! as bool,
+      kind: result[1]! as CategoryKind,
       sizeBytes: result[2]! as int,
       expiresAtMillis: result[3] as int?,
       name: result[4] as String?,
@@ -496,7 +497,7 @@ class TrashItem {
       return true;
     }
     return _deepEquals(id, other.id) &&
-        _deepEquals(isVideo, other.isVideo) &&
+        _deepEquals(kind, other.kind) &&
         _deepEquals(sizeBytes, other.sizeBytes) &&
         _deepEquals(expiresAtMillis, other.expiresAtMillis) &&
         _deepEquals(name, other.name);
@@ -508,7 +509,7 @@ class TrashItem {
 
   @override
   String toString() {
-    return 'TrashItem(id: $id, isVideo: $isVideo, sizeBytes: $sizeBytes, expiresAtMillis: $expiresAtMillis, name: $name)';
+    return 'TrashItem(id: $id, kind: $kind, sizeBytes: $sizeBytes, expiresAtMillis: $expiresAtMillis, name: $name)';
   }
 }
 
@@ -1167,8 +1168,8 @@ class CoreHostApi {
     return pigeonVar_replyValue! as CategoryPage;
   }
 
-  /// Opens the photo or video in the system viewer; false when no app can.
-  Future<bool> openMedia(int mediaId, bool video) async {
+  /// Opens the item in the system viewer or player; false when no app can.
+  Future<bool> openMedia(int mediaId, CategoryKind kind) async {
     final pigeonVar_channelName =
         'dev.flutter.pigeon.keepsift.CoreHostApi.openMedia$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
@@ -1177,7 +1178,7 @@ class CoreHostApi {
       binaryMessenger: pigeonVar_binaryMessenger,
     );
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[mediaId, video],
+      <Object?>[mediaId, kind],
     );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
@@ -1388,6 +1389,44 @@ class PermissionHostApi {
       isNullValid: false,
     );
     return pigeonVar_replyValue! as bool;
+  }
+
+  /// Audio, asked for only when the user opens the audio category (§5.1);
+  /// never [MediaPermission.limited].
+  Future<MediaPermission> audioPermission() async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.keepsift.PermissionHostApi.audioPermission$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
+    return pigeonVar_replyValue! as MediaPermission;
+  }
+
+  Future<MediaPermission> requestAudioPermission() async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.keepsift.PermissionHostApi.requestAudioPermission$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
+    return pigeonVar_replyValue! as MediaPermission;
   }
 
   Future<NotificationPermission> notificationPermission() async {

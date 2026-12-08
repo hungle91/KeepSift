@@ -117,6 +117,7 @@ class KeepSiftApp extends StatelessWidget {
           create: (context) => CategoryViewModels(
             context.read<MediaRepository>(),
             context.read<MediaPermissionViewModel>(),
+            context.read<PermissionRepository>(),
           ),
           dispose: (_, models) => models.dispose(),
         ),

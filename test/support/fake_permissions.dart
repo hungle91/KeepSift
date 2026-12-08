@@ -42,6 +42,25 @@ class FakePermissions implements PermissionRepository {
         mediaState == MediaPermission.limited && pickerOnly;
   }
 
+  MediaPermission audioState = MediaPermission.denied;
+  var audioRequests = 0;
+
+  /// What [requestAudio] leaves [audioState] as.
+  MediaPermission afterAudioRequest = MediaPermission.granted;
+
+  @override
+  Future<MediaPermission> audio() async {
+    if (failReads) throw StateError('bridge');
+    return audioState;
+  }
+
+  @override
+  Future<MediaPermission> requestAudio() async {
+    if (failReads) throw StateError('bridge');
+    audioRequests++;
+    return audioState = afterAudioRequest;
+  }
+
   @override
   Future<NotificationPermission> notification() async => state;
 

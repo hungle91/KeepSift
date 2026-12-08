@@ -1247,7 +1247,7 @@ abstract class AppLocalizations {
   /// **'Couldn’t load more'**
   String get categoryMoreFailed;
 
-  /// Short message at the bottom of the screen when a tap on a video found no app to play it. Max 60 characters.
+  /// Short message at the bottom of the screen when a tap on a video or audio file found no app to play it. Max 60 characters.
   ///
   /// In en, this message translates to:
   /// **'No app can open this file.'**
@@ -1258,6 +1258,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Allow access to list your photos and videos by size.'**
   String get categoryNoAccessBody;
+
+  /// Title of the audio list while audio access is not allowed. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio access is off'**
+  String get categoryAudioNoAccessTitle;
+
+  /// Sentence under that title. An Allow access button follows. Wraps, centered. Max 100 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Used only for this list. The rest of the app works as usual.'**
+  String get categoryAudioNoAccessBody;
+
+  /// Title of the audio list when the phone has no audio file. Max 30 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'No audio files yet'**
+  String get categoryEmptyAudioTitle;
+
+  /// Sentence under that title. Wraps, centered. Max 80 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio files on this phone will show up here.'**
+  String get categoryEmptyAudioBody;
+
+  /// Name shown for an audio file in the audio list when it has no file name. Max 30 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio file'**
+  String get categoryItemAudio;
 
   /// Row with a checkbox above the list on the Trash tab: selects every item in the trash, or clears the selection once all are selected. Max 30 characters.
   ///

@@ -973,6 +973,23 @@ class AppLocalizationsPl extends AppLocalizations {
       'Zezwól na dostęp, aby wyświetlić zdjęcia i filmy według rozmiaru.';
 
   @override
+  String get categoryAudioNoAccessTitle => 'Brak dostępu do dźwięku';
+
+  @override
+  String get categoryAudioNoAccessBody =>
+      'Tylko dla tej listy. Reszta aplikacji działa normalnie.';
+
+  @override
+  String get categoryEmptyAudioTitle => 'Brak plików dźwiękowych';
+
+  @override
+  String get categoryEmptyAudioBody =>
+      'Pliki dźwiękowe z tego telefonu pojawią się tutaj.';
+
+  @override
+  String get categoryItemAudio => 'Plik dźwiękowy';
+
+  @override
   String get trashSelectAll => 'Zaznacz wszystko';
 
   @override

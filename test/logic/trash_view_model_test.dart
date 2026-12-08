@@ -12,16 +12,20 @@ import '../support/fake_permissions.dart';
 const _day = Duration.millisecondsPerDay;
 final _now = DateTime.utc(2026, 12, 7, 12);
 
-TrashItem trashed(int id, {int size = 100, int? days, bool video = false}) =>
-    TrashItem(
-      id: id,
-      isVideo: video,
-      sizeBytes: size,
-      expiresAtMillis: days == null
-          ? null
-          : _now.millisecondsSinceEpoch + days * _day,
-      name: 'IMG_$id.jpg',
-    );
+TrashItem trashed(
+  int id, {
+  int size = 100,
+  int? days,
+  CategoryKind kind = CategoryKind.image,
+}) => TrashItem(
+  id: id,
+  kind: kind,
+  sizeBytes: size,
+  expiresAtMillis: days == null
+      ? null
+      : _now.millisecondsSinceEpoch + days * _day,
+  name: 'IMG_$id.jpg',
+);
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

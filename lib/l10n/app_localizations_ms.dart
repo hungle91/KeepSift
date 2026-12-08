@@ -870,6 +870,23 @@ class AppLocalizationsMs extends AppLocalizations {
       'Benarkan akses untuk menyenaraikan foto dan video mengikut saiz.';
 
   @override
+  String get categoryAudioNoAccessTitle => 'Akses audio dimatikan';
+
+  @override
+  String get categoryAudioNoAccessBody =>
+      'Hanya untuk senarai ini. Bahagian lain apl berfungsi seperti biasa.';
+
+  @override
+  String get categoryEmptyAudioTitle => 'Belum ada fail audio';
+
+  @override
+  String get categoryEmptyAudioBody =>
+      'Fail audio pada telefon ini akan muncul di sini.';
+
+  @override
+  String get categoryItemAudio => 'Fail audio';
+
+  @override
   String get trashSelectAll => 'Pilih semua';
 
   @override

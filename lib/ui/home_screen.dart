@@ -286,6 +286,12 @@ class _Categories extends StatelessWidget {
               value: audio == null
                   ? l10n.categoryNoPermission
                   : formatSize(l10n, audio),
+              onTap: () async {
+                await Navigator.of(context)
+                    .push(CategoryScreen.page(CategoryKind.audio));
+                // S07 may have been granted audio access.
+                if (context.mounted) await context.read<HomeViewModel>().load();
+              },
             ),
             CategoryRow(
               color: colors.other,

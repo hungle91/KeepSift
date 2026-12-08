@@ -25,8 +25,8 @@ class MediaRepository {
   }) => _api.categoryPage(kind, after?.media.sizeBytes, after?.media.id, limit);
 
   /// False when no app on the device can open it.
-  Future<bool> openMedia(int mediaId, {required bool video}) =>
-      _api.openMedia(mediaId, video);
+  Future<bool> openMedia(int mediaId, CategoryKind kind) =>
+      _api.openMedia(mediaId, kind);
 
   /// Null when native cannot make one; a miss is not cached, so a later ask retries.
   Future<Uint8List?> thumbnail(

@@ -258,7 +258,8 @@ enum class ScanFailure(val raw: Int) {
 
 enum class CategoryKind(val raw: Int) {
   IMAGE(0),
-  VIDEO(1);
+  VIDEO(1),
+  AUDIO(2);
 
   companion object {
     private val pigeonValues = values()
@@ -601,13 +602,14 @@ data class CategoryPage (
 }
 
 /**
- * A photo or video in the system trash, as far as this app can read it (§5.4).
+ * A photo, video or audio file in the system trash, as far as this app can
+ * read it (§5.4).
  *
  * Generated class from Pigeon that represents data sent in messages.
  */
 data class TrashItem (
   val id: Long,
-  val isVideo: Boolean,
+  val kind: CategoryKind,
   val sizeBytes: Long,
   /** When the system deletes it; null when MediaStore does not say. */
   val expiresAtMillis: Long? = null,
@@ -618,17 +620,17 @@ data class TrashItem (
   companion object {
     fun fromList(pigeonVar_list: List<Any?>): TrashItem {
       val id = pigeonVar_list[0] as Long
-      val isVideo = pigeonVar_list[1] as Boolean
+      val kind = pigeonVar_list[1] as CategoryKind
       val sizeBytes = pigeonVar_list[2] as Long
       val expiresAtMillis = pigeonVar_list[3] as Long?
       val name = pigeonVar_list[4] as String?
-      return TrashItem(id, isVideo, sizeBytes, expiresAtMillis, name)
+      return TrashItem(id, kind, sizeBytes, expiresAtMillis, name)
     }
   }
   fun toList(): List<Any?> {
     return listOf(
       id,
-      isVideo,
+      kind,
       sizeBytes,
       expiresAtMillis,
       name,
@@ -642,20 +644,20 @@ data class TrashItem (
       return true
     }
     val other = other as TrashItem
-    return CoreApiPigeonUtils.deepEquals(this.id, other.id) && CoreApiPigeonUtils.deepEquals(this.isVideo, other.isVideo) && CoreApiPigeonUtils.deepEquals(this.sizeBytes, other.sizeBytes) && CoreApiPigeonUtils.deepEquals(this.expiresAtMillis, other.expiresAtMillis) && CoreApiPigeonUtils.deepEquals(this.name, other.name)
+    return CoreApiPigeonUtils.deepEquals(this.id, other.id) && CoreApiPigeonUtils.deepEquals(this.kind, other.kind) && CoreApiPigeonUtils.deepEquals(this.sizeBytes, other.sizeBytes) && CoreApiPigeonUtils.deepEquals(this.expiresAtMillis, other.expiresAtMillis) && CoreApiPigeonUtils.deepEquals(this.name, other.name)
   }
 
   override fun hashCode(): Int {
     var result = javaClass.hashCode()
     result = 31 * result + CoreApiPigeonUtils.deepHash(this.id)
-    result = 31 * result + CoreApiPigeonUtils.deepHash(this.isVideo)
+    result = 31 * result + CoreApiPigeonUtils.deepHash(this.kind)
     result = 31 * result + CoreApiPigeonUtils.deepHash(this.sizeBytes)
     result = 31 * result + CoreApiPigeonUtils.deepHash(this.expiresAtMillis)
     result = 31 * result + CoreApiPigeonUtils.deepHash(this.name)
     return result
   }
   override fun toString(): String {
-    return "TrashItem(id=$id, isVideo=$isVideo, sizeBytes=$sizeBytes, expiresAtMillis=$expiresAtMillis, name=$name)"
+    return "TrashItem(id=$id, kind=$kind, sizeBytes=$sizeBytes, expiresAtMillis=$expiresAtMillis, name=$name)"
   }
 }
 
@@ -1212,8 +1214,8 @@ interface CoreHostApi {
    * page when both are null. Totals come with the first page only.
    */
   suspend fun categoryPage(kind: CategoryKind, afterSize: Long?, afterId: Long?, limit: Long): CategoryPage
-  /** Opens the photo or video in the system viewer; false when no app can. */
-  fun openMedia(mediaId: Long, video: Boolean): Boolean
+  /** Opens the item in the system viewer or player; false when no app can. */
+  fun openMedia(mediaId: Long, kind: CategoryKind): Boolean
   /** A JPEG of at most [size] px a side, or null when the system cannot make one. */
   suspend fun thumbnail(mediaId: Long, size: Long, video: Boolean): ByteArray?
   /**
@@ -1376,9 +1378,9 @@ interface CoreHostApi {
           channel.setMessageHandler { message, reply ->
             val args = message as List<Any?>
             val mediaIdArg = args[0] as Long
-            val videoArg = args[1] as Boolean
+            val kindArg = args[1] as CategoryKind
             val wrapped: List<Any?> = try {
-              listOf(api.openMedia(mediaIdArg, videoArg))
+              listOf(api.openMedia(mediaIdArg, kindArg))
             } catch (exception: Throwable) {
               CoreApiPigeonUtils.wrapError(exception)
             }
@@ -1514,6 +1516,12 @@ interface PermissionHostApi {
    * the photo picker.
    */
   fun mediaNeedsSettings(): Boolean
+  /**
+   * Audio, asked for only when the user opens the audio category (§5.1);
+   * never [MediaPermission.limited].
+   */
+  fun audioPermission(): MediaPermission
+  suspend fun requestAudioPermission(): MediaPermission
   fun notificationPermission(): NotificationPermission
   suspend fun requestNotificationPermission(): NotificationPermission
   /** The system settings page of this app. */
@@ -1570,6 +1578,38 @@ interface PermissionHostApi {
               CoreApiPigeonUtils.wrapError(exception)
             }
             reply.reply(wrapped)
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.keepsift.PermissionHostApi.audioPermission$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { _, reply ->
+            val wrapped: List<Any?> = try {
+              listOf(api.audioPermission())
+            } catch (exception: Throwable) {
+              CoreApiPigeonUtils.wrapError(exception)
+            }
+            reply.reply(wrapped)
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.keepsift.PermissionHostApi.requestAudioPermission$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { _, reply ->
+            CoroutineScope(Dispatchers.Main).launch {
+              val wrapped: List<Any?> = try {
+                listOf(api.requestAudioPermission())
+              } catch (exception: Throwable) {
+                CoreApiPigeonUtils.wrapError(exception)
+              }
+              reply.reply(wrapped)
+            }
           }
         } else {
           channel.setMessageHandler(null)

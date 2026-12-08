@@ -1018,6 +1018,23 @@ class AppLocalizationsAr extends AppLocalizations {
       'اسمح بالوصول لعرض الصور ومقاطع الفيديو حسب الحجم.';
 
   @override
+  String get categoryAudioNoAccessTitle => 'الوصول إلى الصوت غير مسموح';
+
+  @override
+  String get categoryAudioNoAccessBody =>
+      'يُستخدم لهذه القائمة فقط. باقي التطبيق يعمل كالمعتاد.';
+
+  @override
+  String get categoryEmptyAudioTitle => 'لا توجد ملفات صوتية بعد';
+
+  @override
+  String get categoryEmptyAudioBody =>
+      'ستظهر هنا الملفات الصوتية الموجودة على هذا الهاتف.';
+
+  @override
+  String get categoryItemAudio => 'ملف صوتي';
+
+  @override
   String get trashSelectAll => 'تحديد الكل';
 
   @override
