@@ -14,6 +14,38 @@ const _bannerUnitId = kDebugMode
     ? 'ca-app-pub-3940256099942544/6300978111'
     : 'ca-app-pub-6788084596628041/7500273848';
 
+const _interstitialUnitId = kDebugMode
+    ? 'ca-app-pub-3940256099942544/1033173712'
+    : 'ca-app-pub-6788084596628041/8166167458';
+
+/// A loaded interstitial.
+abstract class Interstitial {
+  /// Completes when the ad is dismissed or could not show.
+  Future<void> show();
+
+  void dispose();
+}
+
+class _PlayInterstitial implements Interstitial {
+  _PlayInterstitial(this._ad);
+
+  final InterstitialAd _ad;
+
+  @override
+  Future<void> show() {
+    final done = Completer<void>();
+    _ad.fullScreenContentCallback = FullScreenContentCallback(
+      onAdDismissedFullScreenContent: (_) => done.complete(),
+      onAdFailedToShowFullScreenContent: (_, _) => done.complete(),
+    );
+    unawaited(_ad.show());
+    return done.future;
+  }
+
+  @override
+  void dispose() => _ad.dispose();
+}
+
 /// A banner being loaded; [widget] shows it, [dispose] frees it.
 class BannerHandle {
   const BannerHandle(this.widget, this.dispose);
@@ -60,6 +92,20 @@ class ConsentClient {
       ConsentForm.showPrivacyOptionsForm((_) {});
 
   Future<void> initializeAds() => MobileAds.instance.initialize();
+
+  /// Completes with an error when the ad cannot load.
+  Future<Interstitial> loadInterstitial() {
+    final loaded = Completer<Interstitial>();
+    InterstitialAd.load(
+      adUnitId: _interstitialUnitId,
+      request: const AdRequest(),
+      adLoadCallback: InterstitialAdLoadCallback(
+        onAdLoaded: (ad) => loaded.complete(_PlayInterstitial(ad)),
+        onAdFailedToLoad: loaded.completeError,
+      ),
+    );
+    return loaded.future;
+  }
 
   /// 320x50, the size S04 reserves room for (SCREENS S04). The caller
   /// disposes the handle, also after [onFailed].

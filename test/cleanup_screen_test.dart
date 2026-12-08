@@ -14,6 +14,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'results_screen_test.dart' show mediaFor, openResults;
 import 'support/fake_cleanup.dart';
+import 'support/fake_consent_client.dart';
 import 'support/fake_storage.dart';
 
 final trashButton = find.widgetWithText(
@@ -32,6 +33,61 @@ Future<void> trash(WidgetTester tester) async {
 }
 
 void main() {
+  group('interstitial after Done', () {
+    late FakeConsentClient consent;
+    late FakeCleanupRepository cleanup;
+
+    Future<void> openS09(WidgetTester tester) async {
+      consent = FakeConsentClient();
+      cleanup = FakeCleanupRepository();
+      await openResults(tester, cleanup: cleanup, consent: consent);
+      await trash(tester);
+      await tester.pump();
+    }
+
+    testWidgets('a loaded ad shows first, then Home', (tester) async {
+      await openS09(tester);
+      consent.interstitials.single.load();
+      await tester.pump();
+
+      await tester.tap(find.text('Done'));
+      await tester.pump();
+
+      expect(consent.interstitials.single.shown, isTrue);
+      expect(find.byType(CleanupScreen), findsOneWidget);
+
+      consent.interstitials.single.dismissed.complete();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+
+      expect(find.byType(CleanupScreen), findsNothing);
+      expect(find.byType(SuggestionCard), findsWidgets);
+    });
+
+    testWidgets('no ad yet: Done goes Home at once', (tester) async {
+      await openS09(tester);
+
+      await tester.tap(find.text('Done'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+
+      expect(consent.interstitials.single.shown, isFalse);
+      expect(find.byType(CleanupScreen), findsNothing);
+    });
+
+    testWidgets('Back shows no ad', (tester) async {
+      await openS09(tester);
+      consent.interstitials.single.load();
+      await tester.pump();
+
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+
+      expect(consent.interstitials.single.shown, isFalse);
+      expect(find.byType(CleanupScreen), findsNothing);
+    });
+  });
+
   testWidgets('a dismissed dialog stays on S04 with the selection', (
     tester,
   ) async {
