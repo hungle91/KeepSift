@@ -130,7 +130,7 @@ Tính năng: F01, F02, F04, F74. Mockup: [s01-onboarding.html](prototype/s01-onb
 - **Bố cục:** biểu tượng và tiêu đề; thẻ 3 ý (vì sao cần quyền, ảnh không rời máy, người dùng quyết định xoá gì); công tắc "Gửi dữ liệu ẩn danh" mặc định tắt; liên kết chính sách; cuối màn "Để sau" và "Cho phép xem ảnh và video".
 - **Trạng thái:** một trạng thái. Loading là hộp thoại hệ thống; từ chối thì sang S02 "chưa có quyền"; không có trạng thái rỗng hay lỗi.
 - **Tương tác:** đồng ý quyền rồi sang S02; biểu mẫu UMP (EU/UK, giao diện của Google) hiện trên S02, không trên S01. "Để sau": S02 chưa có quyền.
-- **Lưu trữ** `[DECISION]`: công tắc lưu ngay khi gạt; cờ "đã xem onboarding" chỉ đặt khi bấm một trong hai nút, nên thoát app giữa chừng thì lần sau vẫn hiện S01. Hộp thoại quyền bị từ chối hay lỗi vẫn sang S02. S01 thay S02 làm màn đầu (`pushReplacement`), nên Back từ S02 không về S01. UMP không chạy trên S01: `AdsService.start` chạy sau khung đầu của `AppShell` (S02), sau cả "Cho phép" lẫn "Để sau", và ở mỗi lần mở app (#65); link chính sách mở `privacyPolicyUri(localeName)`, tức `https://keepsift.xocami.com/privacy?lang=<ngôn ngữ app>` (docs/WEBSITE.md).
+- **Lưu trữ** `[DECISION]`: công tắc lưu ngay khi gạt; cờ "đã xem onboarding" chỉ đặt khi bấm một trong hai nút, nên thoát app giữa chừng thì lần sau vẫn hiện S01. Hộp thoại quyền bị từ chối hay lỗi vẫn sang S02. S01 thay S02 làm màn đầu (`pushReplacement`), nên Back từ S02 không về S01. UMP không chạy trên S01: `AdsService.start` chạy sau khung đầu của `AppShell` (S02), sau cả "Cho phép" lẫn "Để sau", và ở mỗi lần mở app (#65); link chính sách mở `privacyPolicyUri(localeName)`, tức `https://keepsift.xocami.com/privacy/?lang=<ngôn ngữ app>` (docs/WEBSITE.md).
 
 ## S03 – Đang quét
 

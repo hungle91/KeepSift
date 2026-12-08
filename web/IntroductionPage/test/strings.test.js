@@ -1,9 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { LANGUAGES } from '../src/i18n/languages.js';
+import { LANGUAGES } from '../assets/js/languages.js';
 
-const read = (code) => JSON.parse(readFileSync(new URL(`../src/i18n/strings/${code}.json`, import.meta.url), 'utf8'));
+const read = (code) => JSON.parse(readFileSync(new URL(`../i18n/${code}.json`, import.meta.url), 'utf8'));
 const en = read('en');
 
 test('every language has the English keys, each with text', () => {

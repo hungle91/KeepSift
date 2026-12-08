@@ -118,7 +118,7 @@ void main() {
     await model.openPolicy('zh_Hant_TW');
 
     expect(opened, [
-      Uri.parse('https://keepsift.xocami.com/privacy?lang=zh_Hant_TW'),
+      Uri.parse('https://keepsift.xocami.com/privacy/?lang=zh_Hant_TW'),
     ]);
     expect(model.offline, isNull);
   });

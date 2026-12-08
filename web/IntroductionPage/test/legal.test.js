@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { renderLegal, legalSource } from '../src/i18n/legal.js';
-import { LANGUAGES } from '../src/i18n/languages.js';
+import { renderLegal, legalSource } from '../tools/legal.mjs';
+import { LANGUAGES } from '../assets/js/languages.js';
 
 const sample = `# KeepSift Privacy Policy
 
@@ -28,8 +28,8 @@ test('drops the language line and keeps the rest', () => {
 
 test('turns links between the documents into site links', () => {
   const { html } = renderLegal(sample, 'privacy');
-  assert.match(html, /href="\/terms\?lang=zh_TW"/);
-  assert.match(html, /href="\/privacy\?lang=vi"/);
+  assert.match(html, /href="\/terms\/\?lang=zh_TW"/);
+  assert.match(html, /href="\/privacy\/\?lang=vi"/);
   assert.match(html, /href="mailto:support@xocami.com"/);
   assert.match(html, /href="https:\/\/policies.google.com\/privacy" rel="noopener"/);
 });
@@ -43,7 +43,7 @@ test('a translation keeps its intro and links its English version', () => {
 `;
   const { html } = renderLegal(vi, 'privacy');
   assert.match(html, /Bản tiếng Anh được ưu tiên/);
-  assert.match(html, /href="\/privacy\?lang=en"/);
+  assert.match(html, /href="\/privacy\/\?lang=en"/);
   assert.doesNotMatch(html, /zh_TW|简体中文/);
 });
 

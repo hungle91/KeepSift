@@ -1,6 +1,0 @@
----
-import { t } from '../i18n/strings.js';
-
-const { k, as: Tag = 'span', ...rest } = Astro.props;
----
-<Tag data-i18n={k} {...rest}>{t(k)}</Tag>
