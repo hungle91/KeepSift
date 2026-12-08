@@ -53,7 +53,6 @@ class _AdSlotState extends State<AdSlot> {
   void _release() {
     _banner?.dispose();
     _banner = null;
-    _failed = false;
   }
 
   @override

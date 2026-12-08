@@ -98,6 +98,21 @@ void main() {
     expect(consent.banners.single.disposed, isFalse);
   });
 
+  testWidgets('a failed load is not retried after a scan ends', (tester) async {
+    await ads.start();
+    await pumpSlot(tester);
+    consent.banners.single.failed();
+    await tester.pump();
+
+    await scan.start();
+    await tester.pump();
+    scan.running = false;
+    scan.notifyListeners();
+    await tester.pump();
+
+    expect(consent.banners, hasLength(1));
+  });
+
   testWidgets('Pro loads no banner', (tester) async {
     SharedPreferences.setMockInitialValues({'pro_owned': true});
     final prefs = await SharedPreferences.getInstance();

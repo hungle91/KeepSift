@@ -17,7 +17,8 @@ class AdsService extends ChangeNotifier {
   bool _initialized = false;
 
   /// UMP allows ads and the SDK is up: banners may load.
-  bool adsReady = false;
+  bool get adsReady => _adsReady;
+  bool _adsReady = false;
 
   /// S17 shows "Ad privacy choices" only when UMP asks for it.
   bool privacyOptionsRequired = false;
@@ -60,7 +61,7 @@ class AdsService extends ChangeNotifier {
       if (!_initialized && await _client.canRequestAds()) {
         await _client.initializeAds();
         _initialized = true;
-        adsReady = true;
+        _adsReady = true;
         notifyListeners();
       }
     } catch (_) {
