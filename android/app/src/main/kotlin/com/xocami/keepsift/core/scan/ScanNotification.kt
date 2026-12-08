@@ -73,7 +73,8 @@ class ScanNotification(
         started = false
         main.removeCallbacks(flush)
         pending = null
-        context.stopService(service)
+        // Stopped before startForeground, the service crashes the app (Android 15+); once there, it stops itself.
+        if (ScanService.isForeground) context.stopService(service)
     }
 
     fun build(progress: ScanProgress?): Notification {

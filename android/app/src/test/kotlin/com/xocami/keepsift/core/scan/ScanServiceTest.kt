@@ -1,5 +1,6 @@
 package com.xocami.keepsift.core.scan
 
+import android.app.Application
 import android.app.Notification
 import android.app.NotificationManager
 import android.content.Context
@@ -17,6 +18,7 @@ import io.flutter.plugin.common.EventChannel
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -176,6 +178,28 @@ class ScanServiceTest {
         val shadow = shadowOf(service)
         assertEquals(ScanNotification.ID, shadow.lastForegroundNotificationId)
         assertTrue(shadow.isStoppedBySelf)
+    }
+
+    @Test
+    fun `a scan that ends before the service goes foreground leaves the service to stop itself`() {
+        val notification = ScanNotification(context)
+        notification.start()
+
+        notification.stop()
+
+        assertNull(shadowOf(context as Application).nextStoppedService)
+    }
+
+    @Test
+    fun `a scan that ends after the service went foreground stops the service`() {
+        scanner.start()
+        service()
+        val notification = ScanNotification(context)
+        notification.start()
+
+        notification.stop()
+
+        assertEquals(ScanService::class.java.name, shadowOf(context as Application).nextStoppedService.component?.className)
     }
 
     @Test
