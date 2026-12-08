@@ -68,27 +68,55 @@ class _AdSlotState extends State<AdSlot> {
     final theme = Theme.of(context);
     return Padding(
       padding: const EdgeInsets.only(top: Space.s16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            AppLocalizations.of(context).adLabel,
-            style: theme.textTheme.labelSmall!.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
-          const SizedBox(height: Space.s4),
-          Container(
-            height: AdSlot.height,
+      child: CustomPaint(
+        foregroundPainter: _DashedBorder(theme.colorScheme.outline),
+        child: SizedBox(
+          height: AdSlot.height,
+          width: double.infinity,
+          child: Stack(
             alignment: Alignment.center,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(Radii.md),
-              border: Border.all(color: theme.colorScheme.outlineVariant),
-            ),
-            child: banner.widget,
+            children: [
+              Text(
+                AppLocalizations.of(context).adLabel,
+                style: theme.textTheme.labelMedium!.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+              banner.widget,
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
+}
+
+/// The mockup's dashed 12 px rounded border (`.ad` in styles.css).
+class _DashedBorder extends CustomPainter {
+  const _DashedBorder(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final path = Path()
+      ..addRRect(
+        RRect.fromRectAndRadius(
+          Offset.zero & size,
+          const Radius.circular(Radii.md),
+        ),
+      );
+    final paint = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1;
+    for (final metric in path.computeMetrics()) {
+      for (var d = 0.0; d < metric.length; d += 8) {
+        canvas.drawPath(metric.extractPath(d, d + 4), paint);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_DashedBorder old) => old.color != color;
 }
