@@ -13,6 +13,7 @@ import '../logic/cleanup_view_model.dart';
 import '../logic/format_size.dart';
 import '../logic/results_view_model.dart';
 import 'app_shell.dart';
+import 'category_screen.dart';
 import 'result_summary.dart';
 import 'results_screen.dart';
 import 'scan_screen.dart';
@@ -30,13 +31,14 @@ Future<void> runCleanup(BuildContext context, CleanupAction action) {
     ids: results.selectedIds,
     onRemoved: results.removeItems,
     onRestored: (gone) => results.restore(before, gone: gone),
+    undone: ResultsScreen.page,
   );
 }
 
 /// As [runCleanup], for the selection of S07. S04 may hold the same photos in
 /// a group, so it drops them too; after an undo it reads the stored result
 /// again, as after a restore on S10. Audio is in no group, so S04 keeps its
-/// state then.
+/// state then. Undo returns to S07, not S04.
 Future<void> runCategoryCleanup(
   BuildContext context,
   CleanupAction action,
@@ -52,9 +54,10 @@ Future<void> runCategoryCleanup(
       results.removeItems(ids);
     },
     onRestored: (_) {
-      unawaited(category.refresh());
+      // S07 reads the list again when Undo reopens it.
       if (category.kind != CategoryKind.audio) unawaited(results.reload());
     },
+    undone: () => CategoryScreen.page(category.kind),
   );
 }
 
@@ -64,6 +67,7 @@ Future<void> _runCleanup(
   required List<int> ids,
   required void Function(List<int> ids) onRemoved,
   required void Function(List<int> gone) onRestored,
+  required Route<void> Function() undone,
 }) async {
   final navigator = Navigator.of(context);
   final messenger = ScaffoldMessenger.of(context);
@@ -92,7 +96,7 @@ Future<void> _runCleanup(
     unawaited(ads?.preloadInterstitial());
     unawaited(
       navigator.pushAndRemoveUntil(
-        CleanupScreen.page(cleanup),
+        CleanupScreen.page(cleanup, undone: undone),
         (route) => route.isFirst,
       ),
     );
@@ -107,14 +111,20 @@ Future<void> _runCleanup(
 /// S09 (SCREENS S09). Back and "Done" return to Home, never to the list the
 /// items left.
 class CleanupScreen extends StatelessWidget {
-  const CleanupScreen({super.key});
+  const CleanupScreen({super.key, required this.undone});
+
+  /// The list the cleanup started from, which "Undo" returns to.
+  final Route<void> Function() undone;
 
   /// The screen owns [cleanup] from here on.
-  static Route<void> page(CleanupViewModel cleanup) => MaterialPageRoute(
+  static Route<void> page(
+    CleanupViewModel cleanup, {
+    required Route<void> Function() undone,
+  }) => MaterialPageRoute(
     settings: const RouteSettings(name: 'cleanup'),
     builder: (_) => ChangeNotifierProvider(
       create: (_) => cleanup,
-      child: const CleanupScreen(),
+      child: CleanupScreen(undone: undone),
     ),
   );
 
@@ -161,7 +171,7 @@ class CleanupScreen extends StatelessWidget {
                         ),
                       ),
                     )
-                  : _Result(model),
+                  : _Result(model, undone: undone),
             ),
           ),
         ),
@@ -171,9 +181,10 @@ class CleanupScreen extends StatelessWidget {
 }
 
 class _Result extends StatelessWidget {
-  const _Result(this.model);
+  const _Result(this.model, {required this.undone});
 
   final CleanupViewModel model;
+  final Route<void> Function() undone;
 
   @override
   Widget build(BuildContext context) {
@@ -281,7 +292,9 @@ class _Result extends StatelessWidget {
                 ),
                 if (!delete)
                   TextButton(
-                    onPressed: idle ? () => _undo(context, model) : null,
+                    onPressed: idle
+                        ? () => _undo(context, model, undone)
+                        : null,
                     style: TextButton.styleFrom(
                       minimumSize: const Size.fromHeight(48),
                     ),
@@ -304,7 +317,7 @@ class _Result extends StatelessWidget {
                   ),
                 ),
                 OutlinedButton(
-                  onPressed: idle ? () => _undo(context, model) : null,
+                  onPressed: idle ? () => _undo(context, model, undone) : null,
                   style: OutlinedButton.styleFrom(
                     minimumSize: const Size.fromHeight(48),
                   ),
@@ -333,9 +346,14 @@ Future<void> _done(BuildContext context) async {
   navigator.popUntil((route) => route.isFirst);
 }
 
-/// "Undo" on S09: back to S04 once the first dialog is agreed to; a dismissed
-/// or failed one stays here (SCREENS S09).
-Future<void> _undo(BuildContext context, CleanupViewModel model) async {
+/// "Undo" on S09: back to the list the cleanup started from (S04, or S07)
+/// once the first dialog is agreed to; a dismissed or failed one stays here
+/// (SCREENS S09).
+Future<void> _undo(
+  BuildContext context,
+  CleanupViewModel model,
+  Route<void> Function() back,
+) async {
   final navigator = Navigator.of(context);
   final messenger = ScaffoldMessenger.of(context);
   final l10n = AppLocalizations.of(context);
@@ -349,12 +367,7 @@ Future<void> _undo(BuildContext context, CleanupViewModel model) async {
       );
       return;
     case UndoEnd.restored:
-      unawaited(
-        navigator.pushAndRemoveUntil(
-          ResultsScreen.page(),
-          (route) => route.isFirst,
-        ),
-      );
+      unawaited(navigator.pushAndRemoveUntil(back(), (route) => route.isFirst));
   }
   final message = undone.left > 0
       ? l10n.cleanupRestorePartial(undone.restored, undone.left)

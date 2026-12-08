@@ -131,12 +131,14 @@ flowchart TD
   B -->|Ảnh hoặc video| C["S07: sắp theo dung lượng"]
   B -->|Âm thanh| D{"S07 mở, đã có quyền?"}
   D -->|Chưa| E[Hộp thoại quyền âm thanh]
-  E -->|Đồng ý| K["S07: âm thanh, chỉ xem<br/>chạm hàng mở trình phát"]
+  E -->|Đồng ý| K["S07: âm thanh, sắp theo dung lượng<br/>chạm hàng mở trình phát"]
   E -->|Từ chối| F[S07 giải thích và nút cấp quyền]
   F -->|Cấp quyền| E
   D -->|Rồi| K
   B -->|Khác| G["S08: ứng dụng, hệ thống và tệp khác<br/>không liệt kê được"]
   C --> H[Chọn mục, thanh What-if] --> I[Xoá như mục 4.2] --> J[S09]
+  K --> H
+  J -->|Hoàn tác| L["S07 cùng danh mục, đọc lại"]
 ```
 
 ### 4.4 Thùng rác (F13, F43–F46)
