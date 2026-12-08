@@ -7,8 +7,8 @@ import '../data/cleanup_repository.dart';
 import '../data/core_api.g.dart' show CategoryKind;
 import '../data/storage_repository.dart';
 import '../l10n/app_localizations.dart';
-import '../logic/category_view_model.dart';
 import '../logic/ads_service.dart';
+import '../logic/category_view_model.dart';
 import '../logic/cleanup_view_model.dart';
 import '../logic/format_size.dart';
 import '../logic/results_view_model.dart';
@@ -327,14 +327,14 @@ class _Result extends StatelessWidget {
   }
 }
 
-/// "Undo" on S09: back to S04 once the first dialog is agreed to; a dismissed
-/// or failed one stays here (SCREENS S09).
 Future<void> _done(BuildContext context) async {
   final navigator = Navigator.of(context);
   await context.read<AdsService?>()?.showInterstitial();
   navigator.popUntil((route) => route.isFirst);
 }
 
+/// "Undo" on S09: back to S04 once the first dialog is agreed to; a dismissed
+/// or failed one stays here (SCREENS S09).
 Future<void> _undo(BuildContext context, CleanupViewModel model) async {
   final navigator = Navigator.of(context);
   final messenger = ScaffoldMessenger.of(context);
