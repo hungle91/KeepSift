@@ -2,7 +2,7 @@
 
 Soạn ngày 2026-12-05 cho issue #14. Nguồn: SYSTEM_DESIGN.md §7.1, §9, §13 và các trang chính sách ở cuối tài liệu (đọc cùng ngày). Đây là bản nháp: chủ dự án rà lại và tự nộp trên Play Console. Nhãn `[HYP]` là điều chưa xác minh.
 
-**Bản nháp mô tả MVP dự kiến, không phải bản build hiện tại.** Hiện chưa có SDK AdMob, UMP, Firebase hay Play Billing; manifest release chưa có `INTERNET`; `connectivity_plus` (S17, kiểm tra mạng trước khi mở chính sách) gộp thêm `ACCESS_NETWORK_STATE`. Trước khi nộp phải đối chiếu lại với manifest đã gộp của bản release.
+**Bản nháp mô tả MVP dự kiến, không phải bản build hiện tại.** Hiện chưa có SDK AdMob, UMP hay Firebase; Play Billing đã có (`in_app_purchase`, #66); manifest release chưa có `INTERNET`; `connectivity_plus` (S17, kiểm tra mạng trước khi mở chính sách) gộp thêm `ACCESS_NETWORK_STATE`. Trước khi nộp phải đối chiếu lại với manifest đã gộp của bản release.
 
 ## 1. Quyền
 
@@ -17,7 +17,7 @@ Soạn ngày 2026-12-05 cho issue #14. Nguồn: SYSTEM_DESIGN.md §7.1, §9, §1
 | `MANAGE_MEDIA` | quy tắc tự dọn không hộp thoại, tuỳ chọn `[HYP]` | Chưa |
 | `INTERNET`, `ACCESS_NETWORK_STATE`, `AD_ID` | ads, billing, analytics | `ACCESS_NETWORK_STATE` đã có (qua `connectivity_plus`); `INTERNET` chưa (chỉ ở debug/profile) |
 
-Thư viện Play Billing dự kiến tự thêm `com.android.vending.BILLING` `[HYP]`. WorkManager cũng gộp thêm quyền của nó, chưa xác minh `[HYP]`.
+Thư viện Play Billing 9.1.0 (qua `in_app_purchase_android` 0.5.5) chỉ thêm `com.android.vending.BILLING` (đọc trong manifest của AAR, chưa đối chiếu manifest đã gộp); việc gọi mạng do ứng dụng Play Store làm. WorkManager cũng gộp thêm quyền của nó, chưa xác minh `[HYP]`.
 
 Không xin: `ACCESS_MEDIA_LOCATION`, `MANAGE_EXTERNAL_STORAGE`, `QUERY_ALL_PACKAGES`, `PACKAGE_USAGE_STATS`, Accessibility, Notification Listener, vị trí, danh bạ, tài khoản.
 

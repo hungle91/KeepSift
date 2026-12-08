@@ -40,7 +40,7 @@ Nhãn: `[REA]` đã xác minh bằng REA trên APK tham khảo · `[HYP]` giả 
 | D4 | **Chỉ mục cục bộ bằng Room (native)**; kết quả quét lưu bền | Quét lại ảnh chưa đổi sẽ bỏ qua hash; app dùng thưa nên quét tăng dần là then chốt trải nghiệm | Thêm migration schema |
 | D5 | **Xoá = chuyển thùng rác hệ thống** (`createTrashRequest`), có tuỳ chọn "xoá vĩnh viễn ngay" | Hoàn tác được (mặc định 30 ngày), không tự xây thùng rác riêng | **File trong thùng rác vẫn chiếm dung lượng** cho đến khi hết hạn hoặc xoá vĩnh viễn → What-if và Home phải tách rõ "giải phóng ngay" và "sau khi dọn thùng rác" (xem §7.5) |
 | D6 | Không backend; chỉ mạng cho: AdMob, UMP, Play Billing, Firebase (analytics/crash tối thiểu, có consent) | Chi phí vận hành thấp, ảnh không rời máy | Không có cấu hình từ xa; đổi giá/paywall phải phát bản mới hoặc dùng Play Console |
-| D7 | Pro = **một sản phẩm one-time** (`pro_lifetime`), kiểm tra bằng Play Billing, lưu cục bộ, khôi phục bằng `queryPurchases` | Không cần server; khớp mô hình mua đứt | Dễ bị bẻ khoá trên máy root; chấp nhận ở quy mô indie |
+| D7 | Pro = **một sản phẩm one-time** (`pro_lifetime`), kiểm tra bằng Play Billing (`in_app_purchase`), lưu cục bộ, khôi phục bằng `queryPurchases` (§7.6) | Không cần server; khớp mô hình mua đứt | Dễ bị bẻ khoá trên máy root; chấp nhận ở quy mô indie |
 | D8 `[DECISION]` | **20 ngôn ngữ, mặc định `en`**; chuỗi nằm trong ARB (Flutter `gen_l10n`) + một tập nhỏ `strings.xml` native sinh từ ARB; **không** tách ngôn ngữ trong AAB (`enableSplit=false`) để chọn ngôn ngữ trong app luôn dùng được | App ít chuỗi (khoảng vài trăm) nên chi phí dịch thấp; Avast cũng gửi nhiều gói ngôn ngữ riêng và khai báo `AppLocalesMetadataHolderService` cho chọn ngôn ngữ từng app `[REA]` | APK/AAB lớn thêm vài trăm KB `[HYP]`; chất lượng dịch cần quy trình (§16.7) |
 
 ## 4. Kiến trúc tổng quan
@@ -246,6 +246,14 @@ Thùng rác hệ thống giữ file đến 30 ngày và **vẫn chiếm dung lư
 
 ### 7.6 Paywall
 Mở khi người dùng chạm tính năng Pro (nén ảnh, quy tắc tự dọn, quét toàn thư viện, bỏ ads). Một màn so sánh Free/Pro, giá từ Play Billing, nút khôi phục mua. Không overlay khi thoát app, không chặn tác vụ cơ bản.
+
+Quyền Pro (D7, #66): `EntitlementRepository` (Dart, `in_app_purchase`) và `EntitlementViewModel` ở gốc app, không có máy chủ.
+
+- Khởi động đọc cờ `pro_owned` trong SharedPreferences trước frame đầu, rồi hỏi Play bằng `queryPastPurchases` (`queryPurchasesAsync`); hỏi lại mỗi lần app trở lại và nghe `purchaseStream` suốt vòng đời app.
+- Play trả lời được mà không còn `pro_lifetime` ở trạng thái đã mua (ví dụ đã hoàn tiền) thì xoá cờ. Play không trả lời được (offline, không có Play Store) thì giữ cờ. Câu trả lời của lần hỏi mà trong lúc chờ có giao dịch mới hay giao dịch chờ đến qua `purchaseStream` thì bỏ qua. `queryPastPurchases` hỏi cả `inapp` lẫn `subs`; một trong hai lỗi là coi như Play không trả lời được `[HYP]` chưa thử máy nào lỗi riêng `subs`.
+- Giao dịch đang chờ không mở khoá và không lưu; Play trả lại nó ở lần hỏi sau. Giao dịch đã mua mở khoá ngay, kể cả khi chưa xác nhận được; mỗi lần hỏi thử xác nhận lại, vì Play tự hoàn tiền giao dịch chưa xác nhận sau 3 ngày.
+- Mua: huỷ thì không báo lỗi; lỗi khi tài khoản đã có `pro_lifetime` thì hỏi Play rồi mở khoá; không có Play Billing thì không có giá; lỗi khác báo lỗi chung. Khôi phục giao dịch mua trả về đã khôi phục, không tìm thấy hoặc lỗi.
+- Không kiểm chữ ký giao dịch: khoá công khai nằm trong APK, D7 đã chấp nhận rủi ro bẻ khoá.
 
 ## 8. Kiếm tiền và quyền hạn tính năng
 

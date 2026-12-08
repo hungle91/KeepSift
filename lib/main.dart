@@ -1,10 +1,13 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:in_app_purchase/in_app_purchase.dart';
+import 'package:in_app_purchase_android/in_app_purchase_android.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'data/cleanup_repository.dart';
 import 'data/core_api.g.dart';
+import 'data/entitlement_repository.dart';
 import 'data/history_repository.dart';
 import 'data/locale_repository.dart';
 import 'data/media_repository.dart';
@@ -15,6 +18,7 @@ import 'data/storage_repository.dart';
 import 'l10n/app_localizations.dart';
 import 'logic/app_languages.dart';
 import 'logic/category_view_model.dart';
+import 'logic/entitlement_view_model.dart';
 import 'logic/locale_view_model.dart';
 import 'logic/media_permission_view_model.dart';
 import 'logic/results_view_model.dart';
@@ -36,11 +40,24 @@ List<Locale> appLocales({bool pseudo = kDebugMode}) => [
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final settings = SettingsRepository(await SharedPreferences.getInstance());
+  final prefs = await SharedPreferences.getInstance();
+  final billing = InAppPurchase.instance;
+  final entitlement = EntitlementRepository(
+    billing,
+    billing.getPlatformAddition<InAppPurchaseAndroidPlatformAddition>(),
+    prefs,
+  );
   final locales = LocaleRepository(CoreHostApi());
   // Read before the first frame, so it never shows in the wrong language.
   final tag = await locales.appLocale().catchError((_) => null);
-  runApp(KeepSiftApp(settings: settings, locales: locales, appLocale: tag));
+  runApp(
+    KeepSiftApp(
+      settings: SettingsRepository(prefs),
+      entitlement: entitlement,
+      locales: locales,
+      appLocale: tag,
+    ),
+  );
 }
 
 class KeepSiftApp extends StatelessWidget {
@@ -53,6 +70,7 @@ class KeepSiftApp extends StatelessWidget {
     this.cleanup,
     this.history,
     this.settings,
+    this.entitlement,
     this.locales,
     this.appLocale,
   });
@@ -67,6 +85,9 @@ class KeepSiftApp extends StatelessWidget {
 
   /// Null skips onboarding: only tests leave it out.
   final SettingsRepository? settings;
+
+  /// Null leaves Pro out: only tests leave it out.
+  final EntitlementRepository? entitlement;
 
   final LocaleRepository? locales;
 
@@ -95,6 +116,13 @@ class KeepSiftApp extends StatelessWidget {
           Provider.value(value: settings!),
           ChangeNotifierProvider(create: (_) => SettingsViewModel(settings!)),
         ],
+        if (entitlement != null)
+          // Eager: a purchase finishing while the app is open must unlock and
+          // be acknowledged even before any screen asks about Pro.
+          ChangeNotifierProvider(
+            lazy: false,
+            create: (_) => EntitlementViewModel(entitlement!)..refresh(),
+          ),
         ChangeNotifierProvider(
           create: (context) =>
               MediaPermissionViewModel(context.read<PermissionRepository>())

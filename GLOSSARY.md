@@ -109,6 +109,9 @@ Danh sách các lần dọn đã xác nhận qua app.
 Gói mua một lần mở khoá quét toàn thư viện, nén ảnh, quy tắc tự dọn và bỏ quảng cáo.
 _Avoid_: premium, gói thuê bao
 
+**Khôi phục giao dịch mua** (restore purchase):
+Hỏi lại Google Play để mở khoá Pro đã mua trên cùng tài khoản, ví dụ sau khi cài lại app. Khác **Khôi phục** mục trong thùng rác.
+
 **Nén ảnh** (compression):
 Tạo bản nén mới của ảnh; ảnh gốc giữ nguyên cho đến khi người dùng tự chuyển vào thùng rác.
 

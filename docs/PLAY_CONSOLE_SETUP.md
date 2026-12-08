@@ -66,7 +66,23 @@ Chỉ tạo được khi AAB đã upload có quyền `com.android.vending.BILLIN
 6. Cài đặt tài khoản (trang chủ Console, ngoài app) → Cài đặt ứng dụng Play → Kiểm thử giấy phép: thêm email tester, giữ RESPOND_NORMALLY. Người này mua thử không bị tính tiền. Danh sách này khác danh sách tester của track.
 7. Mã khuyến mãi (Kiếm tiền bằng Play → Mã khuyến mãi), loại "Sản phẩm tính phí một lần", chọn `pro_lifetime`: tạo vài mã cho người xét duyệt khi nộp Production (#86). Chỉ tạo được khi sản phẩm đã có.
 
-Kiểm tra: cài từ link Internal testing bằng tài khoản tester, `ProductDetails` của `pro_lifetime` trả về giá (kiểm khi có code billing, #65 trở đi).
+Kiểm tra: cài từ link Internal testing bằng tài khoản tester, `ProductDetails` của `pro_lifetime` trả về giá.
+
+### Thử mua bằng license tester (#66)
+
+Billing chỉ chạy với bản cài từ Play (link Internal testing), đúng `applicationId` và chữ ký upload, trên máy đăng nhập tài khoản license tester. Bản `flutter run` hay emulator không có Play Store không lấy được giá. Màn S16 (#67) chưa có, nên các bước dưới cần S16 hoặc một bản debug gọi `EntitlementViewModel`.
+
+| Bước | Kỳ vọng |
+|---|---|
+| Mua bằng thẻ thử "luôn thành công" | Mở khoá ngay, không cần khởi động lại; Order management thấy giao dịch đã xác nhận |
+| Huỷ ở bảng thanh toán | Ở lại, không báo lỗi |
+| Mua bằng thẻ thử "chậm, sau vài phút thành công" | Trạng thái đang chờ, chưa mở khoá; khi Play hoàn tất (app mở hoặc lần mở sau) thì mở khoá |
+| Thẻ thử "chậm, sau vài phút từ chối" | Đang chờ rồi về Free |
+| Gỡ app, cài lại, mở app hoặc chạm "Khôi phục giao dịch mua" | Pro trở lại |
+| Hoàn tiền trong Order management, mở lại app có mạng | Về Free |
+| Tắt mạng, mở app đã mua | Vẫn Pro |
+
+Chưa chạy các bước này `[HYP]`.
 
 ## Bước 6. AdMob
 
