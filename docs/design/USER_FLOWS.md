@@ -77,14 +77,19 @@ flowchart TD
 flowchart TD
   A[Mở app] --> B["S01: lý do cần quyền, ảnh không rời máy<br/>công tắc gửi dữ liệu ẩn danh (mặc định tắt)"]
   B --> C[Hộp thoại quyền ảnh và video]
-  C -->|Cho phép tất cả| E{Người dùng EU/UK?}
-  C -->|Chỉ chọn vài ảnh| D[Chế độ giới hạn] --> E
+  B -->|Để sau| F
+  C -->|Cho phép tất cả| I[S02 Trang chủ]
+  C -->|Chỉ chọn vài ảnh| D[Chế độ giới hạn] --> I
   C -->|Từ chối| F[S02 trạng thái chưa có quyền]
   F -->|Cấp quyền| C
   F -->|Bị từ chối hẳn| G[Mở cài đặt hệ thống]
-  E -->|Có| H[Biểu mẫu UMP] --> I[S02 Trang chủ]
-  E -->|Không| I
+  I --> E{UMP cần biểu mẫu?<br/>EU/UK, chưa chọn}
+  F --> E
+  E -->|Có| H[Biểu mẫu UMP trên S02] --> J[Khởi tạo ads nếu UMP cho phép]
+  E -->|Không| J
 ```
+
+UMP chạy sau khi S02 hiện, ở mỗi lần mở app, không bao giờ trên S01 hay khi hộp thoại quyền đang mở (#65).
 
 Chế độ giới hạn: S02 và S04 có dải thông báo kèm nút "Cho phép tất cả". Người dùng từ chối quyền vẫn xem được tổng và dung lượng trống.
 

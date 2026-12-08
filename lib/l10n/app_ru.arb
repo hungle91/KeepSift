@@ -209,6 +209,8 @@
   "historyErrorTitle": "Не удалось прочитать историю",
   "historyErrorBody": "Ваши фотографии не затронуты.",
   "settingsPolicyOffline": "Нет сети, поэтому политику конфиденциальности пока не открыть.",
+  "settingsAdChoices": "Настройки конфиденциальности рекламы",
+  "settingsAdChoicesOffline": "Нет сети, поэтому настройки конфиденциальности рекламы пока не открыть.",
   "languageTitle": "Язык",
   "languageSystem": "Как в системе",
   "translationReportTitle": "Сообщить об ошибке перевода",

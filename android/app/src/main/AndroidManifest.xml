@@ -44,6 +44,9 @@
             android:name=".core.scan.ScanService"
             android:exported="false"
             android:foregroundServiceType="dataSync" />
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="${admobAppId}" />
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data

@@ -209,6 +209,8 @@
   "historyErrorTitle": "No se pudo leer el historial",
   "historyErrorBody": "Tus fotos no se han visto afectadas.",
   "settingsPolicyOffline": "Sin red, así que aún no se puede abrir la política de privacidad.",
+  "settingsAdChoices": "Opciones de privacidad de anuncios",
+  "settingsAdChoicesOffline": "Sin red, así que aún no se pueden abrir las opciones de privacidad de anuncios.",
   "languageTitle": "Idioma",
   "languageSystem": "Predeterminado del sistema",
   "translationReportTitle": "Informar de un error de traducción",

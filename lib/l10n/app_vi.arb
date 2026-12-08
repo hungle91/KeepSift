@@ -209,6 +209,8 @@
   "historyErrorTitle": "Không đọc được lịch sử",
   "historyErrorBody": "Ảnh của bạn không bị ảnh hưởng.",
   "settingsPolicyOffline": "Không có mạng nên chưa mở được chính sách quyền riêng tư.",
+  "settingsAdChoices": "Lựa chọn quảng cáo",
+  "settingsAdChoicesOffline": "Không có mạng nên chưa mở được lựa chọn quảng cáo.",
   "languageTitle": "Ngôn ngữ",
   "languageSystem": "Theo hệ thống",
   "translationReportTitle": "Báo lỗi bản dịch",

@@ -225,7 +225,7 @@ File DB nằm trong `noBackupFilesDir` nên Auto Backup không đưa hash ra kh�
 ## 7. Luồng người dùng chính
 
 ### 7.1 Lần đầu
-Splash tối thiểu → onboarding 1 màn (vì sao cần quyền ảnh/video, "ảnh không rời máy") → xin `READ_MEDIA_IMAGES/VIDEO` (Android 14+ chấp nhận cả `READ_MEDIA_VISUAL_USER_SELECTED`) → UMP (EU/UK) → Home.
+Splash tối thiểu → onboarding 1 màn (vì sao cần quyền ảnh/video, "ảnh không rời máy") → xin `READ_MEDIA_IMAGES/VIDEO` (Android 14+ chấp nhận cả `READ_MEDIA_VISUAL_USER_SELECTED`) → Home → UMP (EU/UK) trên Home. UMP chạy sau khi Home hiện ở mỗi lần mở app, kể cả khi từ chối quyền hay bấm "Để sau", để biểu mẫu không chồng lên màn xin quyền.
 Truy cập một phần (người dùng chỉ chọn vài ảnh): hiển thị chế độ giới hạn và nút "Cho phép tất cả" thay vì chặn.
 
 ### 7.2 Home

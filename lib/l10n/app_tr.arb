@@ -209,6 +209,8 @@
   "historyErrorTitle": "Geçmiş okunamadı",
   "historyErrorBody": "Fotoğraflarına dokunulmadı.",
   "settingsPolicyOffline": "Ağ yok, bu yüzden gizlilik politikası henüz açılamıyor.",
+  "settingsAdChoices": "Reklam gizliliği seçenekleri",
+  "settingsAdChoicesOffline": "Ağ yok, bu yüzden reklam gizliliği seçenekleri henüz açılamıyor.",
   "languageTitle": "Dil",
   "languageSystem": "Sistem varsayılanı",
   "translationReportTitle": "Çeviri hatası bildir",

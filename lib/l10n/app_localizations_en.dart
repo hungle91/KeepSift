@@ -1012,6 +1012,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'No network, so the privacy policy can’t open yet.';
 
   @override
+  String get settingsAdChoices => 'Ad privacy choices';
+
+  @override
+  String get settingsAdChoicesOffline =>
+      'No network, so ad privacy choices can’t open yet.';
+
+  @override
   String get languageTitle => 'Language';
 
   @override
@@ -2046,6 +2053,13 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
   @override
   String get settingsPolicyOffline =>
       '[Ñö ñéţŵöŕķ, šö ţĥé þŕîṽåçý þöļîçý çåñ’ţ öþéñ ýéţ.~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get settingsAdChoices => '[Åð þŕîṽåçý çĥöîçéš~~~~~]';
+
+  @override
+  String get settingsAdChoicesOffline =>
+      '[Ñö ñéţŵöŕķ, šö åð þŕîṽåçý çĥöîçéš çåñ’ţ öþéñ ýéţ.~~~~~~~~~~~~~~~~]';
 
   @override
   String get languageTitle => '[Ļåñĝûåĝé~]';

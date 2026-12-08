@@ -209,6 +209,8 @@
   "historyErrorTitle": "기록을 읽지 못함",
   "historyErrorBody": "사진에는 영향이 없습니다.",
   "settingsPolicyOffline": "네트워크에 연결되지 않아 개인정보 처리방침을 열 수 없습니다.",
+  "settingsAdChoices": "광고 개인정보 선택",
+  "settingsAdChoicesOffline": "네트워크에 연결되지 않아 광고 개인정보 선택을 열 수 없습니다.",
   "languageTitle": "언어",
   "languageSystem": "시스템 기본값",
   "translationReportTitle": "번역 오류 신고",

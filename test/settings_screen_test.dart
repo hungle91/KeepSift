@@ -4,6 +4,7 @@ import 'package:keepsift/data/history_repository.dart';
 import 'package:keepsift/data/privacy_policy.dart';
 import 'package:keepsift/data/settings_repository.dart';
 import 'package:keepsift/l10n/app_localizations.dart';
+import 'package:keepsift/logic/ads_service.dart';
 import 'package:keepsift/logic/locale_view_model.dart';
 import 'package:keepsift/logic/settings_view_model.dart';
 import 'package:keepsift/ui/history_screen.dart';
@@ -14,12 +15,15 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'support/fake_consent_client.dart';
 import 'support/fake_history.dart';
 import 'support/fake_locale.dart';
 import 'support/lifecycle.dart';
 
 late SharedPreferences prefs;
 late SettingsViewModel model;
+late FakeConsentClient consent;
+late AdsService ads;
 var online = true;
 final opened = <Uri>[];
 
@@ -29,6 +33,8 @@ final history = find.text('Cleanup history');
 final language = find.text('Language');
 final report = find.text('Report a translation error');
 final banner = find.text('No network, so the privacy policy can’t open yet.');
+final adChoices = find.text('Ad privacy choices');
+final adBanner = find.text('No network, so ad privacy choices can’t open yet.');
 
 Future<void> openSettings(
   WidgetTester tester, {
@@ -51,6 +57,7 @@ Future<void> openSettings(
             ..answers.add(CleanupHistory(entries: const [], freedBytes: 0)),
         ),
         ChangeNotifierProvider<SettingsViewModel?>.value(value: model),
+        ChangeNotifierProvider<AdsService?>.value(value: ads),
         ChangeNotifierProvider(
           create: (_) =>
               LocaleViewModel(FakeLocaleRepository(appLocale), appLocale),
@@ -76,11 +83,14 @@ void main() {
     prefs = await SharedPreferences.getInstance();
     online = true;
     opened.clear();
+    consent = FakeConsentClient();
+    ads = AdsService(consent);
     model = SettingsViewModel(
       SettingsRepository(prefs),
       isOnline: () async => online,
       openUrl: (uri) async => opened.add(uri),
       appVersion: () async => '1.0.0 (1)',
+      showAdChoices: ads.openPrivacyOptions,
     );
   });
 
@@ -105,6 +115,7 @@ void main() {
       reason: 'the translation report comes last',
     );
     expect(find.byType(ListTile), findsNWidgets(5));
+    expect(adChoices, findsNothing, reason: 'UMP does not ask for it');
     expect(banner, findsNothing);
     expect(tester.widget<Switch>(switchFinder).value, isFalse);
   });
@@ -183,6 +194,46 @@ void main() {
 
     expect(opened, hasLength(1));
     expect(banner, findsNothing);
+  });
+
+  testWidgets('Ad privacy choices shows when UMP asks, before the policy', (
+    tester,
+  ) async {
+    consent.optionsRequired = true;
+    await ads.start();
+    await openSettings(tester);
+
+    expect(adChoices, findsOneWidget);
+    expect(
+      tester.getTopLeft(adChoices).dy,
+      lessThan(tester.getTopLeft(policy).dy),
+    );
+
+    await tester.tap(adChoices);
+    await tester.pump();
+
+    expect(consent.calls.last, 'options');
+  });
+
+  testWidgets('Ad privacy choices offline shows its banner and retries', (
+    tester,
+  ) async {
+    consent.optionsRequired = true;
+    await ads.start();
+    online = false;
+    await openSettings(tester);
+    await tester.tap(adChoices);
+    await tester.pump();
+
+    expect(adBanner, findsOneWidget);
+    expect(consent.calls, isNot(contains('options')));
+
+    online = true;
+    await tester.tap(find.text('Try again'));
+    await tester.pump();
+
+    expect(adBanner, findsNothing);
+    expect(consent.calls.last, 'options');
   });
 
   testWidgets('the banner goes when the app resumes with a network', (

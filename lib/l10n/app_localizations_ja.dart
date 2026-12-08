@@ -932,6 +932,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsPolicyOffline => 'ネットワークに接続されていないため、プライバシーポリシーを開けません。';
 
   @override
+  String get settingsAdChoices => '広告のプライバシー設定';
+
+  @override
+  String get settingsAdChoicesOffline => 'ネットワークに接続されていないため、広告のプライバシー設定を開けません。';
+
+  @override
   String get languageTitle => '言語';
 
   @override

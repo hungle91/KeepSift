@@ -209,6 +209,8 @@
   "historyErrorTitle": "Tidak dapat membaca riwayat",
   "historyErrorBody": "Foto Anda tidak terpengaruh.",
   "settingsPolicyOffline": "Tidak ada jaringan, jadi kebijakan privasi belum bisa dibuka.",
+  "settingsAdChoices": "Pilihan privasi iklan",
+  "settingsAdChoicesOffline": "Tidak ada jaringan, jadi pilihan privasi iklan belum bisa dibuka.",
   "languageTitle": "Bahasa",
   "languageSystem": "Default sistem",
   "translationReportTitle": "Laporkan kesalahan terjemahan",

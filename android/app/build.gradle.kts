@@ -30,6 +30,8 @@ android {
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        // Real AdMob app ID (docs/PLAY_CONSOLE_SETUP.md); debug overrides it with Google's test ID.
+        manifestPlaceholders["admobAppId"] = "ca-app-pub-6788084596628041~4586015095"
     }
 
     // In-app language picker needs every language installed (SYSTEM_DESIGN §16.2).
@@ -60,6 +62,9 @@ android {
     }
 
     buildTypes {
+        debug {
+            manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
+        }
         release {
             // Without key.properties, debug keys keep `flutter run --release` working; Play rejects such a bundle.
             signingConfig = signingConfigs.findByName("upload") ?: signingConfigs.getByName("debug")

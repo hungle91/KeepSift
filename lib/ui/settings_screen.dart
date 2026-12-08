@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../l10n/app_localizations.dart';
+import '../logic/ads_service.dart';
 import '../logic/locale_view_model.dart';
 import '../logic/settings_view_model.dart';
 import 'history_screen.dart';
@@ -44,13 +45,14 @@ class _SettingsScreenState extends State<SettingsScreen>
     // Null only when a test builds the app without settings.
     final model = context.watch<SettingsViewModel?>();
     final language = context.watch<LocaleViewModel>().language;
+    final ads = context.watch<AdsService?>();
     return Scaffold(
       appBar: AppBar(title: Text(l10n.navSettings)),
       body: model == null
           ? const SizedBox.shrink()
           : ListView(
               children: [
-                if (model.policyOffline)
+                if (model.offline case final link?)
                   Padding(
                     padding: const EdgeInsetsDirectional.fromSTEB(
                       Space.s16,
@@ -59,9 +61,12 @@ class _SettingsScreenState extends State<SettingsScreen>
                       Space.s8,
                     ),
                     child: StatusBanner(
-                      message: l10n.settingsPolicyOffline,
+                      message: switch (link) {
+                        OfflineLink.policy => l10n.settingsPolicyOffline,
+                        OfflineLink.adChoices => l10n.settingsAdChoicesOffline,
+                      },
                       actionLabel: l10n.retryButton,
-                      onAction: model.openPolicy,
+                      onAction: model.retryOffline,
                     ),
                   ),
                 _Row(
@@ -82,6 +87,11 @@ class _SettingsScreenState extends State<SettingsScreen>
                   value: model.analytics,
                   onChanged: model.setAnalytics,
                 ),
+                if (ads?.privacyOptionsRequired ?? false)
+                  _Row(
+                    title: l10n.settingsAdChoices,
+                    onTap: model.openAdChoices,
+                  ),
                 _Row(title: l10n.onboardingPolicyLink, onTap: model.openPolicy),
                 _Row(
                   title: l10n.translationReportTitle,

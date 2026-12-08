@@ -1015,6 +1015,13 @@ class AppLocalizationsTr extends AppLocalizations {
       'Ağ yok, bu yüzden gizlilik politikası henüz açılamıyor.';
 
   @override
+  String get settingsAdChoices => 'Reklam gizliliği seçenekleri';
+
+  @override
+  String get settingsAdChoicesOffline =>
+      'Ağ yok, bu yüzden reklam gizliliği seçenekleri henüz açılamıyor.';
+
+  @override
   String get languageTitle => 'Dil';
 
   @override

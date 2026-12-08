@@ -1022,6 +1022,13 @@ class AppLocalizationsNl extends AppLocalizations {
       'Geen netwerk, dus het privacybeleid kan nog niet worden geopend.';
 
   @override
+  String get settingsAdChoices => 'Privacykeuzes voor advertenties';
+
+  @override
+  String get settingsAdChoicesOffline =>
+      'Geen netwerk, dus de privacykeuzes voor advertenties openen nog niet.';
+
+  @override
   String get languageTitle => 'Taal';
 
   @override

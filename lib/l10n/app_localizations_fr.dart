@@ -1057,6 +1057,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Pas de réseau : impossible d’ouvrir la politique de confidentialité.';
 
   @override
+  String get settingsAdChoices => 'Choix de confidentialité des annonces';
+
+  @override
+  String get settingsAdChoicesOffline =>
+      'Pas de réseau : impossible d’ouvrir les choix de confidentialité des annonces.';
+
+  @override
   String get languageTitle => 'Langue';
 
   @override

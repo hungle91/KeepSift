@@ -962,6 +962,13 @@ class AppLocalizationsVi extends AppLocalizations {
       'Không có mạng nên chưa mở được chính sách quyền riêng tư.';
 
   @override
+  String get settingsAdChoices => 'Lựa chọn quảng cáo';
+
+  @override
+  String get settingsAdChoicesOffline =>
+      'Không có mạng nên chưa mở được lựa chọn quảng cáo.';
+
+  @override
   String get languageTitle => 'Ngôn ngữ';
 
   @override

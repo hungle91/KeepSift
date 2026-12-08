@@ -1080,6 +1080,13 @@ class AppLocalizationsPl extends AppLocalizations {
       'Brak sieci, więc nie można otworzyć polityki prywatności.';
 
   @override
+  String get settingsAdChoices => 'Wybory prywatności reklam';
+
+  @override
+  String get settingsAdChoicesOffline =>
+      'Brak sieci, więc nie można otworzyć wyborów prywatności reklam.';
+
+  @override
   String get languageTitle => 'Język';
 
   @override

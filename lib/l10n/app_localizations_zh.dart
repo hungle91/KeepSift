@@ -932,6 +932,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsPolicyOffline => '没有网络，暂时无法打开隐私政策。';
 
   @override
+  String get settingsAdChoices => '广告隐私选项';
+
+  @override
+  String get settingsAdChoicesOffline => '没有网络，暂时无法打开广告隐私选项。';
+
+  @override
   String get languageTitle => '语言';
 
   @override
@@ -1874,6 +1880,12 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get settingsPolicyOffline => '沒有網路，暫時無法開啟隱私權政策。';
+
+  @override
+  String get settingsAdChoices => '廣告隱私選項';
+
+  @override
+  String get settingsAdChoicesOffline => '沒有網路，暫時無法開啟廣告隱私選項。';
 
   @override
   String get languageTitle => '語言';

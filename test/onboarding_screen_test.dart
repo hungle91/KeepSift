@@ -6,6 +6,7 @@ import 'package:keepsift/ui/onboarding_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'support/fake_consent_client.dart';
 import 'support/fake_permissions.dart';
 import 'support/fake_storage.dart';
 
@@ -19,6 +20,7 @@ final home = find.widgetWithText(FilledButton, 'Scan');
 
 late SharedPreferences prefs;
 late SettingsRepository settings;
+late FakeConsentClient consent;
 
 Future<void> openOnboarding(
   WidgetTester tester,
@@ -38,6 +40,7 @@ Future<void> openOnboarding(
       storage: FakeStorage(),
       permissions: permissions,
       settings: settings,
+      consent: consent,
     ),
   );
   await tester.pump();
@@ -54,6 +57,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     prefs = await SharedPreferences.getInstance();
     settings = SettingsRepository(prefs);
+    consent = FakeConsentClient();
   });
 
   testWidgets('first launch shows S01 with the switch off', (tester) async {
@@ -67,6 +71,7 @@ void main() {
     expect(allow, findsOneWidget);
     expect(tester.widget<Switch>(analytics).value, isFalse);
     expect(home, findsNothing);
+    expect(consent.calls, isEmpty, reason: 'no UMP on S01');
   });
 
   testWidgets('the switch is saved as soon as it changes', (tester) async {
@@ -89,6 +94,7 @@ void main() {
     expect(settings.onboardingSeen, isTrue);
     expect(find.byType(OnboardingScreen), findsNothing);
     expect(home, findsOneWidget);
+    expect(consent.calls, ['update', 'form', 'init']);
   });
 
   testWidgets('Allow asks once, then goes to S02 even when refused', (
@@ -97,9 +103,13 @@ void main() {
     final permissions = FakePermissions()
       ..afterMediaRequest = MediaPermission.denied;
     await openOnboarding(tester, permissions);
-    await tapAndLeave(tester, allow);
+    await tester.tap(allow);
+    expect(consent.calls, isEmpty, reason: 'no UMP over the permission dialog');
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
 
     expect(permissions.mediaRequests, 1);
+    expect(consent.calls, ['update', 'form', 'init']);
     expect(settings.onboardingSeen, isTrue);
     expect(find.text('No access to photos'), findsOneWidget);
   });
@@ -110,6 +120,7 @@ void main() {
 
     expect(find.byType(OnboardingScreen), findsNothing);
     expect(home, findsOneWidget);
+    expect(consent.calls, ['update', 'form', 'init']);
   });
 
   testWidgets('Arabic lays out without overflow', (tester) async {

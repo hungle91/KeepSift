@@ -209,6 +209,8 @@
   "historyErrorTitle": "تعذّرت قراءة السجل",
   "historyErrorBody": "صورك لم تتأثر.",
   "settingsPolicyOffline": "لا يوجد اتصال بالشبكة، لذا تعذّر فتح سياسة الخصوصية.",
+  "settingsAdChoices": "خيارات خصوصية الإعلانات",
+  "settingsAdChoicesOffline": "لا يوجد اتصال بالشبكة، لذا تعذّر فتح خيارات خصوصية الإعلانات.",
   "languageTitle": "اللغة",
   "languageSystem": "لغة النظام",
   "translationReportTitle": "الإبلاغ عن خطأ في الترجمة",
