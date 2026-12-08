@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:keepsift/data/privacy_policy.dart';
 import 'package:keepsift/data/settings_repository.dart';
 import 'package:keepsift/data/support.dart';
 import 'package:keepsift/l10n/app_localizations.dart';
@@ -114,18 +113,20 @@ void main() {
     });
   });
 
-  test('the policy opens when online', () async {
+  test('the policy opens when online, in the language shown', () async {
     final model = build();
-    await model.openPolicy();
+    await model.openPolicy('zh_Hant_TW');
 
-    expect(opened, [Uri.parse(privacyPolicyUrl)]);
+    expect(opened, [
+      Uri.parse('https://keepsift.xocami.com/privacy?lang=zh_Hant_TW'),
+    ]);
     expect(model.offline, isNull);
   });
 
   test('a phone with no browser leaves the page as it was', () async {
     openFails = true;
     final model = build();
-    await model.openPolicy();
+    await model.openPolicy('en');
 
     expect(model.offline, isNull);
   });
@@ -133,7 +134,7 @@ void main() {
   test('offline opens nothing and shows the banner', () async {
     online = false;
     final model = build();
-    await model.openPolicy();
+    await model.openPolicy('en');
 
     expect(opened, isEmpty);
     expect(model.offline, OfflineLink.policy);
@@ -142,9 +143,9 @@ void main() {
   test('retry with a network opens the policy and clears the banner', () async {
     online = false;
     final model = build();
-    await model.openPolicy();
+    await model.openPolicy('en');
     online = true;
-    await model.openPolicy();
+    await model.openPolicy('en');
 
     expect(opened, hasLength(1));
     expect(model.offline, isNull);
@@ -155,7 +156,7 @@ void main() {
     () async {
       online = false;
       final model = build();
-      await model.openPolicy();
+      await model.openPolicy('en');
       online = true;
       await model.recheck();
 

@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:keepsift/data/core_api.g.dart';
 import 'package:keepsift/data/history_repository.dart';
-import 'package:keepsift/data/privacy_policy.dart';
 import 'package:keepsift/data/settings_repository.dart';
 import 'package:keepsift/l10n/app_localizations.dart';
 import 'package:keepsift/data/entitlement_repository.dart';
@@ -164,7 +163,7 @@ void main() {
     await tester.tap(policy);
     await tester.pump();
 
-    expect(opened, [Uri.parse(privacyPolicyUrl)]);
+    expect(opened, [Uri.parse('https://keepsift.xocami.com/privacy?lang=en')]);
     expect(banner, findsNothing);
   });
 

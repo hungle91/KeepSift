@@ -67,9 +67,10 @@ class SettingsViewModel extends ChangeNotifier {
     } catch (_) {}
   }
 
-  Future<void> openPolicy() => _whenOnline(
+  /// [localeName] is [AppLocalizations.localeName], so the page matches the app.
+  Future<void> openPolicy(String localeName) => _whenOnline(
     OfflineLink.policy,
-    () => _openUrl(Uri.parse(privacyPolicyUrl)),
+    () => _openUrl(privacyPolicyUri(localeName)),
   );
 
   /// The UMP privacy options form needs the network to load.
@@ -77,8 +78,8 @@ class SettingsViewModel extends ChangeNotifier {
       _whenOnline(OfflineLink.adChoices, _showAdChoices);
 
   /// "Try again" on the banner: opens again what [offline] names.
-  Future<void> retryOffline() => switch (offline) {
-    OfflineLink.policy => openPolicy(),
+  Future<void> retryOffline(String localeName) => switch (offline) {
+    OfflineLink.policy => openPolicy(localeName),
     OfflineLink.adChoices => openAdChoices(),
     null => Future.value(),
   };

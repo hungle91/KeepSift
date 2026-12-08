@@ -95,7 +95,7 @@ Việc phải làm khi tích hợp SDK:
 - AdMob chỉ khởi tạo sau UMP; không khởi tạo cho Pro.
 - Sự kiện analytics đúng danh sách SD §13, cộng thuộc tính ngôn ngữ app (SD §16.9); giá trị dạng nhóm (`*_bucket`).
 - Crashlytics không có custom key, log hay user ID chứa tên file, đường dẫn, `Uri`, hash. Rà cả thông điệp ngoại lệ, vì chúng có thể chứa đường dẫn.
-- Có chính sách quyền riêng tư công khai (bản tiếng Anh bắt buộc, SD §16.6), mở được từ S01 và S17, khớp với form. Bản nguồn ở `docs/legal/privacy-policy/` (20 ngôn ngữ, `en.md` là bản gốc); Điều khoản sử dụng ở `docs/legal/terms-of-use/`. Chưa host, `privacyPolicyUrl` vẫn là placeholder.
+- Có chính sách quyền riêng tư công khai (bản tiếng Anh bắt buộc, SD §16.6), mở được từ S01 và S17, khớp với form. Bản nguồn ở `docs/legal/privacy-policy/` (20 ngôn ngữ, `en.md` là bản gốc); Điều khoản sử dụng ở `docs/legal/terms-of-use/`. Trang web (docs/WEBSITE.md) hiển thị chúng ở `https://keepsift.xocami.com/privacy` và `/terms`, app mở `/privacy?lang=<ngôn ngữ app>`; chưa deploy.
 - Google Analytics: thời gian lưu dữ liệu 2 tháng (Admin › Data collection and modification › Data retention), tắt mọi mục Data sharing settings, tắt Google signals. Chính sách §3.3 và §7 dựa vào ba cài đặt này.
 - AdMob: bật thông báo UMP cho các bang Hoa Kỳ ([PLAY_CONSOLE_SETUP.md](PLAY_CONSOLE_SETUP.md) mục 6.5). Chính sách §3.1 và §8 dựa vào nó.
 - Form phải nộp cho cả closed, open và production; chỉ internal testing được miễn.

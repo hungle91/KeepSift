@@ -1,0 +1,16 @@
+---
+import { readFileSync } from 'node:fs';
+import Base from '../layouts/Base.astro';
+import T from './T.astro';
+import { legalSource, renderLegal } from '../i18n/legal.js';
+
+const { doc } = Astro.props;
+const { title, html } = renderLegal(readFileSync(legalSource(doc, 'en'), 'utf8'), doc);
+---
+<Base title={`${title} – KeepSift`}>
+  <div class="legal">
+    <a class="text-link back" href="/" data-local><span aria-hidden="true" class="arrow">←</span> <T k="legal.back" /></a>
+    <h1 data-legal-title>{title}</h1>
+    <article class="prose" data-legal={doc} set:html={html} />
+  </div>
+</Base>

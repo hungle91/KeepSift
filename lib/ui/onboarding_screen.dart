@@ -112,7 +112,7 @@ class _Onboarding extends StatelessWidget {
                     ),
                     TextButton(
                       onPressed: () => launchUrl(
-                        Uri.parse(privacyPolicyUrl),
+                        privacyPolicyUri(l10n.localeName),
                         mode: LaunchMode.externalApplication,
                       ),
                       child: Text(l10n.onboardingPolicyLink),

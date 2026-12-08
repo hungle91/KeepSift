@@ -139,7 +139,7 @@ Quảng cáo cá nhân hoá có thể bị luật các bang (CCPA/CPRA và các 
 4. Giữ chữ mặc định "Do Not Sell or Share My Personal Information" và ngôn ngữ mặc định.
 5. **Xuất bản**. Trạng thái phải là **Đang hoạt động**.
 
-Tên nút và thẻ ở trên viết theo tài liệu trợ giúp của AdMob, chưa đối chiếu với giao diện thật `[HYP]`. Cả hai thông báo có thể đòi URL chính sách quyền riêng tư của app, nên phải host `docs/legal/` trước (#85).
+Tên nút và thẻ ở trên viết theo tài liệu trợ giúp của AdMob, chưa đối chiếu với giao diện thật `[HYP]`. Cả hai thông báo có thể đòi URL chính sách quyền riêng tư của app, nên phải deploy trang web trước (#85): URL dự kiến `https://keepsift.xocami.com/privacy` (docs/WEBSITE.md).
 
 ### 6.6 Kiểm tra
 
