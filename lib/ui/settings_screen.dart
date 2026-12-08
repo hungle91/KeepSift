@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../data/entitlement_repository.dart';
 import '../l10n/app_localizations.dart';
 import '../logic/ads_service.dart';
+import '../logic/analytics.dart';
 import '../logic/entitlement_view_model.dart';
 import '../logic/locale_view_model.dart';
 import '../logic/settings_view_model.dart';
@@ -101,7 +102,10 @@ class _SettingsScreenState extends State<SettingsScreen>
                             ? l10n.settingsProPending
                             : l10n.settingsProSubtitle,
                       ),
-                      onTap: () => Navigator.of(context).push(ProScreen.page()),
+                      onTap: () {
+                        context.read<Analytics?>()?.paywallView('settings');
+                        Navigator.of(context).push(ProScreen.page());
+                      },
                     ),
                     ListTile(
                       minTileHeight: 64,

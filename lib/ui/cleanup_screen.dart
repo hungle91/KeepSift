@@ -8,6 +8,7 @@ import '../data/core_api.g.dart' show CategoryKind;
 import '../data/storage_repository.dart';
 import '../l10n/app_localizations.dart';
 import '../logic/ads_service.dart';
+import '../logic/analytics.dart';
 import '../logic/category_view_model.dart';
 import '../logic/cleanup_view_model.dart';
 import '../logic/format_size.dart';
@@ -29,6 +30,7 @@ Future<void> runCleanup(BuildContext context, CleanupAction action) {
     context,
     action,
     ids: results.selectedIds,
+    bytes: results.selectedBytes,
     onRemoved: results.removeItems,
     onRestored: (gone) => results.restore(before, gone: gone),
     undone: ResultsScreen.page,
@@ -49,6 +51,7 @@ Future<void> runCategoryCleanup(
     context,
     action,
     ids: category.selectedIds,
+    bytes: category.selectedBytes,
     onRemoved: (ids) {
       category.removeItems(ids);
       results.removeItems(ids);
@@ -65,6 +68,7 @@ Future<void> _runCleanup(
   BuildContext context,
   CleanupAction action, {
   required List<int> ids,
+  required int bytes,
   required void Function(List<int> ids) onRemoved,
   required void Function(List<int> gone) onRestored,
   required Route<void> Function() undone,
@@ -85,6 +89,8 @@ Future<void> _runCleanup(
   );
   final ads = context.read<AdsService?>();
   final results = context.read<ResultsViewModel>();
+  final analytics = context.read<Analytics?>();
+  analytics?.selectionWhatIf(bytes);
   results.cleaning = true;
   final CleanupStart start;
   try {
@@ -93,6 +99,10 @@ Future<void> _runCleanup(
     results.cleaning = false;
   }
   if (start == CleanupStart.confirmed) {
+    analytics?.deleteConfirmed(
+      action == CleanupAction.trash ? 'trash' : 'delete',
+      ids.length,
+    );
     unawaited(ads?.preloadInterstitial());
     unawaited(
       navigator.pushAndRemoveUntil(
@@ -357,6 +367,7 @@ Future<void> _undo(
   final navigator = Navigator.of(context);
   final messenger = ScaffoldMessenger.of(context);
   final l10n = AppLocalizations.of(context);
+  final analytics = context.read<Analytics?>();
   final undone = await model.undo();
   switch (undone.end) {
     case UndoEnd.cancelled:
@@ -367,6 +378,7 @@ Future<void> _undo(
       );
       return;
     case UndoEnd.restored:
+      if (undone.restored > 0) analytics?.trashRestore();
       unawaited(navigator.pushAndRemoveUntil(back(), (route) => route.isFirst));
   }
   final message = undone.left > 0

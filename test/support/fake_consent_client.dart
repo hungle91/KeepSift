@@ -58,8 +58,9 @@ class FakeConsentClient implements ConsentClient {
   BannerHandle loadBanner({
     required VoidCallback onLoaded,
     required VoidCallback onFailed,
+    VoidCallback? onImpression,
   }) {
-    final request = BannerRequest(onLoaded, onFailed);
+    final request = BannerRequest(onLoaded, onFailed, onImpression);
     banners.add(request);
     return BannerHandle(
       const SizedBox(key: Key('banner'), width: 320, height: 50),
@@ -69,10 +70,11 @@ class FakeConsentClient implements ConsentClient {
 }
 
 class BannerRequest {
-  BannerRequest(this.loaded, this.failed);
+  BannerRequest(this.loaded, this.failed, this.impression);
 
   final VoidCallback loaded;
   final VoidCallback failed;
+  final VoidCallback? impression;
   bool disposed = false;
 }
 

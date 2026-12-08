@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 
 import '../data/entitlement_repository.dart';
+import 'analytics.dart';
 
 enum PriceState { loading, ready, unavailable, failed }
 
@@ -12,13 +13,14 @@ enum RestoreResult { restored, notFound, failed }
 /// Pro (SYSTEM_DESIGN D7, §7.6): kept from the last launch, then checked with
 /// Play on launch and whenever the app comes back.
 class EntitlementViewModel extends ChangeNotifier {
-  EntitlementViewModel(this._repository)
+  EntitlementViewModel(this._repository, [this._analytics])
     : status = _repository.cachedPro ? ProStatus.pro : ProStatus.free {
     _updates = _repository.updates.listen(_onUpdate);
     _lifecycle = AppLifecycleListener(onResume: refresh);
   }
 
   final EntitlementRepository _repository;
+  final Analytics? _analytics;
   late final StreamSubscription<PurchaseUpdate> _updates;
   late final AppLifecycleListener _lifecycle;
   var _disposed = false;
@@ -76,6 +78,7 @@ class EntitlementViewModel extends ChangeNotifier {
   void _onUpdate(PurchaseUpdate update) {
     switch (update) {
       case PurchaseUpdate.purchased:
+        if (!isPro) _analytics?.purchaseSuccess();
         _set(ProStatus.pro);
       case PurchaseUpdate.pending:
         _set(ProStatus.pending);

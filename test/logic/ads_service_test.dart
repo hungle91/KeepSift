@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:keepsift/logic/ads_service.dart';
 
+import '../support/fake_analytics.dart';
 import '../support/fake_consent_client.dart';
 
 void main() {
@@ -93,6 +94,35 @@ void main() {
     await model.start();
 
     expect(consent.calls, ['update', 'form', 'init']);
+  });
+
+  test('a banner impression is logged, a plain load is not', () async {
+    final (client, analytics) = fakeAnalytics();
+    model = AdsService(consent, analytics: analytics);
+
+    model.loadBanner(onLoaded: () {}, onFailed: () {});
+    consent.banners.single.loaded();
+    expect(client.events, isEmpty);
+
+    consent.banners.single.impression!();
+    expect(client.names, ['ad_impression']);
+    expect(client.params('ad_impression'), {'type': 'banner'});
+  });
+
+  test('a shown interstitial is logged', () async {
+    final (client, analytics) = fakeAnalytics();
+    model = AdsService(consent, analytics: analytics);
+    await model.start();
+    unawaited(model.preloadInterstitial());
+    consent.interstitials.single.load();
+    await pumpEventQueue();
+
+    final shown = model.showInterstitial();
+    consent.interstitials.single.dismissed.complete();
+    await shown;
+
+    expect(client.names, ['ad_impression']);
+    expect(client.params('ad_impression'), {'type': 'interstitial'});
   });
 
   group('interstitial', () {

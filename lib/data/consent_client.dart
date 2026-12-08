@@ -112,6 +112,7 @@ class ConsentClient {
   BannerHandle loadBanner({
     required VoidCallback onLoaded,
     required VoidCallback onFailed,
+    VoidCallback? onImpression,
   }) {
     final ad = BannerAd(
       adUnitId: _bannerUnitId,
@@ -120,6 +121,7 @@ class ConsentClient {
       listener: BannerAdListener(
         onAdLoaded: (_) => onLoaded(),
         onAdFailedToLoad: (_, _) => onFailed(),
+        onAdImpression: (_) => onImpression?.call(),
       ),
     )..load();
     return BannerHandle(AdWidget(ad: ad), ad.dispose);

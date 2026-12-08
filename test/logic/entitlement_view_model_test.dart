@@ -6,6 +6,7 @@ import 'package:keepsift/data/entitlement_repository.dart';
 import 'package:keepsift/logic/entitlement_view_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../support/fake_analytics.dart';
 import '../support/fake_billing.dart';
 
 void main() {
@@ -37,6 +38,23 @@ void main() {
     model = create();
 
     expect(model.isPro, isTrue);
+  });
+
+  test('a purchase logs success once, a repeat update does not', () async {
+    final (client, analytics) = fakeAnalytics();
+    model.dispose();
+    model = EntitlementViewModel(
+      EntitlementRepository(billing, play, prefs),
+      analytics,
+    );
+
+    billing.send([playPurchase()]);
+    await pumpEventQueue();
+    billing.send([playPurchase()]);
+    await pumpEventQueue();
+
+    expect(client.names, ['purchase_success']);
+    expect(client.params('purchase_success'), isEmpty);
   });
 
   test('a finished purchase unlocks at once', () async {

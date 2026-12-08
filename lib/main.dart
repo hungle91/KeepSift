@@ -6,6 +6,7 @@ import 'package:in_app_purchase_android/in_app_purchase_android.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'data/analytics_client.dart';
 import 'data/cleanup_repository.dart';
 import 'data/consent_client.dart';
 import 'data/core_api.g.dart';
@@ -20,6 +21,7 @@ import 'data/telemetry_client.dart';
 import 'data/storage_repository.dart';
 import 'l10n/app_localizations.dart';
 import 'logic/ads_service.dart';
+import 'logic/analytics.dart';
 import 'logic/app_languages.dart';
 import 'logic/category_view_model.dart';
 import 'logic/entitlement_view_model.dart';
@@ -83,6 +85,7 @@ class KeepSiftApp extends StatelessWidget {
     this.locales,
     this.appLocale,
     this.consent,
+    this.analytics,
   });
 
   /// Replaced only by tests.
@@ -107,10 +110,17 @@ class KeepSiftApp extends StatelessWidget {
   /// Replaced only by tests; ads and UMP run only with [settings].
   final ConsentClient? consent;
 
+  /// Replaced only by tests; events are sent only with [settings].
+  final AnalyticsClient? analytics;
+
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
+        if (settings != null)
+          Provider(
+            create: (_) => Analytics(analytics ?? const AnalyticsClient()),
+          ),
         ChangeNotifierProvider(
           create: (_) => LocaleViewModel(
             locales ?? LocaleRepository(CoreHostApi()),
@@ -130,7 +140,9 @@ class KeepSiftApp extends StatelessWidget {
           // be acknowledged even before any screen asks about Pro.
           ChangeNotifierProvider(
             lazy: false,
-            create: (_) => EntitlementViewModel(entitlement!)..refresh(),
+            create: (context) =>
+                EntitlementViewModel(entitlement!, context.read<Analytics?>())
+                  ..refresh(),
           ),
         if (settings != null) ...[
           Provider.value(value: settings!),
@@ -139,6 +151,7 @@ class KeepSiftApp extends StatelessWidget {
               consent ?? const ConsentClient(),
               isPro: () =>
                   context.read<EntitlementViewModel?>()?.isPro ?? false,
+              analytics: context.read<Analytics>(),
             ),
           ),
           ChangeNotifierProvider(
@@ -156,8 +169,10 @@ class KeepSiftApp extends StatelessWidget {
         ),
         // Lazy: created, and the stored result read, by the first screen that needs it.
         ChangeNotifierProvider(
-          create: (_) =>
-              ScanViewModel(scan ?? ScanRepository(CoreHostApi()))..load(),
+          create: (context) => ScanViewModel(
+            scan ?? ScanRepository(CoreHostApi()),
+            context.read<Analytics?>(),
+          )..load(),
         ),
         // Lazy: read first when the Trash tab opens.
         ChangeNotifierProvider(
@@ -198,6 +213,12 @@ class KeepSiftApp extends StatelessWidget {
         AppLocalizations.delegate,
         ...GlobalMaterialLocalizations.delegates,
       ],
+      builder: (context, child) {
+        context.read<Analytics?>()?.language(
+          Localizations.localeOf(context).languageCode,
+        );
+        return child!;
+      },
       locale: kDebugMode && _forcePseudo ? pseudoLocale : locale,
       supportedLocales: appLocales(),
       localeListResolutionCallback: (locales, supported) =>

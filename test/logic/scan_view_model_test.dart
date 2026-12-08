@@ -2,6 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../support/fake_analytics.dart';
+
 import 'package:keepsift/data/core_api.g.dart';
 import 'package:keepsift/logic/scan_view_model.dart';
 
@@ -20,6 +23,33 @@ void main() {
   });
 
   tearDown(() => model.dispose());
+
+  group('analytics', () {
+    test('a scan started here logs start, completion and groups', () async {
+      final (client, analytics) = fakeAnalytics();
+      model.dispose();
+      model = ScanViewModel(repository, analytics);
+
+      await model.start();
+      repository.emit(sampleResult());
+      await pumpEventQueue();
+
+      expect(client.names, ['scan_started', 'scan_completed', 'groups_found']);
+      expect(client.params('scan_completed')['duration_bucket'], '<10s');
+      expect(client.params('groups_found'), {'n_bucket': '1-9'});
+    });
+
+    test('a scan that began elsewhere logs no completion', () async {
+      final (client, analytics) = fakeAnalytics();
+      model.dispose();
+      model = ScanViewModel(repository, analytics);
+
+      repository.emit(sampleResult());
+      await pumpEventQueue();
+
+      expect(client.names, ['groups_found']);
+    });
+  });
 
   group('stored result', () {
     test('an empty store means no scan has finished yet', () async {

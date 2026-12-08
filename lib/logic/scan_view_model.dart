@@ -4,12 +4,13 @@ import 'package:flutter/foundation.dart';
 
 import '../data/core_api.g.dart';
 import '../data/scan_repository.dart';
+import 'analytics.dart';
 
 /// The scan S02, S03 and S04 share (SYSTEM_DESIGN §4). A run ends only on
 /// the scan's own end event, so a cancel or a scan started elsewhere is
 /// followed as native reports it.
 class ScanViewModel extends ChangeNotifier {
-  ScanViewModel(this._repository) {
+  ScanViewModel(this._repository, [this._analytics]) {
     _events = _repository.events.listen(
       _onEvent,
       onError: (Object _) {
@@ -19,6 +20,8 @@ class ScanViewModel extends ChangeNotifier {
   }
 
   final ScanRepository _repository;
+  final Analytics? _analytics;
+  final _clock = Stopwatch();
   late final StreamSubscription<ScanEvent> _events;
   var _disposed = false;
 
@@ -37,6 +40,9 @@ class ScanViewModel extends ChangeNotifier {
   var resultScans = 0;
 
   var running = false;
+
+  // Only the standard scan runs so far (§4).
+  static const _mode = 'standard';
 
   ScanProgress? progress;
   ScanFailure? failure;
@@ -76,6 +82,10 @@ class ScanViewModel extends ChangeNotifier {
     running = true;
     progress = null;
     failure = null;
+    _clock
+      ..reset()
+      ..start();
+    _analytics?.scanStarted(_mode);
     _notify();
     try {
       await _repository.start();
@@ -106,6 +116,12 @@ class ScanViewModel extends ChangeNotifier {
         progress = event;
         _notify();
       case ScanResult():
+        // Without a start here the scan began elsewhere and has no duration.
+        if (_clock.isRunning) {
+          _analytics?.scanCompleted(_mode, event.scannedCount, _clock.elapsed);
+        }
+        _clock.stop();
+        _analytics?.groupsFound(event.groups.length);
         result = event;
         resultScans++;
         resultLoaded = true;
@@ -119,6 +135,7 @@ class ScanViewModel extends ChangeNotifier {
   }
 
   void _end(ScanFailure? reason) {
+    _clock.stop();
     running = false;
     progress = null;
     failure = reason;

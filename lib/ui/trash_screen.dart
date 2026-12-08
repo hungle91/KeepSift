@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 
 import '../data/core_api.g.dart';
 import '../l10n/app_localizations.dart';
+import '../logic/analytics.dart';
 import '../logic/format_size.dart';
 import '../logic/media_permission_view_model.dart';
 import '../logic/results_view_model.dart';
@@ -129,6 +130,7 @@ Future<void> _run(BuildContext context, {required bool delete}) async {
   final model = context.read<TrashViewModel>();
   final results = context.read<ResultsViewModel>();
   final messenger = ScaffoldMessenger.of(context);
+  final analytics = context.read<Analytics?>();
   final l10n = AppLocalizations.of(context);
   // Audio is in no group on S04, so restoring only audio leaves S04 as it is.
   final audio = {
@@ -140,6 +142,7 @@ Future<void> _run(BuildContext context, {required bool delete}) async {
       : model.restoreSelected());
   final done = outcome.doneIds.length;
   if (done > 0) {
+    if (!delete) analytics?.trashRestore();
     if (delete) {
       // A photo another app moved to the trash may still be in a group on S04.
       results.removeItems(outcome.doneIds);

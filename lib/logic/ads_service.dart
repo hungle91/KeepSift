@@ -1,15 +1,18 @@
 import 'package:flutter/foundation.dart';
 
 import '../data/consent_client.dart';
+import 'analytics.dart';
 
 /// UMP and Mobile Ads start-up (SD §7.1, §8). [start] runs once S02 shows,
 /// never on S01, and the Mobile Ads SDK starts only once UMP allows ads.
 /// Pro has no ads, so neither UMP nor the SDK runs for it (§8).
 class AdsService extends ChangeNotifier {
-  AdsService(this._client, {bool Function()? isPro}) : _isPro = isPro ?? _free;
+  AdsService(this._client, {bool Function()? isPro, this.analytics})
+    : _isPro = isPro ?? _free;
 
   final ConsentClient _client;
   final bool Function() _isPro;
+  final Analytics? analytics;
 
   static bool _free() => false;
 
@@ -78,6 +81,7 @@ class AdsService extends ChangeNotifier {
     _interstitialShown = true;
     try {
       await ad.show();
+      analytics?.adImpression('interstitial');
     } catch (_) {
       // The ad failed to show; "Done" goes on.
     } finally {
@@ -88,7 +92,11 @@ class AdsService extends ChangeNotifier {
   BannerHandle loadBanner({
     required VoidCallback onLoaded,
     required VoidCallback onFailed,
-  }) => _client.loadBanner(onLoaded: onLoaded, onFailed: onFailed);
+  }) => _client.loadBanner(
+    onLoaded: onLoaded,
+    onFailed: onFailed,
+    onImpression: () => analytics?.adImpression('banner'),
+  );
 
   Future<void> _settle() async {
     try {
