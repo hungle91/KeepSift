@@ -919,6 +919,23 @@ class AppLocalizationsDe extends AppLocalizations {
       'Erlaube den Zugriff, um deine Fotos und Videos nach Größe aufzulisten.';
 
   @override
+  String get categoryAudioNoAccessTitle => 'Kein Zugriff auf Audio';
+
+  @override
+  String get categoryAudioNoAccessBody =>
+      'Nur für diese Liste. Der Rest der App funktioniert wie gewohnt.';
+
+  @override
+  String get categoryEmptyAudioTitle => 'Noch keine Audiodateien';
+
+  @override
+  String get categoryEmptyAudioBody =>
+      'Audiodateien auf diesem Telefon erscheinen hier.';
+
+  @override
+  String get categoryItemAudio => 'Audiodatei';
+
+  @override
   String get trashSelectAll => 'Alle auswählen';
 
   @override
@@ -982,4 +999,8 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get historyErrorBody => 'Deine Fotos sind nicht betroffen.';
+
+  @override
+  String get settingsPolicyOffline =>
+      'Kein Netz, daher lässt sich die Datenschutzerklärung nicht öffnen.';
 }

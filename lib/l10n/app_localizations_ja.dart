@@ -840,6 +840,21 @@ class AppLocalizationsJa extends AppLocalizations {
   String get categoryNoAccessBody => 'アクセスを許可すると、写真と動画をサイズ順に表示できます。';
 
   @override
+  String get categoryAudioNoAccessTitle => '音声へのアクセスがオフです';
+
+  @override
+  String get categoryAudioNoAccessBody => 'この一覧にのみ使います。アプリのほかの機能はそのまま使えます。';
+
+  @override
+  String get categoryEmptyAudioTitle => '音声ファイルはまだありません';
+
+  @override
+  String get categoryEmptyAudioBody => 'このスマートフォンの音声ファイルがここに表示されます。';
+
+  @override
+  String get categoryItemAudio => '音声ファイル';
+
+  @override
   String get trashSelectAll => 'すべて選択';
 
   @override
@@ -898,4 +913,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get historyErrorBody => '写真には影響ありません。';
+
+  @override
+  String get settingsPolicyOffline => 'ネットワークに接続されていないため、プライバシーポリシーを開けません。';
 }

@@ -968,6 +968,23 @@ class AppLocalizationsRu extends AppLocalizations {
       'Разрешите доступ, чтобы увидеть фото и видео по размеру.';
 
   @override
+  String get categoryAudioNoAccessTitle => 'Нет доступа к аудио';
+
+  @override
+  String get categoryAudioNoAccessBody =>
+      'Нужен только для этого списка. Остальное приложение работает как обычно.';
+
+  @override
+  String get categoryEmptyAudioTitle => 'Аудиофайлов пока нет';
+
+  @override
+  String get categoryEmptyAudioBody =>
+      'Аудиофайлы с этого телефона появятся здесь.';
+
+  @override
+  String get categoryItemAudio => 'Аудиофайл';
+
+  @override
   String get trashSelectAll => 'Выбрать все';
 
   @override
@@ -1034,4 +1051,8 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get historyErrorBody => 'Ваши фотографии не затронуты.';
+
+  @override
+  String get settingsPolicyOffline =>
+      'Нет сети, поэтому политику конфиденциальности пока не открыть.';
 }

@@ -15,6 +15,7 @@ import org.robolectric.annotation.Config
 private const val IMAGES = Manifest.permission.READ_MEDIA_IMAGES
 private const val VIDEO = Manifest.permission.READ_MEDIA_VIDEO
 private const val SELECTED = Manifest.permission.READ_MEDIA_VISUAL_USER_SELECTED
+private const val AUDIO = Manifest.permission.READ_MEDIA_AUDIO
 
 @RunWith(RobolectricTestRunner::class)
 class PermissionHostApiImplTest {
@@ -109,5 +110,48 @@ class PermissionHostApiImplTest {
         api.mediaPermission()
         shadowOf(app.packageManager).setShouldShowRequestPermissionRationale(Manifest.permission.READ_EXTERNAL_STORAGE, false)
         assertEquals(MediaPermission.PERMANENTLY_DENIED, api.mediaPermission())
+    }
+
+    private fun audioRationale(show: Boolean) =
+        shadowOf(app.packageManager).setShouldShowRequestPermissionRationale(AUDIO, show)
+
+    @Test
+    @Config(sdk = [34])
+    fun `audio is permanently denied once its rationale is gone`() {
+        assertEquals(MediaPermission.DENIED, api.audioPermission())
+        audioRationale(true)
+        assertEquals(MediaPermission.DENIED, api.audioPermission())
+        audioRationale(false)
+        assertEquals(MediaPermission.PERMANENTLY_DENIED, api.audioPermission())
+        grant(AUDIO)
+        assertEquals(MediaPermission.GRANTED, api.audioPermission())
+    }
+
+    @Test
+    @Config(sdk = [34])
+    fun `an audio refusal leaves photo access alone`() {
+        audioRationale(true)
+        api.audioPermission()
+        audioRationale(false)
+        assertEquals(MediaPermission.PERMANENTLY_DENIED, api.audioPermission())
+        assertEquals(MediaPermission.DENIED, api.mediaPermission())
+        assertEquals(false, api.mediaNeedsSettings())
+    }
+
+    @Test
+    @Config(sdk = [30])
+    fun `Android 11 grants audio with external storage`() {
+        assertEquals(MediaPermission.DENIED, api.audioPermission())
+        grant(Manifest.permission.READ_EXTERNAL_STORAGE)
+        assertEquals(MediaPermission.GRANTED, api.audioPermission())
+    }
+
+    @Test
+    @Config(sdk = [30])
+    fun `Android 11 audio is permanently denied once the storage rationale is gone`() {
+        shadowOf(app.packageManager).setShouldShowRequestPermissionRationale(Manifest.permission.READ_EXTERNAL_STORAGE, true)
+        assertEquals(MediaPermission.DENIED, api.audioPermission())
+        shadowOf(app.packageManager).setShouldShowRequestPermissionRationale(Manifest.permission.READ_EXTERNAL_STORAGE, false)
+        assertEquals(MediaPermission.PERMANENTLY_DENIED, api.audioPermission())
     }
 }

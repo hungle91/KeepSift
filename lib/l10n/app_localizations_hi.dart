@@ -909,6 +909,22 @@ class AppLocalizationsHi extends AppLocalizations {
       'फ़ोटो और वीडियो को आकार के अनुसार देखने के लिए एक्सेस की अनुमति दें।';
 
   @override
+  String get categoryAudioNoAccessTitle => 'ऑडियो की अनुमति नहीं है';
+
+  @override
+  String get categoryAudioNoAccessBody =>
+      'सिर्फ़ इस सूची के लिए। ऐप का बाकी हिस्सा पहले की तरह चलता है।';
+
+  @override
+  String get categoryEmptyAudioTitle => 'अभी कोई ऑडियो फ़ाइल नहीं है';
+
+  @override
+  String get categoryEmptyAudioBody => 'इस फ़ोन की ऑडियो फ़ाइलें यहाँ दिखेंगी।';
+
+  @override
+  String get categoryItemAudio => 'ऑडियो फ़ाइल';
+
+  @override
   String get trashSelectAll => 'सभी चुनें';
 
   @override
@@ -970,4 +986,8 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get historyErrorBody => 'आपकी फ़ोटो पर कोई असर नहीं पड़ा।';
+
+  @override
+  String get settingsPolicyOffline =>
+      'नेटवर्क नहीं है, इसलिए गोपनीयता नीति अभी नहीं खुल सकती।';
 }

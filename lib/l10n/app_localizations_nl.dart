@@ -919,6 +919,23 @@ class AppLocalizationsNl extends AppLocalizations {
       'Geef toegang om je foto’s en video’s op grootte te tonen.';
 
   @override
+  String get categoryAudioNoAccessTitle => 'Geen toegang tot audio';
+
+  @override
+  String get categoryAudioNoAccessBody =>
+      'Alleen voor deze lijst. De rest van de app werkt gewoon.';
+
+  @override
+  String get categoryEmptyAudioTitle => 'Nog geen audiobestanden';
+
+  @override
+  String get categoryEmptyAudioBody =>
+      'Audiobestanden op deze telefoon verschijnen hier.';
+
+  @override
+  String get categoryItemAudio => 'Audiobestand';
+
+  @override
   String get trashSelectAll => 'Alles selecteren';
 
   @override
@@ -982,4 +999,8 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get historyErrorBody => 'Je foto’s zijn niet aangetast.';
+
+  @override
+  String get settingsPolicyOffline =>
+      'Geen netwerk, dus het privacybeleid kan nog niet worden geopend.';
 }

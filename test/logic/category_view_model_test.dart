@@ -224,4 +224,23 @@ void main() {
     expect(media.pageCalls.length, calls + 1);
     expect(ids(), [1, 2, 9]);
   });
+
+  test('access taken away reads nothing until it comes back', () async {
+    await access.refresh();
+    fill(2);
+    await model.refresh();
+    final calls = media.pageCalls.length;
+
+    permissions.mediaState = MediaPermission.denied;
+    await access.refresh();
+    await pumpEventQueue();
+    expect(model.accessDenied, isTrue);
+    expect(media.pageCalls.length, calls);
+
+    permissions.mediaState = MediaPermission.granted;
+    await access.refresh();
+    await pumpEventQueue();
+    expect(model.accessDenied, isFalse);
+    expect(media.pageCalls.length, calls + 1);
+  });
 }

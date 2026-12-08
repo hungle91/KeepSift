@@ -7,6 +7,7 @@ import '../data/settings_repository.dart';
 import '../l10n/app_localizations.dart';
 import '../logic/media_permission_view_model.dart';
 import '../logic/onboarding_view_model.dart';
+import '../logic/settings_view_model.dart';
 import 'app_shell.dart';
 import 'theme.dart';
 
@@ -40,6 +41,7 @@ class _Onboarding extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final model = context.watch<OnboardingViewModel>();
+    final settings = context.watch<SettingsViewModel>();
     return Scaffold(
       body: SafeArea(
         child: Column(
@@ -48,7 +50,7 @@ class _Onboarding extends StatelessWidget {
               child: SingleChildScrollView(
                 padding: const EdgeInsetsDirectional.fromSTEB(
                   Space.s16,
-                  Space.s8,
+                  Space.s24 * 2,
                   Space.s16,
                   Space.s16,
                 ),
@@ -105,8 +107,8 @@ class _Onboarding extends StatelessWidget {
                       contentPadding: EdgeInsets.zero,
                       title: Text(l10n.onboardingAnalyticsTitle),
                       subtitle: Text(l10n.onboardingAnalyticsBody),
-                      value: model.analytics,
-                      onChanged: model.setAnalytics,
+                      value: settings.analytics,
+                      onChanged: settings.setAnalytics,
                     ),
                     TextButton(
                       onPressed: () => launchUrl(

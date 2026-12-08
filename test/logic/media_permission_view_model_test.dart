@@ -107,4 +107,11 @@ void main() {
 
     expect(model.state, MediaPermission.limited);
   });
+
+  test('a failed first read is denied, so the screen is not stuck', () async {
+    permissions.failReads = true;
+    await model.refresh();
+
+    expect(model.state, MediaPermission.denied);
+  });
 }

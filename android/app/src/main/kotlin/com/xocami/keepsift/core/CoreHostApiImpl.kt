@@ -40,8 +40,8 @@ class CoreHostApiImpl(
     override suspend fun categoryPage(kind: CategoryKind, afterSize: Long?, afterId: Long?, limit: Long): CategoryPage =
         withContext(Dispatchers.IO) { media.categoryPage(kind, afterSize, afterId, limit.toInt()) }
 
-    override fun openMedia(mediaId: Long, video: Boolean): Boolean {
-        val uri = uriOf(mediaId, video)
+    override fun openMedia(mediaId: Long, kind: CategoryKind): Boolean {
+        val uri = uriOf(mediaId, kind)
         val view = Intent(Intent.ACTION_VIEW)
             .setDataAndType(uri, context.contentResolver.getType(uri))
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)

@@ -1,14 +1,94 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 import '../l10n/app_localizations.dart';
+import '../logic/settings_view_model.dart';
+import 'history_screen.dart';
+import 'status_banner.dart';
+import 'theme.dart';
 
-class SettingsScreen extends StatelessWidget {
+/// S17 (SCREENS S17): only the rows that have shipped.
+class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
 
   @override
+  State<SettingsScreen> createState() => _SettingsScreenState();
+}
+
+class _SettingsScreenState extends State<SettingsScreen>
+    with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      context.read<SettingsViewModel?>()?.recheck();
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    // Null only when a test builds the app without settings.
+    final model = context.watch<SettingsViewModel?>();
     return Scaffold(
-      appBar: AppBar(title: Text(AppLocalizations.of(context).navSettings)),
+      appBar: AppBar(title: Text(l10n.navSettings)),
+      body: model == null
+          ? const SizedBox.shrink()
+          : ListView(
+              children: [
+                if (model.policyOffline)
+                  Padding(
+                    padding: const EdgeInsetsDirectional.fromSTEB(
+                      Space.s16,
+                      Space.s8,
+                      Space.s16,
+                      Space.s8,
+                    ),
+                    child: StatusBanner(
+                      message: l10n.settingsPolicyOffline,
+                      actionLabel: l10n.retryButton,
+                      onAction: model.openPolicy,
+                    ),
+                  ),
+                _Row(
+                  title: l10n.historyTitle,
+                  onTap: () => Navigator.of(context).push(HistoryScreen.page()),
+                ),
+                SwitchListTile(
+                  title: Text(l10n.onboardingAnalyticsTitle),
+                  subtitle: Text(l10n.onboardingAnalyticsBody),
+                  value: model.analytics,
+                  onChanged: model.setAnalytics,
+                ),
+                _Row(title: l10n.onboardingPolicyLink, onTap: model.openPolicy),
+              ],
+            ),
     );
   }
+}
+
+class _Row extends StatelessWidget {
+  const _Row({required this.title, required this.onTap});
+
+  final String title;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => ListTile(
+    minTileHeight: 64,
+    title: Text(title),
+    trailing: const Icon(Icons.chevron_right),
+    onTap: onTap,
+  );
 }

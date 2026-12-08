@@ -185,6 +185,11 @@
   "categoryMoreFailed": "تعذّر تحميل المزيد",
   "categoryOpenFailed": "لا يوجد تطبيق يمكنه فتح هذا الملف.",
   "categoryNoAccessBody": "اسمح بالوصول لعرض الصور ومقاطع الفيديو حسب الحجم.",
+  "categoryAudioNoAccessTitle": "الوصول إلى الصوت غير مسموح",
+  "categoryAudioNoAccessBody": "يُستخدم لهذه القائمة فقط. باقي التطبيق يعمل كالمعتاد.",
+  "categoryEmptyAudioTitle": "لا توجد ملفات صوتية بعد",
+  "categoryEmptyAudioBody": "ستظهر هنا الملفات الصوتية الموجودة على هذا الهاتف.",
+  "categoryItemAudio": "ملف صوتي",
   "trashSelectAll": "تحديد الكل",
   "trashSelected": "{count, plural, zero{{count} عنصر محدد} one{عنصر واحد محدد} two{عنصران محددان} few{{count} عناصر محددة} many{{count} عنصرًا محددًا} other{{count} عنصر محدد}} · {size}",
   "trashBarLabel": "العناصر المحددة",
@@ -198,5 +203,6 @@
   "historyEmptyTitle": "لا توجد عمليات تنظيف بعد",
   "historyEmptyBody": "تُسجَّل هنا كل عملية حذف أو استعادة.",
   "historyErrorTitle": "تعذّرت قراءة السجل",
-  "historyErrorBody": "صورك لم تتأثر."
+  "historyErrorBody": "صورك لم تتأثر.",
+  "settingsPolicyOffline": "لا يوجد اتصال بالشبكة، لذا تعذّر فتح سياسة الخصوصية."
 }

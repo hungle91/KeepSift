@@ -6,6 +6,7 @@ import 'package:keepsift/main.dart';
 import 'package:keepsift/ui/storage_ruler.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'support/fake_permissions.dart';
 import 'support/fake_scan.dart';
 import 'support/fake_storage.dart';
 import 'support/lifecycle.dart';
@@ -23,7 +24,11 @@ Future<void> pumpHome(
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
-    KeepSiftApp(storage: storage, scan: scan ?? FakeScanRepository()),
+    KeepSiftApp(
+      storage: storage,
+      scan: scan ?? FakeScanRepository(),
+      permissions: FakePermissions(),
+    ),
   );
   await tester.pump();
 }

@@ -16,6 +16,7 @@ import 'logic/category_view_model.dart';
 import 'logic/media_permission_view_model.dart';
 import 'logic/results_view_model.dart';
 import 'logic/scan_view_model.dart';
+import 'logic/settings_view_model.dart';
 import 'logic/trash_view_model.dart';
 import 'ui/app_shell.dart';
 import 'ui/onboarding_screen.dart';
@@ -90,7 +91,10 @@ class KeepSiftApp extends StatelessWidget {
         ),
         Provider(create: (_) => cleanup ?? CleanupRepository(CoreHostApi())),
         Provider(create: (_) => history ?? HistoryRepository(CoreHostApi())),
-        if (settings != null) Provider.value(value: settings!),
+        if (settings != null) ...[
+          Provider.value(value: settings!),
+          ChangeNotifierProvider(create: (_) => SettingsViewModel(settings!)),
+        ],
         ChangeNotifierProvider(
           create: (context) =>
               MediaPermissionViewModel(context.read<PermissionRepository>())
@@ -113,6 +117,7 @@ class KeepSiftApp extends StatelessWidget {
           create: (context) => CategoryViewModels(
             context.read<MediaRepository>(),
             context.read<MediaPermissionViewModel>(),
+            context.read<PermissionRepository>(),
           ),
           dispose: (_, models) => models.dispose(),
         ),

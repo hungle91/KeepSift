@@ -35,7 +35,7 @@ class MediaItems(private val db: KeepSiftDatabase, private val resolver: Content
 
     /** [limit] items of the category after the keyset, read from MediaStore, so what the app may see is all there is (S07). */
     fun categoryPage(kind: CategoryKind, afterSize: Long?, afterId: Long?, limit: Int): CategoryPage {
-        val uri = if (kind == CategoryKind.VIDEO) VIDEOS else IMAGES
+        val uri = collectionOf(kind)
         val keyset = keysetSelection(afterSize, afterId)
         val args = Bundle().apply {
             keyset?.let {
@@ -63,9 +63,14 @@ class MediaItems(private val db: KeepSiftDatabase, private val resolver: Content
                         CategoryItem(
                             media = MediaItem(
                                 id = id,
-                                uri = uriOf(id, kind == CategoryKind.VIDEO).toString(),
+                                uri = uriOf(id, kind).toString(),
                                 sizeBytes = if (it.isNull(1)) 0 else it.getLong(1),
-                                dateMillis = if (!it.isNull(2)) it.getLong(2) else it.getLong(3) * 1000,
+                                // Audio shows when the file last changed (#58).
+                                dateMillis = if (kind != CategoryKind.AUDIO && !it.isNull(2)) {
+                                    it.getLong(2)
+                                } else {
+                                    it.getLong(3) * 1000
+                                },
                                 folder = it.getString(5),
                                 width = it.getLong(6),
                                 height = it.getLong(7),
@@ -92,13 +97,10 @@ class MediaItems(private val db: KeepSiftDatabase, private val resolver: Content
     private fun query(uri: Uri, columns: Array<String>, args: Bundle) =
         checkNotNull(resolver.query(uri, columns, args, null)) { "MediaStore query returned null" }
 
-    /** The photos and videos in the system trash that MediaStore shows this app (§5.4). */
+    /** The photos, videos and audio in the system trash that MediaStore shows this app (§5.4). */
     fun trash(): List<TrashItem> {
         val args = Bundle().apply {
-            putString(
-                ContentResolver.QUERY_ARG_SQL_SELECTION,
-                "${FileColumns.MEDIA_TYPE} IN (${FileColumns.MEDIA_TYPE_IMAGE}, ${FileColumns.MEDIA_TYPE_VIDEO})",
-            )
+            putString(ContentResolver.QUERY_ARG_SQL_SELECTION, CLEANABLE_TYPES)
             putInt(MediaStore.QUERY_ARG_MATCH_TRASHED, MediaStore.MATCH_ONLY)
         }
         val columns = arrayOf(
@@ -117,7 +119,7 @@ class MediaItems(private val db: KeepSiftDatabase, private val resolver: Content
                     add(
                         TrashItem(
                             id = it.getLong(0),
-                            isVideo = it.getInt(1) == FileColumns.MEDIA_TYPE_VIDEO,
+                            kind = kindOfMediaType(it.getInt(1)),
                             sizeBytes = if (it.isNull(2)) 0 else it.getLong(2),
                             expiresAtMillis = if (it.isNull(3)) null else it.getLong(3) * 1000,
                             name = trashName(it.getString(4)),
@@ -133,9 +135,31 @@ internal val IMAGES: Uri = MediaStore.Images.Media.getContentUri(VOLUME)
 
 internal val VIDEOS: Uri = MediaStore.Video.Media.getContentUri(VOLUME)
 
+internal val AUDIO: Uri = MediaStore.Audio.Media.getContentUri(VOLUME)
+
 internal val FILES: Uri = MediaStore.Files.getContentUri(VOLUME)
 
-internal fun uriOf(id: Long, video: Boolean = false): Uri = ContentUris.withAppendedId(if (video) VIDEOS else IMAGES, id)
+/** The `MediaStore.Files` selection of what S07 lists and the cleanups take: photos, videos and audio. */
+internal val CLEANABLE_TYPES =
+    "${FileColumns.MEDIA_TYPE} IN (${FileColumns.MEDIA_TYPE_IMAGE}, ${FileColumns.MEDIA_TYPE_VIDEO}, ${FileColumns.MEDIA_TYPE_AUDIO})"
+
+/** For a row of [CLEANABLE_TYPES]; any other type is a bug in the query. */
+internal fun kindOfMediaType(type: Int): CategoryKind = when (type) {
+    FileColumns.MEDIA_TYPE_IMAGE -> CategoryKind.IMAGE
+    FileColumns.MEDIA_TYPE_VIDEO -> CategoryKind.VIDEO
+    FileColumns.MEDIA_TYPE_AUDIO -> CategoryKind.AUDIO
+    else -> throw IllegalArgumentException("Not a cleanable media type: $type")
+}
+
+internal fun collectionOf(kind: CategoryKind): Uri = when (kind) {
+    CategoryKind.IMAGE -> IMAGES
+    CategoryKind.VIDEO -> VIDEOS
+    CategoryKind.AUDIO -> AUDIO
+}
+
+internal fun uriOf(id: Long, kind: CategoryKind = CategoryKind.IMAGE): Uri = ContentUris.withAppendedId(collectionOf(kind), id)
+
+internal fun uriOf(id: Long, video: Boolean): Uri = uriOf(id, if (video) CategoryKind.VIDEO else CategoryKind.IMAGE)
 
 internal fun MediaEntry.toItem() = MediaItem(
     id = mediaId,

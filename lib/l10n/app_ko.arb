@@ -185,6 +185,11 @@
   "categoryMoreFailed": "더 불러오지 못했습니다",
   "categoryOpenFailed": "이 파일을 열 수 있는 앱이 없습니다.",
   "categoryNoAccessBody": "접근을 허용하면 사진과 동영상을 크기순으로 볼 수 있습니다.",
+  "categoryAudioNoAccessTitle": "오디오 접근이 꺼져 있음",
+  "categoryAudioNoAccessBody": "이 목록에만 사용됩니다. 앱의 다른 기능은 그대로 작동합니다.",
+  "categoryEmptyAudioTitle": "아직 오디오 파일이 없습니다",
+  "categoryEmptyAudioBody": "이 휴대전화의 오디오 파일이 여기에 표시됩니다.",
+  "categoryItemAudio": "오디오 파일",
   "trashSelectAll": "모두 선택",
   "trashSelected": "{count, plural, other{항목 {count}개 선택됨}} · {size}",
   "trashBarLabel": "선택한 항목",
@@ -198,5 +203,6 @@
   "historyEmptyTitle": "아직 정리한 기록이 없음",
   "historyEmptyBody": "삭제하거나 복원할 때마다 여기에 기록됩니다.",
   "historyErrorTitle": "기록을 읽지 못함",
-  "historyErrorBody": "사진에는 영향이 없습니다."
+  "historyErrorBody": "사진에는 영향이 없습니다.",
+  "settingsPolicyOffline": "네트워크에 연결되지 않아 개인정보 처리방침을 열 수 없습니다."
 }

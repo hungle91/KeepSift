@@ -913,6 +913,23 @@ class AppLocalizationsTr extends AppLocalizations {
       'Fotoğraf ve videolarınızı boyuta göre listelemek için erişime izin verin.';
 
   @override
+  String get categoryAudioNoAccessTitle => 'Ses erişimi kapalı';
+
+  @override
+  String get categoryAudioNoAccessBody =>
+      'Yalnızca bu liste için. Uygulamanın geri kalanı her zamanki gibi çalışır.';
+
+  @override
+  String get categoryEmptyAudioTitle => 'Henüz ses dosyası yok';
+
+  @override
+  String get categoryEmptyAudioBody =>
+      'Bu telefondaki ses dosyaları burada görünür.';
+
+  @override
+  String get categoryItemAudio => 'Ses dosyası';
+
+  @override
   String get trashSelectAll => 'Tümünü seç';
 
   @override
@@ -975,4 +992,8 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get historyErrorBody => 'Fotoğraflarına dokunulmadı.';
+
+  @override
+  String get settingsPolicyOffline =>
+      'Ağ yok, bu yüzden gizlilik politikası henüz açılamıyor.';
 }

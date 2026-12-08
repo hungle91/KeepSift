@@ -93,12 +93,12 @@ class FakeMediaRepository implements MediaRepository {
     );
   }
 
-  final opened = <({int id, bool video})>[];
+  final opened = <({int id, CategoryKind kind})>[];
   var canOpen = true;
 
   @override
-  Future<bool> openMedia(int mediaId, {required bool video}) async {
-    opened.add((id: mediaId, video: video));
+  Future<bool> openMedia(int mediaId, CategoryKind kind) async {
+    opened.add((id: mediaId, kind: kind));
     return canOpen;
   }
 }

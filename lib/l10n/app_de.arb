@@ -185,6 +185,11 @@
   "categoryMoreFailed": "Weitere konnten nicht geladen werden",
   "categoryOpenFailed": "Keine App kann diese Datei öffnen.",
   "categoryNoAccessBody": "Erlaube den Zugriff, um deine Fotos und Videos nach Größe aufzulisten.",
+  "categoryAudioNoAccessTitle": "Kein Zugriff auf Audio",
+  "categoryAudioNoAccessBody": "Nur für diese Liste. Der Rest der App funktioniert wie gewohnt.",
+  "categoryEmptyAudioTitle": "Noch keine Audiodateien",
+  "categoryEmptyAudioBody": "Audiodateien auf diesem Telefon erscheinen hier.",
+  "categoryItemAudio": "Audiodatei",
   "trashSelectAll": "Alle auswählen",
   "trashSelected": "{count, plural, one{{count} Element ausgewählt} other{{count} Elemente ausgewählt}} · {size}",
   "trashBarLabel": "Ausgewählte Elemente",
@@ -198,5 +203,6 @@
   "historyEmptyTitle": "Noch nichts aufgeräumt",
   "historyEmptyBody": "Jedes Löschen und Wiederherstellen wird hier festgehalten.",
   "historyErrorTitle": "Verlauf konnte nicht gelesen werden",
-  "historyErrorBody": "Deine Fotos sind nicht betroffen."
+  "historyErrorBody": "Deine Fotos sind nicht betroffen.",
+  "settingsPolicyOffline": "Kein Netz, daher lässt sich die Datenschutzerklärung nicht öffnen."
 }

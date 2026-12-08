@@ -69,10 +69,10 @@
   "suggestionDuplicatesTitle": "{count, plural, one{{count} groupe de photos en double · {size}} many{{count} de groupes de photos en double · {size}} other{{count} groupes de photos en double · {size}}}",
   "suggestionDuplicatesBody": "Résultat de la dernière analyse",
   "neverScannedTitle": "Pas encore analysé",
-  "neverScannedBody": "Lancez une analyse pour trouver les photos en double et les rafales. Les photos ne quittent jamais votre appareil.",
+  "neverScannedBody": "Lancez une analyse pour trouver les doublons et les rafales. Les photos ne quittent jamais votre appareil.",
   "noDuplicatesTitle": "Aucun doublon trouvé",
   "noDuplicatesBody": "La dernière analyse n'a trouvé ni photo en double ni rafale.",
-  "limitedAccessBanner": "Vous n'avez autorisé que certaines photos. Les chiffres et les résultats de l'analyse sont incomplets.",
+  "limitedAccessBanner": "Vous n'avez autorisé que certaines photos. Les chiffres et les résultats sont incomplets.",
   "limitedAccessAllowAll": "Tout autoriser",
   "resultsTitle": "Résultats de l’analyse",
   "resultsGroups": "{count, plural, one{peuvent être libérés depuis {count} groupe} many{peuvent être libérés depuis {count} de groupes} other{peuvent être libérés depuis {count} groupes}}",
@@ -185,6 +185,11 @@
   "categoryMoreFailed": "Impossible d’en charger plus",
   "categoryOpenFailed": "Aucune application ne peut ouvrir ce fichier.",
   "categoryNoAccessBody": "Autorisez l’accès pour lister vos photos et vidéos par taille.",
+  "categoryAudioNoAccessTitle": "Accès à l’audio désactivé",
+  "categoryAudioNoAccessBody": "Utilisé uniquement pour cette liste. Le reste de l’app fonctionne normalement.",
+  "categoryEmptyAudioTitle": "Aucun fichier audio",
+  "categoryEmptyAudioBody": "Les fichiers audio de ce téléphone apparaîtront ici.",
+  "categoryItemAudio": "Fichier audio",
   "trashSelectAll": "Tout sélectionner",
   "trashSelected": "{count, plural, one{{count} élément sélectionné} many{{count} d’éléments sélectionnés} other{{count} éléments sélectionnés}} · {size}",
   "trashBarLabel": "Éléments sélectionnés",
@@ -198,5 +203,6 @@
   "historyEmptyTitle": "Aucun nettoyage pour l’instant",
   "historyEmptyBody": "Chaque suppression ou restauration est notée ici.",
   "historyErrorTitle": "Impossible de lire l’historique",
-  "historyErrorBody": "Vos photos ne sont pas touchées."
+  "historyErrorBody": "Vos photos ne sont pas touchées.",
+  "settingsPolicyOffline": "Pas de réseau : impossible d’ouvrir la politique de confidentialité."
 }

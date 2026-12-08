@@ -185,6 +185,11 @@
   "categoryMoreFailed": "Daha fazlası yüklenemedi",
   "categoryOpenFailed": "Hiçbir uygulama bu dosyayı açamıyor.",
   "categoryNoAccessBody": "Fotoğraf ve videolarınızı boyuta göre listelemek için erişime izin verin.",
+  "categoryAudioNoAccessTitle": "Ses erişimi kapalı",
+  "categoryAudioNoAccessBody": "Yalnızca bu liste için. Uygulamanın geri kalanı her zamanki gibi çalışır.",
+  "categoryEmptyAudioTitle": "Henüz ses dosyası yok",
+  "categoryEmptyAudioBody": "Bu telefondaki ses dosyaları burada görünür.",
+  "categoryItemAudio": "Ses dosyası",
   "trashSelectAll": "Tümünü seç",
   "trashSelected": "{count, plural, one{{count} öğe seçildi} other{{count} öğe seçildi}} · {size}",
   "trashBarLabel": "Seçilen öğeler",
@@ -198,5 +203,6 @@
   "historyEmptyTitle": "Henüz temizlik yok",
   "historyEmptyBody": "Her silme veya geri yükleme burada kaydedilir.",
   "historyErrorTitle": "Geçmiş okunamadı",
-  "historyErrorBody": "Fotoğraflarına dokunulmadı."
+  "historyErrorBody": "Fotoğraflarına dokunulmadı.",
+  "settingsPolicyOffline": "Ağ yok, bu yüzden gizlilik politikası henüz açılamıyor."
 }

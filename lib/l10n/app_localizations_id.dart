@@ -872,6 +872,23 @@ class AppLocalizationsId extends AppLocalizations {
       'Izinkan akses untuk menampilkan foto dan video menurut ukuran.';
 
   @override
+  String get categoryAudioNoAccessTitle => 'Akses audio nonaktif';
+
+  @override
+  String get categoryAudioNoAccessBody =>
+      'Hanya untuk daftar ini. Bagian lain aplikasi tetap berjalan seperti biasa.';
+
+  @override
+  String get categoryEmptyAudioTitle => 'Belum ada file audio';
+
+  @override
+  String get categoryEmptyAudioBody =>
+      'File audio di ponsel ini akan muncul di sini.';
+
+  @override
+  String get categoryItemAudio => 'File audio';
+
+  @override
   String get trashSelectAll => 'Pilih semua';
 
   @override
@@ -933,4 +950,8 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get historyErrorBody => 'Foto Anda tidak terpengaruh.';
+
+  @override
+  String get settingsPolicyOffline =>
+      'Tidak ada jaringan, jadi kebijakan privasi belum bisa dibuka.';
 }

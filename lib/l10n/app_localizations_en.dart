@@ -910,6 +910,23 @@ class AppLocalizationsEn extends AppLocalizations {
       'Allow access to list your photos and videos by size.';
 
   @override
+  String get categoryAudioNoAccessTitle => 'Audio access is off';
+
+  @override
+  String get categoryAudioNoAccessBody =>
+      'Used only for this list. The rest of the app works as usual.';
+
+  @override
+  String get categoryEmptyAudioTitle => 'No audio files yet';
+
+  @override
+  String get categoryEmptyAudioBody =>
+      'Audio files on this phone will show up here.';
+
+  @override
+  String get categoryItemAudio => 'Audio file';
+
+  @override
   String get trashSelectAll => 'Select all';
 
   @override
@@ -972,6 +989,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get historyErrorBody => 'Your photos are not affected.';
+
+  @override
+  String get settingsPolicyOffline =>
+      'No network, so the privacy policy can’t open yet.';
 }
 
 /// The translations for English (`en_XA`).
@@ -1890,6 +1911,23 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
       '[Åļļöŵ åççéšš ţö ļîšţ ýöûŕ þĥöţöš åñð ṽîðéöš ƀý šîžé.~~~~~~~~~~~~~~~~~]';
 
   @override
+  String get categoryAudioNoAccessTitle => '[Åûðîö åççéšš îš öƒƒ~~~~~]';
+
+  @override
+  String get categoryAudioNoAccessBody =>
+      '[Ûšéð öñļý ƒöŕ ţĥîš ļîšţ. Ţĥé ŕéšţ öƒ ţĥé åþþ ŵöŕķš åš ûšûåļ.~~~~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get categoryEmptyAudioTitle => '[Ñö åûðîö ƒîļéš ýéţ~~~~~]';
+
+  @override
+  String get categoryEmptyAudioBody =>
+      '[Åûðîö ƒîļéš öñ ţĥîš þĥöñé ŵîļļ šĥöŵ ûþ ĥéŕé.~~~~~~~~~~~~~~]';
+
+  @override
+  String get categoryItemAudio => '[Åûðîö ƒîļé~~]';
+
+  @override
   String get trashSelectAll => '[Šéļéçţ åļļ~~]';
 
   @override
@@ -1953,4 +1991,8 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
   @override
   String get historyErrorBody => '[Ýöûŕ þĥöţöš åŕé ñöţ åƒƒéçţéð.~~~~~~~~~]';
+
+  @override
+  String get settingsPolicyOffline =>
+      '[Ñö ñéţŵöŕķ, šö ţĥé þŕîṽåçý þöļîçý çåñ’ţ öþéñ ýéţ.~~~~~~~~~~~~~~~~]';
 }

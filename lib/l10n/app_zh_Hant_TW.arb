@@ -185,6 +185,11 @@
   "categoryMoreFailed": "無法載入更多",
   "categoryOpenFailed": "沒有應用程式可以開啟這個檔案。",
   "categoryNoAccessBody": "允許存取後即可依大小查看相片和影片。",
+  "categoryAudioNoAccessTitle": "未允許存取音訊",
+  "categoryAudioNoAccessBody": "僅用於這份清單。應用程式的其他部分照常運作。",
+  "categoryEmptyAudioTitle": "還沒有音訊檔案",
+  "categoryEmptyAudioBody": "這支手機上的音訊檔案會顯示在這裡。",
+  "categoryItemAudio": "音訊檔案",
   "trashSelectAll": "全選",
   "trashSelected": "{count, plural, other{已選 {count} 個項目}} · {size}",
   "trashBarLabel": "已選項目",
@@ -198,5 +203,6 @@
   "historyEmptyTitle": "還沒有清理紀錄",
   "historyEmptyBody": "每次刪除或復原都會記錄在這裡。",
   "historyErrorTitle": "無法讀取清理紀錄",
-  "historyErrorBody": "你的照片不受影響。"
+  "historyErrorBody": "你的照片不受影響。",
+  "settingsPolicyOffline": "沒有網路，暫時無法開啟隱私權政策。"
 }

@@ -185,6 +185,11 @@
   "categoryMoreFailed": "Impossibile caricarne altri",
   "categoryOpenFailed": "Nessuna app può aprire questo file.",
   "categoryNoAccessBody": "Consenti l’accesso per elencare foto e video per dimensione.",
+  "categoryAudioNoAccessTitle": "Accesso all’audio non consentito",
+  "categoryAudioNoAccessBody": "Serve solo per questo elenco. Il resto dell’app funziona come sempre.",
+  "categoryEmptyAudioTitle": "Ancora nessun file audio",
+  "categoryEmptyAudioBody": "I file audio di questo telefono compariranno qui.",
+  "categoryItemAudio": "File audio",
   "trashSelectAll": "Seleziona tutto",
   "trashSelected": "{count, plural, one{{count} elemento selezionato} many{{count} di elementi selezionati} other{{count} elementi selezionati}} · {size}",
   "trashBarLabel": "Elementi selezionati",
@@ -198,5 +203,6 @@
   "historyEmptyTitle": "Ancora nessuna pulizia",
   "historyEmptyBody": "Ogni eliminazione o ripristino viene registrato qui.",
   "historyErrorTitle": "Impossibile leggere la cronologia",
-  "historyErrorBody": "Le tue foto non sono state toccate."
+  "historyErrorBody": "Le tue foto non sono state toccate.",
+  "settingsPolicyOffline": "Nessuna rete, quindi l’informativa sulla privacy non si apre."
 }

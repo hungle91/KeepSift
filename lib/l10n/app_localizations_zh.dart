@@ -840,6 +840,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get categoryNoAccessBody => '允许访问后即可按大小查看照片和视频。';
 
   @override
+  String get categoryAudioNoAccessTitle => '未允许访问音频';
+
+  @override
+  String get categoryAudioNoAccessBody => '仅用于此列表。应用的其他部分照常运行。';
+
+  @override
+  String get categoryEmptyAudioTitle => '还没有音频文件';
+
+  @override
+  String get categoryEmptyAudioBody => '这部手机上的音频文件会显示在这里。';
+
+  @override
+  String get categoryItemAudio => '音频文件';
+
+  @override
   String get trashSelectAll => '全选';
 
   @override
@@ -898,6 +913,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get historyErrorBody => '你的照片不受影响。';
+
+  @override
+  String get settingsPolicyOffline => '没有网络，暂时无法打开隐私政策。';
 }
 
 /// The translations for Chinese, as used in Taiwan, using the Han script (`zh_Hant_TW`).
@@ -1735,6 +1753,21 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   String get categoryNoAccessBody => '允許存取後即可依大小查看相片和影片。';
 
   @override
+  String get categoryAudioNoAccessTitle => '未允許存取音訊';
+
+  @override
+  String get categoryAudioNoAccessBody => '僅用於這份清單。應用程式的其他部分照常運作。';
+
+  @override
+  String get categoryEmptyAudioTitle => '還沒有音訊檔案';
+
+  @override
+  String get categoryEmptyAudioBody => '這支手機上的音訊檔案會顯示在這裡。';
+
+  @override
+  String get categoryItemAudio => '音訊檔案';
+
+  @override
   String get trashSelectAll => '全選';
 
   @override
@@ -1793,4 +1826,7 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get historyErrorBody => '你的照片不受影響。';
+
+  @override
+  String get settingsPolicyOffline => '沒有網路，暫時無法開啟隱私權政策。';
 }

@@ -949,6 +949,23 @@ class AppLocalizationsIt extends AppLocalizations {
       'Consenti l’accesso per elencare foto e video per dimensione.';
 
   @override
+  String get categoryAudioNoAccessTitle => 'Accesso all’audio non consentito';
+
+  @override
+  String get categoryAudioNoAccessBody =>
+      'Serve solo per questo elenco. Il resto dell’app funziona come sempre.';
+
+  @override
+  String get categoryEmptyAudioTitle => 'Ancora nessun file audio';
+
+  @override
+  String get categoryEmptyAudioBody =>
+      'I file audio di questo telefono compariranno qui.';
+
+  @override
+  String get categoryItemAudio => 'File audio';
+
+  @override
   String get trashSelectAll => 'Seleziona tutto';
 
   @override
@@ -1014,4 +1031,8 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get historyErrorBody => 'Le tue foto non sono state toccate.';
+
+  @override
+  String get settingsPolicyOffline =>
+      'Nessuna rete, quindi l’informativa sulla privacy non si apre.';
 }

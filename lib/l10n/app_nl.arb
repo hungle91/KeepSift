@@ -185,6 +185,11 @@
   "categoryMoreFailed": "Meer laden is niet gelukt",
   "categoryOpenFailed": "Geen app kan dit bestand openen.",
   "categoryNoAccessBody": "Geef toegang om je foto’s en video’s op grootte te tonen.",
+  "categoryAudioNoAccessTitle": "Geen toegang tot audio",
+  "categoryAudioNoAccessBody": "Alleen voor deze lijst. De rest van de app werkt gewoon.",
+  "categoryEmptyAudioTitle": "Nog geen audiobestanden",
+  "categoryEmptyAudioBody": "Audiobestanden op deze telefoon verschijnen hier.",
+  "categoryItemAudio": "Audiobestand",
   "trashSelectAll": "Alles selecteren",
   "trashSelected": "{count, plural, one{{count} item geselecteerd} other{{count} items geselecteerd}} · {size}",
   "trashBarLabel": "Geselecteerde items",
@@ -198,5 +203,6 @@
   "historyEmptyTitle": "Nog niets opgeruimd",
   "historyEmptyBody": "Elke verwijdering of terugzetting wordt hier vastgelegd.",
   "historyErrorTitle": "Kan de geschiedenis niet lezen",
-  "historyErrorBody": "Je foto’s zijn niet aangetast."
+  "historyErrorBody": "Je foto’s zijn niet aangetast.",
+  "settingsPolicyOffline": "Geen netwerk, dus het privacybeleid kan nog niet worden geopend."
 }

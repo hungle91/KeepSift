@@ -185,6 +185,11 @@
   "categoryMoreFailed": "Não foi possível carregar mais",
   "categoryOpenFailed": "Nenhum app consegue abrir este arquivo.",
   "categoryNoAccessBody": "Permita o acesso para listar suas fotos e vídeos por tamanho.",
+  "categoryAudioNoAccessTitle": "Acesso ao áudio desativado",
+  "categoryAudioNoAccessBody": "Usado só para esta lista. O resto do app funciona normalmente.",
+  "categoryEmptyAudioTitle": "Ainda não há arquivos de áudio",
+  "categoryEmptyAudioBody": "Os arquivos de áudio deste telefone vão aparecer aqui.",
+  "categoryItemAudio": "Arquivo de áudio",
   "trashSelectAll": "Selecionar tudo",
   "trashSelected": "{count, plural, one{{count} item selecionado} many{{count} de itens selecionados} other{{count} itens selecionados}} · {size}",
   "trashBarLabel": "Itens selecionados",
@@ -198,5 +203,6 @@
   "historyEmptyTitle": "Nenhuma limpeza ainda",
   "historyEmptyBody": "Cada exclusão ou restauração é registrada aqui.",
   "historyErrorTitle": "Não foi possível ler o histórico",
-  "historyErrorBody": "Suas fotos não foram afetadas."
+  "historyErrorBody": "Suas fotos não foram afetadas.",
+  "settingsPolicyOffline": "Sem rede, então ainda não dá para abrir a política de privacidade."
 }

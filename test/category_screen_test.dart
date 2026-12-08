@@ -36,6 +36,7 @@ Future<void> openCategory(
   FakeMediaRepository? media,
   FakeCleanupRepository? cleanup,
   FakePermissions? permissions,
+  FakeStorage? storage,
   Locale locale = const Locale('en'),
   double textScale = 1,
   Size size = const Size(400, 900),
@@ -50,7 +51,7 @@ Future<void> openCategory(
   final l10n = lookupAppLocalizations(locale);
   await tester.pumpWidget(
     KeepSiftApp(
-      storage: FakeStorage(),
+      storage: storage ?? FakeStorage(),
       scan: FakeScanRepository(),
       media: media ?? FakeMediaRepository(),
       permissions: permissions ?? FakePermissions(),
@@ -58,9 +59,11 @@ Future<void> openCategory(
     ),
   );
   await tester.pump();
-  final label = kind == CategoryKind.video
-      ? l10n.categoryVideos
-      : l10n.categoryImages;
+  final label = switch (kind) {
+    CategoryKind.image => l10n.categoryImages,
+    CategoryKind.video => l10n.categoryVideos,
+    CategoryKind.audio => l10n.categoryAudio,
+  };
   final row = find.descendant(
     of: find.byType(CategoryRow),
     matching: find.text(label),
@@ -73,6 +76,14 @@ Future<void> openCategory(
 
 FakeMediaRepository videos(List<CategoryItem> list) =>
     FakeMediaRepository()..categories[CategoryKind.video] = list;
+
+FakeMediaRepository audioMedia(List<CategoryItem> list) =>
+    FakeMediaRepository()..categories[CategoryKind.audio] = list;
+
+List<CategoryItem> tracks(int n) => [
+  for (var i = 1; i <= n; i++)
+    sampleCategoryItem(i, size: 90000000 - i * 1000, name: 'Track_$i.mp3'),
+];
 
 Finder file(String name) => find.text('\u{2066}$name\u{2069}');
 
@@ -156,7 +167,7 @@ void main() {
     await tester.tap(file('File_2.mp4'));
     await tester.pumpAndSettle();
 
-    expect(media.opened, [(id: 2, video: true)]);
+    expect(media.opened, [(id: 2, kind: CategoryKind.video)]);
     expect(find.text(en.categoryOpenFailed), findsNothing);
   });
 
@@ -401,4 +412,273 @@ void main() {
       );
     });
   }
+
+  group('audio', () {
+    testWidgets('opening asks once; granted lists by size', (tester) async {
+      final permissions = FakePermissions();
+      final media = audioMedia(tracks(2));
+      await openCategory(
+        tester,
+        kind: CategoryKind.audio,
+        media: media,
+        permissions: permissions,
+      );
+      await tester.pumpAndSettle();
+
+      expect(permissions.audioRequests, 1);
+      expect(permissions.mediaRequests, 0);
+      expect(find.text('Audio · ${formatSize(en, 179997000)}'), findsOneWidget);
+      expect(file('Track_1.mp3'), findsOneWidget);
+      expect(find.byIcon(Icons.audiotrack), findsNWidgets(2));
+      expect(find.byType(Checkbox), findsNWidgets(2));
+      expect(find.byType(WhatIfBar), findsNothing);
+
+      await tester.tap(file('Track_2.mp3'));
+      await tester.pumpAndSettle();
+      expect(media.opened, [(id: 2, kind: CategoryKind.audio)]);
+    });
+
+    testWidgets('picked audio moves to the trash and opens S09', (
+      tester,
+    ) async {
+      final cleanup = FakeCleanupRepository();
+      await openCategory(
+        tester,
+        kind: CategoryKind.audio,
+        media: audioMedia(tracks(3)),
+        permissions: FakePermissions()..audioState = MediaPermission.granted,
+        cleanup: cleanup,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(checkboxOf('Track_2.mp3'));
+      await tester.pumpAndSettle();
+      expect(tester.widget<WhatIfBar>(find.byType(WhatIfBar)).count, 1);
+
+      await tester.tap(find.text(en.whatIfTrashButton));
+      await tester.pumpAndSettle();
+
+      expect(cleanup.calls, [
+        [2],
+      ]);
+      expect(cleanup.actions, [CleanupAction.trash]);
+      expect(find.text('Done'), findsOneWidget);
+    });
+
+    testWidgets('Undo on S09 restores audio and reads the list again', (
+      tester,
+    ) async {
+      final cleanup = FakeCleanupRepository();
+      final media = audioMedia(tracks(2));
+      await openCategory(
+        tester,
+        kind: CategoryKind.audio,
+        media: media,
+        permissions: FakePermissions()..audioState = MediaPermission.granted,
+        cleanup: cleanup,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(checkboxOf('Track_1.mp3'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(en.whatIfTrashButton));
+      await tester.pumpAndSettle();
+      final reads = media.pageCalls.length;
+
+      await tester.tap(find.widgetWithText(OutlinedButton, 'Undo'));
+      await tester.pumpAndSettle();
+
+      expect(cleanup.restoreCalls, [
+        [1],
+      ]);
+      expect(media.pageCalls.length, reads + 1);
+    });
+
+    testWidgets('already granted asks nothing; no photo banner', (
+      tester,
+    ) async {
+      final permissions = FakePermissions()
+        ..audioState = MediaPermission.granted
+        ..mediaState = MediaPermission.limited;
+      await openCategory(
+        tester,
+        kind: CategoryKind.audio,
+        media: audioMedia(tracks(1)),
+        permissions: permissions,
+      );
+      await tester.pumpAndSettle();
+
+      expect(permissions.audioRequests, 0);
+      expect(file('Track_1.mp3'), findsOneWidget);
+      expect(find.byType(LimitedAccessBanner), findsNothing);
+    });
+
+    testWidgets('refused explains, and the button asks again', (tester) async {
+      final permissions = FakePermissions()
+        ..afterAudioRequest = MediaPermission.denied;
+      final media = audioMedia(tracks(1));
+      await openCategory(
+        tester,
+        kind: CategoryKind.audio,
+        media: media,
+        permissions: permissions,
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text(en.categoryAudioNoAccessTitle), findsOneWidget);
+      expect(find.text(en.categoryAudioNoAccessBody), findsOneWidget);
+      expect(media.pageCalls, isEmpty);
+
+      permissions.afterAudioRequest = MediaPermission.granted;
+      await tester.tap(find.text(en.homeNoAccessButton));
+      await tester.pumpAndSettle();
+
+      expect(permissions.audioRequests, 2);
+      expect(find.text(en.categoryAudioNoAccessTitle), findsNothing);
+      expect(file('Track_1.mp3'), findsOneWidget);
+    });
+
+    testWidgets('a refusal is not asked again when the app comes back', (
+      tester,
+    ) async {
+      final permissions = FakePermissions()
+        ..afterAudioRequest = MediaPermission.denied;
+      await openCategory(
+        tester,
+        kind: CategoryKind.audio,
+        permissions: permissions,
+      );
+      await tester.pumpAndSettle();
+
+      leaveAndResume(tester);
+      await tester.pumpAndSettle();
+
+      expect(permissions.audioRequests, 1);
+    });
+
+    testWidgets('permanently denied opens settings; back granted lists', (
+      tester,
+    ) async {
+      final permissions = FakePermissions()
+        ..audioState = MediaPermission.permanentlyDenied;
+      await openCategory(
+        tester,
+        kind: CategoryKind.audio,
+        media: audioMedia(tracks(1)),
+        permissions: permissions,
+      );
+      await tester.pumpAndSettle();
+
+      expect(permissions.audioRequests, 0);
+      expect(find.text(en.categoryAudioNoAccessTitle), findsOneWidget);
+
+      await tester.tap(find.text(en.homeNoAccessButton));
+      await tester.pumpAndSettle();
+      expect(permissions.settingsOpened, 1);
+      expect(permissions.audioRequests, 0);
+
+      permissions.audioState = MediaPermission.granted;
+      leaveAndResume(tester);
+      await tester.pumpAndSettle();
+
+      expect(file('Track_1.mp3'), findsOneWidget);
+    });
+
+    testWidgets('unreadable access shows the allow state, not grey blocks', (
+      tester,
+    ) async {
+      await openCategory(
+        tester,
+        kind: CategoryKind.audio,
+        permissions: FakePermissions()..failAudioReads = true,
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(Skeleton), findsNothing);
+      expect(find.text(en.categoryAudioNoAccessTitle), findsOneWidget);
+    });
+
+    testWidgets('empty audio', (tester) async {
+      await openCategory(tester, kind: CategoryKind.audio);
+      await tester.pumpAndSettle();
+      expect(find.text(en.categoryEmptyAudioTitle), findsOneWidget);
+      expect(find.text(en.categoryEmptyAudioBody), findsOneWidget);
+      expect(find.byType(LimitedAccessBanner), findsNothing);
+    });
+
+    testWidgets('a failed read shows the error', (tester) async {
+      final media = audioMedia(tracks(1))..pageError = StateError('bridge');
+      await openCategory(tester, kind: CategoryKind.audio, media: media);
+      await tester.pumpAndSettle();
+      expect(find.text(en.categoryErrorTitle), findsOneWidget);
+    });
+
+    testWidgets('S02 shows the audio size after access is granted', (
+      tester,
+    ) async {
+      final storage = FakeStorage.sequence([
+        sampleSummary(audio: null),
+        sampleSummary(),
+      ]);
+      await openCategory(
+        tester,
+        kind: CategoryKind.audio,
+        media: audioMedia(tracks(1)),
+        storage: storage,
+      );
+      await tester.pumpAndSettle();
+      expect(file('Track_1.mp3'), findsOneWidget);
+
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+
+      expect(find.byType(CategoryScreen), findsNothing);
+      final row = find.ancestor(
+        of: find.text(en.categoryAudio),
+        matching: find.byType(CategoryRow),
+      );
+      expect(
+        find.descendant(
+          of: row,
+          matching: find.text(formatSize(en, 4200000000)),
+        ),
+        findsOneWidget,
+      );
+    });
+
+    for (final scale in [1.0, 2.0]) {
+      testWidgets('Arabic, text at $scale, audio lays out without overflow', (
+        tester,
+      ) async {
+        await openCategory(
+          tester,
+          kind: CategoryKind.audio,
+          media: audioMedia([
+            sampleCategoryItem(
+              1,
+              size: 90000000,
+              name: 'A very long name for a recording of a long meeting.m4a',
+            ),
+          ]),
+          permissions: FakePermissions()..audioState = MediaPermission.granted,
+          locale: const Locale('ar'),
+          textScale: scale,
+        );
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('Arabic, text at $scale, audio refused lays out', (
+        tester,
+      ) async {
+        await openCategory(
+          tester,
+          kind: CategoryKind.audio,
+          permissions: FakePermissions()
+            ..audioState = MediaPermission.permanentlyDenied,
+          locale: const Locale('ar'),
+          textScale: scale,
+        );
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+      });
+    }
+  });
 }

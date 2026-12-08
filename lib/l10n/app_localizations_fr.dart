@@ -336,7 +336,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get neverScannedBody =>
-      'Lancez une analyse pour trouver les photos en double et les rafales. Les photos ne quittent jamais votre appareil.';
+      'Lancez une analyse pour trouver les doublons et les rafales. Les photos ne quittent jamais votre appareil.';
 
   @override
   String get noDuplicatesTitle => 'Aucun doublon trouvé';
@@ -347,7 +347,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get limitedAccessBanner =>
-      'Vous n\'avez autorisé que certaines photos. Les chiffres et les résultats de l\'analyse sont incomplets.';
+      'Vous n\'avez autorisé que certaines photos. Les chiffres et les résultats sont incomplets.';
 
   @override
   String get limitedAccessAllowAll => 'Tout autoriser';
@@ -952,6 +952,23 @@ class AppLocalizationsFr extends AppLocalizations {
       'Autorisez l’accès pour lister vos photos et vidéos par taille.';
 
   @override
+  String get categoryAudioNoAccessTitle => 'Accès à l’audio désactivé';
+
+  @override
+  String get categoryAudioNoAccessBody =>
+      'Utilisé uniquement pour cette liste. Le reste de l’app fonctionne normalement.';
+
+  @override
+  String get categoryEmptyAudioTitle => 'Aucun fichier audio';
+
+  @override
+  String get categoryEmptyAudioBody =>
+      'Les fichiers audio de ce téléphone apparaîtront ici.';
+
+  @override
+  String get categoryItemAudio => 'Fichier audio';
+
+  @override
   String get trashSelectAll => 'Tout sélectionner';
 
   @override
@@ -1017,4 +1034,8 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get historyErrorBody => 'Vos photos ne sont pas touchées.';
+
+  @override
+  String get settingsPolicyOffline =>
+      'Pas de réseau : impossible d’ouvrir la politique de confidentialité.';
 }

@@ -842,6 +842,21 @@ class AppLocalizationsKo extends AppLocalizations {
   String get categoryNoAccessBody => '접근을 허용하면 사진과 동영상을 크기순으로 볼 수 있습니다.';
 
   @override
+  String get categoryAudioNoAccessTitle => '오디오 접근이 꺼져 있음';
+
+  @override
+  String get categoryAudioNoAccessBody => '이 목록에만 사용됩니다. 앱의 다른 기능은 그대로 작동합니다.';
+
+  @override
+  String get categoryEmptyAudioTitle => '아직 오디오 파일이 없습니다';
+
+  @override
+  String get categoryEmptyAudioBody => '이 휴대전화의 오디오 파일이 여기에 표시됩니다.';
+
+  @override
+  String get categoryItemAudio => '오디오 파일';
+
+  @override
   String get trashSelectAll => '모두 선택';
 
   @override
@@ -900,4 +915,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get historyErrorBody => '사진에는 영향이 없습니다.';
+
+  @override
+  String get settingsPolicyOffline => '네트워크에 연결되지 않아 개인정보 처리방침을 열 수 없습니다.';
 }

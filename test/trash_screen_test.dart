@@ -24,11 +24,11 @@ TrashItem trashed(
   int id, {
   int size = 1000000,
   int? days,
-  bool video = false,
+  CategoryKind kind = CategoryKind.image,
   String? name,
 }) => TrashItem(
   id: id,
-  isVideo: video,
+  kind: kind,
   sizeBytes: size,
   expiresAtMillis: days == null
       ? null
@@ -98,7 +98,7 @@ void main() {
         ..trashContents = [
           trashed(1, size: 1300000, days: 2, name: 'Screenshot_88.png'),
           trashed(2, size: 6200000, days: 26, name: 'IMG_2041.jpg'),
-          trashed(3, size: 640000000, days: 20, video: true),
+          trashed(3, size: 640000000, days: 20, kind: CategoryKind.video),
         ],
     );
     await tester.pumpAndSettle();
@@ -226,7 +226,7 @@ void main() {
       3,
       size: 640000000,
       days: 20,
-      video: true,
+      kind: CategoryKind.video,
       name: 'VID_0302.mp4',
     );
     FakeCleanupRepository three() => FakeCleanupRepository()
@@ -525,7 +525,7 @@ void main() {
       cleanup: FakeCleanupRepository()
         ..trashContents = [
           trashed(1, days: 5, name: 'IMG_2041.jpg'),
-          trashed(2, days: 20, video: true),
+          trashed(2, days: 20, kind: CategoryKind.video),
         ],
     );
     await tester.pumpAndSettle();
@@ -536,5 +536,23 @@ void main() {
       Directionality.of(tester.element(find.text('IMG_2041.jpg'))),
       TextDirection.rtl,
     );
+  });
+
+  testWidgets('audio in the trash shows the audio icon and its name', (
+    tester,
+  ) async {
+    await openTrash(
+      tester,
+      cleanup: FakeCleanupRepository()
+        ..trashContents = [
+          trashed(4, days: 10, kind: CategoryKind.audio, name: 'Memo.m4a'),
+          trashed(5, days: 9, kind: CategoryKind.audio),
+        ],
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Memo.m4a'), findsOneWidget);
+    expect(find.text(en.categoryItemAudio), findsOneWidget);
+    expect(find.byIcon(Icons.audiotrack), findsNWidgets(2));
   });
 }
