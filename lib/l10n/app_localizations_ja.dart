@@ -502,6 +502,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get otherSheetLimitedWarning => 'この部分には、アプリが見られない写真や音声がまだ含まれています。';
 
   @override
+  String get otherSheetPhotosWarning => 'この部分には、アプリが見られない写真や動画がまだ含まれています。';
+
+  @override
+  String get otherSheetAudioWarning => 'この部分には、アプリが見られない音声がまだ含まれています。';
+
+  @override
   String get otherSheetGotIt => 'わかりました';
 
   @override

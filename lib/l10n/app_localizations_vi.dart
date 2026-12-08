@@ -518,6 +518,14 @@ class AppLocalizationsVi extends AppLocalizations {
       'Hiện phần này còn gồm ảnh và âm thanh mà app chưa được phép xem.';
 
   @override
+  String get otherSheetPhotosWarning =>
+      'Hiện phần này còn gồm ảnh và video mà app chưa được phép xem.';
+
+  @override
+  String get otherSheetAudioWarning =>
+      'Hiện phần này còn gồm âm thanh mà app chưa được phép xem.';
+
+  @override
   String get otherSheetGotIt => 'Đã hiểu';
 
   @override

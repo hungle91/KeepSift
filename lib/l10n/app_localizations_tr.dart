@@ -551,6 +551,14 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bu bölüm, uygulamanın görmesine izin verilmeyen fotoğraf ve sesleri hâlâ içeriyor.';
 
   @override
+  String get otherSheetPhotosWarning =>
+      'Bu bölüm, uygulamanın görmesine izin verilmeyen fotoğraf ve videoları hâlâ içeriyor.';
+
+  @override
+  String get otherSheetAudioWarning =>
+      'Bu bölüm, uygulamanın görmesine izin verilmeyen sesleri hâlâ içeriyor.';
+
+  @override
   String get otherSheetGotIt => 'Anladım';
 
   @override

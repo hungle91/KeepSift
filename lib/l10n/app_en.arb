@@ -689,7 +689,15 @@
   },
   "otherSheetLimitedWarning": "It still includes photos and audio the app is not allowed to see.",
   "@otherSheetLimitedWarning": {
-    "description": "Text of the Other sheet on Home (SYSTEM_DESIGN §5.2) Wraps. Max 120 characters."
+    "description": "Text of the Other sheet on Home (SYSTEM_DESIGN §5.2) when photo access is limited and audio access is missing. Wraps. Max 120 characters."
+  },
+  "otherSheetPhotosWarning": "It still includes photos and videos the app is not allowed to see.",
+  "@otherSheetPhotosWarning": {
+    "description": "Text of the Other sheet on Home (SYSTEM_DESIGN §5.2) when photo access is limited and audio access is granted. Wraps. Max 120 characters."
+  },
+  "otherSheetAudioWarning": "It still includes audio the app is not allowed to see.",
+  "@otherSheetAudioWarning": {
+    "description": "Text of the Other sheet on Home (SYSTEM_DESIGN §5.2) when only audio access is missing. Wraps. Max 120 characters."
   },
   "otherSheetGotIt": "Got it",
   "@otherSheetGotIt": {

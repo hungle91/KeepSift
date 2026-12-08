@@ -549,6 +549,14 @@ class AppLocalizationsHi extends AppLocalizations {
       'इस हिस्से में अब भी वे फ़ोटो और ऑडियो शामिल हैं जिन्हें ऐप देखने की अनुमति नहीं है।';
 
   @override
+  String get otherSheetPhotosWarning =>
+      'इस हिस्से में अब भी वे फ़ोटो और वीडियो शामिल हैं जिन्हें ऐप देखने की अनुमति नहीं है।';
+
+  @override
+  String get otherSheetAudioWarning =>
+      'इस हिस्से में अब भी वह ऑडियो शामिल है जिसे ऐप देखने की अनुमति नहीं है।';
+
+  @override
   String get otherSheetGotIt => 'समझ गया';
 
   @override

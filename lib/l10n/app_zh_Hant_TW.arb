@@ -118,6 +118,8 @@
   "otherSheetFiles": "文件和其他檔案",
   "otherSheetNoListing": "KeepSift 不會為列出這部分內容而要求權限。",
   "otherSheetLimitedWarning": "這部分仍包含應用程式無權查看的照片和音訊。",
+  "otherSheetPhotosWarning": "這部分仍包含應用程式無權查看的照片和影片。",
+  "otherSheetAudioWarning": "這部分仍包含應用程式無權查看的音訊。",
   "otherSheetGotIt": "我知道了",
   "compareTitle": "比較 · {position} / {total}",
   "compareTitleSingle": "照片",

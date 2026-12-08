@@ -118,6 +118,8 @@
   "otherSheetFiles": "Tài liệu và tệp khác",
   "otherSheetNoListing": "KeepSift không xin quyền để liệt kê phần này.",
   "otherSheetLimitedWarning": "Hiện phần này còn gồm ảnh và âm thanh mà app chưa được phép xem.",
+  "otherSheetPhotosWarning": "Hiện phần này còn gồm ảnh và video mà app chưa được phép xem.",
+  "otherSheetAudioWarning": "Hiện phần này còn gồm âm thanh mà app chưa được phép xem.",
   "otherSheetGotIt": "Đã hiểu",
   "compareTitle": "So sánh · {position} / {total}",
   "compareTitleSingle": "Ảnh",

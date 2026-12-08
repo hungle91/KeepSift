@@ -118,6 +118,8 @@
   "otherSheetFiles": "書類とその他のファイル",
   "otherSheetNoListing": "KeepSift はこの部分の一覧を表示する許可を求めません。",
   "otherSheetLimitedWarning": "この部分には、アプリが見られない写真や音声がまだ含まれています。",
+  "otherSheetPhotosWarning": "この部分には、アプリが見られない写真や動画がまだ含まれています。",
+  "otherSheetAudioWarning": "この部分には、アプリが見られない音声がまだ含まれています。",
   "otherSheetGotIt": "わかりました",
   "compareTitle": "比較 · {position} / {total}",
   "compareTitleSingle": "写真",

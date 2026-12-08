@@ -565,6 +565,14 @@ class AppLocalizationsPt extends AppLocalizations {
       'Esta parte ainda inclui fotos e áudio que o app não tem permissão para ver.';
 
   @override
+  String get otherSheetPhotosWarning =>
+      'Esta parte ainda inclui fotos e vídeos que o app não tem permissão para ver.';
+
+  @override
+  String get otherSheetAudioWarning =>
+      'Esta parte ainda inclui áudio que o app não tem permissão para ver.';
+
+  @override
   String get otherSheetGotIt => 'Entendi';
 
   @override

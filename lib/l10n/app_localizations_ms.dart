@@ -523,6 +523,14 @@ class AppLocalizationsMs extends AppLocalizations {
       'Bahagian ini masih termasuk foto dan audio yang tidak dibenarkan untuk dilihat oleh apl.';
 
   @override
+  String get otherSheetPhotosWarning =>
+      'Bahagian ini masih termasuk foto dan video yang tidak dibenarkan untuk dilihat oleh apl.';
+
+  @override
+  String get otherSheetAudioWarning =>
+      'Bahagian ini masih termasuk audio yang tidak dibenarkan untuk dilihat oleh apl.';
+
+  @override
   String get otherSheetGotIt => 'Faham';
 
   @override

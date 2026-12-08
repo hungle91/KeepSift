@@ -118,6 +118,8 @@
   "otherSheetFiles": "दस्तावेज़ और अन्य फ़ाइलें",
   "otherSheetNoListing": "KeepSift इस हिस्से की सूची बनाने की अनुमति नहीं मांगता।",
   "otherSheetLimitedWarning": "इस हिस्से में अब भी वे फ़ोटो और ऑडियो शामिल हैं जिन्हें ऐप देखने की अनुमति नहीं है।",
+  "otherSheetPhotosWarning": "इस हिस्से में अब भी वे फ़ोटो और वीडियो शामिल हैं जिन्हें ऐप देखने की अनुमति नहीं है।",
+  "otherSheetAudioWarning": "इस हिस्से में अब भी वह ऑडियो शामिल है जिसे ऐप देखने की अनुमति नहीं है।",
   "otherSheetGotIt": "समझ गया",
   "compareTitle": "तुलना · {position} / {total}",
   "compareTitleSingle": "फ़ोटो",

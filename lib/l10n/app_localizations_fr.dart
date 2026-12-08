@@ -569,6 +569,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette partie comprend encore des photos et de l\'audio que l\'app n\'est pas autorisée à voir.';
 
   @override
+  String get otherSheetPhotosWarning =>
+      'Cette partie comprend encore des photos et des vidéos que l\'app n\'est pas autorisée à voir.';
+
+  @override
+  String get otherSheetAudioWarning =>
+      'Cette partie comprend encore de l\'audio que l\'app n\'est pas autorisée à voir.';
+
+  @override
   String get otherSheetGotIt => 'Compris';
 
   @override

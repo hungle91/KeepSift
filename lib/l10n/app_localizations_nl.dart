@@ -553,6 +553,14 @@ class AppLocalizationsNl extends AppLocalizations {
       'Dit deel bevat nog foto\'s en audio die de app niet mag zien.';
 
   @override
+  String get otherSheetPhotosWarning =>
+      'Dit deel bevat nog foto\'s en video\'s die de app niet mag zien.';
+
+  @override
+  String get otherSheetAudioWarning =>
+      'Dit deel bevat nog audio die de app niet mag zien.';
+
+  @override
   String get otherSheetGotIt => 'Begrepen';
 
   @override

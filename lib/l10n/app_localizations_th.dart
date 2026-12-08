@@ -516,6 +516,14 @@ class AppLocalizationsTh extends AppLocalizations {
       'ส่วนนี้ยังรวมรูปและเสียงที่แอปไม่ได้รับอนุญาตให้เห็นอยู่';
 
   @override
+  String get otherSheetPhotosWarning =>
+      'ส่วนนี้ยังรวมรูปและวิดีโอที่แอปไม่ได้รับอนุญาตให้เห็นอยู่';
+
+  @override
+  String get otherSheetAudioWarning =>
+      'ส่วนนี้ยังรวมเสียงที่แอปไม่ได้รับอนุญาตให้เห็นอยู่';
+
+  @override
   String get otherSheetGotIt => 'เข้าใจแล้ว';
 
   @override

@@ -118,6 +118,8 @@
   "otherSheetFiles": "Dokumen dan fail lain",
   "otherSheetNoListing": "KeepSift tidak meminta kebenaran untuk menyenaraikan bahagian ini.",
   "otherSheetLimitedWarning": "Bahagian ini masih termasuk foto dan audio yang tidak dibenarkan untuk dilihat oleh apl.",
+  "otherSheetPhotosWarning": "Bahagian ini masih termasuk foto dan video yang tidak dibenarkan untuk dilihat oleh apl.",
+  "otherSheetAudioWarning": "Bahagian ini masih termasuk audio yang tidak dibenarkan untuk dilihat oleh apl.",
   "otherSheetGotIt": "Faham",
   "compareTitle": "Banding · {position} / {total}",
   "compareTitleSingle": "Foto",

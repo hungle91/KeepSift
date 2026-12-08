@@ -524,6 +524,14 @@ class AppLocalizationsId extends AppLocalizations {
       'Bagian ini masih mencakup foto dan audio yang belum diizinkan untuk dilihat aplikasi.';
 
   @override
+  String get otherSheetPhotosWarning =>
+      'Bagian ini masih mencakup foto dan video yang belum diizinkan untuk dilihat aplikasi.';
+
+  @override
+  String get otherSheetAudioWarning =>
+      'Bagian ini masih mencakup audio yang belum diizinkan untuk dilihat aplikasi.';
+
+  @override
   String get otherSheetGotIt => 'Mengerti';
 
   @override

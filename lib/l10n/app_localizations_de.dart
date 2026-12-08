@@ -552,6 +552,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Teil enthält noch Fotos und Audio, die die App nicht sehen darf.';
 
   @override
+  String get otherSheetPhotosWarning =>
+      'Dieser Teil enthält noch Fotos und Videos, die die App nicht sehen darf.';
+
+  @override
+  String get otherSheetAudioWarning =>
+      'Dieser Teil enthält noch Audio, das die App nicht sehen darf.';
+
+  @override
   String get otherSheetGotIt => 'Verstanden';
 
   @override

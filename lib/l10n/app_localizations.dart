@@ -846,11 +846,23 @@ abstract class AppLocalizations {
   /// **'KeepSift does not ask for permission to list this part.'**
   String get otherSheetNoListing;
 
-  /// Text of the Other sheet on Home (SYSTEM_DESIGN §5.2) Wraps. Max 120 characters.
+  /// Text of the Other sheet on Home (SYSTEM_DESIGN §5.2) when photo access is limited and audio access is missing. Wraps. Max 120 characters.
   ///
   /// In en, this message translates to:
   /// **'It still includes photos and audio the app is not allowed to see.'**
   String get otherSheetLimitedWarning;
+
+  /// Text of the Other sheet on Home (SYSTEM_DESIGN §5.2) when photo access is limited and audio access is granted. Wraps. Max 120 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'It still includes photos and videos the app is not allowed to see.'**
+  String get otherSheetPhotosWarning;
+
+  /// Text of the Other sheet on Home (SYSTEM_DESIGN §5.2) when only audio access is missing. Wraps. Max 120 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'It still includes audio the app is not allowed to see.'**
+  String get otherSheetAudioWarning;
 
   /// Text of the Other sheet on Home (SYSTEM_DESIGN §5.2). Wraps. Max 120 characters.
   ///

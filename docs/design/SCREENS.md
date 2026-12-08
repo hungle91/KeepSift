@@ -185,7 +185,7 @@ Tính năng: F11. Mockup: [s08-other.html](prototype/s08-other.html).
 
 - **Bố cục:** bottom sheet: tổng, cách tính, gồm những gì, vì sao không liệt kê được.
 - **Trạng thái:** thêm đoạn cảnh báo và "Cho phép tất cả" khi quyền giới hạn hoặc thiếu quyền âm thanh. Không có loading hay lỗi (số liệu đã có từ S02).
-- **Đã dựng** `[DECISION]`: "Cho phép tất cả" chỉ hiện khi quyền ảnh giới hạn. Chỉ thiếu quyền âm thanh thì sheet có đoạn cảnh báo và "Đã hiểu", không có nút xin quyền: quyền âm thanh chỉ xin khi mở mục Âm thanh ở S07 (#58). Các nút xếp cột, rộng hết sheet, cao tối thiểu 48dp; lề sheet 24 trên, 16 hai bên và dưới.
+- **Đã dựng** `[DECISION]`: "Cho phép tất cả" chỉ hiện khi quyền ảnh giới hạn. Chỉ thiếu quyền âm thanh thì sheet có đoạn cảnh báo và "Đã hiểu", không có nút xin quyền: quyền âm thanh chỉ xin khi mở mục Âm thanh ở S07 (#58). Câu cảnh báo nói đúng phần app chưa thấy: ảnh và video (quyền ảnh giới hạn), âm thanh (thiếu quyền âm thanh), hoặc ảnh và âm thanh (cả hai). Các nút xếp cột, rộng hết sheet, cao tối thiểu 48dp; lề sheet 24 trên, 16 hai bên và dưới.
 - **Tương tác:** vuốt xuống, chạm nền hoặc "Đã hiểu" để đóng.
 
 ## S10 – Thùng rác

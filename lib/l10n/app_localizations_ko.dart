@@ -504,6 +504,14 @@ class AppLocalizationsKo extends AppLocalizations {
       '이 부분에는 앱이 볼 수 없도록 허용되지 않은 사진과 오디오가 아직 포함되어 있습니다.';
 
   @override
+  String get otherSheetPhotosWarning =>
+      '이 부분에는 앱이 볼 수 없도록 허용되지 않은 사진과 동영상이 아직 포함되어 있습니다.';
+
+  @override
+  String get otherSheetAudioWarning =>
+      '이 부분에는 앱이 볼 수 없도록 허용되지 않은 오디오가 아직 포함되어 있습니다.';
+
+  @override
   String get otherSheetGotIt => '확인';
 
   @override

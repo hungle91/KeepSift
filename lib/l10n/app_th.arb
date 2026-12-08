@@ -118,6 +118,8 @@
   "otherSheetFiles": "เอกสารและไฟล์อื่นๆ",
   "otherSheetNoListing": "KeepSift ไม่ขอสิทธิ์เพื่อแสดงรายการส่วนนี้",
   "otherSheetLimitedWarning": "ส่วนนี้ยังรวมรูปและเสียงที่แอปไม่ได้รับอนุญาตให้เห็นอยู่",
+  "otherSheetPhotosWarning": "ส่วนนี้ยังรวมรูปและวิดีโอที่แอปไม่ได้รับอนุญาตให้เห็นอยู่",
+  "otherSheetAudioWarning": "ส่วนนี้ยังรวมเสียงที่แอปไม่ได้รับอนุญาตให้เห็นอยู่",
   "otherSheetGotIt": "เข้าใจแล้ว",
   "compareTitle": "เปรียบเทียบ · {position} / {total}",
   "compareTitleSingle": "รูปภาพ",

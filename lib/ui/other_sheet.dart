@@ -69,7 +69,11 @@ class _OtherSheetBody extends StatelessWidget {
         ),
         if (limited || audioMissing)
           Text(
-            l10n.otherSheetLimitedWarning,
+            limited && audioMissing
+                ? l10n.otherSheetLimitedWarning
+                : limited
+                ? l10n.otherSheetPhotosWarning
+                : l10n.otherSheetAudioWarning,
             style: theme.textTheme.bodyMedium,
           ),
         if (limited)

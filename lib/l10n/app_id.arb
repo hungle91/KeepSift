@@ -118,6 +118,8 @@
   "otherSheetFiles": "Dokumen dan file lain",
   "otherSheetNoListing": "KeepSift tidak meminta izin untuk mendaftar bagian ini.",
   "otherSheetLimitedWarning": "Bagian ini masih mencakup foto dan audio yang belum diizinkan untuk dilihat aplikasi.",
+  "otherSheetPhotosWarning": "Bagian ini masih mencakup foto dan video yang belum diizinkan untuk dilihat aplikasi.",
+  "otherSheetAudioWarning": "Bagian ini masih mencakup audio yang belum diizinkan untuk dilihat aplikasi.",
   "otherSheetGotIt": "Mengerti",
   "compareTitle": "Bandingkan · {position} / {total}",
   "compareTitleSingle": "Foto",

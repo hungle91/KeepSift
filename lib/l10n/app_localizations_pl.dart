@@ -581,6 +581,14 @@ class AppLocalizationsPl extends AppLocalizations {
       'Ta część nadal zawiera zdjęcia i dźwięki, których aplikacja nie może zobaczyć.';
 
   @override
+  String get otherSheetPhotosWarning =>
+      'Ta część nadal zawiera zdjęcia i filmy, których aplikacja nie może zobaczyć.';
+
+  @override
+  String get otherSheetAudioWarning =>
+      'Ta część nadal zawiera dźwięki, których aplikacja nie może zobaczyć.';
+
+  @override
   String get otherSheetGotIt => 'Rozumiem';
 
   @override

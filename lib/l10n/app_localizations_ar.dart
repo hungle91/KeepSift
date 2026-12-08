@@ -600,6 +600,14 @@ class AppLocalizationsAr extends AppLocalizations {
       'ما زال هذا الجزء يتضمن صورًا وصوتًا لا يُسمح للتطبيق بالوصول إليها.';
 
   @override
+  String get otherSheetPhotosWarning =>
+      'ما زال هذا الجزء يتضمن صورًا وفيديوهات لا يُسمح للتطبيق بالوصول إليها.';
+
+  @override
+  String get otherSheetAudioWarning =>
+      'ما زال هذا الجزء يتضمن صوتًا لا يُسمح للتطبيق بالوصول إليه.';
+
+  @override
   String get otherSheetGotIt => 'فهمت';
 
   @override

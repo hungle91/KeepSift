@@ -118,6 +118,8 @@
   "otherSheetFiles": "Документы и другие файлы",
   "otherSheetNoListing": "KeepSift не запрашивает разрешение на просмотр этой части.",
   "otherSheetLimitedWarning": "Здесь всё ещё учтены фото и аудио, которые приложение не может видеть.",
+  "otherSheetPhotosWarning": "Здесь всё ещё учтены фото и видео, которые приложение не может видеть.",
+  "otherSheetAudioWarning": "Здесь всё ещё учтено аудио, которое приложение не может видеть.",
   "otherSheetGotIt": "Понятно",
   "compareTitle": "Сравнение · {position} / {total}",
   "compareTitleSingle": "Фото",

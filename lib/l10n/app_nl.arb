@@ -118,6 +118,8 @@
   "otherSheetFiles": "Documenten en andere bestanden",
   "otherSheetNoListing": "KeepSift vraagt geen toestemming om dit deel weer te geven.",
   "otherSheetLimitedWarning": "Dit deel bevat nog foto's en audio die de app niet mag zien.",
+  "otherSheetPhotosWarning": "Dit deel bevat nog foto's en video's die de app niet mag zien.",
+  "otherSheetAudioWarning": "Dit deel bevat nog audio die de app niet mag zien.",
   "otherSheetGotIt": "Begrepen",
   "compareTitle": "Vergelijken · {position} / {total}",
   "compareTitleSingle": "Foto",

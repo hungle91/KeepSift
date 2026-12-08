@@ -118,6 +118,8 @@
   "otherSheetFiles": "Documenti e altri file",
   "otherSheetNoListing": "KeepSift non chiede il permesso di elencare questa parte.",
   "otherSheetLimitedWarning": "Questa parte include ancora foto e audio che l'app non può vedere.",
+  "otherSheetPhotosWarning": "Questa parte include ancora foto e video che l'app non può vedere.",
+  "otherSheetAudioWarning": "Questa parte include ancora audio che l'app non può vedere.",
   "otherSheetGotIt": "Ho capito",
   "compareTitle": "Confronta · {position} / {total}",
   "compareTitleSingle": "Foto",

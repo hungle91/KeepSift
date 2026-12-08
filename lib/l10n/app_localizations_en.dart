@@ -550,6 +550,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'It still includes photos and audio the app is not allowed to see.';
 
   @override
+  String get otherSheetPhotosWarning =>
+      'It still includes photos and videos the app is not allowed to see.';
+
+  @override
+  String get otherSheetAudioWarning =>
+      'It still includes audio the app is not allowed to see.';
+
+  @override
   String get otherSheetGotIt => 'Got it';
 
   @override
@@ -1572,6 +1580,14 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
   @override
   String get otherSheetLimitedWarning =>
       '[Îţ šţîļļ îñçļûðéš þĥöţöš åñð åûðîö ţĥé åþþ îš ñöţ åļļöŵéð ţö šéé.~~~~~~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get otherSheetPhotosWarning =>
+      '[Îţ šţîļļ îñçļûðéš þĥöţöš åñð ṽîðéöš ţĥé åþþ îš ñöţ åļļöŵéð ţö šéé.~~~~~~~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get otherSheetAudioWarning =>
+      '[Îţ šţîļļ îñçļûðéš åûðîö ţĥé åþþ îš ñöţ åļļöŵéð ţö šéé.~~~~~~~~~~~~~~~~~]';
 
   @override
   String get otherSheetGotIt => '[Ĝöţ îţ~]';

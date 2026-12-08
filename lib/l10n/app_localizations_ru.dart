@@ -579,6 +579,14 @@ class AppLocalizationsRu extends AppLocalizations {
       'Здесь всё ещё учтены фото и аудио, которые приложение не может видеть.';
 
   @override
+  String get otherSheetPhotosWarning =>
+      'Здесь всё ещё учтены фото и видео, которые приложение не может видеть.';
+
+  @override
+  String get otherSheetAudioWarning =>
+      'Здесь всё ещё учтено аудио, которое приложение не может видеть.';
+
+  @override
   String get otherSheetGotIt => 'Понятно';
 
   @override
