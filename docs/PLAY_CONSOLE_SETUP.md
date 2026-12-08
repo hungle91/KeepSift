@@ -51,7 +51,7 @@ Kết quả: `build/app/outputs/bundle/release/app-release.aab`. Mỗi lần upl
 
 1. All apps → Create app. Tên "KeepSift", ngôn ngữ mặc định English, loại App, miễn phí (Free).
 2. Khai báo tại Dashboard → Set up your app: **Contains ads = Có**, **Target audience = 18+** (không vào chương trình Families), nhóm ứng dụng và liên hệ. Các mục còn lại (Data safety, privacy policy, quyền ảnh/video) để #85.
-3. Test and release → Testing → Internal testing → Create new release. Chọn Play App Signing (mặc định), upload `app-release.aab`, lưu và phát hành.
+3. Thử nghiệm → Thử nghiệm nội bộ (Internal testing, không phải thử nghiệm kín: track kín bắt buộc hoàn thành mọi khai báo, như dịch vụ trên nền trước dataSync, tính năng tài chính, sức khoẻ, quyền ảnh/video) → Tạo bản phát hành mới. Chọn Play App Signing (mặc định), upload `app-release.aab`, lưu và phát hành.
 4. Testers → tạo danh sách email, gán vào track Internal testing. Giữ link opt-in để cài thử.
 
 ## Bước 5. Sản phẩm `pro_lifetime`
@@ -63,16 +63,63 @@ Chỉ tạo được khi AAB đã upload có quyền `com.android.vending.BILLIN
 3. Name: "KeepSift Pro", mô tả ngắn nêu rõ mua một lần, dùng mãi.
 4. Purchase option: kiểu "Buy", đặt giá 4,99 USD và để Play quy đổi các nước. Không tạo offer, không bật consume.
 5. Activate cho purchase option.
-6. Settings → License testing: thêm email tester. Người này mua thử không bị tính tiền.
+6. Cài đặt tài khoản (trang chủ Console, ngoài app) → Cài đặt ứng dụng Play → Kiểm thử giấy phép: thêm email tester, giữ RESPOND_NORMALLY. Người này mua thử không bị tính tiền. Danh sách này khác danh sách tester của track.
+7. Mã khuyến mãi (Kiếm tiền bằng Play → Mã khuyến mãi), loại "Sản phẩm tính phí một lần", chọn `pro_lifetime`: tạo vài mã cho người xét duyệt khi nộp Production (#86). Chỉ tạo được khi sản phẩm đã có.
 
 Kiểm tra: cài từ link Internal testing bằng tài khoản tester, `ProductDetails` của `pro_lifetime` trả về giá (kiểm khi có code billing, #65 trở đi).
 
 ## Bước 6. AdMob
 
-1. AdMob → Apps → Add app → Android, chọn "No, the app isn't listed" (chưa có trên store). Tên "KeepSift". Sau khi app lên Play thì liên kết lại.
-2. Ad units → Banner, tên `banner_results`. Ad units → Interstitial, tên `interstitial_after_cleanup`.
-3. Ghi lại bốn ID bên dưới.
-4. Privacy & messaging → European regulations → Create message → GDPR (loại "Consent / Manage options / Do not consent"), áp cho app KeepSift, publish. Chỉ GDPR; bỏ qua US states.
+Menu AdMob có thể hiển thị tiếng Việt; tên tiếng Anh để đối chiếu. Làm bằng đúng Google account của Play Console.
+
+### 6.1 Lần đầu vào AdMob
+
+Chấp nhận điều khoản, chọn quốc gia và múi giờ báo cáo (không đổi được sau), tiền tệ báo cáo (USD). Hồ sơ thanh toán và PIN địa chỉ chỉ cần khi doanh thu chạm ngưỡng thanh toán, không phải bây giờ.
+
+### 6.2 Tạo app AdMob
+
+1. Menu trái → **Ứng dụng** (Apps) → **Thêm ứng dụng** (Add app).
+2. Nền tảng: **Android**.
+3. "Ứng dụng đã được liệt kê trên cửa hàng ứng dụng chưa?": **Không** (No). Sau khi app lên Play, vào cài đặt app trong AdMob và liên kết lại với Google Play.
+4. Tên ứng dụng: `KeepSift`.
+5. "Bật chỉ số người dùng" (User metrics): để mặc định; chỉ liên quan đến số liệu AdMob, không thêm SDK vào app.
+6. Bấm **Thêm ứng dụng**.
+7. Màn kế tiếp hiện **App ID** dạng `ca-app-pub-…~…`. Chép vào bảng ID. Bấm **Xong**, chưa cần thêm ad unit ở màn này.
+
+### 6.3 Tạo hai ad unit
+
+Vào app KeepSift → **Đơn vị quảng cáo** (Ad units) → **Thêm đơn vị quảng cáo** (Add ad unit).
+
+1. Banner:
+   - Chọn định dạng **Biểu ngữ** (Banner).
+   - Tên đơn vị quảng cáo: `banner_results`.
+   - Để mặc định các tuỳ chọn còn lại (không đặt giá sàn eCPM, không bật mediation).
+   - **Tạo đơn vị quảng cáo**, chép **Ad unit ID** dạng `ca-app-pub-…/…`.
+2. Interstitial:
+   - Lặp lại: **Thêm đơn vị quảng cáo** → **Trung gian** (Interstitial). Không chọn "Quảng cáo xen kẽ có tặng thưởng" (rewarded interstitial).
+   - Tên: `interstitial_after_cleanup`.
+   - Nếu có mục giới hạn tần suất hoặc phần thưởng (rewarded), bỏ qua. Tần suất ≤ 1 lần mỗi phiên do code quyết định (§8), không do AdMob.
+   - **Tạo đơn vị quảng cáo**, chép ID.
+3. Điền ba ID (App ID, hai ad unit) vào bảng cuối tài liệu.
+
+### 6.4 Thông điệp UMP (GDPR)
+
+1. Menu trái → **Quyền riêng tư và nhắn tin** (Privacy & messaging).
+2. Thẻ **Quy định của Châu Âu** (European regulations) → **Tạo thông báo** (Create message).
+3. Chọn app **KeepSift**.
+4. Loại thông báo: **Thông báo về sự đồng ý** (Consent) với các nút Đồng ý, Quản lý tuỳ chọn (Manage options), Không đồng ý (Do not consent). Trong thẻ Thiết lập: Sự đồng ý và Quản lý các lựa chọn **Đang bật**, Không đồng ý chọn phương án bật (không để trống), Đóng (không đồng ý) **Tắt**.
+5. Mục nhà cung cấp quảng cáo (ad partners): để danh sách mặc định của Google.
+6. Mục ngôn ngữ: giữ mặc định (Google đã dịch sẵn).
+7. **Xuất bản** (Publish). Trạng thái phải là **Đang hoạt động** (Published).
+8. Chỉ làm GDPR. Bỏ qua "Các quy định của tiểu bang Hoa Kỳ" (US states) và IDFA (iOS).
+
+### 6.5 Kiểm tra
+
+- Thẻ Ứng dụng liệt kê KeepSift với hai ad unit.
+- Thẻ Quyền riêng tư và nhắn tin cho thấy thông báo GDPR đang hoạt động.
+- Bảng ID cuối tài liệu đã điền đủ ba ID.
+
+Chưa thêm `google_mobile_ads`, App ID trong `AndroidManifest.xml` hay luồng UMP vào code: thuộc issue ads sau.
 
 Code dev luôn dùng test ID của Google. ID thật chỉ vào build release (#83), và `google_mobile_ads` cùng AdMob app ID trong manifest thuộc issue ads sau; thiếu AdMob app ID trong manifest thì app crash lúc khởi động.
 
@@ -82,15 +129,15 @@ ID của app và ad unit không bí mật (nằm trong APK).
 
 | Mục | ID |
 |---|---|
-| AdMob app ID | `ca-app-pub-XXXXXXXXXXXXXXXX~XXXXXXXXXX` |
-| `banner_results` | `ca-app-pub-XXXXXXXXXXXXXXXX/XXXXXXXXXX` |
-| `interstitial_after_cleanup` | `ca-app-pub-XXXXXXXXXXXXXXXX/XXXXXXXXXX` |
+| AdMob app ID | `ca-app-pub-6788084596628041~4586015095` |
+| `banner_results` | `ca-app-pub-6788084596628041/7500273848` |
+| `interstitial_after_cleanup` | `ca-app-pub-6788084596628041/8166167458` |
 | Product ID | `pro_lifetime` |
 
 Không ghi email tester, mật khẩu hay đường dẫn keystore vào đây.
 
 ## Tiêu chí hoàn thành (#64)
 
-- [ ] `pro_lifetime` active, mua thử được từ track Internal testing
-- [ ] Có AdMob app ID và hai ad unit ID (bảng trên đã điền)
-- [ ] GDPR message đã publish
+- [x] `pro_lifetime` active (lựa chọn mua `buy`, 174 quốc gia/khu vực), đã thêm license tester. Mua thử thật chỉ kiểm được khi có code billing
+- [x] Có AdMob app ID và hai ad unit ID (bảng trên đã điền)
+- [x] GDPR message đã publish (Quy định của Châu Âu: 1 đang hoạt động)
