@@ -71,6 +71,7 @@ void main() {
 
   testWidgets('the switch is saved as soon as it changes', (tester) async {
     await openOnboarding(tester, FakePermissions());
+    await tester.ensureVisible(analytics);
     await tester.tap(analytics);
     await tester.pump();
 

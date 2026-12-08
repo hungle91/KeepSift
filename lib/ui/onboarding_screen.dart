@@ -48,7 +48,7 @@ class _Onboarding extends StatelessWidget {
               child: SingleChildScrollView(
                 padding: const EdgeInsetsDirectional.fromSTEB(
                   Space.s16,
-                  Space.s8,
+                  Space.s24 * 2,
                   Space.s16,
                   Space.s16,
                 ),
