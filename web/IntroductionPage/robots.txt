@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://keepsift.xocami.com/sitemap.xml

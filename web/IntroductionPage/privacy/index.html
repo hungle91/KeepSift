@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+      // Hide the English text while another language loads, at most 300 ms.
+      (function () {
+        var p = new URLSearchParams(location.search).get('lang');
+        if (p && !/^en([-_]|$)/i.test(p)) {
+          var d = document.documentElement;
+          d.classList.add('i18n-wait');
+          setTimeout(function () { d.classList.remove('i18n-wait'); }, 300);
+        }
+      })();
+    </script>
+    <title>KeepSift Privacy Policy – KeepSift</title>
+    <meta name="description" content="KeepSift shows what fills your Android phone, finds duplicate photos and bursts, previews the space you will free, then cleans up with a reason for every pick. Offline, no account." data-i18n-attr="content:meta.description">
+    <meta name="theme-color" content="#0d0e13">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="KeepSift">
+    <meta property="og:title" content="KeepSift Privacy Policy – KeepSift">
+    <meta property="og:description" content="KeepSift shows what fills your Android phone, finds duplicate photos and bursts, previews the space you will free, then cleans up with a reason for every pick. Offline, no account." data-i18n-attr="content:meta.description">
+    <meta property="og:url" content="https://keepsift.xocami.com/privacy/">
+    <link rel="canonical" href="https://keepsift.xocami.com/privacy/">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="stylesheet" href="/assets/css/site.css">
+    <script type="module" src="/assets/js/i18n.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main" data-i18n="nav.skip">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="/" data-local>
+        <img src="/assets/img/logo.webp" alt="" width="36" height="36">
+        <span>KeepSift</span>
+      </a>
+      <label class="lang">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95a15.65 15.65 0 00-1.38-3.56A8.03 8.03 0 0118.92 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.987 7.987 0 015.08 16zm2.95-8H5.08a7.987 7.987 0 014.33-3.56A15.65 15.65 0 008.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2s.07-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 01-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></svg>
+        <span class="sr-only" data-i18n="nav.language">Language</span>
+        <select class="lang-select">
+          <option value="en" lang="en" dir="ltr">English</option>
+          <option value="vi" lang="vi" dir="ltr">Tiếng Việt</option>
+          <option value="zh" lang="zh-Hans" dir="ltr">简体中文</option>
+          <option value="zh_TW" lang="zh-Hant-TW" dir="ltr">繁體中文</option>
+          <option value="ja" lang="ja" dir="ltr">日本語</option>
+          <option value="ko" lang="ko" dir="ltr">한국어</option>
+          <option value="es" lang="es" dir="ltr">Español</option>
+          <option value="fr" lang="fr" dir="ltr">Français</option>
+          <option value="de" lang="de" dir="ltr">Deutsch</option>
+          <option value="pt" lang="pt" dir="ltr">Português</option>
+          <option value="ru" lang="ru" dir="ltr">Русский</option>
+          <option value="ar" lang="ar" dir="rtl">العربية</option>
+          <option value="hi" lang="hi" dir="ltr">हिन्दी</option>
+          <option value="id" lang="id" dir="ltr">Bahasa Indonesia</option>
+          <option value="th" lang="th" dir="ltr">ไทย</option>
+          <option value="ms" lang="ms" dir="ltr">Bahasa Melayu</option>
+          <option value="it" lang="it" dir="ltr">Italiano</option>
+          <option value="tr" lang="tr" dir="ltr">Türkçe</option>
+          <option value="pl" lang="pl" dir="ltr">Polski</option>
+          <option value="nl" lang="nl" dir="ltr">Nederlands</option>
+        </select>
+      </label>
+    </header>
+    <main id="main" tabindex="-1">
+      <div class="legal">
+        <a class="text-link back" href="/" data-local><span aria-hidden="true" class="arrow">←</span> <span data-i18n="legal.back">Back to KeepSift</span></a>
+        <h1 data-legal-title>KeepSift Privacy Policy</h1>
+        <article class="prose" data-legal="privacy">
+<p>Last updated: 8 December 2026</p>
+<p>KeepSift is an Android app that shows what fills your phone's storage, finds duplicate and similar photos, and helps you free space. This policy explains what data the app handles, what leaves your phone, and the choices you have. It is available in 20 languages; the English version is the authoritative one.</p>
+<h2>Short version</h2>
+<ul>
+<li>Your photos, videos, audio files and their hashes are analyzed on your phone and are never uploaded.</li>
+<li>There is no account and no sign-in. We run no servers of our own.</li>
+<li>Data leaves your phone only through Google services: ads in the free version, Google Play purchases, and, only if you turn on &quot;Send anonymous data&quot;, usage statistics and crash reports.</li>
+<li>You can turn &quot;Send anonymous data&quot; off at any time in Settings, and change your ad choices in Settings › &quot;Ad privacy choices&quot; where it is shown.</li>
+</ul>
+<h2>1. Who we are</h2>
+<p>KeepSift is published by Xocami Studio, the trading name of Lê Viết Hùng, an individual developer based in Vietnam. Lê Viết Hùng is the controller of the personal data described in this policy (&quot;we&quot;, &quot;us&quot;).</p>
+<p>Contact: <a href="mailto:support@xocami.com">support@xocami.com</a></p>
+<h2>2. Data that stays on your phone</h2>
+<h3>2.1 Permissions</h3>
+<ul>
+<li><strong>Photos and videos.</strong> Needed to measure the space they take, list videos by size, and find duplicate and similar photos. On Android 14 and later you can allow only selected photos; the app then works with those only. On Android 11 and 12 the app asks for storage access instead, which it uses only for media files.</li>
+<li><strong>Audio.</strong> Asked only when you open the Audio category.</li>
+<li><strong>Notifications.</strong> Asked only when you tap the button on the scan screen, to show scan progress.</li>
+</ul>
+<p>The app reads files only through Android's media library (MediaStore). It does not ask for access to all files, your location, the location stored in photos, your contacts or your accounts.</p>
+<h3>2.2 What the app stores on your phone</h3>
+<ul>
+<li>An index of your media: the media library ID, type, size, width and height, dates, album and folder name, and whether an item is a favorite or a screenshot.</li>
+<li>Hashes of photos (SHA-1 checksums and perceptual hashes), with sharpness and brightness values, used to find duplicate and similar photos.</li>
+<li>Groups of duplicate photos, the photo suggested to keep, and the reason for the suggestion.</li>
+<li>Cleanup history: date, action, number of items and size.</li>
+<li>Settings: whether you have seen the welcome screen, the &quot;Send anonymous data&quot; switch, whether KeepSift Pro is unlocked, your language choice, and the consent choices kept by Google's consent form.</li>
+</ul>
+<p>None of this is sent to us or to anyone else. The index, hashes, groups and cleanup history are excluded from Android backup. If backup is on for your device, Android may back up the settings to your Google account under Google's terms.</p>
+<h3>2.3 Deleting files</h3>
+<p>&quot;Move to trash&quot; moves files to Android's system trash, which keeps them for up to 30 days; they still take space there. &quot;Delete for good&quot; deletes files permanently. Both actions need your confirmation in an Android dialog.</p>
+<p>Uninstalling the app, or clearing its storage in Android settings, deletes all the data the app stores on your phone. It does not delete your photos, videos or audio files.</p>
+<h2>3. Data that leaves your phone</h2>
+<h3>3.1 Ads in the free version (Google AdMob)</h3>
+<p>The free version shows banner ads on some screens, such as scan results, and at most one full-screen ad per session after you finish a cleanup. Ads never appear while a scan or cleanup is running. With KeepSift Pro the app does not load ads.</p>
+<p>To show ads, Google AdMob collects data from your device: IP address (from which an approximate location can be inferred), advertising ID and app set ID, interactions with ads, and diagnostic and crash data of the ads software. Google uses this data to show and measure ads, to prevent fraud and, where you allow it, to personalize ads. Google acts as an independent controller of this data. See <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses information from apps that use its services</a>.</p>
+<p>Your choices:</p>
+<ul>
+<li><strong>European Economic Area, United Kingdom and Switzerland.</strong> Google's consent form asks for your choice before ads use your data. If you do not consent, Google may show limited or non-personalized ads. You can change your choice in Settings › &quot;Ad privacy choices&quot;.</li>
+<li><strong>US states with privacy laws.</strong> Google's form lets you opt out of the &quot;sale&quot; or &quot;sharing&quot; of your data for personalized ads. Open it in Settings › &quot;Ad privacy choices&quot;.</li>
+<li><strong>Everywhere.</strong> In your phone's Android settings you can delete or reset your advertising ID, which stops ad personalization based on it.</li>
+</ul>
+<p>The app starts the ads service only after it has checked your consent status.</p>
+<h3>3.2 Purchases (Google Play)</h3>
+<p>KeepSift Pro is sold through Google Play. Google processes the payment and your Google account details under the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>; we never receive your payment card details. The app asks Google Play on your phone whether you own Pro and saves the answer on the phone. Google gives us limited order information, such as the order number, date, price and country, which we use only to handle refunds and keep accounting records.</p>
+<h3>3.3 Usage statistics and crash reports (Google Firebase), only if you turn them on</h3>
+<p>The &quot;Send anonymous data&quot; switch is off by default. You can turn it on or off on the welcome screen and in Settings. While it is off, the app sends no usage statistics or crash reports.</p>
+<p>While it is on, the app sends:</p>
+<ul>
+<li><strong>Usage events (Google Analytics for Firebase):</strong> scan started and finished (with item counts and duration in ranges), number of duplicate groups found (in ranges), size of a selection (in ranges), cleanup confirmed (action and item count in ranges), restore from trash, KeepSift Pro screen opened (from where), purchase completed, ad shown (type), and the app language. Analytics also records automatic events, such as first open, session start, app update, in-app purchase and engagement time, with device model, Android version, app version and country or region.</li>
+<li><strong>Crash reports (Firebase Crashlytics):</strong> what went wrong in the code, device model, Android version, app version, free memory and storage, and the time of the crash.</li>
+</ul>
+<p>Both services use random IDs created for each installation of the app. The data is not linked to your name or email address, but because of these IDs it is pseudonymous rather than fully anonymous. The app never sends file names, folder paths, photos, hashes, location or your advertising ID through these services.</p>
+<p>Google processes this data as our service provider. We have turned off the Google Analytics settings that would let Google use the data for its own purposes, and turned off Google signals. Turning the switch off stops sending from that moment.</p>
+<h3>3.4 Emails you send us</h3>
+<p>If you email us, for example with &quot;Report a translation error&quot; (which fills in the app language and version), we receive your email address and what you write. We use it only to answer you and fix problems.</p>
+<h2>4. Legal bases (European Economic Area, United Kingdom and Switzerland)</h2>
+<ul>
+<li><strong>Consent:</strong> usage statistics and crash reports; personalized ads and storing or reading ad data on your device, through Google's consent form. You can withdraw consent at any time, as described above.</li>
+<li><strong>Legitimate interests:</strong> showing limited or non-personalized ads to fund the free version, preventing ad fraud, and answering your emails.</li>
+<li><strong>Contract:</strong> selling KeepSift Pro and restoring your purchase.</li>
+<li><strong>Legal obligation:</strong> keeping accounting records of purchases.</li>
+</ul>
+<h2>5. Who receives data</h2>
+<p>We do not sell your data for money. Data leaves your phone only to Google, for the purposes in section 3: Google AdMob and Google Play as independent controllers, and Google Firebase as our service provider. We may disclose data if the law requires it.</p>
+<h2>6. International transfers</h2>
+<p>Google processes data on servers in the United States and other countries. Where the law requires, these transfers rely on safeguards such as standard contractual clauses. Emails you send us are processed in Vietnam.</p>
+<h2>7. How long data is kept</h2>
+<table>
+<thead><tr><th>Data</th><th>Kept</th></tr></thead>
+<tbody>
+<tr><td>Data on your phone (section 2)</td><td>Until you delete it, clear the app's storage or uninstall the app</td></tr>
+<tr><td>Usage events (Analytics)</td><td>2 months; summary reports without IDs may be kept longer</td></tr>
+<tr><td>Crash reports (Crashlytics)</td><td>90 days</td></tr>
+<tr><td>Ad data (AdMob)</td><td>Under Google's policies</td></tr>
+<tr><td>Order information</td><td>As long as accounting and tax law requires</td></tr>
+<tr><td>Emails</td><td>As long as needed to handle your request</td></tr>
+</tbody>
+</table>
+<h2>8. Your rights</h2>
+<p>Depending on where you live, you may have the right to access, correct or delete your personal data, to restrict or object to its processing, to data portability, and to withdraw consent. To use them, email us.</p>
+<p>Because the app has no account, we hold almost nothing that identifies you, and we may not be able to find the data that relates to you in Google's services. The controls that work right away are on your phone: the &quot;Send anonymous data&quot; switch, &quot;Ad privacy choices&quot;, your Android advertising ID settings, and uninstalling the app.</p>
+<p>We answer within the time the applicable law sets.</p>
+<h3>European Economic Area, United Kingdom and Switzerland</h3>
+<p>You also have the right to lodge a complaint with your data protection authority.</p>
+<h3>US states with privacy laws</h3>
+<p>Residents of California and other states with privacy laws may have the right to know what personal information is collected, to delete and correct it, and to opt out of its &quot;sale&quot;, &quot;sharing&quot; or use for targeted advertising. We do not sell personal information for money, but personalized ads in the free version may count as &quot;selling&quot;, &quot;sharing&quot; or targeted advertising under these laws. To opt out, use Settings › &quot;Ad privacy choices&quot; where it is shown, or delete your advertising ID in Android settings. We will not treat you differently for using these rights. You may use an authorized agent.</p>
+<p>In the last 12 months, the categories of personal information collected through the app were: identifiers (advertising ID, app set ID, installation IDs, IP address); internet or other network activity (interactions with the app and with ads); approximate location (from the IP address); and commercial information (purchase of KeepSift Pro). They come from your device and from Google Play, for the purposes in section 3. We do not knowingly sell or share the personal information of people under 16.</p>
+<h3>Vietnam</h3>
+<p>Under the Law on Personal Data Protection No. 91/2025/QH15 and Decree No. 356/2025/ND-CP, you have the right to be informed, to give and withdraw consent, to access, correct and delete your data, to restrict and object to processing, and to complain and seek remedies.</p>
+<h3>Other countries</h3>
+<p>You may have rights under your local law. Email us and we will help.</p>
+<h2>9. Children</h2>
+<p>KeepSift is not intended for children. We do not knowingly collect personal data from children under 13 (under 16 in the European Economic Area). If you believe a child has sent us data, email us and we will delete it.</p>
+<h2>10. Security</h2>
+<p>Photo analysis runs on your phone, inside Android's app sandbox. Data sent to Google travels over encrypted connections. We run no servers of our own that could be breached. No system is perfectly secure, but we keep the data that leaves your phone to the minimum described here.</p>
+<h2>11. Changes to this policy</h2>
+<p>When we change this policy, we post the new version at the same address with a new date. If a change needs your new consent, for example because the app would start collecting a new kind of data, the app will ask you before collecting it.</p>
+<h2>12. Contact</h2>
+<p>Questions or requests: <a href="mailto:support@xocami.com">support@xocami.com</a></p>
+<p>See also the <a href="/terms/?lang=en">Terms of Use</a>.</p>
+        </article>
+      </div>
+
+    </main>
+    <footer class="site-footer">
+      <div class="footer-brand">
+        <a class="brand" href="/" data-local>
+          <img src="/assets/img/logo.webp" alt="" width="36" height="36" loading="lazy">
+          <span>KeepSift</span>
+        </a>
+        <p data-i18n="footer.studio">Made by Xocami Studio</p>
+      </div>
+      <nav class="footer-links">
+        <a href="mailto:support@xocami.com" class="support"><span data-i18n="footer.support">Support</span> <span dir="ltr">support@xocami.com</span></a>
+        <a href="/privacy/" data-local><span data-i18n="nav.privacy">Privacy</span></a>
+        <a href="/terms/" data-local><span data-i18n="nav.terms">Terms</span></a>
+      </nav>
+      <label class="lang">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95a15.65 15.65 0 00-1.38-3.56A8.03 8.03 0 0118.92 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.987 7.987 0 015.08 16zm2.95-8H5.08a7.987 7.987 0 014.33-3.56A15.65 15.65 0 008.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2s.07-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 01-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></svg>
+        <span class="sr-only" data-i18n="nav.language">Language</span>
+        <select class="lang-select">
+          <option value="en" lang="en" dir="ltr">English</option>
+          <option value="vi" lang="vi" dir="ltr">Tiếng Việt</option>
+          <option value="zh" lang="zh-Hans" dir="ltr">简体中文</option>
+          <option value="zh_TW" lang="zh-Hant-TW" dir="ltr">繁體中文</option>
+          <option value="ja" lang="ja" dir="ltr">日本語</option>
+          <option value="ko" lang="ko" dir="ltr">한국어</option>
+          <option value="es" lang="es" dir="ltr">Español</option>
+          <option value="fr" lang="fr" dir="ltr">Français</option>
+          <option value="de" lang="de" dir="ltr">Deutsch</option>
+          <option value="pt" lang="pt" dir="ltr">Português</option>
+          <option value="ru" lang="ru" dir="ltr">Русский</option>
+          <option value="ar" lang="ar" dir="rtl">العربية</option>
+          <option value="hi" lang="hi" dir="ltr">हिन्दी</option>
+          <option value="id" lang="id" dir="ltr">Bahasa Indonesia</option>
+          <option value="th" lang="th" dir="ltr">ไทย</option>
+          <option value="ms" lang="ms" dir="ltr">Bahasa Melayu</option>
+          <option value="it" lang="it" dir="ltr">Italiano</option>
+          <option value="tr" lang="tr" dir="ltr">Türkçe</option>
+          <option value="pl" lang="pl" dir="ltr">Polski</option>
+          <option value="nl" lang="nl" dir="ltr">Nederlands</option>
+        </select>
+      </label>
+      <p class="rights" data-i18n="footer.rights">© 2026 Xocami Studio</p>
+    </footer>
+  </body>
+</html>

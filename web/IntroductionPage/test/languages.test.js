@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { LANGUAGES, resolveLang } from '../src/i18n/languages.js';
+import { LANGUAGES, resolveLang } from '../assets/js/languages.js';
 
 test('lists the 20 app languages, English first', () => {
   assert.equal(LANGUAGES.length, 20);

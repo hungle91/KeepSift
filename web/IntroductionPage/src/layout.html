@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+      // Hide the English text while another language loads, at most 300 ms.
+      (function () {
+        var p = new URLSearchParams(location.search).get('lang');
+        if (p && !/^en([-_]|$)/i.test(p)) {
+          var d = document.documentElement;
+          d.classList.add('i18n-wait');
+          setTimeout(function () { d.classList.remove('i18n-wait'); }, 300);
+        }
+      })();
+    </script>
+    {{TITLE}}
+    <meta name="description" content="" data-i18n-attr="content:meta.description">
+    <meta name="theme-color" content="#0d0e13">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="KeepSift">
+    <meta property="og:title" content="{{OG_TITLE}}">
+    <meta property="og:description" content="" data-i18n-attr="content:meta.description">
+    <meta property="og:url" content="{{URL}}">
+    <link rel="canonical" href="{{URL}}">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="stylesheet" href="/assets/css/site.css">
+    <script type="module" src="/assets/js/i18n.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main" data-i18n="nav.skip"></a>
+    <header class="site-header">
+      <a class="brand" href="/" data-local>
+        <img src="/assets/img/logo.webp" alt="" width="36" height="36">
+        <span>KeepSift</span>
+      </a>
+      {{LANG_SELECT}}
+    </header>
+    <main id="main" tabindex="-1">
+{{BODY}}
+    </main>
+    <footer class="site-footer">
+      <div class="footer-brand">
+        <a class="brand" href="/" data-local>
+          <img src="/assets/img/logo.webp" alt="" width="36" height="36" loading="lazy">
+          <span>KeepSift</span>
+        </a>
+        <p data-i18n="footer.studio"></p>
+      </div>
+      <nav class="footer-links">
+        <a href="mailto:{{SUPPORT_EMAIL}}" class="support"><span data-i18n="footer.support"></span> <span dir="ltr">{{SUPPORT_EMAIL}}</span></a>
+        <a href="/privacy/" data-local><span data-i18n="nav.privacy"></span></a>
+        <a href="/terms/" data-local><span data-i18n="nav.terms"></span></a>
+      </nav>
+      {{LANG_SELECT}}
+      <p class="rights" data-i18n="footer.rights"></p>
+    </footer>
+  </body>
+</html>

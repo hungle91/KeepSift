@@ -163,7 +163,7 @@ void main() {
     await tester.tap(policy);
     await tester.pump();
 
-    expect(opened, [Uri.parse('https://keepsift.xocami.com/privacy?lang=en')]);
+    expect(opened, [Uri.parse('https://keepsift.xocami.com/privacy/?lang=en')]);
     expect(banner, findsNothing);
   });
 
