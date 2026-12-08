@@ -51,6 +51,7 @@ cd android && ./gradlew :app:testDebugUnitTest --tests "*DHashCalibration*" -Pda
 flutter analyze                                 # excludes android/**
 flutter test
 flutter test test/logic/what_if_test.dart       # one file
+flutter test test/golden --update-goldens       # after a UI or ARB change moves a screen; review the PNG diff, then commit (§16.8)
 flutter test --plain-name "Arabic is right-to-left"   # one test
 flutter run
 flutter run --dart-define=PSEUDO_LOCALE=true    # debug only: pseudo-locale (§16.8)
