@@ -129,8 +129,8 @@ Tính năng: F01, F02, F04, F74. Mockup: [s01-onboarding.html](prototype/s01-onb
 
 - **Bố cục:** biểu tượng và tiêu đề; thẻ 3 ý (vì sao cần quyền, ảnh không rời máy, người dùng quyết định xoá gì); công tắc "Gửi dữ liệu ẩn danh" mặc định tắt; liên kết chính sách; cuối màn "Để sau" và "Cho phép xem ảnh và video".
 - **Trạng thái:** một trạng thái. Loading là hộp thoại hệ thống; từ chối thì sang S02 "chưa có quyền"; không có trạng thái rỗng hay lỗi.
-- **Tương tác:** đồng ý quyền, rồi biểu mẫu UMP (EU/UK, giao diện của Google), rồi S02. "Để sau": S02 chưa có quyền.
-- **Lưu trữ** `[DECISION]`: công tắc lưu ngay khi gạt; cờ "đã xem onboarding" chỉ đặt khi bấm một trong hai nút, nên thoát app giữa chừng thì lần sau vẫn hiện S01. Hộp thoại quyền bị từ chối hay lỗi vẫn sang S02. S01 thay S02 làm màn đầu (`pushReplacement`), nên Back từ S02 không về S01. Bước UMP chưa có (chờ issue quảng cáo); URL chính sách là hằng `privacyPolicyUrl` còn là placeholder.
+- **Tương tác:** đồng ý quyền rồi sang S02; biểu mẫu UMP (EU/UK, giao diện của Google) hiện trên S02, không trên S01. "Để sau": S02 chưa có quyền.
+- **Lưu trữ** `[DECISION]`: công tắc lưu ngay khi gạt; cờ "đã xem onboarding" chỉ đặt khi bấm một trong hai nút, nên thoát app giữa chừng thì lần sau vẫn hiện S01. Hộp thoại quyền bị từ chối hay lỗi vẫn sang S02. S01 thay S02 làm màn đầu (`pushReplacement`), nên Back từ S02 không về S01. UMP không chạy trên S01: `AdsService.start` chạy sau khung đầu của `AppShell` (S02), sau cả "Cho phép" lẫn "Để sau", và ở mỗi lần mở app (#65); URL chính sách là hằng `privacyPolicyUrl` còn là placeholder.
 
 ## S03 – Đang quét
 
@@ -277,7 +277,7 @@ Tính năng: F27, F52, F72, F74, F81. Mockup: [s17-settings.html](prototype/s17-
 
 - **Bố cục:** Pro và khôi phục mua; Ngôn ngữ; Độ nhạy (Pro, GĐ 1.5); Nhắc dọn (GĐ 2); Lịch sử dọn; Gửi dữ liệu ẩn danh; Lựa chọn quảng cáo (chỉ khi UMP yêu cầu, ẩn với Pro); Chính sách; Báo lỗi bản dịch.
 - **Trạng thái:** offline khi mở liên kết thì hiện banner. Không có loading, rỗng.
-- **Bản MVP (#60, #61, #62):** chỉ hiện các mục đã phát hành: Ngôn ngữ, Lịch sử dọn, Gửi dữ liệu ẩn danh, Chính sách, Báo lỗi bản dịch. Mục của giai đoạn sau không hiện, không có "sắp ra mắt". Dòng Ngôn ngữ có dòng phụ "Theo hệ thống" hoặc tên bản địa của ngôn ngữ đang chọn, mở S18. Công tắc dùng chung giá trị với S01. Offline: không mở liên kết, hiện banner với "Thử lại"; banner mất khi mở được hoặc khi app resume mà đã có mạng.
+- **Bản MVP (#60, #61, #62, #65):** chỉ hiện các mục đã phát hành: Ngôn ngữ, Lịch sử dọn, Gửi dữ liệu ẩn danh, Lựa chọn quảng cáo (chỉ khi UMP báo `required`), Chính sách, Báo lỗi bản dịch. Mục của giai đoạn sau không hiện, không có "sắp ra mắt". Dòng Ngôn ngữ có dòng phụ "Theo hệ thống" hoặc tên bản địa của ngôn ngữ đang chọn, mở S18. Công tắc dùng chung giá trị với S01. Offline: không mở liên kết, hiện banner với "Thử lại"; banner mất khi mở được hoặc khi app resume mà đã có mạng. "Lựa chọn quảng cáo" mở biểu mẫu quyền riêng tư của UMP (cập nhật trạng thái UMP trước, vì lần cập nhật lúc mở app có thể đã lỗi do offline), không dòng phụ; offline thì hiện banner riêng như Chính sách (mockup "Offline: lựa chọn quảng cáo"). Đóng biểu mẫu thì đọc lại trạng thái UMP, nên đồng ý ở đó sẽ khởi tạo ads. Ẩn với Pro thuộc #66.
 - **Tương tác:** "Báo lỗi bản dịch" mở app email (`mailto:`) soạn sẵn tiêu đề và thân thư: ba dòng để người dùng điền (màn hình, chữ bị sai, nên sửa thành) rồi ngôn ngữ app (bản dịch đang hiện, như `vi`, `zh_Hant_TW`) và phiên bản (`versionName (versionCode)`). Không cần mạng nên không có banner offline; máy không có app email thì không có gì xảy ra. `[DECISION]` Không gửi khoá chuỗi: app không biết chuỗi người dùng đang thấy ứng với khoá ARB nào, muốn biết phải bọc mọi `Text`; người dùng chép chữ sai hoặc đính ảnh chụp màn hình là đủ để tìm khoá (#62).
 - **Nhắc dọn** (GĐ 2): bật lần đầu xin quyền thông báo. Từ chối thì công tắc vẫn tắt, banner kèm "Mở cài đặt".
 

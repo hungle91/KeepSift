@@ -209,6 +209,8 @@
   "historyErrorTitle": "Kan de geschiedenis niet lezen",
   "historyErrorBody": "Je foto’s zijn niet aangetast.",
   "settingsPolicyOffline": "Geen netwerk, dus het privacybeleid kan nog niet worden geopend.",
+  "settingsAdChoices": "Privacykeuzes voor advertenties",
+  "settingsAdChoicesOffline": "Geen netwerk, dus de privacykeuzes voor advertenties openen nog niet.",
   "languageTitle": "Taal",
   "languageSystem": "Systeemstandaard",
   "translationReportTitle": "Vertaalfout melden",

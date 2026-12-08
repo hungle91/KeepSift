@@ -936,6 +936,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsPolicyOffline => '네트워크에 연결되지 않아 개인정보 처리방침을 열 수 없습니다.';
 
   @override
+  String get settingsAdChoices => '광고 개인정보 선택';
+
+  @override
+  String get settingsAdChoicesOffline => '네트워크에 연결되지 않아 광고 개인정보 선택을 열 수 없습니다.';
+
+  @override
   String get languageTitle => '언어';
 
   @override

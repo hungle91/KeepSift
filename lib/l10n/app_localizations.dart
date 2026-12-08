@@ -1403,6 +1403,18 @@ abstract class AppLocalizations {
   /// **'No network, so the privacy policy can’t open yet.'**
   String get settingsPolicyOffline;
 
+  /// Settings row that opens Google's ad consent form (UMP privacy options); shown only to users in regions that require it. Wraps. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad privacy choices'**
+  String get settingsAdChoices;
+
+  /// Notice on the settings screen when the ad privacy choices cannot open because the phone has no network; a Try again button sits under it. Wraps. Max 80 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'No network, so ad privacy choices can’t open yet.'**
+  String get settingsAdChoicesOffline;
+
   /// Settings row, and title of the screen it opens, where the user picks the app language. Max 30 characters.
   ///
   /// In en, this message translates to:

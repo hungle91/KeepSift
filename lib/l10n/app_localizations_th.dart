@@ -958,6 +958,13 @@ class AppLocalizationsTh extends AppLocalizations {
       'ไม่มีเครือข่าย จึงยังเปิดนโยบายความเป็นส่วนตัวไม่ได้';
 
   @override
+  String get settingsAdChoices => 'ตัวเลือกความเป็นส่วนตัวของโฆษณา';
+
+  @override
+  String get settingsAdChoicesOffline =>
+      'ไม่มีเครือข่าย จึงยังเปิดตัวเลือกความเป็นส่วนตัวของโฆษณาไม่ได้';
+
+  @override
   String get languageTitle => 'ภาษา';
 
   @override

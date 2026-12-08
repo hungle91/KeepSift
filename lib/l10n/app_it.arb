@@ -209,6 +209,8 @@
   "historyErrorTitle": "Impossibile leggere la cronologia",
   "historyErrorBody": "Le tue foto non sono state toccate.",
   "settingsPolicyOffline": "Nessuna rete, quindi l’informativa sulla privacy non si apre.",
+  "settingsAdChoices": "Scelte sulla privacy degli annunci",
+  "settingsAdChoicesOffline": "Nessuna rete, quindi le scelte sulla privacy degli annunci non si aprono.",
   "languageTitle": "Lingua",
   "languageSystem": "Predefinita di sistema",
   "translationReportTitle": "Segnala un errore di traduzione",

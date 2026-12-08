@@ -1126,6 +1126,13 @@ class AppLocalizationsAr extends AppLocalizations {
       'لا يوجد اتصال بالشبكة، لذا تعذّر فتح سياسة الخصوصية.';
 
   @override
+  String get settingsAdChoices => 'خيارات خصوصية الإعلانات';
+
+  @override
+  String get settingsAdChoicesOffline =>
+      'لا يوجد اتصال بالشبكة، لذا تعذّر فتح خيارات خصوصية الإعلانات.';
+
+  @override
   String get languageTitle => 'اللغة';
 
   @override

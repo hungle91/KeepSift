@@ -209,6 +209,8 @@
   "historyErrorTitle": "Verlauf konnte nicht gelesen werden",
   "historyErrorBody": "Deine Fotos sind nicht betroffen.",
   "settingsPolicyOffline": "Kein Netz, daher lässt sich die Datenschutzerklärung nicht öffnen.",
+  "settingsAdChoices": "Datenschutzoptionen für Werbung",
+  "settingsAdChoicesOffline": "Kein Netz, daher lassen sich die Datenschutzoptionen für Werbung nicht öffnen.",
   "languageTitle": "Sprache",
   "languageSystem": "Systemsprache",
   "translationReportTitle": "Übersetzungsfehler melden",

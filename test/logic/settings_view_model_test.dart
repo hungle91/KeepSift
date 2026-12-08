@@ -78,7 +78,7 @@ void main() {
     await model.openPolicy();
 
     expect(opened, [Uri.parse(privacyPolicyUrl)]);
-    expect(model.policyOffline, isFalse);
+    expect(model.offline, isNull);
   });
 
   test('a phone with no browser leaves the page as it was', () async {
@@ -86,7 +86,7 @@ void main() {
     final model = build();
     await model.openPolicy();
 
-    expect(model.policyOffline, isFalse);
+    expect(model.offline, isNull);
   });
 
   test('offline opens nothing and shows the banner', () async {
@@ -95,7 +95,7 @@ void main() {
     await model.openPolicy();
 
     expect(opened, isEmpty);
-    expect(model.policyOffline, isTrue);
+    expect(model.offline, OfflineLink.policy);
   });
 
   test('retry with a network opens the policy and clears the banner', () async {
@@ -106,7 +106,7 @@ void main() {
     await model.openPolicy();
 
     expect(opened, hasLength(1));
-    expect(model.policyOffline, isFalse);
+    expect(model.offline, isNull);
   });
 
   test(
@@ -118,7 +118,7 @@ void main() {
       online = true;
       await model.recheck();
 
-      expect(model.policyOffline, isFalse);
+      expect(model.offline, isNull);
       expect(opened, isEmpty);
     },
   );
@@ -128,7 +128,7 @@ void main() {
     final model = build();
     await model.recheck();
 
-    expect(model.policyOffline, isFalse);
+    expect(model.offline, isNull);
   });
 
   test(

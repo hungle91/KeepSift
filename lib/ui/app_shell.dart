@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../l10n/app_localizations.dart';
+import '../logic/ads_service.dart';
 import '../logic/scan_view_model.dart';
 import '../logic/trash_view_model.dart';
 import 'home_screen.dart';
@@ -47,7 +48,11 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    WidgetsBinding.instance.addPostFrameCallback((_) => _openScanIfAsked());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _openScanIfAsked();
+      // UMP only once S02 shows, never over S01 or the permission dialog (§7.1).
+      unawaited(context.read<AdsService?>()?.start());
+    });
     if (_tab == AppShell.trashTab) _readTrash();
   }
 

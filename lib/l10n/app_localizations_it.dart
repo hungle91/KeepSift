@@ -1054,6 +1054,13 @@ class AppLocalizationsIt extends AppLocalizations {
       'Nessuna rete, quindi l’informativa sulla privacy non si apre.';
 
   @override
+  String get settingsAdChoices => 'Scelte sulla privacy degli annunci';
+
+  @override
+  String get settingsAdChoicesOffline =>
+      'Nessuna rete, quindi le scelte sulla privacy degli annunci non si aprono.';
+
+  @override
   String get languageTitle => 'Lingua';
 
   @override

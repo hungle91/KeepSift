@@ -1074,6 +1074,13 @@ class AppLocalizationsRu extends AppLocalizations {
       'Нет сети, поэтому политику конфиденциальности пока не открыть.';
 
   @override
+  String get settingsAdChoices => 'Настройки конфиденциальности рекламы';
+
+  @override
+  String get settingsAdChoicesOffline =>
+      'Нет сети, поэтому настройки конфиденциальности рекламы пока не открыть.';
+
+  @override
   String get languageTitle => 'Язык';
 
   @override

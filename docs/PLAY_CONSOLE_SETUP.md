@@ -119,9 +119,7 @@ Vào app KeepSift → **Đơn vị quảng cáo** (Ad units) → **Thêm đơn v
 - Thẻ Quyền riêng tư và nhắn tin cho thấy thông báo GDPR đang hoạt động.
 - Bảng ID cuối tài liệu đã điền đủ ba ID.
 
-Chưa thêm `google_mobile_ads`, App ID trong `AndroidManifest.xml` hay luồng UMP vào code: thuộc issue ads sau.
-
-Code dev luôn dùng test ID của Google. ID thật chỉ vào build release (#83), và `google_mobile_ads` cùng AdMob app ID trong manifest thuộc issue ads sau; thiếu AdMob app ID trong manifest thì app crash lúc khởi động.
+`google_mobile_ads`, AdMob app ID trong manifest và luồng UMP đã có (#65). App ID đi qua `manifestPlaceholders["admobAppId"]` trong `android/app/build.gradle.kts`: debug dùng test App ID của Google `ca-app-pub-3940256099942544~3347511713`, release dùng ID thật. Thiếu AdMob app ID trong manifest thì app crash lúc khởi động. Ad unit luôn là test ID khi dev; ID thật chỉ vào build release (#68, #69, #83). Nếu biểu mẫu GDPR không hiện với test App ID thì debug chuyển sang App ID thật, ad unit giữ test ID `[HYP]`, chưa thử trên máy.
 
 ## ID đã tạo (điền sau khi tạo xong)
 

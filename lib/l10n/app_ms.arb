@@ -209,6 +209,8 @@
   "historyErrorTitle": "Tidak dapat membaca sejarah",
   "historyErrorBody": "Foto anda tidak terjejas.",
   "settingsPolicyOffline": "Tiada rangkaian, jadi dasar privasi belum dapat dibuka.",
+  "settingsAdChoices": "Pilihan privasi iklan",
+  "settingsAdChoicesOffline": "Tiada rangkaian, jadi pilihan privasi iklan belum dapat dibuka.",
   "languageTitle": "Bahasa",
   "languageSystem": "Lalai sistem",
   "translationReportTitle": "Laporkan ralat terjemahan",

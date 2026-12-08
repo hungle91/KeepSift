@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'data/cleanup_repository.dart';
+import 'data/consent_client.dart';
 import 'data/core_api.g.dart';
 import 'data/history_repository.dart';
 import 'data/locale_repository.dart';
@@ -13,6 +14,7 @@ import 'data/scan_repository.dart';
 import 'data/settings_repository.dart';
 import 'data/storage_repository.dart';
 import 'l10n/app_localizations.dart';
+import 'logic/ads_service.dart';
 import 'logic/app_languages.dart';
 import 'logic/category_view_model.dart';
 import 'logic/locale_view_model.dart';
@@ -55,6 +57,7 @@ class KeepSiftApp extends StatelessWidget {
     this.settings,
     this.locales,
     this.appLocale,
+    this.consent,
   });
 
   /// Replaced only by tests.
@@ -72,6 +75,9 @@ class KeepSiftApp extends StatelessWidget {
 
   /// The language Android kept, read before the app starts.
   final String? appLocale;
+
+  /// Replaced only by tests; ads and UMP run only with [settings].
+  final ConsentClient? consent;
 
   @override
   Widget build(BuildContext context) {
@@ -93,7 +99,15 @@ class KeepSiftApp extends StatelessWidget {
         Provider(create: (_) => history ?? HistoryRepository(CoreHostApi())),
         if (settings != null) ...[
           Provider.value(value: settings!),
-          ChangeNotifierProvider(create: (_) => SettingsViewModel(settings!)),
+          ChangeNotifierProvider(
+            create: (_) => AdsService(consent ?? const ConsentClient()),
+          ),
+          ChangeNotifierProvider(
+            create: (context) => SettingsViewModel(
+              settings!,
+              showAdChoices: context.read<AdsService>().openPrivacyOptions,
+            ),
+          ),
         ],
         ChangeNotifierProvider(
           create: (context) =>

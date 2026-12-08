@@ -7,15 +7,21 @@ import '../data/settings_repository.dart';
 import '../data/support.dart' as support;
 import '../l10n/app_localizations.dart';
 
+/// The S17 rows that need a network; [SettingsViewModel.offline] names the
+/// one whose banner shows.
+enum OfflineLink { policy, adChoices }
+
 /// S17 and the switch on S01 (F74): one value for both screens, the offline
-/// notice for the privacy policy link, and the translation report (F72).
+/// notice for the privacy policy and ad choices, and the translation report (F72).
 class SettingsViewModel extends ChangeNotifier {
   SettingsViewModel(
     this._settings, {
     Future<bool> Function()? isOnline,
     Future<void> Function(Uri uri)? openUrl,
     Future<String> Function()? appVersion,
+    Future<void> Function()? showAdChoices,
   }) : analytics = _settings.analyticsEnabled,
+       _showAdChoices = showAdChoices ?? _none,
        _isOnline = isOnline ?? _hasNetwork,
        _openUrl = openUrl ?? _launch,
        _appVersion = appVersion ?? support.appVersion;
@@ -24,14 +30,17 @@ class SettingsViewModel extends ChangeNotifier {
   final Future<bool> Function() _isOnline;
   final Future<void> Function(Uri uri) _openUrl;
   final Future<String> Function() _appVersion;
+  final Future<void> Function() _showAdChoices;
 
   bool analytics;
-  bool policyOffline = false;
+  OfflineLink? offline;
 
   static Future<bool> _hasNetwork() async =>
       !(await Connectivity().checkConnectivity()).contains(
         ConnectivityResult.none,
       );
+
+  static Future<void> _none() async {}
 
   static Future<void> _launch(Uri uri) =>
       launchUrl(uri, mode: LaunchMode.externalApplication);
@@ -51,15 +60,35 @@ class SettingsViewModel extends ChangeNotifier {
     }
   }
 
-  Future<void> openPolicy() async {
+  Future<void> openPolicy() => _whenOnline(
+    OfflineLink.policy,
+    () => _openUrl(Uri.parse(privacyPolicyUrl)),
+  );
+
+  /// The UMP privacy options form needs the network to load.
+  Future<void> openAdChoices() =>
+      _whenOnline(OfflineLink.adChoices, _showAdChoices);
+
+  /// "Try again" on the banner: opens again what [offline] names.
+  Future<void> retryOffline() => switch (offline) {
+    OfflineLink.policy => openPolicy(),
+    OfflineLink.adChoices => openAdChoices(),
+    null => Future.value(),
+  };
+
+  Future<void> _whenOnline(
+    OfflineLink link,
+    Future<void> Function() open,
+  ) async {
     final online = await _isOnline();
-    if (policyOffline == online) {
-      policyOffline = !online;
+    final next = online ? null : link;
+    if (offline != next) {
+      offline = next;
       notifyListeners();
     }
     if (!online) return;
     try {
-      await _openUrl(Uri.parse(privacyPolicyUrl));
+      await open();
     } catch (_) {
       // No app can open the link (no browser): nothing to show or retry.
     }
@@ -67,8 +96,8 @@ class SettingsViewModel extends ChangeNotifier {
 
   /// On resume: a banner left from an earlier try goes once the network is back.
   Future<void> recheck() async {
-    if (!policyOffline || !await _isOnline()) return;
-    policyOffline = false;
+    if (offline == null || !await _isOnline()) return;
+    offline = null;
     notifyListeners();
   }
 

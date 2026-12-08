@@ -1263,6 +1263,14 @@
   "@settingsPolicyOffline": {
     "description": "Notice on the settings screen when the privacy policy cannot open because the phone has no network; a Try again button sits under it. Wraps. Max 70 characters."
   },
+  "settingsAdChoices": "Ad privacy choices",
+  "@settingsAdChoices": {
+    "description": "Settings row that opens Google's ad consent form (UMP privacy options); shown only to users in regions that require it. Wraps. Max 40 characters."
+  },
+  "settingsAdChoicesOffline": "No network, so ad privacy choices can’t open yet.",
+  "@settingsAdChoicesOffline": {
+    "description": "Notice on the settings screen when the ad privacy choices cannot open because the phone has no network; a Try again button sits under it. Wraps. Max 80 characters."
+  },
   "languageTitle": "Language",
   "@languageTitle": {
     "description": "Settings row, and title of the screen it opens, where the user picks the app language. Max 30 characters."

@@ -209,6 +209,8 @@
   "historyErrorTitle": "履歴を読み込めませんでした",
   "historyErrorBody": "写真には影響ありません。",
   "settingsPolicyOffline": "ネットワークに接続されていないため、プライバシーポリシーを開けません。",
+  "settingsAdChoices": "広告のプライバシー設定",
+  "settingsAdChoicesOffline": "ネットワークに接続されていないため、広告のプライバシー設定を開けません。",
   "languageTitle": "言語",
   "languageSystem": "システムのデフォルト",
   "translationReportTitle": "翻訳の誤りを報告",

@@ -1049,6 +1049,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Sin red, así que aún no se puede abrir la política de privacidad.';
 
   @override
+  String get settingsAdChoices => 'Opciones de privacidad de anuncios';
+
+  @override
+  String get settingsAdChoicesOffline =>
+      'Sin red, así que aún no se pueden abrir las opciones de privacidad de anuncios.';
+
+  @override
   String get languageTitle => 'Idioma';
 
   @override

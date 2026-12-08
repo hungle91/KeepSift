@@ -1022,6 +1022,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Kein Netz, daher lässt sich die Datenschutzerklärung nicht öffnen.';
 
   @override
+  String get settingsAdChoices => 'Datenschutzoptionen für Werbung';
+
+  @override
+  String get settingsAdChoicesOffline =>
+      'Kein Netz, daher lassen sich die Datenschutzoptionen für Werbung nicht öffnen.';
+
+  @override
   String get languageTitle => 'Sprache';
 
   @override

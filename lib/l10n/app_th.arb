@@ -209,6 +209,8 @@
   "historyErrorTitle": "อ่านประวัติไม่ได้",
   "historyErrorBody": "รูปภาพของคุณไม่ได้รับผลกระทบ",
   "settingsPolicyOffline": "ไม่มีเครือข่าย จึงยังเปิดนโยบายความเป็นส่วนตัวไม่ได้",
+  "settingsAdChoices": "ตัวเลือกความเป็นส่วนตัวของโฆษณา",
+  "settingsAdChoicesOffline": "ไม่มีเครือข่าย จึงยังเปิดตัวเลือกความเป็นส่วนตัวของโฆษณาไม่ได้",
   "languageTitle": "ภาษา",
   "languageSystem": "ค่าเริ่มต้นของระบบ",
   "translationReportTitle": "แจ้งคำแปลผิด",

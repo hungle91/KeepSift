@@ -1008,6 +1008,13 @@ class AppLocalizationsHi extends AppLocalizations {
       'नेटवर्क नहीं है, इसलिए गोपनीयता नीति अभी नहीं खुल सकती।';
 
   @override
+  String get settingsAdChoices => 'विज्ञापन गोपनीयता विकल्प';
+
+  @override
+  String get settingsAdChoicesOffline =>
+      'नेटवर्क नहीं है, इसलिए विज्ञापन गोपनीयता विकल्प अभी नहीं खुल सकते।';
+
+  @override
   String get languageTitle => 'भाषा';
 
   @override

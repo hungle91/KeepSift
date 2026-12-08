@@ -209,6 +209,8 @@
   "historyErrorTitle": "Nie udało się odczytać historii",
   "historyErrorBody": "Twoje zdjęcia nie ucierpiały.",
   "settingsPolicyOffline": "Brak sieci, więc nie można otworzyć polityki prywatności.",
+  "settingsAdChoices": "Wybory prywatności reklam",
+  "settingsAdChoicesOffline": "Brak sieci, więc nie można otworzyć wyborów prywatności reklam.",
   "languageTitle": "Język",
   "languageSystem": "Domyślny systemowy",
   "translationReportTitle": "Zgłoś błąd tłumaczenia",

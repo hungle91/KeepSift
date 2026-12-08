@@ -209,6 +209,8 @@
   "historyErrorTitle": "无法读取清理记录",
   "historyErrorBody": "你的照片不受影响。",
   "settingsPolicyOffline": "没有网络，暂时无法打开隐私政策。",
+  "settingsAdChoices": "广告隐私选项",
+  "settingsAdChoicesOffline": "没有网络，暂时无法打开广告隐私选项。",
   "languageTitle": "语言",
   "languageSystem": "跟随系统",
   "translationReportTitle": "报告翻译错误",

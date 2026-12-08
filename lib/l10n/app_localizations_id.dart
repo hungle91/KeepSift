@@ -973,6 +973,13 @@ class AppLocalizationsId extends AppLocalizations {
       'Tidak ada jaringan, jadi kebijakan privasi belum bisa dibuka.';
 
   @override
+  String get settingsAdChoices => 'Pilihan privasi iklan';
+
+  @override
+  String get settingsAdChoicesOffline =>
+      'Tidak ada jaringan, jadi pilihan privasi iklan belum bisa dibuka.';
+
+  @override
   String get languageTitle => 'Bahasa';
 
   @override

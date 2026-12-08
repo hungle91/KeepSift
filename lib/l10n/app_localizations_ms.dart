@@ -971,6 +971,13 @@ class AppLocalizationsMs extends AppLocalizations {
       'Tiada rangkaian, jadi dasar privasi belum dapat dibuka.';
 
   @override
+  String get settingsAdChoices => 'Pilihan privasi iklan';
+
+  @override
+  String get settingsAdChoicesOffline =>
+      'Tiada rangkaian, jadi pilihan privasi iklan belum dapat dibuka.';
+
+  @override
   String get languageTitle => 'Bahasa';
 
   @override
