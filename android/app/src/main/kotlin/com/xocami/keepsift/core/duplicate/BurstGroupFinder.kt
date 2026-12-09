@@ -1,6 +1,5 @@
 package com.xocami.keepsift.core.duplicate
 
-import com.xocami.keepsift.core.db.HASH_VERSION
 import com.xocami.keepsift.core.db.KeepSiftDatabase
 
 // Calibrated on the synthetic set (§5.3, docs/DHASH_CALIBRATION.md); [HYP] until checked on real photos.
@@ -12,12 +11,7 @@ class BurstGroupFinder(private val db: KeepSiftDatabase) {
      * Blocking; call off the main thread. [ids] are the photos given to `ThumbnailHasher`. Returns
      * groups of at least two ids, each sorted, ordered by first id.
      */
-    fun find(ids: List<Long>): List<List<Long>> {
-        val index = db.mediaIndex().all().associateBy { it.mediaId }
-        val hashes = db.hashCache().valid(HASH_VERSION).associateBy { it.mediaId }
-        val photos = ids.distinct().mapNotNull { id -> index[id]?.let { similarPhoto(it, hashes[id]) } }
-        return similarGroups(burstPairs(photos))
-    }
+    fun find(ids: List<Long>): List<List<Long>> = similarGroups(burstPairs(comparablePhotos(db, ids)))
 }
 
 /**

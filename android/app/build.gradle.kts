@@ -104,9 +104,11 @@ dependencies {
     androidTestImplementation("androidx.test.uiautomator:uiautomator:2.3.0")
 }
 
-// DHashCalibrationTest runs only with -Pdataset=<dir> (docs/DHASH_CALIBRATION.md).
+// DHashCalibrationTest runs only with -Pdataset=<dir>, SimilarGroupsBenchmarkTest only with
+// -Pbenchmark=true (docs/DHASH_CALIBRATION.md).
 tasks.withType<Test>().configureEach {
     providers.gradleProperty("dataset").orNull?.let { systemProperty("dataset", file(it).absolutePath) }
+    providers.gradleProperty("benchmark").orNull?.let { systemProperty("benchmark", it) }
     systemProperty("reportDir", layout.buildDirectory.dir("reports").get().asFile.absolutePath)
 }
 

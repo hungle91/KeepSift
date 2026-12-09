@@ -149,9 +149,52 @@ Lần chạy này dùng cách chia loại cặp cũ, khi mọi cặp có ảnh `
 
 Cách `loadThumbnail` thật thu ảnh trên máy vẫn là `[HYP]`, cần đo trên thiết bị (§11 mục 4). Thumbnail EXIF nhúng sẵn (khoảng 160×120) cũng chưa được mô phỏng. Emulator API 37 trả về 333×250 cho ảnh 4000×3000 khi yêu cầu 256×256 ([THUMBNAIL_BENCHMARK.md](THUMBNAIL_BENCHMARK.md)), khác với mô phỏng cạnh dài 256.
 
+## Chi phí ghép nhóm trên toàn thư viện
+
+Quét toàn thư viện so mọi cặp ảnh, không có cửa sổ thời gian (SD §5.3 tầng 2 bước 3, #88). Phần này đo bước ghép nhóm (`similarGroupsAmong` trong `core/duplicate/SimilarGroupFinder.kt`), không gồm việc tính ảnh nhỏ.
+
+Tái tạo, từ thư mục `android`:
+
+```
+./gradlew :app:testDebugUnitTest --tests "*SimilarGroupsBenchmark*" -Pbenchmark=true --rerun
+```
+
+Bảng được ghi vào `build/app/reports/similar-benchmark.md`. Không có `-Pbenchmark` thì test tự bỏ qua.
+
+- Hash sinh ngẫu nhiên theo seed, mọi ảnh cùng kích thước 4000×3000, T = 6.
+- "Ảnh trong cụm nhỏ": phần ảnh nằm trong cụm 2–10 ảnh, mỗi ảnh lệch tâm cụm tối đa 4 bit; ảnh còn lại có hash ngẫu nhiên nên không ghép với ảnh nào.
+- "Ảnh trong cụm lớn": số ảnh lệch một hash chung tối đa 2 bit, nên mọi cặp trong đó đều ghép được (3 000 ảnh là 4,5 triệu cặp). Mô phỏng timelapse hoặc ảnh chụp tài liệu.
+- Thời gian là lần nhanh hơn trong hai lần chạy, trên JVM máy phát triển (JDK 17). Điện thoại chậm hơn vài lần; chưa đo trên thiết bị (việc của #89).
+
+| Số ảnh | Ảnh trong cụm nhỏ | Ảnh trong cụm lớn | Số nhóm | Thời gian (ms) |
+| --- | --- | --- | --- | --- |
+| 20000 | 30% | 0 | 986 | 194 |
+| 20000 | 70% | 0 | 2297 | 318 |
+| 20000 | 30% | 3000 | 959 | 331 |
+| 100000 | 30% | 0 | 4968 | 4578 |
+| 100000 | 70% | 0 | 11581 | 7619 |
+| 100000 | 30% | 3000 | 4904 | 4820 |
+
+Chi phí tăng theo bình phương số ảnh: lượt đầu so mọi cặp, các lượt theo mức chỉ so ảnh có cặp ở mức đó. Tỉ lệ ảnh có cặp trong thư viện thật chưa biết, nên bảng đo cả 30% và 70%.
+
+### Vì sao không dùng BK-tree
+
+Đo một lần bằng chương trình Java riêng (không nằm trong repo) trên 20 000 hash, T = 6, chỉ đếm số cặp trong ngưỡng:
+
+| Bộ hash | Vét cạn (ms) | BK-tree (ms) | Phần cặp BK-tree phải thăm |
+| --- | --- | --- | --- |
+| Ngẫu nhiên đều | 88 | 5 843 | 28% |
+| Có cụm nhỏ | 71 | 2 696 | 25% |
+| Ít entropy (mỗi bit bằng 1 với xác suất 0,2) | 137 | 5 427 | 49% |
+| Có cụm nhỏ và 3 000 ảnh trùng hash | 126 | 1 538 | 18% |
+
+Khoảng cách Hamming giữa hai hash 64 bit ngẫu nhiên có độ lệch chuẩn 4 bit, nên bán kính 6 không cắt được nhiều nhánh. Mỗi lần thăm nút lại đắt hơn một phép XOR + popcount trên mảng liền nhau. Chia hash thành T + 1 khúc rồi tra bảng (multi-index) nhanh hơn vét cạn khi hash thưa (27 ms), nhưng mất 9 877 ms với cụm 3 000 ảnh trùng hash và phụ thuộc T.
+
 ## Quyết định
 
 Đã ghi vào SD §5.3:
+
+- **Quét toàn thư viện so mọi cặp bằng vét cạn, không dùng BK-tree, và không lưu danh sách cặp.** 20 000 ảnh mất dưới 0,4 s trên JVM, kể cả khi có cụm 3 000 ảnh gần giống nhau.
 
 - **Loại ảnh tối và ảnh chụp màn hình khỏi bước tìm ảnh tương tự.** Hai loại này chỉ được xét ở tầng trùng 100%. Ảnh chụp màn hình được nhận diện như §5.6. Ảnh tối được nhận diện theo độ sáng trung bình của thumbnail: `brightness < 40`, đo ở bảng độ sáng trên, vẫn `[HYP]` vì chỉ là ảnh tổng hợp.
 - **T = 6, W = 30 phút.** "Precision cao" được hiểu là không có FP nào trên ảnh thường ở cả 5 seed, chứ không dùng ngưỡng 0,99 (T = 12). Lý do: nhầm hai ảnh khác nhau có thể dẫn tới xoá nhầm.
