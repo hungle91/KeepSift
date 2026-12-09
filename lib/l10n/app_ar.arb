@@ -255,5 +255,9 @@
   "settingsProSubtitle": "بلا إعلانات، شراء لمرة واحدة",
   "settingsProOwned": "تم التفعيل. بلا إعلانات.",
   "settingsProPending": "بانتظار تأكيد Google Play",
-  "proRestoredSnack": "تمت استعادة Pro"
+  "proRestoredSnack": "تمت استعادة Pro",
+  "settingsSensitivityTitle": "حساسية الصور المتشابهة",
+  "settingsSensitivityBody": "كلما زادت الصرامة قلّت الأخطاء.",
+  "settingsSensitivityLabel": "الحساسية",
+  "settingsSensitivityPro": "Pro"
 }

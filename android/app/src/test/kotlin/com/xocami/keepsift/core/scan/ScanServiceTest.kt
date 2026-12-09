@@ -42,7 +42,7 @@ class ScanServiceTest {
     private val received = mutableListOf<ScanEvent>()
 
     private val scanner = Scanner(
-        scan = { _, cancel, _ ->
+        scan = { _, _, cancel, _ ->
             cancel.throwIfCanceled()
             result
         },

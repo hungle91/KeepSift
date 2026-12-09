@@ -19,6 +19,8 @@ import com.xocami.keepsift.core.ScanProgress
 import com.xocami.keepsift.core.ScanResult
 import com.xocami.keepsift.core.ScanStage
 import com.xocami.keepsift.core.db.KeepSiftDatabase
+import com.xocami.keepsift.core.duplicate.MAX_HAMMING
+import com.xocami.keepsift.core.duplicate.MIN_HAMMING
 import java.util.concurrent.Executor
 import java.util.concurrent.Executors
 
@@ -36,7 +38,7 @@ interface ScanForeground {
  * exactly one [ScanResult], [ScanCancelled] or [ScanFailed]. Call everything on the main thread.
  */
 class Scanner(
-    private val scan: (mode: ScanMode, cancel: CancellationSignal, onProgress: (stage: ScanStage, done: Int, total: Int) -> Unit) -> ScanResult,
+    private val scan: (mode: ScanMode, maxHamming: Int, cancel: CancellationSignal, onProgress: (stage: ScanStage, done: Int, total: Int) -> Unit) -> ScanResult,
     private val stored: () -> ScanResult?,
     private val foreground: ScanForeground,
     private val worker: Executor = Executors.newSingleThreadExecutor(),
@@ -52,8 +54,11 @@ class Scanner(
     /** The latest progress of the running scan; null before the first report and after the end. */
     val progress get() = latest
 
-    /** Throws `busy` while the previous scan, cancelled or not, has not ended. */
-    fun start(mode: ScanMode) {
+    /**
+     * Throws `busy` while the previous scan, cancelled or not, has not ended. [maxHamming] is T of §5.3,
+     * kept within what the calibration allows.
+     */
+    fun start(mode: ScanMode, maxHamming: Int = MAX_HAMMING) {
         if (running != null) throw FlutterError("busy", "The previous scan has not ended", null)
         val cancel = CancellationSignal().also { running = it }
         foreground.start()
@@ -61,7 +66,7 @@ class Scanner(
             var sentStage: ScanStage? = null
             var sentAt = 0L
             val end = try {
-                scan(mode, cancel) { stage, done, total ->
+                scan(mode, maxHamming.coerceIn(MIN_HAMMING, MAX_HAMMING), cancel) { stage, done, total ->
                     val at = now()
                     if (stage != sentStage || done == 0 || done >= total || at - sentAt >= PROGRESS_INTERVAL_MS) {
                         sentStage = stage
@@ -124,10 +129,10 @@ class Scanner(
                 val db = KeepSiftDatabase.get(app)
                 val standard = StandardScan(app, db)
                 val full = FullLibraryScan(app, db)
-                val scan = { mode: ScanMode, cancel: CancellationSignal, onProgress: (ScanStage, Int, Int) -> Unit ->
+                val scan = { mode: ScanMode, maxHamming: Int, cancel: CancellationSignal, onProgress: (ScanStage, Int, Int) -> Unit ->
                     when (mode) {
-                        ScanMode.STANDARD -> standard.run(cancel, onProgress)
-                        ScanMode.FULL_LIBRARY -> full.run(cancel, onProgress)
+                        ScanMode.STANDARD -> standard.run(cancel, maxHamming, onProgress)
+                        ScanMode.FULL_LIBRARY -> full.run(cancel, maxHamming, onProgress)
                     }
                 }
                 Scanner(scan, { storedResult(db) }, ScanNotification(app))

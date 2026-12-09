@@ -12,6 +12,10 @@ class _FailingSettings extends SettingsRepository {
   final bool returnsFalse;
 
   @override
+  Future<bool> setSimilarThreshold(int value) =>
+      returnsFalse ? Future.value(false) : Future.error(Exception('disk full'));
+
+  @override
   Future<bool> setAnalyticsEnabled(bool value) =>
       returnsFalse ? Future.value(false) : Future.error(Exception('disk full'));
 }
@@ -70,6 +74,39 @@ void main() {
     await model.setAnalytics(true);
 
     expect(model.analytics, isFalse);
+  });
+
+  group('similar sensitivity', () {
+    test(
+      'starts at the calibrated T, and keeps a saved value in range',
+      () async {
+        expect(build().similarThreshold, 6);
+        await prefs.setInt('similar_threshold', 4);
+        expect(build().similarThreshold, 4);
+        await prefs.setInt('similar_threshold', 9);
+        expect(build().similarThreshold, 6);
+        await prefs.setInt('similar_threshold', 1);
+        expect(build().similarThreshold, 4);
+      },
+    );
+
+    test('a changed value is saved', () async {
+      final model = build();
+      await model.setSimilarThreshold(5);
+
+      expect(model.similarThreshold, 5);
+      expect(prefs.getInt('similar_threshold'), 5);
+    });
+
+    test('a failed save puts the saved value back', () async {
+      final model = build(_FailingSettings(prefs));
+      await model.setSimilarThreshold(4);
+      expect(model.similarThreshold, 6);
+
+      final reported = build(_FailingSettings(prefs, returnsFalse: true));
+      await reported.setSimilarThreshold(4);
+      expect(reported.similarThreshold, 6);
+    });
   });
 
   group('collection follows the switch', () {

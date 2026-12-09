@@ -1107,4 +1107,16 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get proRestoredSnack => 'กู้คืน Pro แล้ว';
+
+  @override
+  String get settingsSensitivityTitle => 'ความไวของรูปที่คล้ายกัน';
+
+  @override
+  String get settingsSensitivityBody => 'ยิ่งเข้มงวด ยิ่งพลาดน้อยลง';
+
+  @override
+  String get settingsSensitivityLabel => 'ความไว';
+
+  @override
+  String get settingsSensitivityPro => 'Pro';
 }

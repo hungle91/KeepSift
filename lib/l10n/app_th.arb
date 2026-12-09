@@ -255,5 +255,9 @@
   "settingsProSubtitle": "ไม่มีโฆษณา ซื้อครั้งเดียว",
   "settingsProOwned": "เปิดใช้แล้ว ไม่มีโฆษณา",
   "settingsProPending": "กำลังรอ Google Play ยืนยัน",
-  "proRestoredSnack": "กู้คืน Pro แล้ว"
+  "proRestoredSnack": "กู้คืน Pro แล้ว",
+  "settingsSensitivityTitle": "ความไวของรูปที่คล้ายกัน",
+  "settingsSensitivityBody": "ยิ่งเข้มงวด ยิ่งพลาดน้อยลง",
+  "settingsSensitivityLabel": "ความไว",
+  "settingsSensitivityPro": "Pro"
 }

@@ -255,5 +255,9 @@
   "settingsProSubtitle": "विज्ञापन नहीं, एक बार की खरीदारी",
   "settingsProOwned": "चालू हो गया। विज्ञापन नहीं।",
   "settingsProPending": "Google Play की पुष्टि का इंतज़ार",
-  "proRestoredSnack": "Pro बहाल हो गया"
+  "proRestoredSnack": "Pro बहाल हो गया",
+  "settingsSensitivityTitle": "मिलती-जुलती फ़ोटो की संवेदनशीलता",
+  "settingsSensitivityBody": "सख़्त सेटिंग में गलतियाँ कम होती हैं।",
+  "settingsSensitivityLabel": "संवेदनशीलता",
+  "settingsSensitivityPro": "Pro"
 }

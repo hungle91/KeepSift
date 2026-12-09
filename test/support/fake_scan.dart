@@ -45,6 +45,7 @@ class FakeScanRepository implements ScanRepository {
   Exception? startError;
   var starts = 0;
   final modes = <ScanMode>[];
+  final thresholds = <int>[];
   var cancels = 0;
 
   /// What the next [takeOpenRequest] returns; it then reads false.
@@ -56,9 +57,10 @@ class FakeScanRepository implements ScanRepository {
   Stream<ScanEvent> get events => _events.stream;
 
   @override
-  Future<void> start(ScanMode mode) async {
+  Future<void> start(ScanMode mode, int maxHamming) async {
     starts++;
     modes.add(mode);
+    thresholds.add(maxHamming);
     if (startError case final error?) throw error;
   }
 

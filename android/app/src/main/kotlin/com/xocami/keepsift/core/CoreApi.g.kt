@@ -1203,8 +1203,11 @@ val CoreApiPigeonMethodCodec = StandardMethodCodec(CoreApiPigeonCodec())
 /** Generated interface from Pigeon that represents a handler of messages from Flutter. */
 interface CoreHostApi {
   suspend fun getStorageSummary(): StorageSummary
-  /** Throws `busy` while the previous scan has not stopped. */
-  fun startScan(mode: ScanMode)
+  /**
+   * Throws `busy` while the previous scan has not stopped.
+   * [maxHamming] is T of SYSTEM_DESIGN §5.3; native keeps it between 4 and 6.
+   */
+  fun startScan(mode: ScanMode, maxHamming: Long)
   /** Returns at once; the scan ends with [ScanCancelled]. */
   fun cancelScan()
   /**
@@ -1291,8 +1294,9 @@ interface CoreHostApi {
           channel.setMessageHandler { message, reply ->
             val args = message as List<Any?>
             val modeArg = args[0] as ScanMode
+            val maxHammingArg = args[1] as Long
             val wrapped: List<Any?> = try {
-              api.startScan(modeArg)
+              api.startScan(modeArg, maxHammingArg)
               listOf(null)
             } catch (exception: Throwable) {
               CoreApiPigeonUtils.wrapError(exception)

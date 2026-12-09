@@ -1165,4 +1165,16 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get proRestoredSnack => 'Pro geri yüklendi';
+
+  @override
+  String get settingsSensitivityTitle => 'Benzer fotoğraf hassasiyeti';
+
+  @override
+  String get settingsSensitivityBody => 'Sıkı olursa hata azalır.';
+
+  @override
+  String get settingsSensitivityLabel => 'Hassasiyet';
+
+  @override
+  String get settingsSensitivityPro => 'Pro';
 }

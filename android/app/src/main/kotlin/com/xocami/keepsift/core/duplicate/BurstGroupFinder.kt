@@ -11,7 +11,8 @@ class BurstGroupFinder(private val db: KeepSiftDatabase) {
      * Blocking; call off the main thread. [ids] are the photos given to `ThumbnailHasher`. Returns
      * groups of at least two ids, each sorted, ordered by first id.
      */
-    fun find(ids: List<Long>): List<List<Long>> = similarGroups(burstPairs(comparablePhotos(db, ids)))
+    fun find(ids: List<Long>, maxHamming: Int = MAX_HAMMING): List<List<Long>> =
+        similarGroups(burstPairs(comparablePhotos(db, ids)) { a, b -> canPair(a, b, maxHamming) }, maxHamming)
 }
 
 /**
@@ -20,7 +21,7 @@ class BurstGroupFinder(private val db: KeepSiftDatabase) {
  */
 internal fun burstPairs(
     photos: List<SimilarPhoto>,
-    compare: (SimilarPhoto, SimilarPhoto) -> Boolean = ::canPair,
+    compare: (SimilarPhoto, SimilarPhoto) -> Boolean = { a, b -> canPair(a, b) },
 ): List<Pair<SimilarPhoto, SimilarPhoto>> {
     val dated = photos.mapNotNull { p -> p.dateTaken?.let { it to p } }.sortedWith(compareBy({ it.first }, { it.second.id }))
     return buildList {

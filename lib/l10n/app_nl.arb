@@ -255,5 +255,9 @@
   "settingsProSubtitle": "Geen advertenties, eenmalige aankoop",
   "settingsProOwned": "Ontgrendeld. Geen advertenties.",
   "settingsProPending": "Wachten op bevestiging van Google Play",
-  "proRestoredSnack": "Pro hersteld"
+  "proRestoredSnack": "Pro hersteld",
+  "settingsSensitivityTitle": "Gevoeligheid voor vergelijkbare foto’s",
+  "settingsSensitivityBody": "Strenger betekent minder vergissingen.",
+  "settingsSensitivityLabel": "Gevoeligheid",
+  "settingsSensitivityPro": "Pro"
 }

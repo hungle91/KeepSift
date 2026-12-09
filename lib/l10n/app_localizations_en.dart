@@ -1163,6 +1163,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get proRestoredSnack => 'Pro restored';
+
+  @override
+  String get settingsSensitivityTitle => 'Similar photo sensitivity';
+
+  @override
+  String get settingsSensitivityBody => 'Stricter means fewer mistakes.';
+
+  @override
+  String get settingsSensitivityLabel => 'Sensitivity';
+
+  @override
+  String get settingsSensitivityPro => 'Pro';
 }
 
 /// The translations for English (`en_XA`).
@@ -2341,4 +2353,17 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
   @override
   String get proRestoredSnack => '[Þŕö ŕéšţöŕéð~~~]';
+
+  @override
+  String get settingsSensitivityTitle => '[Šîɱîļåŕ þĥöţö šéñšîţîṽîţý~~~~~~~]';
+
+  @override
+  String get settingsSensitivityBody =>
+      '[Šţŕîçţéŕ ɱéåñš ƒéŵéŕ ɱîšţåķéš.~~~~~~~~~]';
+
+  @override
+  String get settingsSensitivityLabel => '[Šéñšîţîṽîţý~~]';
+
+  @override
+  String get settingsSensitivityPro => '[Þŕö]';
 }

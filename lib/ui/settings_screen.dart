@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../data/entitlement_repository.dart';
+import '../data/settings_repository.dart';
 import '../l10n/app_localizations.dart';
 import '../logic/ads_service.dart';
 import '../logic/analytics.dart';
@@ -122,6 +123,21 @@ class _SettingsScreenState extends State<SettingsScreen>
                   onTap: () =>
                       Navigator.of(context).push(LanguageScreen.page()),
                 ),
+                if (entitlement != null)
+                  if (pro)
+                    _SensitivityRow(
+                      value: model.similarThreshold,
+                      onChanged: model.setSimilarThreshold,
+                    )
+                  else
+                    _Row(
+                      title: l10n.settingsSensitivityTitle,
+                      subtitle: Text(l10n.settingsSensitivityPro),
+                      onTap: () {
+                        context.read<Analytics?>()?.paywallView('sensitivity');
+                        Navigator.of(context).push(ProScreen.page());
+                      },
+                    ),
                 _Row(
                   title: l10n.historyTitle,
                   onTap: () => Navigator.of(context).push(HistoryScreen.page()),
@@ -147,6 +163,57 @@ class _SettingsScreenState extends State<SettingsScreen>
                 ),
               ],
             ),
+    );
+  }
+}
+
+/// F27: three steps of T, the calibrated one last. The slider sets the value of
+/// the next scan, so it saves on release rather than on every step.
+class _SensitivityRow extends StatefulWidget {
+  const _SensitivityRow({required this.value, required this.onChanged});
+
+  final int value;
+  final ValueChanged<int> onChanged;
+
+  @override
+  State<_SensitivityRow> createState() => _SensitivityRowState();
+}
+
+class _SensitivityRowState extends State<_SensitivityRow> {
+  int? _dragging;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final value = _dragging ?? widget.value;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        ListTile(
+          minTileHeight: 64,
+          title: Text(l10n.settingsSensitivityTitle),
+          subtitle: Text(l10n.settingsSensitivityBody),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: Space.s8),
+          child: Semantics(
+            label: l10n.settingsSensitivityLabel,
+            child: Slider(
+              min: SettingsRepository.minSimilarThreshold.toDouble(),
+              max: SettingsRepository.defaultSimilarThreshold.toDouble(),
+              divisions:
+                  SettingsRepository.defaultSimilarThreshold -
+                  SettingsRepository.minSimilarThreshold,
+              value: value.toDouble(),
+              onChanged: (v) => setState(() => _dragging = v.round()),
+              onChangeEnd: (v) {
+                setState(() => _dragging = null);
+                widget.onChanged(v.round());
+              },
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

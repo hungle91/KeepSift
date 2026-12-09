@@ -1226,4 +1226,16 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get proRestoredSnack => 'Pro восстановлен';
+
+  @override
+  String get settingsSensitivityTitle => 'Чувствительность: похожие снимки';
+
+  @override
+  String get settingsSensitivityBody => 'Строже — меньше ошибок.';
+
+  @override
+  String get settingsSensitivityLabel => 'Чувствительность';
+
+  @override
+  String get settingsSensitivityPro => 'Pro';
 }

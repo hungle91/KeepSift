@@ -305,14 +305,18 @@ void main() {
     late FakeBilling billing;
     late FakePlayPurchases play;
 
-    Future<void> openWithPro(WidgetTester tester) async {
+    Future<void> openWithPro(
+      WidgetTester tester, {
+      Locale locale = const Locale('en'),
+      double textScale = 1,
+    }) async {
       billing = FakeBilling();
       play = FakePlayPurchases();
       entitlement = EntitlementViewModel(
         EntitlementRepository(billing, play, prefs),
       );
       addTearDown(entitlement!.dispose);
-      await openSettings(tester);
+      await openSettings(tester, locale: locale, textScale: textScale);
     }
 
     final proRow = find.text('KeepSift Pro');
@@ -333,6 +337,68 @@ void main() {
 
       expect(find.byType(ProScreen), findsOneWidget);
     });
+
+    final sensitivity = find.text('Similar photo sensitivity');
+
+    testWidgets('free sees the row locked, and it opens S16', (tester) async {
+      await openWithPro(tester);
+
+      expect(sensitivity, findsOneWidget);
+      expect(find.byType(Slider), findsNothing);
+      expect(
+        tester.getTopLeft(sensitivity).dy,
+        inExclusiveRange(
+          tester.getTopLeft(language).dy,
+          tester.getTopLeft(history).dy,
+        ),
+        reason: 'between Language and Cleanup history',
+      );
+      await tester.tap(sensitivity);
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ProScreen), findsOneWidget);
+    });
+
+    testWidgets('Pro gets a slider at the saved value, T 4 to 6', (
+      tester,
+    ) async {
+      await prefs.setBool('pro_owned', true);
+      await prefs.setInt('similar_threshold', 5);
+      model = SettingsViewModel(SettingsRepository(prefs));
+      await openWithPro(tester);
+
+      final slider = tester.widget<Slider>(find.byType(Slider));
+      expect(
+        [slider.min, slider.max, slider.divisions, slider.value],
+        [4, 6, 2, 5],
+      );
+      expect(find.text('Stricter means fewer mistakes.'), findsOneWidget);
+    });
+
+    testWidgets('moving the slider saves the value for the next scan', (
+      tester,
+    ) async {
+      await prefs.setBool('pro_owned', true);
+      await openWithPro(tester);
+
+      await tester.drag(find.byType(Slider), const Offset(-1000, 0));
+      await tester.pump();
+
+      expect(model.similarThreshold, 4);
+      expect(prefs.getInt('similar_threshold'), 4);
+    });
+
+    for (final (name, locale) in [('Arabic', 'ar'), ('English', 'en')]) {
+      testWidgets('$name at 200% text shows the row without overflow', (
+        tester,
+      ) async {
+        await prefs.setBool('pro_owned', true);
+        await openWithPro(tester, locale: Locale(locale), textScale: 2);
+
+        expect(find.byType(Slider), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      });
+    }
 
     testWidgets('a pending purchase says so and keeps Restore', (tester) async {
       await openWithPro(tester);

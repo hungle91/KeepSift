@@ -255,5 +255,9 @@
   "settingsProSubtitle": "Bỏ quảng cáo, mua một lần",
   "settingsProOwned": "Đã mở khoá. Không quảng cáo.",
   "settingsProPending": "Đang chờ Google Play xác nhận",
-  "proRestoredSnack": "Đã khôi phục Pro"
+  "proRestoredSnack": "Đã khôi phục Pro",
+  "settingsSensitivityTitle": "Độ nhạy ảnh tương tự",
+  "settingsSensitivityBody": "Chặt chẽ hơn thì ít nhầm hơn.",
+  "settingsSensitivityLabel": "Độ nhạy",
+  "settingsSensitivityPro": "Pro"
 }

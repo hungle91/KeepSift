@@ -1684,6 +1684,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pro restored'**
   String get proRestoredSnack;
+
+  /// Title of the settings row, and of its slider, that sets how alike two photos must look to group as similar. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Similar photo sensitivity'**
+  String get settingsSensitivityTitle;
+
+  /// Subtitle of the sensitivity row in settings: the stricter setting groups fewer photos by mistake. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Stricter means fewer mistakes.'**
+  String get settingsSensitivityBody;
+
+  /// Screen-reader label of the sensitivity slider in settings. Max 20 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Sensitivity'**
+  String get settingsSensitivityLabel;
+
+  /// Subtitle of the sensitivity row in settings while Pro is not bought; the row opens the Pro screen. Not translated. Max 10 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Pro'**
+  String get settingsSensitivityPro;
 }
 
 class _AppLocalizationsDelegate

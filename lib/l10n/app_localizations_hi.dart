@@ -1160,4 +1160,16 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get proRestoredSnack => 'Pro बहाल हो गया';
+
+  @override
+  String get settingsSensitivityTitle => 'मिलती-जुलती फ़ोटो की संवेदनशीलता';
+
+  @override
+  String get settingsSensitivityBody => 'सख़्त सेटिंग में गलतियाँ कम होती हैं।';
+
+  @override
+  String get settingsSensitivityLabel => 'संवेदनशीलता';
+
+  @override
+  String get settingsSensitivityPro => 'Pro';
 }

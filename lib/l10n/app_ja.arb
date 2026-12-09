@@ -255,5 +255,9 @@
   "settingsProSubtitle": "広告なし、1回のみの購入",
   "settingsProOwned": "有効です。広告なし。",
   "settingsProPending": "Google Play の確認待ち",
-  "proRestoredSnack": "Pro を復元しました"
+  "proRestoredSnack": "Pro を復元しました",
+  "settingsSensitivityTitle": "似ている写真の感度",
+  "settingsSensitivityBody": "厳しくするほど誤判定が減ります。",
+  "settingsSensitivityLabel": "感度",
+  "settingsSensitivityPro": "Pro"
 }

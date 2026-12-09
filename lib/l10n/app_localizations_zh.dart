@@ -1079,6 +1079,18 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get proRestoredSnack => '已恢复 Pro';
+
+  @override
+  String get settingsSensitivityTitle => '相似照片灵敏度';
+
+  @override
+  String get settingsSensitivityBody => '越严格，误判越少。';
+
+  @override
+  String get settingsSensitivityLabel => '灵敏度';
+
+  @override
+  String get settingsSensitivityPro => 'Pro';
 }
 
 /// The translations for Chinese, as used in Taiwan, using the Han script (`zh_Hant_TW`).
@@ -2155,4 +2167,16 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get proRestoredSnack => '已還原 Pro';
+
+  @override
+  String get settingsSensitivityTitle => '相似相片靈敏度';
+
+  @override
+  String get settingsSensitivityBody => '越嚴格，誤判越少。';
+
+  @override
+  String get settingsSensitivityLabel => '靈敏度';
+
+  @override
+  String get settingsSensitivityPro => 'Pro';
 }

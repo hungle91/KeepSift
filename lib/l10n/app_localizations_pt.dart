@@ -1204,4 +1204,16 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get proRestoredSnack => 'Pro restaurado';
+
+  @override
+  String get settingsSensitivityTitle => 'Sensibilidade de fotos semelhantes';
+
+  @override
+  String get settingsSensitivityBody => 'Mais rigoroso, menos erros.';
+
+  @override
+  String get settingsSensitivityLabel => 'Sensibilidade';
+
+  @override
+  String get settingsSensitivityPro => 'Pro';
 }
