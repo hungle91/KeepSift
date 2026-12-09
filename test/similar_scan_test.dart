@@ -82,6 +82,8 @@ Future<void> openResults(
   );
   await tester.pump();
   await tester.scrollUntilVisible(find.byType(SuggestionCard), 300);
+  await tester.drag(find.byType(CustomScrollView), const Offset(0, -300));
+  await tester.pump();
   await tester.tap(find.byType(SuggestionCard));
   await tester.pump(const Duration(milliseconds: 500));
   await tester.pump(const Duration(milliseconds: 500));
@@ -284,4 +286,29 @@ void main() {
     expect(find.byType(SimilarScreen), findsOneWidget);
     expect(find.byType(DupGroupCard), findsOneWidget);
   });
+
+  for (final scale in [1.0, 2.0]) {
+    testWidgets(
+      'S03 and the similar list lay out in Arabic at ${scale}x text',
+      (tester) async {
+        await openResults(tester, pro: true, size: const Size(360, 760));
+        await tester.tap(similarButton);
+        await pumpSome(tester);
+        scan.emit(progress(ScanMode.fullLibrary, ScanStage.analyze));
+        await pumpSome(tester);
+        tester.platformDispatcher.localesTestValue = [const Locale('ar')];
+        addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+        tester.platformDispatcher.textScaleFactorTestValue = scale;
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+
+        scan.emit(fullResult());
+        await tester.pumpAndSettle();
+
+        expect(find.byType(SimilarScreen), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
 }
