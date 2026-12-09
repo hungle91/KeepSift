@@ -2,7 +2,7 @@
 
 [English](en.md) · **Tiếng Việt** · [简体中文](zh.md) · [繁體中文](zh_Hant_TW.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Português](pt.md) · [Русский](ru.md) · [العربية](ar.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [ไทย](th.md) · [Bahasa Melayu](ms.md) · [Italiano](it.md) · [Türkçe](tr.md) · [Polski](pl.md) · [Nederlands](nl.md)
 
-Cập nhật lần cuối: ngày 8 tháng 12 năm 2026
+Cập nhật lần cuối: ngày 9 tháng 12 năm 2026
 
 KeepSift là ứng dụng Android cho bạn biết bộ nhớ điện thoại đầy vì những gì, tìm ảnh trùng và ảnh tương tự, và giúp bạn giải phóng dung lượng. Chính sách này giải thích ứng dụng xử lý những dữ liệu nào, dữ liệu nào rời khỏi điện thoại của bạn, và bạn có những lựa chọn gì. Đây là bản dịch của [bản tiếng Anh](en.md). Nếu hai bản khác nhau, bản tiếng Anh được ưu tiên.
 
@@ -71,7 +71,7 @@ Công tắc "Gửi dữ liệu ẩn danh" mặc định tắt. Bạn có thể b
 
 Khi công tắc bật, ứng dụng gửi:
 
-- **Sự kiện sử dụng (Google Analytics for Firebase):** bắt đầu và kết thúc quét (số mục và thời gian theo khoảng), số nhóm ảnh trùng tìm thấy (theo khoảng), dung lượng của lựa chọn (theo khoảng), xác nhận dọn (thao tác và số mục theo khoảng), khôi phục từ thùng rác, mở màn hình KeepSift Pro (mở từ đâu), mua thành công, quảng cáo đã hiện (loại), và ngôn ngữ của ứng dụng. Analytics cũng tự ghi các sự kiện như lần mở đầu tiên, bắt đầu phiên, cập nhật ứng dụng, mua trong ứng dụng và thời gian sử dụng, kèm dòng máy, phiên bản Android, phiên bản ứng dụng và quốc gia hoặc khu vực.
+- **Sự kiện sử dụng (Google Analytics for Firebase):** bắt đầu và kết thúc quét (số mục và thời gian theo khoảng), số nhóm ảnh trùng tìm thấy (theo khoảng), dung lượng của lựa chọn (theo khoảng), xác nhận dọn (thao tác và số mục theo khoảng), khôi phục từ thùng rác, nén ảnh (mức nén, số bản nén và tỷ lệ dung lượng tiết kiệm được, theo khoảng), mở màn hình KeepSift Pro (mở từ đâu), mua thành công, quảng cáo đã hiện (loại), và ngôn ngữ của ứng dụng. Analytics cũng tự ghi các sự kiện như lần mở đầu tiên, bắt đầu phiên, cập nhật ứng dụng, mua trong ứng dụng và thời gian sử dụng, kèm dòng máy, phiên bản Android, phiên bản ứng dụng và quốc gia hoặc khu vực.
 - **Báo cáo sự cố (Firebase Crashlytics):** lỗi gì đã xảy ra trong mã, dòng máy, phiên bản Android, phiên bản ứng dụng, bộ nhớ và dung lượng trống, và thời điểm xảy ra sự cố.
 
 Cả hai dịch vụ dùng ID ngẫu nhiên tạo cho mỗi lần cài ứng dụng. Dữ liệu không gắn với tên hay địa chỉ email của bạn, nhưng vì có các ID này nên đây là dữ liệu bút danh (pseudonymous), không hoàn toàn ẩn danh. Ứng dụng không bao giờ gửi tên tệp, đường dẫn thư mục, ảnh, mã băm, vị trí hay ID quảng cáo của bạn qua các dịch vụ này.

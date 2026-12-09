@@ -2,7 +2,7 @@
 
 [English](en.md) · [Tiếng Việt](vi.md) · [简体中文](zh.md) · [繁體中文](zh_Hant_TW.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · **Português** · [Русский](ru.md) · [العربية](ar.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [ไทย](th.md) · [Bahasa Melayu](ms.md) · [Italiano](it.md) · [Türkçe](tr.md) · [Polski](pl.md) · [Nederlands](nl.md)
 
-Última atualização: 8 de dezembro de 2026
+Última atualização: 9 de dezembro de 2026
 
 O KeepSift é um app para Android que mostra o que ocupa o armazenamento do seu celular, encontra fotos duplicadas e semelhantes e ajuda você a liberar espaço. Esta política explica quais dados o app trata, o que sai do seu celular e quais escolhas você tem. Esta é uma tradução da [versão em inglês](en.md). Em caso de divergência, prevalece a versão em inglês.
 
@@ -71,7 +71,7 @@ A chave “Enviar dados anônimos” vem desativada por padrão. Você pode ativ
 
 Enquanto ela estiver ativada, o app envia:
 
-- **Eventos de uso (Google Analytics for Firebase):** verificação iniciada e concluída (com número de itens e duração em faixas), número de grupos de duplicatas encontrados (em faixas), tamanho de uma seleção (em faixas), limpeza confirmada (ação e número de itens em faixas), restauração da lixeira, tela do KeepSift Pro aberta (de onde), compra concluída, anúncio exibido (tipo) e o idioma do app. O Analytics também registra eventos automáticos, como primeira abertura, início de sessão, atualização do app, compra no app e tempo de engajamento, com modelo do dispositivo, versão do Android, versão do app e país ou região.
+- **Eventos de uso (Google Analytics for Firebase):** verificação iniciada e concluída (com número de itens e duração em faixas), número de grupos de duplicatas encontrados (em faixas), tamanho de uma seleção (em faixas), limpeza confirmada (ação e número de itens em faixas), restauração da lixeira, fotos comprimidas (nível de compressão, número de cópias e proporção de espaço economizado, em faixas), tela do KeepSift Pro aberta (de onde), compra concluída, anúncio exibido (tipo) e o idioma do app. O Analytics também registra eventos automáticos, como primeira abertura, início de sessão, atualização do app, compra no app e tempo de engajamento, com modelo do dispositivo, versão do Android, versão do app e país ou região.
 - **Relatórios de falhas (Firebase Crashlytics):** o que deu errado no código, modelo do dispositivo, versão do Android, versão do app, memória e armazenamento livres e o horário da falha.
 
 Os dois serviços usam IDs aleatórios criados para cada instalação do app. Os dados não são vinculados ao seu nome nem ao seu endereço de e-mail, mas, por causa desses IDs, são pseudonimizados, e não totalmente anônimos. O app nunca envia nomes de arquivos, caminhos de pastas, fotos, hashes, localização nem seu ID de publicidade por meio desses serviços.

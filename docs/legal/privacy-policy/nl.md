@@ -2,7 +2,7 @@
 
 [English](en.md) · [Tiếng Việt](vi.md) · [简体中文](zh.md) · [繁體中文](zh_Hant_TW.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Português](pt.md) · [Русский](ru.md) · [العربية](ar.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [ไทย](th.md) · [Bahasa Melayu](ms.md) · [Italiano](it.md) · [Türkçe](tr.md) · [Polski](pl.md) · **Nederlands**
 
-Laatst bijgewerkt: 8 december 2026
+Laatst bijgewerkt: 9 december 2026
 
 KeepSift is een Android-app die laat zien wat de opslag van je telefoon vult, dubbele en vergelijkbare foto’s vindt en je helpt ruimte vrij te maken. Dit beleid legt uit welke gegevens de app verwerkt, wat je telefoon verlaat en welke keuzes je hebt. Dit is een vertaling van de [Engelse versie](en.md). Bij verschillen gaat de Engelse versie voor.
 
@@ -71,7 +71,7 @@ De schakelaar “Anonieme gegevens verzenden” staat standaard uit. Je kunt hem
 
 Zolang hij aanstaat, verzendt de app:
 
-- **Gebruiksgebeurtenissen (Google Analytics for Firebase):** scan gestart en voltooid (met aantal items en duur in bereiken), aantal gevonden groepen dubbele foto’s (in bereiken), grootte van een selectie (in bereiken), opschoning bevestigd (actie en aantal items in bereiken), terugzetten uit de prullenbak, scherm van KeepSift Pro geopend (vanaf waar), aankoop voltooid, advertentie getoond (type) en de app-taal. Analytics registreert ook automatische gebeurtenissen, zoals eerste keer openen, start van een sessie, app-update, in-app-aankoop en betrokkenheidstijd, met apparaatmodel, Android-versie, app-versie en land of regio.
+- **Gebruiksgebeurtenissen (Google Analytics for Firebase):** scan gestart en voltooid (met aantal items en duur in bereiken), aantal gevonden groepen dubbele foto’s (in bereiken), grootte van een selectie (in bereiken), opschoning bevestigd (actie en aantal items in bereiken), terugzetten uit de prullenbak, foto’s gecomprimeerd (compressieniveau, aantal kopieën en aandeel bespaarde ruimte, in bereiken), scherm van KeepSift Pro geopend (vanaf waar), aankoop voltooid, advertentie getoond (type) en de app-taal. Analytics registreert ook automatische gebeurtenissen, zoals eerste keer openen, start van een sessie, app-update, in-app-aankoop en betrokkenheidstijd, met apparaatmodel, Android-versie, app-versie en land of regio.
 - **Crashrapporten (Firebase Crashlytics):** wat er in de code misging, apparaatmodel, Android-versie, app-versie, vrij geheugen en vrije opslag, en het tijdstip van de crash.
 
 Beide services gebruiken willekeurige ID’s die voor elke installatie van de app worden aangemaakt. De gegevens zijn niet gekoppeld aan je naam of e-mailadres, maar door deze ID’s zijn ze gepseudonimiseerd en niet volledig anoniem. De app verzendt via deze services nooit bestandsnamen, mappaden, foto’s, hashes, locatie of je advertentie-ID.

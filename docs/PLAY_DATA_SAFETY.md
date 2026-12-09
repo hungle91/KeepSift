@@ -72,7 +72,7 @@ Theo Google, "collect" là gửi dữ liệu ra khỏi thiết bị, kể cả d
 | App info and performance › Diagnostics | AdMob; Crashlytics | Có | Có (AdMob) | Bắt buộc (do AdMob) | Advertising, Analytics, Fraud prevention |
 | Device or other IDs | AdMob (ad ID, app set ID); ID cài đặt của Analytics, Crashlytics | Có | Có (AdMob) | Bắt buộc (do AdMob) | Advertising, Analytics, Fraud prevention |
 
-- Sự kiện analytics theo SD §13, đều thuộc App interactions: `scan_started`, `scan_completed` (mode, count, duration_bucket), `groups_found` (n_bucket), `selection_whatif` (bytes_bucket), `delete_confirmed` (action, count_bucket), `trash_restore`, `paywall_view` (source), `purchase_success`, `ad_impression` (type).
+- Sự kiện analytics theo SD §13, đều thuộc App interactions: `scan_started`, `scan_completed` (mode, count, duration_bucket), `groups_found` (n_bucket), `selection_whatif` (bytes_bucket), `delete_confirmed` (action, count_bucket), `trash_restore`, `paywall_view` (source), `purchase_success`, `ad_impression` (type), `compress_completed` (level, count_bucket, saved_ratio_bucket: phần dung lượng bản nén tiết kiệm so với ảnh gốc, bậc 10%).
 - Danh sách của AdMob lấy từ trang công bố cho Google Mobile Ads SDK (Legacy) 25.5.0; trang UMP hiện cùng nội dung. Đối chiếu lại theo phiên bản SDK thực dùng.
 - Cách xếp dữ liệu Analytics và Crashlytics vào loại của Play là suy luận; trang Firebase không gán loại, và trang của Google Analytics (answer/11582702) chưa đọc `[HYP]`.
 - Firebase là service provider nên phần của Firebase không tính "share" `[HYP]`: phải tắt mọi tuỳ chọn chia sẻ dữ liệu trong Google Analytics.

@@ -2,7 +2,7 @@
 
 **English** · [Tiếng Việt](vi.md) · [简体中文](zh.md) · [繁體中文](zh_Hant_TW.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Português](pt.md) · [Русский](ru.md) · [العربية](ar.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [ไทย](th.md) · [Bahasa Melayu](ms.md) · [Italiano](it.md) · [Türkçe](tr.md) · [Polski](pl.md) · [Nederlands](nl.md)
 
-Last updated: 8 December 2026
+Last updated: 9 December 2026
 
 KeepSift is an Android app that shows what fills your phone's storage, finds duplicate and similar photos, and helps you free space. This policy explains what data the app handles, what leaves your phone, and the choices you have. It is available in 20 languages; the English version is the authoritative one.
 
@@ -71,7 +71,7 @@ The "Send anonymous data" switch is off by default. You can turn it on or off on
 
 While it is on, the app sends:
 
-- **Usage events (Google Analytics for Firebase):** scan started and finished (with item counts and duration in ranges), number of duplicate groups found (in ranges), size of a selection (in ranges), cleanup confirmed (action and item count in ranges), restore from trash, KeepSift Pro screen opened (from where), purchase completed, ad shown (type), and the app language. Analytics also records automatic events, such as first open, session start, app update, in-app purchase and engagement time, with device model, Android version, app version and country or region.
+- **Usage events (Google Analytics for Firebase):** scan started and finished (with item counts and duration in ranges), number of duplicate groups found (in ranges), size of a selection (in ranges), cleanup confirmed (action and item count in ranges), restore from trash, photos compressed (compression level, number of copies and share of space saved, in ranges), KeepSift Pro screen opened (from where), purchase completed, ad shown (type), and the app language. Analytics also records automatic events, such as first open, session start, app update, in-app purchase and engagement time, with device model, Android version, app version and country or region.
 - **Crash reports (Firebase Crashlytics):** what went wrong in the code, device model, Android version, app version, free memory and storage, and the time of the crash.
 
 Both services use random IDs created for each installation of the app. The data is not linked to your name or email address, but because of these IDs it is pseudonymous rather than fully anonymous. The app never sends file names, folder paths, photos, hashes, location or your advertising ID through these services.

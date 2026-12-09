@@ -2,7 +2,7 @@
 
 [English](en.md) · [Tiếng Việt](vi.md) · [简体中文](zh.md) · [繁體中文](zh_Hant_TW.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Português](pt.md) · [Русский](ru.md) · [العربية](ar.md) · [हिन्दी](hi.md) · **Bahasa Indonesia** · [ไทย](th.md) · [Bahasa Melayu](ms.md) · [Italiano](it.md) · [Türkçe](tr.md) · [Polski](pl.md) · [Nederlands](nl.md)
 
-Terakhir diperbarui: 8 Desember 2026
+Terakhir diperbarui: 9 Desember 2026
 
 KeepSift adalah aplikasi Android yang menunjukkan apa saja yang memenuhi penyimpanan ponsel Anda, menemukan foto duplikat dan foto serupa, serta membantu Anda membebaskan ruang. Kebijakan ini menjelaskan data apa yang ditangani aplikasi, data apa yang keluar dari ponsel Anda, dan pilihan yang Anda miliki. Ini adalah terjemahan dari [versi bahasa Inggris](en.md). Jika keduanya berbeda, versi bahasa Inggris yang berlaku.
 
@@ -71,7 +71,7 @@ Sakelar “Kirim data anonim” nonaktif secara default. Anda dapat mengaktifkan
 
 Selama sakelar aktif, aplikasi mengirim:
 
-- **Peristiwa penggunaan (Google Analytics for Firebase):** pemindaian dimulai dan selesai (dengan jumlah item dan durasi dalam rentang), jumlah grup duplikat yang ditemukan (dalam rentang), ukuran pilihan (dalam rentang), pembersihan dikonfirmasi (tindakan dan jumlah item dalam rentang), pemulihan dari sampah, layar KeepSift Pro dibuka (dari mana), pembelian selesai, iklan ditampilkan (jenis), dan bahasa aplikasi. Analytics juga mencatat peristiwa otomatis, seperti pembukaan pertama, awal sesi, pembaruan aplikasi, pembelian dalam aplikasi, dan waktu interaksi, beserta model perangkat, versi Android, versi aplikasi, dan negara atau wilayah.
+- **Peristiwa penggunaan (Google Analytics for Firebase):** pemindaian dimulai dan selesai (dengan jumlah item dan durasi dalam rentang), jumlah grup duplikat yang ditemukan (dalam rentang), ukuran pilihan (dalam rentang), pembersihan dikonfirmasi (tindakan dan jumlah item dalam rentang), pemulihan dari sampah, foto dikompresi (tingkat kompresi, jumlah salinan, dan porsi ruang yang dihemat, dalam rentang), layar KeepSift Pro dibuka (dari mana), pembelian selesai, iklan ditampilkan (jenis), dan bahasa aplikasi. Analytics juga mencatat peristiwa otomatis, seperti pembukaan pertama, awal sesi, pembaruan aplikasi, pembelian dalam aplikasi, dan waktu interaksi, beserta model perangkat, versi Android, versi aplikasi, dan negara atau wilayah.
 - **Laporan error (Firebase Crashlytics):** apa yang salah dalam kode, model perangkat, versi Android, versi aplikasi, memori dan penyimpanan yang tersedia, serta waktu terjadinya error.
 
 Kedua layanan menggunakan ID acak yang dibuat untuk setiap pemasangan aplikasi. Data tidak dikaitkan dengan nama atau alamat email Anda, tetapi karena ID tersebut, data ini bersifat pseudonim, bukan sepenuhnya anonim. Aplikasi tidak pernah mengirim nama file, jalur folder, foto, hash, lokasi, atau ID iklan Anda melalui layanan ini.

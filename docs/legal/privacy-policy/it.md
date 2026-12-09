@@ -2,7 +2,7 @@
 
 [English](en.md) · [Tiếng Việt](vi.md) · [简体中文](zh.md) · [繁體中文](zh_Hant_TW.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Português](pt.md) · [Русский](ru.md) · [العربية](ar.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [ไทย](th.md) · [Bahasa Melayu](ms.md) · **Italiano** · [Türkçe](tr.md) · [Polski](pl.md) · [Nederlands](nl.md)
 
-Ultimo aggiornamento: 8 dicembre 2026
+Ultimo aggiornamento: 9 dicembre 2026
 
 KeepSift è un’app per Android che mostra cosa occupa la memoria del telefono, trova foto duplicate e simili e ti aiuta a liberare spazio. Questa informativa spiega quali dati tratta l’app, cosa esce dal telefono e quali scelte hai. Questa è una traduzione della [versione inglese](en.md). In caso di differenze, prevale la versione inglese.
 
@@ -71,7 +71,7 @@ L’interruttore «Invia dati anonimi» è disattivato per impostazione predefin
 
 Quando è attivo, l’app invia:
 
-- **Eventi di utilizzo (Google Analytics for Firebase):** scansione avviata e terminata (con numero di elementi e durata per fasce), numero di gruppi di duplicati trovati (per fasce), dimensione di una selezione (per fasce), pulizia confermata (azione e numero di elementi per fasce), ripristino dal cestino, schermata di KeepSift Pro aperta (da dove), acquisto completato, annuncio mostrato (tipo) e la lingua dell’app. Analytics registra anche eventi automatici, come la prima apertura, l’inizio di una sessione, l’aggiornamento dell’app, l’acquisto in-app e il tempo di coinvolgimento, con modello del dispositivo, versione di Android, versione dell’app e paese o regione.
+- **Eventi di utilizzo (Google Analytics for Firebase):** scansione avviata e terminata (con numero di elementi e durata per fasce), numero di gruppi di duplicati trovati (per fasce), dimensione di una selezione (per fasce), pulizia confermata (azione e numero di elementi per fasce), ripristino dal cestino, foto compresse (livello di compressione, numero di copie e quota di spazio risparmiato, per fasce), schermata di KeepSift Pro aperta (da dove), acquisto completato, annuncio mostrato (tipo) e la lingua dell’app. Analytics registra anche eventi automatici, come la prima apertura, l’inizio di una sessione, l’aggiornamento dell’app, l’acquisto in-app e il tempo di coinvolgimento, con modello del dispositivo, versione di Android, versione dell’app e paese o regione.
 - **Rapporti sugli arresti anomali (Firebase Crashlytics):** cosa non ha funzionato nel codice, modello del dispositivo, versione di Android, versione dell’app, memoria e spazio di archiviazione liberi e ora dell’arresto anomalo.
 
 Entrambi i servizi usano ID casuali creati per ogni installazione dell’app. I dati non sono collegati al tuo nome o al tuo indirizzo email, ma, a causa di questi ID, sono pseudonimizzati e non del tutto anonimi. L’app non invia mai tramite questi servizi nomi di file, percorsi di cartelle, foto, hash, posizione o il tuo ID pubblicità.

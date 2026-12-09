@@ -2,7 +2,7 @@
 
 [English](en.md) · [Tiếng Việt](vi.md) · [简体中文](zh.md) · [繁體中文](zh_Hant_TW.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Português](pt.md) · [Русский](ru.md) · [العربية](ar.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [ไทย](th.md) · [Bahasa Melayu](ms.md) · [Italiano](it.md) · **Türkçe** · [Polski](pl.md) · [Nederlands](nl.md)
 
-Son güncelleme: 8 Aralık 2026
+Son güncelleme: 9 Aralık 2026
 
 KeepSift, telefonunuzun depolama alanını neyin doldurduğunu gösteren, yinelenen ve benzer fotoğrafları bulan ve yer açmanıza yardımcı olan bir Android uygulamasıdır. Bu politika, uygulamanın hangi verileri işlediğini, telefonunuzdan neyin çıktığını ve hangi seçeneklere sahip olduğunuzu açıklar. Bu metin, [İngilizce sürümün](en.md) çevirisidir. İkisi arasında fark olursa İngilizce sürüm geçerlidir.
 
@@ -71,7 +71,7 @@ KeepSift Pro, Google Play üzerinden satılır. Google, ödemeyi ve Google hesap
 
 Açıkken uygulama şunları gönderir:
 
-- **Kullanım olayları (Google Analytics for Firebase):** taramanın başlaması ve bitmesi (öğe sayıları ve süre aralıklar hâlinde), bulunan yinelenen grup sayısı (aralıklar hâlinde), bir seçimin boyutu (aralıklar hâlinde), onaylanan temizlik (işlem ve öğe sayısı aralıklar hâlinde), çöp kutusundan geri yükleme, KeepSift Pro ekranının açılması (nereden), tamamlanan satın alma, gösterilen reklam (türü) ve uygulama dili. Analytics ayrıca ilk açılış, oturum başlangıcı, uygulama güncellemesi, uygulama içi satın alma ve etkileşim süresi gibi otomatik olayları cihaz modeli, Android sürümü, uygulama sürümü ve ülke veya bölgeyle birlikte kaydeder.
+- **Kullanım olayları (Google Analytics for Firebase):** taramanın başlaması ve bitmesi (öğe sayıları ve süre aralıklar hâlinde), bulunan yinelenen grup sayısı (aralıklar hâlinde), bir seçimin boyutu (aralıklar hâlinde), onaylanan temizlik (işlem ve öğe sayısı aralıklar hâlinde), çöp kutusundan geri yükleme, fotoğrafların sıkıştırılması (sıkıştırma düzeyi, kopya sayısı ve kazanılan alan oranı aralıklar hâlinde), KeepSift Pro ekranının açılması (nereden), tamamlanan satın alma, gösterilen reklam (türü) ve uygulama dili. Analytics ayrıca ilk açılış, oturum başlangıcı, uygulama güncellemesi, uygulama içi satın alma ve etkileşim süresi gibi otomatik olayları cihaz modeli, Android sürümü, uygulama sürümü ve ülke veya bölgeyle birlikte kaydeder.
 - **Kilitlenme raporları (Firebase Crashlytics):** kodda neyin yanlış gittiği, cihaz modeli, Android sürümü, uygulama sürümü, boş bellek ve depolama alanı ve kilitlenmenin zamanı.
 
 Her iki hizmet de uygulamanın her kurulumu için oluşturulan rastgele kimlikler kullanır. Veriler adınıza veya e-posta adresinize bağlı değildir, ancak bu kimlikler nedeniyle tamamen anonim değil, takma adlandırılmıştır. Uygulama bu hizmetler aracılığıyla asla dosya adlarını, klasör yollarını, fotoğrafları, hash değerlerini, konumu veya reklam kimliğinizi göndermez.
