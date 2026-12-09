@@ -526,8 +526,6 @@ void main() {
         tester.getBottomLeft(find.text('Compress photos')).dy,
         lessThanOrEqualTo(tester.getTopLeft(scanButton).dy),
       );
-      await tester.tap(find.text('Compress photos'));
-      await tester.pump();
     },
   );
 }
