@@ -1189,6 +1189,127 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsSensitivityPro => 'Pro';
+
+  @override
+  String get compressTitle => 'Compress photos';
+
+  @override
+  String get compressLevelLabel => 'Compression level';
+
+  @override
+  String get compressLevelSafe => 'Safe';
+
+  @override
+  String get compressLevelBalanced => 'Balanced';
+
+  @override
+  String get compressLevelMax => 'Maximum';
+
+  @override
+  String get compressDescSafe =>
+      'Keeps the full resolution, the date and the details of each photo.';
+
+  @override
+  String get compressDescBalanced =>
+      'Reduces the size moderately and keeps the date and the details of each photo.';
+
+  @override
+  String get compressDescMax =>
+      'Makes the smallest files and keeps the date and the details of each photo. Fine detail may soften.';
+
+  @override
+  String get compressFilterLabel => 'Compression status';
+
+  @override
+  String get compressFilterNot => 'Not compressed';
+
+  @override
+  String get compressFilterDone => 'Compressed';
+
+  @override
+  String get compressDoneNote =>
+      'Includes compressed originals and their copies. They cannot be compressed again.';
+
+  @override
+  String get compressBadge => 'Compressed';
+
+  @override
+  String compressPhotoDone(int position) {
+    return 'Photo $position, compressed';
+  }
+
+  @override
+  String compressEstimate(String before, String after) {
+    return '$before → about $after';
+  }
+
+  @override
+  String get compressKept => 'Your original photos stay untouched.';
+
+  @override
+  String get compressPick => 'Pick photos to see the estimate.';
+
+  @override
+  String get compressEstimating => 'Compressing a few photos to estimate…';
+
+  @override
+  String get compressEstimateFailed => 'Could not estimate the savings.';
+
+  @override
+  String compressButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Compress $count photos',
+      one: 'Compress $count photo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compressScanning =>
+      'A scan is running. You can compress when it ends.';
+
+  @override
+  String get compressNoLocation =>
+      'Compressed copies will not keep where the photo was taken, because reading the location in photos is not allowed.';
+
+  @override
+  String get compressAllow => 'Allow';
+
+  @override
+  String get compressEmptyTitle => 'No photos to compress';
+
+  @override
+  String get compressEmptyBody =>
+      'Your photos are already small, or access is not allowed.';
+
+  @override
+  String get compressAllDoneTitle => 'No photos left to compress';
+
+  @override
+  String get compressAllDoneBody => 'Compressed photos are under Compressed.';
+
+  @override
+  String get compressViewDone => 'View compressed photos';
+
+  @override
+  String get compressErrorTitle => 'Could not read your photos';
+
+  @override
+  String get compressErrorBody => 'No file was created or deleted.';
+
+  @override
+  String get compressBusy => 'A scan is running. Try again when it ends.';
+
+  @override
+  String get compressStartFailed => 'Could not start compressing. Try again.';
+
+  @override
+  String get homeToolsTitle => 'Tools';
+
+  @override
+  String get proFeatureCompress => 'Compress photos to save space';
 }
 
 /// The translations for English (`en_XA`).
@@ -2394,4 +2515,131 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
   @override
   String get settingsSensitivityPro => '[Þŕö]';
+
+  @override
+  String get compressTitle => '[Çöɱþŕéšš þĥöţöš~~~~]';
+
+  @override
+  String get compressLevelLabel => '[Çöɱþŕéššîöñ ļéṽéļ~~~~]';
+
+  @override
+  String get compressLevelSafe => '[Šåƒé]';
+
+  @override
+  String get compressLevelBalanced => '[Ɓåļåñçéð~]';
+
+  @override
+  String get compressLevelMax => '[Ṁåẋîɱûɱ~]';
+
+  @override
+  String get compressDescSafe =>
+      '[Ķééþš ţĥé ƒûļļ ŕéšöļûţîöñ, ţĥé ðåţé åñð ţĥé ðéţåîļš öƒ éåçĥ þĥöţö.~~~~~~~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get compressDescBalanced =>
+      '[Ŕéðûçéš ţĥé šîžé ɱöðéŕåţéļý åñð ķééþš ţĥé ðåţé åñð ţĥé ðéţåîļš öƒ éåçĥ þĥöţö.~~~~~~~~~~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get compressDescMax =>
+      '[Ṁåķéš ţĥé šɱåļļéšţ ƒîļéš åñð ķééþš ţĥé ðåţé åñð ţĥé ðéţåîļš öƒ éåçĥ þĥöţö. Ƒîñé ðéţåîļ ɱåý šöƒţéñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get compressFilterLabel => '[Çöɱþŕéššîöñ šţåţûš~~~~~]';
+
+  @override
+  String get compressFilterNot => '[Ñöţ çöɱþŕéššéð~~~]';
+
+  @override
+  String get compressFilterDone => '[Çöɱþŕéššéð~~]';
+
+  @override
+  String get compressDoneNote =>
+      '[Îñçļûðéš çöɱþŕéššéð öŕîĝîñåļš åñð ţĥéîŕ çöþîéš. Ţĥéý çåññöţ ƀé çöɱþŕéššéð åĝåîñ.~~~~~~~~~~~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get compressBadge => '[Çöɱþŕéššéð~~]';
+
+  @override
+  String compressPhotoDone(int position) {
+    return '[Þĥöţö $position, çöɱþŕéššéð~~~~~]';
+  }
+
+  @override
+  String compressEstimate(String before, String after) {
+    return '[$before → åƀöûţ $after~~]';
+  }
+
+  @override
+  String get compressKept =>
+      '[Ýöûŕ öŕîĝîñåļ þĥöţöš šţåý ûñţöûçĥéð.~~~~~~~~~~~]';
+
+  @override
+  String get compressPick => '[Þîçķ þĥöţöš ţö šéé ţĥé éšţîɱåţé.~~~~~~~~~~]';
+
+  @override
+  String get compressEstimating =>
+      '[Çöɱþŕéššîñĝ å ƒéŵ þĥöţöš ţö éšţîɱåţé…~~~~~~~~~~~]';
+
+  @override
+  String get compressEstimateFailed =>
+      '[Çöûļð ñöţ éšţîɱåţé ţĥé šåṽîñĝš.~~~~~~~~~]';
+
+  @override
+  String compressButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Çöɱþŕéšš $count þĥöţöš',
+      one: 'Çöɱþŕéšš $count þĥöţö',
+    );
+    return '[$_temp0~~~~]';
+  }
+
+  @override
+  String get compressScanning =>
+      '[Å šçåñ îš ŕûññîñĝ. Ýöû çåñ çöɱþŕéšš ŵĥéñ îţ éñðš.~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get compressNoLocation =>
+      '[Çöɱþŕéššéð çöþîéš ŵîļļ ñöţ ķééþ ŵĥéŕé ţĥé þĥöţö ŵåš ţåķéñ, ƀéçåûšé ŕéåðîñĝ ţĥé ļöçåţîöñ îñ þĥöţöš îš ñöţ åļļöŵéð.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get compressAllow => '[Åļļöŵ]';
+
+  @override
+  String get compressEmptyTitle => '[Ñö þĥöţöš ţö çöɱþŕéšš~~~~~~]';
+
+  @override
+  String get compressEmptyBody =>
+      '[Ýöûŕ þĥöţöš åŕé åļŕéåðý šɱåļļ, öŕ åççéšš îš ñöţ åļļöŵéð.~~~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get compressAllDoneTitle => '[Ñö þĥöţöš ļéƒţ ţö çöɱþŕéšš~~~~~~~~]';
+
+  @override
+  String get compressAllDoneBody =>
+      '[Çöɱþŕéššéð þĥöţöš åŕé ûñðéŕ Çöɱþŕéššéð.~~~~~~~~~~~~]';
+
+  @override
+  String get compressViewDone => '[Ṽîéŵ çöɱþŕéššéð þĥöţöš~~~~~~]';
+
+  @override
+  String get compressErrorTitle => '[Çöûļð ñöţ ŕéåð ýöûŕ þĥöţöš~~~~~~~~]';
+
+  @override
+  String get compressErrorBody => '[Ñö ƒîļé ŵåš çŕéåţéð öŕ ðéļéţéð.~~~~~~~~~]';
+
+  @override
+  String get compressBusy =>
+      '[Å šçåñ îš ŕûññîñĝ. Ţŕý åĝåîñ ŵĥéñ îţ éñðš.~~~~~~~~~~~~~]';
+
+  @override
+  String get compressStartFailed =>
+      '[Çöûļð ñöţ šţåŕţ çöɱþŕéššîñĝ. Ţŕý åĝåîñ.~~~~~~~~~~~~]';
+
+  @override
+  String get homeToolsTitle => '[Ţööļš]';
+
+  @override
+  String get proFeatureCompress => '[Çöɱþŕéšš þĥöţöš ţö šåṽé šþåçé~~~~~~~~~]';
 }

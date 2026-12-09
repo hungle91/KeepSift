@@ -104,9 +104,11 @@ Future<void> openResults(
   );
   await tester.pump();
   await tester.scrollUntilVisible(find.byType(SuggestionCard), 300);
-  await tester.drag(find.byType(CustomScrollView), const Offset(0, -300));
+  // Bring it clear of the Scan button, as the Tools card below it makes the list longer.
+  await tester.ensureVisible(find.byType(SuggestionCard).first);
+  await tester.drag(find.byType(CustomScrollView), const Offset(0, -100));
   await tester.pump();
-  await tester.tap(find.byType(SuggestionCard));
+  await tester.tap(find.byType(SuggestionCard).first);
   await tester.pump(const Duration(milliseconds: 500));
   await tester.pump(const Duration(milliseconds: 500));
 }

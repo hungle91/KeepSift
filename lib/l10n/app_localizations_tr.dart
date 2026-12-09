@@ -1191,4 +1191,127 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsSensitivityPro => 'Pro';
+
+  @override
+  String get compressTitle => 'Fotoğrafları sıkıştır';
+
+  @override
+  String get compressLevelLabel => 'Sıkıştırma düzeyi';
+
+  @override
+  String get compressLevelSafe => 'Güvenli';
+
+  @override
+  String get compressLevelBalanced => 'Dengeli';
+
+  @override
+  String get compressLevelMax => 'En yüksek';
+
+  @override
+  String get compressDescSafe =>
+      'Her fotoğrafın tam çözünürlüğünü, tarihini ve ayrıntılarını korur.';
+
+  @override
+  String get compressDescBalanced =>
+      'Boyutu ölçülü azaltır; her fotoğrafın tarihini ve ayrıntılarını korur.';
+
+  @override
+  String get compressDescMax =>
+      'En küçük dosyaları üretir; her fotoğrafın tarihini ve ayrıntılarını korur. İnce ayrıntılar yumuşayabilir.';
+
+  @override
+  String get compressFilterLabel => 'Sıkıştırma durumu';
+
+  @override
+  String get compressFilterNot => 'Sıkıştırılmamış';
+
+  @override
+  String get compressFilterDone => 'Sıkıştırılmış';
+
+  @override
+  String get compressDoneNote =>
+      'Sıkıştırılmış orijinalleri ve kopyalarını içerir. Yeniden sıkıştırılamazlar.';
+
+  @override
+  String get compressBadge => 'Sıkıştırıldı';
+
+  @override
+  String compressPhotoDone(int position) {
+    return 'Fotoğraf $position, sıkıştırıldı';
+  }
+
+  @override
+  String compressEstimate(String before, String after) {
+    return '$before → yaklaşık $after';
+  }
+
+  @override
+  String get compressKept => 'Orijinal fotoğraflarına dokunulmaz.';
+
+  @override
+  String get compressPick => 'Tahmini görmek için fotoğraf seç.';
+
+  @override
+  String get compressEstimating =>
+      'Tahmin için birkaç fotoğraf sıkıştırılıyor…';
+
+  @override
+  String get compressEstimateFailed => 'Kazanç tahmin edilemedi.';
+
+  @override
+  String compressButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fotoğrafı sıkıştır',
+      one: '$count fotoğrafı sıkıştır',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compressScanning =>
+      'Bir tarama sürüyor. Bittiğinde sıkıştırabilirsin.';
+
+  @override
+  String get compressNoLocation =>
+      'Sıkıştırılmış kopyalar fotoğrafın çekildiği yeri korumayacak, çünkü fotoğraflardaki konumun okunmasına izin verilmedi.';
+
+  @override
+  String get compressAllow => 'İzin ver';
+
+  @override
+  String get compressEmptyTitle => 'Sıkıştırılacak fotoğraf yok';
+
+  @override
+  String get compressEmptyBody =>
+      'Fotoğrafların zaten küçük ya da erişime izin verilmedi.';
+
+  @override
+  String get compressAllDoneTitle => 'Sıkıştırılacak fotoğraf kalmadı';
+
+  @override
+  String get compressAllDoneBody =>
+      'Sıkıştırılmış fotoğraflar Sıkıştırılmış bölümünde.';
+
+  @override
+  String get compressViewDone => 'Sıkıştırılmış fotoğrafları gör';
+
+  @override
+  String get compressErrorTitle => 'Fotoğrafların okunamadı';
+
+  @override
+  String get compressErrorBody => 'Hiçbir dosya oluşturulmadı veya silinmedi.';
+
+  @override
+  String get compressBusy => 'Bir tarama sürüyor. Bittiğinde tekrar dene.';
+
+  @override
+  String get compressStartFailed => 'Sıkıştırma başlatılamadı. Tekrar dene.';
+
+  @override
+  String get homeToolsTitle => 'Araçlar';
+
+  @override
+  String get proFeatureCompress => 'Yer kazanmak için fotoğrafları sıkıştır';
 }

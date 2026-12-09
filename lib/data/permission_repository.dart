@@ -21,5 +21,11 @@ class PermissionRepository {
   Future<NotificationPermission> requestNotification() =>
       _api.requestNotificationPermission();
 
+  /// ACCESS_MEDIA_LOCATION, which keeps the shooting location in a compressed copy.
+  Future<MediaPermission> mediaLocation() => _api.mediaLocationPermission();
+
+  Future<MediaPermission> requestMediaLocation() =>
+      _api.requestMediaLocationPermission();
+
   Future<void> openAppSettings() => _api.openAppSettings();
 }

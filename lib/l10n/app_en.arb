@@ -1,1730 +1,1892 @@
-{
-  "@@locale": "en",
-  "appTitle": "KeepSift",
-  "@appTitle": {
-    "description": "Brand name, never translated. App bar, task switcher and notifications.",
-    "x-native": true
+{
+  "@@locale": "en",
+  "appTitle": "KeepSift",
+  "@appTitle": {
+    "description": "Brand name, never translated. App bar, task switcher and notifications.",
+    "x-native": true
+  },
+  "scanButton": "Scan",
+  "@scanButton": {
+    "description": "Primary button on Home that starts a scan. Max 20 characters."
+  },
+  "navHome": "Home",
+  "@navHome": {
+    "description": "Label of the Home tab in the navigation bar (bottom on phones, side rail on wide screens). Max 14 characters."
+  },
+  "navTrash": "Trash",
+  "@navTrash": {
+    "description": "Label of the Trash tab in the navigation bar (bottom on phones, side rail on wide screens), and the title of that screen. System trash, where deleted files are held. Max 14 characters."
+  },
+  "navSettings": "Settings",
+  "@navSettings": {
+    "description": "Label of the Settings tab in the navigation bar (bottom on phones, side rail on wide screens), and the title of that screen. Max 14 characters."
+  },
+  "reasonGroupExact": "Identical down to the byte.",
+  "@reasonGroupExact": {
+    "description": "First sentence of the reason line (§5.3) on a duplicate group card; the keeper sentence follows. Exact group: every photo is the same file. Wraps on the card. Max 70 characters."
+  },
+  "reasonGroupSimilar": "{count, plural, one{{count} similar photo.} other{{count} similar photos.}}",
+  "@reasonGroupSimilar": {
+    "description": "First sentence of the reason line (§5.3) on a duplicate group card; the keeper sentence follows. Similar group of {count} photos. Wraps on the card. Max 70 characters.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of items or photos",
+        "example": "3"
+      }
+    }
+  },
+  "reasonKeepFavorite": "The kept photo is a favorite.",
+  "@reasonKeepFavorite": {
+    "description": "Second sentence of the reason line (§5.3): why this photo is the keeper. Follows the group sentence. The keeper is marked favorite in the gallery. Wraps on the card. Max 70 characters."
+  },
+  "reasonKeepOriginal": "The kept photo is the original in {bucket}.",
+  "@reasonKeepOriginal": {
+    "description": "Second sentence of the reason line (§5.3): why this photo is the keeper. Follows the group sentence. The keeper is the camera original (in DCIM); {bucket} is its folder name, e.g. Camera. Wraps on the card. Max 70 characters.",
+    "placeholders": {
+      "bucket": {
+        "type": "String",
+        "description": "Folder name of the kept photo",
+        "example": "DCIM"
+      }
+    }
+  },
+  "reasonKeepHighestResolution": "The kept photo has the highest resolution.",
+  "@reasonKeepHighestResolution": {
+    "description": "Second sentence of the reason line (§5.3): why this photo is the keeper. Follows the group sentence. The keeper has clearly more pixels than the others. Wraps on the card. Max 70 characters."
+  },
+  "reasonKeepSharpest": "The kept photo is the sharpest, {size}.",
+  "@reasonKeepSharpest": {
+    "description": "Second sentence of the reason line (§5.3): why this photo is the keeper. Follows the group sentence. The keeper is clearly sharper; {size} is its file size, e.g. \"4.1 MB\". Wraps on the card. Max 70 characters.",
+    "placeholders": {
+      "size": {
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "4.1 MB"
+      }
+    }
+  },
+  "reasonKeepLargest": "The kept photo is the largest, {size}.",
+  "@reasonKeepLargest": {
+    "description": "Second sentence of the reason line (§5.3): why this photo is the keeper. Follows the group sentence. The keeper is the biggest file; {size} is its file size. Wraps on the card. Max 70 characters.",
+    "placeholders": {
+      "size": {
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "4.1 MB"
+      }
+    }
+  },
+  "reasonKeepEarliest": "The kept photo is the oldest copy.",
+  "@reasonKeepEarliest": {
+    "description": "Second sentence of the reason line (§5.3): why this photo is the keeper. Follows the group sentence. Nothing else sets the photos apart; the keeper was taken or added first. Wraps on the card. Max 70 characters."
+  },
+  "sizeBytes": "{value} B",
+  "@sizeBytes": {
+    "description": "File size with its unit, base 1000 (§16.4). {value} is already formatted for the locale. Bytes. Max 6 characters besides the number.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "description": "Number already formatted for the locale",
+        "example": "4.1"
+      }
+    }
+  },
+  "sizeKilobytes": "{value} kB",
+  "@sizeKilobytes": {
+    "description": "File size with its unit, base 1000 (§16.4). {value} is already formatted for the locale. Kilobytes. Max 6 characters besides the number.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "description": "Number already formatted for the locale",
+        "example": "4.1"
+      }
+    }
+  },
+  "sizeMegabytes": "{value} MB",
+  "@sizeMegabytes": {
+    "description": "File size with its unit, base 1000 (§16.4). {value} is already formatted for the locale. Megabytes. Max 6 characters besides the number.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "description": "Number already formatted for the locale",
+        "example": "4.1"
+      }
+    }
+  },
+  "sizeGigabytes": "{value} GB",
+  "@sizeGigabytes": {
+    "description": "File size with its unit, base 1000 (§16.4). {value} is already formatted for the locale. Gigabytes. Max 6 characters besides the number.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "description": "Number already formatted for the locale",
+        "example": "4.1"
+      }
+    }
+  },
+  "reasonLine": "{group} {keeper}",
+  "@reasonLine": {
+    "description": "Joins the group sentence and the keeper sentence of a reason (§5.3), both already translated. Keep the usual space, or none, between two sentences. No limit of its own; each sentence has one.",
+    "placeholders": {
+      "group": {
+        "type": "String",
+        "description": "Translated group sentence",
+        "example": "3 photos taken within 2 seconds."
+      },
+      "keeper": {
+        "type": "String",
+        "description": "Translated keeper sentence",
+        "example": "The kept photo is the sharpest, 4.1 MB."
+      }
+    }
+  },
+  "reasonGroupBurstSeconds": "{count, plural, one{{count} photo taken within } other{{count} photos taken within }}{seconds, plural, one{{seconds} second} other{{seconds} seconds}}.",
+  "@reasonGroupBurstSeconds": {
+    "description": "First sentence of the reason line (§5.3) on a duplicate group card; the keeper sentence follows. Burst group: {count} photos taken within {seconds} seconds from first to last. Wraps on the card. Max 70 characters.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of items or photos",
+        "example": "3"
+      },
+      "seconds": {
+        "type": "int",
+        "description": "Seconds, 1 to 59",
+        "example": "2"
+      }
+    }
+  },
+  "reasonGroupBurstMinutes": "{count, plural, one{{count} photo taken within } other{{count} photos taken within }}{minutes, plural, one{{minutes} minute} other{{minutes} minutes}}.",
+  "@reasonGroupBurstMinutes": {
+    "description": "First sentence of the reason line (§5.3) on a duplicate group card; the keeper sentence follows. Burst group: {count} photos taken within {minutes} minutes from first to last. Wraps on the card. Max 70 characters.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of items or photos",
+        "example": "3"
+      },
+      "minutes": {
+        "type": "int",
+        "description": "Minutes, 1 to 59",
+        "example": "5"
+      }
+    }
+  },
+  "reasonGroupBurstHours": "{count, plural, one{{count} photo taken within } other{{count} photos taken within }}{hours, plural, one{{hours} hour} other{{hours} hours}}.",
+  "@reasonGroupBurstHours": {
+    "description": "First sentence of the reason line (§5.3) on a duplicate group card; the keeper sentence follows. Burst group: {count} photos taken within {hours} hours from first to last. Wraps on the card. Max 70 characters.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of items or photos",
+        "example": "3"
+      },
+      "hours": {
+        "type": "int",
+        "description": "Hours, 1 or more",
+        "example": "2"
+      }
+    }
+  },
+  "storageFree": "{size} free",
+  "@storageFree": {
+    "description": "Big number at the top of Home: how much storage is free. {size} is already formatted with its unit, e.g. \"9.4 GB\". Max 30 characters.",
+    "placeholders": {
+      "size": {
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "4.1 MB"
+      }
+    }
+  },
+  "storageUsed": "{used} used of {total}",
+  "@storageUsed": {
+    "description": "Line under the big number on Home: used storage out of total. {used} and {total} are already formatted with their units, e.g. \"118.6 GB\". Max 40 characters.",
+    "placeholders": {
+      "used": {
+        "type": "String",
+        "description": "Used storage, formatted",
+        "example": "64 GB"
+      },
+      "total": {
+        "type": "String",
+        "description": "Total storage, formatted",
+        "example": "128 GB"
+      }
+    }
+  },
+  "categoryImages": "Photos",
+  "@categoryImages": {
+    "description": "Name of the photos category row on Home. Max 20 characters."
+  },
+  "categoryVideos": "Videos",
+  "@categoryVideos": {
+    "description": "Name of the videos category row on Home. Max 20 characters."
+  },
+  "categoryAudio": "Audio",
+  "@categoryAudio": {
+    "description": "Name of the audio category row on Home. Max 20 characters."
+  },
+  "categoryOther": "Apps, system and other",
+  "@categoryOther": {
+    "description": "Name of the fourth category row on Home: used space that photos, videos and audio do not account for. Wraps. Max 40 characters."
+  },
+  "categoryNoPermission": "Not allowed",
+  "@categoryNoPermission": {
+    "description": "Replaces the size on the audio row of Home when the user has not granted audio access. Max 20 characters."
+  },
+  "rulerLabel": "Photos {images}, videos {videos}, audio {audio}, other {other}, free {free}",
+  "@rulerLabel": {
+    "description": "Screen-reader label of the storage bar on Home, reading every category size. The sizes are already formatted with their units. {audio} is a size or the phrase for \"not measured\". Read aloud, never shown; no length limit.",
+    "placeholders": {
+      "images": {
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "40 GB"
+      },
+      "videos": {
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "20 GB"
+      },
+      "audio": {
+        "type": "String",
+        "description": "Formatted size with its unit, or the phrase for not measured",
+        "example": "2 GB"
+      },
+      "other": {
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "30 GB"
+      },
+      "free": {
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "12 GB"
+      }
+    }
+  },
+  "rulerAudioNotMeasured": "not measured",
+  "@rulerAudioNotMeasured": {
+    "description": "Replaces the audio size in the storage bar's screen-reader label when audio access is not granted. Max 20 characters."
+  },
+  "storageErrorBanner": "Cannot read device storage. Showing the last numbers.",
+  "@storageErrorBanner": {
+    "description": "Banner on Home when reading the storage figures failed but an earlier reading is still shown. A Try again button follows it. Wraps. Max 70 characters."
+  },
+  "storageErrorTitle": "Cannot read storage",
+  "@storageErrorTitle": {
+    "description": "Title of the full-screen error on Home when reading the storage figures failed and there is nothing earlier to show. Max 40 characters."
+  },
+  "storageErrorBody": "Something went wrong while reading the phone storage. Try again.",
+  "@storageErrorBody": {
+    "description": "One sentence under the title of the full-screen error on Home. Wraps. Max 80 characters."
+  },
+  "retryButton": "Try again",
+  "@retryButton": {
+    "description": "Button that repeats a failed action. Max 20 characters."
+  },
+  "loadingLabel": "Loading",
+  "@loadingLabel": {
+    "description": "Screen-reader label of the placeholder shown while Home loads. Max 20 characters."
+  },
+  "scanTitle": "Scanning",
+  "@scanTitle": {
+    "description": "App bar title of the scanning screen. Max 20 characters."
+  },
+  "scanPreparing": "Getting ready",
+  "@scanPreparing": {
+    "description": "Heading shown while a scan starts and the amount of work is not known yet. Max 30 characters."
+  },
+  "scanStageIndexing": "Indexing your library",
+  "@scanStageIndexing": {
+    "description": "Scan stage 1 in the stage list on the scanning screen and in the scan notification: reading the media library. Max 40 characters.",
+    "x-native": true
+  },
+  "scanStageQuickHash": "Comparing content",
+  "@scanStageQuickHash": {
+    "description": "Scan stage 2 in the stage list on the scanning screen and in the scan notification: a quick comparison of file content. Max 40 characters.",
+    "x-native": true
+  },
+  "scanStageFullHash": "Confirming identical photos",
+  "@scanStageFullHash": {
+    "description": "Scan stage 3 in the stage list on the scanning screen and in the scan notification: confirming exact duplicates. Max 40 characters.",
+    "x-native": true
+  },
+  "scanStageBurst": "Finding burst shots",
+  "@scanStageBurst": {
+    "description": "Scan stage 4 in the stage list on the scanning screen and in the scan notification: finding photos taken in quick succession. Max 40 characters.",
+    "x-native": true
+  },
+  "scanStageAnalyze": "Analyzing each photo",
+  "@scanStageAnalyze": {
+    "description": "Scan stage 4 of a full-library scan in the stage list on the scanning screen and in the scan notification: reading each photo to compare it later. Max 40 characters.",
+    "x-native": true
+  },
+  "scanStageCompare": "Comparing the whole library",
+  "@scanStageCompare": {
+    "description": "Scan stage 5 of a full-library scan in the stage list on the scanning screen and in the scan notification: comparing every photo with every other. Max 40 characters.",
+    "x-native": true
+  },
+  "scanBackgroundNotify": "You can leave this screen. The scan keeps running and shows in a notification.",
+  "@scanBackgroundNotify": {
+    "description": "Note under the stage list when notifications are available: the scan goes on if the user leaves. Wraps. Max 90 characters."
+  },
+  "scanBackground": "You can leave this screen. The scan keeps running.",
+  "@scanBackground": {
+    "description": "Note under the stage list when notifications are not allowed: the scan goes on if the user leaves. Wraps. Max 60 characters."
+  },
+  "scanNotifyButton": "Show progress in a notification",
+  "@scanNotifyButton": {
+    "description": "Text button that asks the system for notification permission. Max 40 characters."
+  },
+  "scanCancelButton": "Cancel",
+  "@scanCancelButton": {
+    "description": "Button that stops the scan, at the bottom of the scanning screen and on the scan notification. Max 20 characters.",
+    "x-native": true
+  },
+  "scanNotificationTitle": "Scanning photos",
+  "@scanNotificationTitle": {
+    "description": "Title of the notification shown while a scan runs (N01). Max 40 characters.",
+    "x-native": true
+  },
+  "scanNotificationProgress": "{stage} · {done} / {total}",
+  "@scanNotificationProgress": {
+    "description": "Text of the scan notification: the current stage name, then items processed out of the total, e.g. \"Comparing content · 1,240 / 3,860\". Numbers are formatted by locale. Max 60 characters.",
+    "x-native": true,
+    "placeholders": {
+      "stage": {
+        "type": "String",
+        "description": "Name of the current scan stage",
+        "example": "Indexing your library"
+      },
+      "done": {
+        "type": "String",
+        "description": "Items processed so far, formatted",
+        "example": "1,200"
+      },
+      "total": {
+        "type": "String",
+        "description": "Items to process, formatted",
+        "example": "5,000"
+      }
+    }
+  },
+  "scanNotificationChannel": "Scan progress",
+  "@scanNotificationChannel": {
+    "description": "Name of the notification channel for scan progress, shown in the system notification settings. Max 40 characters.",
+    "x-native": true
+  },
+  "compressNotificationTitle": "Compressing photos",
+  "@compressNotificationTitle": {
+    "description": "Title of the notification shown while photos are being compressed into new copies (N04). Max 40 characters.",
+    "x-native": true
+  },
+  "compressNotificationProgress": "{done} / {total}",
+  "@compressNotificationProgress": {
+    "description": "Text of the compression notification: photos done out of the total, e.g. \"7 / 18\". Numbers are formatted by locale. Max 30 characters.",
+    "x-native": true,
+    "placeholders": {
+      "done": {
+        "type": "String",
+        "description": "Photos compressed so far, formatted",
+        "example": "7"
+      },
+      "total": {
+        "type": "String",
+        "description": "Photos to compress, formatted",
+        "example": "18"
+      }
+    }
+  },
+  "compressNotificationChannel": "Compression progress",
+  "@compressNotificationChannel": {
+    "description": "Name of the notification channel for photo compression progress, shown in the system notification settings. Max 40 characters.",
+    "x-native": true
+  },
+  "compressCancelButton": "Cancel",
+  "@compressCancelButton": {
+    "description": "Button on the compression notification (N04) that stops compressing photos; copies already made are kept. Max 20 characters.",
+    "x-native": true
+  },
+  "scanErrorTitle": "Scan stopped",
+  "@scanErrorTitle": {
+    "description": "Title of the full-screen error when a scan stopped on its own. Max 30 characters."
+  },
+  "scanNoAccessBody": "Photo access was removed. Nothing was deleted.",
+  "@scanNoAccessBody": {
+    "description": "One sentence under the error title: the photo permission was withdrawn during the scan. Wraps. Max 80 characters."
+  },
+  "scanFailedBody": "Something went wrong during the scan. Nothing was deleted.",
+  "@scanFailedBody": {
+    "description": "One sentence under the error title: the scan failed for another reason. Wraps. Max 80 characters."
+  },
+  "scanGrantAccessButton": "Allow access again",
+  "@scanGrantAccessButton": {
+    "description": "Button on the error that opens the system settings to allow photo access again. Max 25 characters."
+  },
+  "scanProgressLabel": "Scan progress",
+  "@scanProgressLabel": {
+    "description": "Screen-reader label of the scan progress bar. Max 30 characters."
+  },
+  "scanProgress": "{done} / {total}",
+  "@scanProgress": {
+    "description": "Items processed out of the total in the current scan stage, e.g. \"1,240 / 3,860\". Numbers are formatted by locale. Max 25 characters.",
+    "placeholders": {
+      "done": {
+        "type": "int",
+        "format": "decimalPattern",
+        "description": "Items processed so far",
+        "example": "1200"
+      },
+      "total": {
+        "type": "int",
+        "format": "decimalPattern",
+        "description": "Items to process",
+        "example": "5000"
+      }
+    }
+  },
+  "onboardingTitle": "See why your phone is full",
+  "@onboardingTitle": {
+    "description": "Title of the one-time onboarding screen. Wraps, centered. Max 40 characters."
+  },
+  "onboardingPermissionTitle": "Needs access to photos and videos",
+  "@onboardingPermissionTitle": {
+    "description": "Bold line of the first card point: why the app needs photo access. Wraps. Max 40 characters."
+  },
+  "onboardingPermissionBody": "To measure space and find duplicates.",
+  "@onboardingPermissionBody": {
+    "description": "Second line under it. Wraps. Max 50 characters."
+  },
+  "onboardingPrivacyTitle": "Photos never leave your phone",
+  "@onboardingPrivacyTitle": {
+    "description": "Bold line of the second card point: photos stay on the device. Wraps. Max 40 characters."
+  },
+  "onboardingPrivacyBody": "All analysis runs on the phone.",
+  "@onboardingPrivacyBody": {
+    "description": "Second line under it. Wraps. Max 50 characters."
+  },
+  "onboardingControlTitle": "You decide what to delete",
+  "@onboardingControlTitle": {
+    "description": "Bold line of the third card point: the user decides what is deleted. Wraps. Max 40 characters."
+  },
+  "onboardingControlBody": "Nothing is deleted until you confirm.",
+  "@onboardingControlBody": {
+    "description": "Second line under it. Wraps. Max 50 characters."
+  },
+  "onboardingAnalyticsTitle": "Send anonymous data",
+  "@onboardingAnalyticsTitle": {
+    "description": "Label of the switch for anonymous usage data, off by default. Wraps. Max 30 characters."
+  },
+  "onboardingAnalyticsBody": "Usage counts and errors, no file names or photos.",
+  "@onboardingAnalyticsBody": {
+    "description": "Line under the switch label. Wraps. Max 60 characters."
+  },
+  "onboardingPolicyLink": "Privacy policy",
+  "@onboardingPolicyLink": {
+    "description": "Link to the privacy policy. Max 30 characters."
+  },
+  "onboardingLater": "Later",
+  "@onboardingLater": {
+    "description": "Text button that skips the permission and goes to Home. Max 20 characters."
+  },
+  "onboardingAllow": "Allow access to photos and videos",
+  "@onboardingAllow": {
+    "description": "Main button that asks for photo and video access. Wraps. Max 40 characters."
+  },
+  "suggestionDuplicatesTitle": "{count, plural, one{{count} duplicate photo group · {size}} other{{count} duplicate photo groups · {size}}}",
+  "@suggestionDuplicatesTitle": {
+    "description": "Title of the tappable card on Home that opens the last scan result. {count} duplicate groups (exact and burst) that can free {size} (already formatted, e.g. 640 MB). Wraps. Max 50 characters.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of items or photos",
+        "example": "3"
+      },
+      "size": {
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "4.1 MB"
+      }
+    }
+  },
+  "suggestionDuplicatesBody": "From the last scan",
+  "@suggestionDuplicatesBody": {
+    "description": "One line under the title of the card that opens the last scan result on Home. Wraps. Max 40 characters."
+  },
+  "suggestionTrashTitle": "Trash holds {size}",
+  "@suggestionTrashTitle": {
+    "description": "Title of the outlined card on Home that opens the Trash tab, shown while the system trash holds items. {size} is the size still held, already formatted (e.g. 1.2 GB). Wraps. Max 50 characters.",
+    "placeholders": {
+      "size": {
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "4.1 MB"
+      }
+    }
+  },
+  "suggestionTrashBody": "Still takes up space until you delete it for good",
+  "@suggestionTrashBody": {
+    "description": "One line under the title of the trash card on Home: the items still use space until they are deleted for good. Wraps. Max 60 characters."
+  },
+  "neverScannedTitle": "Not scanned yet",
+  "@neverScannedTitle": {
+    "description": "Title of the card on Home shown before any scan has finished. Max 34 characters."
+  },
+  "neverScannedBody": "Scan to find duplicate and burst photos. Photos never leave your device.",
+  "@neverScannedBody": {
+    "description": "Sentence under the title of the never-scanned card on Home: what a scan finds, and that photos stay on the device. Wraps. Max 110 characters."
+  },
+  "noDuplicatesTitle": "No duplicates found",
+  "@noDuplicatesTitle": {
+    "description": "Title of the card on Home shown when the last scan finished and found no duplicate groups. Max 34 characters."
+  },
+  "noDuplicatesBody": "The last scan found no duplicate or burst photos.",
+  "@noDuplicatesBody": {
+    "description": "Sentence under the title of the no-duplicates card on Home. Wraps. Max 110 characters."
+  },
+  "limitedAccessBanner": "You only allowed some photos. Figures and scan results are incomplete.",
+  "@limitedAccessBanner": {
+    "description": "Banner above the content of Home and the scan result when the user allowed only some photos. A button follows it. Wraps. Max 100 characters."
+  },
+  "limitedAccessAllowAll": "Allow all",
+  "@limitedAccessAllowAll": {
+    "description": "Button on the limited-access banner that asks for access to all photos again. Max 20 characters."
+  },
+  "resultsTitle": "Scan results",
+  "@resultsTitle": {
+    "description": "App bar title of the scan result screen. Max 28 characters."
+  },
+  "resultsGroups": "{count, plural, one{can be freed from {count} group} other{can be freed from {count} groups}}",
+  "@resultsGroups": {
+    "description": "Line under the big reclaimable size on the scan result screen, first part: it follows a size such as 950 MB, so it reads 950 MB can be freed from 19 groups. Wraps. Max 40 characters.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of items or photos",
+        "example": "3"
+      }
+    }
+  },
+  "resultsSkipped": "{count, plural, one{{count} unreadable item skipped} other{{count} unreadable items skipped}}",
+  "@resultsSkipped": {
+    "description": "Second part of the line under the big size, and of the empty result line: items the scan could not read and left out. Shown only when {count} is above zero. Wraps. Max 40 characters.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of items or photos",
+        "example": "3"
+      }
+    }
+  },
+  "resultsScanned": "{count, plural, one{Looked at {count} photo} other{Looked at {count} photos}}",
+  "@resultsScanned": {
+    "description": "First part of the line of the empty scan result: how many photos the scan looked at. Wraps. Max 40 characters.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of items or photos",
+        "example": "3"
+      }
+    }
+  },
+  "resultsJoin": "{first} · {second}",
+  "@resultsJoin": {
+    "description": "Joins two already translated parts of a line on the scan result screen with a middle dot. Keep the dot and the spaces unless the language uses another separator. Adds only the separator, so no limit of its own.",
+    "placeholders": {
+      "first": {
+        "type": "String",
+        "description": "Already translated part of the line",
+        "example": "3 groups"
+      },
+      "second": {
+        "type": "String",
+        "description": "Already translated part of the line",
+        "example": "Looked at 120 photos"
+      }
+    }
+  },
+  "filterLabel": "Filter groups",
+  "@filterLabel": {
+    "description": "Screen-reader label of the row of filter chips on the scan result screen. Max 30 characters."
+  },
+  "filterAll": "All",
+  "@filterAll": {
+    "description": "Filter chip: show every group. Max 16 characters."
+  },
+  "filterExact": "100% identical",
+  "@filterExact": {
+    "description": "Filter chip: show only groups of photos identical down to the byte. Max 20 characters."
+  },
+  "filterBurst": "Burst",
+  "@filterBurst": {
+    "description": "Filter chip: show only groups of photos taken in quick succession. Max 20 characters."
+  },
+  "filterSimilar": "Similar",
+  "@filterSimilar": {
+    "description": "Name of the group type for photos that look alike but were not taken in quick succession; the title of a group screen reads this and the photo count. Max 20 characters."
+  },
+  "groupTitleExact": "100% identical · frees {size}",
+  "@groupTitleExact": {
+    "description": "Title of a card of identical photos. {size} is the space the group frees, already formatted, e.g. 210 MB. Wraps. Max 40 characters.",
+    "placeholders": {
+      "size": {
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "4.1 MB"
+      }
+    }
+  },
+  "groupTitleBurst": "Burst · frees {size}",
+  "@groupTitleBurst": {
+    "description": "Title of a card of burst photos. {size} is the space the group frees, already formatted, e.g. 96 MB. Wraps. Max 40 characters.",
+    "placeholders": {
+      "size": {
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "4.1 MB"
+      }
+    }
+  },
+  "groupTitleSimilar": "Similar · frees {size}",
+  "@groupTitleSimilar": {
+    "description": "Title of a card of similar photos. {size} is the space the group frees, already formatted, e.g. 120 MB. Wraps. Max 40 characters.",
+    "placeholders": {
+      "size": {
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "4.1 MB"
+      }
+    }
+  },
+  "groupSelectLabel": "Select all photos except the kept one",
+  "@groupSelectLabel": {
+    "description": "Screen-reader label of the checkbox on a group card. Max 55 characters."
+  },
+  "thumbKeep": "Keep",
+  "@thumbKeep": {
+    "description": "Badge on the photo of a group that stays after cleaning. Max 10 characters."
+  },
+  "thumbLabel": "{state, select, kept{Photo {position}, kept, not selected} selected{Photo {position}, selected} other{Photo {position}, not selected}}",
+  "@thumbLabel": {
+    "description": "Screen-reader label of a photo in a group card. {position} counts from 1. {state}: kept is the photo that stays, selected is picked for cleaning, other is not picked. Max 50 characters.",
+    "placeholders": {
+      "position": {
+        "type": "int",
+        "description": "Position in the group, counted from 1",
+        "example": "2"
+      },
+      "state": {
+        "type": "String",
+        "description": "State of the photo, see the message description",
+        "example": "kept"
+      }
+    }
+  },
+  "thumbMoreLabel": "{count, plural, one{Show {count} more photo} other{Show {count} more photos}}",
+  "@thumbMoreLabel": {
+    "description": "Screen-reader label of the last tile of a group card that opens the whole group; the tile itself shows +{count}. Max 40 characters.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of items or photos",
+        "example": "3"
+      }
+    }
+  },
+  "resultsEmptyTitle": "No duplicate photos found",
+  "@resultsEmptyTitle": {
+    "description": "Title of the scan result screen when the scan found no groups. Max 38 characters."
+  },
+  "resultsHomeButton": "Back to Home",
+  "@resultsHomeButton": {
+    "description": "Button on the empty scan result that returns to Home. Max 24 characters."
+  },
+  "adLabel": "Ad",
+  "@adLabel": {
+    "description": "Small label above a banner ad on the scan result (S04). Max 16 characters."
+  },
+  "resultsErrorBody": "Could not read the scan result. Nothing was deleted.",
+  "@resultsErrorBody": {
+    "description": "Sentence of the scan result screen when the result cannot be read; it says nothing was deleted. Wraps. Max 80 characters."
+  },
+  "resultsRescanButton": "Scan again",
+  "@resultsRescanButton": {
+    "description": "Button on the scan result error that starts a new scan. Max 20 characters."
+  },
+  "resultsFilterEmptyExact": "No identical groups left",
+  "@resultsFilterEmptyExact": {
+    "description": "Title when the filter for identical photos has no group. Max 40 characters."
+  },
+  "resultsFilterEmptyBurst": "No burst groups left",
+  "@resultsFilterEmptyBurst": {
+    "description": "Title when the filter for burst photos has no group. Max 45 characters."
+  },
+  "resultsFilterEmptyBody": "The other groups are still there.",
+  "@resultsFilterEmptyBody": {
+    "description": "Sentence under the title when a filter has no group. Wraps. Max 60 characters."
+  },
+  "resultsShowAll": "Show all",
+  "@resultsShowAll": {
+    "description": "Button that clears the filter on the scan result screen. Max 20 characters."
+  },
+  "resultsSimilarButton": "Find similar photos in your library",
+  "@resultsSimilarButton": {
+    "description": "Button under the big size on the scan result screen that starts the full-library scan for similar photos. Max 48 characters."
+  },
+  "whatIfSelected": "{count, plural, one{{count} item selected} other{{count} items selected}} · {size}",
+  "@whatIfSelected": {
+    "description": "Total line of the bar at the bottom of the screen: how many items are selected and the space they take, {size} already formatted. Wraps. Max 40 characters.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of items or photos",
+        "example": "3"
+      },
+      "size": {
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "4.1 MB"
+      }
+    }
+  },
+  "resultsSimilarButtonPro": "Find similar photos in your library · Pro",
+  "@resultsSimilarButtonPro": {
+    "description": "The same button for a user without Pro: it ends with a middle dot and Pro, and opens the Pro screen. Keep Pro untranslated. Max 56 characters."
+  },
+  "whatIfTrashNote": "In the trash, {size} still takes up space until you delete it for good.",
+  "@whatIfTrashNote": {
+    "description": "Sentence in the selection bar: moved items stay in the trash and still use {size} (already formatted) until deleted for good. Wraps. Max 90 characters.",
+    "placeholders": {
+      "size": {
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "4.1 MB"
+      }
+    }
+  },
+  "similarTitle": "Similar photos",
+  "@similarTitle": {
+    "description": "App bar title of the list of similar photos found by the full-library scan. Max 28 characters."
+  },
+  "whatIfTrashButton": "Move to trash · undo within 30 days",
+  "@whatIfTrashButton": {
+    "description": "Main button of the selection bar: moves the selected photos to the trash. Wraps. Max 50 characters."
+  },
+  "similarSummary": "{groups}. Nothing is selected yet.",
+  "@similarSummary": {
+    "description": "Line under the big reclaimable size on the similar photos list. {groups} is the already translated phrase for the number of groups (see resultsGroups), so it reads 420 MB can be freed from 11 groups. Nothing is selected yet. Wraps. Max 70 characters.",
+    "placeholders": {
+      "groups": {
+        "type": "String",
+        "description": "Already translated groups phrase",
+        "example": "can be freed from 11 groups"
+      }
+    }
+  },
+  "whatIfDeleteButton": "Delete for good · free {size} now",
+  "@whatIfDeleteButton": {
+    "description": "Button of the selection bar: deletes the selected photos for good. {size} is already formatted. Wraps. Max 50 characters.",
+    "placeholders": {
+      "size": {
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "4.1 MB"
+      }
+    }
+  },
+  "similarEmptyTitle": "No similar photos found",
+  "@similarEmptyTitle": {
+    "description": "Title of the empty state when the full-library scan found no similar photos. Max 40 characters."
+  },
+  "whatIfCleanButton": "{count, plural, one{Clean up {count} item} other{Clean up {count} items}}",
+  "@whatIfCleanButton": {
+    "description": "Button of the compact selection bar for very large text; it opens a sheet with the two actions. Wraps. Max 30 characters.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of items or photos",
+        "example": "3"
+      }
+    }
+  },
+  "similarBackButton": "Back to results",
+  "@similarBackButton": {
+    "description": "Button of the empty state of the similar photos list: goes back to the scan result screen. Max 24 characters."
+  },
+  "whatIfBarLabel": "Selected items",
+  "@whatIfBarLabel": {
+    "description": "Screen-reader label of the selection bar. Max 30 characters."
+  },
+  "whatIfClose": "Close",
+  "@whatIfClose": {
+    "description": "Button that closes the sheet of the compact selection bar. Max 16 characters."
+  },
+  "homeNoAccessTitle": "No access to photos",
+  "@homeNoAccessTitle": {
+    "description": "Title of the Home empty state shown when photo access is not granted. Wraps, centered. Max 40 characters."
+  },
+  "homeNoAccessBody": "Allow access to find duplicates. Photos never leave your phone.",
+  "@homeNoAccessBody": {
+    "description": "Sentence under the title of the no-access state on Home. Wraps, centered. Max 100 characters."
+  },
+  "homeNoAccessButton": "Allow access",
+  "@homeNoAccessButton": {
+    "description": "Button of the no-access state on Home that asks for photo access. Max 20 characters."
+  },
+  "audioNotGrantedNote": "Audio access is not allowed, so this part is counted in “Apps, system and other”.",
+  "@audioNotGrantedNote": {
+    "description": "Footnote under the category list on Home when audio access is not granted: the audio space is counted in the fourth row instead. Wraps. Max 100 characters."
+  },
+  "viewProgressButton": "View progress",
+  "@viewProgressButton": {
+    "description": "Replaces the Scan button on Home while a scan is running; opens the scanning screen. Max 20 characters."
+  },
+  "otherSheetTitle": "Apps, system and other · {size}",
+  "@otherSheetTitle": {
+    "description": "Title of the Other sheet on Home: the amount of the rest of used space. {size} is already formatted, e.g. \"33.6 GB\". Max 50 characters.",
+    "placeholders": {
+      "size": {
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "4.1 MB"
+      }
+    }
+  },
+  "otherSheetIntro": "This is the rest of used space after photos, videos and audio are taken out. It includes:",
+  "@otherSheetIntro": {
+    "description": "Text of the Other sheet on Home (SYSTEM_DESIGN §5.2). Wraps. Max 120 characters."
+  },
+  "otherSheetApps": "Apps and their data",
+  "@otherSheetApps": {
+    "description": "Text of the Other sheet on Home (SYSTEM_DESIGN §5.2). Wraps. Max 120 characters."
+  },
+  "otherSheetSystem": "The operating system",
+  "@otherSheetSystem": {
+    "description": "Text of the Other sheet on Home (SYSTEM_DESIGN §5.2). Wraps. Max 120 characters."
+  },
+  "otherSheetFiles": "Documents and other files",
+  "@otherSheetFiles": {
+    "description": "Text of the Other sheet on Home (SYSTEM_DESIGN §5.2). Wraps. Max 120 characters."
+  },
+  "otherSheetNoListing": "KeepSift does not ask for permission to list this part.",
+  "@otherSheetNoListing": {
+    "description": "Text of the Other sheet on Home (SYSTEM_DESIGN §5.2). Wraps. Max 120 characters."
+  },
+  "otherSheetLimitedWarning": "It still includes photos and audio the app is not allowed to see.",
+  "@otherSheetLimitedWarning": {
+    "description": "Text of the Other sheet on Home (SYSTEM_DESIGN §5.2) when photo access is limited and audio access is missing. Wraps. Max 120 characters."
+  },
+  "otherSheetPhotosWarning": "It still includes photos and videos the app is not allowed to see.",
+  "@otherSheetPhotosWarning": {
+    "description": "Text of the Other sheet on Home (SYSTEM_DESIGN §5.2) when photo access is limited and audio access is granted. Wraps. Max 120 characters."
+  },
+  "otherSheetAudioWarning": "It still includes audio the app is not allowed to see.",
+  "@otherSheetAudioWarning": {
+    "description": "Text of the Other sheet on Home (SYSTEM_DESIGN §5.2) when only audio access is missing. Wraps. Max 120 characters."
+  },
+  "otherSheetGotIt": "Got it",
+  "@otherSheetGotIt": {
+    "description": "Text of the Other sheet on Home (SYSTEM_DESIGN §5.2). Wraps. Max 120 characters."
+  },
+  "compareTitle": "Compare · {position} / {total}",
+  "@compareTitle": {
+    "description": "App bar title of the photo compare screen. {position} counts from 1 and includes the kept photo. Max 30 characters.",
+    "placeholders": {
+      "position": {
+        "type": "int",
+        "description": "Position in the group, counted from 1",
+        "example": "2"
+      },
+      "total": {
+        "type": "int",
+        "description": "Photos in the comparison",
+        "example": "4"
+      }
+    }
+  },
+  "compareTitleSingle": "Photo",
+  "@compareTitleSingle": {
+    "description": "App bar title of the photo viewer opened from a category. Max 20 characters."
+  },
+  "comparePrevious": "Previous photo",
+  "@comparePrevious": {
+    "description": "Button under the compare screen that shows the previous photo; replaces swiping. Max 25 characters."
+  },
+  "compareNext": "Next photo",
+  "@compareNext": {
+    "description": "Button under the compare screen that shows the next photo; replaces swiping. Max 25 characters."
+  },
+  "compareErrorTitle": "Can’t open the photo",
+  "@compareErrorTitle": {
+    "description": "Title of the error on the photo compare screen when a photo cannot be read. Max 40 characters."
+  },
+  "compareErrorBody": "The file may have been deleted or damaged.",
+  "@compareErrorBody": {
+    "description": "One sentence under the error title on the photo compare screen. Wraps. Max 60 characters."
+  },
+  "compareBack": "Back",
+  "@compareBack": {
+    "description": "Button on the photo compare error that goes back. Max 20 characters."
+  },
+  "compareInfoTime": "{width} × {height} · {size} · {when}",
+  "compareInfoDate": "{width} × {height} · {size} · {when}",
+  "@compareInfoTime": {
+    "description": "Line under a photo: pixel size, file size and time of day. Max 60 characters.",
+    "placeholders": {
+      "width": {
+        "type": "int",
+        "description": "Width in pixels",
+        "example": "4032"
+      },
+      "height": {
+        "type": "int",
+        "description": "Height in pixels",
+        "example": "3024"
+      },
+      "size": {
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "4.1 MB"
+      },
+      "when": {
+        "type": "DateTime",
+        "format": "Hms",
+        "description": "Time of day, formatted for the locale",
+        "example": "3:42:10 PM"
+      }
+    }
+  },
+  "@compareInfoDate": {
+    "description": "Line under a photo: pixel size, file size and date. Max 60 characters.",
+    "placeholders": {
+      "width": {
+        "type": "int",
+        "description": "Width in pixels",
+        "example": "4032"
+      },
+      "height": {
+        "type": "int",
+        "description": "Height in pixels",
+        "example": "3024"
+      },
+      "size": {
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "4.1 MB"
+      },
+      "when": {
+        "type": "DateTime",
+        "format": "yMd",
+        "description": "Date, formatted for the locale",
+        "example": "Jan 5, 2026"
+      }
+    }
+  },
+  "groupScreenPhotos": "{count, plural, one{{count} photo} other{{count} photos}}",
+  "@groupScreenPhotos": {
+    "description": "Number of photos in a group, in the app bar title of the group screen after the group type. Max 20 characters.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of items or photos",
+        "example": "3"
+      }
+    }
+  },
+  "groupFallbackTitle": "Photo group",
+  "@groupFallbackTitle": {
+    "description": "App bar title of the group screen while it loads or when the group is gone. Max 20 characters."
+  },
+  "groupKeepThis": "Keep this photo",
+  "@groupKeepThis": {
+    "description": "Text button under a photo in a group: make this photo the one that stays. Max 25 characters."
+  },
+  "groupSelectPhoto": "Select photo {position}",
+  "@groupSelectPhoto": {
+    "description": "Screen-reader label of the checkbox of a photo in a group. {position} counts from 1. Max 30 characters.",
+    "placeholders": {
+      "position": {
+        "type": "int",
+        "description": "Position in the group, counted from 1",
+        "example": "2"
+      }
+    }
+  },
+  "groupPhotoLabel": "{state, select, kept{View photo {position}, kept} other{View photo {position}}}",
+  "@groupPhotoLabel": {
+    "description": "Screen-reader label of a photo in a group; tapping opens it. {state}: kept is the photo that stays. {position} counts from 1. Max 40 characters.",
+    "placeholders": {
+      "position": {
+        "type": "int",
+        "description": "Position in the group, counted from 1",
+        "example": "2"
+      },
+      "state": {
+        "type": "String",
+        "description": "State of the photo, see the message description",
+        "example": "kept"
+      }
+    }
+  },
+  "groupPhotoInfo": "{date} {time} · {size}",
+  "@groupPhotoInfo": {
+    "description": "Line under a photo in a group: date, time and file size. Max 50 characters.",
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMd",
+        "description": "Date, formatted for the locale",
+        "example": "Jan 5, 2026"
+      },
+      "time": {
+        "type": "DateTime",
+        "format": "jm",
+        "description": "Time of day, formatted for the locale",
+        "example": "3:42 PM"
+      },
+      "size": {
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "4.1 MB"
+      }
+    }
+  },
+  "groupPhotoInfoFolder": "{date} {time} · {size} · {folder}",
+  "@groupPhotoInfoFolder": {
+    "description": "Line under a photo in a group: date, time, file size and folder name. Wraps. Max 70 characters.",
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMd",
+        "description": "Date, formatted for the locale",
+        "example": "Jan 5, 2026"
+      },
+      "time": {
+        "type": "DateTime",
+        "format": "jm",
+        "description": "Time of day, formatted for the locale",
+        "example": "3:42 PM"
+      },
+      "size": {
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "4.1 MB"
+      },
+      "folder": {
+        "type": "String",
+        "description": "Folder name of the photo",
+        "example": "Camera"
+      }
+    }
+  },
+  "groupEmptyTitle": "This group is gone",
+  "@groupEmptyTitle": {
+    "description": "Title when the group opened no longer exists. Max 40 characters."
+  },
+  "groupEmptyBody": "The photos were deleted or changed elsewhere.",
+  "@groupEmptyBody": {
+    "description": "Body under the title when the group no longer exists. Wraps. Max 60 characters."
+  },
+  "groupEmptyButton": "Back to results",
+  "@groupEmptyButton": {
+    "description": "Button on the empty group screen that goes back to the scan results. Max 25 characters."
+  },
+  "groupErrorTitle": "Can’t read this group",
+  "@groupErrorTitle": {
+    "description": "Title when the group could not be read. Max 40 characters."
+  },
+  "groupErrorBody": "Nothing was deleted.",
+  "@groupErrorBody": {
+    "description": "Body under the title when the group could not be read; says nothing was deleted. Max 40 characters."
+  },
+  "compareKeepLower": "Keep the lower photo instead",
+  "@compareKeepLower": {
+    "description": "Outlined button under the compare screen: make the lower photo the kept one, replacing the upper. Max 40 characters."
+  },
+  "cleanupTrashedTitle": "{count, plural, one{Moved {count} item to the trash} other{Moved {count} items to the trash}}",
+  "@cleanupTrashedTitle": {
+    "description": "Title of the cleanup result screen after {count} items went to the trash. Wraps. Max 50 characters.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of items or photos",
+        "example": "3"
+      }
+    }
+  },
+  "cleanupTrashedBody": "No space is freed until you empty the trash, or after 30 days at most.",
+  "@cleanupTrashedBody": {
+    "description": "Line under the title of the cleanup result screen: items in the trash still use space, so the phone has no more free space until the trash is emptied or the system removes them after at most 30 days. Wraps. Max 100 characters."
+  },
+  "cleanupPartialTitle": "{done, plural, one{Moved {done} item, } other{Moved {done} items, }}{left, plural, one{{left} left} other{{left} left}}",
+  "@cleanupPartialTitle": {
+    "description": "Title of the cleanup result screen when some items could not be moved: {done} moved, {left} still in place. Wraps. Max 50 characters.",
+    "placeholders": {
+      "done": {
+        "type": "int",
+        "description": "Items that were moved",
+        "example": "5"
+      },
+      "left": {
+        "type": "int",
+        "description": "Items still left",
+        "example": "2"
+      }
+    }
+  },
+  "cleanupPartialBody": "{count, plural, one{{count} item could not be moved and is still where it was.} other{{count} items could not be moved and are still where they were.}}",
+  "@cleanupPartialBody": {
+    "description": "Line under the title when {count} items could not be moved to the trash; they were not touched. Wraps. Max 100 characters.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of items or photos",
+        "example": "3"
+      }
+    }
+  },
+  "cleanupFreedNow": "Freed now",
+  "@cleanupFreedNow": {
+    "description": "Label under a size on the cleanup result screen: space freed at once. Moving to the trash frees nothing, so it reads 0 MB there. Max 30 characters."
+  },
+  "cleanupHeldInTrash": "Held in the trash",
+  "@cleanupHeldInTrash": {
+    "description": "Label under a size on the cleanup result screen: space the moved items still take in the trash. Max 30 characters."
+  },
+  "cleanupEmptyTrashButton": "Empty the trash",
+  "@cleanupEmptyTrashButton": {
+    "description": "Text button on the cleanup result screen: opens the Trash tab. Max 30 characters."
+  },
+  "cleanupUndoButton": "Undo",
+  "@cleanupUndoButton": {
+    "description": "Button on the cleanup result screen: puts back the items just moved to the trash. Max 20 characters."
+  },
+  "cleanupRetryButton": "{count, plural, one{Retry {count} item} other{Retry {count} items}}",
+  "@cleanupRetryButton": {
+    "description": "Button on the cleanup result screen: tries again to move or delete the {count} items that could not be. Max 30 characters.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of items or photos",
+        "example": "3"
+      }
+    }
+  },
+  "cleanupDoneButton": "Done",
+  "@cleanupDoneButton": {
+    "description": "Main button at the bottom of the cleanup result screen: back to Home. Max 20 characters."
+  },
+  "cleanupTrashing": "Moving to the trash",
+  "@cleanupTrashing": {
+    "description": "Shown with a progress bar while items are being moved to the trash. Max 40 characters."
+  },
+  "cleanupTrashFailed": "Nothing was moved to the trash. Try again.",
+  "@cleanupTrashFailed": {
+    "description": "Short message at the bottom of the scan result or group screen when moving to the trash failed before anything moved. Max 80 characters."
+  },
+  "cleanupDeletedTitle": "{count, plural, one{Deleted {count} item permanently} other{Deleted {count} items permanently}}",
+  "@cleanupDeletedTitle": {
+    "description": "Title of the cleanup result screen after {count} items were deleted for good, not moved to the trash. Wraps. Max 50 characters.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of items or photos",
+        "example": "3"
+      }
+    }
+  },
+  "cleanupDeletedFree": "{free} free of {total}.",
+  "@cleanupDeletedFree": {
+    "description": "Line under the title of the cleanup result screen after a permanent delete: the phone's free space, read again from the system, out of its total. Both are already formatted with their unit, e.g. \"10.0 GB\" and \"128 GB\". Wraps. Max 60 characters.",
+    "placeholders": {
+      "free": {
+        "type": "String",
+        "description": "Free storage, formatted",
+        "example": "12 GB"
+      },
+      "total": {
+        "type": "String",
+        "description": "Total storage, formatted",
+        "example": "128 GB"
+      }
+    }
+  },
+  "cleanupDeletePartialTitle": "{done, plural, one{Deleted {done} item, } other{Deleted {done} items, }}{left, plural, one{{left} left} other{{left} left}}",
+  "@cleanupDeletePartialTitle": {
+    "description": "Title of the cleanup result screen, and short message at the bottom of the Trash tab, when some items could not be deleted permanently: {done} deleted, {left} still in place. Wraps. Max 50 characters.",
+    "placeholders": {
+      "done": {
+        "type": "int",
+        "description": "Items that were deleted",
+        "example": "5"
+      },
+      "left": {
+        "type": "int",
+        "description": "Items still left",
+        "example": "2"
+      }
+    }
+  },
+  "cleanupDeletePartialBody": "{count, plural, one{{count} item could not be deleted and is still where it was.} other{{count} items could not be deleted and are still where they were.}}",
+  "@cleanupDeletePartialBody": {
+    "description": "Line under the title when {count} items could not be deleted permanently; they were not touched. Wraps. Max 100 characters.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of items or photos",
+        "example": "3"
+      }
+    }
+  },
+  "cleanupDeleting": "Deleting",
+  "@cleanupDeleting": {
+    "description": "Shown with a progress bar while items are being deleted permanently. Max 40 characters."
+  },
+  "cleanupDeleteFailed": "Something went wrong while deleting. Scan again to update the list.",
+  "@cleanupDeleteFailed": {
+    "description": "Short message at the bottom of the scan result or group screen when a permanent delete failed. Some items may already be gone, so it does not say nothing was deleted; a new scan shows what is left. Max 80 characters."
+  },
+  "cleanupRestoring": "Restoring",
+  "@cleanupRestoring": {
+    "description": "Shown with a progress bar while items are being restored from the trash. Max 40 characters."
+  },
+  "cleanupRestored": "{count, plural, one{Restored {count} item} other{Restored {count} items}}",
+  "@cleanupRestored": {
+    "description": "Short message at the bottom of the scan result screen after an undo, or of the Trash tab after a restore, brought {count} items back from the trash. Max 60 characters.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of items or photos",
+        "example": "3"
+      }
+    }
+  },
+  "cleanupRestorePartial": "{done, plural, one{Restored {done} item, } other{Restored {done} items, }}{left, plural, one{{left} still in the trash} other{{left} still in the trash}}",
+  "@cleanupRestorePartial": {
+    "description": "Short message at the bottom of the scan result screen after an undo, or of the Trash tab after a restore, when some items stayed in the trash: {done} restored, {left} still in the trash. Max 80 characters.",
+    "placeholders": {
+      "done": {
+        "type": "int",
+        "description": "Items that were restored",
+        "example": "5"
+      },
+      "left": {
+        "type": "int",
+        "description": "Items still left",
+        "example": "2"
+      }
+    }
+  },
+  "cleanupRestoreFailed": "Couldn't restore. The items are still in the trash.",
+  "@cleanupRestoreFailed": {
+    "description": "Short message on the cleanup result screen when an undo, or on the Trash tab when a restore, failed before anything came back from the trash. Max 80 characters."
+  },
+  "trashHeldNote": "held in the trash, still taking up space. The system deletes it permanently after 30 days at most.",
+  "@trashHeldNote": {
+    "description": "Line under the big size at the top of the Trash tab: that size is held in the system trash and still uses space until the system deletes it permanently, after at most 30 days. Starts lowercase because it reads on from the size. Wraps. Max 110 characters."
+  },
+  "historyTitle": "Cleanup history",
+  "@historyTitle": {
+    "description": "Button on the Trash tab, and title of the screen it opens: the list of past cleanups. Max 30 characters."
+  },
+  "trashItemDetails": "{size} · {days, plural, one{{days} day left} other{{days} days left}}",
+  "@trashItemDetails": {
+    "description": "Second line of an item on the Trash tab: its size, already formatted with its unit (e.g. \"6.2 MB\"), and the whole days left before the system deletes it permanently. Max 40 characters.",
+    "placeholders": {
+      "size": {
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "4.1 MB"
+      },
+      "days": {
+        "type": "int",
+        "description": "Days left in the trash, 1 to 30",
+        "example": "12"
+      }
+    }
+  },
+  "trashItemPhoto": "Photo",
+  "@trashItemPhoto": {
+    "description": "Name shown for a photo in the Trash tab when the system gives no file name. Max 20 characters."
+  },
+  "trashItemVideo": "Video",
+  "@trashItemVideo": {
+    "description": "Name shown for a video in the Trash tab when the system gives no file name. Max 20 characters."
+  },
+  "trashEmptyTitle": "The trash is empty",
+  "@trashEmptyTitle": {
+    "description": "Title of the empty state of the Trash tab. Max 40 characters."
+  },
+  "trashEmptyBody": "Items you move here can be restored for 30 days.",
+  "@trashEmptyBody": {
+    "description": "Sentence under the title of the empty Trash tab: items moved to the trash can be restored for 30 days. Wraps, centered. Max 100 characters."
+  },
+  "trashErrorTitle": "Couldn’t read the trash",
+  "@trashErrorTitle": {
+    "description": "Title of the error state of the Trash tab when the trash could not be read. Max 40 characters."
+  },
+  "trashErrorBody": "Nothing has changed.",
+  "@trashErrorBody": {
+    "description": "Sentence under the error title on the Trash tab: reading failed and nothing was changed. Max 60 characters."
+  },
+  "trashNoAccessTitle": "Photo and video access is off",
+  "@trashNoAccessTitle": {
+    "description": "Title of the Trash tab while photo and video access is not allowed: without it the system shows none of the trash. Max 40 characters."
+  },
+  "trashNoAccessBody": "Allow access to see what is in the trash and how much space it holds.",
+  "@trashNoAccessBody": {
+    "description": "Sentence under that title: allowing access shows what the trash holds and how much space it takes. An Allow access button follows. Wraps, centered. Max 100 characters."
+  },
+  "categoryTitle": "{name} · {size}",
+  "@categoryTitle": {
+    "description": "App bar title of the photo, video or audio list: the category name and the total size of the whole list, already formatted (e.g. \"38.7 GB\"). Max 30 characters.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "description": "Category name",
+        "example": "Photos"
+      },
+      "size": {
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "4.1 MB"
+      }
+    }
+  },
+  "categorySortNote": "Sorted by size, largest first.",
+  "@categorySortNote": {
+    "description": "Line above the photo or video list: the order of the list. Wraps. Max 50 characters."
+  },
+  "categoryItemDetails": "{size} · {date}",
+  "@categoryItemDetails": {
+    "description": "Second line of an item in the photo or video list: its size, already formatted with its unit (e.g. \"2.4 GB\"), and its date, already formatted for the locale. Max 40 characters.",
+    "placeholders": {
+      "size": {
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "4.1 MB"
+      },
+      "date": {
+        "type": "String",
+        "description": "Date, formatted for the locale",
+        "example": "Jan 5, 2026"
+      }
+    }
+  },
+  "categorySelectItem": "Select {name}",
+  "@categorySelectItem": {
+    "description": "Spoken label of the checkbox at the end of a row in the photo or video list; {name} is the file name. Not shown. Max 40 characters.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "description": "Display name of the item",
+        "example": "IMG_0042.jpg"
+      }
+    }
+  },
+  "categoryEmptyPhotosTitle": "No photos yet",
+  "@categoryEmptyPhotosTitle": {
+    "description": "Title of the photo list when the phone has no photo. Max 30 characters."
+  },
+  "categoryEmptyPhotosBody": "Photos on this phone will show up here.",
+  "@categoryEmptyPhotosBody": {
+    "description": "Sentence under that title. Wraps, centered. Max 80 characters."
+  },
+  "categoryEmptyVideosTitle": "No videos yet",
+  "@categoryEmptyVideosTitle": {
+    "description": "Title of the video list when the phone has no video. Max 30 characters."
+  },
+  "categoryEmptyVideosBody": "Videos on this phone will show up here.",
+  "@categoryEmptyVideosBody": {
+    "description": "Sentence under that title. Wraps, centered. Max 80 characters."
+  },
+  "categoryErrorTitle": "Couldn’t read the list",
+  "@categoryErrorTitle": {
+    "description": "Title of the error state of the photo or video list when it could not be read. Max 40 characters."
+  },
+  "categoryErrorBody": "Try again in a moment.",
+  "@categoryErrorBody": {
+    "description": "Sentence under that title. A Try again button follows. Wraps, centered. Max 60 characters."
+  },
+  "categoryMoreFailed": "Couldn’t load more",
+  "@categoryMoreFailed": {
+    "description": "Line at the end of the photo or video list when the next part could not be read; a Try again button follows. Max 40 characters."
+  },
+  "categoryOpenFailed": "No app can open this file.",
+  "@categoryOpenFailed": {
+    "description": "Short message at the bottom of the screen when a tap on a video or audio file found no app to play it. Max 60 characters."
+  },
+  "categoryNoAccessBody": "Allow access to list your photos and videos by size.",
+  "@categoryNoAccessBody": {
+    "description": "Sentence under the title of the photo or video list while photo and video access is not allowed. An Allow access button follows. Wraps, centered. Max 100 characters."
+  },
+  "categoryAudioNoAccessTitle": "Audio access is off",
+  "@categoryAudioNoAccessTitle": {
+    "description": "Title of the audio list while audio access is not allowed. Max 40 characters."
+  },
+  "categoryAudioNoAccessBody": "Used only for this list. The rest of the app works as usual.",
+  "@categoryAudioNoAccessBody": {
+    "description": "Sentence under that title. An Allow access button follows. Wraps, centered. Max 100 characters."
+  },
+  "categoryEmptyAudioTitle": "No audio files yet",
+  "@categoryEmptyAudioTitle": {
+    "description": "Title of the audio list when the phone has no audio file. Max 30 characters."
+  },
+  "categoryEmptyAudioBody": "Audio files on this phone will show up here.",
+  "@categoryEmptyAudioBody": {
+    "description": "Sentence under that title. Wraps, centered. Max 80 characters."
+  },
+  "categoryItemAudio": "Audio file",
+  "@categoryItemAudio": {
+    "description": "Name shown for an audio file in the audio list when it has no file name. Max 30 characters."
+  },
+  "trashSelectAll": "Select all",
+  "@trashSelectAll": {
+    "description": "Row with a checkbox above the list on the Trash tab: selects every item in the trash, or clears the selection once all are selected. Max 30 characters."
+  },
+  "trashSelected": "{count, plural, one{{count} item selected} other{{count} items selected}} · {size}",
+  "@trashSelected": {
+    "description": "Total line of the bar at the bottom of the Trash tab: how many items in the trash are selected and the space they take, {size} already formatted. Wraps. Max 40 characters.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of items or photos",
+        "example": "3"
+      },
+      "size": {
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "4.1 MB"
+      }
+    }
+  },
+  "trashBarLabel": "Selected items",
+  "@trashBarLabel": {
+    "description": "Screen-reader label of the selection bar on the Trash tab. Max 30 characters."
+  },
+  "trashRestoreButton": "Restore",
+  "@trashRestoreButton": {
+    "description": "Main button of the selection bar on the Trash tab: moves the selected items out of the trash, back to where they were. Max 30 characters."
+  },
+  "trashActionsButton": "Delete or restore",
+  "@trashActionsButton": {
+    "description": "Button of the compact selection bar on the Trash tab for very large text; it opens a sheet with the two actions, delete for good and restore. Wraps. Max 30 characters."
+  },
+  "trashDeleted": "{count, plural, one{Deleted {count} item permanently} other{Deleted {count} items permanently}} · freed {size}",
+  "@trashDeleted": {
+    "description": "Short message at the bottom of the Trash tab after {count} items were deleted for good from the trash, and the space that freed, {size} already formatted. Max 70 characters.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of items or photos",
+        "example": "3"
+      },
+      "size": {
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "4.1 MB"
+      }
+    }
+  },
+  "trashDeleteFailed": "Couldn't delete. The list has been read again.",
+  "@trashDeleteFailed": {
+    "description": "Short message at the bottom of the Trash tab when deleting for good failed. It must not say that nothing was deleted: some items may be gone, so the list was read again from the system. Max 80 characters."
+  },
+  "historyFreedNote": "freed by deleting for good. Moving to the trash is not counted.",
+  "@historyFreedNote": {
+    "description": "Line under the big freed size on the cleanup history screen: only permanent deletes count, moving to the trash does not. Starts lowercase because it reads on from the size. Wraps. Max 90 characters."
+  },
+  "historyDetails": "{date} · {size}",
+  "@historyDetails": {
+    "description": "Second line of a trash or restore entry on the cleanup history screen: its date, already formatted, and its size, already formatted with its unit. Max 40 characters.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "description": "Date, formatted for the locale",
+        "example": "Jan 5, 2026"
+      },
+      "size": {
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "4.1 MB"
+      }
+    }
+  },
+  "historyDetailsFreed": "{date} · freed {size}",
+  "@historyDetailsFreed": {
+    "description": "Second line of a permanent-delete entry on the cleanup history screen: its date, already formatted, and the size it freed, already formatted with its unit. Max 40 characters.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "description": "Date, formatted for the locale",
+        "example": "Jan 5, 2026"
+      },
+      "size": {
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "4.1 MB"
+      }
+    }
+  },
+  "historyEmptyTitle": "No cleanups yet",
+  "@historyEmptyTitle": {
+    "description": "Title of the cleanup history screen when nothing has been cleaned yet. Max 40 characters."
+  },
+  "historyEmptyBody": "Every delete or restore is recorded here.",
+  "@historyEmptyBody": {
+    "description": "Sentence under the empty title of the cleanup history screen. Max 60 characters."
+  },
+  "historyErrorTitle": "Couldn’t read the history",
+  "@historyErrorTitle": {
+    "description": "Title of the error state of the cleanup history screen when the log could not be read. Max 40 characters."
+  },
+  "historyErrorBody": "Your photos are not affected.",
+  "@historyErrorBody": {
+    "description": "Sentence under the error title of the cleanup history screen: reading failed and the photos are safe. Max 60 characters."
+  },
+  "settingsPolicyOffline": "No network, so the privacy policy can’t open yet.",
+  "@settingsPolicyOffline": {
+    "description": "Notice on the settings screen when the privacy policy cannot open because the phone has no network; a Try again button sits under it. Wraps. Max 70 characters."
+  },
+  "settingsAdChoices": "Ad privacy choices",
+  "@settingsAdChoices": {
+    "description": "Settings row that opens Google's ad consent form (UMP privacy options); shown only to users in regions that require it. Wraps. Max 40 characters."
+  },
+  "settingsAdChoicesOffline": "No network, so ad privacy choices can’t open yet.",
+  "@settingsAdChoicesOffline": {
+    "description": "Notice on the settings screen when the ad privacy choices cannot open because the phone has no network; a Try again button sits under it. Wraps. Max 80 characters."
+  },
+  "languageTitle": "Language",
+  "@languageTitle": {
+    "description": "Settings row, and title of the screen it opens, where the user picks the app language. Max 30 characters."
+  },
+  "languageSystem": "System default",
+  "@languageSystem": {
+    "description": "First choice on the language screen, and the settings row subtitle while it is picked: the app follows the phone language. Max 40 characters."
+  },
+  "translationReportTitle": "Report a translation error",
+  "@translationReportTitle": {
+    "description": "Settings row that opens an email to report a wrong or awkward translation. Max 40 characters."
+  },
+  "translationReportSubject": "KeepSift translation error",
+  "@translationReportSubject": {
+    "description": "Subject of the email the translation report row opens. Keep the app name KeepSift untranslated. Max 60 characters."
+  },
+  "translationReportBody": "Screen:\n\nText that is wrong:\n\nBetter text:\n\n---\nApp language: {language}\nApp version: {version}",
+  "@translationReportBody": {
+    "description": "Body of the email the translation report row opens: labels the user fills in, then the app language tag and version filled in by the app. Keep the line breaks and the --- line. Opens in the email app; no length limit.",
+    "placeholders": {
+      "language": {
+        "type": "String",
+        "example": "vi"
+      },
+      "version": {
+        "type": "String",
+        "example": "1.0.0 (1)"
+      }
+    }
+  },
+  "proTitle": "KeepSift Pro",
+  "@proTitle": {
+    "description": "Title of the Pro screen and the Pro row in settings. Keep the app name KeepSift untranslated. Max 20 characters."
+  },
+  "proTagline": "One purchase, no subscription.",
+  "@proTagline": {
+    "description": "Line under the title of the Pro screen: Pro is a single purchase, not a subscription. Max 50 characters."
+  },
+  "proColFeature": "Feature",
+  "@proColFeature": {
+    "description": "Header of the first column of the Free/Pro table. Max 20 characters."
+  },
+  "proColFree": "Free",
+  "@proColFree": {
+    "description": "Header of the Free column of the Free/Pro table. Plan name, kept as Free in every language. Max 12 characters."
+  },
+  "proColPro": "Pro",
+  "@proColPro": {
+    "description": "Header of the Pro column of the Free/Pro table. Plan name, kept as Pro in every language. Max 12 characters."
+  },
+  "proIncluded": "Included",
+  "@proIncluded": {
+    "description": "Screen-reader label of the check mark in a table cell: the plan includes the feature. Max 20 characters."
+  },
+  "proFeatureAnalysis": "Storage analysis, What-if, reasons",
+  "@proFeatureAnalysis": {
+    "description": "Row of the Free/Pro table: storage analysis, the What-if preview and the reasons. Max 45 characters."
+  },
+  "proFeatureDuplicates": "Duplicate and burst photos",
+  "@proFeatureDuplicates": {
+    "description": "Row of the Free/Pro table: duplicate photos and burst photos. Max 40 characters."
+  },
+  "proFeatureSimilar": "Similar photos across your library",
+  "@proFeatureSimilar": {
+    "description": "Row of the Free/Pro table: similar photos found across the whole library. Max 40 characters."
+  },
+  "proFeatureAds": "Ads",
+  "@proFeatureAds": {
+    "description": "Row of the Free/Pro table: advertising. Max 20 characters."
+  },
+  "proNotIncluded": "Not included",
+  "@proNotIncluded": {
+    "description": "Screen-reader label of a dash in the Free column of the Free/Pro table: the feature is not in Free. Never shown. Max 30 characters."
+  },
+  "proAdsFree": "Yes",
+  "@proAdsFree": {
+    "description": "Cell of the Ads row under Free: the plan shows ads. Max 12 characters."
+  },
+  "proAdsPro": "No",
+  "@proAdsPro": {
+    "description": "Cell of the Ads row under Pro: the plan shows no ads. Max 12 characters."
+  },
+  "proBuyButton": "Buy once · {price}",
+  "@proBuyButton": {
+    "description": "Button that buys Pro once. The price comes from Google Play with its currency, e.g. \"$4.99\". Max 30 characters.",
+    "placeholders": {
+      "price": {
+        "type": "String",
+        "example": "$4.99"
+      }
+    }
+  },
+  "proPriceLoading": "Getting price…",
+  "@proPriceLoading": {
+    "description": "Label of the disabled buy button while the price loads. Max 25 characters."
+  },
+  "proPriceError": "Couldn’t get the price. Check your network connection.",
+  "@proPriceError": {
+    "description": "Banner on the Pro screen when Google Play gave no price, offline or otherwise. Followed by a Try again button. Max 70 characters."
+  },
+  "proPending": "Purchase pending. Pro unlocks when Google Play confirms.",
+  "@proPending": {
+    "description": "Banner on the Pro screen while the purchase waits for Google Play to confirm it. Max 70 characters."
+  },
+  "proNotFound": "No purchase found on this account.",
+  "@proNotFound": {
+    "description": "Banner or message after Restore purchase when Google Play holds no Pro purchase for the account. Max 60 characters."
+  },
+  "proRestoreFailed": "Couldn’t reach Google Play. Try again.",
+  "@proRestoreFailed": {
+    "description": "Banner or message after Restore purchase when Google Play did not answer. Max 60 characters."
+  },
+  "proBuyFailed": "Couldn’t complete the purchase. Try again.",
+  "@proBuyFailed": {
+    "description": "Banner on the Pro screen when the purchase failed for a reason other than the user canceling. Followed by a Try again button. Max 60 characters."
+  },
+  "proSuccessTitle": "KeepSift Pro is on",
+  "@proSuccessTitle": {
+    "description": "Heading of the Pro screen once Pro is unlocked. Keep the app name KeepSift untranslated. Max 40 characters."
+  },
+  "proSuccessBody": "Ads are off.",
+  "@proSuccessBody": {
+    "description": "Line under the heading once Pro is unlocked: ads are off. Max 40 characters."
+  },
+  "proContinue": "Continue",
+  "@proContinue": {
+    "description": "Button that closes the Pro screen once Pro is unlocked. Max 20 characters."
+  },
+  "proRestoreButton": "Restore purchase",
+  "@proRestoreButton": {
+    "description": "Text button, and settings row, that asks Google Play for earlier purchases. Max 40 characters."
+  },
+  "proClose": "Close",
+  "@proClose": {
+    "description": "Screen-reader label of the button that closes the Pro screen. Max 20 characters."
+  },
+  "settingsProSubtitle": "No ads, one-time purchase",
+  "@settingsProSubtitle": {
+    "description": "Subtitle of the Pro row in settings while Pro is not bought. Max 45 characters."
+  },
+  "settingsProOwned": "Unlocked. No ads.",
+  "@settingsProOwned": {
+    "description": "Subtitle of the Pro row in settings once Pro is unlocked. Max 40 characters."
+  },
+  "settingsProPending": "Waiting for Google Play to confirm",
+  "@settingsProPending": {
+    "description": "Subtitle of the Pro row in settings while the purchase waits for Google Play. Max 45 characters."
+  },
+  "proRestoredSnack": "Pro restored",
+  "@proRestoredSnack": {
+    "description": "Message after Restore purchase found the Pro purchase. Max 40 characters."
+  },
+  "settingsSensitivityTitle": "Similar photo sensitivity",
+  "@settingsSensitivityTitle": {
+    "description": "Title of the settings row, and of its slider, that sets how alike two photos must look to group as similar. Max 40 characters."
+  },
+  "settingsSensitivityBody": "Stricter means fewer mistakes.",
+  "@settingsSensitivityBody": {
+    "description": "Subtitle of the sensitivity row in settings: the stricter setting groups fewer photos by mistake. Max 40 characters."
+  },
+  "settingsSensitivityLabel": "Sensitivity",
+  "@settingsSensitivityLabel": {
+    "description": "Screen-reader label of the sensitivity slider in settings. Max 20 characters."
+  },
+  "settingsSensitivityPro": "Pro",
+  "@settingsSensitivityPro": {
+    "description": "Subtitle of the sensitivity row in settings while Pro is not bought; the row opens the Pro screen. Not translated. Max 10 characters."
   },
-  "scanButton": "Scan",
-  "@scanButton": {
-    "description": "Primary button on Home that starts a scan. Max 20 characters."
+  "compressTitle": "Compress photos",
+  "@compressTitle": {
+    "description": "Title of the compression screen and label of the button that starts it with nothing picked. Max 24 characters."
   },
-  "navHome": "Home",
-  "@navHome": {
-    "description": "Label of the Home tab in the navigation bar (bottom on phones, side rail on wide screens). Max 14 characters."
+  "compressLevelLabel": "Compression level",
+  "@compressLevelLabel": {
+    "description": "Screen-reader label of the three-way level switch on the compression screen. Max 30 characters."
   },
-  "navTrash": "Trash",
-  "@navTrash": {
-    "description": "Label of the Trash tab in the navigation bar (bottom on phones, side rail on wide screens), and the title of that screen. System trash, where deleted files are held. Max 14 characters."
+  "compressLevelSafe": "Safe",
+  "@compressLevelSafe": {
+    "description": "First level of the compression switch: keeps the full resolution. One word. Max 14 characters."
   },
-  "navSettings": "Settings",
-  "@navSettings": {
-    "description": "Label of the Settings tab in the navigation bar (bottom on phones, side rail on wide screens), and the title of that screen. Max 14 characters."
+  "compressLevelBalanced": "Balanced",
+  "@compressLevelBalanced": {
+    "description": "Second level of the compression switch: moderate. One word. Max 14 characters."
   },
-  "reasonGroupExact": "Identical down to the byte.",
-  "@reasonGroupExact": {
-    "description": "First sentence of the reason line (§5.3) on a duplicate group card; the keeper sentence follows. Exact group: every photo is the same file. Wraps on the card. Max 70 characters."
+  "compressLevelMax": "Maximum",
+  "@compressLevelMax": {
+    "description": "Third level of the compression switch: smallest files. One word. Max 14 characters."
   },
-  "reasonGroupSimilar": "{count, plural, one{{count} similar photo.} other{{count} similar photos.}}",
-  "@reasonGroupSimilar": {
-    "description": "First sentence of the reason line (§5.3) on a duplicate group card; the keeper sentence follows. Similar group of {count} photos. Wraps on the card. Max 70 characters.",
+  "compressDescSafe": "Keeps the full resolution, the date and the details of each photo.",
+  "@compressDescSafe": {
+    "description": "Sentence under the switch while Safe is chosen. Never promise the shooting location. Wraps. Max 80 characters."
+  },
+  "compressDescBalanced": "Reduces the size moderately and keeps the date and the details of each photo.",
+  "@compressDescBalanced": {
+    "description": "Sentence under the switch while Balanced is chosen. Never promise the shooting location. Wraps. Max 80 characters."
+  },
+  "compressDescMax": "Makes the smallest files and keeps the date and the details of each photo. Fine detail may soften.",
+  "@compressDescMax": {
+    "description": "Sentence under the switch while Maximum is chosen. Never promise the shooting location. Wraps. Max 100 characters."
+  },
+  "compressFilterLabel": "Compression status",
+  "@compressFilterLabel": {
+    "description": "Screen-reader label of the two filter chips on the compression screen. Max 30 characters."
+  },
+  "compressFilterNot": "Not compressed",
+  "@compressFilterNot": {
+    "description": "Filter chip: photos that can still be compressed. Max 20 characters."
+  },
+  "compressFilterDone": "Compressed",
+  "@compressFilterDone": {
+    "description": "Filter chip: photos already compressed. Max 20 characters."
+  },
+  "compressDoneNote": "Includes compressed originals and their copies. They cannot be compressed again.",
+  "@compressDoneNote": {
+    "description": "Sentence under the filter chips while Compressed is chosen. Wraps. Max 90 characters."
+  },
+  "compressBadge": "Compressed",
+  "@compressBadge": {
+    "description": "Small label on the corner of a photo that was compressed or is a compressed copy. Max 14 characters."
+  },
+  "compressPhotoDone": "Photo {position}, compressed",
+  "@compressPhotoDone": {
+    "description": "Screen-reader label of a compressed photo in the grid, which cannot be picked. {position} counts from 1. Max 40 characters.",
     "placeholders": {
-      "count": {
+      "position": {
         "type": "int",
-        "description": "Number of items or photos",
-        "example": "3"
-      }
-    }
-  },
-  "reasonKeepFavorite": "The kept photo is a favorite.",
-  "@reasonKeepFavorite": {
-    "description": "Second sentence of the reason line (§5.3): why this photo is the keeper. Follows the group sentence. The keeper is marked favorite in the gallery. Wraps on the card. Max 70 characters."
-  },
-  "reasonKeepOriginal": "The kept photo is the original in {bucket}.",
-  "@reasonKeepOriginal": {
-    "description": "Second sentence of the reason line (§5.3): why this photo is the keeper. Follows the group sentence. The keeper is the camera original (in DCIM); {bucket} is its folder name, e.g. Camera. Wraps on the card. Max 70 characters.",
-    "placeholders": {
-      "bucket": {
-        "type": "String",
-        "description": "Folder name of the kept photo",
-        "example": "DCIM"
-      }
-    }
-  },
-  "reasonKeepHighestResolution": "The kept photo has the highest resolution.",
-  "@reasonKeepHighestResolution": {
-    "description": "Second sentence of the reason line (§5.3): why this photo is the keeper. Follows the group sentence. The keeper has clearly more pixels than the others. Wraps on the card. Max 70 characters."
-  },
-  "reasonKeepSharpest": "The kept photo is the sharpest, {size}.",
-  "@reasonKeepSharpest": {
-    "description": "Second sentence of the reason line (§5.3): why this photo is the keeper. Follows the group sentence. The keeper is clearly sharper; {size} is its file size, e.g. \"4.1 MB\". Wraps on the card. Max 70 characters.",
-    "placeholders": {
-      "size": {
-        "type": "String",
-        "description": "Formatted size with its unit",
-        "example": "4.1 MB"
-      }
-    }
-  },
-  "reasonKeepLargest": "The kept photo is the largest, {size}.",
-  "@reasonKeepLargest": {
-    "description": "Second sentence of the reason line (§5.3): why this photo is the keeper. Follows the group sentence. The keeper is the biggest file; {size} is its file size. Wraps on the card. Max 70 characters.",
-    "placeholders": {
-      "size": {
-        "type": "String",
-        "description": "Formatted size with its unit",
-        "example": "4.1 MB"
-      }
-    }
-  },
-  "reasonKeepEarliest": "The kept photo is the oldest copy.",
-  "@reasonKeepEarliest": {
-    "description": "Second sentence of the reason line (§5.3): why this photo is the keeper. Follows the group sentence. Nothing else sets the photos apart; the keeper was taken or added first. Wraps on the card. Max 70 characters."
-  },
-  "sizeBytes": "{value} B",
-  "@sizeBytes": {
-    "description": "File size with its unit, base 1000 (§16.4). {value} is already formatted for the locale. Bytes. Max 6 characters besides the number.",
-    "placeholders": {
-      "value": {
-        "type": "String",
-        "description": "Number already formatted for the locale",
-        "example": "4.1"
-      }
-    }
-  },
-  "sizeKilobytes": "{value} kB",
-  "@sizeKilobytes": {
-    "description": "File size with its unit, base 1000 (§16.4). {value} is already formatted for the locale. Kilobytes. Max 6 characters besides the number.",
-    "placeholders": {
-      "value": {
-        "type": "String",
-        "description": "Number already formatted for the locale",
-        "example": "4.1"
-      }
-    }
-  },
-  "sizeMegabytes": "{value} MB",
-  "@sizeMegabytes": {
-    "description": "File size with its unit, base 1000 (§16.4). {value} is already formatted for the locale. Megabytes. Max 6 characters besides the number.",
-    "placeholders": {
-      "value": {
-        "type": "String",
-        "description": "Number already formatted for the locale",
-        "example": "4.1"
-      }
-    }
-  },
-  "sizeGigabytes": "{value} GB",
-  "@sizeGigabytes": {
-    "description": "File size with its unit, base 1000 (§16.4). {value} is already formatted for the locale. Gigabytes. Max 6 characters besides the number.",
-    "placeholders": {
-      "value": {
-        "type": "String",
-        "description": "Number already formatted for the locale",
-        "example": "4.1"
-      }
-    }
-  },
-  "reasonLine": "{group} {keeper}",
-  "@reasonLine": {
-    "description": "Joins the group sentence and the keeper sentence of a reason (§5.3), both already translated. Keep the usual space, or none, between two sentences. No limit of its own; each sentence has one.",
-    "placeholders": {
-      "group": {
-        "type": "String",
-        "description": "Translated group sentence",
-        "example": "3 photos taken within 2 seconds."
-      },
-      "keeper": {
-        "type": "String",
-        "description": "Translated keeper sentence",
-        "example": "The kept photo is the sharpest, 4.1 MB."
-      }
-    }
-  },
-  "reasonGroupBurstSeconds": "{count, plural, one{{count} photo taken within } other{{count} photos taken within }}{seconds, plural, one{{seconds} second} other{{seconds} seconds}}.",
-  "@reasonGroupBurstSeconds": {
-    "description": "First sentence of the reason line (§5.3) on a duplicate group card; the keeper sentence follows. Burst group: {count} photos taken within {seconds} seconds from first to last. Wraps on the card. Max 70 characters.",
-    "placeholders": {
-      "count": {
-        "type": "int",
-        "description": "Number of items or photos",
-        "example": "3"
-      },
-      "seconds": {
-        "type": "int",
-        "description": "Seconds, 1 to 59",
+        "description": "Position in the list, counted from 1",
         "example": "2"
       }
     }
   },
-  "reasonGroupBurstMinutes": "{count, plural, one{{count} photo taken within } other{{count} photos taken within }}{minutes, plural, one{{minutes} minute} other{{minutes} minutes}}.",
-  "@reasonGroupBurstMinutes": {
-    "description": "First sentence of the reason line (§5.3) on a duplicate group card; the keeper sentence follows. Burst group: {count} photos taken within {minutes} minutes from first to last. Wraps on the card. Max 70 characters.",
+  "compressEstimate": "{before} → about {after}",
+  "@compressEstimate": {
+    "description": "Estimate under the photo grid: the size of the picked photos now and after compression, both already formatted. Keep the arrow. Max 40 characters.",
+    "placeholders": {
+      "before": {
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "96 MB"
+      },
+      "after": {
+        "type": "String",
+        "description": "Formatted size with its unit",
+        "example": "41 MB"
+      }
+    }
+  },
+  "compressKept": "Your original photos stay untouched.",
+  "@compressKept": {
+    "description": "Reassurance under the estimate: compression writes new copies. Max 50 characters."
+  },
+  "compressPick": "Pick photos to see the estimate.",
+  "@compressPick": {
+    "description": "Hint at the bottom while no photo is picked. Max 50 characters."
+  },
+  "compressEstimating": "Compressing a few photos to estimate…",
+  "@compressEstimating": {
+    "description": "Status at the bottom while the savings are being estimated. Max 50 characters."
+  },
+  "compressEstimateFailed": "Could not estimate the savings.",
+  "@compressEstimateFailed": {
+    "description": "Message of the banner when the estimate failed; a Try again button follows. Max 50 characters."
+  },
+  "compressButton": "{count, plural, one{Compress {count} photo} other{Compress {count} photos}}",
+  "@compressButton": {
+    "description": "Button that starts compression, with how many photos are picked. Max 28 characters.",
     "placeholders": {
       "count": {
         "type": "int",
-        "description": "Number of items or photos",
-        "example": "3"
-      },
-      "minutes": {
-        "type": "int",
-        "description": "Minutes, 1 to 59",
+        "description": "Number of photos picked",
         "example": "5"
       }
     }
   },
-  "reasonGroupBurstHours": "{count, plural, one{{count} photo taken within } other{{count} photos taken within }}{hours, plural, one{{hours} hour} other{{hours} hours}}.",
-  "@reasonGroupBurstHours": {
-    "description": "First sentence of the reason line (§5.3) on a duplicate group card; the keeper sentence follows. Burst group: {count} photos taken within {hours} hours from first to last. Wraps on the card. Max 70 characters.",
-    "placeholders": {
-      "count": {
-        "type": "int",
-        "description": "Number of items or photos",
-        "example": "3"
-      },
-      "hours": {
-        "type": "int",
-        "description": "Hours, 1 or more",
-        "example": "2"
-      }
-    }
-  },
-  "storageFree": "{size} free",
-  "@storageFree": {
-    "description": "Big number at the top of Home: how much storage is free. {size} is already formatted with its unit, e.g. \"9.4 GB\". Max 30 characters.",
-    "placeholders": {
-      "size": {
-        "type": "String",
-        "description": "Formatted size with its unit",
-        "example": "4.1 MB"
-      }
-    }
-  },
-  "storageUsed": "{used} used of {total}",
-  "@storageUsed": {
-    "description": "Line under the big number on Home: used storage out of total. {used} and {total} are already formatted with their units, e.g. \"118.6 GB\". Max 40 characters.",
-    "placeholders": {
-      "used": {
-        "type": "String",
-        "description": "Used storage, formatted",
-        "example": "64 GB"
-      },
-      "total": {
-        "type": "String",
-        "description": "Total storage, formatted",
-        "example": "128 GB"
-      }
-    }
-  },
-  "categoryImages": "Photos",
-  "@categoryImages": {
-    "description": "Name of the photos category row on Home. Max 20 characters."
-  },
-  "categoryVideos": "Videos",
-  "@categoryVideos": {
-    "description": "Name of the videos category row on Home. Max 20 characters."
-  },
-  "categoryAudio": "Audio",
-  "@categoryAudio": {
-    "description": "Name of the audio category row on Home. Max 20 characters."
-  },
-  "categoryOther": "Apps, system and other",
-  "@categoryOther": {
-    "description": "Name of the fourth category row on Home: used space that photos, videos and audio do not account for. Wraps. Max 40 characters."
-  },
-  "categoryNoPermission": "Not allowed",
-  "@categoryNoPermission": {
-    "description": "Replaces the size on the audio row of Home when the user has not granted audio access. Max 20 characters."
-  },
-  "rulerLabel": "Photos {images}, videos {videos}, audio {audio}, other {other}, free {free}",
-  "@rulerLabel": {
-    "description": "Screen-reader label of the storage bar on Home, reading every category size. The sizes are already formatted with their units. {audio} is a size or the phrase for \"not measured\". Read aloud, never shown; no length limit.",
-    "placeholders": {
-      "images": {
-        "type": "String",
-        "description": "Formatted size with its unit",
-        "example": "40 GB"
-      },
-      "videos": {
-        "type": "String",
-        "description": "Formatted size with its unit",
-        "example": "20 GB"
-      },
-      "audio": {
-        "type": "String",
-        "description": "Formatted size with its unit, or the phrase for not measured",
-        "example": "2 GB"
-      },
-      "other": {
-        "type": "String",
-        "description": "Formatted size with its unit",
-        "example": "30 GB"
-      },
-      "free": {
-        "type": "String",
-        "description": "Formatted size with its unit",
-        "example": "12 GB"
-      }
-    }
-  },
-  "rulerAudioNotMeasured": "not measured",
-  "@rulerAudioNotMeasured": {
-    "description": "Replaces the audio size in the storage bar's screen-reader label when audio access is not granted. Max 20 characters."
-  },
-  "storageErrorBanner": "Cannot read device storage. Showing the last numbers.",
-  "@storageErrorBanner": {
-    "description": "Banner on Home when reading the storage figures failed but an earlier reading is still shown. A Try again button follows it. Wraps. Max 70 characters."
-  },
-  "storageErrorTitle": "Cannot read storage",
-  "@storageErrorTitle": {
-    "description": "Title of the full-screen error on Home when reading the storage figures failed and there is nothing earlier to show. Max 40 characters."
-  },
-  "storageErrorBody": "Something went wrong while reading the phone storage. Try again.",
-  "@storageErrorBody": {
-    "description": "One sentence under the title of the full-screen error on Home. Wraps. Max 80 characters."
-  },
-  "retryButton": "Try again",
-  "@retryButton": {
-    "description": "Button that repeats a failed action. Max 20 characters."
-  },
-  "loadingLabel": "Loading",
-  "@loadingLabel": {
-    "description": "Screen-reader label of the placeholder shown while Home loads. Max 20 characters."
-  },
-  "scanTitle": "Scanning",
-  "@scanTitle": {
-    "description": "App bar title of the scanning screen. Max 20 characters."
-  },
-  "scanPreparing": "Getting ready",
-  "@scanPreparing": {
-    "description": "Heading shown while a scan starts and the amount of work is not known yet. Max 30 characters."
-  },
-  "scanStageIndexing": "Indexing your library",
-  "@scanStageIndexing": {
-    "description": "Scan stage 1 in the stage list on the scanning screen and in the scan notification: reading the media library. Max 40 characters.",
-    "x-native": true
-  },
-  "scanStageQuickHash": "Comparing content",
-  "@scanStageQuickHash": {
-    "description": "Scan stage 2 in the stage list on the scanning screen and in the scan notification: a quick comparison of file content. Max 40 characters.",
-    "x-native": true
-  },
-  "scanStageFullHash": "Confirming identical photos",
-  "@scanStageFullHash": {
-    "description": "Scan stage 3 in the stage list on the scanning screen and in the scan notification: confirming exact duplicates. Max 40 characters.",
-    "x-native": true
-  },
-  "scanStageBurst": "Finding burst shots",
-  "@scanStageBurst": {
-    "description": "Scan stage 4 in the stage list on the scanning screen and in the scan notification: finding photos taken in quick succession. Max 40 characters.",
-    "x-native": true
-  },
-  "scanStageAnalyze": "Analyzing each photo",
-  "@scanStageAnalyze": {
-    "description": "Scan stage 4 of a full-library scan in the stage list on the scanning screen and in the scan notification: reading each photo to compare it later. Max 40 characters.",
-    "x-native": true
-  },
-  "scanStageCompare": "Comparing the whole library",
-  "@scanStageCompare": {
-    "description": "Scan stage 5 of a full-library scan in the stage list on the scanning screen and in the scan notification: comparing every photo with every other. Max 40 characters.",
-    "x-native": true
-  },
-  "scanBackgroundNotify": "You can leave this screen. The scan keeps running and shows in a notification.",
-  "@scanBackgroundNotify": {
-    "description": "Note under the stage list when notifications are available: the scan goes on if the user leaves. Wraps. Max 90 characters."
-  },
-  "scanBackground": "You can leave this screen. The scan keeps running.",
-  "@scanBackground": {
-    "description": "Note under the stage list when notifications are not allowed: the scan goes on if the user leaves. Wraps. Max 60 characters."
-  },
-  "scanNotifyButton": "Show progress in a notification",
-  "@scanNotifyButton": {
-    "description": "Text button that asks the system for notification permission. Max 40 characters."
-  },
-  "scanCancelButton": "Cancel",
-  "@scanCancelButton": {
-    "description": "Button that stops the scan, at the bottom of the scanning screen and on the scan notification. Max 20 characters.",
-    "x-native": true
-  },
-  "scanNotificationTitle": "Scanning photos",
-  "@scanNotificationTitle": {
-    "description": "Title of the notification shown while a scan runs (N01). Max 40 characters.",
-    "x-native": true
-  },
-  "scanNotificationProgress": "{stage} · {done} / {total}",
-  "@scanNotificationProgress": {
-    "description": "Text of the scan notification: the current stage name, then items processed out of the total, e.g. \"Comparing content · 1,240 / 3,860\". Numbers are formatted by locale. Max 60 characters.",
-    "x-native": true,
-    "placeholders": {
-      "stage": {
-        "type": "String",
-        "description": "Name of the current scan stage",
-        "example": "Indexing your library"
-      },
-      "done": {
-        "type": "String",
-        "description": "Items processed so far, formatted",
-        "example": "1,200"
-      },
-      "total": {
-        "type": "String",
-        "description": "Items to process, formatted",
-        "example": "5,000"
-      }
-    }
-  },
-  "scanNotificationChannel": "Scan progress",
-  "@scanNotificationChannel": {
-    "description": "Name of the notification channel for scan progress, shown in the system notification settings. Max 40 characters.",
-    "x-native": true
-  },
-  "compressNotificationTitle": "Compressing photos",
-  "@compressNotificationTitle": {
-    "description": "Title of the notification shown while photos are being compressed into new copies (N04). Max 40 characters.",
-    "x-native": true
-  },
-  "compressNotificationProgress": "{done} / {total}",
-  "@compressNotificationProgress": {
-    "description": "Text of the compression notification: photos done out of the total, e.g. \"7 / 18\". Numbers are formatted by locale. Max 30 characters.",
-    "x-native": true,
-    "placeholders": {
-      "done": {
-        "type": "String",
-        "description": "Photos compressed so far, formatted",
-        "example": "7"
-      },
-      "total": {
-        "type": "String",
-        "description": "Photos to compress, formatted",
-        "example": "18"
-      }
-    }
-  },
-  "compressNotificationChannel": "Compression progress",
-  "@compressNotificationChannel": {
-    "description": "Name of the notification channel for photo compression progress, shown in the system notification settings. Max 40 characters.",
-    "x-native": true
-  },
-  "compressCancelButton": "Cancel",
-  "@compressCancelButton": {
-    "description": "Button on the compression notification (N04) that stops compressing photos; copies already made are kept. Max 20 characters.",
-    "x-native": true
-  },
-  "scanErrorTitle": "Scan stopped",
-  "@scanErrorTitle": {
-    "description": "Title of the full-screen error when a scan stopped on its own. Max 30 characters."
-  },
-  "scanNoAccessBody": "Photo access was removed. Nothing was deleted.",
-  "@scanNoAccessBody": {
-    "description": "One sentence under the error title: the photo permission was withdrawn during the scan. Wraps. Max 80 characters."
-  },
-  "scanFailedBody": "Something went wrong during the scan. Nothing was deleted.",
-  "@scanFailedBody": {
-    "description": "One sentence under the error title: the scan failed for another reason. Wraps. Max 80 characters."
-  },
-  "scanGrantAccessButton": "Allow access again",
-  "@scanGrantAccessButton": {
-    "description": "Button on the error that opens the system settings to allow photo access again. Max 25 characters."
-  },
-  "scanProgressLabel": "Scan progress",
-  "@scanProgressLabel": {
-    "description": "Screen-reader label of the scan progress bar. Max 30 characters."
-  },
-  "scanProgress": "{done} / {total}",
-  "@scanProgress": {
-    "description": "Items processed out of the total in the current scan stage, e.g. \"1,240 / 3,860\". Numbers are formatted by locale. Max 25 characters.",
-    "placeholders": {
-      "done": {
-        "type": "int",
-        "format": "decimalPattern",
-        "description": "Items processed so far",
-        "example": "1200"
-      },
-      "total": {
-        "type": "int",
-        "format": "decimalPattern",
-        "description": "Items to process",
-        "example": "5000"
-      }
-    }
-  },
-  "onboardingTitle": "See why your phone is full",
-  "@onboardingTitle": {
-    "description": "Title of the one-time onboarding screen. Wraps, centered. Max 40 characters."
-  },
-  "onboardingPermissionTitle": "Needs access to photos and videos",
-  "@onboardingPermissionTitle": {
-    "description": "Bold line of the first card point: why the app needs photo access. Wraps. Max 40 characters."
-  },
-  "onboardingPermissionBody": "To measure space and find duplicates.",
-  "@onboardingPermissionBody": {
-    "description": "Second line under it. Wraps. Max 50 characters."
-  },
-  "onboardingPrivacyTitle": "Photos never leave your phone",
-  "@onboardingPrivacyTitle": {
-    "description": "Bold line of the second card point: photos stay on the device. Wraps. Max 40 characters."
-  },
-  "onboardingPrivacyBody": "All analysis runs on the phone.",
-  "@onboardingPrivacyBody": {
-    "description": "Second line under it. Wraps. Max 50 characters."
-  },
-  "onboardingControlTitle": "You decide what to delete",
-  "@onboardingControlTitle": {
-    "description": "Bold line of the third card point: the user decides what is deleted. Wraps. Max 40 characters."
-  },
-  "onboardingControlBody": "Nothing is deleted until you confirm.",
-  "@onboardingControlBody": {
-    "description": "Second line under it. Wraps. Max 50 characters."
-  },
-  "onboardingAnalyticsTitle": "Send anonymous data",
-  "@onboardingAnalyticsTitle": {
-    "description": "Label of the switch for anonymous usage data, off by default. Wraps. Max 30 characters."
-  },
-  "onboardingAnalyticsBody": "Usage counts and errors, no file names or photos.",
-  "@onboardingAnalyticsBody": {
-    "description": "Line under the switch label. Wraps. Max 60 characters."
-  },
-  "onboardingPolicyLink": "Privacy policy",
-  "@onboardingPolicyLink": {
-    "description": "Link to the privacy policy. Max 30 characters."
-  },
-  "onboardingLater": "Later",
-  "@onboardingLater": {
-    "description": "Text button that skips the permission and goes to Home. Max 20 characters."
-  },
-  "onboardingAllow": "Allow access to photos and videos",
-  "@onboardingAllow": {
-    "description": "Main button that asks for photo and video access. Wraps. Max 40 characters."
-  },
-  "suggestionDuplicatesTitle": "{count, plural, one{{count} duplicate photo group · {size}} other{{count} duplicate photo groups · {size}}}",
-  "@suggestionDuplicatesTitle": {
-    "description": "Title of the tappable card on Home that opens the last scan result. {count} duplicate groups (exact and burst) that can free {size} (already formatted, e.g. 640 MB). Wraps. Max 50 characters.",
-    "placeholders": {
-      "count": {
-        "type": "int",
-        "description": "Number of items or photos",
-        "example": "3"
-      },
-      "size": {
-        "type": "String",
-        "description": "Formatted size with its unit",
-        "example": "4.1 MB"
-      }
-    }
-  },
-  "suggestionDuplicatesBody": "From the last scan",
-  "@suggestionDuplicatesBody": {
-    "description": "One line under the title of the card that opens the last scan result on Home. Wraps. Max 40 characters."
-  },
-  "suggestionTrashTitle": "Trash holds {size}",
-  "@suggestionTrashTitle": {
-    "description": "Title of the outlined card on Home that opens the Trash tab, shown while the system trash holds items. {size} is the size still held, already formatted (e.g. 1.2 GB). Wraps. Max 50 characters.",
-    "placeholders": {
-      "size": {
-        "type": "String",
-        "description": "Formatted size with its unit",
-        "example": "4.1 MB"
-      }
-    }
-  },
-  "suggestionTrashBody": "Still takes up space until you delete it for good",
-  "@suggestionTrashBody": {
-    "description": "One line under the title of the trash card on Home: the items still use space until they are deleted for good. Wraps. Max 60 characters."
-  },
-  "neverScannedTitle": "Not scanned yet",
-  "@neverScannedTitle": {
-    "description": "Title of the card on Home shown before any scan has finished. Max 34 characters."
-  },
-  "neverScannedBody": "Scan to find duplicate and burst photos. Photos never leave your device.",
-  "@neverScannedBody": {
-    "description": "Sentence under the title of the never-scanned card on Home: what a scan finds, and that photos stay on the device. Wraps. Max 110 characters."
-  },
-  "noDuplicatesTitle": "No duplicates found",
-  "@noDuplicatesTitle": {
-    "description": "Title of the card on Home shown when the last scan finished and found no duplicate groups. Max 34 characters."
-  },
-  "noDuplicatesBody": "The last scan found no duplicate or burst photos.",
-  "@noDuplicatesBody": {
-    "description": "Sentence under the title of the no-duplicates card on Home. Wraps. Max 110 characters."
-  },
-  "limitedAccessBanner": "You only allowed some photos. Figures and scan results are incomplete.",
-  "@limitedAccessBanner": {
-    "description": "Banner above the content of Home and the scan result when the user allowed only some photos. A button follows it. Wraps. Max 100 characters."
-  },
-  "limitedAccessAllowAll": "Allow all",
-  "@limitedAccessAllowAll": {
-    "description": "Button on the limited-access banner that asks for access to all photos again. Max 20 characters."
-  },
-  "resultsTitle": "Scan results",
-  "@resultsTitle": {
-    "description": "App bar title of the scan result screen. Max 28 characters."
-  },
-  "resultsGroups": "{count, plural, one{can be freed from {count} group} other{can be freed from {count} groups}}",
-  "@resultsGroups": {
-    "description": "Line under the big reclaimable size on the scan result screen, first part: it follows a size such as 950 MB, so it reads 950 MB can be freed from 19 groups. Wraps. Max 40 characters.",
-    "placeholders": {
-      "count": {
-        "type": "int",
-        "description": "Number of items or photos",
-        "example": "3"
-      }
-    }
-  },
-  "resultsSkipped": "{count, plural, one{{count} unreadable item skipped} other{{count} unreadable items skipped}}",
-  "@resultsSkipped": {
-    "description": "Second part of the line under the big size, and of the empty result line: items the scan could not read and left out. Shown only when {count} is above zero. Wraps. Max 40 characters.",
-    "placeholders": {
-      "count": {
-        "type": "int",
-        "description": "Number of items or photos",
-        "example": "3"
-      }
-    }
-  },
-  "resultsScanned": "{count, plural, one{Looked at {count} photo} other{Looked at {count} photos}}",
-  "@resultsScanned": {
-    "description": "First part of the line of the empty scan result: how many photos the scan looked at. Wraps. Max 40 characters.",
-    "placeholders": {
-      "count": {
-        "type": "int",
-        "description": "Number of items or photos",
-        "example": "3"
-      }
-    }
-  },
-  "resultsJoin": "{first} · {second}",
-  "@resultsJoin": {
-    "description": "Joins two already translated parts of a line on the scan result screen with a middle dot. Keep the dot and the spaces unless the language uses another separator. Adds only the separator, so no limit of its own.",
-    "placeholders": {
-      "first": {
-        "type": "String",
-        "description": "Already translated part of the line",
-        "example": "3 groups"
-      },
-      "second": {
-        "type": "String",
-        "description": "Already translated part of the line",
-        "example": "Looked at 120 photos"
-      }
-    }
-  },
-  "filterLabel": "Filter groups",
-  "@filterLabel": {
-    "description": "Screen-reader label of the row of filter chips on the scan result screen. Max 30 characters."
-  },
-  "filterAll": "All",
-  "@filterAll": {
-    "description": "Filter chip: show every group. Max 16 characters."
-  },
-  "filterExact": "100% identical",
-  "@filterExact": {
-    "description": "Filter chip: show only groups of photos identical down to the byte. Max 20 characters."
-  },
-  "filterBurst": "Burst",
-  "@filterBurst": {
-    "description": "Filter chip: show only groups of photos taken in quick succession. Max 20 characters."
-  },
-  "filterSimilar": "Similar",
-  "@filterSimilar": {
-    "description": "Name of the group type for photos that look alike but were not taken in quick succession; the title of a group screen reads this and the photo count. Max 20 characters."
-  },
-  "groupTitleExact": "100% identical · frees {size}",
-  "@groupTitleExact": {
-    "description": "Title of a card of identical photos. {size} is the space the group frees, already formatted, e.g. 210 MB. Wraps. Max 40 characters.",
-    "placeholders": {
-      "size": {
-        "type": "String",
-        "description": "Formatted size with its unit",
-        "example": "4.1 MB"
-      }
-    }
-  },
-  "groupTitleBurst": "Burst · frees {size}",
-  "@groupTitleBurst": {
-    "description": "Title of a card of burst photos. {size} is the space the group frees, already formatted, e.g. 96 MB. Wraps. Max 40 characters.",
-    "placeholders": {
-      "size": {
-        "type": "String",
-        "description": "Formatted size with its unit",
-        "example": "4.1 MB"
-      }
-    }
-  },
-  "groupTitleSimilar": "Similar · frees {size}",
-  "@groupTitleSimilar": {
-    "description": "Title of a card of similar photos. {size} is the space the group frees, already formatted, e.g. 120 MB. Wraps. Max 40 characters.",
-    "placeholders": {
-      "size": {
-        "type": "String",
-        "description": "Formatted size with its unit",
-        "example": "4.1 MB"
-      }
-    }
-  },
-  "groupSelectLabel": "Select all photos except the kept one",
-  "@groupSelectLabel": {
-    "description": "Screen-reader label of the checkbox on a group card. Max 55 characters."
-  },
-  "thumbKeep": "Keep",
-  "@thumbKeep": {
-    "description": "Badge on the photo of a group that stays after cleaning. Max 10 characters."
-  },
-  "thumbLabel": "{state, select, kept{Photo {position}, kept, not selected} selected{Photo {position}, selected} other{Photo {position}, not selected}}",
-  "@thumbLabel": {
-    "description": "Screen-reader label of a photo in a group card. {position} counts from 1. {state}: kept is the photo that stays, selected is picked for cleaning, other is not picked. Max 50 characters.",
-    "placeholders": {
-      "position": {
-        "type": "int",
-        "description": "Position in the group, counted from 1",
-        "example": "2"
-      },
-      "state": {
-        "type": "String",
-        "description": "State of the photo, see the message description",
-        "example": "kept"
-      }
-    }
-  },
-  "thumbMoreLabel": "{count, plural, one{Show {count} more photo} other{Show {count} more photos}}",
-  "@thumbMoreLabel": {
-    "description": "Screen-reader label of the last tile of a group card that opens the whole group; the tile itself shows +{count}. Max 40 characters.",
-    "placeholders": {
-      "count": {
-        "type": "int",
-        "description": "Number of items or photos",
-        "example": "3"
-      }
-    }
-  },
-  "resultsEmptyTitle": "No duplicate photos found",
-  "@resultsEmptyTitle": {
-    "description": "Title of the scan result screen when the scan found no groups. Max 38 characters."
-  },
-  "resultsHomeButton": "Back to Home",
-  "@resultsHomeButton": {
-    "description": "Button on the empty scan result that returns to Home. Max 24 characters."
-  },
-  "adLabel": "Ad",
-  "@adLabel": {
-    "description": "Small label above a banner ad on the scan result (S04). Max 16 characters."
-  },
-  "resultsErrorBody": "Could not read the scan result. Nothing was deleted.",
-  "@resultsErrorBody": {
-    "description": "Sentence of the scan result screen when the result cannot be read; it says nothing was deleted. Wraps. Max 80 characters."
-  },
-  "resultsRescanButton": "Scan again",
-  "@resultsRescanButton": {
-    "description": "Button on the scan result error that starts a new scan. Max 20 characters."
-  },
-  "resultsFilterEmptyExact": "No identical groups left",
-  "@resultsFilterEmptyExact": {
-    "description": "Title when the filter for identical photos has no group. Max 40 characters."
-  },
-  "resultsFilterEmptyBurst": "No burst groups left",
-  "@resultsFilterEmptyBurst": {
-    "description": "Title when the filter for burst photos has no group. Max 45 characters."
-  },
-  "resultsFilterEmptyBody": "The other groups are still there.",
-  "@resultsFilterEmptyBody": {
-    "description": "Sentence under the title when a filter has no group. Wraps. Max 60 characters."
-  },
-  "resultsShowAll": "Show all",
-  "@resultsShowAll": {
-    "description": "Button that clears the filter on the scan result screen. Max 20 characters."
-  },
-  "resultsSimilarButton": "Find similar photos in your library",
-  "@resultsSimilarButton": {
-    "description": "Button under the big size on the scan result screen that starts the full-library scan for similar photos. Max 48 characters."
-  },
-  "whatIfSelected": "{count, plural, one{{count} item selected} other{{count} items selected}} · {size}",
-  "@whatIfSelected": {
-    "description": "Total line of the bar at the bottom of the screen: how many items are selected and the space they take, {size} already formatted. Wraps. Max 40 characters.",
-    "placeholders": {
-      "count": {
-        "type": "int",
-        "description": "Number of items or photos",
-        "example": "3"
-      },
-      "size": {
-        "type": "String",
-        "description": "Formatted size with its unit",
-        "example": "4.1 MB"
-      }
-    }
-  },
-  "resultsSimilarButtonPro": "Find similar photos in your library · Pro",
-  "@resultsSimilarButtonPro": {
-    "description": "The same button for a user without Pro: it ends with a middle dot and Pro, and opens the Pro screen. Keep Pro untranslated. Max 56 characters."
-  },
-  "whatIfTrashNote": "In the trash, {size} still takes up space until you delete it for good.",
-  "@whatIfTrashNote": {
-    "description": "Sentence in the selection bar: moved items stay in the trash and still use {size} (already formatted) until deleted for good. Wraps. Max 90 characters.",
-    "placeholders": {
-      "size": {
-        "type": "String",
-        "description": "Formatted size with its unit",
-        "example": "4.1 MB"
-      }
-    }
-  },
-  "similarTitle": "Similar photos",
-  "@similarTitle": {
-    "description": "App bar title of the list of similar photos found by the full-library scan. Max 28 characters."
-  },
-  "whatIfTrashButton": "Move to trash · undo within 30 days",
-  "@whatIfTrashButton": {
-    "description": "Main button of the selection bar: moves the selected photos to the trash. Wraps. Max 50 characters."
-  },
-  "similarSummary": "{groups}. Nothing is selected yet.",
-  "@similarSummary": {
-    "description": "Line under the big reclaimable size on the similar photos list. {groups} is the already translated phrase for the number of groups (see resultsGroups), so it reads 420 MB can be freed from 11 groups. Nothing is selected yet. Wraps. Max 70 characters.",
-    "placeholders": {
-      "groups": {
-        "type": "String",
-        "description": "Already translated groups phrase",
-        "example": "can be freed from 11 groups"
-      }
-    }
-  },
-  "whatIfDeleteButton": "Delete for good · free {size} now",
-  "@whatIfDeleteButton": {
-    "description": "Button of the selection bar: deletes the selected photos for good. {size} is already formatted. Wraps. Max 50 characters.",
-    "placeholders": {
-      "size": {
-        "type": "String",
-        "description": "Formatted size with its unit",
-        "example": "4.1 MB"
-      }
-    }
-  },
-  "similarEmptyTitle": "No similar photos found",
-  "@similarEmptyTitle": {
-    "description": "Title of the empty state when the full-library scan found no similar photos. Max 40 characters."
-  },
-  "whatIfCleanButton": "{count, plural, one{Clean up {count} item} other{Clean up {count} items}}",
-  "@whatIfCleanButton": {
-    "description": "Button of the compact selection bar for very large text; it opens a sheet with the two actions. Wraps. Max 30 characters.",
-    "placeholders": {
-      "count": {
-        "type": "int",
-        "description": "Number of items or photos",
-        "example": "3"
-      }
-    }
-  },
-  "similarBackButton": "Back to results",
-  "@similarBackButton": {
-    "description": "Button of the empty state of the similar photos list: goes back to the scan result screen. Max 24 characters."
-  },
-  "whatIfBarLabel": "Selected items",
-  "@whatIfBarLabel": {
-    "description": "Screen-reader label of the selection bar. Max 30 characters."
-  },
-  "whatIfClose": "Close",
-  "@whatIfClose": {
-    "description": "Button that closes the sheet of the compact selection bar. Max 16 characters."
-  },
-  "homeNoAccessTitle": "No access to photos",
-  "@homeNoAccessTitle": {
-    "description": "Title of the Home empty state shown when photo access is not granted. Wraps, centered. Max 40 characters."
-  },
-  "homeNoAccessBody": "Allow access to find duplicates. Photos never leave your phone.",
-  "@homeNoAccessBody": {
-    "description": "Sentence under the title of the no-access state on Home. Wraps, centered. Max 100 characters."
-  },
-  "homeNoAccessButton": "Allow access",
-  "@homeNoAccessButton": {
-    "description": "Button of the no-access state on Home that asks for photo access. Max 20 characters."
-  },
-  "audioNotGrantedNote": "Audio access is not allowed, so this part is counted in “Apps, system and other”.",
-  "@audioNotGrantedNote": {
-    "description": "Footnote under the category list on Home when audio access is not granted: the audio space is counted in the fourth row instead. Wraps. Max 100 characters."
-  },
-  "viewProgressButton": "View progress",
-  "@viewProgressButton": {
-    "description": "Replaces the Scan button on Home while a scan is running; opens the scanning screen. Max 20 characters."
-  },
-  "otherSheetTitle": "Apps, system and other · {size}",
-  "@otherSheetTitle": {
-    "description": "Title of the Other sheet on Home: the amount of the rest of used space. {size} is already formatted, e.g. \"33.6 GB\". Max 50 characters.",
-    "placeholders": {
-      "size": {
-        "type": "String",
-        "description": "Formatted size with its unit",
-        "example": "4.1 MB"
-      }
-    }
-  },
-  "otherSheetIntro": "This is the rest of used space after photos, videos and audio are taken out. It includes:",
-  "@otherSheetIntro": {
-    "description": "Text of the Other sheet on Home (SYSTEM_DESIGN §5.2). Wraps. Max 120 characters."
-  },
-  "otherSheetApps": "Apps and their data",
-  "@otherSheetApps": {
-    "description": "Text of the Other sheet on Home (SYSTEM_DESIGN §5.2). Wraps. Max 120 characters."
-  },
-  "otherSheetSystem": "The operating system",
-  "@otherSheetSystem": {
-    "description": "Text of the Other sheet on Home (SYSTEM_DESIGN §5.2). Wraps. Max 120 characters."
-  },
-  "otherSheetFiles": "Documents and other files",
-  "@otherSheetFiles": {
-    "description": "Text of the Other sheet on Home (SYSTEM_DESIGN §5.2). Wraps. Max 120 characters."
-  },
-  "otherSheetNoListing": "KeepSift does not ask for permission to list this part.",
-  "@otherSheetNoListing": {
-    "description": "Text of the Other sheet on Home (SYSTEM_DESIGN §5.2). Wraps. Max 120 characters."
-  },
-  "otherSheetLimitedWarning": "It still includes photos and audio the app is not allowed to see.",
-  "@otherSheetLimitedWarning": {
-    "description": "Text of the Other sheet on Home (SYSTEM_DESIGN §5.2) when photo access is limited and audio access is missing. Wraps. Max 120 characters."
-  },
-  "otherSheetPhotosWarning": "It still includes photos and videos the app is not allowed to see.",
-  "@otherSheetPhotosWarning": {
-    "description": "Text of the Other sheet on Home (SYSTEM_DESIGN §5.2) when photo access is limited and audio access is granted. Wraps. Max 120 characters."
-  },
-  "otherSheetAudioWarning": "It still includes audio the app is not allowed to see.",
-  "@otherSheetAudioWarning": {
-    "description": "Text of the Other sheet on Home (SYSTEM_DESIGN §5.2) when only audio access is missing. Wraps. Max 120 characters."
-  },
-  "otherSheetGotIt": "Got it",
-  "@otherSheetGotIt": {
-    "description": "Text of the Other sheet on Home (SYSTEM_DESIGN §5.2). Wraps. Max 120 characters."
-  },
-  "compareTitle": "Compare · {position} / {total}",
-  "@compareTitle": {
-    "description": "App bar title of the photo compare screen. {position} counts from 1 and includes the kept photo. Max 30 characters.",
-    "placeholders": {
-      "position": {
-        "type": "int",
-        "description": "Position in the group, counted from 1",
-        "example": "2"
-      },
-      "total": {
-        "type": "int",
-        "description": "Photos in the comparison",
-        "example": "4"
-      }
-    }
-  },
-  "compareTitleSingle": "Photo",
-  "@compareTitleSingle": {
-    "description": "App bar title of the photo viewer opened from a category. Max 20 characters."
-  },
-  "comparePrevious": "Previous photo",
-  "@comparePrevious": {
-    "description": "Button under the compare screen that shows the previous photo; replaces swiping. Max 25 characters."
-  },
-  "compareNext": "Next photo",
-  "@compareNext": {
-    "description": "Button under the compare screen that shows the next photo; replaces swiping. Max 25 characters."
-  },
-  "compareErrorTitle": "Can’t open the photo",
-  "@compareErrorTitle": {
-    "description": "Title of the error on the photo compare screen when a photo cannot be read. Max 40 characters."
-  },
-  "compareErrorBody": "The file may have been deleted or damaged.",
-  "@compareErrorBody": {
-    "description": "One sentence under the error title on the photo compare screen. Wraps. Max 60 characters."
-  },
-  "compareBack": "Back",
-  "@compareBack": {
-    "description": "Button on the photo compare error that goes back. Max 20 characters."
-  },
-  "compareInfoTime": "{width} × {height} · {size} · {when}",
-  "compareInfoDate": "{width} × {height} · {size} · {when}",
-  "@compareInfoTime": {
-    "description": "Line under a photo: pixel size, file size and time of day. Max 60 characters.",
-    "placeholders": {
-      "width": {
-        "type": "int",
-        "description": "Width in pixels",
-        "example": "4032"
-      },
-      "height": {
-        "type": "int",
-        "description": "Height in pixels",
-        "example": "3024"
-      },
-      "size": {
-        "type": "String",
-        "description": "Formatted size with its unit",
-        "example": "4.1 MB"
-      },
-      "when": {
-        "type": "DateTime",
-        "format": "Hms",
-        "description": "Time of day, formatted for the locale",
-        "example": "3:42:10 PM"
-      }
-    }
-  },
-  "@compareInfoDate": {
-    "description": "Line under a photo: pixel size, file size and date. Max 60 characters.",
-    "placeholders": {
-      "width": {
-        "type": "int",
-        "description": "Width in pixels",
-        "example": "4032"
-      },
-      "height": {
-        "type": "int",
-        "description": "Height in pixels",
-        "example": "3024"
-      },
-      "size": {
-        "type": "String",
-        "description": "Formatted size with its unit",
-        "example": "4.1 MB"
-      },
-      "when": {
-        "type": "DateTime",
-        "format": "yMd",
-        "description": "Date, formatted for the locale",
-        "example": "Jan 5, 2026"
-      }
-    }
-  },
-  "groupScreenPhotos": "{count, plural, one{{count} photo} other{{count} photos}}",
-  "@groupScreenPhotos": {
-    "description": "Number of photos in a group, in the app bar title of the group screen after the group type. Max 20 characters.",
-    "placeholders": {
-      "count": {
-        "type": "int",
-        "description": "Number of items or photos",
-        "example": "3"
-      }
-    }
-  },
-  "groupFallbackTitle": "Photo group",
-  "@groupFallbackTitle": {
-    "description": "App bar title of the group screen while it loads or when the group is gone. Max 20 characters."
-  },
-  "groupKeepThis": "Keep this photo",
-  "@groupKeepThis": {
-    "description": "Text button under a photo in a group: make this photo the one that stays. Max 25 characters."
-  },
-  "groupSelectPhoto": "Select photo {position}",
-  "@groupSelectPhoto": {
-    "description": "Screen-reader label of the checkbox of a photo in a group. {position} counts from 1. Max 30 characters.",
-    "placeholders": {
-      "position": {
-        "type": "int",
-        "description": "Position in the group, counted from 1",
-        "example": "2"
-      }
-    }
-  },
-  "groupPhotoLabel": "{state, select, kept{View photo {position}, kept} other{View photo {position}}}",
-  "@groupPhotoLabel": {
-    "description": "Screen-reader label of a photo in a group; tapping opens it. {state}: kept is the photo that stays. {position} counts from 1. Max 40 characters.",
-    "placeholders": {
-      "position": {
-        "type": "int",
-        "description": "Position in the group, counted from 1",
-        "example": "2"
-      },
-      "state": {
-        "type": "String",
-        "description": "State of the photo, see the message description",
-        "example": "kept"
-      }
-    }
-  },
-  "groupPhotoInfo": "{date} {time} · {size}",
-  "@groupPhotoInfo": {
-    "description": "Line under a photo in a group: date, time and file size. Max 50 characters.",
-    "placeholders": {
-      "date": {
-        "type": "DateTime",
-        "format": "yMd",
-        "description": "Date, formatted for the locale",
-        "example": "Jan 5, 2026"
-      },
-      "time": {
-        "type": "DateTime",
-        "format": "jm",
-        "description": "Time of day, formatted for the locale",
-        "example": "3:42 PM"
-      },
-      "size": {
-        "type": "String",
-        "description": "Formatted size with its unit",
-        "example": "4.1 MB"
-      }
-    }
-  },
-  "groupPhotoInfoFolder": "{date} {time} · {size} · {folder}",
-  "@groupPhotoInfoFolder": {
-    "description": "Line under a photo in a group: date, time, file size and folder name. Wraps. Max 70 characters.",
-    "placeholders": {
-      "date": {
-        "type": "DateTime",
-        "format": "yMd",
-        "description": "Date, formatted for the locale",
-        "example": "Jan 5, 2026"
-      },
-      "time": {
-        "type": "DateTime",
-        "format": "jm",
-        "description": "Time of day, formatted for the locale",
-        "example": "3:42 PM"
-      },
-      "size": {
-        "type": "String",
-        "description": "Formatted size with its unit",
-        "example": "4.1 MB"
-      },
-      "folder": {
-        "type": "String",
-        "description": "Folder name of the photo",
-        "example": "Camera"
-      }
-    }
-  },
-  "groupEmptyTitle": "This group is gone",
-  "@groupEmptyTitle": {
-    "description": "Title when the group opened no longer exists. Max 40 characters."
-  },
-  "groupEmptyBody": "The photos were deleted or changed elsewhere.",
-  "@groupEmptyBody": {
-    "description": "Body under the title when the group no longer exists. Wraps. Max 60 characters."
-  },
-  "groupEmptyButton": "Back to results",
-  "@groupEmptyButton": {
-    "description": "Button on the empty group screen that goes back to the scan results. Max 25 characters."
-  },
-  "groupErrorTitle": "Can’t read this group",
-  "@groupErrorTitle": {
-    "description": "Title when the group could not be read. Max 40 characters."
-  },
-  "groupErrorBody": "Nothing was deleted.",
-  "@groupErrorBody": {
-    "description": "Body under the title when the group could not be read; says nothing was deleted. Max 40 characters."
-  },
-  "compareKeepLower": "Keep the lower photo instead",
-  "@compareKeepLower": {
-    "description": "Outlined button under the compare screen: make the lower photo the kept one, replacing the upper. Max 40 characters."
-  },
-  "cleanupTrashedTitle": "{count, plural, one{Moved {count} item to the trash} other{Moved {count} items to the trash}}",
-  "@cleanupTrashedTitle": {
-    "description": "Title of the cleanup result screen after {count} items went to the trash. Wraps. Max 50 characters.",
-    "placeholders": {
-      "count": {
-        "type": "int",
-        "description": "Number of items or photos",
-        "example": "3"
-      }
-    }
-  },
-  "cleanupTrashedBody": "No space is freed until you empty the trash, or after 30 days at most.",
-  "@cleanupTrashedBody": {
-    "description": "Line under the title of the cleanup result screen: items in the trash still use space, so the phone has no more free space until the trash is emptied or the system removes them after at most 30 days. Wraps. Max 100 characters."
-  },
-  "cleanupPartialTitle": "{done, plural, one{Moved {done} item, } other{Moved {done} items, }}{left, plural, one{{left} left} other{{left} left}}",
-  "@cleanupPartialTitle": {
-    "description": "Title of the cleanup result screen when some items could not be moved: {done} moved, {left} still in place. Wraps. Max 50 characters.",
-    "placeholders": {
-      "done": {
-        "type": "int",
-        "description": "Items that were moved",
-        "example": "5"
-      },
-      "left": {
-        "type": "int",
-        "description": "Items still left",
-        "example": "2"
-      }
-    }
-  },
-  "cleanupPartialBody": "{count, plural, one{{count} item could not be moved and is still where it was.} other{{count} items could not be moved and are still where they were.}}",
-  "@cleanupPartialBody": {
-    "description": "Line under the title when {count} items could not be moved to the trash; they were not touched. Wraps. Max 100 characters.",
-    "placeholders": {
-      "count": {
-        "type": "int",
-        "description": "Number of items or photos",
-        "example": "3"
-      }
-    }
-  },
-  "cleanupFreedNow": "Freed now",
-  "@cleanupFreedNow": {
-    "description": "Label under a size on the cleanup result screen: space freed at once. Moving to the trash frees nothing, so it reads 0 MB there. Max 30 characters."
-  },
-  "cleanupHeldInTrash": "Held in the trash",
-  "@cleanupHeldInTrash": {
-    "description": "Label under a size on the cleanup result screen: space the moved items still take in the trash. Max 30 characters."
-  },
-  "cleanupEmptyTrashButton": "Empty the trash",
-  "@cleanupEmptyTrashButton": {
-    "description": "Text button on the cleanup result screen: opens the Trash tab. Max 30 characters."
-  },
-  "cleanupUndoButton": "Undo",
-  "@cleanupUndoButton": {
-    "description": "Button on the cleanup result screen: puts back the items just moved to the trash. Max 20 characters."
-  },
-  "cleanupRetryButton": "{count, plural, one{Retry {count} item} other{Retry {count} items}}",
-  "@cleanupRetryButton": {
-    "description": "Button on the cleanup result screen: tries again to move or delete the {count} items that could not be. Max 30 characters.",
-    "placeholders": {
-      "count": {
-        "type": "int",
-        "description": "Number of items or photos",
-        "example": "3"
-      }
-    }
-  },
-  "cleanupDoneButton": "Done",
-  "@cleanupDoneButton": {
-    "description": "Main button at the bottom of the cleanup result screen: back to Home. Max 20 characters."
-  },
-  "cleanupTrashing": "Moving to the trash",
-  "@cleanupTrashing": {
-    "description": "Shown with a progress bar while items are being moved to the trash. Max 40 characters."
-  },
-  "cleanupTrashFailed": "Nothing was moved to the trash. Try again.",
-  "@cleanupTrashFailed": {
-    "description": "Short message at the bottom of the scan result or group screen when moving to the trash failed before anything moved. Max 80 characters."
-  },
-  "cleanupDeletedTitle": "{count, plural, one{Deleted {count} item permanently} other{Deleted {count} items permanently}}",
-  "@cleanupDeletedTitle": {
-    "description": "Title of the cleanup result screen after {count} items were deleted for good, not moved to the trash. Wraps. Max 50 characters.",
-    "placeholders": {
-      "count": {
-        "type": "int",
-        "description": "Number of items or photos",
-        "example": "3"
-      }
-    }
-  },
-  "cleanupDeletedFree": "{free} free of {total}.",
-  "@cleanupDeletedFree": {
-    "description": "Line under the title of the cleanup result screen after a permanent delete: the phone's free space, read again from the system, out of its total. Both are already formatted with their unit, e.g. \"10.0 GB\" and \"128 GB\". Wraps. Max 60 characters.",
-    "placeholders": {
-      "free": {
-        "type": "String",
-        "description": "Free storage, formatted",
-        "example": "12 GB"
-      },
-      "total": {
-        "type": "String",
-        "description": "Total storage, formatted",
-        "example": "128 GB"
-      }
-    }
-  },
-  "cleanupDeletePartialTitle": "{done, plural, one{Deleted {done} item, } other{Deleted {done} items, }}{left, plural, one{{left} left} other{{left} left}}",
-  "@cleanupDeletePartialTitle": {
-    "description": "Title of the cleanup result screen, and short message at the bottom of the Trash tab, when some items could not be deleted permanently: {done} deleted, {left} still in place. Wraps. Max 50 characters.",
-    "placeholders": {
-      "done": {
-        "type": "int",
-        "description": "Items that were deleted",
-        "example": "5"
-      },
-      "left": {
-        "type": "int",
-        "description": "Items still left",
-        "example": "2"
-      }
-    }
-  },
-  "cleanupDeletePartialBody": "{count, plural, one{{count} item could not be deleted and is still where it was.} other{{count} items could not be deleted and are still where they were.}}",
-  "@cleanupDeletePartialBody": {
-    "description": "Line under the title when {count} items could not be deleted permanently; they were not touched. Wraps. Max 100 characters.",
-    "placeholders": {
-      "count": {
-        "type": "int",
-        "description": "Number of items or photos",
-        "example": "3"
-      }
-    }
-  },
-  "cleanupDeleting": "Deleting",
-  "@cleanupDeleting": {
-    "description": "Shown with a progress bar while items are being deleted permanently. Max 40 characters."
-  },
-  "cleanupDeleteFailed": "Something went wrong while deleting. Scan again to update the list.",
-  "@cleanupDeleteFailed": {
-    "description": "Short message at the bottom of the scan result or group screen when a permanent delete failed. Some items may already be gone, so it does not say nothing was deleted; a new scan shows what is left. Max 80 characters."
-  },
-  "cleanupRestoring": "Restoring",
-  "@cleanupRestoring": {
-    "description": "Shown with a progress bar while items are being restored from the trash. Max 40 characters."
-  },
-  "cleanupRestored": "{count, plural, one{Restored {count} item} other{Restored {count} items}}",
-  "@cleanupRestored": {
-    "description": "Short message at the bottom of the scan result screen after an undo, or of the Trash tab after a restore, brought {count} items back from the trash. Max 60 characters.",
-    "placeholders": {
-      "count": {
-        "type": "int",
-        "description": "Number of items or photos",
-        "example": "3"
-      }
-    }
-  },
-  "cleanupRestorePartial": "{done, plural, one{Restored {done} item, } other{Restored {done} items, }}{left, plural, one{{left} still in the trash} other{{left} still in the trash}}",
-  "@cleanupRestorePartial": {
-    "description": "Short message at the bottom of the scan result screen after an undo, or of the Trash tab after a restore, when some items stayed in the trash: {done} restored, {left} still in the trash. Max 80 characters.",
-    "placeholders": {
-      "done": {
-        "type": "int",
-        "description": "Items that were restored",
-        "example": "5"
-      },
-      "left": {
-        "type": "int",
-        "description": "Items still left",
-        "example": "2"
-      }
-    }
-  },
-  "cleanupRestoreFailed": "Couldn't restore. The items are still in the trash.",
-  "@cleanupRestoreFailed": {
-    "description": "Short message on the cleanup result screen when an undo, or on the Trash tab when a restore, failed before anything came back from the trash. Max 80 characters."
-  },
-  "trashHeldNote": "held in the trash, still taking up space. The system deletes it permanently after 30 days at most.",
-  "@trashHeldNote": {
-    "description": "Line under the big size at the top of the Trash tab: that size is held in the system trash and still uses space until the system deletes it permanently, after at most 30 days. Starts lowercase because it reads on from the size. Wraps. Max 110 characters."
-  },
-  "historyTitle": "Cleanup history",
-  "@historyTitle": {
-    "description": "Button on the Trash tab, and title of the screen it opens: the list of past cleanups. Max 30 characters."
-  },
-  "trashItemDetails": "{size} · {days, plural, one{{days} day left} other{{days} days left}}",
-  "@trashItemDetails": {
-    "description": "Second line of an item on the Trash tab: its size, already formatted with its unit (e.g. \"6.2 MB\"), and the whole days left before the system deletes it permanently. Max 40 characters.",
-    "placeholders": {
-      "size": {
-        "type": "String",
-        "description": "Formatted size with its unit",
-        "example": "4.1 MB"
-      },
-      "days": {
-        "type": "int",
-        "description": "Days left in the trash, 1 to 30",
-        "example": "12"
-      }
-    }
-  },
-  "trashItemPhoto": "Photo",
-  "@trashItemPhoto": {
-    "description": "Name shown for a photo in the Trash tab when the system gives no file name. Max 20 characters."
-  },
-  "trashItemVideo": "Video",
-  "@trashItemVideo": {
-    "description": "Name shown for a video in the Trash tab when the system gives no file name. Max 20 characters."
-  },
-  "trashEmptyTitle": "The trash is empty",
-  "@trashEmptyTitle": {
-    "description": "Title of the empty state of the Trash tab. Max 40 characters."
-  },
-  "trashEmptyBody": "Items you move here can be restored for 30 days.",
-  "@trashEmptyBody": {
-    "description": "Sentence under the title of the empty Trash tab: items moved to the trash can be restored for 30 days. Wraps, centered. Max 100 characters."
-  },
-  "trashErrorTitle": "Couldn’t read the trash",
-  "@trashErrorTitle": {
-    "description": "Title of the error state of the Trash tab when the trash could not be read. Max 40 characters."
-  },
-  "trashErrorBody": "Nothing has changed.",
-  "@trashErrorBody": {
-    "description": "Sentence under the error title on the Trash tab: reading failed and nothing was changed. Max 60 characters."
-  },
-  "trashNoAccessTitle": "Photo and video access is off",
-  "@trashNoAccessTitle": {
-    "description": "Title of the Trash tab while photo and video access is not allowed: without it the system shows none of the trash. Max 40 characters."
-  },
-  "trashNoAccessBody": "Allow access to see what is in the trash and how much space it holds.",
-  "@trashNoAccessBody": {
-    "description": "Sentence under that title: allowing access shows what the trash holds and how much space it takes. An Allow access button follows. Wraps, centered. Max 100 characters."
-  },
-  "categoryTitle": "{name} · {size}",
-  "@categoryTitle": {
-    "description": "App bar title of the photo, video or audio list: the category name and the total size of the whole list, already formatted (e.g. \"38.7 GB\"). Max 30 characters.",
-    "placeholders": {
-      "name": {
-        "type": "String",
-        "description": "Category name",
-        "example": "Photos"
-      },
-      "size": {
-        "type": "String",
-        "description": "Formatted size with its unit",
-        "example": "4.1 MB"
-      }
-    }
-  },
-  "categorySortNote": "Sorted by size, largest first.",
-  "@categorySortNote": {
-    "description": "Line above the photo or video list: the order of the list. Wraps. Max 50 characters."
-  },
-  "categoryItemDetails": "{size} · {date}",
-  "@categoryItemDetails": {
-    "description": "Second line of an item in the photo or video list: its size, already formatted with its unit (e.g. \"2.4 GB\"), and its date, already formatted for the locale. Max 40 characters.",
-    "placeholders": {
-      "size": {
-        "type": "String",
-        "description": "Formatted size with its unit",
-        "example": "4.1 MB"
-      },
-      "date": {
-        "type": "String",
-        "description": "Date, formatted for the locale",
-        "example": "Jan 5, 2026"
-      }
-    }
-  },
-  "categorySelectItem": "Select {name}",
-  "@categorySelectItem": {
-    "description": "Spoken label of the checkbox at the end of a row in the photo or video list; {name} is the file name. Not shown. Max 40 characters.",
-    "placeholders": {
-      "name": {
-        "type": "String",
-        "description": "Display name of the item",
-        "example": "IMG_0042.jpg"
-      }
-    }
-  },
-  "categoryEmptyPhotosTitle": "No photos yet",
-  "@categoryEmptyPhotosTitle": {
-    "description": "Title of the photo list when the phone has no photo. Max 30 characters."
-  },
-  "categoryEmptyPhotosBody": "Photos on this phone will show up here.",
-  "@categoryEmptyPhotosBody": {
-    "description": "Sentence under that title. Wraps, centered. Max 80 characters."
-  },
-  "categoryEmptyVideosTitle": "No videos yet",
-  "@categoryEmptyVideosTitle": {
-    "description": "Title of the video list when the phone has no video. Max 30 characters."
-  },
-  "categoryEmptyVideosBody": "Videos on this phone will show up here.",
-  "@categoryEmptyVideosBody": {
-    "description": "Sentence under that title. Wraps, centered. Max 80 characters."
-  },
-  "categoryErrorTitle": "Couldn’t read the list",
-  "@categoryErrorTitle": {
-    "description": "Title of the error state of the photo or video list when it could not be read. Max 40 characters."
-  },
-  "categoryErrorBody": "Try again in a moment.",
-  "@categoryErrorBody": {
-    "description": "Sentence under that title. A Try again button follows. Wraps, centered. Max 60 characters."
-  },
-  "categoryMoreFailed": "Couldn’t load more",
-  "@categoryMoreFailed": {
-    "description": "Line at the end of the photo or video list when the next part could not be read; a Try again button follows. Max 40 characters."
-  },
-  "categoryOpenFailed": "No app can open this file.",
-  "@categoryOpenFailed": {
-    "description": "Short message at the bottom of the screen when a tap on a video or audio file found no app to play it. Max 60 characters."
-  },
-  "categoryNoAccessBody": "Allow access to list your photos and videos by size.",
-  "@categoryNoAccessBody": {
-    "description": "Sentence under the title of the photo or video list while photo and video access is not allowed. An Allow access button follows. Wraps, centered. Max 100 characters."
-  },
-  "categoryAudioNoAccessTitle": "Audio access is off",
-  "@categoryAudioNoAccessTitle": {
-    "description": "Title of the audio list while audio access is not allowed. Max 40 characters."
-  },
-  "categoryAudioNoAccessBody": "Used only for this list. The rest of the app works as usual.",
-  "@categoryAudioNoAccessBody": {
-    "description": "Sentence under that title. An Allow access button follows. Wraps, centered. Max 100 characters."
-  },
-  "categoryEmptyAudioTitle": "No audio files yet",
-  "@categoryEmptyAudioTitle": {
-    "description": "Title of the audio list when the phone has no audio file. Max 30 characters."
-  },
-  "categoryEmptyAudioBody": "Audio files on this phone will show up here.",
-  "@categoryEmptyAudioBody": {
-    "description": "Sentence under that title. Wraps, centered. Max 80 characters."
-  },
-  "categoryItemAudio": "Audio file",
-  "@categoryItemAudio": {
-    "description": "Name shown for an audio file in the audio list when it has no file name. Max 30 characters."
-  },
-  "trashSelectAll": "Select all",
-  "@trashSelectAll": {
-    "description": "Row with a checkbox above the list on the Trash tab: selects every item in the trash, or clears the selection once all are selected. Max 30 characters."
-  },
-  "trashSelected": "{count, plural, one{{count} item selected} other{{count} items selected}} · {size}",
-  "@trashSelected": {
-    "description": "Total line of the bar at the bottom of the Trash tab: how many items in the trash are selected and the space they take, {size} already formatted. Wraps. Max 40 characters.",
-    "placeholders": {
-      "count": {
-        "type": "int",
-        "description": "Number of items or photos",
-        "example": "3"
-      },
-      "size": {
-        "type": "String",
-        "description": "Formatted size with its unit",
-        "example": "4.1 MB"
-      }
-    }
-  },
-  "trashBarLabel": "Selected items",
-  "@trashBarLabel": {
-    "description": "Screen-reader label of the selection bar on the Trash tab. Max 30 characters."
-  },
-  "trashRestoreButton": "Restore",
-  "@trashRestoreButton": {
-    "description": "Main button of the selection bar on the Trash tab: moves the selected items out of the trash, back to where they were. Max 30 characters."
-  },
-  "trashActionsButton": "Delete or restore",
-  "@trashActionsButton": {
-    "description": "Button of the compact selection bar on the Trash tab for very large text; it opens a sheet with the two actions, delete for good and restore. Wraps. Max 30 characters."
-  },
-  "trashDeleted": "{count, plural, one{Deleted {count} item permanently} other{Deleted {count} items permanently}} · freed {size}",
-  "@trashDeleted": {
-    "description": "Short message at the bottom of the Trash tab after {count} items were deleted for good from the trash, and the space that freed, {size} already formatted. Max 70 characters.",
-    "placeholders": {
-      "count": {
-        "type": "int",
-        "description": "Number of items or photos",
-        "example": "3"
-      },
-      "size": {
-        "type": "String",
-        "description": "Formatted size with its unit",
-        "example": "4.1 MB"
-      }
-    }
-  },
-  "trashDeleteFailed": "Couldn't delete. The list has been read again.",
-  "@trashDeleteFailed": {
-    "description": "Short message at the bottom of the Trash tab when deleting for good failed. It must not say that nothing was deleted: some items may be gone, so the list was read again from the system. Max 80 characters."
-  },
-  "historyFreedNote": "freed by deleting for good. Moving to the trash is not counted.",
-  "@historyFreedNote": {
-    "description": "Line under the big freed size on the cleanup history screen: only permanent deletes count, moving to the trash does not. Starts lowercase because it reads on from the size. Wraps. Max 90 characters."
-  },
-  "historyDetails": "{date} · {size}",
-  "@historyDetails": {
-    "description": "Second line of a trash or restore entry on the cleanup history screen: its date, already formatted, and its size, already formatted with its unit. Max 40 characters.",
-    "placeholders": {
-      "date": {
-        "type": "String",
-        "description": "Date, formatted for the locale",
-        "example": "Jan 5, 2026"
-      },
-      "size": {
-        "type": "String",
-        "description": "Formatted size with its unit",
-        "example": "4.1 MB"
-      }
-    }
-  },
-  "historyDetailsFreed": "{date} · freed {size}",
-  "@historyDetailsFreed": {
-    "description": "Second line of a permanent-delete entry on the cleanup history screen: its date, already formatted, and the size it freed, already formatted with its unit. Max 40 characters.",
-    "placeholders": {
-      "date": {
-        "type": "String",
-        "description": "Date, formatted for the locale",
-        "example": "Jan 5, 2026"
-      },
-      "size": {
-        "type": "String",
-        "description": "Formatted size with its unit",
-        "example": "4.1 MB"
-      }
-    }
-  },
-  "historyEmptyTitle": "No cleanups yet",
-  "@historyEmptyTitle": {
-    "description": "Title of the cleanup history screen when nothing has been cleaned yet. Max 40 characters."
-  },
-  "historyEmptyBody": "Every delete or restore is recorded here.",
-  "@historyEmptyBody": {
-    "description": "Sentence under the empty title of the cleanup history screen. Max 60 characters."
-  },
-  "historyErrorTitle": "Couldn’t read the history",
-  "@historyErrorTitle": {
-    "description": "Title of the error state of the cleanup history screen when the log could not be read. Max 40 characters."
-  },
-  "historyErrorBody": "Your photos are not affected.",
-  "@historyErrorBody": {
-    "description": "Sentence under the error title of the cleanup history screen: reading failed and the photos are safe. Max 60 characters."
-  },
-  "settingsPolicyOffline": "No network, so the privacy policy can’t open yet.",
-  "@settingsPolicyOffline": {
-    "description": "Notice on the settings screen when the privacy policy cannot open because the phone has no network; a Try again button sits under it. Wraps. Max 70 characters."
-  },
-  "settingsAdChoices": "Ad privacy choices",
-  "@settingsAdChoices": {
-    "description": "Settings row that opens Google's ad consent form (UMP privacy options); shown only to users in regions that require it. Wraps. Max 40 characters."
-  },
-  "settingsAdChoicesOffline": "No network, so ad privacy choices can’t open yet.",
-  "@settingsAdChoicesOffline": {
-    "description": "Notice on the settings screen when the ad privacy choices cannot open because the phone has no network; a Try again button sits under it. Wraps. Max 80 characters."
-  },
-  "languageTitle": "Language",
-  "@languageTitle": {
-    "description": "Settings row, and title of the screen it opens, where the user picks the app language. Max 30 characters."
-  },
-  "languageSystem": "System default",
-  "@languageSystem": {
-    "description": "First choice on the language screen, and the settings row subtitle while it is picked: the app follows the phone language. Max 40 characters."
-  },
-  "translationReportTitle": "Report a translation error",
-  "@translationReportTitle": {
-    "description": "Settings row that opens an email to report a wrong or awkward translation. Max 40 characters."
-  },
-  "translationReportSubject": "KeepSift translation error",
-  "@translationReportSubject": {
-    "description": "Subject of the email the translation report row opens. Keep the app name KeepSift untranslated. Max 60 characters."
-  },
-  "translationReportBody": "Screen:\n\nText that is wrong:\n\nBetter text:\n\n---\nApp language: {language}\nApp version: {version}",
-  "@translationReportBody": {
-    "description": "Body of the email the translation report row opens: labels the user fills in, then the app language tag and version filled in by the app. Keep the line breaks and the --- line. Opens in the email app; no length limit.",
-    "placeholders": {
-      "language": {
-        "type": "String",
-        "example": "vi"
-      },
-      "version": {
-        "type": "String",
-        "example": "1.0.0 (1)"
-      }
-    }
-  },
-  "proTitle": "KeepSift Pro",
-  "@proTitle": {
-    "description": "Title of the Pro screen and the Pro row in settings. Keep the app name KeepSift untranslated. Max 20 characters."
-  },
-  "proTagline": "One purchase, no subscription.",
-  "@proTagline": {
-    "description": "Line under the title of the Pro screen: Pro is a single purchase, not a subscription. Max 50 characters."
-  },
-  "proColFeature": "Feature",
-  "@proColFeature": {
-    "description": "Header of the first column of the Free/Pro table. Max 20 characters."
-  },
-  "proColFree": "Free",
-  "@proColFree": {
-    "description": "Header of the Free column of the Free/Pro table. Plan name, kept as Free in every language. Max 12 characters."
-  },
-  "proColPro": "Pro",
-  "@proColPro": {
-    "description": "Header of the Pro column of the Free/Pro table. Plan name, kept as Pro in every language. Max 12 characters."
-  },
-  "proIncluded": "Included",
-  "@proIncluded": {
-    "description": "Screen-reader label of the check mark in a table cell: the plan includes the feature. Max 20 characters."
-  },
-  "proFeatureAnalysis": "Storage analysis, What-if, reasons",
-  "@proFeatureAnalysis": {
-    "description": "Row of the Free/Pro table: storage analysis, the What-if preview and the reasons. Max 45 characters."
-  },
-  "proFeatureDuplicates": "Duplicate and burst photos",
-  "@proFeatureDuplicates": {
-    "description": "Row of the Free/Pro table: duplicate photos and burst photos. Max 40 characters."
-  },
-  "proFeatureSimilar": "Similar photos across your library",
-  "@proFeatureSimilar": {
-    "description": "Row of the Free/Pro table: similar photos found across the whole library. Max 40 characters."
-  },
-  "proFeatureAds": "Ads",
-  "@proFeatureAds": {
-    "description": "Row of the Free/Pro table: advertising. Max 20 characters."
-  },
-  "proNotIncluded": "Not included",
-  "@proNotIncluded": {
-    "description": "Screen-reader label of a dash in the Free column of the Free/Pro table: the feature is not in Free. Never shown. Max 30 characters."
-  },
-  "proAdsFree": "Yes",
-  "@proAdsFree": {
-    "description": "Cell of the Ads row under Free: the plan shows ads. Max 12 characters."
-  },
-  "proAdsPro": "No",
-  "@proAdsPro": {
-    "description": "Cell of the Ads row under Pro: the plan shows no ads. Max 12 characters."
-  },
-  "proBuyButton": "Buy once · {price}",
-  "@proBuyButton": {
-    "description": "Button that buys Pro once. The price comes from Google Play with its currency, e.g. \"$4.99\". Max 30 characters.",
-    "placeholders": {
-      "price": {
-        "type": "String",
-        "example": "$4.99"
-      }
-    }
-  },
-  "proPriceLoading": "Getting price…",
-  "@proPriceLoading": {
-    "description": "Label of the disabled buy button while the price loads. Max 25 characters."
-  },
-  "proPriceError": "Couldn’t get the price. Check your network connection.",
-  "@proPriceError": {
-    "description": "Banner on the Pro screen when Google Play gave no price, offline or otherwise. Followed by a Try again button. Max 70 characters."
-  },
-  "proPending": "Purchase pending. Pro unlocks when Google Play confirms.",
-  "@proPending": {
-    "description": "Banner on the Pro screen while the purchase waits for Google Play to confirm it. Max 70 characters."
-  },
-  "proNotFound": "No purchase found on this account.",
-  "@proNotFound": {
-    "description": "Banner or message after Restore purchase when Google Play holds no Pro purchase for the account. Max 60 characters."
-  },
-  "proRestoreFailed": "Couldn’t reach Google Play. Try again.",
-  "@proRestoreFailed": {
-    "description": "Banner or message after Restore purchase when Google Play did not answer. Max 60 characters."
-  },
-  "proBuyFailed": "Couldn’t complete the purchase. Try again.",
-  "@proBuyFailed": {
-    "description": "Banner on the Pro screen when the purchase failed for a reason other than the user canceling. Followed by a Try again button. Max 60 characters."
-  },
-  "proSuccessTitle": "KeepSift Pro is on",
-  "@proSuccessTitle": {
-    "description": "Heading of the Pro screen once Pro is unlocked. Keep the app name KeepSift untranslated. Max 40 characters."
-  },
-  "proSuccessBody": "Ads are off.",
-  "@proSuccessBody": {
-    "description": "Line under the heading once Pro is unlocked: ads are off. Max 40 characters."
-  },
-  "proContinue": "Continue",
-  "@proContinue": {
-    "description": "Button that closes the Pro screen once Pro is unlocked. Max 20 characters."
-  },
-  "proRestoreButton": "Restore purchase",
-  "@proRestoreButton": {
-    "description": "Text button, and settings row, that asks Google Play for earlier purchases. Max 40 characters."
-  },
-  "proClose": "Close",
-  "@proClose": {
-    "description": "Screen-reader label of the button that closes the Pro screen. Max 20 characters."
-  },
-  "settingsProSubtitle": "No ads, one-time purchase",
-  "@settingsProSubtitle": {
-    "description": "Subtitle of the Pro row in settings while Pro is not bought. Max 45 characters."
-  },
-  "settingsProOwned": "Unlocked. No ads.",
-  "@settingsProOwned": {
-    "description": "Subtitle of the Pro row in settings once Pro is unlocked. Max 40 characters."
-  },
-  "settingsProPending": "Waiting for Google Play to confirm",
-  "@settingsProPending": {
-    "description": "Subtitle of the Pro row in settings while the purchase waits for Google Play. Max 45 characters."
-  },
-  "proRestoredSnack": "Pro restored",
-  "@proRestoredSnack": {
-    "description": "Message after Restore purchase found the Pro purchase. Max 40 characters."
-  },
-  "settingsSensitivityTitle": "Similar photo sensitivity",
-  "@settingsSensitivityTitle": {
-    "description": "Title of the settings row, and of its slider, that sets how alike two photos must look to group as similar. Max 40 characters."
-  },
-  "settingsSensitivityBody": "Stricter means fewer mistakes.",
-  "@settingsSensitivityBody": {
-    "description": "Subtitle of the sensitivity row in settings: the stricter setting groups fewer photos by mistake. Max 40 characters."
-  },
-  "settingsSensitivityLabel": "Sensitivity",
-  "@settingsSensitivityLabel": {
-    "description": "Screen-reader label of the sensitivity slider in settings. Max 20 characters."
-  },
-  "settingsSensitivityPro": "Pro",
-  "@settingsSensitivityPro": {
-    "description": "Subtitle of the sensitivity row in settings while Pro is not bought; the row opens the Pro screen. Not translated. Max 10 characters."
+  "compressScanning": "A scan is running. You can compress when it ends.",
+  "@compressScanning": {
+    "description": "Note at the bottom while a scan runs and the compress button is off. Wraps. Max 60 characters."
+  },
+  "compressNoLocation": "Compressed copies will not keep where the photo was taken, because reading the location in photos is not allowed.",
+  "@compressNoLocation": {
+    "description": "Banner when the location permission is missing; an Allow button follows. Wraps. Max 120 characters."
+  },
+  "compressAllow": "Allow",
+  "@compressAllow": {
+    "description": "Button of the banner about the missing location permission. Max 14 characters."
+  },
+  "compressEmptyTitle": "No photos to compress",
+  "@compressEmptyTitle": {
+    "description": "Title when no photo can be compressed. Max 30 characters."
+  },
+  "compressEmptyBody": "Your photos are already small, or access is not allowed.",
+  "@compressEmptyBody": {
+    "description": "Sentence under the title when no photo can be compressed. Wraps. Max 70 characters."
+  },
+  "compressAllDoneTitle": "No photos left to compress",
+  "@compressAllDoneTitle": {
+    "description": "Title when every photo that qualifies was compressed. Max 30 characters."
+  },
+  "compressAllDoneBody": "Compressed photos are under Compressed.",
+  "@compressAllDoneBody": {
+    "description": "Sentence under the title when every photo was compressed; the Compressed filter holds them. Max 60 characters."
+  },
+  "compressViewDone": "View compressed photos",
+  "@compressViewDone": {
+    "description": "Button that opens the Compressed filter. Max 30 characters."
+  },
+  "compressErrorTitle": "Could not read your photos",
+  "@compressErrorTitle": {
+    "description": "Title when the list of photos failed to load. Max 30 characters."
+  },
+  "compressErrorBody": "No file was created or deleted.",
+  "@compressErrorBody": {
+    "description": "Sentence under the error title. Max 50 characters."
+  },
+  "compressBusy": "A scan is running. Try again when it ends.",
+  "@compressBusy": {
+    "description": "Message when compression cannot start because a scan runs. Max 60 characters."
+  },
+  "compressStartFailed": "Could not start compressing. Try again.",
+  "@compressStartFailed": {
+    "description": "Message when compression could not start. Max 60 characters."
+  },
+  "homeToolsTitle": "Tools",
+  "@homeToolsTitle": {
+    "description": "Heading of the card of tools on the home screen. Max 14 characters."
+  },
+  "proFeatureCompress": "Compress photos to save space",
+  "@proFeatureCompress": {
+    "description": "Row of the Free/Pro table: compression of photos. Max 40 characters."
   }
 }

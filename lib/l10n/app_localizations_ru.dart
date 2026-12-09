@@ -1252,4 +1252,127 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settingsSensitivityPro => 'Pro';
+
+  @override
+  String get compressTitle => 'Сжать фото';
+
+  @override
+  String get compressLevelLabel => 'Уровень сжатия';
+
+  @override
+  String get compressLevelSafe => 'Безопасный';
+
+  @override
+  String get compressLevelBalanced => 'Баланс';
+
+  @override
+  String get compressLevelMax => 'Максимальный';
+
+  @override
+  String get compressDescSafe =>
+      'Сохраняет полное разрешение, дату и детали каждого фото.';
+
+  @override
+  String get compressDescBalanced =>
+      'Умеренно уменьшает размер и сохраняет дату и детали каждого фото.';
+
+  @override
+  String get compressDescMax =>
+      'Даёт самые маленькие файлы и сохраняет дату и детали каждого фото. Мелкие детали могут смягчиться.';
+
+  @override
+  String get compressFilterLabel => 'Состояние сжатия';
+
+  @override
+  String get compressFilterNot => 'Не сжаты';
+
+  @override
+  String get compressFilterDone => 'Сжаты';
+
+  @override
+  String get compressDoneNote =>
+      'Включает сжатые оригиналы и их копии. Сжать их повторно нельзя.';
+
+  @override
+  String get compressBadge => 'Сжато';
+
+  @override
+  String compressPhotoDone(int position) {
+    return 'Фото $position, сжато';
+  }
+
+  @override
+  String compressEstimate(String before, String after) {
+    return '$before → примерно $after';
+  }
+
+  @override
+  String get compressKept => 'Исходные фото остаются нетронутыми.';
+
+  @override
+  String get compressPick => 'Выберите фото, чтобы увидеть оценку.';
+
+  @override
+  String get compressEstimating => 'Сжимаем несколько фото для оценки…';
+
+  @override
+  String get compressEstimateFailed => 'Не удалось оценить экономию.';
+
+  @override
+  String compressButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Сжать $count фото',
+      many: 'Сжать $count фото',
+      few: 'Сжать $count фото',
+      one: 'Сжать $count фото',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compressScanning =>
+      'Идёт сканирование. Сжать можно будет после него.';
+
+  @override
+  String get compressNoLocation =>
+      'Сжатые копии не сохранят место съёмки, потому что чтение геопозиции в фото не разрешено.';
+
+  @override
+  String get compressAllow => 'Разрешить';
+
+  @override
+  String get compressEmptyTitle => 'Нет фото для сжатия';
+
+  @override
+  String get compressEmptyBody => 'Фото уже небольшие, или доступ не разрешён.';
+
+  @override
+  String get compressAllDoneTitle => 'Больше нет фото для сжатия';
+
+  @override
+  String get compressAllDoneBody => 'Сжатые фото находятся в разделе «Сжаты».';
+
+  @override
+  String get compressViewDone => 'Показать сжатые фото';
+
+  @override
+  String get compressErrorTitle => 'Не удалось прочитать фото';
+
+  @override
+  String get compressErrorBody => 'Ни один файл не был создан или удалён.';
+
+  @override
+  String get compressBusy => 'Идёт сканирование. Повторите после него.';
+
+  @override
+  String get compressStartFailed =>
+      'Не удалось начать сжатие. Повторите попытку.';
+
+  @override
+  String get homeToolsTitle => 'Инструменты';
+
+  @override
+  String get proFeatureCompress => 'Сжатие фото для экономии места';
 }

@@ -1302,4 +1302,128 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsSensitivityPro => 'Pro';
+
+  @override
+  String get compressTitle => 'ضغط الصور';
+
+  @override
+  String get compressLevelLabel => 'مستوى الضغط';
+
+  @override
+  String get compressLevelSafe => 'آمن';
+
+  @override
+  String get compressLevelBalanced => 'متوازن';
+
+  @override
+  String get compressLevelMax => 'أقصى';
+
+  @override
+  String get compressDescSafe =>
+      'يحافظ على الدقة الكاملة وتاريخ كل صورة وتفاصيلها.';
+
+  @override
+  String get compressDescBalanced =>
+      'يقلل الحجم باعتدال ويحافظ على تاريخ كل صورة وتفاصيلها.';
+
+  @override
+  String get compressDescMax =>
+      'ينتج أصغر الملفات ويحافظ على تاريخ كل صورة وتفاصيلها. قد تضعف التفاصيل الدقيقة.';
+
+  @override
+  String get compressFilterLabel => 'حالة الضغط';
+
+  @override
+  String get compressFilterNot => 'غير مضغوطة';
+
+  @override
+  String get compressFilterDone => 'مضغوطة';
+
+  @override
+  String get compressDoneNote =>
+      'تشمل الأصول المضغوطة ونسخها. لا يمكن ضغطها مرة أخرى.';
+
+  @override
+  String get compressBadge => 'مضغوطة';
+
+  @override
+  String compressPhotoDone(int position) {
+    return 'الصورة $position، مضغوطة';
+  }
+
+  @override
+  String compressEstimate(String before, String after) {
+    return '$before ← حوالي $after';
+  }
+
+  @override
+  String get compressKept => 'تبقى صورك الأصلية كما هي.';
+
+  @override
+  String get compressPick => 'حدد صورًا لعرض التقدير.';
+
+  @override
+  String get compressEstimating => 'جارٍ ضغط بضع صور للتقدير…';
+
+  @override
+  String get compressEstimateFailed => 'تعذّر تقدير المساحة الموفَّرة.';
+
+  @override
+  String compressButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ضغط $count صورة',
+      many: 'ضغط $count صورة',
+      few: 'ضغط $count صور',
+      two: 'ضغط صورتين',
+      one: 'ضغط صورة واحدة',
+      zero: 'ضغط $count صورة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compressScanning =>
+      'هناك فحص قيد التنفيذ. يمكنك الضغط عند انتهائه.';
+
+  @override
+  String get compressNoLocation =>
+      'لن تحتفظ النسخ المضغوطة بمكان التقاط الصورة لأن قراءة الموقع في الصور غير مسموح بها.';
+
+  @override
+  String get compressAllow => 'السماح';
+
+  @override
+  String get compressEmptyTitle => 'لا توجد صور للضغط';
+
+  @override
+  String get compressEmptyBody => 'صورك صغيرة بالفعل أو الوصول غير مسموح به.';
+
+  @override
+  String get compressAllDoneTitle => 'لا توجد صور متبقية للضغط';
+
+  @override
+  String get compressAllDoneBody => 'الصور المضغوطة موجودة ضمن «مضغوطة».';
+
+  @override
+  String get compressViewDone => 'عرض الصور المضغوطة';
+
+  @override
+  String get compressErrorTitle => 'تعذّرت قراءة صورك';
+
+  @override
+  String get compressErrorBody => 'لم يتم إنشاء أي ملف ولا حذفه.';
+
+  @override
+  String get compressBusy => 'هناك فحص قيد التنفيذ. حاول مرة أخرى عند انتهائه.';
+
+  @override
+  String get compressStartFailed => 'تعذّر بدء الضغط. حاول مرة أخرى.';
+
+  @override
+  String get homeToolsTitle => 'الأدوات';
+
+  @override
+  String get proFeatureCompress => 'ضغط الصور لتوفير المساحة';
 }

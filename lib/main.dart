@@ -11,6 +11,7 @@ import 'data/cleanup_repository.dart';
 import 'data/consent_client.dart';
 import 'data/core_api.g.dart';
 import 'data/entitlement_repository.dart';
+import 'data/compress_repository.dart';
 import 'data/history_repository.dart';
 import 'data/locale_repository.dart';
 import 'data/media_repository.dart';
@@ -80,6 +81,7 @@ class KeepSiftApp extends StatelessWidget {
     this.permissions,
     this.cleanup,
     this.history,
+    this.compress,
     this.settings,
     this.entitlement,
     this.locales,
@@ -95,6 +97,7 @@ class KeepSiftApp extends StatelessWidget {
   final PermissionRepository? permissions;
   final CleanupRepository? cleanup;
   final HistoryRepository? history;
+  final CompressRepository? compress;
 
   /// Null skips onboarding: only tests leave it out.
   final SettingsRepository? settings;
@@ -134,6 +137,7 @@ class KeepSiftApp extends StatelessWidget {
               permissions ?? PermissionRepository(PermissionHostApi()),
         ),
         Provider(create: (_) => cleanup ?? CleanupRepository(CoreHostApi())),
+        Provider(create: (_) => compress ?? CompressRepository(CoreHostApi())),
         Provider(create: (_) => history ?? HistoryRepository(CoreHostApi())),
         if (entitlement != null)
           // Eager: a purchase finishing while the app is open must unlock and

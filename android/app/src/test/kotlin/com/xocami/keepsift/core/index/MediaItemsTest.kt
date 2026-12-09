@@ -4,6 +4,7 @@ import android.provider.MediaStore.Files.FileColumns
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import com.xocami.keepsift.core.CategoryKind
+import com.xocami.keepsift.core.db.CompressedEntry
 import com.xocami.keepsift.core.db.KeepSiftDatabase
 import com.xocami.keepsift.core.db.MediaEntry
 import com.xocami.keepsift.core.db.MediaKind
@@ -88,5 +89,22 @@ class MediaItemsTest {
     @Test(expected = IllegalArgumentException::class)
     fun aTypeOutsideTheCleanableOnesIsABug() {
         kindOfMediaType(FileColumns.MEDIA_TYPE_NONE)
+    }
+
+    @Test
+    fun listsCompressedPhotosNewestFirstAndSkipsEditedOnes() {
+        db.mediaIndex().upsert(listOf(entry(1), entry(2), entry(3), entry(4)))
+        // entry(n) has size 100 + n and date_modified 7; 4 was edited after it was marked.
+        db.compressed().upsert(
+            listOf(
+                CompressedEntry(1, 2, 101, 7, 0),
+                CompressedEntry(2, 1, 102, 7, 0),
+                CompressedEntry(3, 4, 103, 7, 0),
+                CompressedEntry(4, 3, 99, 7, 0),
+            ),
+        )
+
+        assertEquals(listOf(3L, 2L, 1L), media.compressedItems(null, 10).map { it.id })
+        assertEquals(listOf(2L), media.compressedItems(3, 1).map { it.id })
     }
 }

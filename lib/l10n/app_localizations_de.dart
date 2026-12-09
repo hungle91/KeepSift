@@ -1202,4 +1202,131 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingsSensitivityPro => 'Pro';
+
+  @override
+  String get compressTitle => 'Fotos komprimieren';
+
+  @override
+  String get compressLevelLabel => 'Komprimierungsstufe';
+
+  @override
+  String get compressLevelSafe => 'Sicher';
+
+  @override
+  String get compressLevelBalanced => 'Ausgewogen';
+
+  @override
+  String get compressLevelMax => 'Maximal';
+
+  @override
+  String get compressDescSafe =>
+      'Behält Auflösung, Datum und Details jedes Fotos bei.';
+
+  @override
+  String get compressDescBalanced =>
+      'Verkleinert moderat und behält Datum und Details jedes Fotos bei.';
+
+  @override
+  String get compressDescMax =>
+      'Erzeugt die kleinsten Dateien und behält Datum und Details jedes Fotos bei. Feine Details können weicher werden.';
+
+  @override
+  String get compressFilterLabel => 'Komprimierungsstatus';
+
+  @override
+  String get compressFilterNot => 'Nicht komprimiert';
+
+  @override
+  String get compressFilterDone => 'Komprimiert';
+
+  @override
+  String get compressDoneNote =>
+      'Enthält komprimierte Originale und ihre Kopien. Sie lassen sich nicht erneut komprimieren.';
+
+  @override
+  String get compressBadge => 'Komprimiert';
+
+  @override
+  String compressPhotoDone(int position) {
+    return 'Foto $position, komprimiert';
+  }
+
+  @override
+  String compressEstimate(String before, String after) {
+    return '$before → etwa $after';
+  }
+
+  @override
+  String get compressKept => 'Deine Originalfotos bleiben unverändert.';
+
+  @override
+  String get compressPick => 'Wähle Fotos, um die Schätzung zu sehen.';
+
+  @override
+  String get compressEstimating =>
+      'Einige Fotos werden zur Schätzung komprimiert…';
+
+  @override
+  String get compressEstimateFailed =>
+      'Die Ersparnis konnte nicht geschätzt werden.';
+
+  @override
+  String compressButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Fotos komprimieren',
+      one: '$count Foto komprimieren',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compressScanning =>
+      'Ein Scan läuft. Du kannst danach komprimieren.';
+
+  @override
+  String get compressNoLocation =>
+      'Komprimierte Kopien behalten den Aufnahmeort nicht, weil das Lesen des Standorts in Fotos nicht erlaubt ist.';
+
+  @override
+  String get compressAllow => 'Erlauben';
+
+  @override
+  String get compressEmptyTitle => 'Keine Fotos zum Komprimieren';
+
+  @override
+  String get compressEmptyBody =>
+      'Deine Fotos sind schon klein oder der Zugriff ist nicht erlaubt.';
+
+  @override
+  String get compressAllDoneTitle => 'Keine Fotos mehr zu komprimieren';
+
+  @override
+  String get compressAllDoneBody =>
+      'Komprimierte Fotos findest du unter Komprimiert.';
+
+  @override
+  String get compressViewDone => 'Komprimierte Fotos ansehen';
+
+  @override
+  String get compressErrorTitle => 'Fotos konnten nicht gelesen werden';
+
+  @override
+  String get compressErrorBody =>
+      'Es wurde keine Datei erstellt oder gelöscht.';
+
+  @override
+  String get compressBusy =>
+      'Ein Scan läuft. Versuche es nach dem Scan erneut.';
+
+  @override
+  String get compressStartFailed =>
+      'Das Komprimieren konnte nicht gestartet werden. Versuche es erneut.';
+
+  @override
+  String get homeToolsTitle => 'Werkzeuge';
+
+  @override
+  String get proFeatureCompress => 'Fotos komprimieren und Platz sparen';
 }

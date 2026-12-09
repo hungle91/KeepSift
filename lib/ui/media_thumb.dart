@@ -18,27 +18,40 @@ class MediaThumb extends StatelessWidget {
     required this.label,
     required this.onTap,
     this.keep = false,
+    this.badge,
+    this.dimension = _tile,
     this.selected = false,
   });
 
   final int mediaId;
   final String label;
-  final VoidCallback onTap;
+
+  /// Null makes the tile plain, not a button.
+  final VoidCallback? onTap;
   final bool keep;
+
+  /// Replaces the text of [keep] on the label at the corner.
+  final String? badge;
+
+  /// The side; `double.infinity` fills the cell a grid gives it.
+  final double dimension;
   final bool selected;
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final corner =
+        badge ?? (keep ? AppLocalizations.of(context).thumbKeep : null);
     return _Tile(
       label: label,
       onTap: onTap,
       selected: selected,
+      dimension: dimension,
       child: Stack(
         fit: StackFit.expand,
         children: [
           MediaImage(mediaId),
-          if (keep)
+          if (corner != null)
             PositionedDirectional(
               start: Space.s4,
               bottom: Space.s4,
@@ -53,7 +66,7 @@ class MediaThumb extends StatelessWidget {
                     vertical: 2,
                   ),
                   child: Text(
-                    AppLocalizations.of(context).thumbKeep,
+                    corner,
                     style: Theme.of(context).textTheme.labelMedium!
                         .copyWith(color: scheme.onTertiaryContainer),
                   ),
@@ -116,24 +129,27 @@ class _Tile extends StatelessWidget {
     required this.onTap,
     required this.selected,
     required this.child,
+    this.dimension = _tile,
   });
 
   final String label;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
   final bool selected;
   final Widget child;
+  final double dimension;
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final radius = BorderRadius.circular(Radii.sm);
     return Semantics(
-      button: true,
+      button: onTap != null,
+      image: onTap == null,
       label: label,
       excludeSemantics: true,
       onTap: onTap,
       child: SizedBox.square(
-        dimension: _tile,
+        dimension: dimension,
         child: Material(
           color: scheme.surfaceContainerHigh,
           borderRadius: radius,

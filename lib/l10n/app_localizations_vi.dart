@@ -1138,4 +1138,123 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsSensitivityPro => 'Pro';
+
+  @override
+  String get compressTitle => 'Nén ảnh';
+
+  @override
+  String get compressLevelLabel => 'Mức nén';
+
+  @override
+  String get compressLevelSafe => 'An toàn';
+
+  @override
+  String get compressLevelBalanced => 'Cân bằng';
+
+  @override
+  String get compressLevelMax => 'Tối đa';
+
+  @override
+  String get compressDescSafe =>
+      'Giữ độ phân giải, ngày chụp và thông tin của từng ảnh.';
+
+  @override
+  String get compressDescBalanced =>
+      'Giảm kích thước vừa phải, giữ ngày chụp và thông tin ảnh.';
+
+  @override
+  String get compressDescMax =>
+      'Tạo tệp nhỏ nhất, giữ ngày chụp và thông tin ảnh. Chi tiết nhỏ có thể mờ đi.';
+
+  @override
+  String get compressFilterLabel => 'Trạng thái nén';
+
+  @override
+  String get compressFilterNot => 'Chưa nén';
+
+  @override
+  String get compressFilterDone => 'Đã nén';
+
+  @override
+  String get compressDoneNote =>
+      'Gồm ảnh gốc đã nén và bản nén. Không chọn nén lại được.';
+
+  @override
+  String get compressBadge => 'Đã nén';
+
+  @override
+  String compressPhotoDone(int position) {
+    return 'Ảnh $position, đã nén';
+  }
+
+  @override
+  String compressEstimate(String before, String after) {
+    return '$before → khoảng $after';
+  }
+
+  @override
+  String get compressKept => 'Ảnh gốc được giữ nguyên.';
+
+  @override
+  String get compressPick => 'Chọn ảnh để xem ước tính.';
+
+  @override
+  String get compressEstimating => 'Đang nén thử vài ảnh để ước tính…';
+
+  @override
+  String get compressEstimateFailed =>
+      'Không ước tính được dung lượng tiết kiệm.';
+
+  @override
+  String compressButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Nén $count ảnh',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compressScanning => 'Đang quét. Nén được sau khi quét xong.';
+
+  @override
+  String get compressNoLocation =>
+      'Bản nén sẽ không giữ vị trí chụp vì chưa cho phép đọc vị trí trong ảnh.';
+
+  @override
+  String get compressAllow => 'Cho phép';
+
+  @override
+  String get compressEmptyTitle => 'Không có ảnh để nén';
+
+  @override
+  String get compressEmptyBody => 'Ảnh đã đủ nhỏ hoặc chưa được cấp quyền.';
+
+  @override
+  String get compressAllDoneTitle => 'Không còn ảnh chưa nén';
+
+  @override
+  String get compressAllDoneBody => 'Ảnh đã nén nằm ở mục Đã nén.';
+
+  @override
+  String get compressViewDone => 'Xem ảnh đã nén';
+
+  @override
+  String get compressErrorTitle => 'Không đọc được ảnh';
+
+  @override
+  String get compressErrorBody => 'Chưa có tệp nào được tạo hay xoá.';
+
+  @override
+  String get compressBusy => 'Đang quét. Thử lại khi quét xong.';
+
+  @override
+  String get compressStartFailed => 'Không bắt đầu nén được. Hãy thử lại.';
+
+  @override
+  String get homeToolsTitle => 'Công cụ';
+
+  @override
+  String get proFeatureCompress => 'Nén ảnh để tiết kiệm dung lượng';
 }

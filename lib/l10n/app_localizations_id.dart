@@ -1150,4 +1150,127 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get settingsSensitivityPro => 'Pro';
+
+  @override
+  String get compressTitle => 'Kompres foto';
+
+  @override
+  String get compressLevelLabel => 'Tingkat kompresi';
+
+  @override
+  String get compressLevelSafe => 'Aman';
+
+  @override
+  String get compressLevelBalanced => 'Seimbang';
+
+  @override
+  String get compressLevelMax => 'Maksimum';
+
+  @override
+  String get compressDescSafe =>
+      'Mempertahankan resolusi penuh, tanggal, dan detail setiap foto.';
+
+  @override
+  String get compressDescBalanced =>
+      'Mengurangi ukuran secukupnya dan mempertahankan tanggal serta detail setiap foto.';
+
+  @override
+  String get compressDescMax =>
+      'Membuat file terkecil dan mempertahankan tanggal serta detail setiap foto. Detail halus bisa jadi lebih lembut.';
+
+  @override
+  String get compressFilterLabel => 'Status kompresi';
+
+  @override
+  String get compressFilterNot => 'Belum dikompres';
+
+  @override
+  String get compressFilterDone => 'Sudah dikompres';
+
+  @override
+  String get compressDoneNote =>
+      'Termasuk foto asli yang sudah dikompres dan salinannya. Tidak bisa dikompres lagi.';
+
+  @override
+  String get compressBadge => 'Dikompres';
+
+  @override
+  String compressPhotoDone(int position) {
+    return 'Foto $position, sudah dikompres';
+  }
+
+  @override
+  String compressEstimate(String before, String after) {
+    return '$before → sekitar $after';
+  }
+
+  @override
+  String get compressKept => 'Foto asli Anda tidak diubah.';
+
+  @override
+  String get compressPick => 'Pilih foto untuk melihat perkiraan.';
+
+  @override
+  String get compressEstimating =>
+      'Mengompres beberapa foto untuk memperkirakan…';
+
+  @override
+  String get compressEstimateFailed => 'Tidak dapat memperkirakan penghematan.';
+
+  @override
+  String compressButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Kompres $count foto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compressScanning =>
+      'Pemindaian sedang berjalan. Anda bisa mengompres setelah selesai.';
+
+  @override
+  String get compressNoLocation =>
+      'Salinan terkompres tidak akan menyimpan lokasi pengambilan foto, karena membaca lokasi di foto tidak diizinkan.';
+
+  @override
+  String get compressAllow => 'Izinkan';
+
+  @override
+  String get compressEmptyTitle => 'Tidak ada foto untuk dikompres';
+
+  @override
+  String get compressEmptyBody =>
+      'Foto Anda sudah kecil, atau akses tidak diizinkan.';
+
+  @override
+  String get compressAllDoneTitle => 'Tidak ada foto lagi untuk dikompres';
+
+  @override
+  String get compressAllDoneBody =>
+      'Foto yang sudah dikompres ada di Sudah dikompres.';
+
+  @override
+  String get compressViewDone => 'Lihat foto yang dikompres';
+
+  @override
+  String get compressErrorTitle => 'Foto Anda tidak dapat dibaca';
+
+  @override
+  String get compressErrorBody => 'Tidak ada file yang dibuat atau dihapus.';
+
+  @override
+  String get compressBusy =>
+      'Pemindaian sedang berjalan. Coba lagi setelah selesai.';
+
+  @override
+  String get compressStartFailed => 'Tidak dapat memulai kompresi. Coba lagi.';
+
+  @override
+  String get homeToolsTitle => 'Alat';
+
+  @override
+  String get proFeatureCompress => 'Kompres foto untuk menghemat ruang';
 }

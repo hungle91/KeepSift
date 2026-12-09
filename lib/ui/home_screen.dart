@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 import '../data/core_api.g.dart';
 import '../data/storage_repository.dart';
 import '../l10n/app_localizations.dart';
+import '../logic/entitlement_view_model.dart';
 import '../logic/format_size.dart';
 import '../logic/home_view_model.dart';
 import '../logic/media_permission_view_model.dart';
@@ -17,8 +18,10 @@ import '../logic/trash_view_model.dart';
 import 'app_shell.dart';
 import 'category_row.dart';
 import 'category_screen.dart';
+import 'compress_screen.dart';
 import 'limited_access_banner.dart';
 import 'other_sheet.dart';
+import 'pro_screen.dart';
 import 'results_screen.dart';
 import 'scan_screen.dart';
 import 'skeleton.dart';
@@ -140,6 +143,7 @@ class _HomeBodyState extends State<_HomeBody> with WidgetsBindingObserver {
                         if (summary.audioBytes == null) const _AudioNote(),
                         const _ScanSuggestion(),
                         if (trashHeld && !scanning) const _TrashSuggestion(),
+                        const _Tools(),
                       ],
                     ),
                   )
@@ -465,6 +469,87 @@ class _TrashSuggestion extends StatelessWidget {
         body: l10n.suggestionTrashBody,
         outlined: true,
         onTap: () => AppShell.select(context, AppShell.trashTab),
+      ),
+    );
+  }
+}
+
+/// G4: the tools of the app. Compression is Pro; Free sees "Pro" and gets S16.
+class _Tools extends StatelessWidget {
+  const _Tools();
+
+  Future<void> _open(BuildContext context, bool pro) async {
+    final navigator = Navigator.of(context);
+    if (pro) {
+      await navigator.push(CompressScreen.page());
+      return;
+    }
+    // S16 pops true when Pro is on as the user leaves it.
+    if (await navigator.push(ProScreen.page()) ?? false) {
+      await navigator.push(CompressScreen.page());
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final pro = context.watch<EntitlementViewModel?>()?.isPro ?? false;
+    final muted = theme.colorScheme.onSurfaceVariant;
+    return Padding(
+      padding: const EdgeInsets.only(top: Space.s16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: Space.s8,
+        children: [
+          Semantics(
+            header: true,
+            child: Text(
+              l10n.homeToolsTitle,
+              style: theme.textTheme.titleSmall!.copyWith(color: muted),
+            ),
+          ),
+          Card(
+            elevation: 0,
+            margin: EdgeInsets.zero,
+            clipBehavior: Clip.antiAlias,
+            color: theme.colorScheme.surfaceContainerLow,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(Radii.md),
+            ),
+            child: InkWell(
+              onTap: () => _open(context, pro),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 56),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: Space.s16,
+                    vertical: Space.s4,
+                  ),
+                  child: Row(
+                    spacing: 12,
+                    children: [
+                      Expanded(
+                        child: Text(
+                          l10n.compressTitle,
+                          style: theme.textTheme.bodyLarge,
+                        ),
+                      ),
+                      if (!pro)
+                        Text(
+                          l10n.proColPro,
+                          style: theme.textTheme.bodyMedium!.copyWith(
+                            color: muted,
+                          ),
+                        ),
+                      Icon(Icons.chevron_right, color: muted),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

@@ -102,9 +102,10 @@ void main() {
     expect(find.text('Storage analysis, What-if, reasons'), findsOneWidget);
     expect(find.text('Duplicate and burst photos'), findsOneWidget);
     expect(find.text('Similar photos across your library'), findsOneWidget);
-    expect(find.bySemanticsLabel('Not included'), findsOneWidget);
+    expect(find.text('Compress photos to save space'), findsOneWidget);
+    expect(find.bySemanticsLabel('Not included'), findsNWidgets(2));
     expect(find.text('Ads'), findsOneWidget);
-    expect(find.byIcon(Icons.check), findsNWidgets(5));
+    expect(find.byIcon(Icons.check), findsNWidgets(6));
     expect(buy, findsOneWidget);
     expect(restore, findsOneWidget);
     expect(priceError, findsNothing);

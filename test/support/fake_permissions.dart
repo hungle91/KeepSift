@@ -64,6 +64,21 @@ class FakePermissions implements PermissionRepository {
     return audioState = afterAudioRequest;
   }
 
+  MediaPermission locationState = MediaPermission.denied;
+  var locationRequests = 0;
+
+  /// What [requestMediaLocation] leaves [locationState] as.
+  MediaPermission afterLocationRequest = MediaPermission.granted;
+
+  @override
+  Future<MediaPermission> mediaLocation() async => locationState;
+
+  @override
+  Future<MediaPermission> requestMediaLocation() async {
+    locationRequests++;
+    return locationState = afterLocationRequest;
+  }
+
   @override
   Future<NotificationPermission> notification() async => state;
 

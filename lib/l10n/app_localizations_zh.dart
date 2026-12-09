@@ -1105,6 +1105,119 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsSensitivityPro => 'Pro';
+
+  @override
+  String get compressTitle => '压缩照片';
+
+  @override
+  String get compressLevelLabel => '压缩级别';
+
+  @override
+  String get compressLevelSafe => '安全';
+
+  @override
+  String get compressLevelBalanced => '均衡';
+
+  @override
+  String get compressLevelMax => '最大';
+
+  @override
+  String get compressDescSafe => '保留每张照片的完整分辨率、日期和详细信息。';
+
+  @override
+  String get compressDescBalanced => '适度减小大小，并保留每张照片的日期和详细信息。';
+
+  @override
+  String get compressDescMax => '生成最小的文件，并保留每张照片的日期和详细信息。细节可能会变柔和。';
+
+  @override
+  String get compressFilterLabel => '压缩状态';
+
+  @override
+  String get compressFilterNot => '未压缩';
+
+  @override
+  String get compressFilterDone => '已压缩';
+
+  @override
+  String get compressDoneNote => '包括已压缩的原照片及其副本，无法再次压缩。';
+
+  @override
+  String get compressBadge => '已压缩';
+
+  @override
+  String compressPhotoDone(int position) {
+    return '第 $position 张照片，已压缩';
+  }
+
+  @override
+  String compressEstimate(String before, String after) {
+    return '$before → 约 $after';
+  }
+
+  @override
+  String get compressKept => '你的原照片保持不变。';
+
+  @override
+  String get compressPick => '选择照片以查看估算。';
+
+  @override
+  String get compressEstimating => '正在压缩几张照片以估算…';
+
+  @override
+  String get compressEstimateFailed => '无法估算可节省的空间。';
+
+  @override
+  String compressButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '压缩 $count 张照片',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compressScanning => '正在扫描。扫描结束后即可压缩。';
+
+  @override
+  String get compressNoLocation => '压缩副本不会保留拍摄地点，因为未允许读取照片中的位置。';
+
+  @override
+  String get compressAllow => '允许';
+
+  @override
+  String get compressEmptyTitle => '没有可压缩的照片';
+
+  @override
+  String get compressEmptyBody => '你的照片已经很小，或未允许访问。';
+
+  @override
+  String get compressAllDoneTitle => '没有剩余可压缩的照片';
+
+  @override
+  String get compressAllDoneBody => '已压缩的照片在“已压缩”中。';
+
+  @override
+  String get compressViewDone => '查看已压缩的照片';
+
+  @override
+  String get compressErrorTitle => '无法读取你的照片';
+
+  @override
+  String get compressErrorBody => '未创建或删除任何文件。';
+
+  @override
+  String get compressBusy => '正在扫描。请在扫描结束后重试。';
+
+  @override
+  String get compressStartFailed => '无法开始压缩。请重试。';
+
+  @override
+  String get homeToolsTitle => '工具';
+
+  @override
+  String get proFeatureCompress => '压缩照片以节省空间';
 }
 
 /// The translations for Chinese, as used in Taiwan, using the Han script (`zh_Hant_TW`).
@@ -2207,4 +2320,117 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get settingsSensitivityPro => 'Pro';
+
+  @override
+  String get compressTitle => '壓縮相片';
+
+  @override
+  String get compressLevelLabel => '壓縮等級';
+
+  @override
+  String get compressLevelSafe => '安全';
+
+  @override
+  String get compressLevelBalanced => '均衡';
+
+  @override
+  String get compressLevelMax => '最大';
+
+  @override
+  String get compressDescSafe => '保留每張相片的完整解析度、日期和詳細資訊。';
+
+  @override
+  String get compressDescBalanced => '適度縮小檔案，並保留每張相片的日期和詳細資訊。';
+
+  @override
+  String get compressDescMax => '產生最小的檔案，並保留每張相片的日期和詳細資訊。細節可能會變柔和。';
+
+  @override
+  String get compressFilterLabel => '壓縮狀態';
+
+  @override
+  String get compressFilterNot => '未壓縮';
+
+  @override
+  String get compressFilterDone => '已壓縮';
+
+  @override
+  String get compressDoneNote => '包含已壓縮的原始相片及其副本，無法再次壓縮。';
+
+  @override
+  String get compressBadge => '已壓縮';
+
+  @override
+  String compressPhotoDone(int position) {
+    return '第 $position 張相片，已壓縮';
+  }
+
+  @override
+  String compressEstimate(String before, String after) {
+    return '$before → 約 $after';
+  }
+
+  @override
+  String get compressKept => '你的原始相片維持不變。';
+
+  @override
+  String get compressPick => '選取相片以查看估算。';
+
+  @override
+  String get compressEstimating => '正在壓縮幾張相片以進行估算…';
+
+  @override
+  String get compressEstimateFailed => '無法估算可節省的空間。';
+
+  @override
+  String compressButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '壓縮 $count 張相片',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compressScanning => '正在掃描。掃描結束後即可壓縮。';
+
+  @override
+  String get compressNoLocation => '壓縮副本不會保留拍攝地點，因為未允許讀取相片中的位置。';
+
+  @override
+  String get compressAllow => '允許';
+
+  @override
+  String get compressEmptyTitle => '沒有可壓縮的相片';
+
+  @override
+  String get compressEmptyBody => '你的相片已經很小，或未允許存取。';
+
+  @override
+  String get compressAllDoneTitle => '沒有剩餘可壓縮的相片';
+
+  @override
+  String get compressAllDoneBody => '已壓縮的相片在「已壓縮」中。';
+
+  @override
+  String get compressViewDone => '查看已壓縮的相片';
+
+  @override
+  String get compressErrorTitle => '無法讀取你的相片';
+
+  @override
+  String get compressErrorBody => '未建立或刪除任何檔案。';
+
+  @override
+  String get compressBusy => '正在掃描。請在掃描結束後重試。';
+
+  @override
+  String get compressStartFailed => '無法開始壓縮。請重試。';
+
+  @override
+  String get homeToolsTitle => '工具';
+
+  @override
+  String get proFeatureCompress => '壓縮相片以節省空間';
 }

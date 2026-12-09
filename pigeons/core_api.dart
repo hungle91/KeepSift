@@ -333,6 +333,12 @@ abstract class CoreHostApi {
   @async
   CompressPage compressCandidates(int? afterSize, int? afterId, int limit);
 
+  /// Up to [limit] photos S12 lists as compressed, originals and copies alike,
+  /// newest id first, after [afterId]; the first page when it is null. A page
+  /// shorter than [limit] is the last (§5.5, §6).
+  @async
+  List<MediaItem> compressedItems(int? afterId, int limit);
+
   /// Before and after sizes of [ids] at [level], from a few of them compressed
   /// in memory. Throws `unreadable` when no sample can be read.
   @async

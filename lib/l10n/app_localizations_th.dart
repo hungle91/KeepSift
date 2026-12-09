@@ -1133,4 +1133,123 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get settingsSensitivityPro => 'Pro';
+
+  @override
+  String get compressTitle => 'บีบอัดรูปภาพ';
+
+  @override
+  String get compressLevelLabel => 'ระดับการบีบอัด';
+
+  @override
+  String get compressLevelSafe => 'ปลอดภัย';
+
+  @override
+  String get compressLevelBalanced => 'สมดุล';
+
+  @override
+  String get compressLevelMax => 'สูงสุด';
+
+  @override
+  String get compressDescSafe =>
+      'คงความละเอียดเต็ม วันที่ และรายละเอียดของแต่ละรูป';
+
+  @override
+  String get compressDescBalanced =>
+      'ลดขนาดพอประมาณ และคงวันที่กับรายละเอียดของแต่ละรูป';
+
+  @override
+  String get compressDescMax =>
+      'ได้ไฟล์เล็กที่สุด และคงวันที่กับรายละเอียดของแต่ละรูป รายละเอียดเล็กน้อยอาจนุ่มลง';
+
+  @override
+  String get compressFilterLabel => 'สถานะการบีบอัด';
+
+  @override
+  String get compressFilterNot => 'ยังไม่บีบอัด';
+
+  @override
+  String get compressFilterDone => 'บีบอัดแล้ว';
+
+  @override
+  String get compressDoneNote =>
+      'รวมรูปต้นฉบับที่บีบอัดแล้วและสำเนา บีบอัดซ้ำไม่ได้';
+
+  @override
+  String get compressBadge => 'บีบอัดแล้ว';
+
+  @override
+  String compressPhotoDone(int position) {
+    return 'รูปที่ $position บีบอัดแล้ว';
+  }
+
+  @override
+  String compressEstimate(String before, String after) {
+    return '$before → ประมาณ $after';
+  }
+
+  @override
+  String get compressKept => 'รูปต้นฉบับของคุณจะไม่ถูกแตะต้อง';
+
+  @override
+  String get compressPick => 'เลือกรูปเพื่อดูค่าประมาณ';
+
+  @override
+  String get compressEstimating => 'กำลังบีบอัดรูปจำนวนหนึ่งเพื่อประมาณ…';
+
+  @override
+  String get compressEstimateFailed => 'ประมาณพื้นที่ที่ประหยัดไม่ได้';
+
+  @override
+  String compressButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'บีบอัด $count รูป',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compressScanning => 'กำลังสแกนอยู่ บีบอัดได้เมื่อสแกนเสร็จ';
+
+  @override
+  String get compressNoLocation =>
+      'สำเนาที่บีบอัดจะไม่เก็บสถานที่ถ่ายภาพ เพราะไม่ได้อนุญาตให้อ่านตำแหน่งในรูป';
+
+  @override
+  String get compressAllow => 'อนุญาต';
+
+  @override
+  String get compressEmptyTitle => 'ไม่มีรูปให้บีบอัด';
+
+  @override
+  String get compressEmptyBody =>
+      'รูปของคุณเล็กอยู่แล้ว หรือไม่ได้อนุญาตให้เข้าถึง';
+
+  @override
+  String get compressAllDoneTitle => 'ไม่มีรูปให้บีบอัดแล้ว';
+
+  @override
+  String get compressAllDoneBody => 'รูปที่บีบอัดแล้วอยู่ใน บีบอัดแล้ว';
+
+  @override
+  String get compressViewDone => 'ดูรูปที่บีบอัดแล้ว';
+
+  @override
+  String get compressErrorTitle => 'อ่านรูปของคุณไม่ได้';
+
+  @override
+  String get compressErrorBody => 'ไม่มีไฟล์ถูกสร้างหรือลบ';
+
+  @override
+  String get compressBusy => 'กำลังสแกนอยู่ ลองอีกครั้งเมื่อสแกนเสร็จ';
+
+  @override
+  String get compressStartFailed => 'เริ่มบีบอัดไม่ได้ ลองอีกครั้ง';
+
+  @override
+  String get homeToolsTitle => 'เครื่องมือ';
+
+  @override
+  String get proFeatureCompress => 'บีบอัดรูปภาพเพื่อประหยัดพื้นที่';
 }

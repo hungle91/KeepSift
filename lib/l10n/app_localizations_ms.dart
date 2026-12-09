@@ -1149,4 +1149,128 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get settingsSensitivityPro => 'Pro';
+
+  @override
+  String get compressTitle => 'Mampatkan foto';
+
+  @override
+  String get compressLevelLabel => 'Tahap pemampatan';
+
+  @override
+  String get compressLevelSafe => 'Selamat';
+
+  @override
+  String get compressLevelBalanced => 'Seimbang';
+
+  @override
+  String get compressLevelMax => 'Maksimum';
+
+  @override
+  String get compressDescSafe =>
+      'Mengekalkan resolusi penuh, tarikh dan butiran setiap foto.';
+
+  @override
+  String get compressDescBalanced =>
+      'Mengurangkan saiz secara sederhana dan mengekalkan tarikh serta butiran setiap foto.';
+
+  @override
+  String get compressDescMax =>
+      'Menghasilkan fail terkecil dan mengekalkan tarikh serta butiran setiap foto. Butiran halus mungkin menjadi lebih lembut.';
+
+  @override
+  String get compressFilterLabel => 'Status pemampatan';
+
+  @override
+  String get compressFilterNot => 'Belum dimampatkan';
+
+  @override
+  String get compressFilterDone => 'Telah dimampatkan';
+
+  @override
+  String get compressDoneNote =>
+      'Termasuk foto asal yang telah dimampatkan dan salinannya. Tidak boleh dimampatkan lagi.';
+
+  @override
+  String get compressBadge => 'Dimampatkan';
+
+  @override
+  String compressPhotoDone(int position) {
+    return 'Foto $position, telah dimampatkan';
+  }
+
+  @override
+  String compressEstimate(String before, String after) {
+    return '$before → kira-kira $after';
+  }
+
+  @override
+  String get compressKept => 'Foto asal anda tidak diubah.';
+
+  @override
+  String get compressPick => 'Pilih foto untuk melihat anggaran.';
+
+  @override
+  String get compressEstimating =>
+      'Memampatkan beberapa foto untuk membuat anggaran…';
+
+  @override
+  String get compressEstimateFailed => 'Tidak dapat menganggar penjimatan.';
+
+  @override
+  String compressButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mampatkan $count foto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compressScanning =>
+      'Imbasan sedang berjalan. Anda boleh memampatkan selepas selesai.';
+
+  @override
+  String get compressNoLocation =>
+      'Salinan termampat tidak akan menyimpan lokasi foto diambil, kerana membaca lokasi dalam foto tidak dibenarkan.';
+
+  @override
+  String get compressAllow => 'Benarkan';
+
+  @override
+  String get compressEmptyTitle => 'Tiada foto untuk dimampatkan';
+
+  @override
+  String get compressEmptyBody =>
+      'Foto anda sudah kecil, atau akses tidak dibenarkan.';
+
+  @override
+  String get compressAllDoneTitle => 'Tiada lagi foto untuk dimampatkan';
+
+  @override
+  String get compressAllDoneBody =>
+      'Foto yang dimampatkan ada di Telah dimampatkan.';
+
+  @override
+  String get compressViewDone => 'Lihat foto yang dimampatkan';
+
+  @override
+  String get compressErrorTitle => 'Foto anda tidak dapat dibaca';
+
+  @override
+  String get compressErrorBody => 'Tiada fail dicipta atau dipadam.';
+
+  @override
+  String get compressBusy =>
+      'Imbasan sedang berjalan. Cuba lagi selepas selesai.';
+
+  @override
+  String get compressStartFailed =>
+      'Tidak dapat memulakan pemampatan. Cuba lagi.';
+
+  @override
+  String get homeToolsTitle => 'Alat';
+
+  @override
+  String get proFeatureCompress => 'Mampatkan foto untuk menjimatkan ruang';
 }

@@ -1202,4 +1202,129 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get settingsSensitivityPro => 'Pro';
+
+  @override
+  String get compressTitle => 'Foto’s comprimeren';
+
+  @override
+  String get compressLevelLabel => 'Compressieniveau';
+
+  @override
+  String get compressLevelSafe => 'Veilig';
+
+  @override
+  String get compressLevelBalanced => 'Gebalanceerd';
+
+  @override
+  String get compressLevelMax => 'Maximaal';
+
+  @override
+  String get compressDescSafe =>
+      'Behoudt de volledige resolutie, de datum en de details van elke foto.';
+
+  @override
+  String get compressDescBalanced =>
+      'Verkleint matig en behoudt de datum en de details van elke foto.';
+
+  @override
+  String get compressDescMax =>
+      'Maakt de kleinste bestanden en behoudt de datum en de details van elke foto. Fijne details kunnen zachter worden.';
+
+  @override
+  String get compressFilterLabel => 'Compressiestatus';
+
+  @override
+  String get compressFilterNot => 'Niet gecomprimeerd';
+
+  @override
+  String get compressFilterDone => 'Gecomprimeerd';
+
+  @override
+  String get compressDoneNote =>
+      'Bevat gecomprimeerde originelen en hun kopieën. Ze kunnen niet opnieuw worden gecomprimeerd.';
+
+  @override
+  String get compressBadge => 'Gecomprimeerd';
+
+  @override
+  String compressPhotoDone(int position) {
+    return 'Foto $position, gecomprimeerd';
+  }
+
+  @override
+  String compressEstimate(String before, String after) {
+    return '$before → ongeveer $after';
+  }
+
+  @override
+  String get compressKept => 'Je originele foto’s blijven ongewijzigd.';
+
+  @override
+  String get compressPick => 'Kies foto’s om de schatting te zien.';
+
+  @override
+  String get compressEstimating =>
+      'Een paar foto’s worden gecomprimeerd om te schatten…';
+
+  @override
+  String get compressEstimateFailed => 'De besparing kon niet worden geschat.';
+
+  @override
+  String compressButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count foto’s comprimeren',
+      one: '$count foto comprimeren',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compressScanning =>
+      'Er loopt een scan. Je kunt comprimeren als die klaar is.';
+
+  @override
+  String get compressNoLocation =>
+      'Gecomprimeerde kopieën bewaren niet waar de foto is genomen, omdat het lezen van de locatie in foto’s niet is toegestaan.';
+
+  @override
+  String get compressAllow => 'Toestaan';
+
+  @override
+  String get compressEmptyTitle => 'Geen foto’s om te comprimeren';
+
+  @override
+  String get compressEmptyBody =>
+      'Je foto’s zijn al klein of toegang is niet toegestaan.';
+
+  @override
+  String get compressAllDoneTitle => 'Geen foto’s meer om te comprimeren';
+
+  @override
+  String get compressAllDoneBody =>
+      'Gecomprimeerde foto’s staan onder Gecomprimeerd.';
+
+  @override
+  String get compressViewDone => 'Gecomprimeerde foto’s bekijken';
+
+  @override
+  String get compressErrorTitle => 'Je foto’s konden niet worden gelezen';
+
+  @override
+  String get compressErrorBody => 'Er is geen bestand gemaakt of verwijderd.';
+
+  @override
+  String get compressBusy =>
+      'Er loopt een scan. Probeer het opnieuw als die klaar is.';
+
+  @override
+  String get compressStartFailed =>
+      'Comprimeren kon niet starten. Probeer het opnieuw.';
+
+  @override
+  String get homeToolsTitle => 'Hulpmiddelen';
+
+  @override
+  String get proFeatureCompress => 'Foto’s comprimeren om ruimte te besparen';
 }

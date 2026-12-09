@@ -194,7 +194,6 @@ void main() {
       ),
     );
     await tester.ensureVisible(find.byIcon(Icons.info_outlined));
-    await tester.drag(find.byType(CustomScrollView), const Offset(0, -200));
     await tester.pump();
     await tester.tap(find.byIcon(Icons.info_outlined));
     await tester.pumpAndSettle();

@@ -251,6 +251,11 @@ class _Comparison extends StatelessWidget {
               check(),
             ),
             row(
+              l10n.proFeatureCompress,
+              Text('–', semanticsLabel: l10n.proNotIncluded),
+              check(),
+            ),
+            row(
               l10n.proFeatureAds,
               Text(l10n.proAdsFree),
               Text(l10n.proAdsPro),

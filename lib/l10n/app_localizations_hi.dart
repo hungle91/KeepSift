@@ -1186,4 +1186,128 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get settingsSensitivityPro => 'Pro';
+
+  @override
+  String get compressTitle => 'फ़ोटो कंप्रेस करें';
+
+  @override
+  String get compressLevelLabel => 'कंप्रेशन स्तर';
+
+  @override
+  String get compressLevelSafe => 'सुरक्षित';
+
+  @override
+  String get compressLevelBalanced => 'संतुलित';
+
+  @override
+  String get compressLevelMax => 'अधिकतम';
+
+  @override
+  String get compressDescSafe =>
+      'हर फ़ोटो का पूरा रेज़ोल्यूशन, तारीख़ और ब्योरा रखता है।';
+
+  @override
+  String get compressDescBalanced =>
+      'आकार मध्यम रूप से घटाता है और हर फ़ोटो की तारीख़ और ब्योरा रखता है।';
+
+  @override
+  String get compressDescMax =>
+      'सबसे छोटी फ़ाइलें बनाता है और हर फ़ोटो की तारीख़ और ब्योरा रखता है। बारीक ब्योरा हल्का पड़ सकता है।';
+
+  @override
+  String get compressFilterLabel => 'कंप्रेशन की स्थिति';
+
+  @override
+  String get compressFilterNot => 'कंप्रेस नहीं की गईं';
+
+  @override
+  String get compressFilterDone => 'कंप्रेस की गईं';
+
+  @override
+  String get compressDoneNote =>
+      'इसमें कंप्रेस की गई मूल फ़ोटो और उनकी कॉपियाँ शामिल हैं। इन्हें दोबारा कंप्रेस नहीं किया जा सकता।';
+
+  @override
+  String get compressBadge => 'कंप्रेस की गई';
+
+  @override
+  String compressPhotoDone(int position) {
+    return 'फ़ोटो $position, कंप्रेस की गई';
+  }
+
+  @override
+  String compressEstimate(String before, String after) {
+    return '$before → लगभग $after';
+  }
+
+  @override
+  String get compressKept => 'आपकी मूल फ़ोटो जैसी हैं वैसी ही रहती हैं।';
+
+  @override
+  String get compressPick => 'अनुमान देखने के लिए फ़ोटो चुनें।';
+
+  @override
+  String get compressEstimating =>
+      'अनुमान के लिए कुछ फ़ोटो कंप्रेस की जा रही हैं…';
+
+  @override
+  String get compressEstimateFailed => 'बचत का अनुमान नहीं लगाया जा सका।';
+
+  @override
+  String compressButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count फ़ोटो कंप्रेस करें',
+      one: '$count फ़ोटो कंप्रेस करें',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compressScanning =>
+      'स्कैन चल रहा है। खत्म होने पर कंप्रेस कर सकेंगे।';
+
+  @override
+  String get compressNoLocation =>
+      'कंप्रेस की गई कॉपियाँ फ़ोटो खींचने की जगह नहीं रखेंगी, क्योंकि फ़ोटो में लोकेशन पढ़ने की अनुमति नहीं है।';
+
+  @override
+  String get compressAllow => 'अनुमति दें';
+
+  @override
+  String get compressEmptyTitle => 'कंप्रेस करने के लिए कोई फ़ोटो नहीं';
+
+  @override
+  String get compressEmptyBody =>
+      'आपकी फ़ोटो पहले से छोटी हैं, या एक्सेस की अनुमति नहीं है।';
+
+  @override
+  String get compressAllDoneTitle => 'कंप्रेस करने के लिए कोई फ़ोटो नहीं बची';
+
+  @override
+  String get compressAllDoneBody =>
+      'कंप्रेस की गई फ़ोटो «कंप्रेस की गईं» में हैं।';
+
+  @override
+  String get compressViewDone => 'कंप्रेस की गई फ़ोटो देखें';
+
+  @override
+  String get compressErrorTitle => 'आपकी फ़ोटो पढ़ी नहीं जा सकीं';
+
+  @override
+  String get compressErrorBody => 'कोई फ़ाइल बनाई या हटाई नहीं गई।';
+
+  @override
+  String get compressBusy => 'स्कैन चल रहा है। खत्म होने पर फिर कोशिश करें।';
+
+  @override
+  String get compressStartFailed =>
+      'कंप्रेस करना शुरू नहीं हो सका। फिर कोशिश करें।';
+
+  @override
+  String get homeToolsTitle => 'टूल';
+
+  @override
+  String get proFeatureCompress => 'जगह बचाने के लिए फ़ोटो कंप्रेस करें';
 }

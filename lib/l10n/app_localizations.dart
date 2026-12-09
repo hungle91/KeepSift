@@ -1732,6 +1732,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pro'**
   String get settingsSensitivityPro;
+
+  /// Title of the compression screen and label of the button that starts it with nothing picked. Max 24 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Compress photos'**
+  String get compressTitle;
+
+  /// Screen-reader label of the three-way level switch on the compression screen. Max 30 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Compression level'**
+  String get compressLevelLabel;
+
+  /// First level of the compression switch: keeps the full resolution. One word. Max 14 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Safe'**
+  String get compressLevelSafe;
+
+  /// Second level of the compression switch: moderate. One word. Max 14 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Balanced'**
+  String get compressLevelBalanced;
+
+  /// Third level of the compression switch: smallest files. One word. Max 14 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum'**
+  String get compressLevelMax;
+
+  /// Sentence under the switch while Safe is chosen. Never promise the shooting location. Wraps. Max 80 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Keeps the full resolution, the date and the details of each photo.'**
+  String get compressDescSafe;
+
+  /// Sentence under the switch while Balanced is chosen. Never promise the shooting location. Wraps. Max 80 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Reduces the size moderately and keeps the date and the details of each photo.'**
+  String get compressDescBalanced;
+
+  /// Sentence under the switch while Maximum is chosen. Never promise the shooting location. Wraps. Max 100 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Makes the smallest files and keeps the date and the details of each photo. Fine detail may soften.'**
+  String get compressDescMax;
+
+  /// Screen-reader label of the two filter chips on the compression screen. Max 30 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Compression status'**
+  String get compressFilterLabel;
+
+  /// Filter chip: photos that can still be compressed. Max 20 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Not compressed'**
+  String get compressFilterNot;
+
+  /// Filter chip: photos already compressed. Max 20 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Compressed'**
+  String get compressFilterDone;
+
+  /// Sentence under the filter chips while Compressed is chosen. Wraps. Max 90 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Includes compressed originals and their copies. They cannot be compressed again.'**
+  String get compressDoneNote;
+
+  /// Small label on the corner of a photo that was compressed or is a compressed copy. Max 14 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Compressed'**
+  String get compressBadge;
+
+  /// Screen-reader label of a compressed photo in the grid, which cannot be picked. {position} counts from 1. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo {position}, compressed'**
+  String compressPhotoDone(int position);
+
+  /// Estimate under the photo grid: the size of the picked photos now and after compression, both already formatted. Keep the arrow. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{before} → about {after}'**
+  String compressEstimate(String before, String after);
+
+  /// Reassurance under the estimate: compression writes new copies. Max 50 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Your original photos stay untouched.'**
+  String get compressKept;
+
+  /// Hint at the bottom while no photo is picked. Max 50 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick photos to see the estimate.'**
+  String get compressPick;
+
+  /// Status at the bottom while the savings are being estimated. Max 50 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Compressing a few photos to estimate…'**
+  String get compressEstimating;
+
+  /// Message of the banner when the estimate failed; a Try again button follows. Max 50 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not estimate the savings.'**
+  String get compressEstimateFailed;
+
+  /// Button that starts compression, with how many photos are picked. Max 28 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Compress {count} photo} other{Compress {count} photos}}'**
+  String compressButton(int count);
+
+  /// Note at the bottom while a scan runs and the compress button is off. Wraps. Max 60 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'A scan is running. You can compress when it ends.'**
+  String get compressScanning;
+
+  /// Banner when the location permission is missing; an Allow button follows. Wraps. Max 120 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Compressed copies will not keep where the photo was taken, because reading the location in photos is not allowed.'**
+  String get compressNoLocation;
+
+  /// Button of the banner about the missing location permission. Max 14 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get compressAllow;
+
+  /// Title when no photo can be compressed. Max 30 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'No photos to compress'**
+  String get compressEmptyTitle;
+
+  /// Sentence under the title when no photo can be compressed. Wraps. Max 70 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Your photos are already small, or access is not allowed.'**
+  String get compressEmptyBody;
+
+  /// Title when every photo that qualifies was compressed. Max 30 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'No photos left to compress'**
+  String get compressAllDoneTitle;
+
+  /// Sentence under the title when every photo was compressed; the Compressed filter holds them. Max 60 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Compressed photos are under Compressed.'**
+  String get compressAllDoneBody;
+
+  /// Button that opens the Compressed filter. Max 30 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'View compressed photos'**
+  String get compressViewDone;
+
+  /// Title when the list of photos failed to load. Max 30 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not read your photos'**
+  String get compressErrorTitle;
+
+  /// Sentence under the error title. Max 50 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'No file was created or deleted.'**
+  String get compressErrorBody;
+
+  /// Message when compression cannot start because a scan runs. Max 60 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'A scan is running. Try again when it ends.'**
+  String get compressBusy;
+
+  /// Message when compression could not start. Max 60 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not start compressing. Try again.'**
+  String get compressStartFailed;
+
+  /// Heading of the card of tools on the home screen. Max 14 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Tools'**
+  String get homeToolsTitle;
+
+  /// Row of the Free/Pro table: compression of photos. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Compress photos to save space'**
+  String get proFeatureCompress;
 }
 
 class _AppLocalizationsDelegate

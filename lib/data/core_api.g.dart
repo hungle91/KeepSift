@@ -1743,6 +1743,29 @@ class CoreHostApi {
     return pigeonVar_replyValue! as CompressPage;
   }
 
+  /// Up to [limit] photos S12 lists as compressed, originals and copies alike,
+  /// newest id first, after [afterId]; the first page when it is null. A page
+  /// shorter than [limit] is the last (§5.5, §6).
+  Future<List<MediaItem>> compressedItems(int? afterId, int limit) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.keepsift.CoreHostApi.compressedItems$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[afterId, limit],
+    );
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
+    return (pigeonVar_replyValue! as List<Object?>).cast<MediaItem>();
+  }
+
   /// Before and after sizes of [ids] at [level], from a few of them compressed
   /// in memory. Throws `unreadable` when no sample can be read.
   Future<CompressEstimate> compressEstimate(

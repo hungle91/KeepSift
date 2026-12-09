@@ -1106,4 +1106,119 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsSensitivityPro => 'Pro';
+
+  @override
+  String get compressTitle => '写真を圧縮';
+
+  @override
+  String get compressLevelLabel => '圧縮レベル';
+
+  @override
+  String get compressLevelSafe => '安全';
+
+  @override
+  String get compressLevelBalanced => 'バランス';
+
+  @override
+  String get compressLevelMax => '最大';
+
+  @override
+  String get compressDescSafe => '各写真の解像度、日付、詳細情報を保ちます。';
+
+  @override
+  String get compressDescBalanced => 'サイズを適度に減らし、各写真の日付と詳細情報を保ちます。';
+
+  @override
+  String get compressDescMax =>
+      '最も小さいファイルにし、各写真の日付と詳細情報を保ちます。細かい部分は柔らかくなることがあります。';
+
+  @override
+  String get compressFilterLabel => '圧縮の状態';
+
+  @override
+  String get compressFilterNot => '未圧縮';
+
+  @override
+  String get compressFilterDone => '圧縮済み';
+
+  @override
+  String get compressDoneNote => '圧縮済みの元の写真とそのコピーを含みます。再圧縮はできません。';
+
+  @override
+  String get compressBadge => '圧縮済み';
+
+  @override
+  String compressPhotoDone(int position) {
+    return '写真 $position、圧縮済み';
+  }
+
+  @override
+  String compressEstimate(String before, String after) {
+    return '$before → 約 $after';
+  }
+
+  @override
+  String get compressKept => '元の写真はそのまま残ります。';
+
+  @override
+  String get compressPick => '写真を選ぶと見積もりが表示されます。';
+
+  @override
+  String get compressEstimating => '見積もりのため数枚を圧縮しています…';
+
+  @override
+  String get compressEstimateFailed => '節約できる容量を見積もれませんでした。';
+
+  @override
+  String compressButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 枚を圧縮',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compressScanning => 'スキャン中です。終わってから圧縮できます。';
+
+  @override
+  String get compressNoLocation =>
+      '写真内の位置情報の読み取りが許可されていないため、圧縮したコピーには撮影場所が残りません。';
+
+  @override
+  String get compressAllow => '許可';
+
+  @override
+  String get compressEmptyTitle => '圧縮する写真がありません';
+
+  @override
+  String get compressEmptyBody => '写真がすでに小さいか、アクセスが許可されていません。';
+
+  @override
+  String get compressAllDoneTitle => '圧縮する写真は残っていません';
+
+  @override
+  String get compressAllDoneBody => '圧縮した写真は「圧縮済み」にあります。';
+
+  @override
+  String get compressViewDone => '圧縮済みの写真を見る';
+
+  @override
+  String get compressErrorTitle => '写真を読み込めませんでした';
+
+  @override
+  String get compressErrorBody => 'ファイルは作成も削除もされていません。';
+
+  @override
+  String get compressBusy => 'スキャン中です。終わってからもう一度お試しください。';
+
+  @override
+  String get compressStartFailed => '圧縮を開始できませんでした。もう一度お試しください。';
+
+  @override
+  String get homeToolsTitle => 'ツール';
+
+  @override
+  String get proFeatureCompress => '写真を圧縮して容量を節約';
 }

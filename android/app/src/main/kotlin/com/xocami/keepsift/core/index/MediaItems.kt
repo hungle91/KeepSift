@@ -27,6 +27,12 @@ private const val THUMBNAIL_QUALITY = 85
 class MediaItems(private val db: KeepSiftDatabase, private val resolver: ContentResolver) {
     fun items(ids: List<Long>): List<MediaItem> = db.mediaIndex().byIds(ids).map(MediaEntry::toItem)
 
+    /** Up to [limit] photos the `compressed` table marks, newest id first, after [afterId] (§5.5, §6). */
+    fun compressedItems(afterId: Long?, limit: Int): List<MediaItem> {
+        val ids = db.compressed().valid().map { it.mediaId }.filter { afterId == null || it < afterId }.sortedDescending().take(limit)
+        return items(ids).sortedByDescending { it.id }
+    }
+
     /** Null when the photo or video is gone or the system cannot make a thumbnail. */
     fun thumbnail(id: Long, size: Int, video: Boolean): ByteArray? {
         val uri = uriOf(id, video)

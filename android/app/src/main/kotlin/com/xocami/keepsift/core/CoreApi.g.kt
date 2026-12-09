@@ -1627,6 +1627,12 @@ interface CoreHostApi {
    */
   suspend fun compressCandidates(afterSize: Long?, afterId: Long?, limit: Long): CompressPage
   /**
+   * Up to [limit] photos S12 lists as compressed, originals and copies alike,
+   * newest id first, after [afterId]; the first page when it is null. A page
+   * shorter than [limit] is the last (§5.5, §6).
+   */
+  suspend fun compressedItems(afterId: Long?, limit: Long): List<MediaItem>
+  /**
    * Before and after sizes of [ids] at [level], from a few of them compressed
    * in memory. Throws `unreadable` when no sample can be read.
    */
@@ -1970,6 +1976,26 @@ interface CoreHostApi {
             CoroutineScope(Dispatchers.Main).launch {
               val wrapped: List<Any?> = try {
                 listOf(api.compressCandidates(afterSizeArg, afterIdArg, limitArg))
+              } catch (exception: Throwable) {
+                CoreApiPigeonUtils.wrapError(exception)
+              }
+              reply.reply(wrapped)
+            }
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.keepsift.CoreHostApi.compressedItems$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { message, reply ->
+            val args = message as List<Any?>
+            val afterIdArg = args[0] as Long?
+            val limitArg = args[1] as Long
+            CoroutineScope(Dispatchers.Main).launch {
+              val wrapped: List<Any?> = try {
+                listOf(api.compressedItems(afterIdArg, limitArg))
               } catch (exception: Throwable) {
                 CoreApiPigeonUtils.wrapError(exception)
               }

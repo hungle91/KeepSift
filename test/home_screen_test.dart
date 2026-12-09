@@ -67,7 +67,8 @@ void main() {
       expect(find.text(text), findsOneWidget);
     }
     expect(find.byIcon(Icons.info_outlined), findsOneWidget);
-    expect(find.byIcon(Icons.chevron_right), findsNWidgets(3));
+    // Three category rows and the Tools row.
+    expect(find.byIcon(Icons.chevron_right), findsNWidgets(4));
     expect(
       tester.getSemantics(find.byType(StorageRuler)).label,
       'Photos 42.1 GB, videos 38.7 GB, audio 4.2 GB, other 33.6 GB, free 9.4 GB',
@@ -203,7 +204,7 @@ void main() {
       expect(find.text(title), findsOneWidget);
       expect(find.text('From the last scan'), findsOneWidget);
       expect(find.text(neverScanned), findsNothing);
-      expect(find.byIcon(Icons.chevron_right), findsNWidgets(4));
+      expect(find.byIcon(Icons.chevron_right), findsNWidgets(5));
     });
 
     testWidgets('no stored result: never-scanned card', (tester) async {
@@ -353,11 +354,11 @@ void main() {
     );
 
     final card = find.ancestor(
-      of: find.byIcon(Icons.chevron_right).last,
+      of: find.byIcon(Icons.chevron_right).at(3),
       matching: find.byType(InkWell),
     );
     expect(
-      tester.getCenter(find.byIcon(Icons.chevron_right).last).dx,
+      tester.getCenter(find.byIcon(Icons.chevron_right).at(3)).dx,
       lessThan(tester.getCenter(card).dx),
     );
   });
@@ -493,6 +494,16 @@ void main() {
 
       expect(cleanup.trashReads, before + 1);
     });
+  });
+  testWidgets('the Tools card lists compression, marked Pro for Free', (
+    tester,
+  ) async {
+    await pumpHome(tester, FakeStorage());
+    await tester.ensureVisible(find.text('Tools'));
+
+    expect(find.text('Tools'), findsOneWidget);
+    expect(find.text('Compress photos'), findsOneWidget);
+    expect(find.text('Pro'), findsOneWidget);
   });
 }
 

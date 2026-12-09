@@ -83,6 +83,9 @@ class CoreHostApiImpl(
     override suspend fun compressCandidates(afterSize: Long?, afterId: Long?, limit: Long): CompressPage =
         withContext(Dispatchers.IO) { compressEngine.candidates(afterSize, afterId, limit.toInt()) }
 
+    override suspend fun compressedItems(afterId: Long?, limit: Long): List<MediaItem> =
+        withContext(Dispatchers.IO) { media.compressedItems(afterId, limit.toInt()) }
+
     override suspend fun compressEstimate(ids: List<Long>, level: CompressLevel): CompressEstimate = withContext(Dispatchers.IO) {
         try {
             compressEngine.estimate(ids, level)
