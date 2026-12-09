@@ -1925,6 +1925,174 @@ abstract class AppLocalizations {
   /// **'Could not start compressing. Try again.'**
   String get compressStartFailed;
 
+  /// App bar title of the compression progress screen. Max 25 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Compressing'**
+  String get compressRunTitle;
+
+  /// Photos compressed out of the total, e.g. "7 / 18". Numbers are formatted by locale. Max 25 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} / {total}'**
+  String compressProgress(int done, int total);
+
+  /// Heading on the compression progress screen before the first photo is counted. Max 30 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting ready'**
+  String get compressPreparing;
+
+  /// Screen-reader label of the progress bar on the compression progress screen. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Compression progress'**
+  String get compressProgressLabel;
+
+  /// Title of the compression result when every photo was compressed. Wraps. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Made {count} compressed copy} other{Made {count} compressed copies}}'**
+  String compressResultDone(int count);
+
+  /// Sentence under the result title: where the copies are. Keep Pictures/KeepSift as is. Max 50 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved in Pictures/KeepSift.'**
+  String get compressResultSavedIn;
+
+  /// Title of the compression result when some photos were skipped: {done} compressed, {skipped} not. Wraps. Max 50 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{done, plural, one{Compressed {done} photo, } other{Compressed {done} photos, }}{skipped, plural, one{{skipped} skipped} other{{skipped} skipped}}'**
+  String compressResultPartial(int done, int skipped);
+
+  /// Sentence under the result title: photos skipped because they could not be read. Wraps. Max 50 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} photo could not be read.} other{{count} photos could not be read.}}'**
+  String compressResultUnreadable(int count);
+
+  /// Sentence under the result title: photos skipped because a copy would not be smaller. Wraps. Max 80 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} photo is already small enough; compressing saves nothing more.} other{{count} photos are already small enough; compressing saves nothing more.}}'**
+  String compressResultNoGain(int count);
+
+  /// Title of the compression result after a cancel or an error, with the copies made. Wraps. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Stopped after {count} photo} other{Stopped after {count} photos}}'**
+  String compressResultStopped(int count);
+
+  /// Title of the compression result when the phone ran out of space, with the copies made. Wraps. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Out of space after {count} photo} other{Out of space after {count} photos}}'**
+  String compressResultNoSpace(int count);
+
+  /// Sentence under the result title after a stop: the compressed copies already made stay. Wraps. Max 50 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{The copy made is kept.} other{The {count} copies made are kept.}}'**
+  String compressResultKept(int count);
+
+  /// Sentence under the result title when space ran out: how to get space back. Wraps. Max 90 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Move the originals to the trash, then delete them for good to make room.'**
+  String get compressResultNoSpaceHint;
+
+  /// Sentence under the result title: why compression stopped. Max 50 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo access was lost.'**
+  String get compressResultNoAccess;
+
+  /// Sentence under the result title: why compression stopped. Max 50 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong while compressing.'**
+  String get compressResultFailed;
+
+  /// Label under the total size of the original photos, which compression did not change. Max 25 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Originals, untouched'**
+  String get compressResultOriginals;
+
+  /// Label under the total size of the compressed copies just made. Max 25 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'New copies'**
+  String get compressResultCopies;
+
+  /// Note under the two sizes: the copies take extra space until the originals are deleted. Wraps. Max 110 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone now uses {size} more. Space goes down only once the originals are deleted for good.'**
+  String compressResultExtra(String size);
+
+  /// Button that moves the originals of the compressed copies to the system trash. Wraps. Max 32 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Move originals to trash'**
+  String get compressTrashOriginalsButton;
+
+  /// Main button of the compression result: keep the originals and leave. Max 28 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep originals'**
+  String get compressKeepOriginalsButton;
+
+  /// Message when no original can go to the trash because its copy is missing or changed. Max 80 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'The compressed copies are gone or changed, so the originals stay.'**
+  String get compressCopiesGone;
+
+  /// Title when compression stopped for lack of space before any copy was made. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough space for the copies'**
+  String get compressNoSpaceTitle;
+
+  /// Sentence under the no-space title. Wraps. Max 80 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Your originals are untouched. Free up some space, then try again.'**
+  String get compressNoSpaceBody;
+
+  /// Title when compression failed before any copy was made. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not compress the photos'**
+  String get compressFailedTitle;
+
+  /// Sentence under the failure title. Wraps. Max 70 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Your originals are untouched. No copy was made.'**
+  String get compressFailedBody;
+
+  /// Sentence under the failure title when photo access was lost; an Allow access again button follows. Wraps. Max 70 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo access was lost. Your originals are untouched.'**
+  String get compressNoAccessBody;
+
+  /// Title when no copy was made because none would be smaller. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos are already small enough'**
+  String get compressAllSmallTitle;
+
+  /// Sentence under the title when every photo was already small enough. Wraps. Max 100 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Compressing them would not save space, so no copy was made. Your originals are untouched.'**
+  String get compressAllSmallBody;
+
   /// Heading of the card of tools on the home screen. Max 14 characters.
   ///
   /// In en, this message translates to:

@@ -1248,6 +1248,162 @@ class AppLocalizationsTh extends AppLocalizations {
   String get compressStartFailed => 'เริ่มบีบอัดไม่ได้ ลองอีกครั้ง';
 
   @override
+  String get compressRunTitle => 'กำลังบีบอัด';
+
+  @override
+  String compressProgress(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$doneString / $totalString';
+  }
+
+  @override
+  String get compressPreparing => 'กำลังเตรียม';
+
+  @override
+  String get compressProgressLabel => 'ความคืบหน้าการบีบอัด';
+
+  @override
+  String compressResultDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'สร้างสำเนาที่บีบอัดแล้ว $count รูป',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compressResultSavedIn => 'บันทึกไว้ใน Pictures/KeepSift';
+
+  @override
+  String compressResultPartial(int done, int skipped) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: 'บีบอัดแล้ว $done รูป ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      skipped,
+      locale: localeName,
+      other: 'ข้าม $skipped รูป',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String compressResultUnreadable(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'อ่าน $count รูปไม่ได้',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compressResultNoGain(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count รูปเล็กพอแล้ว บีบอัดต่อก็ไม่ช่วยลดขนาด',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compressResultStopped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'หยุดหลังจาก $count รูป',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compressResultNoSpace(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'พื้นที่เต็มหลังจาก $count รูป',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compressResultKept(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'เก็บสำเนาที่สร้างแล้ว $count รูปไว้',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compressResultNoSpaceHint =>
+      'ย้ายต้นฉบับไปถังขยะ แล้วลบถาวรเพื่อให้มีพื้นที่เพิ่ม';
+
+  @override
+  String get compressResultNoAccess => 'สิทธิ์เข้าถึงรูปภาพถูกเพิกถอน';
+
+  @override
+  String get compressResultFailed => 'เกิดข้อผิดพลาดระหว่างบีบอัด';
+
+  @override
+  String get compressResultOriginals => 'ต้นฉบับ ไม่เปลี่ยนแปลง';
+
+  @override
+  String get compressResultCopies => 'สำเนาใหม่';
+
+  @override
+  String compressResultExtra(String size) {
+    return 'ตอนนี้เครื่องใช้พื้นที่เพิ่มขึ้น $size พื้นที่จะลดลงก็ต่อเมื่อลบต้นฉบับถาวรแล้ว';
+  }
+
+  @override
+  String get compressTrashOriginalsButton => 'ย้ายต้นฉบับไปถังขยะ';
+
+  @override
+  String get compressKeepOriginalsButton => 'เก็บต้นฉบับไว้';
+
+  @override
+  String get compressCopiesGone =>
+      'สำเนาที่บีบอัดหายไปหรือถูกเปลี่ยน ต้นฉบับจึงยังอยู่';
+
+  @override
+  String get compressNoSpaceTitle => 'พื้นที่ไม่พอสำหรับสำเนา';
+
+  @override
+  String get compressNoSpaceBody =>
+      'รูปต้นฉบับของคุณไม่ถูกแตะต้อง เพิ่มพื้นที่ว่างแล้วลองอีกครั้ง';
+
+  @override
+  String get compressFailedTitle => 'บีบอัดรูปไม่ได้';
+
+  @override
+  String get compressFailedBody =>
+      'รูปต้นฉบับของคุณไม่ถูกแตะต้อง ไม่มีการสร้างสำเนา';
+
+  @override
+  String get compressNoAccessBody =>
+      'สิทธิ์เข้าถึงรูปภาพถูกเพิกถอน รูปต้นฉบับของคุณไม่ถูกแตะต้อง';
+
+  @override
+  String get compressAllSmallTitle => 'รูปเล็กพอแล้ว';
+
+  @override
+  String get compressAllSmallBody =>
+      'บีบอัดแล้วไม่ช่วยประหยัดพื้นที่ จึงไม่มีการสร้างสำเนา รูปต้นฉบับของคุณไม่ถูกแตะต้อง';
+
+  @override
   String get homeToolsTitle => 'เครื่องมือ';
 
   @override

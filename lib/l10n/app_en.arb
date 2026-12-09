@@ -1881,6 +1881,201 @@
   "@compressStartFailed": {
     "description": "Message when compression could not start. Max 60 characters."
   },
+  "compressRunTitle": "Compressing",
+  "@compressRunTitle": {
+    "description": "App bar title of the compression progress screen. Max 25 characters."
+  },
+  "compressProgress": "{done} / {total}",
+  "@compressProgress": {
+    "description": "Photos compressed out of the total, e.g. \"7 / 18\". Numbers are formatted by locale. Max 25 characters.",
+    "placeholders": {
+      "done": {
+        "type": "int",
+        "format": "decimalPattern",
+        "description": "Photos done so far",
+        "example": "7"
+      },
+      "total": {
+        "type": "int",
+        "format": "decimalPattern",
+        "description": "Photos to compress",
+        "example": "18"
+      }
+    }
+  },
+  "compressPreparing": "Getting ready",
+  "@compressPreparing": {
+    "description": "Heading on the compression progress screen before the first photo is counted. Max 30 characters."
+  },
+  "compressProgressLabel": "Compression progress",
+  "@compressProgressLabel": {
+    "description": "Screen-reader label of the progress bar on the compression progress screen. Max 40 characters."
+  },
+  "compressResultDone": "{count, plural, one{Made {count} compressed copy} other{Made {count} compressed copies}}",
+  "@compressResultDone": {
+    "description": "Title of the compression result when every photo was compressed. Wraps. Max 40 characters.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Compressed copies made",
+        "example": "18"
+      }
+    }
+  },
+  "compressResultSavedIn": "Saved in Pictures/KeepSift.",
+  "@compressResultSavedIn": {
+    "description": "Sentence under the result title: where the copies are. Keep Pictures/KeepSift as is. Max 50 characters."
+  },
+  "compressResultPartial": "{done, plural, one{Compressed {done} photo, } other{Compressed {done} photos, }}{skipped, plural, one{{skipped} skipped} other{{skipped} skipped}}",
+  "@compressResultPartial": {
+    "description": "Title of the compression result when some photos were skipped: {done} compressed, {skipped} not. Wraps. Max 50 characters.",
+    "placeholders": {
+      "done": {
+        "type": "int",
+        "description": "Photos compressed",
+        "example": "15"
+      },
+      "skipped": {
+        "type": "int",
+        "description": "Photos skipped",
+        "example": "3"
+      }
+    }
+  },
+  "compressResultUnreadable": "{count, plural, one{{count} photo could not be read.} other{{count} photos could not be read.}}",
+  "@compressResultUnreadable": {
+    "description": "Sentence under the result title: photos skipped because they could not be read. Wraps. Max 50 characters.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Photos that could not be read",
+        "example": "18"
+      }
+    }
+  },
+  "compressResultNoGain": "{count, plural, one{{count} photo is already small enough; compressing saves nothing more.} other{{count} photos are already small enough; compressing saves nothing more.}}",
+  "@compressResultNoGain": {
+    "description": "Sentence under the result title: photos skipped because a copy would not be smaller. Wraps. Max 80 characters.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Photos already small enough",
+        "example": "18"
+      }
+    }
+  },
+  "compressResultStopped": "{count, plural, one{Stopped after {count} photo} other{Stopped after {count} photos}}",
+  "@compressResultStopped": {
+    "description": "Title of the compression result after a cancel or an error, with the copies made. Wraps. Max 40 characters.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Compressed copies made before it stopped",
+        "example": "18"
+      }
+    }
+  },
+  "compressResultNoSpace": "{count, plural, one{Out of space after {count} photo} other{Out of space after {count} photos}}",
+  "@compressResultNoSpace": {
+    "description": "Title of the compression result when the phone ran out of space, with the copies made. Wraps. Max 40 characters.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Compressed copies made before space ran out",
+        "example": "18"
+      }
+    }
+  },
+  "compressResultKept": "{count, plural, one{The copy made is kept.} other{The {count} copies made are kept.}}",
+  "@compressResultKept": {
+    "description": "Sentence under the result title after a stop: the compressed copies already made stay. Wraps. Max 50 characters.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Compressed copies made",
+        "example": "18"
+      }
+    }
+  },
+  "compressResultNoSpaceHint": "Move the originals to the trash, then delete them for good to make room.",
+  "@compressResultNoSpaceHint": {
+    "description": "Sentence under the result title when space ran out: how to get space back. Wraps. Max 90 characters."
+  },
+  "compressResultNoAccess": "Photo access was lost.",
+  "@compressResultNoAccess": {
+    "description": "Sentence under the result title: why compression stopped. Max 50 characters."
+  },
+  "compressResultFailed": "Something went wrong while compressing.",
+  "@compressResultFailed": {
+    "description": "Sentence under the result title: why compression stopped. Max 50 characters."
+  },
+  "compressResultOriginals": "Originals, untouched",
+  "@compressResultOriginals": {
+    "description": "Label under the total size of the original photos, which compression did not change. Max 25 characters."
+  },
+  "compressResultCopies": "New copies",
+  "@compressResultCopies": {
+    "description": "Label under the total size of the compressed copies just made. Max 25 characters."
+  },
+  "compressResultExtra": "Your phone now uses {size} more. Space goes down only once the originals are deleted for good.",
+  "@compressResultExtra": {
+    "description": "Note under the two sizes: the copies take extra space until the originals are deleted. Wraps. Max 110 characters.",
+    "placeholders": {
+      "size": {
+        "type": "String",
+        "description": "Formatted size of the copies with its unit",
+        "example": "41 MB"
+      }
+    }
+  },
+  "compressTrashOriginalsButton": "Move originals to trash",
+  "@compressTrashOriginalsButton": {
+    "description": "Button that moves the originals of the compressed copies to the system trash. Wraps. Max 32 characters."
+  },
+  "compressKeepOriginalsButton": "Keep originals",
+  "@compressKeepOriginalsButton": {
+    "description": "Main button of the compression result: keep the originals and leave. Max 28 characters."
+  },
+  "compressCopiesGone": "The compressed copies are gone or changed, so the originals stay.",
+  "@compressCopiesGone": {
+    "description": "Message when no original can go to the trash because its copy is missing or changed. Max 80 characters."
+  },
+  "compressNoSpaceTitle": "Not enough space for the copies",
+  "@compressNoSpaceTitle": {
+    "description": "Title when compression stopped for lack of space before any copy was made. Max 40 characters."
+  },
+  "compressNoSpaceBody": "Your originals are untouched. Free up some space, then try again.",
+  "@compressNoSpaceBody": {
+    "description": "Sentence under the no-space title. Wraps. Max 80 characters."
+  },
+  "compressFailedTitle": "Could not compress the photos",
+  "@compressFailedTitle": {
+    "description": "Title when compression failed before any copy was made. Max 40 characters."
+  },
+  "compressFailedBody": "Your originals are untouched. No copy was made.",
+  "@compressFailedBody": {
+    "description": "Sentence under the failure title. Wraps. Max 70 characters."
+  },
+  "compressNoAccessBody": "Photo access was lost. Your originals are untouched.",
+  "@compressNoAccessBody": {
+    "description": "Sentence under the failure title when photo access was lost; an Allow access again button follows. Wraps. Max 70 characters."
+  },
+  "compressAllSmallTitle": "Photos are already small enough",
+  "@compressAllSmallTitle": {
+    "description": "Title when no copy was made because none would be smaller. Max 40 characters."
+  },
+  "compressAllSmallBody": "Compressing them would not save space, so no copy was made. Your originals are untouched.",
+  "@compressAllSmallBody": {
+    "description": "Sentence under the title when every photo was already small enough. Wraps. Max 100 characters."
+  },
+  "homeToolsTitle": "Tools",
+  "@homeToolsTitle": {
+    "description": "Heading of the card of tools on the home screen. Max 14 characters."
+  },
+  "proFeatureCompress": "Compress photos to save space",
+  "@proFeatureCompress": {
+    "description": "Row of the Free/Pro table: compression of photos. Max 40 characters."
+  },
   "homeToolsTitle": "Tools",
   "@homeToolsTitle": {
     "description": "Heading of the card of tools on the home screen. Max 14 characters."

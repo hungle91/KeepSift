@@ -1269,6 +1269,163 @@ class AppLocalizationsId extends AppLocalizations {
   String get compressStartFailed => 'Tidak dapat memulai kompresi. Coba lagi.';
 
   @override
+  String get compressRunTitle => 'Mengompresi';
+
+  @override
+  String compressProgress(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$doneString / $totalString';
+  }
+
+  @override
+  String get compressPreparing => 'Bersiap';
+
+  @override
+  String get compressProgressLabel => 'Progres kompresi';
+
+  @override
+  String compressResultDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count salinan terkompres dibuat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compressResultSavedIn => 'Disimpan di Pictures/KeepSift.';
+
+  @override
+  String compressResultPartial(int done, int skipped) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done foto dikompres, ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      skipped,
+      locale: localeName,
+      other: '$skipped dilewati',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String compressResultUnreadable(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count foto tidak dapat dibaca.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compressResultNoGain(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count foto sudah cukup kecil; kompresi tidak menghemat ruang lagi.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compressResultStopped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Berhenti setelah $count foto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compressResultNoSpace(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ruang habis setelah $count foto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compressResultKept(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count salinan yang dibuat tetap disimpan.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compressResultNoSpaceHint =>
+      'Pindahkan foto asli ke sampah, lalu hapus permanen untuk menambah ruang.';
+
+  @override
+  String get compressResultNoAccess => 'Izin akses foto dicabut.';
+
+  @override
+  String get compressResultFailed => 'Terjadi kesalahan saat mengompresi.';
+
+  @override
+  String get compressResultOriginals => 'Foto asli, tidak diubah';
+
+  @override
+  String get compressResultCopies => 'Salinan baru';
+
+  @override
+  String compressResultExtra(String size) {
+    return 'Ponsel Anda kini memakai $size lebih banyak. Ruang terpakai baru berkurang setelah foto asli dihapus permanen.';
+  }
+
+  @override
+  String get compressTrashOriginalsButton => 'Pindahkan foto asli ke sampah';
+
+  @override
+  String get compressKeepOriginalsButton => 'Simpan foto asli';
+
+  @override
+  String get compressCopiesGone =>
+      'Salinan terkompres hilang atau berubah, jadi foto asli tetap ada.';
+
+  @override
+  String get compressNoSpaceTitle => 'Ruang tidak cukup untuk salinan';
+
+  @override
+  String get compressNoSpaceBody =>
+      'Foto asli Anda tidak diubah. Kosongkan sebagian ruang, lalu coba lagi.';
+
+  @override
+  String get compressFailedTitle => 'Foto tidak dapat dikompres';
+
+  @override
+  String get compressFailedBody =>
+      'Foto asli Anda tidak diubah. Tidak ada salinan yang dibuat.';
+
+  @override
+  String get compressNoAccessBody =>
+      'Izin akses foto dicabut. Foto asli Anda tidak diubah.';
+
+  @override
+  String get compressAllSmallTitle => 'Foto sudah cukup kecil';
+
+  @override
+  String get compressAllSmallBody =>
+      'Kompresi tidak menghemat ruang, jadi tidak ada salinan yang dibuat. Foto asli Anda tidak diubah.';
+
+  @override
   String get homeToolsTitle => 'Alat';
 
   @override

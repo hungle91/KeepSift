@@ -1269,6 +1269,163 @@ class AppLocalizationsMs extends AppLocalizations {
       'Tidak dapat memulakan pemampatan. Cuba lagi.';
 
   @override
+  String get compressRunTitle => 'Memampatkan';
+
+  @override
+  String compressProgress(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$doneString / $totalString';
+  }
+
+  @override
+  String get compressPreparing => 'Sedang bersedia';
+
+  @override
+  String get compressProgressLabel => 'Kemajuan pemampatan';
+
+  @override
+  String compressResultDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count salinan termampat dibuat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compressResultSavedIn => 'Disimpan dalam Pictures/KeepSift.';
+
+  @override
+  String compressResultPartial(int done, int skipped) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done foto dimampatkan, ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      skipped,
+      locale: localeName,
+      other: '$skipped dilangkau',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String compressResultUnreadable(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count foto tidak dapat dibaca.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compressResultNoGain(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count foto sudah cukup kecil; pemampatan tidak menjimatkan ruang lagi.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compressResultStopped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Berhenti selepas $count foto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compressResultNoSpace(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ruang habis selepas $count foto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compressResultKept(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count salinan yang dibuat dikekalkan.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compressResultNoSpaceHint =>
+      'Alihkan foto asal ke sampah, kemudian padam kekal untuk mendapatkan ruang.';
+
+  @override
+  String get compressResultNoAccess => 'Akses foto telah ditarik balik.';
+
+  @override
+  String get compressResultFailed => 'Berlaku ralat semasa memampatkan.';
+
+  @override
+  String get compressResultOriginals => 'Foto asal, tidak diubah';
+
+  @override
+  String get compressResultCopies => 'Salinan baharu';
+
+  @override
+  String compressResultExtra(String size) {
+    return 'Telefon anda kini menggunakan $size lagi. Ruang hanya berkurang selepas foto asal dipadam kekal.';
+  }
+
+  @override
+  String get compressTrashOriginalsButton => 'Alih foto asal ke sampah';
+
+  @override
+  String get compressKeepOriginalsButton => 'Simpan foto asal';
+
+  @override
+  String get compressCopiesGone =>
+      'Salinan termampat hilang atau berubah, jadi foto asal kekal.';
+
+  @override
+  String get compressNoSpaceTitle => 'Ruang tidak cukup untuk salinan';
+
+  @override
+  String get compressNoSpaceBody =>
+      'Foto asal anda tidak diubah. Kosongkan sedikit ruang, kemudian cuba lagi.';
+
+  @override
+  String get compressFailedTitle => 'Foto tidak dapat dimampatkan';
+
+  @override
+  String get compressFailedBody =>
+      'Foto asal anda tidak diubah. Tiada salinan dibuat.';
+
+  @override
+  String get compressNoAccessBody =>
+      'Akses foto telah ditarik balik. Foto asal anda tidak diubah.';
+
+  @override
+  String get compressAllSmallTitle => 'Foto sudah cukup kecil';
+
+  @override
+  String get compressAllSmallBody =>
+      'Pemampatan tidak akan menjimatkan ruang, jadi tiada salinan dibuat. Foto asal anda tidak diubah.';
+
+  @override
   String get homeToolsTitle => 'Alat';
 
   @override

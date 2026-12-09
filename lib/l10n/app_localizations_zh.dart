@@ -1214,6 +1214,156 @@ class AppLocalizationsZh extends AppLocalizations {
   String get compressStartFailed => '无法开始压缩。请重试。';
 
   @override
+  String get compressRunTitle => '正在压缩';
+
+  @override
+  String compressProgress(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$doneString / $totalString';
+  }
+
+  @override
+  String get compressPreparing => '正在准备';
+
+  @override
+  String get compressProgressLabel => '压缩进度';
+
+  @override
+  String compressResultDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已生成 $count 个压缩副本',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compressResultSavedIn => '已保存到 Pictures/KeepSift。';
+
+  @override
+  String compressResultPartial(int done, int skipped) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '已压缩 $done 张照片，',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      skipped,
+      locale: localeName,
+      other: '跳过 $skipped 张',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String compressResultUnreadable(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '有 $count 张照片无法读取。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compressResultNoGain(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 张照片已经足够小，压缩也无法再节省空间。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compressResultStopped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '处理 $count 张照片后已停止',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compressResultNoSpace(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '处理 $count 张照片后空间不足',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compressResultKept(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已生成的 $count 个副本会保留。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compressResultNoSpaceHint => '将原照片移至回收站，再彻底删除，即可腾出空间。';
+
+  @override
+  String get compressResultNoAccess => '照片访问权限已被撤销。';
+
+  @override
+  String get compressResultFailed => '压缩时出了问题。';
+
+  @override
+  String get compressResultOriginals => '原照片，未改动';
+
+  @override
+  String get compressResultCopies => '新副本';
+
+  @override
+  String compressResultExtra(String size) {
+    return '手机现在多占用 $size。原照片彻底删除后，占用空间才会减少。';
+  }
+
+  @override
+  String get compressTrashOriginalsButton => '将原照片移至回收站';
+
+  @override
+  String get compressKeepOriginalsButton => '保留原照片';
+
+  @override
+  String get compressCopiesGone => '压缩副本已不存在或已更改，因此保留原照片。';
+
+  @override
+  String get compressNoSpaceTitle => '空间不足，无法保存副本';
+
+  @override
+  String get compressNoSpaceBody => '你的原照片保持不变。请释放一些空间后重试。';
+
+  @override
+  String get compressFailedTitle => '无法压缩照片';
+
+  @override
+  String get compressFailedBody => '你的原照片保持不变。未生成任何副本。';
+
+  @override
+  String get compressNoAccessBody => '照片访问权限已被撤销。你的原照片保持不变。';
+
+  @override
+  String get compressAllSmallTitle => '照片已经足够小';
+
+  @override
+  String get compressAllSmallBody => '压缩无法节省空间，因此未生成副本。你的原照片保持不变。';
+
+  @override
   String get homeToolsTitle => '工具';
 
   @override
@@ -2427,6 +2577,156 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get compressStartFailed => '無法開始壓縮。請重試。';
+
+  @override
+  String get compressRunTitle => '正在壓縮';
+
+  @override
+  String compressProgress(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$doneString / $totalString';
+  }
+
+  @override
+  String get compressPreparing => '準備中';
+
+  @override
+  String get compressProgressLabel => '壓縮進度';
+
+  @override
+  String compressResultDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已建立 $count 個壓縮副本',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compressResultSavedIn => '已儲存至 Pictures/KeepSift。';
+
+  @override
+  String compressResultPartial(int done, int skipped) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '已壓縮 $done 張相片，',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      skipped,
+      locale: localeName,
+      other: '略過 $skipped 張',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String compressResultUnreadable(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '有 $count 張相片無法讀取。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compressResultNoGain(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 張相片已經夠小，壓縮也無法再節省空間。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compressResultStopped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '處理 $count 張相片後已停止',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compressResultNoSpace(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '處理 $count 張相片後空間不足',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compressResultKept(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已建立的 $count 個副本會保留。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compressResultNoSpaceHint => '將原始相片移至垃圾桶，再永久刪除，即可騰出空間。';
+
+  @override
+  String get compressResultNoAccess => '相片存取權已被撤銷。';
+
+  @override
+  String get compressResultFailed => '壓縮時發生問題。';
+
+  @override
+  String get compressResultOriginals => '原始相片，未變更';
+
+  @override
+  String get compressResultCopies => '新副本';
+
+  @override
+  String compressResultExtra(String size) {
+    return '手機現在多佔用 $size。原始相片永久刪除後，佔用空間才會減少。';
+  }
+
+  @override
+  String get compressTrashOriginalsButton => '將原始相片移至垃圾桶';
+
+  @override
+  String get compressKeepOriginalsButton => '保留原始相片';
+
+  @override
+  String get compressCopiesGone => '壓縮副本已不存在或已變更，因此保留原始相片。';
+
+  @override
+  String get compressNoSpaceTitle => '空間不足，無法儲存副本';
+
+  @override
+  String get compressNoSpaceBody => '你的原始相片維持不變。請釋出一些空間後再試一次。';
+
+  @override
+  String get compressFailedTitle => '無法壓縮相片';
+
+  @override
+  String get compressFailedBody => '你的原始相片維持不變。未建立任何副本。';
+
+  @override
+  String get compressNoAccessBody => '相片存取權已被撤銷。你的原始相片維持不變。';
+
+  @override
+  String get compressAllSmallTitle => '相片已經夠小';
+
+  @override
+  String get compressAllSmallBody => '壓縮無法節省空間，因此未建立副本。你的原始相片維持不變。';
 
   @override
   String get homeToolsTitle => '工具';

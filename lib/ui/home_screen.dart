@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 import '../data/core_api.g.dart';
 import '../data/storage_repository.dart';
 import '../l10n/app_localizations.dart';
+import '../logic/compress_run_view_model.dart';
 import '../logic/entitlement_view_model.dart';
 import '../logic/format_size.dart';
 import '../logic/home_view_model.dart';
@@ -18,6 +19,7 @@ import '../logic/trash_view_model.dart';
 import 'app_shell.dart';
 import 'category_row.dart';
 import 'category_screen.dart';
+import 'compress_run_screen.dart';
 import 'compress_screen.dart';
 import 'limited_access_banner.dart';
 import 'other_sheet.dart';
@@ -480,13 +482,13 @@ class _Tools extends StatelessWidget {
 
   Future<void> _open(BuildContext context, bool pro) async {
     final navigator = Navigator.of(context);
-    if (pro) {
-      await navigator.push(CompressScreen.page());
-      return;
-    }
+    final run = context.read<CompressRunViewModel>();
     // S16 pops true when Pro is on as the user leaves it.
-    if (await navigator.push(ProScreen.page()) ?? false) {
-      await navigator.push(CompressScreen.page());
+    if (!pro && !(await navigator.push(ProScreen.page()) ?? false)) return;
+    unawaited(navigator.push(CompressScreen.page()));
+    // A run going on or a result to act on comes first (SCREENS S13).
+    if (CompressRunScreen.shows(run)) {
+      unawaited(navigator.push(CompressRunScreen.page()));
     }
   }
 

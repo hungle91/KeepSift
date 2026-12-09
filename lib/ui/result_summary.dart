@@ -4,23 +4,18 @@ import '../l10n/app_localizations.dart';
 import '../logic/format_size.dart';
 import 'theme.dart';
 
-/// C10. Freed now and held in the trash, side by side and never added up.
+/// C10. Two sizes side by side and never added up: freed now and held in the
+/// trash on S09, originals and copies on S13.
 class ResultSummary extends StatelessWidget {
-  const ResultSummary({
-    super.key,
-    required this.freedBytes,
-    required this.heldBytes,
-  });
+  const ResultSummary({super.key, required this.figures});
 
-  final int freedBytes;
-  final int heldBytes;
+  final List<({int bytes, String label})> figures;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final cards = [
-      _Figure(formatSize(l10n, freedBytes), l10n.cleanupFreedNow),
-      _Figure(formatSize(l10n, heldBytes), l10n.cleanupHeldInTrash),
+      for (final f in figures) _Figure(formatSize(l10n, f.bytes), f.label),
     ];
     // Very large text leaves a size no room beside the other one.
     if (MediaQuery.textScalerOf(context).scale(1) > 1.5) {

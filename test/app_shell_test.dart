@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:keepsift/l10n/app_localizations.dart';
 import 'package:keepsift/logic/media_permission_view_model.dart';
+import 'package:keepsift/logic/compress_run_view_model.dart';
 import 'package:keepsift/logic/scan_view_model.dart';
 import 'package:keepsift/logic/trash_view_model.dart';
 import 'package:keepsift/main.dart';
@@ -12,6 +13,7 @@ import 'package:provider/provider.dart';
 import 'support/fake_cleanup.dart';
 import 'support/fake_permissions.dart';
 import 'support/fake_scan.dart';
+import 'support/fake_compress.dart';
 
 Finder inBar(String label) =>
     find.descendant(of: find.byType(NavigationBar), matching: find.text(label));
@@ -36,7 +38,7 @@ void main() {
   testWidgets('three tabs in order, opening on Home', (tester) async {
     useLocale(tester, const Locale('en'));
     usePhone(tester);
-    await tester.pumpWidget(const KeepSiftApp());
+    await tester.pumpWidget(KeepSiftApp(compress: FakeCompressRepository()));
 
     final labels = tester
         .widget<NavigationBar>(find.byType(NavigationBar))
@@ -62,7 +64,7 @@ void main() {
   ) async {
     useLocale(tester, const Locale('en'));
     usePhone(tester);
-    await tester.pumpWidget(const KeepSiftApp());
+    await tester.pumpWidget(KeepSiftApp(compress: FakeCompressRepository()));
     await tester.tap(inBar('Trash'));
     await tester.pumpAndSettle();
 
@@ -91,7 +93,9 @@ void main() {
         addTearDown(
           tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
         );
-        await tester.pumpWidget(const KeepSiftApp());
+        await tester.pumpWidget(
+          KeepSiftApp(compress: FakeCompressRepository()),
+        );
 
         Navigator.of(tester.element(inAppBar('KeepSift')))
             .push(MaterialPageRoute<void>(builder: (_) => const Scaffold()));
@@ -112,6 +116,9 @@ void main() {
         providers: [
           ChangeNotifierProvider(
             create: (_) => ScanViewModel(FakeScanRepository()),
+          ),
+          ChangeNotifierProvider(
+            create: (_) => CompressRunViewModel(FakeCompressRepository()),
           ),
           ChangeNotifierProvider(
             create: (_) => TrashViewModel(
@@ -157,7 +164,7 @@ void main() {
   testWidgets('Back on another tab returns to Home first', (tester) async {
     useLocale(tester, const Locale('en'));
     usePhone(tester);
-    await tester.pumpWidget(const KeepSiftApp());
+    await tester.pumpWidget(KeepSiftApp(compress: FakeCompressRepository()));
     await tester.tap(inBar('Settings'));
     await tester.pumpAndSettle();
 
@@ -171,7 +178,7 @@ void main() {
   ) async {
     useLocale(tester, const Locale('en'));
     useSize(tester, const Size(1000, 600));
-    await tester.pumpWidget(const KeepSiftApp());
+    await tester.pumpWidget(KeepSiftApp(compress: FakeCompressRepository()));
 
     expect(find.byType(NavigationBar), findsNothing);
     final content = tester.getRect(find.byType(IndexedStack));
@@ -195,7 +202,7 @@ void main() {
   testWidgets('rail labels use the bar colors', (tester) async {
     useLocale(tester, const Locale('en'));
     useSize(tester, const Size(1000, 600));
-    await tester.pumpWidget(const KeepSiftApp());
+    await tester.pumpWidget(KeepSiftApp(compress: FakeCompressRepository()));
 
     final colors = Theme.of(tester.element(find.text('Home'))).colorScheme;
     Color? color(String label) => tester
@@ -223,7 +230,7 @@ void main() {
         left: start.left,
         right: start.right,
       );
-      await tester.pumpWidget(const KeepSiftApp());
+      await tester.pumpWidget(KeepSiftApp(compress: FakeCompressRepository()));
 
       final content = tester.element(find.byType(IndexedStack));
       expect(MediaQuery.paddingOf(content), EdgeInsets.zero);
@@ -233,7 +240,7 @@ void main() {
   testWidgets('in Arabic the rail is on the right', (tester) async {
     useLocale(tester, const Locale('ar'));
     useSize(tester, const Size(1000, 600));
-    await tester.pumpWidget(const KeepSiftApp());
+    await tester.pumpWidget(KeepSiftApp(compress: FakeCompressRepository()));
 
     expect(tester.getRect(find.byType(NavigationRail)).right, 1000);
   });
@@ -245,7 +252,7 @@ void main() {
     useSize(tester, const Size(640, 320));
     tester.platformDispatcher.textScaleFactorTestValue = 2;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-    await tester.pumpWidget(const KeepSiftApp());
+    await tester.pumpWidget(KeepSiftApp(compress: FakeCompressRepository()));
 
     expect(find.byType(NavigationRail), findsOneWidget);
     expect(tester.takeException(), isNull);
@@ -259,7 +266,7 @@ void main() {
       tester.platformDispatcher.textScaleFactorTestValue = 2;
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
 
-      await tester.pumpWidget(const KeepSiftApp());
+      await tester.pumpWidget(KeepSiftApp(compress: FakeCompressRepository()));
       for (var tab = 0; tab < 3; tab++) {
         await tester.tap(find.byType(NavigationDestination).at(tab));
         await tester.pumpAndSettle();

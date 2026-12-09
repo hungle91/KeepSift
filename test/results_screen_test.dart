@@ -22,6 +22,7 @@ import 'support/fake_media.dart';
 import 'support/fake_permissions.dart';
 import 'support/fake_scan.dart';
 import 'support/fake_storage.dart';
+import 'support/fake_compress.dart';
 
 DupGroup dup(
   int id,
@@ -93,6 +94,7 @@ Future<void> openResults(
   }
   await tester.pumpWidget(
     KeepSiftApp(
+      compress: FakeCompressRepository(),
       settings: settings,
       consent: consent,
       storage: storage ?? FakeStorage(),
@@ -349,6 +351,7 @@ void main() {
     final scan = FakeScanRepository();
     await tester.pumpWidget(
       KeepSiftApp(
+        compress: FakeCompressRepository(),
         storage: FakeStorage(),
         scan: scan,
         media: FakeMediaRepository(),

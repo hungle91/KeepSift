@@ -5,8 +5,10 @@ import 'package:keepsift/data/core_api.g.dart';
 import 'package:keepsift/data/media_repository.dart';
 import 'package:keepsift/data/permission_repository.dart';
 import 'package:keepsift/l10n/app_localizations.dart';
+import 'package:keepsift/logic/compress_run_view_model.dart';
 import 'package:keepsift/logic/media_permission_view_model.dart';
 import 'package:keepsift/logic/scan_view_model.dart';
+import 'package:keepsift/ui/compress_run_screen.dart';
 import 'package:keepsift/ui/compress_screen.dart';
 import 'package:keepsift/ui/media_thumb.dart';
 import 'package:keepsift/ui/status_banner.dart';
@@ -45,6 +47,7 @@ Future<void> openCompress(
           create: (_) => MediaPermissionViewModel(permissions)..refresh(),
         ),
         ChangeNotifierProvider(create: (_) => ScanViewModel(scan)),
+        ChangeNotifierProvider(create: (_) => CompressRunViewModel(compress)),
       ],
       child: MaterialApp(
         localizationsDelegates: const [

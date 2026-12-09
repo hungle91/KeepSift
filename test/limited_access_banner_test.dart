@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'support/fake_permissions.dart';
 import 'support/fake_scan.dart';
 import 'support/fake_storage.dart';
+import 'support/fake_compress.dart';
 
 const message =
     'You only allowed some photos. Figures and scan results are incomplete.';
@@ -27,6 +28,7 @@ Future<void> pumpHome(
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     KeepSiftApp(
+      compress: FakeCompressRepository(),
       storage: FakeStorage(),
       scan: FakeScanRepository(),
       permissions: permissions,

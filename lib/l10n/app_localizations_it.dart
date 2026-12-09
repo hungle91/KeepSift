@@ -1351,6 +1351,182 @@ class AppLocalizationsIt extends AppLocalizations {
       'Impossibile avviare la compressione. Riprova.';
 
   @override
+  String get compressRunTitle => 'Compressione in corso';
+
+  @override
+  String compressProgress(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$doneString / $totalString';
+  }
+
+  @override
+  String get compressPreparing => 'Preparazione';
+
+  @override
+  String get compressProgressLabel => 'Avanzamento della compressione';
+
+  @override
+  String compressResultDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count copie compresse create',
+      many: '$count di copie compresse create',
+      one: '$count copia compressa creata',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compressResultSavedIn => 'Salvate in Pictures/KeepSift.';
+
+  @override
+  String compressResultPartial(int done, int skipped) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done foto compresse, ',
+      many: '$done di foto compresse, ',
+      one: '$done foto compressa, ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      skipped,
+      locale: localeName,
+      other: '$skipped saltate',
+      many: '$skipped saltate',
+      one: '$skipped saltata',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String compressResultUnreadable(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Impossibile leggere $count foto.',
+      many: 'Impossibile leggere $count di foto.',
+      one: 'Impossibile leggere $count foto.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compressResultNoGain(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count foto sono già abbastanza piccole; comprimere non fa risparmiare altro.',
+      many:
+          '$count di foto sono già abbastanza piccole; comprimere non fa risparmiare altro.',
+      one:
+          '$count foto è già abbastanza piccola; comprimere non fa risparmiare altro.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compressResultStopped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Interrotta dopo $count foto',
+      many: 'Interrotta dopo $count di foto',
+      one: 'Interrotta dopo $count foto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compressResultNoSpace(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Spazio esaurito dopo $count foto',
+      many: 'Spazio esaurito dopo $count di foto',
+      one: 'Spazio esaurito dopo $count foto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compressResultKept(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Le $count copie create vengono conservate.',
+      many: 'Le $count di copie create vengono conservate.',
+      one: 'La copia creata viene conservata.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compressResultNoSpaceHint =>
+      'Sposta gli originali nel cestino, poi eliminali definitivamente per liberare spazio.';
+
+  @override
+  String get compressResultNoAccess => 'L’accesso alle foto è stato revocato.';
+
+  @override
+  String get compressResultFailed =>
+      'Si è verificato un errore durante la compressione.';
+
+  @override
+  String get compressResultOriginals => 'Originali, intatti';
+
+  @override
+  String get compressResultCopies => 'Nuove copie';
+
+  @override
+  String compressResultExtra(String size) {
+    return 'Il telefono ora usa $size in più. Lo spazio cala solo quando gli originali sono eliminati definitivamente.';
+  }
+
+  @override
+  String get compressTrashOriginalsButton => 'Sposta originali nel cestino';
+
+  @override
+  String get compressKeepOriginalsButton => 'Tieni gli originali';
+
+  @override
+  String get compressCopiesGone =>
+      'Le copie compresse mancano o sono cambiate, quindi gli originali restano.';
+
+  @override
+  String get compressNoSpaceTitle => 'Spazio insufficiente per le copie';
+
+  @override
+  String get compressNoSpaceBody =>
+      'Gli originali restano intatti. Libera un po’ di spazio, poi riprova.';
+
+  @override
+  String get compressFailedTitle => 'Impossibile comprimere le foto';
+
+  @override
+  String get compressFailedBody =>
+      'Gli originali restano intatti. Non è stata creata nessuna copia.';
+
+  @override
+  String get compressNoAccessBody =>
+      'L’accesso alle foto è stato revocato. Gli originali restano intatti.';
+
+  @override
+  String get compressAllSmallTitle => 'Le foto sono già abbastanza piccole';
+
+  @override
+  String get compressAllSmallBody =>
+      'La compressione non farebbe risparmiare spazio: nessuna copia creata. Gli originali restano intatti.';
+
+  @override
   String get homeToolsTitle => 'Strumenti';
 
   @override

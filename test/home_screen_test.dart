@@ -13,6 +13,7 @@ import 'support/fake_cleanup.dart';
 import 'support/fake_scan.dart';
 import 'support/fake_storage.dart';
 import 'support/lifecycle.dart';
+import 'support/fake_compress.dart';
 
 Future<void> pumpHome(
   WidgetTester tester,
@@ -29,6 +30,7 @@ Future<void> pumpHome(
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     KeepSiftApp(
+      compress: FakeCompressRepository(),
       storage: storage,
       scan: scan ?? FakeScanRepository(),
       permissions: FakePermissions(),

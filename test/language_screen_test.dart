@@ -15,6 +15,7 @@ import 'support/fake_media.dart';
 import 'support/fake_permissions.dart';
 import 'support/fake_scan.dart';
 import 'support/fake_storage.dart';
+import 'support/fake_compress.dart';
 
 late FakeLocaleRepository locales;
 
@@ -33,6 +34,7 @@ Future<void> openLanguage(
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     KeepSiftApp(
+      compress: FakeCompressRepository(),
       storage: FakeStorage(),
       scan: FakeScanRepository(),
       media: FakeMediaRepository(),

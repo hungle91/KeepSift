@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'support/fake_consent_client.dart';
 import 'support/fake_permissions.dart';
 import 'support/fake_storage.dart';
+import 'support/fake_compress.dart';
 
 final later = find.widgetWithText(TextButton, 'Later');
 final allow = find.widgetWithText(
@@ -37,6 +38,7 @@ Future<void> openOnboarding(
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     KeepSiftApp(
+      compress: FakeCompressRepository(),
       storage: FakeStorage(),
       permissions: permissions,
       settings: settings,

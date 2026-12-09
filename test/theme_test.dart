@@ -3,6 +3,8 @@ import 'package:keepsift/main.dart';
 import 'package:keepsift/ui/theme.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'support/fake_compress.dart';
+
 List<int> roles(ColorScheme c) => [
   c.primary,
   c.onPrimary,
@@ -101,7 +103,7 @@ const dark = [
 
 void main() {
   testWidgets('type scale matches DESIGN_TOKENS', (tester) async {
-    await tester.pumpWidget(const KeepSiftApp());
+    await tester.pumpWidget(KeepSiftApp(compress: FakeCompressRepository()));
     final t = Theme.of(tester.element(find.byType(IndexedStack))).textTheme;
 
     // size, line height, weight, letter spacing
@@ -143,7 +145,7 @@ void main() {
       tester.platformDispatcher.platformBrightnessTestValue = brightness;
       addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
 
-      await tester.pumpWidget(const KeepSiftApp());
+      await tester.pumpWidget(KeepSiftApp(compress: FakeCompressRepository()));
       final theme = Theme.of(tester.element(find.byType(IndexedStack)));
 
       expect(roles(theme.colorScheme), expected);

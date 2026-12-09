@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'support/fake_permissions.dart';
 import 'support/fake_scan.dart';
 import 'support/fake_storage.dart';
+import 'support/fake_compress.dart';
 
 final otherRow = find.text('Apps, system and other');
 final sheetTitle = find.textContaining('Apps, system and other ·');
@@ -45,6 +46,7 @@ Future<void> pumpHome(
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     KeepSiftApp(
+      compress: FakeCompressRepository(),
       storage: FakeStorage(summary ?? sampleSummary()),
       scan: FakeScanRepository(),
       permissions: permissions,

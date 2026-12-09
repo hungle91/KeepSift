@@ -1310,6 +1310,172 @@ class AppLocalizationsTr extends AppLocalizations {
   String get compressStartFailed => 'Sıkıştırma başlatılamadı. Tekrar dene.';
 
   @override
+  String get compressRunTitle => 'Sıkıştırılıyor';
+
+  @override
+  String compressProgress(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$doneString / $totalString';
+  }
+
+  @override
+  String get compressPreparing => 'Hazırlanıyor';
+
+  @override
+  String get compressProgressLabel => 'Sıkıştırma ilerlemesi';
+
+  @override
+  String compressResultDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sıkıştırılmış kopya oluşturuldu',
+      one: '$count sıkıştırılmış kopya oluşturuldu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compressResultSavedIn => 'Pictures/KeepSift klasörüne kaydedildi.';
+
+  @override
+  String compressResultPartial(int done, int skipped) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done fotoğraf sıkıştırıldı, ',
+      one: '$done fotoğraf sıkıştırıldı, ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      skipped,
+      locale: localeName,
+      other: '$skipped fotoğraf atlandı',
+      one: '$skipped fotoğraf atlandı',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String compressResultUnreadable(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fotoğraf okunamadı.',
+      one: '$count fotoğraf okunamadı.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compressResultNoGain(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count fotoğraf zaten yeterince küçük; sıkıştırmak daha fazla yer kazandırmaz.',
+      one:
+          '$count fotoğraf zaten yeterince küçük; sıkıştırmak daha fazla yer kazandırmaz.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compressResultStopped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fotoğraftan sonra durduruldu',
+      one: '$count fotoğraftan sonra durduruldu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compressResultNoSpace(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fotoğraftan sonra yer kalmadı',
+      one: '$count fotoğraftan sonra yer kalmadı',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compressResultKept(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Oluşturulan $count kopya saklanıyor.',
+      one: 'Oluşturulan kopya saklanıyor.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compressResultNoSpaceHint =>
+      'Orijinalleri çöp kutusuna taşı, ardından yer açmak için kalıcı olarak sil.';
+
+  @override
+  String get compressResultNoAccess => 'Fotoğraf erişimi geri alındı.';
+
+  @override
+  String get compressResultFailed => 'Sıkıştırma sırasında bir sorun oluştu.';
+
+  @override
+  String get compressResultOriginals => 'Orijinaller, değişmedi';
+
+  @override
+  String get compressResultCopies => 'Yeni kopyalar';
+
+  @override
+  String compressResultExtra(String size) {
+    return 'Telefonun artık $size fazla yer kullanıyor. Kullanılan alan ancak orijinaller kalıcı olarak silinince azalır.';
+  }
+
+  @override
+  String get compressTrashOriginalsButton => 'Orijinalleri çöp kutusuna taşı';
+
+  @override
+  String get compressKeepOriginalsButton => 'Orijinalleri sakla';
+
+  @override
+  String get compressCopiesGone =>
+      'Sıkıştırılmış kopyalar yok veya değişmiş, bu yüzden orijinaller kalıyor.';
+
+  @override
+  String get compressNoSpaceTitle => 'Kopyalar için yeterli yer yok';
+
+  @override
+  String get compressNoSpaceBody =>
+      'Orijinallerine dokunulmadı. Biraz yer aç ve tekrar dene.';
+
+  @override
+  String get compressFailedTitle => 'Fotoğraflar sıkıştırılamadı';
+
+  @override
+  String get compressFailedBody =>
+      'Orijinallerine dokunulmadı. Hiç kopya oluşturulmadı.';
+
+  @override
+  String get compressNoAccessBody =>
+      'Fotoğraf erişimi geri alındı. Orijinallerine dokunulmadı.';
+
+  @override
+  String get compressAllSmallTitle => 'Fotoğraflar zaten yeterince küçük';
+
+  @override
+  String get compressAllSmallBody =>
+      'Sıkıştırmak yer kazandırmayacağı için kopya oluşturulmadı. Orijinallerine dokunulmadı.';
+
+  @override
   String get homeToolsTitle => 'Araçlar';
 
   @override

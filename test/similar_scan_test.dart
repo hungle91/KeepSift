@@ -16,6 +16,7 @@ import 'support/fake_media.dart';
 import 'support/fake_permissions.dart';
 import 'support/fake_scan.dart';
 import 'support/fake_storage.dart';
+import 'support/fake_compress.dart';
 
 late FakeScanRepository scan;
 late FakeCleanupRepository cleanup;
@@ -68,6 +69,7 @@ Future<void> openResults(
   }
   await tester.pumpWidget(
     KeepSiftApp(
+      compress: FakeCompressRepository(),
       storage: FakeStorage(),
       scan: scan,
       media: media,

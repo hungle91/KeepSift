@@ -7,10 +7,12 @@ import '../data/compress_repository.dart';
 import '../data/core_api.g.dart';
 import '../data/permission_repository.dart';
 import '../l10n/app_localizations.dart';
+import '../logic/compress_run_view_model.dart';
 import '../logic/compress_view_model.dart';
 import '../logic/format_size.dart';
 import '../logic/media_permission_view_model.dart';
 import '../logic/scan_view_model.dart';
+import 'compress_run_screen.dart';
 import 'media_thumb.dart';
 import 'skeleton.dart';
 import 'state_view.dart';
@@ -50,10 +52,15 @@ class _CompressView extends StatefulWidget {
 
 class _CompressViewState extends State<_CompressView>
     with WidgetsBindingObserver {
+  late final CompressRunViewModel _run;
+  late bool _wasRunning;
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _run = context.read<CompressRunViewModel>()..addListener(_onRun);
+    _wasRunning = _run.running;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) unawaited(context.read<CompressViewModel>().open(ask: true));
     });
@@ -67,9 +74,17 @@ class _CompressViewState extends State<_CompressView>
     }
   }
 
+  // Photos just compressed move to Compressed, wherever the user watched the run from.
+  void _onRun() {
+    final ended = _wasRunning && !_run.running;
+    _wasRunning = _run.running;
+    if (ended) unawaited(context.read<CompressViewModel>().refresh());
+  }
+
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _run.removeListener(_onRun);
     super.dispose();
   }
 
@@ -340,10 +355,10 @@ class _Actions extends StatelessWidget {
     final navigator = Navigator.of(context);
     final messenger = ScaffoldMessenger.of(context);
     final l10n = AppLocalizations.of(context);
-    switch (await model.start()) {
+    final run = context.read<CompressRunViewModel>();
+    switch (await run.start(model.selectedIds, model.level)) {
       case StartResult.started:
-        await navigator.push(CompressRunScreen.page());
-        unawaited(model.refresh());
+        unawaited(navigator.push(CompressRunScreen.page()));
       case StartResult.busy:
         messenger.showSnackBar(SnackBar(content: Text(l10n.compressBusy)));
       case StartResult.failed:
@@ -415,23 +430,4 @@ class _Actions extends StatelessWidget {
       ),
     );
   }
-}
-
-/// Stands in for S13 (#95) until it exists: compression already runs when this opens.
-class CompressRunScreen extends StatelessWidget {
-  const CompressRunScreen({super.key});
-
-  static Route<void> page() => MaterialPageRoute(
-    settings: const RouteSettings(name: 'compress-run'),
-    builder: (_) => const CompressRunScreen(),
-  );
-
-  @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: Text(AppLocalizations.of(context).compressTitle)),
-    body: const Padding(
-      padding: EdgeInsets.all(Space.s16),
-      child: LinearProgressIndicator(),
-    ),
-  );
 }

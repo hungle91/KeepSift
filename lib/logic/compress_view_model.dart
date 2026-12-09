@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
 
 import '../data/compress_repository.dart';
 import '../data/core_api.g.dart';
@@ -15,8 +14,6 @@ enum CompressTab { notCompressed, compressed }
 enum CompressStatus { loading, failed, ready }
 
 enum EstimateState { none, loading, ready, failed }
-
-enum StartResult { started, busy, failed }
 
 /// S12 (SCREENS S12): the photos worth compressing and those already compressed,
 /// a page at a time, the level, the picked photos and the estimate for them.
@@ -268,18 +265,6 @@ class CompressViewModel extends ChangeNotifier {
     _estimate = result;
     estimateState = next;
     _notify();
-  }
-
-  /// The "Compress N photos" button. Progress and the end are S13's.
-  Future<StartResult> start() async {
-    try {
-      await _repository.start(selectedIds, level);
-      return StartResult.started;
-    } on PlatformException catch (e) {
-      return e.code == 'busy' ? StartResult.busy : StartResult.failed;
-    } catch (_) {
-      return StartResult.failed;
-    }
   }
 
   void _notify() {

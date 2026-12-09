@@ -22,6 +22,7 @@ import 'support/fake_permissions.dart';
 import 'support/fake_scan.dart';
 import 'support/fake_storage.dart';
 import 'support/lifecycle.dart';
+import 'support/fake_compress.dart';
 
 final en = lookupAppLocalizations(const Locale('en'));
 
@@ -52,6 +53,7 @@ Future<void> openCategory(
   final l10n = lookupAppLocalizations(locale);
   await tester.pumpWidget(
     KeepSiftApp(
+      compress: FakeCompressRepository(),
       storage: storage ?? FakeStorage(),
       scan: FakeScanRepository(),
       media: media ?? FakeMediaRepository(),

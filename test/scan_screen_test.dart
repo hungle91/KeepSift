@@ -9,6 +9,7 @@ import 'support/lifecycle.dart';
 import 'support/fake_media.dart';
 import 'support/fake_scan.dart';
 import 'support/fake_storage.dart';
+import 'support/fake_compress.dart';
 
 const notifyNote =
     'You can leave this screen. The scan keeps running and shows in a notification.';
@@ -34,6 +35,7 @@ Future<void> openScan(
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     KeepSiftApp(
+      compress: FakeCompressRepository(),
       storage: FakeStorage(),
       scan: scan,
       media: FakeMediaRepository(),
@@ -436,6 +438,7 @@ void main() {
     final scan = FakeScanRepository()..openRequest = true;
     await tester.pumpWidget(
       KeepSiftApp(
+        compress: FakeCompressRepository(),
         storage: FakeStorage(),
         scan: scan,
         permissions: FakePermissions(),

@@ -15,6 +15,7 @@ import '../logic/format_size.dart';
 import '../logic/results_view_model.dart';
 import 'app_shell.dart';
 import 'category_screen.dart';
+import 'compress_screen.dart';
 import 'result_summary.dart';
 import 'results_screen.dart';
 import 'scan_screen.dart';
@@ -74,7 +75,31 @@ Future<void> runCategoryCleanup(
   );
 }
 
-Future<void> _runCleanup(
+/// Moves the originals of S13 whose copies native found intact to the trash
+/// (SCREENS S13). They may sit in a group of S04 or in the photos of S07, so
+/// both drop them. Undo returns to S12. True once the first dialog is agreed.
+Future<bool> runCompressCleanup(
+  BuildContext context, {
+  required List<int> ids,
+  required int bytes,
+}) {
+  final results = context.read<ResultsViewModel>();
+  final photos = context.read<CategoryViewModels?>()?.image;
+  return _runCleanup(
+    context,
+    CleanupAction.trash,
+    ids: ids,
+    bytes: bytes,
+    onRemoved: (ids) {
+      results.removeItems(ids);
+      photos?.removeItems(ids);
+    },
+    onRestored: (_) => unawaited(results.reload()),
+    undone: CompressScreen.page,
+  );
+}
+
+Future<bool> _runCleanup(
   BuildContext context,
   CleanupAction action, {
   required List<int> ids,
@@ -120,12 +145,13 @@ Future<void> _runCleanup(
         (route) => route.isFirst,
       ),
     );
-    return;
+    return true;
   }
   cleanup.dispose();
   if (start == CleanupStart.failed) {
     messenger.showSnackBar(SnackBar(content: Text(failed)));
   }
+  return false;
 }
 
 /// S09 (SCREENS S09). Back and "Done" return to Home, never to the list the
@@ -281,8 +307,16 @@ class _Result extends StatelessWidget {
                   ),
                 ),
                 ResultSummary(
-                  freedBytes: delete ? model.doneBytes : 0,
-                  heldBytes: delete ? 0 : model.doneBytes,
+                  figures: [
+                    (
+                      bytes: delete ? model.doneBytes : 0,
+                      label: l10n.cleanupFreedNow,
+                    ),
+                    (
+                      bytes: delete ? 0 : model.doneBytes,
+                      label: l10n.cleanupHeldInTrash,
+                    ),
+                  ],
                 ),
               ],
             ),

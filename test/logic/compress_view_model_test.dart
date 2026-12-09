@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:keepsift/data/core_api.g.dart';
 import 'package:keepsift/logic/compress_view_model.dart';
@@ -185,26 +184,6 @@ void main() {
     expect(model.selectedIds, isEmpty);
     expect(model.estimateState, EstimateState.none);
   });
-
-  test(
-    'start sends the picked ids and level, and names why it failed',
-    () async {
-      await model.open();
-      model
-        ..setLevel(CompressLevel.safe)
-        ..toggle(2)
-        ..toggle(1);
-
-      expect(await model.start(), StartResult.started);
-      expect(repository.started.single.$1, [1, 2]);
-      expect(repository.started.single.$2, CompressLevel.safe);
-
-      repository.startError = PlatformException(code: 'busy');
-      expect(await model.start(), StartResult.busy);
-      repository.startError = PlatformException(code: 'other');
-      expect(await model.start(), StartResult.failed);
-    },
-  );
 
   test('a page that began before a refresh is dropped', () async {
     await model.open();

@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'support/fake_permissions.dart';
 import 'support/fake_scan.dart';
 import 'support/fake_storage.dart';
+import 'support/fake_compress.dart';
 
 final scanButton = find.widgetWithText(FilledButton, 'Scan');
 final viewProgress = find.widgetWithText(FilledButton, 'View progress');
@@ -29,6 +30,7 @@ Future<FakeScanRepository> pumpHome(
   final scan = FakeScanRepository(stored: stored)..openRequest = openRequest;
   await tester.pumpWidget(
     KeepSiftApp(
+      compress: FakeCompressRepository(),
       storage: FakeStorage(),
       scan: scan,
       permissions: FakePermissions(),

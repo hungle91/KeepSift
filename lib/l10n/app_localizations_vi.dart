@@ -1253,6 +1253,162 @@ class AppLocalizationsVi extends AppLocalizations {
   String get compressStartFailed => 'Không bắt đầu nén được. Hãy thử lại.';
 
   @override
+  String get compressRunTitle => 'Đang nén';
+
+  @override
+  String compressProgress(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$doneString / $totalString';
+  }
+
+  @override
+  String get compressPreparing => 'Đang chuẩn bị';
+
+  @override
+  String get compressProgressLabel => 'Tiến trình nén';
+
+  @override
+  String compressResultDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Đã tạo $count bản nén',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compressResultSavedIn => 'Lưu ở Pictures/KeepSift.';
+
+  @override
+  String compressResultPartial(int done, int skipped) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: 'Nén được $done ảnh, ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      skipped,
+      locale: localeName,
+      other: '$skipped ảnh bị bỏ qua',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String compressResultUnreadable(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ảnh không đọc được.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compressResultNoGain(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ảnh đã đủ nhỏ, nén không giảm thêm.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compressResultStopped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Đã dừng sau $count ảnh',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compressResultNoSpace(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Hết chỗ sau $count ảnh',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compressResultKept(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bản nén đã tạo được giữ lại.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compressResultNoSpaceHint =>
+      'Chuyển ảnh gốc vào thùng rác rồi xoá vĩnh viễn để có thêm chỗ.';
+
+  @override
+  String get compressResultNoAccess => 'Quyền truy cập ảnh đã bị thu hồi.';
+
+  @override
+  String get compressResultFailed => 'Có lỗi xảy ra khi nén.';
+
+  @override
+  String get compressResultOriginals => 'Ảnh gốc, còn nguyên';
+
+  @override
+  String get compressResultCopies => 'Bản nén mới';
+
+  @override
+  String compressResultExtra(String size) {
+    return 'Hiện máy dùng thêm $size. Dung lượng chỉ giảm sau khi ảnh gốc bị xoá vĩnh viễn.';
+  }
+
+  @override
+  String get compressTrashOriginalsButton => 'Chuyển ảnh gốc vào thùng rác';
+
+  @override
+  String get compressKeepOriginalsButton => 'Giữ ảnh gốc';
+
+  @override
+  String get compressCopiesGone =>
+      'Bản nén đã mất hoặc bị thay đổi nên ảnh gốc được giữ lại.';
+
+  @override
+  String get compressNoSpaceTitle => 'Không đủ chỗ để ghi bản nén';
+
+  @override
+  String get compressNoSpaceBody =>
+      'Ảnh gốc còn nguyên. Giải phóng thêm dung lượng rồi thử lại.';
+
+  @override
+  String get compressFailedTitle => 'Không nén được ảnh';
+
+  @override
+  String get compressFailedBody =>
+      'Ảnh gốc còn nguyên. Chưa có bản nén nào được tạo.';
+
+  @override
+  String get compressNoAccessBody =>
+      'Quyền truy cập ảnh đã bị thu hồi. Ảnh gốc còn nguyên.';
+
+  @override
+  String get compressAllSmallTitle => 'Ảnh đã đủ nhỏ';
+
+  @override
+  String get compressAllSmallBody =>
+      'Nén không giảm thêm dung lượng nên không tạo bản nén. Ảnh gốc còn nguyên.';
+
+  @override
   String get homeToolsTitle => 'Công cụ';
 
   @override

@@ -1306,6 +1306,172 @@ class AppLocalizationsHi extends AppLocalizations {
       'कंप्रेस करना शुरू नहीं हो सका। फिर कोशिश करें।';
 
   @override
+  String get compressRunTitle => 'कंप्रेस हो रहा है';
+
+  @override
+  String compressProgress(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$doneString / $totalString';
+  }
+
+  @override
+  String get compressPreparing => 'तैयारी हो रही है';
+
+  @override
+  String get compressProgressLabel => 'कंप्रेस होने की प्रगति';
+
+  @override
+  String compressResultDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count कंप्रेस की गई कॉपियाँ बनीं',
+      one: '$count कंप्रेस की गई कॉपी बनी',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compressResultSavedIn => 'Pictures/KeepSift में सेव की गईं।';
+
+  @override
+  String compressResultPartial(int done, int skipped) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done फ़ोटो कंप्रेस हुईं, ',
+      one: '$done फ़ोटो कंप्रेस हुई, ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      skipped,
+      locale: localeName,
+      other: '$skipped छोड़ी गईं',
+      one: '$skipped छोड़ी गई',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String compressResultUnreadable(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count फ़ोटो पढ़ी नहीं जा सकीं।',
+      one: '$count फ़ोटो पढ़ी नहीं जा सकी।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compressResultNoGain(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count फ़ोटो पहले से काफ़ी छोटी हैं; कंप्रेस करने से और जगह नहीं बचेगी।',
+      one:
+          '$count फ़ोटो पहले से काफ़ी छोटी है; कंप्रेस करने से और जगह नहीं बचेगी।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compressResultStopped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count फ़ोटो के बाद रुक गया',
+      one: '$count फ़ोटो के बाद रुक गया',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compressResultNoSpace(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count फ़ोटो के बाद जगह खत्म हो गई',
+      one: '$count फ़ोटो के बाद जगह खत्म हो गई',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compressResultKept(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'बनी हुई $count कॉपियाँ रखी गई हैं।',
+      one: 'बनी हुई कॉपी रखी गई है।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compressResultNoSpaceHint =>
+      'मूल फ़ोटो ट्रैश में भेजें, फिर जगह बनाने के लिए उन्हें हमेशा के लिए हटाएँ।';
+
+  @override
+  String get compressResultNoAccess => 'फ़ोटो देखने की अनुमति हटा दी गई।';
+
+  @override
+  String get compressResultFailed => 'कंप्रेस करते समय कुछ गड़बड़ हो गई।';
+
+  @override
+  String get compressResultOriginals => 'मूल फ़ोटो, बिना बदलाव';
+
+  @override
+  String get compressResultCopies => 'नई कॉपियाँ';
+
+  @override
+  String compressResultExtra(String size) {
+    return 'आपका फ़ोन अब $size ज़्यादा जगह इस्तेमाल कर रहा है। जगह तभी खाली होगी जब मूल फ़ोटो हमेशा के लिए हटाई जाएँगी।';
+  }
+
+  @override
+  String get compressTrashOriginalsButton => 'मूल फ़ोटो ट्रैश में भेजें';
+
+  @override
+  String get compressKeepOriginalsButton => 'मूल फ़ोटो रखें';
+
+  @override
+  String get compressCopiesGone =>
+      'कंप्रेस की गई कॉपियाँ नहीं मिलीं या बदल गईं, इसलिए मूल फ़ोटो रहेंगी।';
+
+  @override
+  String get compressNoSpaceTitle => 'कॉपियों के लिए जगह काफ़ी नहीं है';
+
+  @override
+  String get compressNoSpaceBody =>
+      'आपकी मूल फ़ोटो जैसी थीं वैसी ही हैं। कुछ जगह खाली करें, फिर कोशिश करें।';
+
+  @override
+  String get compressFailedTitle => 'फ़ोटो कंप्रेस नहीं की जा सकीं';
+
+  @override
+  String get compressFailedBody =>
+      'आपकी मूल फ़ोटो जैसी थीं वैसी ही हैं। कोई कॉपी नहीं बनी।';
+
+  @override
+  String get compressNoAccessBody =>
+      'फ़ोटो देखने की अनुमति हटा दी गई। आपकी मूल फ़ोटो जैसी थीं वैसी ही हैं।';
+
+  @override
+  String get compressAllSmallTitle => 'फ़ोटो पहले से काफ़ी छोटी हैं';
+
+  @override
+  String get compressAllSmallBody =>
+      'कंप्रेस करने से जगह नहीं बचती, इसलिए कोई कॉपी नहीं बनी। आपकी मूल फ़ोटो जैसी थीं वैसी ही हैं।';
+
+  @override
   String get homeToolsTitle => 'टूल';
 
   @override

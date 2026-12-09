@@ -25,6 +25,7 @@ import 'logic/ads_service.dart';
 import 'logic/analytics.dart';
 import 'logic/app_languages.dart';
 import 'logic/category_view_model.dart';
+import 'logic/compress_run_view_model.dart';
 import 'logic/entitlement_view_model.dart';
 import 'logic/locale_view_model.dart';
 import 'logic/media_permission_view_model.dart';
@@ -181,6 +182,14 @@ class KeepSiftApp extends StatelessWidget {
                 ? settings?.similarThreshold
                 : null,
           )..load(),
+        ),
+        // Created by AppShell's first frame, so it hears a compression that
+        // ended while the app was away (SCREENS S13).
+        ChangeNotifierProvider(
+          create: (context) => CompressRunViewModel(
+            context.read<CompressRepository>(),
+            context.read<Analytics?>(),
+          ),
         ),
         // Lazy: read first when the Trash tab opens.
         ChangeNotifierProvider(

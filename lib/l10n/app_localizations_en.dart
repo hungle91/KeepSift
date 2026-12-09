@@ -1306,6 +1306,172 @@ class AppLocalizationsEn extends AppLocalizations {
   String get compressStartFailed => 'Could not start compressing. Try again.';
 
   @override
+  String get compressRunTitle => 'Compressing';
+
+  @override
+  String compressProgress(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$doneString / $totalString';
+  }
+
+  @override
+  String get compressPreparing => 'Getting ready';
+
+  @override
+  String get compressProgressLabel => 'Compression progress';
+
+  @override
+  String compressResultDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Made $count compressed copies',
+      one: 'Made $count compressed copy',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compressResultSavedIn => 'Saved in Pictures/KeepSift.';
+
+  @override
+  String compressResultPartial(int done, int skipped) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: 'Compressed $done photos, ',
+      one: 'Compressed $done photo, ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      skipped,
+      locale: localeName,
+      other: '$skipped skipped',
+      one: '$skipped skipped',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String compressResultUnreadable(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos could not be read.',
+      one: '$count photo could not be read.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compressResultNoGain(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count photos are already small enough; compressing saves nothing more.',
+      one:
+          '$count photo is already small enough; compressing saves nothing more.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compressResultStopped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Stopped after $count photos',
+      one: 'Stopped after $count photo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compressResultNoSpace(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Out of space after $count photos',
+      one: 'Out of space after $count photo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compressResultKept(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'The $count copies made are kept.',
+      one: 'The copy made is kept.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compressResultNoSpaceHint =>
+      'Move the originals to the trash, then delete them for good to make room.';
+
+  @override
+  String get compressResultNoAccess => 'Photo access was lost.';
+
+  @override
+  String get compressResultFailed => 'Something went wrong while compressing.';
+
+  @override
+  String get compressResultOriginals => 'Originals, untouched';
+
+  @override
+  String get compressResultCopies => 'New copies';
+
+  @override
+  String compressResultExtra(String size) {
+    return 'Your phone now uses $size more. Space goes down only once the originals are deleted for good.';
+  }
+
+  @override
+  String get compressTrashOriginalsButton => 'Move originals to trash';
+
+  @override
+  String get compressKeepOriginalsButton => 'Keep originals';
+
+  @override
+  String get compressCopiesGone =>
+      'The compressed copies are gone or changed, so the originals stay.';
+
+  @override
+  String get compressNoSpaceTitle => 'Not enough space for the copies';
+
+  @override
+  String get compressNoSpaceBody =>
+      'Your originals are untouched. Free up some space, then try again.';
+
+  @override
+  String get compressFailedTitle => 'Could not compress the photos';
+
+  @override
+  String get compressFailedBody =>
+      'Your originals are untouched. No copy was made.';
+
+  @override
+  String get compressNoAccessBody =>
+      'Photo access was lost. Your originals are untouched.';
+
+  @override
+  String get compressAllSmallTitle => 'Photos are already small enough';
+
+  @override
+  String get compressAllSmallBody =>
+      'Compressing them would not save space, so no copy was made. Your originals are untouched.';
+
+  @override
   String get homeToolsTitle => 'Tools';
 
   @override
@@ -2636,6 +2802,175 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
   @override
   String get compressStartFailed =>
       '[Çöûļð ñöţ šţåŕţ çöɱþŕéššîñĝ. Ţŕý åĝåîñ.~~~~~~~~~~~~]';
+
+  @override
+  String get compressRunTitle => '[Çöɱþŕéššîñĝ~~]';
+
+  @override
+  String compressProgress(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '[$doneString / $totalString]';
+  }
+
+  @override
+  String get compressPreparing => '[Ĝéţţîñĝ ŕéåðý~~~]';
+
+  @override
+  String get compressProgressLabel => '[Çöɱþŕéššîöñ þŕöĝŕéšš~~~~~]';
+
+  @override
+  String compressResultDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ṁåðé $count çöɱþŕéššéð çöþîéš',
+      one: 'Ṁåðé $count çöɱþŕéššéð çöþý',
+    );
+    return '[$_temp0~~~~~~~]';
+  }
+
+  @override
+  String get compressResultSavedIn => '[Šåṽéð îñ Þîçţûŕéš/ĶééþŠîƒţ.~~~~~~~~]';
+
+  @override
+  String compressResultPartial(int done, int skipped) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: 'Çöɱþŕéššéð $done þĥöţöš, ',
+      one: 'Çöɱþŕéššéð $done þĥöţö, ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      skipped,
+      locale: localeName,
+      other: '$skipped šķîþþéð',
+      one: '$skipped šķîþþéð',
+    );
+    return '[$_temp0$_temp1~~~~~~~~]';
+  }
+
+  @override
+  String compressResultUnreadable(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count þĥöţöš çöûļð ñöţ ƀé ŕéåð.',
+      one: '$count þĥöţö çöûļð ñöţ ƀé ŕéåð.',
+    );
+    return '[$_temp0~~~~~~~~]';
+  }
+
+  @override
+  String compressResultNoGain(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count þĥöţöš åŕé åļŕéåðý šɱåļļ éñöûĝĥ; çöɱþŕéššîñĝ šåṽéš ñöţĥîñĝ ɱöŕé.',
+      one:
+          '$count þĥöţö îš åļŕéåðý šɱåļļ éñöûĝĥ; çöɱþŕéššîñĝ šåṽéš ñöţĥîñĝ ɱöŕé.',
+    );
+    return '[$_temp0~~~~~~~~~~~~~~~~~~~~~]';
+  }
+
+  @override
+  String compressResultStopped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Šţöþþéð åƒţéŕ $count þĥöţöš',
+      one: 'Šţöþþéð åƒţéŕ $count þĥöţö',
+    );
+    return '[$_temp0~~~~~~]';
+  }
+
+  @override
+  String compressResultNoSpace(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Öûţ öƒ šþåçé åƒţéŕ $count þĥöţöš',
+      one: 'Öûţ öƒ šþåçé åƒţéŕ $count þĥöţö',
+    );
+    return '[$_temp0~~~~~~~~]';
+  }
+
+  @override
+  String compressResultKept(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ţĥé $count çöþîéš ɱåðé åŕé ķéþţ.',
+      one: 'Ţĥé çöþý ɱåðé îš ķéþţ.',
+    );
+    return '[$_temp0~~~~~~~~]';
+  }
+
+  @override
+  String get compressResultNoSpaceHint =>
+      '[Ṁöṽé ţĥé öŕîĝîñåļš ţö ţĥé ţŕåšĥ, ţĥéñ ðéļéţé ţĥéɱ ƒöŕ ĝööð ţö ɱåķé ŕööɱ.~~~~~~~~~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get compressResultNoAccess => '[Þĥöţö åççéšš ŵåš ļöšţ.~~~~~~]';
+
+  @override
+  String get compressResultFailed =>
+      '[Šöɱéţĥîñĝ ŵéñţ ŵŕöñĝ ŵĥîļé çöɱþŕéššîñĝ.~~~~~~~~~~~~]';
+
+  @override
+  String get compressResultOriginals => '[Öŕîĝîñåļš, ûñţöûçĥéð~~~~~]';
+
+  @override
+  String get compressResultCopies => '[Ñéŵ çöþîéš~~]';
+
+  @override
+  String compressResultExtra(String size) {
+    return '[Ýöûŕ þĥöñé ñöŵ ûšéš $size ɱöŕé. Šþåçé ĝöéš ðöŵñ öñļý öñçé ţĥé öŕîĝîñåļš åŕé ðéļéţéð ƒöŕ ĝööð.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]';
+  }
+
+  @override
+  String get compressTrashOriginalsButton => '[Ṁöṽé öŕîĝîñåļš ţö ţŕåšĥ~~~~~~~]';
+
+  @override
+  String get compressKeepOriginalsButton => '[Ķééþ öŕîĝîñåļš~~~]';
+
+  @override
+  String get compressCopiesGone =>
+      '[Ţĥé çöɱþŕéššéð çöþîéš åŕé ĝöñé öŕ çĥåñĝéð, šö ţĥé öŕîĝîñåļš šţåý.~~~~~~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get compressNoSpaceTitle =>
+      '[Ñöţ éñöûĝĥ šþåçé ƒöŕ ţĥé çöþîéš~~~~~~~~~]';
+
+  @override
+  String get compressNoSpaceBody =>
+      '[Ýöûŕ öŕîĝîñåļš åŕé ûñţöûçĥéð. Ƒŕéé ûþ šöɱé šþåçé, ţĥéñ ţŕý åĝåîñ.~~~~~~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get compressFailedTitle => '[Çöûļð ñöţ çöɱþŕéšš ţĥé þĥöţöš~~~~~~~~~]';
+
+  @override
+  String get compressFailedBody =>
+      '[Ýöûŕ öŕîĝîñåļš åŕé ûñţöûçĥéð. Ñö çöþý ŵåš ɱåðé.~~~~~~~~~~~~~~~]';
+
+  @override
+  String get compressNoAccessBody =>
+      '[Þĥöţö åççéšš ŵåš ļöšţ. Ýöûŕ öŕîĝîñåļš åŕé ûñţöûçĥéð.~~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get compressAllSmallTitle =>
+      '[Þĥöţöš åŕé åļŕéåðý šɱåļļ éñöûĝĥ~~~~~~~~~]';
+
+  @override
+  String get compressAllSmallBody =>
+      '[Çöɱþŕéššîñĝ ţĥéɱ ŵöûļð ñöţ šåṽé šþåçé, šö ñö çöþý ŵåš ɱåðé. Ýöûŕ öŕîĝîñåļš åŕé ûñţöûçĥéð.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]';
 
   @override
   String get homeToolsTitle => '[Ţööļš]';

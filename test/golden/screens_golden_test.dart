@@ -11,6 +11,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../cleanup_screen_test.dart' show trash;
+import '../compress_run_screen_test.dart' as run;
 import '../group_screen_test.dart' show openGroup;
 import '../home_screen_test.dart' show pumpHome;
 import '../pro_screen_test.dart' as pro;
@@ -18,6 +19,8 @@ import '../results_screen_test.dart' show openResults, threeGroups;
 import '../similar_scan_test.dart' show openSimilar;
 import '../support/fake_billing.dart';
 import '../support/fake_cleanup.dart';
+import '../support/fake_compress.dart';
+import '../support/fake_permissions.dart';
 import '../support/fake_scan.dart';
 import '../support/fake_storage.dart';
 import '../trash_screen_test.dart' show openTrash, trashed;
@@ -130,6 +133,20 @@ Future<void> _openPro(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
+Future<void> _openCompressResult(WidgetTester tester) async {
+  run.compress = FakeCompressRepository()..photos = photoList(3);
+  run.cleanup = FakeCleanupRepository();
+  run.permissions = FakePermissions();
+  await run.openRun(tester, size: _size);
+  await run.end(
+    tester,
+    finished([
+      samplePair(1, before: 60000000, after: 25000000),
+      samplePair(2, before: 36000000, after: 16000000),
+    ]),
+  );
+}
+
 final _screens = <String, _Open>{
   'S02_home': _openHome,
   'S04_results': _openResults,
@@ -137,6 +154,7 @@ final _screens = <String, _Open>{
   'S05_group': _openGroup,
   'S09_cleanup': _openCleanup,
   'S10_trash': _openTrash,
+  'S13_compress_result': _openCompressResult,
   'S16_pro': _openPro,
 };
 

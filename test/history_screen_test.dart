@@ -16,6 +16,7 @@ import 'support/fake_media.dart';
 import 'support/fake_permissions.dart';
 import 'support/fake_scan.dart';
 import 'support/fake_storage.dart';
+import 'support/fake_compress.dart';
 
 final en = lookupAppLocalizations(const Locale('en'));
 final _ts = DateTime(2026, 11, 12, 9).millisecondsSinceEpoch;
@@ -38,6 +39,7 @@ Future<void> openHistory(
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     KeepSiftApp(
+      compress: FakeCompressRepository(),
       storage: FakeStorage(),
       scan: FakeScanRepository(),
       media: FakeMediaRepository(),

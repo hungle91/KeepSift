@@ -1422,6 +1422,202 @@ class AppLocalizationsAr extends AppLocalizations {
   String get compressStartFailed => 'تعذّر بدء الضغط. حاول مرة أخرى.';
 
   @override
+  String get compressRunTitle => 'جارٍ الضغط';
+
+  @override
+  String compressProgress(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$doneString / $totalString';
+  }
+
+  @override
+  String get compressPreparing => 'جارٍ التحضير';
+
+  @override
+  String get compressProgressLabel => 'تقدّم الضغط';
+
+  @override
+  String compressResultDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تم إنشاء $count نسخة مضغوطة',
+      many: 'تم إنشاء $count نسخة مضغوطة',
+      few: 'تم إنشاء $count نسخ مضغوطة',
+      two: 'تم إنشاء نسختين مضغوطتين',
+      one: 'تم إنشاء نسخة مضغوطة واحدة',
+      zero: 'تم إنشاء $count نسخة مضغوطة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compressResultSavedIn => 'تم الحفظ في Pictures/KeepSift.';
+
+  @override
+  String compressResultPartial(int done, int skipped) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: 'تم ضغط $done صورة، ',
+      many: 'تم ضغط $done صورة، ',
+      few: 'تم ضغط $done صور، ',
+      two: 'تم ضغط صورتين، ',
+      one: 'تم ضغط صورة واحدة، ',
+      zero: 'تم ضغط $done صورة، ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      skipped,
+      locale: localeName,
+      other: 'وتم تخطي $skipped صورة',
+      many: 'وتم تخطي $skipped صورة',
+      few: 'وتم تخطي $skipped صور',
+      two: 'وتم تخطي صورتين',
+      one: 'وتم تخطي صورة واحدة',
+      zero: 'وتم تخطي $skipped صورة',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String compressResultUnreadable(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تعذّرت قراءة $count صورة.',
+      many: 'تعذّرت قراءة $count صورة.',
+      few: 'تعذّرت قراءة $count صور.',
+      two: 'تعذّرت قراءة صورتين.',
+      one: 'تعذّرت قراءة صورة واحدة.',
+      zero: 'تعذّرت قراءة $count صورة.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compressResultNoGain(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count صورة صغيرة بما يكفي بالفعل، ولن يوفّر الضغط مساحة أكبر.',
+      many: '$count صورة صغيرة بما يكفي بالفعل، ولن يوفّر الضغط مساحة أكبر.',
+      few: '$count صور صغيرة بما يكفي بالفعل، ولن يوفّر الضغط مساحة أكبر.',
+      two: 'صورتان صغيرتان بما يكفي بالفعل، ولن يوفّر الضغط مساحة أكبر.',
+      one: 'صورة واحدة صغيرة بما يكفي بالفعل، ولن يوفّر الضغط مساحة أكبر.',
+      zero: '$count صورة صغيرة بما يكفي بالفعل، ولن يوفّر الضغط مساحة أكبر.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compressResultStopped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'توقف بعد $count صورة',
+      many: 'توقف بعد $count صورة',
+      few: 'توقف بعد $count صور',
+      two: 'توقف بعد صورتين',
+      one: 'توقف بعد صورة واحدة',
+      zero: 'توقف بعد $count صورة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compressResultNoSpace(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'نفدت المساحة بعد $count صورة',
+      many: 'نفدت المساحة بعد $count صورة',
+      few: 'نفدت المساحة بعد $count صور',
+      two: 'نفدت المساحة بعد صورتين',
+      one: 'نفدت المساحة بعد صورة واحدة',
+      zero: 'نفدت المساحة بعد $count صورة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compressResultKept(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تم الاحتفاظ بـ $count نسخة أُنشئت.',
+      many: 'تم الاحتفاظ بـ $count نسخة أُنشئت.',
+      few: 'تم الاحتفاظ بـ $count نسخ أُنشئت.',
+      two: 'تم الاحتفاظ بالنسختين اللتين أُنشئتا.',
+      one: 'تم الاحتفاظ بالنسخة التي أُنشئت.',
+      zero: 'تم الاحتفاظ بـ $count نسخة أُنشئت.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compressResultNoSpaceHint =>
+      'انقل الصور الأصلية إلى المهملات، ثم احذفها نهائيًا لتوفير مساحة.';
+
+  @override
+  String get compressResultNoAccess => 'تمت إزالة إذن الوصول إلى الصور.';
+
+  @override
+  String get compressResultFailed => 'حدث خطأ أثناء الضغط.';
+
+  @override
+  String get compressResultOriginals => 'الصور الأصلية، دون تغيير';
+
+  @override
+  String get compressResultCopies => 'نسخ جديدة';
+
+  @override
+  String compressResultExtra(String size) {
+    return 'يستخدم هاتفك الآن $size إضافية. لا تقل المساحة المستخدمة إلا بعد حذف الصور الأصلية نهائيًا.';
+  }
+
+  @override
+  String get compressTrashOriginalsButton => 'نقل الصور الأصلية إلى المهملات';
+
+  @override
+  String get compressKeepOriginalsButton => 'الاحتفاظ بالصور الأصلية';
+
+  @override
+  String get compressCopiesGone =>
+      'النسخ المضغوطة مفقودة أو تغيّرت، لذا تبقى الصور الأصلية.';
+
+  @override
+  String get compressNoSpaceTitle => 'لا توجد مساحة كافية للنسخ';
+
+  @override
+  String get compressNoSpaceBody =>
+      'تبقى صورك الأصلية كما هي. وفّر بعض المساحة ثم حاول مرة أخرى.';
+
+  @override
+  String get compressFailedTitle => 'تعذّر ضغط الصور';
+
+  @override
+  String get compressFailedBody =>
+      'تبقى صورك الأصلية كما هي. لم تُنشأ أي نسخة.';
+
+  @override
+  String get compressNoAccessBody =>
+      'تمت إزالة إذن الوصول إلى الصور. تبقى صورك الأصلية كما هي.';
+
+  @override
+  String get compressAllSmallTitle => 'الصور صغيرة بما يكفي بالفعل';
+
+  @override
+  String get compressAllSmallBody =>
+      'لن يوفّر الضغط أي مساحة، لذا لم تُنشأ أي نسخة. تبقى صورك الأصلية كما هي.';
+
+  @override
   String get homeToolsTitle => 'الأدوات';
 
   @override

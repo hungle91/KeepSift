@@ -4,6 +4,7 @@ import 'package:keepsift/main.dart';
 
 import 'support/fake_permissions.dart';
 import 'support/fake_storage.dart';
+import 'support/fake_compress.dart';
 
 void main() {
   testWidgets('unsupported locale falls back to English', (tester) async {
@@ -11,7 +12,11 @@ void main() {
     addTearDown(tester.platformDispatcher.clearLocalesTestValue);
 
     await tester.pumpWidget(
-      KeepSiftApp(storage: FakeStorage(), permissions: FakePermissions()),
+      KeepSiftApp(
+        compress: FakeCompressRepository(),
+        storage: FakeStorage(),
+        permissions: FakePermissions(),
+      ),
     );
     await tester.pump();
 
@@ -23,7 +28,11 @@ void main() {
     addTearDown(tester.platformDispatcher.clearLocalesTestValue);
 
     await tester.pumpWidget(
-      KeepSiftApp(storage: FakeStorage(), permissions: FakePermissions()),
+      KeepSiftApp(
+        compress: FakeCompressRepository(),
+        storage: FakeStorage(),
+        permissions: FakePermissions(),
+      ),
     );
     await tester.pump();
 
@@ -36,7 +45,11 @@ void main() {
     addTearDown(tester.platformDispatcher.clearLocalesTestValue);
 
     await tester.pumpWidget(
-      KeepSiftApp(storage: FakeStorage(), permissions: FakePermissions()),
+      KeepSiftApp(
+        compress: FakeCompressRepository(),
+        storage: FakeStorage(),
+        permissions: FakePermissions(),
+      ),
     );
     await tester.pump();
 
@@ -64,7 +77,11 @@ void main() {
       addTearDown(tester.platformDispatcher.clearLocalesTestValue);
 
       await tester.pumpWidget(
-        KeepSiftApp(storage: FakeStorage(), permissions: FakePermissions()),
+        KeepSiftApp(
+          compress: FakeCompressRepository(),
+          storage: FakeStorage(),
+          permissions: FakePermissions(),
+        ),
       );
       await tester.pump();
 
@@ -82,7 +99,11 @@ void main() {
     addTearDown(tester.platformDispatcher.clearLocalesTestValue);
 
     await tester.pumpWidget(
-      KeepSiftApp(storage: FakeStorage(), permissions: FakePermissions()),
+      KeepSiftApp(
+        compress: FakeCompressRepository(),
+        storage: FakeStorage(),
+        permissions: FakePermissions(),
+      ),
     );
     await tester.pump();
 

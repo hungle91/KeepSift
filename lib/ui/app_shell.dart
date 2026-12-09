@@ -5,8 +5,10 @@ import 'package:provider/provider.dart';
 
 import '../l10n/app_localizations.dart';
 import '../logic/ads_service.dart';
+import '../logic/compress_run_view_model.dart';
 import '../logic/scan_view_model.dart';
 import '../logic/trash_view_model.dart';
+import 'compress_run_screen.dart';
 import 'home_screen.dart';
 import 'scan_screen.dart';
 import 'settings_screen.dart';
@@ -50,6 +52,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
     WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _openScanIfAsked();
+      _openCompressIfAsked();
       // UMP only once S02 shows, never over S01 or the permission dialog (§7.1).
       unawaited(context.read<AdsService?>()?.start());
     });
@@ -66,6 +69,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state != AppLifecycleState.resumed) return;
     _openScanIfAsked();
+    _openCompressIfAsked();
     if (_tab == AppShell.trashTab) _readTrash();
   }
 
@@ -85,6 +89,21 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
       return true;
     });
     if (!scanOnTop) unawaited(navigator.push(ScanScreen.page()));
+  }
+
+  /// A tap on the compression notification (N04) opens S13, unless it is on top already.
+  Future<void> _openCompressIfAsked() async {
+    if (!await context.read<CompressRunViewModel>().takeOpenRequest() ||
+        !mounted) {
+      return;
+    }
+    final navigator = Navigator.of(context);
+    var onTop = false;
+    navigator.popUntil((route) {
+      onTop = CompressRunScreen.isPage(route);
+      return true;
+    });
+    if (!onTop) unawaited(navigator.push(CompressRunScreen.page()));
   }
 
   void _select(int tab) {

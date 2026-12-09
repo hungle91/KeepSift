@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import 'support/fake_permissions.dart';
 import 'support/fake_scan.dart';
 import 'support/fake_storage.dart';
+import 'support/fake_compress.dart';
 
 const noAccessTitle = 'No access to photos';
 const audioNote =
@@ -31,6 +32,7 @@ Future<void> pumpHome(
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     KeepSiftApp(
+      compress: FakeCompressRepository(),
       storage: FakeStorage(summary),
       scan: FakeScanRepository(),
       permissions: permissions,

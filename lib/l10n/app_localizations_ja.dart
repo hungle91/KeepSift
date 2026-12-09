@@ -1217,6 +1217,157 @@ class AppLocalizationsJa extends AppLocalizations {
   String get compressStartFailed => '圧縮を開始できませんでした。もう一度お試しください。';
 
   @override
+  String get compressRunTitle => '圧縮中';
+
+  @override
+  String compressProgress(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$doneString / $totalString';
+  }
+
+  @override
+  String get compressPreparing => '準備中';
+
+  @override
+  String get compressProgressLabel => '圧縮の進捗';
+
+  @override
+  String compressResultDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '圧縮したコピーを $count 枚作成しました',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compressResultSavedIn => 'Pictures/KeepSift に保存しました。';
+
+  @override
+  String compressResultPartial(int done, int skipped) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done 枚を圧縮、',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      skipped,
+      locale: localeName,
+      other: '$skipped 枚をスキップ',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String compressResultUnreadable(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 枚の写真を読み込めませんでした。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compressResultNoGain(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 枚はすでに十分小さく、圧縮してもこれ以上減りません。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compressResultStopped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 枚で停止しました',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compressResultNoSpace(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 枚で空き容量がなくなりました',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compressResultKept(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '作成したコピー $count 枚はそのまま残ります。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compressResultNoSpaceHint => '元の写真をゴミ箱へ移動してから完全に削除すると、空き容量が増えます。';
+
+  @override
+  String get compressResultNoAccess => '写真へのアクセスが取り消されました。';
+
+  @override
+  String get compressResultFailed => '圧縮中に問題が発生しました。';
+
+  @override
+  String get compressResultOriginals => '元の写真（変更なし）';
+
+  @override
+  String get compressResultCopies => '新しいコピー';
+
+  @override
+  String compressResultExtra(String size) {
+    return '現在 $size 多く使用しています。元の写真を完全に削除するまで、使用容量は減りません。';
+  }
+
+  @override
+  String get compressTrashOriginalsButton => '元の写真をゴミ箱へ移動';
+
+  @override
+  String get compressKeepOriginalsButton => '元の写真を残す';
+
+  @override
+  String get compressCopiesGone => '圧縮したコピーが見つからないか変更されたため、元の写真は残ります。';
+
+  @override
+  String get compressNoSpaceTitle => 'コピーを保存する空き容量がありません';
+
+  @override
+  String get compressNoSpaceBody => '元の写真はそのままです。空き容量を増やしてから、もう一度お試しください。';
+
+  @override
+  String get compressFailedTitle => '写真を圧縮できませんでした';
+
+  @override
+  String get compressFailedBody => '元の写真はそのままです。コピーは作成されていません。';
+
+  @override
+  String get compressNoAccessBody => '写真へのアクセスが取り消されました。元の写真はそのままです。';
+
+  @override
+  String get compressAllSmallTitle => '写真はすでに十分小さいサイズです';
+
+  @override
+  String get compressAllSmallBody =>
+      '圧縮しても容量が減らないため、コピーは作成されていません。元の写真はそのままです。';
+
+  @override
   String get homeToolsTitle => 'ツール';
 
   @override
