@@ -18,6 +18,7 @@ import com.xocami.keepsift.core.db.CompressedEntry
 import com.xocami.keepsift.core.FlutterError
 import com.xocami.keepsift.core.PigeonEventSink
 import com.xocami.keepsift.core.db.KeepSiftDatabase
+import com.xocami.keepsift.core.index.MediaIndexer
 import com.xocami.keepsift.core.scan.Scanner
 import java.util.concurrent.Executor
 import java.util.concurrent.Executors
@@ -123,6 +124,8 @@ class Compressor(
                     engine.run(ids, level, cancel, onProgress).also {
                         try {
                             compressed.upsert(it.pairs.toEntries(System.currentTimeMillis()))
+                            // A mark counts only for photos the index holds with the same size and date (§6), and a scan may not have seen these yet.
+                            if (it.pairs.isNotEmpty()) MediaIndexer(app, KeepSiftDatabase.get(app)).refresh()
                         } catch (e: Exception) {
                             Log.e(TAG, "recording the compressed pairs failed", e)
                         }
