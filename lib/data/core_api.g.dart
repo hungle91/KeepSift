@@ -114,6 +114,13 @@ enum CategoryKind { image, video, audio }
 
 enum CleanupKind { trash, deletePermanently, restore }
 
+/// The three compression levels of S12 (§5.5).
+enum CompressLevel { safe, balanced, max }
+
+/// Why a compression stopped. [noSpace]: less free space than the next photo
+/// needs, or a write ran out of it. [noAccess]: photo access is gone.
+enum CompressStop { completed, cancelled, noSpace, noAccess, failed }
+
 /// [notRequired]: Android before 13, where notifications need no permission.
 /// [permanentlyDenied]: the system no longer shows its dialog.
 enum NotificationPermission { granted, denied, permanentlyDenied, notRequired }
@@ -880,6 +887,291 @@ class ScanFailed extends ScanEvent {
   }
 }
 
+/// Photos S12 may compress, largest first. Continue after ([afterSize],
+/// [afterId]); both are null once there is nothing more. [items] can be
+/// shorter than asked, as motion photos are left out after the query.
+class CompressPage {
+  CompressPage({required this.items, this.afterSize, this.afterId});
+
+  List<MediaItem> items;
+
+  int? afterSize;
+
+  int? afterId;
+
+  List<Object?> _toList() {
+    return <Object?>[items, afterSize, afterId];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static CompressPage decode(Object result) {
+    result as List<Object?>;
+    return CompressPage(
+      items: (result[0]! as List<Object?>).cast<MediaItem>(),
+      afterSize: result[1] as int?,
+      afterId: result[2] as int?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! CompressPage || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(items, other.items) &&
+        _deepEquals(afterSize, other.afterSize) &&
+        _deepEquals(afterId, other.afterId);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'CompressPage(items: $items, afterSize: $afterSize, afterId: $afterId)';
+  }
+}
+
+/// [bytesAfter] is a guess from a few sample photos (§5.5).
+class CompressEstimate {
+  CompressEstimate({required this.bytesBefore, required this.bytesAfter});
+
+  int bytesBefore;
+
+  int bytesAfter;
+
+  List<Object?> _toList() {
+    return <Object?>[bytesBefore, bytesAfter];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static CompressEstimate decode(Object result) {
+    result as List<Object?>;
+    return CompressEstimate(
+      bytesBefore: result[0]! as int,
+      bytesAfter: result[1]! as int,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! CompressEstimate || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(bytesBefore, other.bytesBefore) &&
+        _deepEquals(bytesAfter, other.bytesAfter);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'CompressEstimate(bytesBefore: $bytesBefore, bytesAfter: $bytesAfter)';
+  }
+}
+
+/// An original and the compressed copy made from it, as MediaStore showed
+/// them once the copy was written. Dates are in seconds, as MediaStore keeps them.
+class CompressedPair {
+  CompressedPair({
+    required this.originalId,
+    required this.originalSize,
+    required this.originalDateModified,
+    required this.copyId,
+    required this.copySize,
+    required this.copyDateModified,
+  });
+
+  int originalId;
+
+  int originalSize;
+
+  int originalDateModified;
+
+  int copyId;
+
+  int copySize;
+
+  int copyDateModified;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      originalId,
+      originalSize,
+      originalDateModified,
+      copyId,
+      copySize,
+      copyDateModified,
+    ];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static CompressedPair decode(Object result) {
+    result as List<Object?>;
+    return CompressedPair(
+      originalId: result[0]! as int,
+      originalSize: result[1]! as int,
+      originalDateModified: result[2]! as int,
+      copyId: result[3]! as int,
+      copySize: result[4]! as int,
+      copyDateModified: result[5]! as int,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! CompressedPair || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(originalId, other.originalId) &&
+        _deepEquals(originalSize, other.originalSize) &&
+        _deepEquals(originalDateModified, other.originalDateModified) &&
+        _deepEquals(copyId, other.copyId) &&
+        _deepEquals(copySize, other.copySize) &&
+        _deepEquals(copyDateModified, other.copyDateModified);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'CompressedPair(originalId: $originalId, originalSize: $originalSize, originalDateModified: $originalDateModified, copyId: $copyId, copySize: $copySize, copyDateModified: $copyDateModified)';
+  }
+}
+
+/// Each compression ends with exactly one [CompressFinished].
+sealed class CompressEvent {}
+
+class CompressProgress extends CompressEvent {
+  CompressProgress({required this.done, required this.total});
+
+  int done;
+
+  int total;
+
+  List<Object?> _toList() {
+    return <Object?>[done, total];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static CompressProgress decode(Object result) {
+    result as List<Object?>;
+    return CompressProgress(done: result[0]! as int, total: result[1]! as int);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! CompressProgress || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(done, other.done) && _deepEquals(total, other.total);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'CompressProgress(done: $done, total: $total)';
+  }
+}
+
+/// [pairs] are kept whatever [stop] is. [noGain]: copies not smaller than
+/// 90% of their original, so not written. [unreadable]: photos gone or not
+/// readable.
+class CompressFinished extends CompressEvent {
+  CompressFinished({
+    required this.pairs,
+    required this.noGain,
+    required this.unreadable,
+    required this.stop,
+  });
+
+  List<CompressedPair> pairs;
+
+  int noGain;
+
+  int unreadable;
+
+  CompressStop stop;
+
+  List<Object?> _toList() {
+    return <Object?>[pairs, noGain, unreadable, stop];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static CompressFinished decode(Object result) {
+    result as List<Object?>;
+    return CompressFinished(
+      pairs: (result[0]! as List<Object?>).cast<CompressedPair>(),
+      noGain: result[1]! as int,
+      unreadable: result[2]! as int,
+      stop: result[3]! as CompressStop,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! CompressFinished || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(pairs, other.pairs) &&
+        _deepEquals(noGain, other.noGain) &&
+        _deepEquals(unreadable, other.unreadable) &&
+        _deepEquals(stop, other.stop);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'CompressFinished(pairs: $pairs, noGain: $noGain, unreadable: $unreadable, stop: $stop)';
+  }
+}
+
 class _PigeonCodec extends StandardMessageCodec {
   const _PigeonCodec();
   @override
@@ -905,50 +1197,71 @@ class _PigeonCodec extends StandardMessageCodec {
     } else if (value is CleanupKind) {
       buffer.putUint8(134);
       writeValue(buffer, value.index);
-    } else if (value is NotificationPermission) {
+    } else if (value is CompressLevel) {
       buffer.putUint8(135);
       writeValue(buffer, value.index);
-    } else if (value is MediaPermission) {
+    } else if (value is CompressStop) {
       buffer.putUint8(136);
       writeValue(buffer, value.index);
-    } else if (value is StorageSummary) {
+    } else if (value is NotificationPermission) {
       buffer.putUint8(137);
-      writeValue(buffer, value.encode());
-    } else if (value is DupGroup) {
+      writeValue(buffer, value.index);
+    } else if (value is MediaPermission) {
       buffer.putUint8(138);
-      writeValue(buffer, value.encode());
-    } else if (value is MediaItem) {
+      writeValue(buffer, value.index);
+    } else if (value is StorageSummary) {
       buffer.putUint8(139);
       writeValue(buffer, value.encode());
-    } else if (value is CategoryItem) {
+    } else if (value is DupGroup) {
       buffer.putUint8(140);
       writeValue(buffer, value.encode());
-    } else if (value is CategoryPage) {
+    } else if (value is MediaItem) {
       buffer.putUint8(141);
       writeValue(buffer, value.encode());
-    } else if (value is TrashItem) {
+    } else if (value is CategoryItem) {
       buffer.putUint8(142);
       writeValue(buffer, value.encode());
-    } else if (value is CleanupOutcome) {
+    } else if (value is CategoryPage) {
       buffer.putUint8(143);
       writeValue(buffer, value.encode());
-    } else if (value is CleanupEntry) {
+    } else if (value is TrashItem) {
       buffer.putUint8(144);
       writeValue(buffer, value.encode());
-    } else if (value is CleanupHistory) {
+    } else if (value is CleanupOutcome) {
       buffer.putUint8(145);
       writeValue(buffer, value.encode());
-    } else if (value is ScanProgress) {
+    } else if (value is CleanupEntry) {
       buffer.putUint8(146);
       writeValue(buffer, value.encode());
-    } else if (value is ScanResult) {
+    } else if (value is CleanupHistory) {
       buffer.putUint8(147);
       writeValue(buffer, value.encode());
-    } else if (value is ScanCancelled) {
+    } else if (value is ScanProgress) {
       buffer.putUint8(148);
       writeValue(buffer, value.encode());
-    } else if (value is ScanFailed) {
+    } else if (value is ScanResult) {
       buffer.putUint8(149);
+      writeValue(buffer, value.encode());
+    } else if (value is ScanCancelled) {
+      buffer.putUint8(150);
+      writeValue(buffer, value.encode());
+    } else if (value is ScanFailed) {
+      buffer.putUint8(151);
+      writeValue(buffer, value.encode());
+    } else if (value is CompressPage) {
+      buffer.putUint8(152);
+      writeValue(buffer, value.encode());
+    } else if (value is CompressEstimate) {
+      buffer.putUint8(153);
+      writeValue(buffer, value.encode());
+    } else if (value is CompressedPair) {
+      buffer.putUint8(154);
+      writeValue(buffer, value.encode());
+    } else if (value is CompressProgress) {
+      buffer.putUint8(155);
+      writeValue(buffer, value.encode());
+    } else if (value is CompressFinished) {
+      buffer.putUint8(156);
       writeValue(buffer, value.encode());
     } else {
       super.writeValue(buffer, value);
@@ -978,36 +1291,52 @@ class _PigeonCodec extends StandardMessageCodec {
         return value == null ? null : CleanupKind.values[value];
       case 135:
         final value = readValue(buffer) as int?;
-        return value == null ? null : NotificationPermission.values[value];
+        return value == null ? null : CompressLevel.values[value];
       case 136:
         final value = readValue(buffer) as int?;
-        return value == null ? null : MediaPermission.values[value];
+        return value == null ? null : CompressStop.values[value];
       case 137:
-        return StorageSummary.decode(readValue(buffer)!);
+        final value = readValue(buffer) as int?;
+        return value == null ? null : NotificationPermission.values[value];
       case 138:
-        return DupGroup.decode(readValue(buffer)!);
+        final value = readValue(buffer) as int?;
+        return value == null ? null : MediaPermission.values[value];
       case 139:
-        return MediaItem.decode(readValue(buffer)!);
+        return StorageSummary.decode(readValue(buffer)!);
       case 140:
-        return CategoryItem.decode(readValue(buffer)!);
+        return DupGroup.decode(readValue(buffer)!);
       case 141:
-        return CategoryPage.decode(readValue(buffer)!);
+        return MediaItem.decode(readValue(buffer)!);
       case 142:
-        return TrashItem.decode(readValue(buffer)!);
+        return CategoryItem.decode(readValue(buffer)!);
       case 143:
-        return CleanupOutcome.decode(readValue(buffer)!);
+        return CategoryPage.decode(readValue(buffer)!);
       case 144:
-        return CleanupEntry.decode(readValue(buffer)!);
+        return TrashItem.decode(readValue(buffer)!);
       case 145:
-        return CleanupHistory.decode(readValue(buffer)!);
+        return CleanupOutcome.decode(readValue(buffer)!);
       case 146:
-        return ScanProgress.decode(readValue(buffer)!);
+        return CleanupEntry.decode(readValue(buffer)!);
       case 147:
-        return ScanResult.decode(readValue(buffer)!);
+        return CleanupHistory.decode(readValue(buffer)!);
       case 148:
-        return ScanCancelled.decode(readValue(buffer)!);
+        return ScanProgress.decode(readValue(buffer)!);
       case 149:
+        return ScanResult.decode(readValue(buffer)!);
+      case 150:
+        return ScanCancelled.decode(readValue(buffer)!);
+      case 151:
         return ScanFailed.decode(readValue(buffer)!);
+      case 152:
+        return CompressPage.decode(readValue(buffer)!);
+      case 153:
+        return CompressEstimate.decode(readValue(buffer)!);
+      case 154:
+        return CompressedPair.decode(readValue(buffer)!);
+      case 155:
+        return CompressProgress.decode(readValue(buffer)!);
+      case 156:
+        return CompressFinished.decode(readValue(buffer)!);
       default:
         return super.readValueOfType(type, buffer);
     }
@@ -1053,8 +1382,8 @@ class CoreHostApi {
     return pigeonVar_replyValue! as StorageSummary;
   }
 
-  /// Throws `busy` while the previous scan has not stopped.
-  /// [maxHamming] is T of SYSTEM_DESIGN §5.3; native keeps it between 4 and 6.
+  /// Throws `busy` while the previous scan has not stopped, or while a
+  /// compression runs. [maxHamming] is T of SYSTEM_DESIGN §5.3; native keeps it between 4 and 6.
   Future<void> startScan(ScanMode mode, int maxHamming) async {
     final pigeonVar_channelName =
         'dev.flutter.pigeon.keepsift.CoreHostApi.startScan$pigeonVar_messageChannelSuffix';
@@ -1386,6 +1715,118 @@ class CoreHostApi {
     );
     return pigeonVar_replyValue! as String;
   }
+
+  /// Up to [limit] JPEG photos of at least 300 KB, outside Pictures/KeepSift/
+  /// and not motion photos, by size descending then id, after ([afterSize],
+  /// [afterId]); the first page when both are null (§5.5).
+  Future<CompressPage> compressCandidates(
+    int? afterSize,
+    int? afterId,
+    int limit,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.keepsift.CoreHostApi.compressCandidates$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[afterSize, afterId, limit],
+    );
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
+    return pigeonVar_replyValue! as CompressPage;
+  }
+
+  /// Before and after sizes of [ids] at [level], from a few of them compressed
+  /// in memory. Throws `unreadable` when no sample can be read.
+  Future<CompressEstimate> compressEstimate(
+    List<int> ids,
+    CompressLevel level,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.keepsift.CoreHostApi.compressEstimate$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[ids, level],
+    );
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
+    return pigeonVar_replyValue! as CompressEstimate;
+  }
+
+  /// Throws `busy` while a compression or a scan runs. Progress and the end
+  /// come through [CoreEventApi.compressEvents].
+  Future<void> startCompress(List<int> ids, CompressLevel level) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.keepsift.CoreHostApi.startCompress$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[ids, level],
+    );
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
+  }
+
+  /// Returns at once; the run ends with [CompressFinished] and
+  /// [CompressStop.cancelled].
+  Future<void> cancelCompress() async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.keepsift.CoreHostApi.cancelCompress$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
+  }
+
+  /// True once after a tap on the compression notification (N04), and only
+  /// while the compression still runs.
+  Future<bool> takeOpenCompressRequest() async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.keepsift.CoreHostApi.takeOpenCompressRequest$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
+    return pigeonVar_replyValue! as bool;
+  }
 }
 
 class PermissionHostApi {
@@ -1537,6 +1978,44 @@ class PermissionHostApi {
     return pigeonVar_replyValue! as NotificationPermission;
   }
 
+  /// Reading the location kept in photos, so a compressed copy keeps it (§9);
+  /// never [MediaPermission.limited].
+  Future<MediaPermission> mediaLocationPermission() async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.keepsift.PermissionHostApi.mediaLocationPermission$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
+    return pigeonVar_replyValue! as MediaPermission;
+  }
+
+  Future<MediaPermission> requestMediaLocationPermission() async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.keepsift.PermissionHostApi.requestMediaLocationPermission$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
+    return pigeonVar_replyValue! as MediaPermission;
+  }
+
   /// The system settings page of this app.
   Future<void> openAppSettings() async {
     final pigeonVar_channelName =
@@ -1574,5 +2053,26 @@ Stream<ScanEvent> scanEvents({String instanceName = ''}) {
   );
   return scanEventsChannel.receiveBroadcastStream().map((dynamic event) {
     return event as ScanEvent;
+  });
+}
+
+/// A new listener first gets the latest progress of a compression still running.
+///
+/// Returns a broadcast [Stream] of events from the `compressEvents` event channel.
+///
+/// Each call to this method creates a new [EventChannel], so it should
+/// not be called multiple times for the same `instanceName`. To deliver
+/// events to multiple listeners, call this method once and listen to the
+/// returned broadcast stream multiple times instead.
+Stream<CompressEvent> compressEvents({String instanceName = ''}) {
+  if (instanceName.isNotEmpty) {
+    instanceName = '.$instanceName';
+  }
+  final EventChannel compressEventsChannel = EventChannel(
+    'dev.flutter.pigeon.keepsift.CoreEventApi.compressEvents$instanceName',
+    pigeonMethodCodec,
+  );
+  return compressEventsChannel.receiveBroadcastStream().map((dynamic event) {
+    return event as CompressEvent;
   });
 }

@@ -18,6 +18,7 @@ import com.xocami.keepsift.core.ScanMode
 import com.xocami.keepsift.core.ScanProgress
 import com.xocami.keepsift.core.ScanResult
 import com.xocami.keepsift.core.ScanStage
+import com.xocami.keepsift.core.compress.Compressor
 import com.xocami.keepsift.core.db.KeepSiftDatabase
 import com.xocami.keepsift.core.duplicate.MAX_HAMMING
 import com.xocami.keepsift.core.duplicate.MIN_HAMMING
@@ -41,6 +42,7 @@ class Scanner(
     private val scan: (mode: ScanMode, maxHamming: Int, cancel: CancellationSignal, onProgress: (stage: ScanStage, done: Int, total: Int) -> Unit) -> ScanResult,
     private val stored: () -> ScanResult?,
     private val foreground: ScanForeground,
+    private val compressRunning: () -> Boolean = { false },
     private val worker: Executor = Executors.newSingleThreadExecutor(),
     private val now: () -> Long = SystemClock::elapsedRealtime,
 ) : ScanEventsStreamHandler() {
@@ -55,11 +57,12 @@ class Scanner(
     val progress get() = latest
 
     /**
-     * Throws `busy` while the previous scan, cancelled or not, has not ended. [maxHamming] is T of §5.3,
-     * kept within what the calibration allows.
+     * Throws `busy` while the previous scan, cancelled or not, has not ended, or while photos are being
+     * compressed (§5.5). [maxHamming] is T of §5.3, kept within what the calibration allows.
      */
     fun start(mode: ScanMode, maxHamming: Int = MAX_HAMMING) {
         if (running != null) throw FlutterError("busy", "The previous scan has not ended", null)
+        if (compressRunning()) throw FlutterError("busy", "Photos are being compressed", null)
         val cancel = CancellationSignal().also { running = it }
         foreground.start()
         worker.execute {
@@ -135,7 +138,7 @@ class Scanner(
                         ScanMode.FULL_LIBRARY -> full.run(cancel, maxHamming, onProgress)
                     }
                 }
-                Scanner(scan, { storedResult(db) }, ScanNotification(app))
+                Scanner(scan, { storedResult(db) }, ScanNotification(app), { Compressor.instance?.isRunning == true })
             }.also { instance = it }
         }
     }

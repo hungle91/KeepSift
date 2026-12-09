@@ -12,4 +12,8 @@
     <string name="scanNotificationTitle">写真をスキャン中</string>
     <string name="scanNotificationProgress">%1$s · %2$s / %3$s</string>
     <string name="scanNotificationChannel">スキャンの進捗</string>
+    <string name="compressNotificationTitle">写真を圧縮中</string>
+    <string name="compressNotificationProgress">%1$s / %2$s</string>
+    <string name="compressNotificationChannel">圧縮の進捗</string>
+    <string name="compressCancelButton">キャンセル</string>
 </resources>

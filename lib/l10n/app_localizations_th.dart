@@ -221,6 +221,20 @@ class AppLocalizationsTh extends AppLocalizations {
   String get scanNotificationChannel => 'ความคืบหน้าการสแกน';
 
   @override
+  String get compressNotificationTitle => 'กำลังบีบอัดรูปภาพ';
+
+  @override
+  String compressNotificationProgress(String done, String total) {
+    return '$done / $total';
+  }
+
+  @override
+  String get compressNotificationChannel => 'ความคืบหน้าการบีบอัด';
+
+  @override
+  String get compressCancelButton => 'ยกเลิก';
+
+  @override
   String get scanErrorTitle => 'การสแกนหยุดลง';
 
   @override

@@ -187,13 +187,76 @@ class ScanFailed extends ScanEvent {
   ScanFailure reason;
 }
 
+/// The three compression levels of S12 (§5.5).
+enum CompressLevel { safe, balanced, max }
+
+/// Why a compression stopped. [noSpace]: less free space than the next photo
+/// needs, or a write ran out of it. [noAccess]: photo access is gone.
+enum CompressStop { completed, cancelled, noSpace, noAccess, failed }
+
+/// Photos S12 may compress, largest first. Continue after ([afterSize],
+/// [afterId]); both are null once there is nothing more. [items] can be
+/// shorter than asked, as motion photos are left out after the query.
+class CompressPage {
+  CompressPage(this.items, this.afterSize, this.afterId);
+  List<MediaItem> items;
+  int? afterSize;
+  int? afterId;
+}
+
+/// [bytesAfter] is a guess from a few sample photos (§5.5).
+class CompressEstimate {
+  CompressEstimate(this.bytesBefore, this.bytesAfter);
+  int bytesBefore;
+  int bytesAfter;
+}
+
+/// An original and the compressed copy made from it, as MediaStore showed
+/// them once the copy was written. Dates are in seconds, as MediaStore keeps them.
+class CompressedPair {
+  CompressedPair(
+    this.originalId,
+    this.originalSize,
+    this.originalDateModified,
+    this.copyId,
+    this.copySize,
+    this.copyDateModified,
+  );
+  int originalId;
+  int originalSize;
+  int originalDateModified;
+  int copyId;
+  int copySize;
+  int copyDateModified;
+}
+
+/// Each compression ends with exactly one [CompressFinished].
+sealed class CompressEvent {}
+
+class CompressProgress extends CompressEvent {
+  CompressProgress(this.done, this.total);
+  int done;
+  int total;
+}
+
+/// [pairs] are kept whatever [stop] is. [noGain]: copies not smaller than
+/// 90% of their original, so not written. [unreadable]: photos gone or not
+/// readable.
+class CompressFinished extends CompressEvent {
+  CompressFinished(this.pairs, this.noGain, this.unreadable, this.stop);
+  List<CompressedPair> pairs;
+  int noGain;
+  int unreadable;
+  CompressStop stop;
+}
+
 @HostApi()
 abstract class CoreHostApi {
   @async
   StorageSummary getStorageSummary();
 
-  /// Throws `busy` while the previous scan has not stopped.
-  /// [maxHamming] is T of SYSTEM_DESIGN §5.3; native keeps it between 4 and 6.
+  /// Throws `busy` while the previous scan has not stopped, or while a
+  /// compression runs. [maxHamming] is T of SYSTEM_DESIGN §5.3; native keeps it between 4 and 6.
   void startScan(ScanMode mode, int maxHamming);
 
   /// Returns at once; the scan ends with [ScanCancelled].
@@ -263,6 +326,29 @@ abstract class CoreHostApi {
 
   /// `versionName (versionCode)`, for the translation report (§16.7).
   String appVersion();
+
+  /// Up to [limit] JPEG photos of at least 300 KB, outside Pictures/KeepSift/
+  /// and not motion photos, by size descending then id, after ([afterSize],
+  /// [afterId]); the first page when both are null (§5.5).
+  @async
+  CompressPage compressCandidates(int? afterSize, int? afterId, int limit);
+
+  /// Before and after sizes of [ids] at [level], from a few of them compressed
+  /// in memory. Throws `unreadable` when no sample can be read.
+  @async
+  CompressEstimate compressEstimate(List<int> ids, CompressLevel level);
+
+  /// Throws `busy` while a compression or a scan runs. Progress and the end
+  /// come through [CoreEventApi.compressEvents].
+  void startCompress(List<int> ids, CompressLevel level);
+
+  /// Returns at once; the run ends with [CompressFinished] and
+  /// [CompressStop.cancelled].
+  void cancelCompress();
+
+  /// True once after a tap on the compression notification (N04), and only
+  /// while the compression still runs.
+  bool takeOpenCompressRequest();
 }
 
 /// [notRequired]: Android before 13, where notifications need no permission.
@@ -298,6 +384,13 @@ abstract class PermissionHostApi {
   @async
   NotificationPermission requestNotificationPermission();
 
+  /// Reading the location kept in photos, so a compressed copy keeps it (§9);
+  /// never [MediaPermission.limited].
+  MediaPermission mediaLocationPermission();
+
+  @async
+  MediaPermission requestMediaLocationPermission();
+
   /// The system settings page of this app.
   void openAppSettings();
 }
@@ -306,4 +399,7 @@ abstract class PermissionHostApi {
 abstract class CoreEventApi {
   /// A new listener first gets the latest progress of a scan still running.
   ScanEvent scanEvents();
+
+  /// A new listener first gets the latest progress of a compression still running.
+  CompressEvent compressEvents();
 }

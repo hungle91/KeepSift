@@ -224,6 +224,20 @@ class AppLocalizationsId extends AppLocalizations {
   String get scanNotificationChannel => 'Progres pemindaian';
 
   @override
+  String get compressNotificationTitle => 'Mengompresi foto';
+
+  @override
+  String compressNotificationProgress(String done, String total) {
+    return '$done / $total';
+  }
+
+  @override
+  String get compressNotificationChannel => 'Progres kompresi';
+
+  @override
+  String get compressCancelButton => 'Batal';
+
+  @override
   String get scanErrorTitle => 'Pemindaian dihentikan';
 
   @override

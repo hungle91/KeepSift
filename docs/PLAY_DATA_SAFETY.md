@@ -12,14 +12,15 @@ Soạn ngày 2026-12-05 cho issue #14. Nguồn: SYSTEM_DESIGN.md §7.1, §9, §1
 | `READ_MEDIA_VISUAL_USER_SELECTED` (API 34+) | chế độ giới hạn | Có |
 | `READ_MEDIA_AUDIO` | danh mục âm thanh, chỉ xin khi mở | Có |
 | `READ_EXTERNAL_STORAGE` (`maxSdkVersion=32`) | như trên, cho Android 11–12 | Có |
-| `POST_NOTIFICATIONS` | quy tắc tự dọn, nhắc hằng tháng, tiến trình quét | Có |
-| `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_DATA_SYNC` | quét tiếp khi app ra nền (SD §10), xem mục 5 | Có |
+| `POST_NOTIFICATIONS` | quy tắc tự dọn, nhắc hằng tháng, tiến trình quét và nén | Có |
+| `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_DATA_SYNC` | quét và nén tiếp khi app ra nền (SD §5.5, §10), xem mục 5 | Có |
+| `ACCESS_MEDIA_LOCATION` | chép vị trí chụp từ ảnh gốc sang bản nén (SD §5.5, §9); chỉ xin khi mở S12 | Có (#92) |
 | `MANAGE_MEDIA` | quy tắc tự dọn không hộp thoại, tuỳ chọn `[HYP]` | Chưa |
 | `INTERNET`, `ACCESS_NETWORK_STATE`, `AD_ID`, `ACCESS_ADSERVICES_*`, `WAKE_LOCK` | ads, billing, analytics | Có, gộp từ `google_mobile_ads` và `connectivity_plus` |
 
 Thư viện Play Billing 9.1.0 (qua `in_app_purchase_android` 0.5.5) chỉ thêm `com.android.vending.BILLING` (đã thấy trong manifest gộp); việc gọi mạng do ứng dụng Play Store làm. WorkManager cũng gộp thêm quyền của nó, chưa xác minh `[HYP]`.
 
-Không xin: `ACCESS_MEDIA_LOCATION`, `MANAGE_EXTERNAL_STORAGE`, `QUERY_ALL_PACKAGES`, `PACKAGE_USAGE_STATS`, Accessibility, Notification Listener, vị trí, danh bạ, tài khoản.
+Không xin: `MANAGE_EXTERNAL_STORAGE`, `QUERY_ALL_PACKAGES`, `PACKAGE_USAGE_STATS`, Accessibility, Notification Listener, vị trí thiết bị (`ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`), danh bạ, tài khoản.
 
 ## 2. Giải trình quyền ảnh và video
 
@@ -83,7 +84,7 @@ Theo Google, "collect" là gửi dữ liệu ra khỏi thiết bị, kể cả d
 |---|---|
 | Photos, Videos, Audio files, Files and docs | Chỉ xử lý trên máy; ảnh và hash không rời thiết bị |
 | Tên file, đường dẫn, hash | Không gửi qua analytics hay crash log |
-| Vị trí EXIF | Không xin `ACCESS_MEDIA_LOCATION` |
+| Vị trí EXIF | Chỉ đọc trên máy để chép vào bản nén (`ACCESS_MEDIA_LOCATION`); không gửi đi, nên không tính là thu thập |
 | Financial info › Purchase history, payment info | Google Play xử lý thanh toán; app chỉ lưu quyền Pro trên máy. Sự kiện `purchase_success` tính vào App interactions. Tài liệu Data safety của Play Billing chưa đọc `[HYP]` |
 | Personal info, Contacts, Messages | App không đọc. Email "Báo lỗi bản dịch" do người dùng tự gửi bằng app email |
 

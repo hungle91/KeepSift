@@ -245,6 +245,20 @@ class AppLocalizationsHi extends AppLocalizations {
   String get scanNotificationChannel => 'स्कैन की प्रगति';
 
   @override
+  String get compressNotificationTitle => 'फ़ोटो कंप्रेस हो रही हैं';
+
+  @override
+  String compressNotificationProgress(String done, String total) {
+    return '$done / $total';
+  }
+
+  @override
+  String get compressNotificationChannel => 'कंप्रेस होने की प्रगति';
+
+  @override
+  String get compressCancelButton => 'रद्द करें';
+
+  @override
   String get scanErrorTitle => 'स्कैन रुक गया';
 
   @override

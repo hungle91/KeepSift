@@ -7,6 +7,7 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.ColorSpace
 import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.RectF
@@ -77,12 +78,51 @@ object TestMedia {
         }
     }
 
+    /**
+     * A grainy gradient, like a camera photo, saved at [quality] so a compression level can shrink it; [exif]
+     * tags are written into the file as given.
+     */
+    fun noisyJpeg(
+        width: Int,
+        height: Int,
+        seed: Int = 1,
+        quality: Int = 100,
+        exif: Map<String, String> = emptyMap(),
+        colorSpace: ColorSpace = ColorSpace.get(ColorSpace.Named.SRGB),
+    ): ByteArray {
+        val random = Random(seed)
+        val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888, false, colorSpace)
+        val row = IntArray(width)
+        for (y in 0 until height) {
+            for (x in 0 until width) {
+                val base = 60 + 120 * x / width
+                fun channel(offset: Int) = (base + offset + random.nextInt(-24, 25)).coerceIn(0, 255)
+                row[x] = Color.rgb(channel(0), channel(30 * y / height), channel(-20))
+            }
+            bitmap.setPixels(row, 0, width, 0, y, width, 1)
+        }
+        val file = File.createTempFile("photo", ".jpg", context.cacheDir)
+        try {
+            file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.JPEG, quality, it) }
+            if (exif.isNotEmpty()) {
+                ExifInterface(file.path).apply {
+                    exif.forEach(::setAttribute)
+                    saveAttributes()
+                }
+            }
+            return file.readBytes()
+        } finally {
+            file.delete()
+            bitmap.recycle()
+        }
+    }
+
     /** Owned by this app, so readable without any permission. */
-    fun appPhoto(name: String, bytes: ByteArray): Long {
+    fun appPhoto(name: String, bytes: ByteArray, mime: String = "image/jpeg"): Long {
         val resolver = context.contentResolver
         val values = ContentValues().apply {
             put(MediaStore.MediaColumns.DISPLAY_NAME, name)
-            put(MediaStore.MediaColumns.MIME_TYPE, "image/jpeg")
+            put(MediaStore.MediaColumns.MIME_TYPE, mime)
             put(MediaStore.MediaColumns.RELATIVE_PATH, FOLDER)
             put(MediaStore.MediaColumns.IS_PENDING, 1)
         }

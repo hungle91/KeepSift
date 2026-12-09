@@ -253,6 +253,20 @@ class AppLocalizationsFr extends AppLocalizations {
   String get scanNotificationChannel => 'Progression de l\'analyse';
 
   @override
+  String get compressNotificationTitle => 'Compression des photos';
+
+  @override
+  String compressNotificationProgress(String done, String total) {
+    return '$done / $total';
+  }
+
+  @override
+  String get compressNotificationChannel => 'Progression de la compression';
+
+  @override
+  String get compressCancelButton => 'Annuler';
+
+  @override
   String get scanErrorTitle => 'Analyse interrompue';
 
   @override

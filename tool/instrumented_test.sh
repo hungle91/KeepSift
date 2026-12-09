@@ -34,6 +34,11 @@ instrument() {
 echo "== API $sdk: full access (no-access and limited tests skip themselves)"
 instrument
 
+echo "== API $sdk: media location granted"
+adb shell pm grant "$pkg" android.permission.ACCESS_MEDIA_LOCATION
+instrument -e location granted -e class "$pkg.core.CompressLocationTest"
+adb shell pm revoke "$pkg" android.permission.ACCESS_MEDIA_LOCATION
+
 echo "== API $sdk: no photo access"
 for p in $full; do adb shell pm revoke "$pkg" "$p"; done
 [ "$sdk" -ge 34 ] && adb shell pm revoke "$pkg" "$selected"

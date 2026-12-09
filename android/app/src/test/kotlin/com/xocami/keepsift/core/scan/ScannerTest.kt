@@ -41,6 +41,8 @@ class ScannerTest {
 
     private val thresholds = mutableListOf<Int>()
 
+    private var compressRunning = false
+
     private val scanner = Scanner(
         scan = { _, maxHamming, cancel, onProgress ->
             thresholds += maxHamming
@@ -59,6 +61,7 @@ class ScannerTest {
                 foreground += "stop"
             }
         },
+        compressRunning = { compressRunning },
         worker = Executor { tasks += it },
         now = { clock },
     )
@@ -138,6 +141,15 @@ class ScannerTest {
         scanner.start(ScanMode.STANDARD)
         finishScan()
         assertEquals(listOf(result, result), received)
+    }
+
+    @Test
+    fun `a scan is refused while photos are being compressed`() {
+        compressRunning = true
+
+        assertEquals("busy", assertThrows(FlutterError::class.java) { scanner.start(ScanMode.STANDARD) }.code)
+        assertTrue(tasks.isEmpty())
+        assertEquals(emptyList<Any>(), foreground)
     }
 
     @Test

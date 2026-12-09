@@ -245,6 +245,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scanNotificationChannel => 'Scan progress';
 
   @override
+  String get compressNotificationTitle => 'Compressing photos';
+
+  @override
+  String compressNotificationProgress(String done, String total) {
+    return '$done / $total';
+  }
+
+  @override
+  String get compressNotificationChannel => 'Compression progress';
+
+  @override
+  String get compressCancelButton => 'Cancel';
+
+  @override
   String get scanErrorTitle => 'Scan stopped';
 
   @override
@@ -1416,6 +1430,20 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
   @override
   String get scanNotificationChannel => '[Šçåñ þŕöĝŕéšš~~~]';
+
+  @override
+  String get compressNotificationTitle => '[Çöɱþŕéššîñĝ þĥöţöš~~~~~]';
+
+  @override
+  String compressNotificationProgress(String done, String total) {
+    return '[$done / $total]';
+  }
+
+  @override
+  String get compressNotificationChannel => '[Çöɱþŕéššîöñ þŕöĝŕéšš~~~~~]';
+
+  @override
+  String get compressCancelButton => '[Çåñçéļ~]';
 
   @override
   String get scanErrorTitle => '[Šçåñ šţöþþéð~~~]';

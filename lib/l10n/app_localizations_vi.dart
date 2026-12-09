@@ -222,6 +222,20 @@ class AppLocalizationsVi extends AppLocalizations {
   String get scanNotificationChannel => 'Tiến trình quét';
 
   @override
+  String get compressNotificationTitle => 'Đang nén ảnh';
+
+  @override
+  String compressNotificationProgress(String done, String total) {
+    return '$done / $total';
+  }
+
+  @override
+  String get compressNotificationChannel => 'Tiến trình nén';
+
+  @override
+  String get compressCancelButton => 'Huỷ';
+
+  @override
   String get scanErrorTitle => 'Quét bị dừng';
 
   @override

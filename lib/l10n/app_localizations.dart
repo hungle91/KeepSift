@@ -444,6 +444,30 @@ abstract class AppLocalizations {
   /// **'Scan progress'**
   String get scanNotificationChannel;
 
+  /// Title of the notification shown while photos are being compressed into new copies (N04). Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Compressing photos'**
+  String get compressNotificationTitle;
+
+  /// Text of the compression notification: photos done out of the total, e.g. "7 / 18". Numbers are formatted by locale. Max 30 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} / {total}'**
+  String compressNotificationProgress(String done, String total);
+
+  /// Name of the notification channel for photo compression progress, shown in the system notification settings. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Compression progress'**
+  String get compressNotificationChannel;
+
+  /// Button on the compression notification (N04) that stops compressing photos; copies already made are kept. Max 20 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get compressCancelButton;
+
   /// Title of the full-screen error when a scan stopped on its own. Max 30 characters.
   ///
   /// In en, this message translates to:

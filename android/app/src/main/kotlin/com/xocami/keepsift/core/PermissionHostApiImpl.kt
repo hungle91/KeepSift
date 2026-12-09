@@ -19,6 +19,7 @@ class PermissionHostApiImpl(private val activity: Activity) : PermissionHostApi 
     private var pending: CompletableDeferred<NotificationPermission>? = null
     private var pendingMedia: CompletableDeferred<MediaPermission>? = null
     private var pendingAudio: CompletableDeferred<MediaPermission>? = null
+    private var pendingLocation: CompletableDeferred<MediaPermission>? = null
 
     override fun mediaPermission(): MediaPermission {
         val state = activity.visualAccess()
@@ -69,6 +70,21 @@ class PermissionHostApiImpl(private val activity: Activity) : PermissionHostApi 
         return result.await()
     }
 
+    override fun mediaLocationPermission(): MediaPermission = when {
+        activity.checkSelfPermission(LOCATION) == PackageManager.PERMISSION_GRANTED -> MediaPermission.GRANTED
+        dialogGone(LOCATION, LOCATION_REFUSED) -> MediaPermission.PERMANENTLY_DENIED
+        else -> MediaPermission.DENIED
+    }
+
+    override suspend fun requestMediaLocationPermission(): MediaPermission {
+        val state = mediaLocationPermission()
+        if (state != MediaPermission.DENIED || pendingLocation != null) return state
+        val result = CompletableDeferred<MediaPermission>()
+        pendingLocation = result
+        activity.requestPermissions(arrayOf(LOCATION), LOCATION_REQUEST_CODE)
+        return result.await()
+    }
+
     override fun notificationPermission(): NotificationPermission = when {
         Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU -> NotificationPermission.NOT_REQUIRED
         activity.checkSelfPermission(PERMISSION) == PackageManager.PERMISSION_GRANTED -> NotificationPermission.GRANTED
@@ -107,6 +123,10 @@ class PermissionHostApiImpl(private val activity: Activity) : PermissionHostApi 
                 pendingAudio?.complete(audioPermission())
                 pendingAudio = null
             }
+            LOCATION_REQUEST_CODE -> {
+                pendingLocation?.complete(mediaLocationPermission())
+                pendingLocation = null
+            }
         }
     }
 
@@ -115,6 +135,9 @@ class PermissionHostApiImpl(private val activity: Activity) : PermissionHostApi 
         const val REQUEST_CODE = 4301
         const val MEDIA_REQUEST_CODE = 4302
         const val AUDIO_REQUEST_CODE = 4303
+        const val LOCATION_REQUEST_CODE = 4304
+        const val LOCATION = Manifest.permission.ACCESS_MEDIA_LOCATION
+        const val LOCATION_REFUSED = "location_refused"
         const val PREFS = "permissions"
         const val ASKED = "notification_asked"
         const val MEDIA_REFUSED = "media_refused"
