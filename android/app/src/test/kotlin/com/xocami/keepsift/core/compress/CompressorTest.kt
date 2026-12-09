@@ -9,6 +9,7 @@ import com.xocami.keepsift.core.CompressLevel
 import com.xocami.keepsift.core.CompressProgress
 import com.xocami.keepsift.core.CompressStop
 import com.xocami.keepsift.core.CompressedPair
+import com.xocami.keepsift.core.db.CompressedEntry
 import com.xocami.keepsift.core.FlutterError
 import com.xocami.keepsift.core.PigeonEventSink
 import io.flutter.plugin.common.EventChannel
@@ -192,5 +193,13 @@ class CompressorTest {
         val expected = listOf<Any>("start", CompressProgress(0, 1), CompressProgress(1, 1), "stop", "start", "stop")
         assertEquals(expected, foreground)
         assertFalse(compressor.isRunning)
+    }
+
+    @Test
+    fun aPairBecomesOneRowForEachHalf() {
+        assertEquals(
+            listOf(CompressedEntry(1, 2, 4_000_000, 100, 7), CompressedEntry(2, 1, 1_500_000, 200, 7)),
+            listOf(pair).toEntries(7),
+        )
     }
 }

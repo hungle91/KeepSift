@@ -92,3 +92,23 @@ interface CleanupLogDao {
     @Query("SELECT COALESCE(SUM(bytes), 0) FROM cleanup_log WHERE action = 'DELETE_PERMANENTLY'")
     fun freedBytes(): Long
 }
+
+@Dao
+interface CompressedDao {
+    @Upsert
+    fun upsert(entries: List<CompressedEntry>)
+
+    /** Rows whose indexed file still has the size and `date_modified` recorded; an edited photo loses its mark (§6). */
+    @Query(
+        "SELECT c.* FROM compressed c JOIN media_index m ON m.media_id = c.media_id " +
+            "AND m.date_modified = c.date_modified AND m.size = c.size",
+    )
+    fun valid(): List<CompressedEntry>
+
+    /** Photo to the other half of its pair, for the pairs with both halves still marked. */
+    @Transaction
+    fun pairs(): Map<Long, Long> {
+        val rows = valid().associateBy { it.mediaId }
+        return rows.values.filter { it.pairId in rows }.associate { it.mediaId to it.pairId }
+    }
+}

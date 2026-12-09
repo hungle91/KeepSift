@@ -49,6 +49,9 @@ android {
         unitTests.isIncludeAndroidResources = true
     }
 
+    // The migration test opens the committed schemas; debug only, so the release app does not carry them.
+    sourceSets.getByName("debug").assets.srcDir("$projectDir/schemas")
+
     // Upload key for Play App Signing; key.properties is git-ignored (docs/PLAY_CONSOLE_SETUP.md).
     val keyProps = Properties().apply {
         rootProject.file("key.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
@@ -94,6 +97,7 @@ dependencies {
     implementation("androidx.room:room-runtime:2.8.5")
     ksp("androidx.room:room-compiler:2.8.5")
     testImplementation("junit:junit:4.13.2")
+    testImplementation("androidx.room:room-testing:2.8.5")
     testImplementation("org.robolectric:robolectric:4.18.1")
     testImplementation("androidx.test:core:1.7.0")
     androidTestImplementation("junit:junit:4.13.2")

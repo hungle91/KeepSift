@@ -13,8 +13,11 @@ import com.xocami.keepsift.core.CompressFinished
 import com.xocami.keepsift.core.CompressLevel
 import com.xocami.keepsift.core.CompressProgress
 import com.xocami.keepsift.core.CompressStop
+import com.xocami.keepsift.core.CompressedPair
+import com.xocami.keepsift.core.db.CompressedEntry
 import com.xocami.keepsift.core.FlutterError
 import com.xocami.keepsift.core.PigeonEventSink
+import com.xocami.keepsift.core.db.KeepSiftDatabase
 import com.xocami.keepsift.core.scan.Scanner
 import java.util.concurrent.Executor
 import java.util.concurrent.Executors
@@ -114,9 +117,21 @@ class Compressor(
         fun get(context: Context): Compressor = instance ?: synchronized(this) {
             instance ?: run {
                 val app = context.applicationContext
-                val engine = CompressEngine(app)
-                Compressor(engine::run, CompressNotification(app), { Scanner.instance?.isRunning == true })
+                val compressed = KeepSiftDatabase.get(app).compressed()
+                val engine = CompressEngine(app, alreadyCompressed = { compressed.valid().mapTo(HashSet()) { it.mediaId } })
+                val compress = { ids: List<Long>, level: CompressLevel, cancel: CancellationSignal, onProgress: (Int, Int) -> Unit ->
+                    engine.run(ids, level, cancel, onProgress).also { compressed.upsert(it.pairs.toEntries(System.currentTimeMillis())) }
+                }
+                Compressor(compress, CompressNotification(app), { Scanner.instance?.isRunning == true })
             }.also { instance = it }
         }
     }
+}
+
+/** Both halves of each pair, for the `compressed` table (§6). */
+internal fun List<CompressedPair>.toEntries(ts: Long) = flatMap {
+    listOf(
+        CompressedEntry(it.originalId, it.copyId, it.originalSize, it.originalDateModified, ts),
+        CompressedEntry(it.copyId, it.originalId, it.copySize, it.copyDateModified, ts),
+    )
 }

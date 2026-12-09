@@ -28,9 +28,9 @@ class Converters {
 }
 
 @Database(
-    entities = [MediaEntry::class, HashEntry::class, DupGroupEntry::class, ScanSummaryEntry::class, CleanupEntry::class],
-    version = 3,
-    autoMigrations = [AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3)],
+    entities = [MediaEntry::class, HashEntry::class, DupGroupEntry::class, ScanSummaryEntry::class, CleanupEntry::class, CompressedEntry::class],
+    version = 4,
+    autoMigrations = [AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3), AutoMigration(from = 3, to = 4)],
 )
 @TypeConverters(Converters::class)
 abstract class KeepSiftDatabase : RoomDatabase() {
@@ -41,6 +41,8 @@ abstract class KeepSiftDatabase : RoomDatabase() {
     abstract fun dupGroups(): DupGroupDao
 
     abstract fun cleanupLog(): CleanupLogDao
+
+    abstract fun compressed(): CompressedDao
 
     companion object {
         @Volatile

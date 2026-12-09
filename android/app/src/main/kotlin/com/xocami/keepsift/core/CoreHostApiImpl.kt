@@ -26,7 +26,10 @@ class CoreHostApiImpl(
 ) : CoreHostApi {
     private val stats = StorageStatsProvider(context)
     private val media = MediaItems(KeepSiftDatabase.get(context), context.contentResolver)
-    private val compressEngine = CompressEngine(context)
+    private val compressEngine = CompressEngine(
+        context,
+        alreadyCompressed = { KeepSiftDatabase.get(context).compressed().valid().mapTo(HashSet()) { it.mediaId } },
+    )
 
     // Pigeon calls on the main thread; the provider blocks.
     override suspend fun getStorageSummary(): StorageSummary = withContext(Dispatchers.IO) { stats.summary() }

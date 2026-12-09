@@ -5,6 +5,7 @@ import android.os.OperationCanceledException
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import com.xocami.keepsift.core.db.HASH_VERSION
+import com.xocami.keepsift.core.db.CompressedEntry
 import com.xocami.keepsift.core.db.HashEntry
 import com.xocami.keepsift.core.db.KeepSiftDatabase
 import com.xocami.keepsift.core.db.MediaEntry
@@ -83,5 +84,14 @@ class SimilarGroupFinderTest {
         val cancel = CancellationSignal().apply { cancel() }
 
         assertThrows(OperationCanceledException::class.java) { SimilarGroupFinder(db).find(listOf(1, 2), cancel) }
+    }
+
+    @Test
+    fun anOriginalAndItsCompressedCopyAreNotPaired() {
+        photo(1, days = null)
+        photo(2, days = null)
+        db.compressed().upsert(listOf(CompressedEntry(1, 2, 1001, 10, 0), CompressedEntry(2, 1, 1002, 10, 0)))
+
+        assertEquals(emptyList<List<Long>>(), SimilarGroupFinder(db).find(listOf(1, 2)))
     }
 }

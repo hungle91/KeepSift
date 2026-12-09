@@ -49,11 +49,12 @@ private const val TAG = "CompressEngine"
 
 /**
  * Compresses photos into new copies in [COPY_FOLDER], never touching the originals (§5.5). Blocking; call off the
- * main thread. [freeBytes] is the free space of the shared storage, replaced by tests.
+ * main thread. [freeBytes] is the free space of the shared storage, replaced by tests; [alreadyCompressed] are the ids S12 leaves out (§6).
  */
 class CompressEngine(
     private val context: Context,
     private val freeBytes: () -> Long = { StatFs((context.getExternalFilesDir(null) ?: context.filesDir).path).availableBytes },
+    private val alreadyCompressed: () -> Set<Long> = { emptySet() },
 ) {
     private val resolver: ContentResolver = context.contentResolver
 
@@ -118,7 +119,8 @@ class CompressEngine(
             }
         }
         val last = rows.lastOrNull()?.takeIf { rows.size == limit }
-        return CompressPage(rows.filterNot { isMotionPhoto(xmp(it.id)) }, last?.sizeBytes, last?.id)
+        val marked = alreadyCompressed()
+        return CompressPage(rows.filterNot { it.id in marked || isMotionPhoto(xmp(it.id)) }, last?.sizeBytes, last?.id)
     }
 
     /** Throws [IOException] when [ids] has photos but no sample could be compressed. */

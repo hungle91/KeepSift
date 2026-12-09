@@ -81,6 +81,19 @@ data class ScanSummaryEntry(
     @ColumnInfo(name = "skipped_count") val skippedCount: Int,
 )
 
+/**
+ * One half of a compressed pair: the original or its copy, [pairId] being the other half (§6). The mark
+ * counts only while the indexed file still has this [size] and [dateModified].
+ */
+@Entity(tableName = "compressed")
+data class CompressedEntry(
+    @PrimaryKey @ColumnInfo(name = "media_id") val mediaId: Long,
+    @ColumnInfo(name = "pair_id") val pairId: Long,
+    val size: Long,
+    @ColumnInfo(name = "date_modified") val dateModified: Long,
+    val ts: Long,
+)
+
 @Entity(tableName = "cleanup_log")
 data class CleanupEntry(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,

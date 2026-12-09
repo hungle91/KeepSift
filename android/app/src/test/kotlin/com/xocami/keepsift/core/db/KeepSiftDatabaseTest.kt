@@ -103,4 +103,22 @@ class KeepSiftDatabaseTest {
 
         assertEquals(listOf(second, first), dao.all().map { it.copy(id = 0) })
     }
+
+    @Test
+    fun compressedKeepsMarksOfUnchangedPhotosWithBothHalves() {
+        db.mediaIndex().upsert(listOf(media(1), media(2), media(3), media(4, size = 7)))
+        val dao = db.compressed()
+        dao.upsert(
+            listOf(
+                CompressedEntry(1, 2, size = 100, dateModified = 10, ts = 0),
+                CompressedEntry(2, 1, size = 100, dateModified = 10, ts = 0),
+                // 3 was edited after it was marked, so its mark and its pair 4's pairing go.
+                CompressedEntry(3, 4, size = 100, dateModified = 9, ts = 0),
+                CompressedEntry(4, 3, size = 7, dateModified = 10, ts = 0),
+            ),
+        )
+
+        assertEquals(setOf(1L, 2L, 4L), dao.valid().map { it.mediaId }.toSet())
+        assertEquals(mapOf(1L to 2L, 2L to 1L), dao.pairs())
+    }
 }

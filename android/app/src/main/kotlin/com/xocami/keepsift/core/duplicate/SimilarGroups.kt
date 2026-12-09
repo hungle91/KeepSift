@@ -20,27 +20,39 @@ internal const val MAX_ASPECT_RATIO = 1.1
 internal const val MAX_GROUP_SIZE = 30
 
 /** A photo stage 2 can compare (§5.3). */
-data class SimilarPhoto(val id: Long, val dhash: Long, val width: Int, val height: Int, val dateTaken: Long?)
+data class SimilarPhoto(
+    val id: Long,
+    val dhash: Long,
+    val width: Int,
+    val height: Int,
+    val dateTaken: Long?,
+    /** The other half of a compressed pair (§5.5); the two never pair. */
+    val pairId: Long? = null,
+)
 
 /** Null for a photo stage 2 leaves out: no stage 2 values, unknown size, or dark (§5.3 step 1, 4). */
-internal fun similarPhoto(entry: MediaEntry, hashes: HashEntry?): SimilarPhoto? {
+internal fun similarPhoto(entry: MediaEntry, hashes: HashEntry?, pairId: Long? = null): SimilarPhoto? {
     val dhash = hashes?.dhash ?: return null
     val brightness = hashes.brightness ?: return null
     if (hashes.sharpness == null || brightness < DARK_BRIGHTNESS) return null
     if (entry.width <= 0 || entry.height <= 0) return null
-    return SimilarPhoto(entry.mediaId, dhash, entry.width, entry.height, entry.dateTaken)
+    return SimilarPhoto(entry.mediaId, dhash, entry.width, entry.height, entry.dateTaken, pairId)
 }
 
 /** The photos of [ids] stage 2 can compare, as the index and `hash_cache` have them now. */
 internal fun comparablePhotos(db: KeepSiftDatabase, ids: List<Long>): List<SimilarPhoto> {
     val index = db.mediaIndex().all().associateBy { it.mediaId }
     val hashes = db.hashCache().valid(HASH_VERSION).associateBy { it.mediaId }
-    return ids.distinct().mapNotNull { id -> index[id]?.let { similarPhoto(it, hashes[id]) } }
+    val pairs = db.compressed().pairs()
+    return ids.distinct().mapNotNull { id -> index[id]?.let { similarPhoto(it, hashes[id], pairs[id]) } }
 }
 
-/** Hamming ≤ T, same orientation, and aspect ratios within [MAX_ASPECT_RATIO] of each other (§5.3 step 4). */
+/**
+ * Hamming ≤ T, same orientation, and aspect ratios within [MAX_ASPECT_RATIO] of each other, for two
+ * photos that are not an original and its compressed copy (§5.3 step 4).
+ */
 internal fun canPair(a: SimilarPhoto, b: SimilarPhoto, maxHamming: Int = MAX_HAMMING): Boolean =
-    hamming(a.dhash, b.dhash) <= maxHamming && sameShape(a, b)
+    hamming(a.dhash, b.dhash) <= maxHamming && sameShape(a, b) && a.pairId != b.id
 
 private fun sameShape(a: SimilarPhoto, b: SimilarPhoto): Boolean {
     if ((a.width - a.height).sign != (b.width - b.height).sign) return false
