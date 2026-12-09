@@ -1850,6 +1850,29 @@ class CoreHostApi {
     );
     return pigeonVar_replyValue! as bool;
   }
+
+  /// The originals of [pairs] that may go to the trash: the copy and the
+  /// original are both still listed, neither pending nor trashed, with the
+  /// size and date the run recorded (§5.5).
+  Future<List<int>> compressedOriginals(List<CompressedPair> pairs) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.keepsift.CoreHostApi.compressedOriginals$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[pairs],
+    );
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
+    return (pigeonVar_replyValue! as List<Object?>).cast<int>();
+  }
 }
 
 class PermissionHostApi {
@@ -2079,7 +2102,8 @@ Stream<ScanEvent> scanEvents({String instanceName = ''}) {
   });
 }
 
-/// A new listener first gets the latest progress of a compression still running.
+/// A new listener first gets the latest progress of a compression still
+/// running, or the end of one that finished while no one listened.
 ///
 /// Returns a broadcast [Stream] of events from the `compressEvents` event channel.
 ///

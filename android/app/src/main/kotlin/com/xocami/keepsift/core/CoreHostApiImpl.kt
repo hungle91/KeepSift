@@ -99,4 +99,7 @@ class CoreHostApiImpl(
     override fun cancelCompress() = compressor.cancel()
 
     override fun takeOpenCompressRequest() = takeOpenCompress() && compressor.isRunning
+
+    override suspend fun compressedOriginals(pairs: List<CompressedPair>): List<Long> =
+        withContext(Dispatchers.IO) { compressEngine.originalsStillPaired(pairs) }
 }

@@ -1652,6 +1652,12 @@ interface CoreHostApi {
    * while the compression still runs.
    */
   fun takeOpenCompressRequest(): Boolean
+  /**
+   * The originals of [pairs] that may go to the trash: the copy and the
+   * original are both still listed, neither pending nor trashed, with the
+   * size and date the run recorded (§5.5).
+   */
+  suspend fun compressedOriginals(pairs: List<CompressedPair>): List<Long>
 
   companion object {
     /** The codec used by CoreHostApi. */
@@ -2071,6 +2077,25 @@ interface CoreHostApi {
               CoreApiPigeonUtils.wrapError(exception)
             }
             reply.reply(wrapped)
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.keepsift.CoreHostApi.compressedOriginals$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { message, reply ->
+            val args = message as List<Any?>
+            val pairsArg = args[0] as List<CompressedPair>
+            CoroutineScope(Dispatchers.Main).launch {
+              val wrapped: List<Any?> = try {
+                listOf(api.compressedOriginals(pairsArg))
+              } catch (exception: Throwable) {
+                CoreApiPigeonUtils.wrapError(exception)
+              }
+              reply.reply(wrapped)
+            }
           }
         } else {
           channel.setMessageHandler(null)

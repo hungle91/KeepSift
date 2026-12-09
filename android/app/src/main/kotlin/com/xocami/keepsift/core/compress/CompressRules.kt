@@ -2,6 +2,7 @@ package com.xocami.keepsift.core.compress
 
 import android.media.ExifInterface
 import com.xocami.keepsift.core.CompressLevel
+import com.xocami.keepsift.core.CompressedPair
 import kotlin.math.sqrt
 
 internal data class Dimensions(val width: Int, val height: Int)
@@ -97,3 +98,16 @@ private val MOTION_PHOTO = Regex("""(MotionPhoto|MicroVideo)(="|>)\s*1""")
 
 /** Google and Samsung mark a motion photo in its XMP; recompressing it would drop the video. */
 internal fun isMotionPhoto(xmp: String?): Boolean = xmp != null && MOTION_PHOTO.containsMatchIn(xmp)
+
+/** Size and date of a photo MediaStore lists, neither pending nor trashed. */
+internal data class Seen(val size: Long, val dateModified: Long)
+
+/**
+ * Originals of [pairs] that may go to the trash (§5.5): the copy and the original are both listed in [seen] with the
+ * size and date the run recorded, so neither changed since and the copy is fully written.
+ */
+internal fun originalsStillPaired(pairs: List<CompressedPair>, seen: Map<Long, Seen>): List<Long> = pairs.filter {
+    it.copyDateModified != 0L &&
+        seen[it.copyId] == Seen(it.copySize, it.copyDateModified) &&
+        seen[it.originalId] == Seen(it.originalSize, it.originalDateModified)
+}.map { it.originalId }

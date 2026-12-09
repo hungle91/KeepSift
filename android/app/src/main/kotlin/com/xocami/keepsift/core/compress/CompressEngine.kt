@@ -269,6 +269,12 @@ class CompressEngine(
         }
     }
 
+    /** The originals of [pairs] that may go to the trash (§5.5); the default query leaves out pending and trashed rows. */
+    fun originalsStillPaired(pairs: List<CompressedPair>): List<Long> {
+        val seen = originals(pairs.flatMap { listOf(it.originalId, it.copyId) }).mapValues { (_, it) -> Seen(it.size, it.dateModified) }
+        return originalsStillPaired(pairs, seen)
+    }
+
     private fun exifOf(id: Long): Map<String, String> {
         val source = (resolver.openInputStream(readUri(id)) ?: throw IOException("No input stream for $id")).use { ExifInterface(it) }
         // Without the permission the location reads as zeros, which would place the copy at 0°, 0°.

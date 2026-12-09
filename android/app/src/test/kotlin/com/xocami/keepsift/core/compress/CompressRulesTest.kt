@@ -2,6 +2,7 @@ package com.xocami.keepsift.core.compress
 
 import android.media.ExifInterface
 import com.xocami.keepsift.core.CompressLevel
+import com.xocami.keepsift.core.CompressedPair
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -96,5 +97,26 @@ class CompressRulesTest {
         assertFalse(isMotionPhoto("""<rdf:Description GCamera:MotionPhoto="0"/>"""))
         assertFalse(isMotionPhoto("""<rdf:Description xmp:CreatorTool="Camera"/>"""))
         assertFalse(isMotionPhoto(null))
+    }
+
+    @Test
+    fun `an original is trashed only while both halves of its pair are as the run left them`() {
+        val pair = CompressedPair(originalId = 1, originalSize = 4_000, originalDateModified = 100, copyId = 2, copySize = 1_500, copyDateModified = 200)
+        val seen = mapOf(1L to Seen(4_000, 100), 2L to Seen(1_500, 200))
+
+        assertEquals(listOf(1L), originalsStillPaired(listOf(pair), seen))
+        assertEquals(emptyList<Long>(), originalsStillPaired(listOf(pair), seen - 2L))
+        assertEquals(emptyList<Long>(), originalsStillPaired(listOf(pair), seen - 1L))
+        assertEquals(emptyList<Long>(), originalsStillPaired(listOf(pair), seen + (2L to Seen(1_400, 200))))
+        assertEquals(emptyList<Long>(), originalsStillPaired(listOf(pair), seen + (2L to Seen(1_500, 300))))
+        assertEquals(emptyList<Long>(), originalsStillPaired(listOf(pair), seen + (1L to Seen(4_100, 100))))
+        assertEquals(emptyList<Long>(), originalsStillPaired(listOf(pair), seen + (1L to Seen(4_000, 101))))
+    }
+
+    @Test
+    fun `a copy MediaStore did not give back has no date to check, so its original stays`() {
+        val pair = CompressedPair(1, 4_000, 100, 2, 1_500, 0)
+
+        assertEquals(emptyList<Long>(), originalsStillPaired(listOf(pair), mapOf(1L to Seen(4_000, 100), 2L to Seen(1_500, 0))))
     }
 }

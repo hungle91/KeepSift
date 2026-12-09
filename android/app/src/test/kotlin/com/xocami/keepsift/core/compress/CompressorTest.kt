@@ -196,6 +196,41 @@ class CompressorTest {
     }
 
     @Test
+    fun `an end no one heard goes once to the next listener`() {
+        compressor.start(listOf(1), CompressLevel.SAFE)
+        finish()
+
+        listen()
+        val again = mutableListOf<CompressEvent>()
+        listen(again)
+
+        assertEquals(listOf<CompressEvent>(done), received)
+        assertEquals(emptyList<CompressEvent>(), again)
+    }
+
+    @Test
+    fun `an end that was heard is not sent again, and a new run drops an unheard one`() {
+        listen()
+        compressor.start(listOf(1), CompressLevel.SAFE)
+        finish()
+        compressor.onCancel(null)
+        val late = mutableListOf<CompressEvent>()
+        listen(late)
+        assertEquals(emptyList<CompressEvent>(), late)
+
+        compressor.onCancel(null)
+        compressor.start(listOf(1), CompressLevel.SAFE)
+        finish()
+        body = { _, _ -> throw IllegalStateException("query returned null") }
+        compressor.start(listOf(2), CompressLevel.SAFE)
+        val next = mutableListOf<CompressEvent>()
+        listen(next)
+        finish()
+
+        assertEquals(listOf<CompressEvent>(failed(CompressStop.FAILED)), next)
+    }
+
+    @Test
     fun aPairBecomesOneRowForEachHalf() {
         assertEquals(
             listOf(CompressedEntry(1, 2, 4_000_000, 100, 7), CompressedEntry(2, 1, 1_500_000, 200, 7)),

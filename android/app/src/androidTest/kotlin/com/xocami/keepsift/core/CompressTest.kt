@@ -34,7 +34,7 @@ import org.junit.runner.RunWith
 class CompressTest {
     private val resolver: ContentResolver = TestMedia.context.contentResolver
     private var free: () -> Long = { Long.MAX_VALUE }
-    private val engine = CompressEngine(TestMedia.context) { free() }
+    private val engine = CompressEngine(TestMedia.context, freeBytes = { free() })
 
     @Before
     fun setUp() {
@@ -229,6 +229,23 @@ class CompressTest {
         assertEquals(before, estimate.bytesBefore)
         assertTrue("${estimate.bytesAfter} of $before", estimate.bytesAfter in 1 until before * 9 / 10)
         assertEquals(emptyList<Long>(), copiesOf(resolver, TestMedia.context.packageName, pending = false))
+    }
+
+    @Test
+    fun onlyOriginalsWhoseCopyIsStillThereAndUnchangedMayGoToTheTrash() {
+        val ids = (1..3).map { appPhoto("pair_$it.jpg", noisyJpeg(1600, 1200, seed = it)) }
+        val pairs = engine.run(ids, CompressLevel.MAX, CancellationSignal()) { _, _ -> }.pairs
+        assertEquals(ids, pairs.map { it.originalId })
+        assertEquals(ids, engine.originalsStillPaired(pairs))
+
+        resolver.delete(uriOf(pairs[0].copyId), null, null)
+        val trashed = pairs[1].copyId
+        resolver.update(uriOf(trashed), ContentValues().apply { put(MediaColumns.IS_TRASHED, 1) }, null, null)
+        try {
+            assertEquals(listOf(ids[2]), engine.originalsStillPaired(pairs))
+        } finally {
+            resolver.delete(uriOf(trashed), Bundle().apply { putInt(MediaStore.QUERY_ARG_MATCH_TRASHED, MediaStore.MATCH_INCLUDE) })
+        }
     }
 
     private fun sha1(id: Long): String = checkNotNull(resolver.openInputStream(uriOf(id))).use {

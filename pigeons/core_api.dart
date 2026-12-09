@@ -355,6 +355,12 @@ abstract class CoreHostApi {
   /// True once after a tap on the compression notification (N04), and only
   /// while the compression still runs.
   bool takeOpenCompressRequest();
+
+  /// The originals of [pairs] that may go to the trash: the copy and the
+  /// original are both still listed, neither pending nor trashed, with the
+  /// size and date the run recorded (§5.5).
+  @async
+  List<int> compressedOriginals(List<CompressedPair> pairs);
 }
 
 /// [notRequired]: Android before 13, where notifications need no permission.
@@ -406,6 +412,7 @@ abstract class CoreEventApi {
   /// A new listener first gets the latest progress of a scan still running.
   ScanEvent scanEvents();
 
-  /// A new listener first gets the latest progress of a compression still running.
+  /// A new listener first gets the latest progress of a compression still
+  /// running, or the end of one that finished while no one listened.
   CompressEvent compressEvents();
 }

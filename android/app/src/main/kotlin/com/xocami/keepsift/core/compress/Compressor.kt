@@ -46,6 +46,9 @@ class Compressor(
     private val main = Handler(Looper.getMainLooper())
     private var running: CancellationSignal? = null
     private var latest: CompressProgress? = null
+
+    /** The end of a run no one listened to, as when the activity was gone; the next listener gets it once. */
+    private var unheard: CompressFinished? = null
     private var sink: PigeonEventSink<CompressEvent>? = null
 
     val isRunning get() = running != null
@@ -57,6 +60,7 @@ class Compressor(
     fun start(ids: List<Long>, level: CompressLevel) {
         if (running != null || scanRunning()) throw FlutterError("busy", "A compression or a scan is running", null)
         val cancel = CancellationSignal().also { running = it }
+        unheard = null
         foreground.start()
         worker.execute {
             var sentAt = 0L
@@ -81,7 +85,7 @@ class Compressor(
                 running = null
                 latest = null
                 foreground.stop()
-                sink?.success(end)
+                sink?.success(end) ?: run { unheard = end }
             }
         }
     }
@@ -93,6 +97,8 @@ class Compressor(
     override fun onListen(p0: Any?, sink: PigeonEventSink<CompressEvent>) {
         this.sink = sink
         latest?.let(sink::success)
+        unheard?.let(sink::success)
+        unheard = null
     }
 
     override fun onCancel(p0: Any?) {
