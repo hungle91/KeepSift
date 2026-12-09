@@ -1084,4 +1084,16 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get proRestoredSnack => 'Pro를 복원했습니다';
+
+  @override
+  String get settingsSensitivityTitle => '비슷한 사진 민감도';
+
+  @override
+  String get settingsSensitivityBody => '엄격할수록 오류가 줄어듭니다.';
+
+  @override
+  String get settingsSensitivityLabel => '민감도';
+
+  @override
+  String get settingsSensitivityPro => 'Pro';
 }

@@ -9,6 +9,7 @@ import com.xocami.keepsift.core.db.KeepSiftDatabase
 import com.xocami.keepsift.core.db.MediaKind
 import com.xocami.keepsift.core.db.ScanSummaryEntry
 import com.xocami.keepsift.core.duplicate.ExactGroupFinder
+import com.xocami.keepsift.core.duplicate.MAX_HAMMING
 import com.xocami.keepsift.core.duplicate.SimilarGroupFinder
 import com.xocami.keepsift.core.duplicate.ThumbnailHasher
 import com.xocami.keepsift.core.index.MediaIndexer
@@ -39,7 +40,11 @@ class FullLibraryScan(
      * Blocking; call off the main thread. Throws `OperationCanceledException` on [cancel] and
      * `SecurityException` without photo access; either way the stored result stays as it was.
      */
-    fun run(cancel: CancellationSignal, onProgress: (stage: ScanStage, done: Int, total: Int) -> Unit): ScanResult {
+    fun run(
+        cancel: CancellationSignal,
+        maxHamming: Int = MAX_HAMMING,
+        onProgress: (stage: ScanStage, done: Int, total: Int) -> Unit,
+    ): ScanResult {
         val indexSkipped = refreshIndex(cancel) { done, total -> onProgress(ScanStage.INDEXING, done, total) }
         val exactGroups = exact.find(
             cancel,
@@ -49,7 +54,7 @@ class FullLibraryScan(
         val images = db.mediaIndex().all().filter { it.kind == MediaKind.IMAGE }.associateBy { it.mediaId }
         val candidates = similarCandidates(images.values, exactGroups)
         val thumbnailSkipped = hasher.hash(candidates, cancel) { done, total -> onProgress(ScanStage.ANALYZE, done, total) }
-        val found = similar.find(candidates, cancel) { done, total -> onProgress(ScanStage.COMPARE, done, total) }
+        val found = similar.find(candidates, cancel, maxHamming) { done, total -> onProgress(ScanStage.COMPARE, done, total) }
         cancel.throwIfCanceled()
 
         val sharpness = db.hashCache().valid(HASH_VERSION).associate { it.mediaId to it.sharpness }

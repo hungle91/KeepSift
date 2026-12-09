@@ -255,5 +255,9 @@
   "settingsProSubtitle": "Bez reklam, jednorazowy zakup",
   "settingsProOwned": "Odblokowano. Bez reklam.",
   "settingsProPending": "Oczekiwanie na potwierdzenie z Google Play",
-  "proRestoredSnack": "Przywrócono Pro"
+  "proRestoredSnack": "Przywrócono Pro",
+  "settingsSensitivityTitle": "Czułość podobnych zdjęć",
+  "settingsSensitivityBody": "Surowsze ustawienie to mniej pomyłek.",
+  "settingsSensitivityLabel": "Czułość",
+  "settingsSensitivityPro": "Pro"
 }

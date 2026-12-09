@@ -12,7 +12,9 @@ import android.graphics.Paint
 import android.graphics.RectF
 import android.graphics.Shader
 import android.media.ExifInterface
+import android.media.MediaScannerConnection
 import android.os.Build
+import android.os.Environment
 import android.os.Handler
 import android.os.Looper
 import android.os.ParcelFileDescriptor
@@ -98,12 +100,13 @@ object TestMedia {
         val drain = thread { ParcelFileDescriptor.AutoCloseInputStream(output).use { it.readBytes() } }
         ParcelFileDescriptor.AutoCloseOutputStream(input).use { it.write(bytes) }
         drain.join()
-        // A file the shell writes gets an empty row until it is scanned; one broadcast can be lost on a cold emulator, so each poll sends it again.
+        // A file the shell writes gets an empty row until it is scanned; one scan request can be lost on a cold emulator, so each poll sends it again.
         var lastBroadcast = 0L
         return waitFor("$name to reach MediaStore", timeoutMs = 90_000) {
-            // Broadcasts every poll pile up on a slow emulator; a few seconds apart is enough.
+            // Scan requests every poll pile up on a slow emulator; a few seconds apart is enough.
             if (System.currentTimeMillis() - lastBroadcast > 4_000) {
-                shell("am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/$FOLDER$name")
+                // The broadcast is ignored on Android 11; the public scanner API reaches MediaProvider on every level.
+                MediaScannerConnection.scanFile(context, arrayOf("${Environment.getExternalStorageDirectory().path}/$FOLDER$name"), null, null)
                 lastBroadcast = System.currentTimeMillis()
             }
             val row = shell(

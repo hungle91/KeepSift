@@ -1678,5 +1678,21 @@
   "proRestoredSnack": "Pro restored",
   "@proRestoredSnack": {
     "description": "Message after Restore purchase found the Pro purchase. Max 40 characters."
+  },
+  "settingsSensitivityTitle": "Similar photo sensitivity",
+  "@settingsSensitivityTitle": {
+    "description": "Title of the settings row, and of its slider, that sets how alike two photos must look to group as similar. Max 40 characters."
+  },
+  "settingsSensitivityBody": "Stricter means fewer mistakes.",
+  "@settingsSensitivityBody": {
+    "description": "Subtitle of the sensitivity row in settings: the stricter setting groups fewer photos by mistake. Max 40 characters."
+  },
+  "settingsSensitivityLabel": "Sensitivity",
+  "@settingsSensitivityLabel": {
+    "description": "Screen-reader label of the sensitivity slider in settings. Max 20 characters."
+  },
+  "settingsSensitivityPro": "Pro",
+  "@settingsSensitivityPro": {
+    "description": "Subtitle of the sensitivity row in settings while Pro is not bought; the row opens the Pro screen. Not translated. Max 10 characters."
   }
 }

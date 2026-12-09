@@ -39,8 +39,12 @@ class ScannerTest {
     /** What the scanner asked of the foreground service, in order. */
     private val foreground = mutableListOf<Any>()
 
+    private val thresholds = mutableListOf<Int>()
+
     private val scanner = Scanner(
-        scan = { _, cancel, onProgress -> body(cancel) { stage, done, total, at -> clock = at; onProgress(stage, done, total) } },
+        scan = { _, maxHamming, cancel, onProgress ->
+            thresholds += maxHamming
+            body(cancel) { stage, done, total, at -> clock = at; onProgress(stage, done, total) } },
         stored = { null },
         foreground = object : ScanForeground {
             override fun start() {
@@ -103,6 +107,20 @@ class ScannerTest {
             result,
         )
         assertEquals(expected, received)
+    }
+
+    @Test
+    fun `the scan gets T, kept within 4 and 6`() {
+        listen()
+
+        for (asked in listOf(5, 1, 99)) {
+            scanner.start(ScanMode.FULL_LIBRARY, asked)
+            finishScan()
+        }
+        scanner.start(ScanMode.STANDARD)
+        finishScan()
+
+        assertEquals(listOf(5, 4, 6, 6), thresholds)
     }
 
     @Test

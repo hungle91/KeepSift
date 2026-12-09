@@ -255,5 +255,9 @@
   "settingsProSubtitle": "Tanpa iklan, beli sekali",
   "settingsProOwned": "Aktif. Tiada iklan.",
   "settingsProPending": "Menunggu pengesahan Google Play",
-  "proRestoredSnack": "Pro dipulihkan"
+  "proRestoredSnack": "Pro dipulihkan",
+  "settingsSensitivityTitle": "Kepekaan foto hampir serupa",
+  "settingsSensitivityBody": "Lebih ketat, kurang kesilapan.",
+  "settingsSensitivityLabel": "Kepekaan",
+  "settingsSensitivityPro": "Pro"
 }

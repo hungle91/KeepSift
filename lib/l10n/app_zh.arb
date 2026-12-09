@@ -255,5 +255,9 @@
   "settingsProSubtitle": "无广告，一次购买",
   "settingsProOwned": "已开通。无广告。",
   "settingsProPending": "等待 Google Play 确认",
-  "proRestoredSnack": "已恢复 Pro"
+  "proRestoredSnack": "已恢复 Pro",
+  "settingsSensitivityTitle": "相似照片灵敏度",
+  "settingsSensitivityBody": "越严格，误判越少。",
+  "settingsSensitivityLabel": "灵敏度",
+  "settingsSensitivityPro": "Pro"
 }

@@ -1080,4 +1080,16 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get proRestoredSnack => 'Pro を復元しました';
+
+  @override
+  String get settingsSensitivityTitle => '似ている写真の感度';
+
+  @override
+  String get settingsSensitivityBody => '厳しくするほど誤判定が減ります。';
+
+  @override
+  String get settingsSensitivityLabel => '感度';
+
+  @override
+  String get settingsSensitivityPro => 'Pro';
 }

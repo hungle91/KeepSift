@@ -255,5 +255,9 @@
   "settingsProSubtitle": "[Ñö åðš, öñé-ţîɱé þûŕçĥåšé~~~~~~~]",
   "settingsProOwned": "[Ûñļöçķéð. Ñö åðš.~~~~]",
   "settingsProPending": "[Ŵåîţîñĝ ƒöŕ Ĝööĝļé Þļåý ţö çöñƒîŕɱ~~~~~~~~~~]",
-  "proRestoredSnack": "[Þŕö ŕéšţöŕéð~~~]"
+  "proRestoredSnack": "[Þŕö ŕéšţöŕéð~~~]",
+  "settingsSensitivityTitle": "[Šîɱîļåŕ þĥöţö šéñšîţîṽîţý~~~~~~~]",
+  "settingsSensitivityBody": "[Šţŕîçţéŕ ɱéåñš ƒéŵéŕ ɱîšţåķéš.~~~~~~~~~]",
+  "settingsSensitivityLabel": "[Šéñšîţîṽîţý~~]",
+  "settingsSensitivityPro": "[Þŕö]"
 }

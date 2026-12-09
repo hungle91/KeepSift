@@ -255,5 +255,9 @@
   "settingsProSubtitle": "Sin anuncios, compra única",
   "settingsProOwned": "Activado. Sin anuncios.",
   "settingsProPending": "Esperando la confirmación de Google Play",
-  "proRestoredSnack": "Pro restaurado"
+  "proRestoredSnack": "Pro restaurado",
+  "settingsSensitivityTitle": "Sensibilidad de fotos similares",
+  "settingsSensitivityBody": "Más estricto, menos errores.",
+  "settingsSensitivityLabel": "Sensibilidad",
+  "settingsSensitivityPro": "Pro"
 }

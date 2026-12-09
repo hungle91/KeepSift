@@ -193,7 +193,8 @@ abstract class CoreHostApi {
   StorageSummary getStorageSummary();
 
   /// Throws `busy` while the previous scan has not stopped.
-  void startScan(ScanMode mode);
+  /// [maxHamming] is T of SYSTEM_DESIGN §5.3; native keeps it between 4 and 6.
+  void startScan(ScanMode mode, int maxHamming);
 
   /// Returns at once; the scan ends with [ScanCancelled].
   void cancelScan();

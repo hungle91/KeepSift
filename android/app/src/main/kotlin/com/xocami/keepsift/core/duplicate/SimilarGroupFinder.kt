@@ -14,8 +14,9 @@ class SimilarGroupFinder(private val db: KeepSiftDatabase) {
     fun find(
         ids: List<Long>,
         cancel: CancellationSignal? = null,
+        maxHamming: Int = MAX_HAMMING,
         onProgress: (done: Int, total: Int) -> Unit = { _, _ -> },
-    ): List<List<Long>> = similarGroupsAmong(comparablePhotos(db, ids), onProgress) { cancel?.throwIfCanceled() }
+    ): List<List<Long>> = similarGroupsAmong(comparablePhotos(db, ids), maxHamming, onProgress) { cancel?.throwIfCanceled() }
 }
 
 /**
@@ -27,19 +28,20 @@ class SimilarGroupFinder(private val db: KeepSiftDatabase) {
  */
 internal fun similarGroupsAmong(
     photos: List<SimilarPhoto>,
+    maxHamming: Int = MAX_HAMMING,
     onProgress: (done: Int, total: Int) -> Unit = { _, _ -> },
     checkCancelled: () -> Unit = {},
 ): List<List<Long>> {
     val byId = photos.sortedBy { it.id }
-    val distances = pairDistances(byId, onProgress, checkCancelled)
-    val merger = GroupMerger()
-    for (distance in 0..MAX_HAMMING) {
+    val distances = pairDistances(byId, maxHamming, onProgress, checkCancelled)
+    val merger = GroupMerger(maxHamming)
+    for (distance in 0..maxHamming) {
         val level = byId.filterIndexed { i, _ -> distances[i] and (1 shl distance) != 0 }
         val hashes = LongArray(level.size) { level[it].dhash }
         for (i in level.indices) {
             checkCancelled()
             for (j in i + 1 until level.size) {
-                if (hamming(hashes[i], hashes[j]) == distance && canPair(level[i], level[j])) merger.join(level[i], level[j])
+                if (hamming(hashes[i], hashes[j]) == distance && canPair(level[i], level[j], maxHamming)) merger.join(level[i], level[j])
             }
         }
     }
@@ -47,7 +49,7 @@ internal fun similarGroupsAmong(
 }
 
 /** For each photo, bit d set if it can pair with another at Hamming distance d. */
-private fun pairDistances(photos: List<SimilarPhoto>, onProgress: (done: Int, total: Int) -> Unit, checkCancelled: () -> Unit): IntArray {
+private fun pairDistances(photos: List<SimilarPhoto>, maxHamming: Int, onProgress: (done: Int, total: Int) -> Unit, checkCancelled: () -> Unit): IntArray {
     val hashes = LongArray(photos.size) { photos[it].dhash }
     val distances = IntArray(photos.size)
     onProgress(0, photos.size)
@@ -55,7 +57,7 @@ private fun pairDistances(photos: List<SimilarPhoto>, onProgress: (done: Int, to
         checkCancelled()
         for (j in i + 1 until photos.size) {
             val distance = hamming(hashes[i], hashes[j])
-            if (distance <= MAX_HAMMING && canPair(photos[i], photos[j])) {
+            if (distance <= maxHamming && canPair(photos[i], photos[j], maxHamming)) {
                 distances[i] = distances[i] or (1 shl distance)
                 distances[j] = distances[j] or (1 shl distance)
             }

@@ -1112,4 +1112,16 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get proRestoredSnack => 'Đã khôi phục Pro';
+
+  @override
+  String get settingsSensitivityTitle => 'Độ nhạy ảnh tương tự';
+
+  @override
+  String get settingsSensitivityBody => 'Chặt chẽ hơn thì ít nhầm hơn.';
+
+  @override
+  String get settingsSensitivityLabel => 'Độ nhạy';
+
+  @override
+  String get settingsSensitivityPro => 'Pro';
 }

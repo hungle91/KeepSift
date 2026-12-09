@@ -4,13 +4,14 @@ import 'package:flutter/foundation.dart';
 
 import '../data/core_api.g.dart';
 import '../data/scan_repository.dart';
+import '../data/settings_repository.dart';
 import 'analytics.dart';
 
 /// The scan S02, S03 and S04 share (SYSTEM_DESIGN §4). A run ends only on
 /// the scan's own end event, so a cancel or a scan started elsewhere is
 /// followed as native reports it.
 class ScanViewModel extends ChangeNotifier {
-  ScanViewModel(this._repository, [this._analytics]) {
+  ScanViewModel(this._repository, [this._analytics, this._maxHamming]) {
     _events = _repository.events.listen(
       _onEvent,
       onError: (Object _) {
@@ -21,6 +22,9 @@ class ScanViewModel extends ChangeNotifier {
 
   final ScanRepository _repository;
   final Analytics? _analytics;
+
+  /// T for the next scan; null is the calibrated default.
+  final int? Function()? _maxHamming;
   final _clock = Stopwatch();
   late final StreamSubscription<ScanEvent> _events;
   var _disposed = false;
@@ -102,7 +106,10 @@ class ScanViewModel extends ChangeNotifier {
     _analytics?.scanStarted(mode.name);
     _notify();
     try {
-      await _repository.start(mode);
+      await _repository.start(
+        mode,
+        _maxHamming?.call() ?? SettingsRepository.defaultSimilarThreshold,
+      );
     } catch (_) {
       _end(ScanFailure.failed);
     }

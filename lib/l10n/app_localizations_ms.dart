@@ -1123,4 +1123,16 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get proRestoredSnack => 'Pro dipulihkan';
+
+  @override
+  String get settingsSensitivityTitle => 'Kepekaan foto hampir serupa';
+
+  @override
+  String get settingsSensitivityBody => 'Lebih ketat, kurang kesilapan.';
+
+  @override
+  String get settingsSensitivityLabel => 'Kepekaan';
+
+  @override
+  String get settingsSensitivityPro => 'Pro';
 }

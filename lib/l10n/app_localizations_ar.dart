@@ -1276,4 +1276,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get proRestoredSnack => 'تمت استعادة Pro';
+
+  @override
+  String get settingsSensitivityTitle => 'حساسية الصور المتشابهة';
+
+  @override
+  String get settingsSensitivityBody => 'كلما زادت الصرامة قلّت الأخطاء.';
+
+  @override
+  String get settingsSensitivityLabel => 'الحساسية';
+
+  @override
+  String get settingsSensitivityPro => 'Pro';
 }

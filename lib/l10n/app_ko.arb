@@ -255,5 +255,9 @@
   "settingsProSubtitle": "광고 없음, 한 번만 결제",
   "settingsProOwned": "활성화됨. 광고 없음.",
   "settingsProPending": "Google Play 확인 대기 중",
-  "proRestoredSnack": "Pro를 복원했습니다"
+  "proRestoredSnack": "Pro를 복원했습니다",
+  "settingsSensitivityTitle": "비슷한 사진 민감도",
+  "settingsSensitivityBody": "엄격할수록 오류가 줄어듭니다.",
+  "settingsSensitivityLabel": "민감도",
+  "settingsSensitivityPro": "Pro"
 }

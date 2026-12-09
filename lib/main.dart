@@ -172,6 +172,10 @@ class KeepSiftApp extends StatelessWidget {
           create: (context) => ScanViewModel(
             scan ?? ScanRepository(CoreHostApi()),
             context.read<Analytics?>(),
+            // Free keeps the calibrated T whatever was saved.
+            () => context.read<EntitlementViewModel?>()?.isPro ?? false
+                ? settings?.similarThreshold
+                : null,
           )..load(),
         ),
         // Lazy: read first when the Trash tab opens.

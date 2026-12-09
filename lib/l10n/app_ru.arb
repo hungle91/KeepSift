@@ -255,5 +255,9 @@
   "settingsProSubtitle": "Без рекламы, разовая покупка",
   "settingsProOwned": "Включено. Без рекламы.",
   "settingsProPending": "Ожидание подтверждения Google Play",
-  "proRestoredSnack": "Pro восстановлен"
+  "proRestoredSnack": "Pro восстановлен",
+  "settingsSensitivityTitle": "Чувствительность: похожие снимки",
+  "settingsSensitivityBody": "Строже — меньше ошибок.",
+  "settingsSensitivityLabel": "Чувствительность",
+  "settingsSensitivityPro": "Pro"
 }

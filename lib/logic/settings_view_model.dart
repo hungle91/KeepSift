@@ -22,6 +22,7 @@ class SettingsViewModel extends ChangeNotifier {
     Future<void> Function()? showAdChoices,
     Future<void> Function(bool enabled)? applyConsent,
   }) : analytics = _settings.analyticsEnabled,
+       similarThreshold = _settings.similarThreshold,
        _showAdChoices = showAdChoices ?? _none,
        _applyConsent = applyConsent ?? ((_) async {}),
        _isOnline = isOnline ?? _hasNetwork,
@@ -36,6 +37,7 @@ class SettingsViewModel extends ChangeNotifier {
   final Future<void> Function(bool enabled) _applyConsent;
 
   bool analytics;
+  int similarThreshold;
   OfflineLink? offline;
 
   static Future<bool> _hasNetwork() async =>
@@ -65,6 +67,22 @@ class SettingsViewModel extends ChangeNotifier {
     try {
       await _applyConsent(analytics);
     } catch (_) {}
+  }
+
+  /// Pro sensitivity (F27): the value of the next scan. Like [setAnalytics], a
+  /// failed write puts the saved value back.
+  Future<void> setSimilarThreshold(int value) async {
+    final saved = similarThreshold;
+    similarThreshold = value;
+    notifyListeners();
+    var written = false;
+    try {
+      written = await _settings.setSimilarThreshold(value);
+    } catch (_) {}
+    if (!written) {
+      similarThreshold = saved;
+      notifyListeners();
+    }
   }
 
   /// [localeName] is [AppLocalizations.localeName], so the page matches the app.

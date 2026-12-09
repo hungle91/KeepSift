@@ -1054,7 +1054,8 @@ class CoreHostApi {
   }
 
   /// Throws `busy` while the previous scan has not stopped.
-  Future<void> startScan(ScanMode mode) async {
+  /// [maxHamming] is T of SYSTEM_DESIGN §5.3; native keeps it between 4 and 6.
+  Future<void> startScan(ScanMode mode, int maxHamming) async {
     final pigeonVar_channelName =
         'dev.flutter.pigeon.keepsift.CoreHostApi.startScan$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
@@ -1063,7 +1064,7 @@ class CoreHostApi {
       binaryMessenger: pigeonVar_binaryMessenger,
     );
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[mode],
+      <Object?>[mode, maxHamming],
     );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     _extractReplyValueOrThrow(

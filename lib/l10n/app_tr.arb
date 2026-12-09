@@ -255,5 +255,9 @@
   "settingsProSubtitle": "Reklamsız, tek seferlik satın alma",
   "settingsProOwned": "Kilidi açıldı. Reklam yok.",
   "settingsProPending": "Google Play onayı bekleniyor",
-  "proRestoredSnack": "Pro geri yüklendi"
+  "proRestoredSnack": "Pro geri yüklendi",
+  "settingsSensitivityTitle": "Benzer fotoğraf hassasiyeti",
+  "settingsSensitivityBody": "Sıkı olursa hata azalır.",
+  "settingsSensitivityLabel": "Hassasiyet",
+  "settingsSensitivityPro": "Pro"
 }

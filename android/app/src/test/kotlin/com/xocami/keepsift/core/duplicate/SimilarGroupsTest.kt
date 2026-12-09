@@ -26,6 +26,23 @@ class SimilarGroupsTest {
     }
 
     @Test
+    fun `a lower T leaves out a pair the default groups`() {
+        val pair = photo(1) to photo(2, flipped = 5)
+
+        assertEquals(listOf(listOf(1L, 2L)), similarGroups(listOf(pair)))
+        assertEquals(emptyList<List<Long>>(), similarGroups(listOf(pair), maxHamming = 4))
+    }
+
+    @Test
+    fun `a lower T also lowers the group diameter to 2T`() {
+        // Neighbours are 4 apart, which T = 4 allows; photos 1 and 4 are 12 apart, past 2T = 8.
+        val chain = (1..4).map { photo(it.toLong(), flipped = (it - 1) * 4) }
+
+        assertEquals(listOf(listOf(1L, 2L, 3L, 4L)), similarGroups(chain.zipWithNext()))
+        assertEquals(listOf(listOf(1L, 2L, 3L)), similarGroups(chain.zipWithNext(), maxHamming = 4))
+    }
+
+    @Test
     fun `portrait and landscape never group`() {
         assertEquals(emptyList<List<Long>>(), groupsOf(photo(1) to photo(2, width = 3000, height = 4000)))
     }

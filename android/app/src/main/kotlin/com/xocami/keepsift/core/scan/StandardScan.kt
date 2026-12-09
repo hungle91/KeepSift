@@ -13,6 +13,7 @@ import com.xocami.keepsift.core.db.MediaEntry
 import com.xocami.keepsift.core.db.MediaKind
 import com.xocami.keepsift.core.db.ScanSummaryEntry
 import com.xocami.keepsift.core.duplicate.BURST_WINDOW_MS
+import com.xocami.keepsift.core.duplicate.MAX_HAMMING
 import com.xocami.keepsift.core.duplicate.BurstGroupFinder
 import com.xocami.keepsift.core.duplicate.ExactGroupFinder
 import com.xocami.keepsift.core.duplicate.ExactGroups
@@ -43,7 +44,11 @@ class StandardScan(
      * Blocking; call off the main thread. Throws `OperationCanceledException` on [cancel] and
      * `SecurityException` without photo access; either way the stored result stays as it was.
      */
-    fun run(cancel: CancellationSignal, onProgress: (stage: ScanStage, done: Int, total: Int) -> Unit): ScanResult {
+    fun run(
+        cancel: CancellationSignal,
+        maxHamming: Int = MAX_HAMMING,
+        onProgress: (stage: ScanStage, done: Int, total: Int) -> Unit,
+    ): ScanResult {
         val indexSkipped = refreshIndex(cancel) { done, total -> onProgress(ScanStage.INDEXING, done, total) }
         val exactGroups = exact.find(
             cancel,
@@ -53,7 +58,7 @@ class StandardScan(
         val images = db.mediaIndex().all().filter { it.kind == MediaKind.IMAGE }.associateBy { it.mediaId }
         val candidates = burstCandidates(images.values, exactGroups)
         val thumbnailSkipped = hasher.hash(candidates, cancel) { done, total -> onProgress(ScanStage.BURST, done, total) }
-        val bursts = burst.find(candidates)
+        val bursts = burst.find(candidates, maxHamming)
         cancel.throwIfCanceled()
 
         val sharpness = db.hashCache().valid(HASH_VERSION).associate { it.mediaId to it.sharpness }

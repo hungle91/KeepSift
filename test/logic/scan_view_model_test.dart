@@ -28,6 +28,22 @@ void main() {
 
   tearDown(() => model.dispose());
 
+  group('sensitivity', () {
+    test('a scan gets the calibrated T unless a value is given', () async {
+      await model.start();
+      model.dispose();
+      model = ScanViewModel(repository, null, () => 4);
+      await model.start(ScanMode.fullLibrary);
+      repository.emit(sampleResult());
+      await pumpEventQueue();
+      model.dispose();
+      model = ScanViewModel(repository, null, () => null);
+      await model.start();
+
+      expect(repository.thresholds, [6, 4, 6]);
+    });
+  });
+
   group('analytics', () {
     test('a scan started here logs start, completion and groups', () async {
       final (client, analytics) = fakeAnalytics();

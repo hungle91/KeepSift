@@ -51,6 +51,9 @@ class SimilarGroupsAmongTest {
 
                 assertTrue("$name, seed $seed: no group to compare", expected.isNotEmpty())
                 assertEquals("$name, seed $seed", expected, similarGroupsAmong(photos))
+                for (t in MIN_HAMMING until MAX_HAMMING) {
+                    assertEquals("$name, seed $seed, T $t", similarGroups(everyPair, t), similarGroupsAmong(photos, t))
+                }
             }
         }
     }
