@@ -42,6 +42,9 @@ class CompressViewModel extends ChangeNotifier {
   Future<void>? _reading;
   Future<void>? _paging;
 
+  /// Bumped by every read from the top; a page begun before it is stale.
+  var _generation = 0;
+
   CompressLevel level = CompressLevel.balanced;
   CompressTab tab = CompressTab.notCompressed;
 
@@ -128,6 +131,7 @@ class CompressViewModel extends ChangeNotifier {
       _reading ??= _read().whenComplete(() => _reading = null);
 
   Future<void> _read() async {
+    _generation++;
     if (_failed) {
       _failed = false;
       _notify();
@@ -190,6 +194,7 @@ class CompressViewModel extends ChangeNotifier {
       _paging ??= _more().whenComplete(() => _paging = null);
 
   Future<void> _more() async {
+    final generation = _generation;
     _moreFailed = false;
     try {
       if (tab == CompressTab.compressed) {
@@ -197,14 +202,17 @@ class CompressViewModel extends ChangeNotifier {
           afterId: _compressed.last.id,
           limit: pageSize,
         );
+        if (generation != _generation) return;
         _compressed = [..._compressed, ...page];
         _compressedHasMore = page.length >= pageSize;
       } else if (_after case final after?) {
         final page = await _candidatePage(after, pageSize);
+        if (generation != _generation) return;
         _candidates = [...candidates, ...page.items];
         _after = page.after;
       }
     } catch (_) {
+      if (generation != _generation) return;
       _moreFailed = true;
     }
     _notify();

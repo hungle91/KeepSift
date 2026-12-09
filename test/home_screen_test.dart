@@ -505,6 +505,31 @@ void main() {
     expect(find.text('Compress photos'), findsOneWidget);
     expect(find.text('Pro'), findsOneWidget);
   });
+  testWidgets(
+    'on a small screen at 200% text the Tools card scrolls clear of Scan',
+    (tester) async {
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await pumpHome(tester, FakeStorage(), size: const Size(360, 640));
+
+      await tester.scrollUntilVisible(
+        find.text('Compress photos'),
+        100,
+        scrollable: find.descendant(
+          of: find.byType(CustomScrollView),
+          matching: find.byType(Scrollable),
+        ),
+      );
+      await tester.pump();
+
+      expect(
+        tester.getBottomLeft(find.text('Compress photos')).dy,
+        lessThanOrEqualTo(tester.getTopLeft(scanButton).dy),
+      );
+      await tester.tap(find.text('Compress photos'));
+      await tester.pump();
+    },
+  );
 }
 
 extension on StorageSummary {

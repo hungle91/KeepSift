@@ -18,6 +18,9 @@ class FakeCompressRepository implements CompressRepository {
   /// Pages [candidates] gives back empty before the real one, each with a
   /// cursor, as motion photos left out would.
   var emptyPages = 0;
+
+  /// Awaited by [candidates] for every page after the first.
+  Future<void>? pageGate;
   final candidateCalls = <({int? afterSize, int? afterId, int limit})>[];
 
   @override
@@ -27,6 +30,7 @@ class FakeCompressRepository implements CompressRepository {
     required int limit,
   }) async {
     candidateCalls.add((afterSize: afterSize, afterId: afterId, limit: limit));
+    if (afterId != null) await pageGate;
     if (candidatesError case final error?) throw error;
     if (emptyPages > 0 && afterId == null) {
       emptyPages--;

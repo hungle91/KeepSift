@@ -205,4 +205,21 @@ void main() {
       expect(await model.start(), StartResult.failed);
     },
   );
+
+  test('a page that began before a refresh is dropped', () async {
+    await model.open();
+    final gate = Completer<void>();
+    // The next page is slow; a refresh with the same photos finishes first.
+    repository.pageGate = gate.future;
+    final more = model.loadMore();
+    await pumpEventQueue();
+    repository.pageGate = null;
+    await model.refresh();
+    expect(model.candidates.map((i) => i.id), [1, 2, 3]);
+
+    gate.complete();
+    await more;
+
+    expect(model.candidates.map((i) => i.id), [1, 2, 3]);
+  });
 }
