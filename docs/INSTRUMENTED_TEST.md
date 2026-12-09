@@ -70,10 +70,13 @@ Thăm dò một lần (#92) bằng `requestPermissions(ACCESS_MEDIA_LOCATION)` t
 | Emulator API 37 | Đủ | Không | Được cấp ngay |
 | Emulator API 37 | Không có | Không | Bị từ chối ngay |
 | Emulator API 37 | Giới hạn, chưa chọn ảnh nào | Không | Bị từ chối ngay |
+| Xiaomi 2306EPN60G, Android 16 (API 36) | Đủ | Không | Được cấp ngay |
+| Xiaomi 2306EPN60G, Android 16 (API 36) | Không có | Không | Bị từ chối ngay |
+| Xiaomi 2306EPN60G, Android 16 (API 36) | Giới hạn, chưa chọn ảnh nào | Không | Bị từ chối ngay |
 
-Nên S12 không thể xin riêng quyền này khi quyền ảnh đang giới hạn (SCREENS S12). API 33–35 và máy thật chưa kiểm.
+Nên S12 không thể xin riêng quyền này khi quyền ảnh đang giới hạn (SCREENS S12). API 33–35 chưa kiểm.
 
-`ImageDecoder` xoay ảnh theo `Orientation` của EXIF, và `ImageInfo.size` đã là cỡ sau khi xoay: `CompressTest` xác nhận trên API 30 và 37. Máy thật chưa kiểm.
+`ImageDecoder` xoay ảnh theo `Orientation` của EXIF, và `ImageInfo.size` đã là cỡ sau khi xoay: `CompressTest` xác nhận trên emulator API 30, 37 và trên Xiaomi 2306EPN60G (Android 16).
 
 ## Lỗi test đã tìm ra
 
@@ -89,6 +92,7 @@ Trên Android 15, quét kết thúc trước khi `ScanService` kịp gọi `star
 | Emulator API 34, Android 14 | Chưa chạy (CI) | Chưa chạy (CI) | Chưa chạy (CI) | |
 | Emulator `KeepSift_API_30`, Android 11, gồm các test nén (#92) | Đạt | Đạt | Không áp dụng | 2026-12-09 |
 | Emulator API 37, Android 16, gồm các test nén (#92) | Đạt | Đạt | Đạt | 2026-12-09 |
+| Xiaomi 2306EPN60G, Android 16 (API 36), máy đang dùng | Chỉ 3 test của `CompressTest` (các mức, hướng ảnh, Display P3): Đạt | Không chạy | Không chạy | 2026-12-09 |
 
 Ngoài phạm vi:
 
