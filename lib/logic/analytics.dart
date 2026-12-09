@@ -35,6 +35,14 @@ class Analytics {
     _ => '10m+',
   };
 
+  /// The share of [before] a compression saved, in steps of 10%.
+  static String savedRatioBucket(int before, int after) {
+    final step = before <= 0
+        ? 0
+        : ((before - after) * 10 ~/ before).clamp(0, 9);
+    return '${step * 10}-${step * 10 + 10}%';
+  }
+
   void scanStarted(String mode) => _log('scan_started', {'mode': mode});
 
   void scanCompleted(String mode, int count, Duration duration) =>
@@ -62,6 +70,14 @@ class Analytics {
   void purchaseSuccess() => _log('purchase_success', {});
 
   void adImpression(String type) => _log('ad_impression', {'type': type});
+
+  /// [before] and [after]: the originals and copies of the [count] pairs made.
+  void compressCompleted(String level, int count, int before, int after) =>
+      _log('compress_completed', {
+        'level': level,
+        'count_bucket': countBucket(count),
+        'saved_ratio_bucket': savedRatioBucket(before, after),
+      });
 
   /// Sets the property only when the language changed since the last call.
   void language(String tag) {

@@ -90,7 +90,65 @@ class FakeCompressRepository implements CompressRepository {
     if (startError case final error?) throw error;
     started.add((ids, level));
   }
+
+  final _events = StreamController<CompressEvent>.broadcast();
+
+  void emit(CompressEvent event) => _events.add(event);
+
+  void emitError() => _events.addError(Exception('channel'));
+
+  @override
+  Stream<CompressEvent> get events => _events.stream;
+
+  var cancels = 0;
+
+  @override
+  Future<void> cancel() async => cancels++;
+
+  /// What the next [takeOpenRequest] returns; it then reads false.
+  var openRequest = false;
+
+  @override
+  Future<bool> takeOpenRequest() async {
+    final request = openRequest;
+    openRequest = false;
+    return request;
+  }
+
+  /// Answers [originalsStillPaired]; the default keeps every original.
+  Future<List<int>> Function(List<CompressedPair> pairs)? onOriginals;
+
+  @override
+  Future<List<int>> originalsStillPaired(List<CompressedPair> pairs) =>
+      onOriginals?.call(pairs) ??
+      Future.value([for (final p in pairs) p.originalId]);
 }
+
+/// Original [id] of [before] bytes and its copy [id] + 1000 of [after] bytes.
+CompressedPair samplePair(
+  int id, {
+  int before = 4000000,
+  int after = 1500000,
+}) => CompressedPair(
+  originalId: id,
+  originalSize: before,
+  originalDateModified: 100,
+  copyId: id + 1000,
+  copySize: after,
+  copyDateModified: 200,
+);
+
+CompressFinished finished(
+  List<CompressedPair> pairs, {
+  CompressStop stop = CompressStop.completed,
+  int noGain = 0,
+  int unreadable = 0,
+}) => CompressFinished(
+  pairs: pairs,
+  noGain: noGain,
+  unreadable: unreadable,
+  stop: stop,
+);
 
 /// Photos 1..[n], largest first, 2 MB each less a little.
 List<MediaItem> photoList(int n) => [

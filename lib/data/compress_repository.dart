@@ -1,6 +1,7 @@
 import 'core_api.g.dart';
 
-/// What S12 reads and starts through the native compression engine (SYSTEM_DESIGN §5.5).
+/// What S12 and S13 read and start through the native compression engine
+/// (SYSTEM_DESIGN §5.5).
 class CompressRepository {
   CompressRepository(this._api);
 
@@ -26,4 +27,15 @@ class CompressRepository {
   /// Throws a `busy` error while a scan or another compression runs.
   Future<void> start(List<int> ids, CompressLevel level) =>
       _api.startCompress(ids, level);
+
+  Stream<CompressEvent> get events => compressEvents();
+
+  Future<void> cancel() => _api.cancelCompress();
+
+  Future<bool> takeOpenRequest() => _api.takeOpenCompressRequest();
+
+  /// The originals of [pairs] whose copy is still there and unchanged, so
+  /// they may go to the trash.
+  Future<List<int>> originalsStillPaired(List<CompressedPair> pairs) =>
+      _api.compressedOriginals(pairs);
 }

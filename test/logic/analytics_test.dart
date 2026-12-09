@@ -62,6 +62,21 @@ void main() {
     );
   });
 
+  test('the share a compression saved goes out in steps of 10%', () {
+    expect(
+      [
+        (1000, 1000),
+        (1000, 1200),
+        (1000, 901),
+        (1000, 900),
+        (1000, 410),
+        (1000, 0),
+        (0, 0),
+      ].map((p) => Analytics.savedRatioBucket(p.$1, p.$2)),
+      ['0-10%', '0-10%', '0-10%', '10-20%', '50-60%', '90-100%', '0-10%'],
+    );
+  });
+
   test('each event carries only its documented parameters', () {
     final (client, analytics) = fakeAnalytics();
     analytics
@@ -73,7 +88,8 @@ void main() {
       ..trashRestore()
       ..paywallView('settings')
       ..purchaseSuccess()
-      ..adImpression('banner');
+      ..adImpression('banner')
+      ..compressCompleted('balanced', 18, 96000000, 41000000);
 
     expect(client.names, [
       'scan_started',
@@ -85,6 +101,7 @@ void main() {
       'paywall_view',
       'purchase_success',
       'ad_impression',
+      'compress_completed',
     ]);
     expect(client.params('scan_started'), {'mode': 'standard'});
     expect(client.params('scan_completed'), {
@@ -102,6 +119,11 @@ void main() {
     expect(client.params('paywall_view'), {'source': 'settings'});
     expect(client.params('purchase_success'), isEmpty);
     expect(client.params('ad_impression'), {'type': 'banner'});
+    expect(client.params('compress_completed'), {
+      'level': 'balanced',
+      'count_bucket': '10-49',
+      'saved_ratio_bucket': '50-60%',
+    });
   });
 
   test('the language is set once per change', () {
