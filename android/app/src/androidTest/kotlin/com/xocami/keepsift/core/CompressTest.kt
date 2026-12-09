@@ -8,6 +8,7 @@ import android.graphics.ImageDecoder
 import android.media.ExifInterface
 import android.os.Bundle
 import android.os.CancellationSignal
+import android.os.StatFs
 import android.provider.MediaStore
 import android.provider.MediaStore.MediaColumns
 import android.util.Size
@@ -23,6 +24,7 @@ import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -177,6 +179,26 @@ class CompressTest {
     }
 
     @Test
+    fun aWriteThatRunsOutOfSpaceStopsWithNoSpaceAndLeavesNoCopy() {
+        val original = appPhoto("enospc.jpg", noisyJpeg(1600, 1200))
+        // The space check is told there is room, then the disk is filled so the write itself fails.
+        val left = 256L * 1024
+        val fill = StatFs(TestMedia.context.cacheDir.path).availableBytes - left
+        TestMedia.shell("fallocate -l $fill $FILL")
+        try {
+            assumeTrue("the disk did not fill", StatFs(TestMedia.context.cacheDir.path).availableBytes < 1024 * 1024)
+
+            val end = engine.run(listOf(original), CompressLevel.SAFE, CancellationSignal()) { _, _ -> }
+
+            assertEquals(CompressFinished(emptyList(), 0, 0, CompressStop.NO_SPACE), end)
+        } finally {
+            TestMedia.shell("rm -f $FILL")
+        }
+        assertEquals(emptyList<Long>(), copiesOf(resolver, TestMedia.context.packageName, pending = true))
+        assertEquals(emptyList<Long>(), copiesOf(resolver, TestMedia.context.packageName, pending = false))
+    }
+
+    @Test
     fun candidatesAreLargeJpegsOutsideKeepSiftThatAreNotMotionPhotos() {
         val large = appPhoto("large.jpg", noisyJpeg(1600, 1200))
         val small = appPhoto("tiny.jpg", noisyJpeg(320, 240, quality = 60))
@@ -253,6 +275,8 @@ class CompressTest {
     }
 
     companion object {
+        private const val FILL = "/data/local/tmp/keepsift_fill"
+
         const val MOTION_XMP = """<x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">""" +
             """<rdf:Description xmlns:GCamera="http://ns.google.com/photos/1.0/camera/" GCamera:MotionPhoto="1"/></rdf:RDF></x:xmpmeta>"""
 
