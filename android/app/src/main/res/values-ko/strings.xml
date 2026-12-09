@@ -6,6 +6,8 @@
     <string name="scanStageQuickHash">내용 비교 중</string>
     <string name="scanStageFullHash">동일한 사진 확인 중</string>
     <string name="scanStageBurst">연속 촬영 사진 찾는 중</string>
+    <string name="scanStageAnalyze">사진을 하나씩 분석 중</string>
+    <string name="scanStageCompare">전체 라이브러리 비교 중</string>
     <string name="scanCancelButton">취소</string>
     <string name="scanNotificationTitle">사진 스캔 중</string>
     <string name="scanNotificationProgress">%1$s · %2$s / %3$s</string>

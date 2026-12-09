@@ -6,6 +6,8 @@
     <string name="scanStageQuickHash">Membandingkan isi</string>
     <string name="scanStageFullHash">Memastikan foto identik</string>
     <string name="scanStageBurst">Mencari foto berurutan</string>
+    <string name="scanStageAnalyze">Menganalisis tiap foto</string>
+    <string name="scanStageCompare">Membandingkan seluruh pustaka</string>
     <string name="scanCancelButton">Batal</string>
     <string name="scanNotificationTitle">Memindai foto</string>
     <string name="scanNotificationProgress">%1$s · %2$s / %3$s</string>

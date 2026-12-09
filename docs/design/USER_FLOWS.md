@@ -104,6 +104,10 @@ flowchart TD
   B -->|Không tìm thấy nhóm nào| Z[S04 trạng thái rỗng]
   B -->|Xong| C["S04: nhóm sắp theo dung lượng<br/>chỉ chọn sẵn nhóm trùng 100%"]
   C --> D[S05: ảnh nên giữ và lý do] --> E[S06: so sánh]
+  C -->|"Tìm ảnh tương tự toàn thư viện (Pro)"| B
+  B -->|"Xong (quét toàn thư viện)"| SIM["Ảnh tương tự: không chọn sẵn<br/>Back về S04"]
+  SIM --> D
+  SIM --> F
   C --> F{Thanh What-if}
   D --> F
   F -->|Chuyển vào thùng rác| G[Hộp thoại hệ thống]
@@ -121,7 +125,7 @@ flowchart TD
 - Thanh What-if có sẵn cả hai nút xoá, không qua bảng xác nhận trung gian (trừ khi chữ quá lớn, xem C04). Từ kết quả đến xoá: 2 chạm (nút xoá, đồng ý ở hộp thoại hệ thống).
 - Banner nằm trong danh sách S04, xa hai nút xoá để tránh chạm nhầm.
 - S04 báo số mục bị bỏ qua (F23).
-- Bản Pro: S04 có nút "Tìm ảnh tương tự toàn thư viện" (F26), chạy quét riêng qua S03.
+- Bản Pro (#89): S04 có nút "Tìm ảnh tương tự toàn thư viện" (F26), chạy quét riêng qua S03 (năm giai đoạn), xong mở danh sách "Ảnh tương tự" (không chọn sẵn, dọn như S04; Hoàn tác ở S09 về danh sách này). Free chạm nút thì mở S16 và mua xong chỉ về S04.
 
 ### 4.3 Dọn theo danh mục (F05, F11, F90)
 

@@ -6,6 +6,8 @@
     <string name="scanStageQuickHash">So sánh nội dung</string>
     <string name="scanStageFullHash">Xác nhận ảnh trùng</string>
     <string name="scanStageBurst">Tìm ảnh chụp liên tiếp</string>
+    <string name="scanStageAnalyze">Phân tích từng ảnh</string>
+    <string name="scanStageCompare">So sánh toàn thư viện</string>
     <string name="scanCancelButton">Huỷ</string>
     <string name="scanNotificationTitle">Đang quét ảnh</string>
     <string name="scanNotificationProgress">%1$s · %2$s / %3$s</string>

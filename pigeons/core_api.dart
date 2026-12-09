@@ -14,8 +14,10 @@ import 'package:pigeon/pigeon.dart';
 /// Both modes include exact matching (§5.3).
 enum ScanMode { standard, fullLibrary }
 
-/// The stages of a standard scan, in order, as S03 lists them (§5.3).
-enum ScanStage { indexing, quickHash, fullHash, burst }
+/// The stages of a scan, as S03 lists them (§5.3): a standard scan runs `indexing`,
+/// `quickHash`, `fullHash`, `burst`; a full-library scan `indexing`, `quickHash`,
+/// `fullHash`, `analyze`, `compare`.
+enum ScanStage { indexing, quickHash, fullHash, burst, analyze, compare }
 
 enum GroupType { exact, burst, similar }
 
@@ -153,7 +155,10 @@ class CleanupHistory {
 sealed class ScanEvent {}
 
 class ScanProgress extends ScanEvent {
-  ScanProgress(this.stage, this.done, this.total);
+  ScanProgress(this.mode, this.stage, this.done, this.total);
+
+  /// The mode of the running scan, which decides the stages S03 lists.
+  ScanMode mode;
   ScanStage stage;
   int done;
   int total;

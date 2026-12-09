@@ -214,6 +214,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scanStageBurst => 'Finding burst shots';
 
   @override
+  String get scanStageAnalyze => 'Analyzing each photo';
+
+  @override
+  String get scanStageCompare => 'Comparing the whole library';
+
+  @override
   String get scanBackgroundNotify =>
       'You can leave this screen. The scan keeps running and shows in a notification.';
 
@@ -404,6 +410,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get filterBurst => 'Burst';
 
   @override
+  String get filterSimilar => 'Similar';
+
+  @override
   String groupTitleExact(String size) {
     return '100% identical · frees $size';
   }
@@ -411,6 +420,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String groupTitleBurst(String size) {
     return 'Burst · frees $size';
+  }
+
+  @override
+  String groupTitleSimilar(String size) {
+    return 'Similar · frees $size';
   }
 
   @override
@@ -469,6 +483,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get resultsShowAll => 'Show all';
 
   @override
+  String get resultsSimilarButton => 'Find similar photos in your library';
+
+  @override
   String whatIfSelected(int count, String size) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -480,17 +497,32 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get resultsSimilarButtonPro =>
+      'Find similar photos in your library · Pro';
+
+  @override
   String whatIfTrashNote(String size) {
     return 'In the trash, $size still takes up space until you delete it for good.';
   }
 
   @override
+  String get similarTitle => 'Similar photos';
+
+  @override
   String get whatIfTrashButton => 'Move to trash · undo within 30 days';
+
+  @override
+  String similarSummary(String groups) {
+    return '$groups. Nothing is selected yet.';
+  }
 
   @override
   String whatIfDeleteButton(String size) {
     return 'Delete for good · free $size now';
   }
+
+  @override
+  String get similarEmptyTitle => 'No similar photos found';
 
   @override
   String whatIfCleanButton(int count) {
@@ -502,6 +534,9 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get similarBackButton => 'Back to results';
 
   @override
   String get whatIfBarLabel => 'Selected items';
@@ -1063,7 +1098,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get proFeatureDuplicates => 'Duplicate and burst photos';
 
   @override
+  String get proFeatureSimilar => 'Similar photos across your library';
+
+  @override
   String get proFeatureAds => 'Ads';
+
+  @override
+  String get proNotIncluded => 'Not included';
 
   @override
   String get proAdsFree => 'Yes';
@@ -1334,6 +1375,12 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
   String get scanStageBurst => '[Ƒîñðîñĝ ƀûŕšţ šĥöţš~~~~~]';
 
   @override
+  String get scanStageAnalyze => '[Åñåļýžîñĝ éåçĥ þĥöţö~~~~~]';
+
+  @override
+  String get scanStageCompare => '[Çöɱþåŕîñĝ ţĥé ŵĥöļé ļîƀŕåŕý~~~~~~~~]';
+
+  @override
   String get scanBackgroundNotify =>
       '[Ýöû çåñ ļéåṽé ţĥîš šçŕééñ. Ţĥé šçåñ ķééþš ŕûññîñĝ åñð šĥöŵš îñ å ñöţîƒîçåţîöñ.~~~~~~~~~~~~~~~~~~~~~~~~~~]';
 
@@ -1528,6 +1575,9 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
   String get filterBurst => '[Ɓûŕšţ]';
 
   @override
+  String get filterSimilar => '[Šîɱîļåŕ~]';
+
+  @override
   String groupTitleExact(String size) {
     return '[100% îðéñţîçåļ · ƒŕééš $size~~~~~~~]';
   }
@@ -1535,6 +1585,11 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
   @override
   String groupTitleBurst(String size) {
     return '[Ɓûŕšţ · ƒŕééš $size~~~]';
+  }
+
+  @override
+  String groupTitleSimilar(String size) {
+    return '[Šîɱîļåŕ · ƒŕééš $size~~~~]';
   }
 
   @override
@@ -1595,6 +1650,10 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
   String get resultsShowAll => '[Šĥöŵ åļļ~]';
 
   @override
+  String get resultsSimilarButton =>
+      '[Ƒîñð šîɱîļåŕ þĥöţöš îñ ýöûŕ ļîƀŕåŕý~~~~~~~~~~~]';
+
+  @override
   String whatIfSelected(int count, String size) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -1606,18 +1665,33 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
   }
 
   @override
+  String get resultsSimilarButtonPro =>
+      '[Ƒîñð šîɱîļåŕ þĥöţöš îñ ýöûŕ ļîƀŕåŕý · Þŕö~~~~~~~~~~~~~]';
+
+  @override
   String whatIfTrashNote(String size) {
     return '[Îñ ţĥé ţŕåšĥ, $size šţîļļ ţåķéš ûþ šþåçé ûñţîļ ýöû ðéļéţé îţ ƒöŕ ĝööð.~~~~~~~~~~~~~~~~~~~~~]';
   }
+
+  @override
+  String get similarTitle => '[Šîɱîļåŕ þĥöţöš~~~]';
 
   @override
   String get whatIfTrashButton =>
       '[Ṁöṽé ţö ţŕåšĥ · ûñðö ŵîţĥîñ 30 ðåýš~~~~~~~~~~~]';
 
   @override
+  String similarSummary(String groups) {
+    return '[$groups. Ñöţĥîñĝ îš šéļéçţéð ýéţ.~~~~~~~~]';
+  }
+
+  @override
   String whatIfDeleteButton(String size) {
     return '[Ðéļéţé ƒöŕ ĝööð · ƒŕéé $size ñöŵ~~~~~~~~]';
   }
+
+  @override
+  String get similarEmptyTitle => '[Ñö šîɱîļåŕ þĥöţöš ƒöûñð~~~~~~~]';
 
   @override
   String whatIfCleanButton(int count) {
@@ -1629,6 +1703,9 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
     );
     return '[$_temp0~~~~]';
   }
+
+  @override
+  String get similarBackButton => '[Ɓåçķ ţö ŕéšûļţš~~~~]';
 
   @override
   String get whatIfBarLabel => '[Šéļéçţéð îţéɱš~~~]';
@@ -2195,7 +2272,14 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
   String get proFeatureDuplicates => '[Ðûþļîçåţé åñð ƀûŕšţ þĥöţöš~~~~~~~~]';
 
   @override
+  String get proFeatureSimilar =>
+      '[Šîɱîļåŕ þĥöţöš åçŕöšš ýöûŕ ļîƀŕåŕý~~~~~~~~~~]';
+
+  @override
   String get proFeatureAds => '[Åðš]';
+
+  @override
+  String get proNotIncluded => '[Ñöţ îñçļûðéð~~~]';
 
   @override
   String get proAdsFree => '[Ýéš]';

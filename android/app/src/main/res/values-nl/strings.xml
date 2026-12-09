@@ -6,6 +6,8 @@
     <string name="scanStageQuickHash">Inhoud vergelijken</string>
     <string name="scanStageFullHash">Identieke foto’s bevestigen</string>
     <string name="scanStageBurst">Serieopnamen zoeken</string>
+    <string name="scanStageAnalyze">Elke foto analyseren</string>
+    <string name="scanStageCompare">Hele bibliotheek vergelijken</string>
     <string name="scanCancelButton">Annuleren</string>
     <string name="scanNotificationTitle">Foto’s scannen</string>
     <string name="scanNotificationProgress">%1$s · %2$s / %3$s</string>

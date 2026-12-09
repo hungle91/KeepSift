@@ -79,7 +79,7 @@ Tính năng: F03, F23, F24, F25, F30, F31, F32, F34, F40, F41, F53. Mockup: [s04
 - Chạm thẻ: S05 (đổi ảnh giữ, chọn từng ảnh). Chạm ảnh: S06.
 - Nhóm nhiều hơn 3 ảnh: hiện 2 ảnh, ô thứ ba ghi "+N", mở S05.
 - Hai nút xoá mở thẳng hộp thoại hệ thống. Đồng ý thì sang S09; huỷ thì ở lại, giữ lựa chọn.
-- "Tìm ảnh tương tự toàn thư viện" (F26, GĐ 1.5): dưới số lớn; Free ghi thêm "Pro" và mở S16; Pro chạy quét riêng qua S03 rồi mở danh sách "Ảnh tương tự", không chọn sẵn. Bản MVP không có nút này.
+- "Tìm ảnh tương tự toàn thư viện" (F26, #89): nút `outlined` dưới số lớn, trên các chip, chỉ ở trạng thái có kết quả; trạng thái rỗng không có nút `[DECISION]` (câu hỏi mở trong FEATURE_MATRIX). Free ghi thêm "· Pro" và mở S16; mua xong thì chỉ về S04, không tự quét (quét kéo dài, người dùng bấm lại). Pro bấm thì chạy `startScan(fullLibrary)` qua S03; xong S03 thay chính nó bằng danh sách "Ảnh tương tự" (xem dưới), nên Back về S04. Nút tắt khi đang có lần quét chạy. Mỗi lần bấm là một lần quét mới: nhóm `similar` chỉ sống đến lần quét kế, và lần quét toàn thư viện thay cả nhóm chụp liên tiếp đã lưu (SD §4).
 - Dòng phụ dưới số lớn bỏ phần "bỏ qua N mục" khi không có mục nào bị bỏ qua. Nhóm "tương tự" (chỉ của quét toàn thư viện) không hiện ở màn này `[DECISION]`. Khi bộ lọc không còn nhóm, số lớn ẩn như mockup.
 - `AdSlot` (C11, #68) nằm sau nhóm thứ hai của danh sách đang hiển thị `[DECISION]`; dưới hai nhóm thì không chèn. Banner 320×50 trong khung cao 64dp, viền nét đứt và nhãn "Quảng cáo" ở giữa khung (banner phủ lên khi đã tải). Chỉ tải khi `AdsService.adsReady` (sau UMP) và không phải Pro; khung giữ chiều cao từ lúc bắt đầu tải nên danh sách không nhảy. Tải lỗi (kể cả offline) thì thu về 0 và không thử lại trong lần mở này; quét đang chạy hoặc hộp thoại dọn đang mở (`ResultsViewModel.cleaning`) thì ẩn và giải phóng banner; đóng hộp thoại mà chưa đồng ý thì tải lại. Sau hộp thoại đầu tiên được đồng ý S09 thay S04 nên banner bị huỷ theo. Trong lúc hộp thoại hệ thống đang mở, cả hai nút vô hiệu. Lỗi trước hộp thoại đầu khi xoá vĩnh viễn hiện `SnackBar` không khẳng định đã xoá hay chưa, chỉ bảo quét lại (§5.4).
 - Mở lại từ "Hoàn tác" ở S09: nhóm, ảnh giữ và lựa chọn như trước lần dọn, kèm `SnackBar` nói số mục đã khôi phục và số mục vẫn ở thùng rác (xem S09).
@@ -87,6 +87,16 @@ Tính năng: F03, F23, F24, F25, F30, F31, F32, F34, F40, F41, F53. Mockup: [s04
 - Chạm thẻ hoặc ô "+N" mở S05 với id nhóm. Chạm ảnh mở S06 với các ảnh của nhóm, ảnh giữ đầu tiên.
 - Đổi bộ lọc giữ nguyên lựa chọn; `WhatIfBar` luôn tính cả mục đang bị ẩn `[DECISION]`.
 - Bộ lọc không còn nhóm: thông báo và "Xem tất cả".
+
+### Danh sách "Ảnh tương tự" (F26, #89)
+
+Mockup: [s04-results.html](prototype/s04-results.html), hai khung "Kết quả toàn thư viện" và "không tìm thấy". `ui/similar_screen.dart`, dùng chung `ResultsViewModel` với S04.
+
+- **Bố cục:** app bar "Ảnh tương tự"; số lớn dung lượng lấy lại được của các nhóm `similar`, dòng "có thể lấy lại từ N nhóm. Không chọn sẵn."; danh sách `DupGroupCard` (C05) sắp theo dung lượng; `WhatIfBar` khi có chọn. Không chip lọc, không `AdSlot`, không `LimitedAccessBanner`, vì mockup không vẽ `[DECISION]`.
+- **Trạng thái:** loading khung xám; rỗng "Không tìm thấy ảnh tương tự", "Đã xem N ảnh" và "Về kết quả" (về S04; khi mở từ Hoàn tác thì về S02); lỗi đọc nhóm "Thử lại".
+- **Chọn:** không nhóm nào chọn sẵn. Lựa chọn tính riêng cho danh sách này (`ResultsScope.similar`): thanh What-if và hai nút dọn chỉ tính ảnh của nhóm `similar` đã chọn, không tính ảnh trùng 100% chọn sẵn ở S04 `[DECISION]`; ngược lại S04 không tính ảnh tương tự đã chọn. Nhóm tương tự mở S05 và S06 như nhóm khác, tiêu đề S05 "Tương tự · N ảnh".
+- **Dọn:** như S04 (hộp thoại hệ thống, S09). Hoàn tác ở S09 về danh sách này, thay mọi màn trên S02, như S07.
+- **Chỉ mở từ S03** khi quét toàn thư viện xong; không có lối mở lại kết quả đã lưu ngoài việc quét lại.
 
 ## S09 – Kết quả dọn
 
@@ -140,7 +150,7 @@ Tính năng: F20, F21, F22. Mockup: [s03-scanning.html](prototype/s03-scanning.h
 - **Trạng thái:** loading là thanh bất định kèm "Đang chuẩn bị" khi chưa biết tổng; số và thanh theo giai đoạn đang chạy, về 0 khi sang giai đoạn sau. Lỗi dùng `StateView`, nói rõ nguyên nhân và chưa xoá gì: mất quyền xem ảnh có "Cấp lại quyền" (hộp thoại quyền của hệ thống, hoặc cài đặt của app khi hệ thống không hiện hộp thoại nữa); có lại quyền, kể cả giới hạn, thì quét tự chạy lại, lỗi khác có "Thử lại". Thành công tự chuyển sang S04; rỗng nằm ở S04.
 - **Tương tác:** "Huỷ" vô hiệu ngay, rồi về S02 khi native báo đã dừng. Back chỉ rời màn, quét vẫn chạy (N01). Chú thích nhắc "thông báo" chỉ khi đã có quyền hoặc Android dưới 13.
 - **Quyền thông báo** (Android 13+) `[DECISION]`: chưa có quyền thì không hứa thông báo; nút "Báo tiến trình ở thông báo" mở hộp thoại hệ thống. Không hỏi tự động, không chặn quét. Từ chối thì giữ nguyên màn; bị từ chối hẳn thì ẩn nút.
-- **Quét toàn thư viện** (F26, GĐ 1.5): cùng màn, ba giai đoạn riêng.
+- **Quét toàn thư viện** (F26, #89): cùng màn, năm dòng: lập chỉ mục, so sánh nội dung, xác nhận ảnh trùng (tầng 1 vẫn chạy), "Phân tích từng ảnh" (`analyze`), "So sánh toàn thư viện" (`compare`). Quét chuẩn vẫn bốn dòng. S03 chọn danh sách dòng theo `ScanProgress.mode` và xong thì mở danh sách "Ảnh tương tự" thay vì S04; "Thử lại" sau lỗi chạy lại cùng chế độ.
 
 ## S05 – Chi tiết nhóm
 
@@ -269,7 +279,7 @@ Tính năng: F50, F51, F52, F55. Mockup: [s16-pro.html](prototype/s16-pro.html).
 
 - **Bố cục:** hộp thoại toàn màn có nút đóng; bảng Free/Pro chỉ gồm tính năng đã phát hành; "Khôi phục giao dịch mua" và nút mua kèm giá từ Play Billing. Giá trong mockup là giá mẫu.
 - **Trạng thái:** loading giá, offline hoặc lỗi giá (không hiện nút mua), đang chờ, không tìm thấy giao dịch, mua không thành công, thành công. Không có trạng thái rỗng.
-- **Bản MVP (#67):** bảng gồm ba dòng (phân tích dung lượng, ảnh trùng và chụp liên tiếp, quảng cáo); bản "Đủ tính năng" chưa dựng. `S16.page()` là hộp thoại toàn màn trả `bool`: trả `true` nếu lúc rời đi Pro đã mở (mua hoặc khôi phục), ngược lại `false`; GĐ sau dùng giá trị đó để làm tiếp việc đang dở. MVP không có tính năng Pro nên chỉ S17 mở S16. `PriceState.unavailable` và `failed` dùng chung một banner "Không lấy được giá" với "Thử lại" gọi lại `loadPrice`. Giao dịch đang chờ ẩn nút mua và hiện banner; "Khôi phục" không thấy giao dịch hiện banner trong S16 (không SnackBar), Play không trả lời hiện banner riêng "Không kết nối được Google Play" kèm "Thử lại" khôi phục lại; mua lỗi hiện banner "Thử lại" (`buyFailed`). Banner mất khi bấm mua hoặc khôi phục lại. Mở S16 khi đã Pro, hoặc Pro mở khi S16 đang hiện, thì hiện màn thành công.
+- **Bản MVP (#67, #89):** bảng gồm bốn dòng (phân tích dung lượng, ảnh trùng và chụp liên tiếp, ảnh tương tự toàn thư viện (Free ghi "–", Pro dấu tích), quảng cáo); bản "Đủ tính năng" chưa dựng. `S16.page()` là hộp thoại toàn màn trả `bool`: trả `true` nếu lúc rời đi Pro đã mở (mua hoặc khôi phục), ngược lại `false`; GĐ sau dùng giá trị đó để làm tiếp việc đang dở. Từ #89 S04 cũng mở S16 qua nút quét toàn thư viện (không tự quét sau khi mua); S17 vẫn mở. `PriceState.unavailable` và `failed` dùng chung một banner "Không lấy được giá" với "Thử lại" gọi lại `loadPrice`. Giao dịch đang chờ ẩn nút mua và hiện banner; "Khôi phục" không thấy giao dịch hiện banner trong S16 (không SnackBar), Play không trả lời hiện banner riêng "Không kết nối được Google Play" kèm "Thử lại" khôi phục lại; mua lỗi hiện banner "Thử lại" (`buyFailed`). Banner mất khi bấm mua hoặc khôi phục lại. Mở S16 khi đã Pro, hoặc Pro mở khi S16 đang hiện, thì hiện màn thành công.
 - **Tương tác:** huỷ ở bảng thanh toán thì ở lại; "Tiếp tục" quay lại chỗ đã mở paywall.
 
 ## S17 – Cài đặt

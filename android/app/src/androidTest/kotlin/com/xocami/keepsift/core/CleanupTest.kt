@@ -82,17 +82,18 @@ class CleanupTest {
 
     private fun agreed(action: suspend ActionExecutor.() -> CleanupOutcome?): CleanupOutcome {
         val outcome = CoroutineScope(Dispatchers.Main).async { actions.action() }
-        allow()
-        return checkNotNull(runBlocking { withTimeout(20_000) { outcome.await() } }) { "dialog dismissed" }
+        // A click can land while the dialog is still animating in and be lost, so it is repeated until the action ends.
+        TestMedia.waitFor("the cleanup action to end", timeoutMs = 60_000) {
+            if (outcome.isCompleted) true else allowIfShown().let { null }
+        }
+        return checkNotNull(runBlocking { outcome.await() }) { "dialog dismissed" }
     }
 
-    private fun allow() {
+    private fun allowIfShown() {
         val device = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
-        val button = TestMedia.waitFor("the system dialog") {
-            device.findObject(By.res("android:id/button1"))
-                ?: device.findObject(By.text(Pattern.compile("^allow$", Pattern.CASE_INSENSITIVE)).clickable(true))
-        }
-        button.click()
+        val button = device.findObject(By.res("android:id/button1"))
+            ?: device.findObject(By.text(Pattern.compile("^allow$", Pattern.CASE_INSENSITIVE)).clickable(true))
+        button?.click()
     }
 
     private fun indexed() = db.mediaIndex().all().map { it.mediaId }

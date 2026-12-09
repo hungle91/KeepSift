@@ -6,6 +6,8 @@
     <string name="scanStageQuickHash">กำลังเปรียบเทียบเนื้อหา</string>
     <string name="scanStageFullHash">กำลังยืนยันรูปที่ซ้ำกัน</string>
     <string name="scanStageBurst">กำลังค้นหารูปถ่ายต่อเนื่อง</string>
+    <string name="scanStageAnalyze">กำลังวิเคราะห์ทีละรูป</string>
+    <string name="scanStageCompare">กำลังเปรียบเทียบทั้งคลัง</string>
     <string name="scanCancelButton">ยกเลิก</string>
     <string name="scanNotificationTitle">กำลังสแกนรูปภาพ</string>
     <string name="scanNotificationProgress">%1$s · %2$s / %3$s</string>

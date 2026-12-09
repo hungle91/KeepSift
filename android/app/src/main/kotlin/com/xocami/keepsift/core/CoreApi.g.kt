@@ -212,12 +212,18 @@ enum class ScanMode(val raw: Int) {
   }
 }
 
-/** The stages of a standard scan, in order, as S03 lists them (§5.3). */
+/**
+ * The stages of a scan, as S03 lists them (§5.3): a standard scan runs `indexing`,
+ * `quickHash`, `fullHash`, `burst`; a full-library scan `indexing`, `quickHash`,
+ * `fullHash`, `analyze`, `compare`.
+ */
 enum class ScanStage(val raw: Int) {
   INDEXING(0),
   QUICK_HASH(1),
   FULL_HASH(2),
-  BURST(3);
+  BURST(3),
+  ANALYZE(4),
+  COMPARE(5);
 
   companion object {
     private val pigeonValues = values()
@@ -821,6 +827,8 @@ data class CleanupHistory (
 sealed class ScanEvent 
 /** Generated class from Pigeon that represents data sent in messages. */
 data class ScanProgress (
+  /** The mode of the running scan, which decides the stages S03 lists. */
+  val mode: ScanMode,
   val stage: ScanStage,
   val done: Long,
   val total: Long
@@ -828,14 +836,16 @@ data class ScanProgress (
  {
   companion object {
     fun fromList(pigeonVar_list: List<Any?>): ScanProgress {
-      val stage = pigeonVar_list[0] as ScanStage
-      val done = pigeonVar_list[1] as Long
-      val total = pigeonVar_list[2] as Long
-      return ScanProgress(stage, done, total)
+      val mode = pigeonVar_list[0] as ScanMode
+      val stage = pigeonVar_list[1] as ScanStage
+      val done = pigeonVar_list[2] as Long
+      val total = pigeonVar_list[3] as Long
+      return ScanProgress(mode, stage, done, total)
     }
   }
   fun toList(): List<Any?> {
     return listOf(
+      mode,
       stage,
       done,
       total,
@@ -849,18 +859,19 @@ data class ScanProgress (
       return true
     }
     val other = other as ScanProgress
-    return CoreApiPigeonUtils.deepEquals(this.stage, other.stage) && CoreApiPigeonUtils.deepEquals(this.done, other.done) && CoreApiPigeonUtils.deepEquals(this.total, other.total)
+    return CoreApiPigeonUtils.deepEquals(this.mode, other.mode) && CoreApiPigeonUtils.deepEquals(this.stage, other.stage) && CoreApiPigeonUtils.deepEquals(this.done, other.done) && CoreApiPigeonUtils.deepEquals(this.total, other.total)
   }
 
   override fun hashCode(): Int {
     var result = javaClass.hashCode()
+    result = 31 * result + CoreApiPigeonUtils.deepHash(this.mode)
     result = 31 * result + CoreApiPigeonUtils.deepHash(this.stage)
     result = 31 * result + CoreApiPigeonUtils.deepHash(this.done)
     result = 31 * result + CoreApiPigeonUtils.deepHash(this.total)
     return result
   }
   override fun toString(): String {
-    return "ScanProgress(stage=$stage, done=$done, total=$total)"
+    return "ScanProgress(mode=$mode, stage=$stage, done=$done, total=$total)"
   }
 }
 

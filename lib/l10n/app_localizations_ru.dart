@@ -228,6 +228,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get scanStageBurst => 'Поиск серийных снимков';
 
   @override
+  String get scanStageAnalyze => 'Анализ каждого фото';
+
+  @override
+  String get scanStageCompare => 'Сравнение всей библиотеки';
+
+  @override
   String get scanBackgroundNotify =>
       'Можно уйти с этого экрана. Сканирование продолжится, ход будет виден в уведомлении.';
 
@@ -426,6 +432,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get filterBurst => 'Серийные снимки';
 
   @override
+  String get filterSimilar => 'Похожие';
+
+  @override
   String groupTitleExact(String size) {
     return '100% одинаковые · освободит $size';
   }
@@ -433,6 +442,11 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String groupTitleBurst(String size) {
     return 'Серийные снимки · освободит $size';
+  }
+
+  @override
+  String groupTitleSimilar(String size) {
+    return 'Похожие · освободит $size';
   }
 
   @override
@@ -493,6 +507,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get resultsShowAll => 'Показать все';
 
   @override
+  String get resultsSimilarButton => 'Найти похожие снимки в библиотеке';
+
+  @override
   String whatIfSelected(int count, String size) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -506,18 +523,33 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get resultsSimilarButtonPro =>
+      'Найти похожие снимки в библиотеке · Pro';
+
+  @override
   String whatIfTrashNote(String size) {
     return 'Элементы в корзине продолжают занимать $size, пока вы не удалите их навсегда.';
   }
+
+  @override
+  String get similarTitle => 'Похожие снимки';
 
   @override
   String get whatIfTrashButton =>
       'Переместить в корзину · отмена в течение 30 дней';
 
   @override
+  String similarSummary(String groups) {
+    return '$groups. Пока ничего не выбрано.';
+  }
+
+  @override
   String whatIfDeleteButton(String size) {
     return 'Удалить навсегда · сразу освободить $size';
   }
+
+  @override
+  String get similarEmptyTitle => 'Похожие снимки не найдены';
 
   @override
   String whatIfCleanButton(int count) {
@@ -531,6 +563,9 @@ class AppLocalizationsRu extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get similarBackButton => 'Назад к результатам';
 
   @override
   String get whatIfBarLabel => 'Выбранные элементы';
@@ -1125,7 +1160,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get proFeatureDuplicates => 'Дубликаты и серийные снимки';
 
   @override
+  String get proFeatureSimilar => 'Похожие снимки во всей библиотеке';
+
+  @override
   String get proFeatureAds => 'Реклама';
+
+  @override
+  String get proNotIncluded => 'Не входит';
 
   @override
   String get proAdsFree => 'Да';

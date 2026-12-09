@@ -18,22 +18,32 @@ import 'category_screen.dart';
 import 'result_summary.dart';
 import 'results_screen.dart';
 import 'scan_screen.dart';
+import 'similar_screen.dart';
 import 'theme.dart';
 
 /// Moves the selection of S04 or S05 to the trash, or deletes it. S09 replaces
 /// the screens above Home once the user agrees to the first dialog; a dismissed
 /// dialog leaves the screen and the selection as they were (SCREENS S04).
-Future<void> runCleanup(BuildContext context, CleanupAction action) {
+///
+/// A cleanup acts on the selection of one [scope] only, and "Undo" returns to
+/// that list: S04, or the similar photos list.
+Future<void> runCleanup(
+  BuildContext context,
+  CleanupAction action, {
+  ResultsScope scope = ResultsScope.listed,
+}) {
   final results = context.read<ResultsViewModel>();
   final before = results.snapshot();
   return _runCleanup(
     context,
     action,
-    ids: results.selectedIds,
-    bytes: results.selectedBytes,
+    ids: results.selectedIdsIn(scope),
+    bytes: results.selectedBytesIn(scope),
     onRemoved: results.removeItems,
     onRestored: (gone) => results.restore(before, gone: gone),
-    undone: ResultsScreen.page,
+    undone: scope == ResultsScope.similar
+        ? SimilarScreen.page
+        : ResultsScreen.page,
   );
 }
 

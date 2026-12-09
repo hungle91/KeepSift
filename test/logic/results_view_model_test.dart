@@ -117,7 +117,12 @@ void main() {
       model.addListener(() => calls++);
 
       scanRepository.emit(
-        ScanProgress(stage: ScanStage.indexing, done: 1, total: 2),
+        ScanProgress(
+          mode: ScanMode.standard,
+          stage: ScanStage.indexing,
+          done: 1,
+          total: 2,
+        ),
       );
       await settle();
 
@@ -160,6 +165,74 @@ void main() {
 
       expect(model.groups.map((g) => g.id), [1, 3]);
       expect(model.bytesReclaimable, 3000000);
+    });
+  });
+
+  group('similar groups', () {
+    setUp(() async {
+      await scan.load();
+      await settle();
+    });
+
+    test('are kept apart from the groups S04 lists', () {
+      expect(model.similarGroups.map((g) => g.id), [4]);
+      expect(model.groupById(4), isNotNull);
+      expect(model.similarBytes, 1000000);
+      expect(model.similarStatus, ResultsStatus.ready);
+    });
+
+    test('are not selected from the start, unlike identical ones', () {
+      expect(model.isSelected(9), isFalse);
+      expect(model.isSelected(8), isFalse);
+      expect(model.isSelected(3), isTrue);
+    });
+
+    test('are selected like any group once the user asks', () {
+      model.toggleGroup(model.similarGroups.single);
+
+      expect(model.selectedIdsIn(ResultsScope.similar), [9]);
+      expect(model.groupChecked(model.similarGroups.single), isTrue);
+    });
+
+    test('keep their selection apart from the groups S04 lists', () {
+      model.toggleGroup(model.similarGroups.single);
+
+      expect(model.selectedCountIn(ResultsScope.similar), 1);
+      expect(model.selectedIdsIn(ResultsScope.similar), [9]);
+      expect(model.selectedBytesIn(ResultsScope.similar), 900);
+      // The exact groups start selected: [1, 3] and [7], none of them similar.
+      expect(model.selectedIdsIn(ResultsScope.listed).toSet(), {1, 3, 7});
+      expect(model.selectedCount, 3);
+    });
+
+    test('are not counted in what S04 would clean up', () {
+      model.toggleGroup(model.similarGroups.single);
+
+      expect(model.selectedIds, isNot(contains(9)));
+    });
+
+    test('lose the photos a cleanup removed', () {
+      model.removeItems([9]);
+
+      expect(model.similarGroups, isEmpty);
+      expect(model.similarStatus, ResultsStatus.empty);
+    });
+
+    test('are empty when the scan found none', () async {
+      scanRepository.emit(
+        ScanResult(
+          groups: [
+            dup(1, GroupType.exact, [1, 2], reclaimable: 100),
+          ],
+          bytesReclaimable: 100,
+          scannedCount: 5,
+          skippedCount: 0,
+        ),
+      );
+      await settle();
+
+      expect(model.similarStatus, ResultsStatus.empty);
+      expect(model.status, ResultsStatus.ready);
     });
   });
 

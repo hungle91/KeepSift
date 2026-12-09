@@ -66,14 +66,12 @@ class StandardScan(
 }
 
 /**
- * Photos a burst could include (§5.3 stage 2 step 1, 3): dated, of known size, not a screenshot, not
- * skipped by stage 1, one representative (the smallest id) per exact group, and with another such
- * photo at most [BURST_WINDOW_MS] away. Any other photo could not join a burst, so it needs no thumbnail.
+ * Photos a burst could include (§5.3 stage 2 step 1, 3): the [similarCandidates] that are dated and
+ * have another such photo at most [BURST_WINDOW_MS] away. Any other photo could not join a burst, so
+ * it needs no thumbnail.
  */
 internal fun burstCandidates(images: Collection<MediaEntry>, exact: ExactGroups): List<Long> {
-    val copies = exact.groups.flatMapTo(HashSet()) { it.drop(1) }
-    val dated = images
-        .filter { !it.isScreenshot && it.width > 0 && it.height > 0 && it.mediaId !in copies && it.mediaId !in exact.skipped }
+    val dated = similarPhotos(images, exact)
         .mapNotNull { photo -> photo.dateTaken?.let { it to photo.mediaId } }
         .sortedBy { it.first }
     return dated.filterIndexed { i, (taken, _) ->
@@ -83,29 +81,45 @@ internal fun burstCandidates(images: Collection<MediaEntry>, exact: ExactGroups)
 }
 
 /**
- * Keeper groups, largest reclaimable first. An exact group whose representative is in a burst joins
- * that burst, its copies sharing the representative's sharpness, so no item is in two groups. A photo
- * that left [images] during the scan, such as one deleted from the trash, is left out of its group.
+ * Photos the full-library scan compares (§5.3 stage 2 step 1): not a screenshot, of known size, not
+ * skipped by stage 1, one representative (the smallest id) per exact group. Dated or not.
+ */
+internal fun similarCandidates(images: Collection<MediaEntry>, exact: ExactGroups): List<Long> =
+    similarPhotos(images, exact).map { it.mediaId }
+
+private fun similarPhotos(images: Collection<MediaEntry>, exact: ExactGroups): List<MediaEntry> {
+    val copies = exact.groups.flatMapTo(HashSet()) { it.drop(1) }
+    return images.filter {
+        !it.isScreenshot && it.width > 0 && it.height > 0 && it.mediaId !in copies && it.mediaId !in exact.skipped
+    }
+}
+
+/**
+ * Keeper groups, largest reclaimable first. An exact group whose representative is in a [found] group
+ * (burst or similar, as [type] says) joins it, its copies sharing the representative's sharpness, so no
+ * item is in two groups. A photo that left [images] during the scan, such as one deleted from the
+ * trash, is left out of its group.
  */
 internal fun scanGroups(
     exactFound: List<List<Long>>,
-    bursts: List<List<Long>>,
+    found: List<List<Long>>,
     images: Map<Long, MediaEntry>,
     sharpness: Map<Long, Double?>,
+    type: StoredGroupType = StoredGroupType.BURST,
 ): List<DupGroupEntry> {
     val exact = exactFound.map { ids -> ids.filter(images::containsKey) }.filter { it.size >= 2 }
     val exactByRepresentative = exact.associateBy { it.first() }
     val joined = mutableSetOf<Long>()
-    val burstGroups = bursts.map { burst ->
-        val members = burst.flatMap { id ->
+    val foundGroups = found.map { group ->
+        val members = group.flatMap { id ->
             val copies = exactByRepresentative[id]?.also { joined += id } ?: listOf(id)
             copies.map { GroupMember(images.getValue(it), sharpness[id]) }
         }
-        group(StoredGroupType.BURST, members)
+        group(type, members)
     }
     val exactGroups = exact.filter { it.first() !in joined }
         .map { ids -> group(StoredGroupType.EXACT, ids.map { GroupMember(images.getValue(it), null) }) }
-    return (exactGroups + burstGroups)
+    return (exactGroups + foundGroups)
         .sortedWith(compareByDescending<DupGroupEntry> { it.bytesReclaimable }.thenBy { it.memberIds.first() })
 }
 

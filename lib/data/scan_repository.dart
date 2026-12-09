@@ -9,9 +9,9 @@ class ScanRepository {
 
   Stream<ScanEvent> get events => scanEvents();
 
-  Future<void> start() async {
+  Future<void> start(ScanMode mode) async {
     try {
-      await _api.startScan(ScanMode.standard);
+      await _api.startScan(mode);
     } on PlatformException catch (e) {
       // busy: a scan is already running and its events follow, as after a start.
       if (e.code != 'busy') rethrow;

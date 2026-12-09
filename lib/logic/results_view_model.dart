@@ -11,7 +11,10 @@ enum ResultsStatus { loading, failed, empty, ready }
 
 enum ResultFilter { all, exact, burst }
 
-/// A duplicate or burst group with the details of its photos.
+/// The list a selection and a cleanup belong to: S04's groups, or the similar ones.
+enum ResultsScope { listed, similar }
+
+/// A duplicate, burst or similar group with the details of its photos.
 class ResultGroup {
   ResultGroup({
     required this.id,
@@ -81,7 +84,7 @@ class ResultsSnapshot {
   final Set<int> _selected;
 }
 
-/// What S04 shows and what the user has picked there (SCREENS S04). Lives above the
+/// What S04 and the similar list show and what the user has picked there (SCREENS S04). Lives above the
 /// routes so S05 and S07 can add to the same selection.
 class ResultsViewModel extends ChangeNotifier {
   ResultsViewModel(this._scan, this._media) {
@@ -117,16 +120,30 @@ class ResultsViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  List<ResultGroup> get groups => _groups;
+  /// The groups S04 lists: identical and burst ones.
+  List<ResultGroup> get groups => _groups.where(_listed).toList();
 
-  ResultsStatus get status {
+  /// The groups of the full-library scan, for their own list; none of them is selected at first.
+  List<ResultGroup> get similarGroups =>
+      _groups.where((g) => !_listed(g)).toList();
+
+  static bool _listed(ResultGroup g) => g.type != GroupType.similar;
+
+  ResultsStatus get status => _statusOf(groups);
+
+  ResultsStatus get similarStatus => _statusOf(similarGroups);
+
+  /// Whether S05 can look a group up, of any type.
+  ResultsStatus get groupsStatus => _statusOf(_groups);
+
+  ResultsStatus _statusOf(List<ResultGroup> shown) {
     if (_readFailed || _scan.loadFailed) return ResultsStatus.failed;
     if (!_scan.resultLoaded || _reading) return ResultsStatus.loading;
-    return _groups.isEmpty ? ResultsStatus.empty : ResultsStatus.ready;
+    return shown.isEmpty ? ResultsStatus.empty : ResultsStatus.ready;
   }
 
   List<ResultGroup> get visibleGroups => switch (filter) {
-    ResultFilter.all => _groups,
+    ResultFilter.all => groups,
     ResultFilter.exact => _of(GroupType.exact),
     ResultFilter.burst => _of(GroupType.burst),
   };
@@ -136,26 +153,41 @@ class ResultsViewModel extends ChangeNotifier {
       if (g.type == type) g,
   ];
 
-  /// Of the groups shown, not of the stored result: similar groups and groups with a
+  /// Of the groups S04 lists, not of the stored result: similar groups and groups with a
   /// photo gone from the index are not in it.
   int get bytesReclaimable =>
-      _groups.fold(0, (sum, g) => sum + g.bytesReclaimable);
+      groups.fold(0, (sum, g) => sum + g.bytesReclaimable);
+
+  int get similarBytes =>
+      similarGroups.fold(0, (sum, g) => sum + g.bytesReclaimable);
 
   int get scannedCount => _source?.scannedCount ?? 0;
   int get skippedCount => _source?.skippedCount ?? 0;
 
-  int get selectedCount => _selected.length;
+  int get selectedCount => selectedCountIn(ResultsScope.listed);
 
-  List<int> get selectedIds => [..._selected];
+  List<int> get selectedIds => selectedIdsIn(ResultsScope.listed);
 
-  int get selectedBytes => what_if.selectedBytes(_sizesOfSelected());
+  int get selectedBytes => selectedBytesIn(ResultsScope.listed);
 
-  Iterable<int> _sizesOfSelected() {
+  /// What a cleanup of one list acts on: the photos of the other list that are
+  /// selected stay out of it, so the user never deletes what the screen hides.
+  int selectedCountIn(ResultsScope scope) => _sizesIn(scope).length;
+
+  List<int> selectedIdsIn(ResultsScope scope) => [..._sizesIn(scope).keys];
+
+  int selectedBytesIn(ResultsScope scope) =>
+      what_if.selectedBytes(_sizesIn(scope).values);
+
+  Map<int, int> _sizesIn(ResultsScope scope) {
     final sizes = {
-      for (final g in _groups)
+      for (final g in scope == ResultsScope.listed ? groups : similarGroups)
         for (final item in g.removable) item.id: item.sizeBytes,
     };
-    return _selected.map((id) => sizes[id]!);
+    return {
+      for (final id in _selected)
+        if (sizes.containsKey(id)) id: sizes[id]!,
+    };
   }
 
   /// All but the kept photo, and never a photo another group keeps, so the
@@ -280,10 +312,7 @@ class ResultsViewModel extends ChangeNotifier {
   Future<void> _read(ScanResult? result) async {
     final generation = ++_generation;
     _readFailed = false;
-    final wanted = [
-      for (final g in result?.groups ?? <DupGroup>[])
-        if (g.type != GroupType.similar) g,
-    ];
+    final wanted = result?.groups ?? <DupGroup>[];
     if (wanted.isEmpty) {
       _reading = false;
       _apply(const [], const {});

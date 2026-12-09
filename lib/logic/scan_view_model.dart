@@ -41,8 +41,21 @@ class ScanViewModel extends ChangeNotifier {
 
   var running = false;
 
-  // Only the standard scan runs so far (§4).
-  static const _mode = 'standard';
+  /// The mode of the running scan, or of the last one started here.
+  var mode = ScanMode.standard;
+
+  /// The groups of [result] that S02 and S04 list: similar groups belong to
+  /// the full-library scan's own list.
+  List<DupGroup> get duplicateGroups => [
+    for (final g in result?.groups ?? const <DupGroup>[])
+      if (g.type != GroupType.similar) g,
+  ];
+
+  int get duplicateBytes =>
+      (result?.bytesReclaimable ?? 0) -
+      (result?.groups ?? const <DupGroup>[])
+          .where((g) => g.type == GroupType.similar)
+          .fold(0, (sum, g) => sum + g.bytesReclaimable);
 
   ScanProgress? progress;
   ScanFailure? failure;
@@ -77,18 +90,19 @@ class ScanViewModel extends ChangeNotifier {
     _notify();
   }
 
-  Future<void> start() async {
+  Future<void> start([ScanMode mode = ScanMode.standard]) async {
     if (running) return;
+    this.mode = mode;
     running = true;
     progress = null;
     failure = null;
     _clock
       ..reset()
       ..start();
-    _analytics?.scanStarted(_mode);
+    _analytics?.scanStarted(mode.name);
     _notify();
     try {
-      await _repository.start();
+      await _repository.start(mode);
     } catch (_) {
       _end(ScanFailure.failed);
     }
@@ -113,12 +127,17 @@ class ScanViewModel extends ChangeNotifier {
     switch (event) {
       case ScanProgress():
         running = true;
+        mode = event.mode;
         progress = event;
         _notify();
       case ScanResult():
         // Without a start here the scan began elsewhere and has no duration.
         if (_clock.isRunning) {
-          _analytics?.scanCompleted(_mode, event.scannedCount, _clock.elapsed);
+          _analytics?.scanCompleted(
+            mode.name,
+            event.scannedCount,
+            _clock.elapsed,
+          );
         }
         _clock.stop();
         _analytics?.groupsFound(event.groups.length);

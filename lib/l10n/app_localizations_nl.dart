@@ -214,6 +214,12 @@ class AppLocalizationsNl extends AppLocalizations {
   String get scanStageBurst => 'Serieopnamen zoeken';
 
   @override
+  String get scanStageAnalyze => 'Elke foto analyseren';
+
+  @override
+  String get scanStageCompare => 'Hele bibliotheek vergelijken';
+
+  @override
   String get scanBackgroundNotify =>
       'Je kunt dit scherm verlaten. De scan loopt door en verschijnt in een melding.';
 
@@ -405,6 +411,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get filterBurst => 'Serieopnamen';
 
   @override
+  String get filterSimilar => 'Vergelijkbaar';
+
+  @override
   String groupTitleExact(String size) {
     return '100% identiek · maakt $size vrij';
   }
@@ -412,6 +421,11 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String groupTitleBurst(String size) {
     return 'Serieopname · maakt $size vrij';
+  }
+
+  @override
+  String groupTitleSimilar(String size) {
+    return 'Vergelijkbaar · maakt $size vrij';
   }
 
   @override
@@ -470,6 +484,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get resultsShowAll => 'Alles tonen';
 
   @override
+  String get resultsSimilarButton =>
+      'Vergelijkbare foto’s in de bibliotheek zoeken';
+
+  @override
   String whatIfSelected(int count, String size) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -481,18 +499,33 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
+  String get resultsSimilarButtonPro =>
+      'Vergelijkbare foto’s in de bibliotheek zoeken · Pro';
+
+  @override
   String whatIfTrashNote(String size) {
     return 'In de prullenbak neemt $size nog ruimte in tot je het definitief verwijdert.';
   }
+
+  @override
+  String get similarTitle => 'Vergelijkbare foto’s';
 
   @override
   String get whatIfTrashButton =>
       'Naar prullenbak · ongedaan maken binnen 30 dagen';
 
   @override
+  String similarSummary(String groups) {
+    return '$groups. Nog niets geselecteerd.';
+  }
+
+  @override
   String whatIfDeleteButton(String size) {
     return 'Definitief verwijderen · maakt nu $size vrij';
   }
+
+  @override
+  String get similarEmptyTitle => 'Geen vergelijkbare foto’s gevonden';
 
   @override
   String whatIfCleanButton(int count) {
@@ -504,6 +537,9 @@ class AppLocalizationsNl extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get similarBackButton => 'Terug naar resultaten';
 
   @override
   String get whatIfBarLabel => 'Geselecteerde items';
@@ -1072,7 +1108,13 @@ class AppLocalizationsNl extends AppLocalizations {
   String get proFeatureDuplicates => 'Dubbele foto’s en serieopnamen';
 
   @override
+  String get proFeatureSimilar => 'Vergelijkbare foto’s in de bibliotheek';
+
+  @override
   String get proFeatureAds => 'Advertenties';
+
+  @override
+  String get proNotIncluded => 'Niet inbegrepen';
 
   @override
   String get proAdsFree => 'Ja';

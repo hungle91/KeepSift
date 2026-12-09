@@ -241,6 +241,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get scanStageBurst => 'البحث عن اللقطات المتتابعة';
 
   @override
+  String get scanStageAnalyze => 'تحليل كل صورة';
+
+  @override
+  String get scanStageCompare => 'مقارنة المكتبة بالكامل';
+
+  @override
   String get scanBackgroundNotify =>
       'يمكنك مغادرة هذه الشاشة. يستمر الفحص ويظهر في الإشعارات.';
 
@@ -444,6 +450,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get filterBurst => 'لقطات متتابعة';
 
   @override
+  String get filterSimilar => 'متشابهة';
+
+  @override
   String groupTitleExact(String size) {
     return 'متطابقة 100% · تحرر $size';
   }
@@ -451,6 +460,11 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String groupTitleBurst(String size) {
     return 'لقطات متتابعة · تحرر $size';
+  }
+
+  @override
+  String groupTitleSimilar(String size) {
+    return 'متشابهة · تحرر $size';
   }
 
   @override
@@ -512,6 +526,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get resultsShowAll => 'عرض الكل';
 
   @override
+  String get resultsSimilarButton => 'ابحث عن الصور المتشابهة في المكتبة';
+
+  @override
   String whatIfSelected(int count, String size) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -527,17 +544,32 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get resultsSimilarButtonPro =>
+      'ابحث عن الصور المتشابهة في المكتبة · Pro';
+
+  @override
   String whatIfTrashNote(String size) {
     return 'في المهملات، تظل $size تشغل مساحة إلى أن تحذفها نهائيًا.';
   }
 
   @override
+  String get similarTitle => 'صور متشابهة';
+
+  @override
   String get whatIfTrashButton => 'نقل إلى المهملات · تراجع خلال 30 يومًا';
+
+  @override
+  String similarSummary(String groups) {
+    return '$groups. لم يتم تحديد أي شيء بعد.';
+  }
 
   @override
   String whatIfDeleteButton(String size) {
     return 'حذف نهائي · تحرير $size الآن';
   }
+
+  @override
+  String get similarEmptyTitle => 'لم يتم العثور على صور متشابهة';
 
   @override
   String whatIfCleanButton(int count) {
@@ -553,6 +585,9 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get similarBackButton => 'العودة إلى النتائج';
 
   @override
   String get whatIfBarLabel => 'العناصر المحددة';
@@ -1177,7 +1212,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get proFeatureDuplicates => 'الصور المكررة والمتتابعة';
 
   @override
+  String get proFeatureSimilar => 'الصور المتشابهة في المكتبة بالكامل';
+
+  @override
   String get proFeatureAds => 'الإعلانات';
+
+  @override
+  String get proNotIncluded => 'غير متضمّن';
 
   @override
   String get proAdsFree => 'نعم';

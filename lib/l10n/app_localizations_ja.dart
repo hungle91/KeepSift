@@ -189,6 +189,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get scanStageBurst => '連続撮影を検索';
 
   @override
+  String get scanStageAnalyze => '写真を1枚ずつ分析';
+
+  @override
+  String get scanStageCompare => 'ライブラリ全体を比較';
+
+  @override
   String get scanBackgroundNotify => 'この画面を離れても大丈夫です。スキャンは続行され、通知に表示されます。';
 
   @override
@@ -366,6 +372,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get filterBurst => '連続撮影';
 
   @override
+  String get filterSimilar => '似ている写真';
+
+  @override
   String groupTitleExact(String size) {
     return '100% 同一 · $size 解放';
   }
@@ -373,6 +382,11 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String groupTitleBurst(String size) {
     return '連続撮影 · $size 解放';
+  }
+
+  @override
+  String groupTitleSimilar(String size) {
+    return '似ている写真 · $size 解放';
   }
 
   @override
@@ -429,6 +443,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get resultsShowAll => 'すべて表示';
 
   @override
+  String get resultsSimilarButton => 'ライブラリ内の似ている写真を探す';
+
+  @override
   String whatIfSelected(int count, String size) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -439,17 +456,31 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get resultsSimilarButtonPro => 'ライブラリ内の似ている写真を探す · Pro';
+
+  @override
   String whatIfTrashNote(String size) {
     return 'ゴミ箱に入れても、完全に削除するまで $size の容量は空きません。';
   }
 
   @override
+  String get similarTitle => '似ている写真';
+
+  @override
   String get whatIfTrashButton => 'ゴミ箱へ移動 · 30日以内に元に戻せます';
+
+  @override
+  String similarSummary(String groups) {
+    return '$groups。まだ何も選択されていません。';
+  }
 
   @override
   String whatIfDeleteButton(String size) {
     return '完全に削除 · $size をすぐに解放';
   }
+
+  @override
+  String get similarEmptyTitle => '似ている写真は見つかりませんでした';
 
   @override
   String whatIfCleanButton(int count) {
@@ -460,6 +491,9 @@ class AppLocalizationsJa extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get similarBackButton => '結果に戻る';
 
   @override
   String get whatIfBarLabel => '選択した項目';
@@ -983,7 +1017,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get proFeatureDuplicates => '重複写真と連続撮影の写真';
 
   @override
+  String get proFeatureSimilar => 'ライブラリ全体の似ている写真';
+
+  @override
   String get proFeatureAds => '広告';
+
+  @override
+  String get proNotIncluded => '含まれません';
 
   @override
   String get proAdsFree => 'あり';

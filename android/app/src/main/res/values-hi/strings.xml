@@ -6,6 +6,8 @@
     <string name="scanStageQuickHash">सामग्री की तुलना</string>
     <string name="scanStageFullHash">एक जैसी फ़ोटो की पुष्टि</string>
     <string name="scanStageBurst">लगातार खींची गई फ़ोटो खोजना</string>
+    <string name="scanStageAnalyze">हर फ़ोटो का विश्लेषण</string>
+    <string name="scanStageCompare">पूरी लाइब्रेरी की तुलना</string>
     <string name="scanCancelButton">रद्द करें</string>
     <string name="scanNotificationTitle">फ़ोटो स्कैन हो रही हैं</string>
     <string name="scanNotificationProgress">%1$s · %2$s / %3$s</string>

@@ -84,7 +84,12 @@ void main() {
     await emit(
       tester,
       scan,
-      ScanProgress(stage: ScanStage.indexing, done: 5, total: 0),
+      ScanProgress(
+        mode: ScanMode.standard,
+        stage: ScanStage.indexing,
+        done: 5,
+        total: 0,
+      ),
     );
 
     expect(find.text('Getting ready'), findsOneWidget);
@@ -104,7 +109,12 @@ void main() {
     await emit(
       tester,
       scan,
-      ScanProgress(stage: ScanStage.quickHash, done: 1240, total: 3860),
+      ScanProgress(
+        mode: ScanMode.standard,
+        stage: ScanStage.quickHash,
+        done: 1240,
+        total: 3860,
+      ),
     );
 
     expect(find.text('1,240 / 3,860'), findsOneWidget);
@@ -140,7 +150,12 @@ void main() {
     await emit(
       tester,
       scan,
-      ScanProgress(stage: ScanStage.indexing, done: 1, total: 10),
+      ScanProgress(
+        mode: ScanMode.standard,
+        stage: ScanStage.indexing,
+        done: 1,
+        total: 10,
+      ),
     );
 
     expect(find.text(plainNote), findsOneWidget);
@@ -163,7 +178,12 @@ void main() {
     await emit(
       tester,
       scan,
-      ScanProgress(stage: ScanStage.indexing, done: 1, total: 10),
+      ScanProgress(
+        mode: ScanMode.standard,
+        stage: ScanStage.indexing,
+        done: 1,
+        total: 10,
+      ),
     );
 
     await tester.tap(notifyButton);
@@ -185,7 +205,12 @@ void main() {
       await emit(
         tester,
         scan,
-        ScanProgress(stage: ScanStage.indexing, done: 1, total: 10),
+        ScanProgress(
+          mode: ScanMode.standard,
+          stage: ScanStage.indexing,
+          done: 1,
+          total: 10,
+        ),
       );
 
       expect(notifyButton, findsNothing);
@@ -201,7 +226,12 @@ void main() {
     await emit(
       tester,
       scan,
-      ScanProgress(stage: ScanStage.indexing, done: 1, total: 10),
+      ScanProgress(
+        mode: ScanMode.standard,
+        stage: ScanStage.indexing,
+        done: 1,
+        total: 10,
+      ),
     );
 
     await tester.tap(cancelButton);
@@ -222,7 +252,12 @@ void main() {
     await emit(
       tester,
       scan,
-      ScanProgress(stage: ScanStage.burst, done: 9, total: 10),
+      ScanProgress(
+        mode: ScanMode.standard,
+        stage: ScanStage.burst,
+        done: 9,
+        total: 10,
+      ),
     );
     await emit(tester, scan, sampleResult());
 
@@ -240,7 +275,12 @@ void main() {
     await emit(
       tester,
       scan,
-      ScanProgress(stage: ScanStage.indexing, done: 1, total: 10),
+      ScanProgress(
+        mode: ScanMode.standard,
+        stage: ScanStage.indexing,
+        done: 1,
+        total: 10,
+      ),
     );
 
     await tester.pageBack();
@@ -371,7 +411,12 @@ void main() {
     await emit(
       tester,
       scan,
-      ScanProgress(stage: ScanStage.fullHash, done: 1240, total: 3860),
+      ScanProgress(
+        mode: ScanMode.standard,
+        stage: ScanStage.fullHash,
+        done: 1240,
+        total: 3860,
+      ),
     );
 
     expect(
