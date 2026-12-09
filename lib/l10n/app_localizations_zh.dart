@@ -218,6 +218,20 @@ class AppLocalizationsZh extends AppLocalizations {
   String get scanNotificationChannel => '扫描进度';
 
   @override
+  String get compressNotificationTitle => '正在压缩照片';
+
+  @override
+  String compressNotificationProgress(String done, String total) {
+    return '$done / $total';
+  }
+
+  @override
+  String get compressNotificationChannel => '压缩进度';
+
+  @override
+  String get compressCancelButton => '取消';
+
+  @override
   String get scanErrorTitle => '扫描已停止';
 
   @override
@@ -1304,6 +1318,20 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get scanNotificationChannel => '掃描進度';
+
+  @override
+  String get compressNotificationTitle => '正在壓縮相片';
+
+  @override
+  String compressNotificationProgress(String done, String total) {
+    return '$done / $total';
+  }
+
+  @override
+  String get compressNotificationChannel => '壓縮進度';
+
+  @override
+  String get compressCancelButton => '取消';
 
   @override
   String get scanErrorTitle => '掃描已停止';

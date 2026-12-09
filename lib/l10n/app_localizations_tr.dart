@@ -244,6 +244,20 @@ class AppLocalizationsTr extends AppLocalizations {
   String get scanNotificationChannel => 'Tarama ilerlemesi';
 
   @override
+  String get compressNotificationTitle => 'Fotoğraflar sıkıştırılıyor';
+
+  @override
+  String compressNotificationProgress(String done, String total) {
+    return '$done / $total';
+  }
+
+  @override
+  String get compressNotificationChannel => 'Sıkıştırma ilerlemesi';
+
+  @override
+  String get compressCancelButton => 'İptal';
+
+  @override
   String get scanErrorTitle => 'Tarama durdu';
 
   @override

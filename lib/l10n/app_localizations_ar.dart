@@ -271,6 +271,20 @@ class AppLocalizationsAr extends AppLocalizations {
   String get scanNotificationChannel => 'تقدّم الفحص';
 
   @override
+  String get compressNotificationTitle => 'جارٍ ضغط الصور';
+
+  @override
+  String compressNotificationProgress(String done, String total) {
+    return '$done / $total';
+  }
+
+  @override
+  String get compressNotificationChannel => 'تقدّم الضغط';
+
+  @override
+  String get compressCancelButton => 'إلغاء';
+
+  @override
   String get scanErrorTitle => 'توقف الفحص';
 
   @override

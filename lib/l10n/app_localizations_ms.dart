@@ -224,6 +224,20 @@ class AppLocalizationsMs extends AppLocalizations {
   String get scanNotificationChannel => 'Kemajuan imbasan';
 
   @override
+  String get compressNotificationTitle => 'Memampatkan foto';
+
+  @override
+  String compressNotificationProgress(String done, String total) {
+    return '$done / $total';
+  }
+
+  @override
+  String get compressNotificationChannel => 'Kemajuan pemampatan';
+
+  @override
+  String get compressCancelButton => 'Batal';
+
+  @override
   String get scanErrorTitle => 'Imbasan dihentikan';
 
   @override

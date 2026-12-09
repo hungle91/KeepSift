@@ -249,7 +249,7 @@ Tính năng: F60, F64. Mockup: [s12-compress.html](prototype/s12-compress.html).
 - **Tương tác:** đổi mức hoặc lựa chọn thì ước tính lại.
 - **Ảnh đã nén** (F64) `[DECISION]`: cả ảnh gốc đã nén lẫn bản nén nằm ở "Đã nén", có nhãn, không chọn được. Tệp bị sửa (đổi dung lượng hoặc ngày sửa) thì mất đánh dấu. Mọi ảnh đã nén: trạng thái rỗng kèm "Xem ảnh đã nén".
 - **Ảnh được liệt kê** (SD §5.5): chỉ JPEG từ 300 KB, không phải motion photo, không phải bản nén. Không còn ảnh nào như vậy thì trạng thái rỗng "Ảnh đã đủ nhỏ".
-- **Quyền vị trí** `[DECISION]`: mỗi lần mở S12 mà chưa có `ACCESS_MEDIA_LOCATION` thì xin qua hộp thoại hệ thống. Bị từ chối thì vẫn cho nén, kèm banner "bản nén sẽ không giữ vị trí chụp" có nút "Cho phép" (hộp thoại, hoặc cài đặt app khi hệ thống không hỏi nữa). Mockup: khung "Thiếu quyền vị trí".
+- **Quyền vị trí** `[DECISION]`: mỗi lần mở S12 mà chưa có `ACCESS_MEDIA_LOCATION` thì xin (`requestMediaLocationPermission`). Có quyền ảnh đầy đủ thì hệ thống cấp ngay, không hộp thoại; quyền ảnh giới hạn thì từ chối ngay (SD §9). Không có quyền vị trí thì vẫn cho nén, kèm banner "bản nén sẽ không giữ vị trí chụp" có nút "Cho phép": khi quyền ảnh đang giới hạn, nút xin quyền ảnh đầy đủ (`MediaPermissionViewModel.grant`) rồi xin lại quyền vị trí; còn lại mở cài đặt app. Mockup: khung "Thiếu quyền vị trí".
 
 ## S13 – Tiến trình và kết quả nén (GĐ 1.5)
 

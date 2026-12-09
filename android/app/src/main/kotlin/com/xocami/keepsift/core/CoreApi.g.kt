@@ -290,6 +290,41 @@ enum class CleanupKind(val raw: Int) {
   }
 }
 
+/** The three compression levels of S12 (§5.5). */
+enum class CompressLevel(val raw: Int) {
+  SAFE(0),
+  BALANCED(1),
+  MAX(2);
+
+  companion object {
+    private val pigeonValues = values()
+
+    fun ofRaw(raw: Int): CompressLevel? {
+      return pigeonValues.getOrNull(raw)
+    }
+  }
+}
+
+/**
+ * Why a compression stopped. [noSpace]: less free space than the next photo
+ * needs, or a write ran out of it. [noAccess]: photo access is gone.
+ */
+enum class CompressStop(val raw: Int) {
+  COMPLETED(0),
+  CANCELLED(1),
+  NO_SPACE(2),
+  NO_ACCESS(3),
+  FAILED(4);
+
+  companion object {
+    private val pigeonValues = values()
+
+    fun ofRaw(raw: Int): CompressStop? {
+      return pigeonValues.getOrNull(raw)
+    }
+  }
+}
+
 /**
  * [notRequired]: Android before 13, where notifications need no permission.
  * [permanentlyDenied]: the system no longer shows its dialog.
@@ -995,6 +1030,267 @@ data class ScanFailed (
     return "ScanFailed(reason=$reason)"
   }
 }
+
+/**
+ * Photos S12 may compress, largest first. Continue after ([afterSize],
+ * [afterId]); both are null once there is nothing more. [items] can be
+ * shorter than asked, as motion photos are left out after the query.
+ *
+ * Generated class from Pigeon that represents data sent in messages.
+ */
+data class CompressPage (
+  val items: List<MediaItem>,
+  val afterSize: Long? = null,
+  val afterId: Long? = null
+)
+ {
+  companion object {
+    fun fromList(pigeonVar_list: List<Any?>): CompressPage {
+      val items = pigeonVar_list[0] as List<MediaItem>
+      val afterSize = pigeonVar_list[1] as Long?
+      val afterId = pigeonVar_list[2] as Long?
+      return CompressPage(items, afterSize, afterId)
+    }
+  }
+  fun toList(): List<Any?> {
+    return listOf(
+      items,
+      afterSize,
+      afterId,
+    )
+  }
+  override fun equals(other: Any?): Boolean {
+    if (other == null || other.javaClass != javaClass) {
+      return false
+    }
+    if (this === other) {
+      return true
+    }
+    val other = other as CompressPage
+    return CoreApiPigeonUtils.deepEquals(this.items, other.items) && CoreApiPigeonUtils.deepEquals(this.afterSize, other.afterSize) && CoreApiPigeonUtils.deepEquals(this.afterId, other.afterId)
+  }
+
+  override fun hashCode(): Int {
+    var result = javaClass.hashCode()
+    result = 31 * result + CoreApiPigeonUtils.deepHash(this.items)
+    result = 31 * result + CoreApiPigeonUtils.deepHash(this.afterSize)
+    result = 31 * result + CoreApiPigeonUtils.deepHash(this.afterId)
+    return result
+  }
+  override fun toString(): String {
+    return "CompressPage(items=$items, afterSize=$afterSize, afterId=$afterId)"
+  }
+}
+
+/**
+ * [bytesAfter] is a guess from a few sample photos (§5.5).
+ *
+ * Generated class from Pigeon that represents data sent in messages.
+ */
+data class CompressEstimate (
+  val bytesBefore: Long,
+  val bytesAfter: Long
+)
+ {
+  companion object {
+    fun fromList(pigeonVar_list: List<Any?>): CompressEstimate {
+      val bytesBefore = pigeonVar_list[0] as Long
+      val bytesAfter = pigeonVar_list[1] as Long
+      return CompressEstimate(bytesBefore, bytesAfter)
+    }
+  }
+  fun toList(): List<Any?> {
+    return listOf(
+      bytesBefore,
+      bytesAfter,
+    )
+  }
+  override fun equals(other: Any?): Boolean {
+    if (other == null || other.javaClass != javaClass) {
+      return false
+    }
+    if (this === other) {
+      return true
+    }
+    val other = other as CompressEstimate
+    return CoreApiPigeonUtils.deepEquals(this.bytesBefore, other.bytesBefore) && CoreApiPigeonUtils.deepEquals(this.bytesAfter, other.bytesAfter)
+  }
+
+  override fun hashCode(): Int {
+    var result = javaClass.hashCode()
+    result = 31 * result + CoreApiPigeonUtils.deepHash(this.bytesBefore)
+    result = 31 * result + CoreApiPigeonUtils.deepHash(this.bytesAfter)
+    return result
+  }
+  override fun toString(): String {
+    return "CompressEstimate(bytesBefore=$bytesBefore, bytesAfter=$bytesAfter)"
+  }
+}
+
+/**
+ * An original and the compressed copy made from it, as MediaStore showed
+ * them once the copy was written. Dates are in seconds, as MediaStore keeps them.
+ *
+ * Generated class from Pigeon that represents data sent in messages.
+ */
+data class CompressedPair (
+  val originalId: Long,
+  val originalSize: Long,
+  val originalDateModified: Long,
+  val copyId: Long,
+  val copySize: Long,
+  val copyDateModified: Long
+)
+ {
+  companion object {
+    fun fromList(pigeonVar_list: List<Any?>): CompressedPair {
+      val originalId = pigeonVar_list[0] as Long
+      val originalSize = pigeonVar_list[1] as Long
+      val originalDateModified = pigeonVar_list[2] as Long
+      val copyId = pigeonVar_list[3] as Long
+      val copySize = pigeonVar_list[4] as Long
+      val copyDateModified = pigeonVar_list[5] as Long
+      return CompressedPair(originalId, originalSize, originalDateModified, copyId, copySize, copyDateModified)
+    }
+  }
+  fun toList(): List<Any?> {
+    return listOf(
+      originalId,
+      originalSize,
+      originalDateModified,
+      copyId,
+      copySize,
+      copyDateModified,
+    )
+  }
+  override fun equals(other: Any?): Boolean {
+    if (other == null || other.javaClass != javaClass) {
+      return false
+    }
+    if (this === other) {
+      return true
+    }
+    val other = other as CompressedPair
+    return CoreApiPigeonUtils.deepEquals(this.originalId, other.originalId) && CoreApiPigeonUtils.deepEquals(this.originalSize, other.originalSize) && CoreApiPigeonUtils.deepEquals(this.originalDateModified, other.originalDateModified) && CoreApiPigeonUtils.deepEquals(this.copyId, other.copyId) && CoreApiPigeonUtils.deepEquals(this.copySize, other.copySize) && CoreApiPigeonUtils.deepEquals(this.copyDateModified, other.copyDateModified)
+  }
+
+  override fun hashCode(): Int {
+    var result = javaClass.hashCode()
+    result = 31 * result + CoreApiPigeonUtils.deepHash(this.originalId)
+    result = 31 * result + CoreApiPigeonUtils.deepHash(this.originalSize)
+    result = 31 * result + CoreApiPigeonUtils.deepHash(this.originalDateModified)
+    result = 31 * result + CoreApiPigeonUtils.deepHash(this.copyId)
+    result = 31 * result + CoreApiPigeonUtils.deepHash(this.copySize)
+    result = 31 * result + CoreApiPigeonUtils.deepHash(this.copyDateModified)
+    return result
+  }
+  override fun toString(): String {
+    return "CompressedPair(originalId=$originalId, originalSize=$originalSize, originalDateModified=$originalDateModified, copyId=$copyId, copySize=$copySize, copyDateModified=$copyDateModified)"
+  }
+}
+
+/**
+ * Each compression ends with exactly one [CompressFinished].
+ *
+ * Generated class from Pigeon that represents data sent in messages.
+ * This class should not be extended by any user class outside of the generated file.
+ */
+sealed class CompressEvent 
+/** Generated class from Pigeon that represents data sent in messages. */
+data class CompressProgress (
+  val done: Long,
+  val total: Long
+) : CompressEvent()
+ {
+  companion object {
+    fun fromList(pigeonVar_list: List<Any?>): CompressProgress {
+      val done = pigeonVar_list[0] as Long
+      val total = pigeonVar_list[1] as Long
+      return CompressProgress(done, total)
+    }
+  }
+  fun toList(): List<Any?> {
+    return listOf(
+      done,
+      total,
+    )
+  }
+  override fun equals(other: Any?): Boolean {
+    if (other == null || other.javaClass != javaClass) {
+      return false
+    }
+    if (this === other) {
+      return true
+    }
+    val other = other as CompressProgress
+    return CoreApiPigeonUtils.deepEquals(this.done, other.done) && CoreApiPigeonUtils.deepEquals(this.total, other.total)
+  }
+
+  override fun hashCode(): Int {
+    var result = javaClass.hashCode()
+    result = 31 * result + CoreApiPigeonUtils.deepHash(this.done)
+    result = 31 * result + CoreApiPigeonUtils.deepHash(this.total)
+    return result
+  }
+  override fun toString(): String {
+    return "CompressProgress(done=$done, total=$total)"
+  }
+}
+
+/**
+ * [pairs] are kept whatever [stop] is. [noGain]: copies not smaller than
+ * 90% of their original, so not written. [unreadable]: photos gone or not
+ * readable.
+ *
+ * Generated class from Pigeon that represents data sent in messages.
+ */
+data class CompressFinished (
+  val pairs: List<CompressedPair>,
+  val noGain: Long,
+  val unreadable: Long,
+  val stop: CompressStop
+) : CompressEvent()
+ {
+  companion object {
+    fun fromList(pigeonVar_list: List<Any?>): CompressFinished {
+      val pairs = pigeonVar_list[0] as List<CompressedPair>
+      val noGain = pigeonVar_list[1] as Long
+      val unreadable = pigeonVar_list[2] as Long
+      val stop = pigeonVar_list[3] as CompressStop
+      return CompressFinished(pairs, noGain, unreadable, stop)
+    }
+  }
+  fun toList(): List<Any?> {
+    return listOf(
+      pairs,
+      noGain,
+      unreadable,
+      stop,
+    )
+  }
+  override fun equals(other: Any?): Boolean {
+    if (other == null || other.javaClass != javaClass) {
+      return false
+    }
+    if (this === other) {
+      return true
+    }
+    val other = other as CompressFinished
+    return CoreApiPigeonUtils.deepEquals(this.pairs, other.pairs) && CoreApiPigeonUtils.deepEquals(this.noGain, other.noGain) && CoreApiPigeonUtils.deepEquals(this.unreadable, other.unreadable) && CoreApiPigeonUtils.deepEquals(this.stop, other.stop)
+  }
+
+  override fun hashCode(): Int {
+    var result = javaClass.hashCode()
+    result = 31 * result + CoreApiPigeonUtils.deepHash(this.pairs)
+    result = 31 * result + CoreApiPigeonUtils.deepHash(this.noGain)
+    result = 31 * result + CoreApiPigeonUtils.deepHash(this.unreadable)
+    result = 31 * result + CoreApiPigeonUtils.deepHash(this.stop)
+    return result
+  }
+  override fun toString(): String {
+    return "CompressFinished(pairs=$pairs, noGain=$noGain, unreadable=$unreadable, stop=$stop)"
+  }
+}
 private open class CoreApiPigeonCodec : StandardMessageCodec() {
   override fun readValueOfType(type: Byte, buffer: ByteBuffer): Any? {
     return when (type) {
@@ -1030,77 +1326,112 @@ private open class CoreApiPigeonCodec : StandardMessageCodec() {
       }
       135.toByte() -> {
         (readValue(buffer) as Long?)?.let {
-          NotificationPermission.ofRaw(it.toInt())
+          CompressLevel.ofRaw(it.toInt())
         }
       }
       136.toByte() -> {
         (readValue(buffer) as Long?)?.let {
-          MediaPermission.ofRaw(it.toInt())
+          CompressStop.ofRaw(it.toInt())
         }
       }
       137.toByte() -> {
-        (readValue(buffer) as? List<Any?>)?.let {
-          StorageSummary.fromList(it)
+        (readValue(buffer) as Long?)?.let {
+          NotificationPermission.ofRaw(it.toInt())
         }
       }
       138.toByte() -> {
-        (readValue(buffer) as? List<Any?>)?.let {
-          DupGroup.fromList(it)
+        (readValue(buffer) as Long?)?.let {
+          MediaPermission.ofRaw(it.toInt())
         }
       }
       139.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          MediaItem.fromList(it)
+          StorageSummary.fromList(it)
         }
       }
       140.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          CategoryItem.fromList(it)
+          DupGroup.fromList(it)
         }
       }
       141.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          CategoryPage.fromList(it)
+          MediaItem.fromList(it)
         }
       }
       142.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          TrashItem.fromList(it)
+          CategoryItem.fromList(it)
         }
       }
       143.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          CleanupOutcome.fromList(it)
+          CategoryPage.fromList(it)
         }
       }
       144.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          CleanupEntry.fromList(it)
+          TrashItem.fromList(it)
         }
       }
       145.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          CleanupHistory.fromList(it)
+          CleanupOutcome.fromList(it)
         }
       }
       146.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          ScanProgress.fromList(it)
+          CleanupEntry.fromList(it)
         }
       }
       147.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          ScanResult.fromList(it)
+          CleanupHistory.fromList(it)
         }
       }
       148.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          ScanCancelled.fromList(it)
+          ScanProgress.fromList(it)
         }
       }
       149.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
+          ScanResult.fromList(it)
+        }
+      }
+      150.toByte() -> {
+        (readValue(buffer) as? List<Any?>)?.let {
+          ScanCancelled.fromList(it)
+        }
+      }
+      151.toByte() -> {
+        (readValue(buffer) as? List<Any?>)?.let {
           ScanFailed.fromList(it)
+        }
+      }
+      152.toByte() -> {
+        (readValue(buffer) as? List<Any?>)?.let {
+          CompressPage.fromList(it)
+        }
+      }
+      153.toByte() -> {
+        (readValue(buffer) as? List<Any?>)?.let {
+          CompressEstimate.fromList(it)
+        }
+      }
+      154.toByte() -> {
+        (readValue(buffer) as? List<Any?>)?.let {
+          CompressedPair.fromList(it)
+        }
+      }
+      155.toByte() -> {
+        (readValue(buffer) as? List<Any?>)?.let {
+          CompressProgress.fromList(it)
+        }
+      }
+      156.toByte() -> {
+        (readValue(buffer) as? List<Any?>)?.let {
+          CompressFinished.fromList(it)
         }
       }
       else -> super.readValueOfType(type, buffer)
@@ -1132,64 +1463,92 @@ private open class CoreApiPigeonCodec : StandardMessageCodec() {
         stream.write(134)
         writeValue(stream, value.raw.toLong())
       }
-      is NotificationPermission -> {
+      is CompressLevel -> {
         stream.write(135)
         writeValue(stream, value.raw.toLong())
       }
-      is MediaPermission -> {
+      is CompressStop -> {
         stream.write(136)
         writeValue(stream, value.raw.toLong())
       }
-      is StorageSummary -> {
+      is NotificationPermission -> {
         stream.write(137)
-        writeValue(stream, value.toList())
+        writeValue(stream, value.raw.toLong())
       }
-      is DupGroup -> {
+      is MediaPermission -> {
         stream.write(138)
-        writeValue(stream, value.toList())
+        writeValue(stream, value.raw.toLong())
       }
-      is MediaItem -> {
+      is StorageSummary -> {
         stream.write(139)
         writeValue(stream, value.toList())
       }
-      is CategoryItem -> {
+      is DupGroup -> {
         stream.write(140)
         writeValue(stream, value.toList())
       }
-      is CategoryPage -> {
+      is MediaItem -> {
         stream.write(141)
         writeValue(stream, value.toList())
       }
-      is TrashItem -> {
+      is CategoryItem -> {
         stream.write(142)
         writeValue(stream, value.toList())
       }
-      is CleanupOutcome -> {
+      is CategoryPage -> {
         stream.write(143)
         writeValue(stream, value.toList())
       }
-      is CleanupEntry -> {
+      is TrashItem -> {
         stream.write(144)
         writeValue(stream, value.toList())
       }
-      is CleanupHistory -> {
+      is CleanupOutcome -> {
         stream.write(145)
         writeValue(stream, value.toList())
       }
-      is ScanProgress -> {
+      is CleanupEntry -> {
         stream.write(146)
         writeValue(stream, value.toList())
       }
-      is ScanResult -> {
+      is CleanupHistory -> {
         stream.write(147)
         writeValue(stream, value.toList())
       }
-      is ScanCancelled -> {
+      is ScanProgress -> {
         stream.write(148)
         writeValue(stream, value.toList())
       }
-      is ScanFailed -> {
+      is ScanResult -> {
         stream.write(149)
+        writeValue(stream, value.toList())
+      }
+      is ScanCancelled -> {
+        stream.write(150)
+        writeValue(stream, value.toList())
+      }
+      is ScanFailed -> {
+        stream.write(151)
+        writeValue(stream, value.toList())
+      }
+      is CompressPage -> {
+        stream.write(152)
+        writeValue(stream, value.toList())
+      }
+      is CompressEstimate -> {
+        stream.write(153)
+        writeValue(stream, value.toList())
+      }
+      is CompressedPair -> {
+        stream.write(154)
+        writeValue(stream, value.toList())
+      }
+      is CompressProgress -> {
+        stream.write(155)
+        writeValue(stream, value.toList())
+      }
+      is CompressFinished -> {
+        stream.write(156)
         writeValue(stream, value.toList())
       }
       else -> super.writeValue(stream, value)
@@ -1204,8 +1563,8 @@ val CoreApiPigeonMethodCodec = StandardMethodCodec(CoreApiPigeonCodec())
 interface CoreHostApi {
   suspend fun getStorageSummary(): StorageSummary
   /**
-   * Throws `busy` while the previous scan has not stopped.
-   * [maxHamming] is T of SYSTEM_DESIGN §5.3; native keeps it between 4 and 6.
+   * Throws `busy` while the previous scan has not stopped, or while a
+   * compression runs. [maxHamming] is T of SYSTEM_DESIGN §5.3; native keeps it between 4 and 6.
    */
   fun startScan(mode: ScanMode, maxHamming: Long)
   /** Returns at once; the scan ends with [ScanCancelled]. */
@@ -1261,6 +1620,32 @@ interface CoreHostApi {
   fun setAppLocale(tag: String?)
   /** `versionName (versionCode)`, for the translation report (§16.7). */
   fun appVersion(): String
+  /**
+   * Up to [limit] JPEG photos of at least 300 KB, outside Pictures/KeepSift/
+   * and not motion photos, by size descending then id, after ([afterSize],
+   * [afterId]); the first page when both are null (§5.5).
+   */
+  suspend fun compressCandidates(afterSize: Long?, afterId: Long?, limit: Long): CompressPage
+  /**
+   * Before and after sizes of [ids] at [level], from a few of them compressed
+   * in memory. Throws `unreadable` when no sample can be read.
+   */
+  suspend fun compressEstimate(ids: List<Long>, level: CompressLevel): CompressEstimate
+  /**
+   * Throws `busy` while a compression or a scan runs. Progress and the end
+   * come through [CoreEventApi.compressEvents].
+   */
+  fun startCompress(ids: List<Long>, level: CompressLevel)
+  /**
+   * Returns at once; the run ends with [CompressFinished] and
+   * [CompressStop.cancelled].
+   */
+  fun cancelCompress()
+  /**
+   * True once after a tap on the compression notification (N04), and only
+   * while the compression still runs.
+   */
+  fun takeOpenCompressRequest(): Boolean
 
   companion object {
     /** The codec used by CoreHostApi. */
@@ -1574,6 +1959,97 @@ interface CoreHostApi {
           channel.setMessageHandler(null)
         }
       }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.keepsift.CoreHostApi.compressCandidates$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { message, reply ->
+            val args = message as List<Any?>
+            val afterSizeArg = args[0] as Long?
+            val afterIdArg = args[1] as Long?
+            val limitArg = args[2] as Long
+            CoroutineScope(Dispatchers.Main).launch {
+              val wrapped: List<Any?> = try {
+                listOf(api.compressCandidates(afterSizeArg, afterIdArg, limitArg))
+              } catch (exception: Throwable) {
+                CoreApiPigeonUtils.wrapError(exception)
+              }
+              reply.reply(wrapped)
+            }
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.keepsift.CoreHostApi.compressEstimate$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { message, reply ->
+            val args = message as List<Any?>
+            val idsArg = args[0] as List<Long>
+            val levelArg = args[1] as CompressLevel
+            CoroutineScope(Dispatchers.Main).launch {
+              val wrapped: List<Any?> = try {
+                listOf(api.compressEstimate(idsArg, levelArg))
+              } catch (exception: Throwable) {
+                CoreApiPigeonUtils.wrapError(exception)
+              }
+              reply.reply(wrapped)
+            }
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.keepsift.CoreHostApi.startCompress$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { message, reply ->
+            val args = message as List<Any?>
+            val idsArg = args[0] as List<Long>
+            val levelArg = args[1] as CompressLevel
+            val wrapped: List<Any?> = try {
+              api.startCompress(idsArg, levelArg)
+              listOf(null)
+            } catch (exception: Throwable) {
+              CoreApiPigeonUtils.wrapError(exception)
+            }
+            reply.reply(wrapped)
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.keepsift.CoreHostApi.cancelCompress$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { _, reply ->
+            val wrapped: List<Any?> = try {
+              api.cancelCompress()
+              listOf(null)
+            } catch (exception: Throwable) {
+              CoreApiPigeonUtils.wrapError(exception)
+            }
+            reply.reply(wrapped)
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.keepsift.CoreHostApi.takeOpenCompressRequest$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { _, reply ->
+            val wrapped: List<Any?> = try {
+              listOf(api.takeOpenCompressRequest())
+            } catch (exception: Throwable) {
+              CoreApiPigeonUtils.wrapError(exception)
+            }
+            reply.reply(wrapped)
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
     }
   }
 }
@@ -1596,6 +2072,12 @@ interface PermissionHostApi {
   suspend fun requestAudioPermission(): MediaPermission
   fun notificationPermission(): NotificationPermission
   suspend fun requestNotificationPermission(): NotificationPermission
+  /**
+   * Reading the location kept in photos, so a compressed copy keeps it (§9);
+   * never [MediaPermission.limited].
+   */
+  fun mediaLocationPermission(): MediaPermission
+  suspend fun requestMediaLocationPermission(): MediaPermission
   /** The system settings page of this app. */
   fun openAppSettings()
 
@@ -1720,6 +2202,38 @@ interface PermissionHostApi {
         }
       }
       run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.keepsift.PermissionHostApi.mediaLocationPermission$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { _, reply ->
+            val wrapped: List<Any?> = try {
+              listOf(api.mediaLocationPermission())
+            } catch (exception: Throwable) {
+              CoreApiPigeonUtils.wrapError(exception)
+            }
+            reply.reply(wrapped)
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.keepsift.PermissionHostApi.requestMediaLocationPermission$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { _, reply ->
+            CoroutineScope(Dispatchers.Main).launch {
+              val wrapped: List<Any?> = try {
+                listOf(api.requestMediaLocationPermission())
+              } catch (exception: Throwable) {
+                CoreApiPigeonUtils.wrapError(exception)
+              }
+              reply.reply(wrapped)
+            }
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
         val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.keepsift.PermissionHostApi.openAppSettings$separatedMessageChannelSuffix", codec)
         if (api != null) {
           channel.setMessageHandler { _, reply ->
@@ -1816,6 +2330,51 @@ abstract class ScanEventsStreamHandler : CoreApiPigeonEventChannelWrapper<ScanEv
 
   // Implement methods from CoreApiPigeonEventChannelWrapper
   override fun onListen(p0: Any?, sink: PigeonEventSink<ScanEvent>) {}
+
+  override fun onCancel(p0: Any?) {}
+}
+      
+/** A typed channel for communicating with the Flutter application using asynchronous event streams. */
+class CompressEventsEventChannel(messenger: BinaryMessenger, instanceName: String = "") {
+  private val channel: EventChannel
+
+  init {
+    var channelName = "dev.flutter.pigeon.keepsift.CoreEventApi.compressEvents"
+    if (instanceName.isNotEmpty()) {
+      channelName += ".$instanceName"
+    }
+    channel = EventChannel(messenger, channelName, CoreApiPigeonMethodCodec)
+  }
+
+  /**
+   * Sets the stream handler for this channel, replacing any previous handler.
+   *
+   * Pass `null` to remove the event channel registration.
+   */
+  fun setStreamHandler(streamHandler: CompressEventsStreamHandler?) {
+    val internalHandler = streamHandler?.let { CoreApiPigeonStreamHandler<CompressEvent>(it) }
+    channel.setStreamHandler(internalHandler)
+  }
+}
+
+abstract class CompressEventsStreamHandler : CoreApiPigeonEventChannelWrapper<CompressEvent> {
+  companion object {
+    /**
+     * Creates and returns a new event channel that calls the provided stream handler.
+     *
+     * The returned channel can be stored to allow changing or removing the stream handler.
+     * If the handler will not be changed for the lifetime of the engine associated with the messenger,
+     * the return value can be ignored.
+     */
+    fun register(messenger: BinaryMessenger, streamHandler: CompressEventsStreamHandler, instanceName: String = ""): CompressEventsEventChannel {
+      val channel = CompressEventsEventChannel(messenger, instanceName)
+      channel.setStreamHandler(streamHandler)
+      return channel
+    }
+  }
+
+  // Implement methods from CoreApiPigeonEventChannelWrapper
+  override fun onListen(p0: Any?, sink: PigeonEventSink<CompressEvent>) {}
 
   override fun onCancel(p0: Any?) {}
 }

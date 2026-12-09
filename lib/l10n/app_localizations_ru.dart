@@ -259,6 +259,20 @@ class AppLocalizationsRu extends AppLocalizations {
   String get scanNotificationChannel => 'Ход сканирования';
 
   @override
+  String get compressNotificationTitle => 'Сжатие фото';
+
+  @override
+  String compressNotificationProgress(String done, String total) {
+    return '$done / $total';
+  }
+
+  @override
+  String get compressNotificationChannel => 'Ход сжатия';
+
+  @override
+  String get compressCancelButton => 'Отмена';
+
+  @override
   String get scanErrorTitle => 'Сканирование остановлено';
 
   @override

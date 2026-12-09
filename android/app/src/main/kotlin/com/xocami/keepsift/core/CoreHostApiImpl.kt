@@ -4,6 +4,8 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import com.xocami.keepsift.core.action.ActionExecutor
+import com.xocami.keepsift.core.compress.CompressEngine
+import com.xocami.keepsift.core.compress.Compressor
 import com.xocami.keepsift.core.db.KeepSiftDatabase
 import com.xocami.keepsift.core.index.MediaItems
 import com.xocami.keepsift.core.index.uriOf
@@ -12,15 +14,19 @@ import com.xocami.keepsift.core.scan.Scanner
 import com.xocami.keepsift.core.stats.StorageStatsProvider
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import java.io.IOException
 
 class CoreHostApiImpl(
     private val context: Context,
     private val scanner: Scanner,
     private val actions: ActionExecutor,
+    private val compressor: Compressor,
     private val takeOpenRequest: () -> Boolean,
+    private val takeOpenCompress: () -> Boolean,
 ) : CoreHostApi {
     private val stats = StorageStatsProvider(context)
     private val media = MediaItems(KeepSiftDatabase.get(context), context.contentResolver)
+    private val compressEngine = CompressEngine(context)
 
     // Pigeon calls on the main thread; the provider blocks.
     override suspend fun getStorageSummary(): StorageSummary = withContext(Dispatchers.IO) { stats.summary() }
@@ -70,4 +76,21 @@ class CoreHostApiImpl(
 
     override fun appVersion(): String =
         context.packageManager.getPackageInfo(context.packageName, 0).let { "${it.versionName ?: "?"} (${it.longVersionCode})" }
+
+    override suspend fun compressCandidates(afterSize: Long?, afterId: Long?, limit: Long): CompressPage =
+        withContext(Dispatchers.IO) { compressEngine.candidates(afterSize, afterId, limit.toInt()) }
+
+    override suspend fun compressEstimate(ids: List<Long>, level: CompressLevel): CompressEstimate = withContext(Dispatchers.IO) {
+        try {
+            compressEngine.estimate(ids, level)
+        } catch (e: IOException) {
+            throw FlutterError("unreadable", e.message, null)
+        }
+    }
+
+    override fun startCompress(ids: List<Long>, level: CompressLevel) = compressor.start(ids, level)
+
+    override fun cancelCompress() = compressor.cancel()
+
+    override fun takeOpenCompressRequest() = takeOpenCompress() && compressor.isRunning
 }

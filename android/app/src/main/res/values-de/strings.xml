@@ -12,4 +12,8 @@
     <string name="scanNotificationTitle">Fotos werden gescannt</string>
     <string name="scanNotificationProgress">%1$s · %2$s / %3$s</string>
     <string name="scanNotificationChannel">Scan-Fortschritt</string>
+    <string name="compressNotificationTitle">Fotos werden komprimiert</string>
+    <string name="compressNotificationProgress">%1$s / %2$s</string>
+    <string name="compressNotificationChannel">Komprimierungsfortschritt</string>
+    <string name="compressCancelButton">Abbrechen</string>
 </resources>

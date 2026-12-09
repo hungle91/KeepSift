@@ -378,6 +378,38 @@
     "description": "Name of the notification channel for scan progress, shown in the system notification settings. Max 40 characters.",
     "x-native": true
   },
+  "compressNotificationTitle": "Compressing photos",
+  "@compressNotificationTitle": {
+    "description": "Title of the notification shown while photos are being compressed into new copies (N04). Max 40 characters.",
+    "x-native": true
+  },
+  "compressNotificationProgress": "{done} / {total}",
+  "@compressNotificationProgress": {
+    "description": "Text of the compression notification: photos done out of the total, e.g. \"7 / 18\". Numbers are formatted by locale. Max 30 characters.",
+    "x-native": true,
+    "placeholders": {
+      "done": {
+        "type": "String",
+        "description": "Photos compressed so far, formatted",
+        "example": "7"
+      },
+      "total": {
+        "type": "String",
+        "description": "Photos to compress, formatted",
+        "example": "18"
+      }
+    }
+  },
+  "compressNotificationChannel": "Compression progress",
+  "@compressNotificationChannel": {
+    "description": "Name of the notification channel for photo compression progress, shown in the system notification settings. Max 40 characters.",
+    "x-native": true
+  },
+  "compressCancelButton": "Cancel",
+  "@compressCancelButton": {
+    "description": "Button on the compression notification (N04) that stops compressing photos; copies already made are kept. Max 20 characters.",
+    "x-native": true
+  },
   "scanErrorTitle": "Scan stopped",
   "@scanErrorTitle": {
     "description": "Title of the full-screen error when a scan stopped on its own. Max 30 characters."

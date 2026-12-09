@@ -218,6 +218,20 @@ class AppLocalizationsKo extends AppLocalizations {
   String get scanNotificationChannel => '스캔 진행률';
 
   @override
+  String get compressNotificationTitle => '사진 압축 중';
+
+  @override
+  String compressNotificationProgress(String done, String total) {
+    return '$done / $total';
+  }
+
+  @override
+  String get compressNotificationChannel => '압축 진행률';
+
+  @override
+  String get compressCancelButton => '취소';
+
+  @override
   String get scanErrorTitle => '스캔이 중단되었습니다';
 
   @override

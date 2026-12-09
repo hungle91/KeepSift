@@ -12,4 +12,8 @@
     <string name="scanNotificationTitle">正在掃描相片</string>
     <string name="scanNotificationProgress">%1$s · %2$s / %3$s</string>
     <string name="scanNotificationChannel">掃描進度</string>
+    <string name="compressNotificationTitle">正在壓縮相片</string>
+    <string name="compressNotificationProgress">%1$s / %2$s</string>
+    <string name="compressNotificationChannel">壓縮進度</string>
+    <string name="compressCancelButton">取消</string>
 </resources>

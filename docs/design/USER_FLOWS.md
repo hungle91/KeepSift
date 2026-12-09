@@ -183,7 +183,7 @@ S16 chỉ liệt kê tính năng đã phát hành: MVP là bỏ quảng cáo; 1.
 ```mermaid
 flowchart TD
   A[S02: Nén ảnh] --> L{"Đã cho phép đọc vị trí trong ảnh?"}
-  L -->|Chưa| LP[Hộp thoại quyền hệ thống] --> B
+  L -->|Chưa| LP["Xin quyền: có quyền ảnh đầy đủ thì cấp ngay, không hộp thoại"] --> B
   L -->|Rồi| B
   B["S12: chọn ảnh, mức An toàn / Cân bằng / Tối đa<br/>ước tính tiết kiệm; banner nếu thiếu quyền vị trí"]
   B --> C["S13: tiến trình, huỷ được"]

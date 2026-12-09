@@ -12,4 +12,8 @@
     <string name="scanNotificationTitle">กำลังสแกนรูปภาพ</string>
     <string name="scanNotificationProgress">%1$s · %2$s / %3$s</string>
     <string name="scanNotificationChannel">ความคืบหน้าการสแกน</string>
+    <string name="compressNotificationTitle">กำลังบีบอัดรูปภาพ</string>
+    <string name="compressNotificationProgress">%1$s / %2$s</string>
+    <string name="compressNotificationChannel">ความคืบหน้าการบีบอัด</string>
+    <string name="compressCancelButton">ยกเลิก</string>
 </resources>

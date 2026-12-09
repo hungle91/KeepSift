@@ -95,6 +95,33 @@ Khoá nguồn: Quét = `scanButton` ("Scan"), Nhóm = `groupFallbackTitle` ("Pho
 
 Khoá nguồn: Chuyển vào thùng rác = `whatIfTrashButton` ("Move to trash · undo within 30 days"), Xoá vĩnh viễn = `whatIfDeleteButton` ("Delete for good · free {size} now"), Lịch sử dọn = `historyTitle` ("Cleanup history"), Pro = `proTitle` ("KeepSift Pro"), Khôi phục giao dịch mua = `proRestoreButton` ("Restore purchase").
 
+### Nén ảnh
+
+| Ngôn ngữ | Đang nén ảnh | Tiến trình nén |
+|---|---|---|
+| `en` | Compressing photos | Compression progress |
+| `vi` | Đang nén ảnh | Tiến trình nén |
+| `es` | Comprimiendo fotos | Progreso de la compresión |
+| `fr` | Compression des photos | Progression de la compression |
+| `de` | Fotos werden komprimiert | Komprimierungsfortschritt |
+| `pt` | Comprimindo fotos | Progresso da compressão |
+| `it` | Compressione delle foto | Avanzamento della compressione |
+| `nl` | Foto’s comprimeren | Compressievoortgang |
+| `pl` | Kompresowanie zdjęć | Postęp kompresji |
+| `zh` | 正在压缩照片 | 压缩进度 |
+| `zh_Hant_TW` | 正在壓縮相片 | 壓縮進度 |
+| `ja` | 写真を圧縮中 | 圧縮の進捗 |
+| `ko` | 사진 압축 중 | 압축 진행률 |
+| `ru` | Сжатие фото | Ход сжатия |
+| `ar` | جارٍ ضغط الصور | تقدّم الضغط |
+| `hi` | फ़ोटो कंप्रेस हो रही हैं | कंप्रेस होने की प्रगति |
+| `id` | Mengompresi foto | Progres kompresi |
+| `th` | กำลังบีบอัดรูปภาพ | ความคืบหน้าการบีบอัด |
+| `ms` | Memampatkan foto | Kemajuan pemampatan |
+| `tr` | Fotoğraflar sıkıştırılıyor | Sıkıştırma ilerlemesi |
+
+Khoá nguồn: Đang nén ảnh = `compressNotificationTitle` ("Compressing photos"), Tiến trình nén = `compressNotificationChannel` ("Compression progress"). Chuỗi nén sau này (S12, S13) dùng cùng động từ "nén" của từng ngôn ngữ như trong hai cột này (#92).
+
 ## Ngôn ngữ đã rà soát
 
 Không có người bản ngữ, nên nhóm ưu tiên của SYSTEM_DESIGN §16.7 mục 3 được **rà bằng AI** (một agent riêng cho mỗi ngôn ngữ) ngày 2026-12-08, không phải rà bản ngữ. Mỗi agent dịch ngược từng chuỗi về tiếng Anh để so với `app_en.arb`, kiểm tra thuật ngữ theo bảng trên, độ dài theo `@description` và dạng số nhiều, ưu tiên màn dọn, thùng rác, quyền và paywall. Rà bản ngữ thật vẫn chưa làm; lỗi sẽ đến từ nút "Báo lỗi bản dịch" (S17) sau phát hành.
