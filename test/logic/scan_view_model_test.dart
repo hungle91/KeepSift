@@ -10,8 +10,12 @@ import 'package:keepsift/logic/scan_view_model.dart';
 
 import '../support/fake_scan.dart';
 
-ScanProgress progress(ScanStage stage, int done, int total) =>
-    ScanProgress(stage: stage, done: done, total: total);
+ScanProgress progress(ScanStage stage, int done, int total) => ScanProgress(
+  mode: ScanMode.standard,
+  stage: stage,
+  done: done,
+  total: total,
+);
 
 void main() {
   late FakeScanRepository repository;
@@ -48,6 +52,53 @@ void main() {
       await pumpEventQueue();
 
       expect(client.names, ['groups_found']);
+    });
+  });
+
+  group('full-library scan', () {
+    test('start passes the mode to native and to analytics', () async {
+      final (client, analytics) = fakeAnalytics();
+      model.dispose();
+      model = ScanViewModel(repository, analytics);
+
+      await model.start(ScanMode.fullLibrary);
+
+      expect(repository.modes, [ScanMode.fullLibrary]);
+      expect(model.mode, ScanMode.fullLibrary);
+      expect(client.params('scan_started'), {'mode': 'fullLibrary'});
+    });
+
+    test('a scan started elsewhere takes its mode from the progress', () async {
+      repository.emit(
+        ScanProgress(
+          mode: ScanMode.fullLibrary,
+          stage: ScanStage.compare,
+          done: 1,
+          total: 2,
+        ),
+      );
+      await pumpEventQueue();
+
+      expect(model.mode, ScanMode.fullLibrary);
+    });
+
+    test('the groups S02 and S04 list leave out similar ones', () async {
+      repository.stored = sampleResult(withSimilar: true);
+      await model.load();
+
+      expect(model.duplicateGroups.map((g) => g.type), [GroupType.exact]);
+      expect(model.duplicateBytes, 3000000);
+    });
+
+    test('a finished scan reports every group it found to analytics', () async {
+      final (client, analytics) = fakeAnalytics();
+      model.dispose();
+      model = ScanViewModel(repository, analytics);
+
+      repository.emit(sampleResult(withSimilar: true));
+      await pumpEventQueue();
+
+      expect(client.params('groups_found'), {'n_bucket': '1-9'});
     });
   });
 

@@ -6,6 +6,8 @@
     <string name="scanStageQuickHash">İçerik karşılaştırılıyor</string>
     <string name="scanStageFullHash">Aynı fotoğraflar doğrulanıyor</string>
     <string name="scanStageBurst">Seri çekimler aranıyor</string>
+    <string name="scanStageAnalyze">Her fotoğraf analiz ediliyor</string>
+    <string name="scanStageCompare">Tüm kitaplık karşılaştırılıyor</string>
     <string name="scanCancelButton">İptal</string>
     <string name="scanNotificationTitle">Fotoğraflar taranıyor</string>
     <string name="scanNotificationProgress">%1$s · %2$s / %3$s</string>

@@ -6,6 +6,8 @@
     <string name="scanStageQuickHash">正在比较内容</string>
     <string name="scanStageFullHash">正在确认相同照片</string>
     <string name="scanStageBurst">正在查找连拍照片</string>
+    <string name="scanStageAnalyze">正在分析每张照片</string>
+    <string name="scanStageCompare">正在比较整个图库</string>
     <string name="scanCancelButton">取消</string>
     <string name="scanNotificationTitle">正在扫描照片</string>
     <string name="scanNotificationProgress">%1$s · %2$s / %3$s</string>

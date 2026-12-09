@@ -57,7 +57,12 @@ Future<void> startAndLeave(WidgetTester tester, FakeScanRepository scan) async {
   await emit(
     tester,
     scan,
-    ScanProgress(stage: ScanStage.quickHash, done: 1240, total: 3860),
+    ScanProgress(
+      mode: ScanMode.standard,
+      stage: ScanStage.quickHash,
+      done: 1240,
+      total: 3860,
+    ),
   );
   tester.state<NavigatorState>(find.byType(Navigator).first).pop();
   await tester.pump();
@@ -99,7 +104,12 @@ void main() {
     await emit(
       tester,
       scan,
-      ScanProgress(stage: ScanStage.fullHash, done: 5, total: 20),
+      ScanProgress(
+        mode: ScanMode.standard,
+        stage: ScanStage.fullHash,
+        done: 5,
+        total: 20,
+      ),
     );
     expect(find.text('Confirming identical photos · 5 / 20'), findsOneWidget);
     final bar = tester.widget<LinearProgressIndicator>(

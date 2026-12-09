@@ -189,6 +189,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get scanStageBurst => '正在查找连拍照片';
 
   @override
+  String get scanStageAnalyze => '正在分析每张照片';
+
+  @override
+  String get scanStageCompare => '正在比较整个图库';
+
+  @override
   String get scanBackgroundNotify => '你可以离开此页面。扫描会继续运行，并显示在通知中。';
 
   @override
@@ -365,6 +371,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get filterBurst => '连拍';
 
   @override
+  String get filterSimilar => '相似';
+
+  @override
   String groupTitleExact(String size) {
     return '100% 相同 · 可释放 $size';
   }
@@ -372,6 +381,11 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String groupTitleBurst(String size) {
     return '连拍 · 可释放 $size';
+  }
+
+  @override
+  String groupTitleSimilar(String size) {
+    return '相似 · 可释放 $size';
   }
 
   @override
@@ -428,6 +442,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get resultsShowAll => '显示全部';
 
   @override
+  String get resultsSimilarButton => '在图库中查找相似照片';
+
+  @override
   String whatIfSelected(int count, String size) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -438,17 +455,31 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get resultsSimilarButtonPro => '在图库中查找相似照片 · Pro';
+
+  @override
   String whatIfTrashNote(String size) {
     return '在回收站中，$size 仍会占用空间，直到你彻底删除。';
   }
 
   @override
+  String get similarTitle => '相似照片';
+
+  @override
   String get whatIfTrashButton => '移至回收站 · 30 天内可撤销';
+
+  @override
+  String similarSummary(String groups) {
+    return '$groups。尚未选择。';
+  }
 
   @override
   String whatIfDeleteButton(String size) {
     return '彻底删除 · 立即释放 $size';
   }
+
+  @override
+  String get similarEmptyTitle => '未发现相似照片';
 
   @override
   String whatIfCleanButton(int count) {
@@ -459,6 +490,9 @@ class AppLocalizationsZh extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get similarBackButton => '返回结果';
 
   @override
   String get whatIfBarLabel => '已选项目';
@@ -982,7 +1016,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get proFeatureDuplicates => '重复照片和连拍照片';
 
   @override
+  String get proFeatureSimilar => '整个图库的相似照片';
+
+  @override
   String get proFeatureAds => '广告';
+
+  @override
+  String get proNotIncluded => '不包含';
 
   @override
   String get proAdsFree => '有';
@@ -1225,6 +1265,12 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   String get scanStageBurst => '正在尋找連拍相片';
 
   @override
+  String get scanStageAnalyze => '正在分析每張相片';
+
+  @override
+  String get scanStageCompare => '正在比較整個相簿';
+
+  @override
   String get scanBackgroundNotify => '你可以離開此畫面。掃描會繼續執行，並顯示在通知中。';
 
   @override
@@ -1401,6 +1447,9 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   String get filterBurst => '連拍';
 
   @override
+  String get filterSimilar => '相似';
+
+  @override
   String groupTitleExact(String size) {
     return '100% 相同 · 可釋出 $size';
   }
@@ -1408,6 +1457,11 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   @override
   String groupTitleBurst(String size) {
     return '連拍 · 可釋出 $size';
+  }
+
+  @override
+  String groupTitleSimilar(String size) {
+    return '相似 · 可釋出 $size';
   }
 
   @override
@@ -1464,6 +1518,9 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   String get resultsShowAll => '顯示全部';
 
   @override
+  String get resultsSimilarButton => '在相簿中尋找相似相片';
+
+  @override
   String whatIfSelected(int count, String size) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -1474,17 +1531,31 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   }
 
   @override
+  String get resultsSimilarButtonPro => '在相簿中尋找相似相片 · Pro';
+
+  @override
   String whatIfTrashNote(String size) {
     return '在垃圾桶中，$size 仍會佔用空間，直到你永久刪除。';
   }
 
   @override
+  String get similarTitle => '相似相片';
+
+  @override
   String get whatIfTrashButton => '移至垃圾桶 · 30 天內可復原';
+
+  @override
+  String similarSummary(String groups) {
+    return '$groups。尚未選取。';
+  }
 
   @override
   String whatIfDeleteButton(String size) {
     return '永久刪除 · 立即釋出 $size';
   }
+
+  @override
+  String get similarEmptyTitle => '未發現相似相片';
 
   @override
   String whatIfCleanButton(int count) {
@@ -1495,6 +1566,9 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
     );
     return '$_temp0';
   }
+
+  @override
+  String get similarBackButton => '返回結果';
 
   @override
   String get whatIfBarLabel => '已選項目';
@@ -2018,7 +2092,13 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   String get proFeatureDuplicates => '重複相片與連拍相片';
 
   @override
+  String get proFeatureSimilar => '整個相簿的相似相片';
+
+  @override
   String get proFeatureAds => '廣告';
+
+  @override
+  String get proNotIncluded => '不包含';
 
   @override
   String get proAdsFree => '有';

@@ -35,10 +35,9 @@ class DupGroupCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final size = formatSize(l10n, group.bytesReclaimable);
-    final exact = group.type == GroupType.exact;
     final reason = reasonText(
       l10n,
-      exact ? ReasonGroup.exact : ReasonGroup.burst,
+      ReasonGroup.of(group.type),
       group.reasonCode,
       group.reasonParams,
       withKeeper: !group.keeperChanged,
@@ -66,12 +65,11 @@ class DupGroupCard extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          exact
-                              ? l10n.groupTitleExact(size)
-                              : l10n.groupTitleBurst(size),
-                          style: theme.textTheme.titleMedium,
-                        ),
+                        Text(switch (group.type) {
+                          GroupType.exact => l10n.groupTitleExact(size),
+                          GroupType.burst => l10n.groupTitleBurst(size),
+                          GroupType.similar => l10n.groupTitleSimilar(size),
+                        }, style: theme.textTheme.titleMedium),
                         if (reason != null) ReasonLine(reason),
                       ],
                     ),

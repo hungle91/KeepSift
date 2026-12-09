@@ -117,6 +117,8 @@ class ScanNotification(
             ScanStage.QUICK_HASH -> R.string.scanStageQuickHash
             ScanStage.FULL_HASH -> R.string.scanStageFullHash
             ScanStage.BURST -> R.string.scanStageBurst
+            ScanStage.ANALYZE -> R.string.scanStageAnalyze
+            ScanStage.COMPARE -> R.string.scanStageCompare
         }
     }
 }

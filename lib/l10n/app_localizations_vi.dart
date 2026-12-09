@@ -191,6 +191,12 @@ class AppLocalizationsVi extends AppLocalizations {
   String get scanStageBurst => 'Tìm ảnh chụp liên tiếp';
 
   @override
+  String get scanStageAnalyze => 'Phân tích từng ảnh';
+
+  @override
+  String get scanStageCompare => 'So sánh toàn thư viện';
+
+  @override
   String get scanBackgroundNotify =>
       'Bạn có thể rời màn hình này. Việc quét vẫn chạy và hiện ở thông báo.';
 
@@ -375,6 +381,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get filterBurst => 'Chụp liên tiếp';
 
   @override
+  String get filterSimilar => 'Tương tự';
+
+  @override
   String groupTitleExact(String size) {
     return 'Trùng 100% · lấy lại $size';
   }
@@ -382,6 +391,11 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String groupTitleBurst(String size) {
     return 'Chụp liên tiếp · lấy lại $size';
+  }
+
+  @override
+  String groupTitleSimilar(String size) {
+    return 'Tương tự · lấy lại $size';
   }
 
   @override
@@ -439,6 +453,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get resultsShowAll => 'Xem tất cả';
 
   @override
+  String get resultsSimilarButton => 'Tìm ảnh tương tự toàn thư viện';
+
+  @override
   String whatIfSelected(int count, String size) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -449,18 +466,32 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String get resultsSimilarButtonPro => 'Tìm ảnh tương tự toàn thư viện · Pro';
+
+  @override
   String whatIfTrashNote(String size) {
     return 'Trong thùng rác, $size vẫn chiếm chỗ đến khi xoá vĩnh viễn.';
   }
+
+  @override
+  String get similarTitle => 'Ảnh tương tự';
 
   @override
   String get whatIfTrashButton =>
       'Chuyển vào thùng rác · hoàn tác trong 30 ngày';
 
   @override
+  String similarSummary(String groups) {
+    return '$groups. Không chọn sẵn.';
+  }
+
+  @override
   String whatIfDeleteButton(String size) {
     return 'Xoá vĩnh viễn · giải phóng ngay $size';
   }
+
+  @override
+  String get similarEmptyTitle => 'Không tìm thấy ảnh tương tự';
 
   @override
   String whatIfCleanButton(int count) {
@@ -471,6 +502,9 @@ class AppLocalizationsVi extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get similarBackButton => 'Về kết quả';
 
   @override
   String get whatIfBarLabel => 'Mục đã chọn';
@@ -1014,7 +1048,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get proFeatureDuplicates => 'Ảnh trùng và chụp liên tiếp';
 
   @override
+  String get proFeatureSimilar => 'Ảnh tương tự toàn thư viện';
+
+  @override
   String get proFeatureAds => 'Quảng cáo';
+
+  @override
+  String get proNotIncluded => 'Không có';
 
   @override
   String get proAdsFree => 'Có';

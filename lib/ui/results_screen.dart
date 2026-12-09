@@ -3,8 +3,11 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../data/core_api.g.dart' show ScanMode;
 import '../l10n/app_localizations.dart';
+import '../logic/analytics.dart';
 import '../logic/cleanup_view_model.dart';
+import '../logic/entitlement_view_model.dart';
 import '../logic/format_size.dart';
 import '../logic/results_view_model.dart';
 import '../logic/scan_view_model.dart';
@@ -14,6 +17,7 @@ import 'compare_screen.dart';
 import 'dup_group_card.dart';
 import 'group_screen.dart';
 import 'limited_access_banner.dart';
+import 'pro_screen.dart';
 import 'scan_screen.dart';
 import 'skeleton.dart';
 import 'state_view.dart';
@@ -101,6 +105,7 @@ class _Results extends StatelessWidget {
                   children: [
                     const LimitedAccessBanner(),
                     if (visible.isNotEmpty) _Figures(model),
+                    const _SimilarButton(),
                     _Filters(model),
                   ],
                 ),
@@ -169,6 +174,43 @@ class _Results extends StatelessWidget {
                 runCleanup(context, CleanupAction.deletePermanently),
           ),
       ],
+    );
+  }
+}
+
+/// F26: the full-library scan, for Pro; Free sees "Pro" and gets S16.
+class _SimilarButton extends StatelessWidget {
+  const _SimilarButton();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final pro = context.watch<EntitlementViewModel?>()?.isPro ?? false;
+    final scanning = context.select<ScanViewModel, bool>((m) => m.running);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: Space.s8),
+      child: Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: OutlinedButton(
+          onPressed: scanning
+              ? null
+              : () {
+                  final navigator = Navigator.of(context);
+                  if (pro) {
+                    unawaited(
+                      context.read<ScanViewModel>().start(ScanMode.fullLibrary),
+                    );
+                    navigator.push(ScanScreen.page());
+                  } else {
+                    context.read<Analytics?>()?.paywallView('similar');
+                    navigator.push(ProScreen.page());
+                  }
+                },
+          child: Text(
+            pro ? l10n.resultsSimilarButton : l10n.resultsSimilarButtonPro,
+          ),
+        ),
+      ),
     );
   }
 }

@@ -135,7 +135,7 @@ object TestMedia {
             .takeIf { it }
     }
 
-    fun scan(): ScanEvent {
+    fun scan(mode: ScanMode = ScanMode.STANDARD): ScanEvent {
         val scanner = Scanner.get(context)
         val ended = CountDownLatch(1)
         var end: ScanEvent? = null
@@ -154,7 +154,7 @@ object TestMedia {
         // Scanner is main-thread only.
         Handler(Looper.getMainLooper()).post {
             scanner.onListen(null, PigeonEventSink(sink))
-            scanner.start()
+            scanner.start(mode)
         }
         check(ended.await(2, TimeUnit.MINUTES)) { "scan did not end" }
         return checkNotNull(end)

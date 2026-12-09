@@ -222,6 +222,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get scanStageBurst => 'Recherche des rafales';
 
   @override
+  String get scanStageAnalyze => 'Analyse de chaque photo';
+
+  @override
+  String get scanStageCompare => 'Comparaison de toute la photothèque';
+
+  @override
   String get scanBackgroundNotify =>
       'Vous pouvez quitter cet écran. L\'analyse continue et s\'affiche dans une notification.';
 
@@ -418,6 +424,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get filterBurst => 'Rafales';
 
   @override
+  String get filterSimilar => 'Similaires';
+
+  @override
   String groupTitleExact(String size) {
     return '100 % identiques · libère $size';
   }
@@ -425,6 +434,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String groupTitleBurst(String size) {
     return 'Rafale · libère $size';
+  }
+
+  @override
+  String groupTitleSimilar(String size) {
+    return 'Similaires · libère $size';
   }
 
   @override
@@ -485,6 +499,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get resultsShowAll => 'Tout afficher';
 
   @override
+  String get resultsSimilarButton =>
+      'Trouver les photos similaires de la photothèque';
+
+  @override
   String whatIfSelected(int count, String size) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -497,18 +515,33 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get resultsSimilarButtonPro =>
+      'Trouver les photos similaires de la photothèque · Pro';
+
+  @override
   String whatIfTrashNote(String size) {
     return 'Dans la corbeille, $size occupe encore de l’espace jusqu’à la suppression définitive.';
   }
+
+  @override
+  String get similarTitle => 'Photos similaires';
 
   @override
   String get whatIfTrashButton =>
       'Mettre à la corbeille · annulation sous 30 jours';
 
   @override
+  String similarSummary(String groups) {
+    return '$groups. Rien n’est sélectionné pour l’instant.';
+  }
+
+  @override
   String whatIfDeleteButton(String size) {
     return 'Supprimer définitivement · libère $size maintenant';
   }
+
+  @override
+  String get similarEmptyTitle => 'Aucune photo similaire trouvée';
 
   @override
   String whatIfCleanButton(int count) {
@@ -521,6 +554,9 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get similarBackButton => 'Retour aux résultats';
 
   @override
   String get whatIfBarLabel => 'Éléments sélectionnés';
@@ -1108,7 +1144,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get proFeatureDuplicates => 'Photos en double et en rafale';
 
   @override
+  String get proFeatureSimilar => 'Photos similaires de la photothèque';
+
+  @override
   String get proFeatureAds => 'Publicités';
+
+  @override
+  String get proNotIncluded => 'Non inclus';
 
   @override
   String get proAdsFree => 'Oui';

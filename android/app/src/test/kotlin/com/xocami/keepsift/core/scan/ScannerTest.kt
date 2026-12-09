@@ -8,6 +8,7 @@ import com.xocami.keepsift.core.ScanCancelled
 import com.xocami.keepsift.core.ScanEvent
 import com.xocami.keepsift.core.ScanFailed
 import com.xocami.keepsift.core.ScanFailure
+import com.xocami.keepsift.core.ScanMode
 import com.xocami.keepsift.core.ScanProgress
 import com.xocami.keepsift.core.ScanResult
 import com.xocami.keepsift.core.ScanStage
@@ -39,7 +40,7 @@ class ScannerTest {
     private val foreground = mutableListOf<Any>()
 
     private val scanner = Scanner(
-        scan = { cancel, onProgress -> body(cancel) { stage, done, total, at -> clock = at; onProgress(stage, done, total) } },
+        scan = { _, cancel, onProgress -> body(cancel) { stage, done, total, at -> clock = at; onProgress(stage, done, total) } },
         stored = { null },
         foreground = object : ScanForeground {
             override fun start() {
@@ -77,7 +78,7 @@ class ScannerTest {
         shadowOf(Looper.getMainLooper()).idle()
     }
 
-    private fun progress(stage: ScanStage, done: Int, total: Int) = ScanProgress(stage, done.toLong(), total.toLong())
+    private fun progress(stage: ScanStage, done: Int, total: Int) = ScanProgress(ScanMode.STANDARD, stage, done.toLong(), total.toLong())
 
     @Test
     fun `progress is sent at most every 100 ms, with every start and end of a stage, then the result`() {
@@ -91,7 +92,7 @@ class ScannerTest {
         }
         listen()
 
-        scanner.start()
+        scanner.start(ScanMode.STANDARD)
         finishScan()
 
         val expected = listOf(
@@ -107,16 +108,16 @@ class ScannerTest {
     @Test
     fun `a second scan is refused until the first has ended`() {
         listen()
-        scanner.start()
+        scanner.start(ScanMode.STANDARD)
 
-        val error = assertThrows(FlutterError::class.java) { scanner.start() }
+        val error = assertThrows(FlutterError::class.java) { scanner.start(ScanMode.STANDARD) }
         assertEquals("busy", error.code)
 
         scanner.cancel()
-        assertThrows(FlutterError::class.java) { scanner.start() }
+        assertThrows(FlutterError::class.java) { scanner.start(ScanMode.STANDARD) }
 
         finishScan()
-        scanner.start()
+        scanner.start(ScanMode.STANDARD)
         finishScan()
         assertEquals(listOf(result, result), received)
     }
@@ -129,7 +130,7 @@ class ScannerTest {
         }
         listen()
 
-        scanner.start()
+        scanner.start(ScanMode.STANDARD)
         scanner.cancel()
         finishScan()
 
@@ -141,10 +142,10 @@ class ScannerTest {
     fun `missing access and other errors end the scan with ScanFailed`() {
         listen()
         body = { _, _ -> throw SecurityException("no photo and video access") }
-        scanner.start()
+        scanner.start(ScanMode.STANDARD)
         finishScan()
         body = { _, _ -> throw IllegalStateException("query returned null") }
-        scanner.start()
+        scanner.start(ScanMode.STANDARD)
         finishScan()
 
         assertEquals(listOf(ScanFailed(ScanFailure.NO_ACCESS), ScanFailed(ScanFailure.FAILED)), received)
@@ -162,7 +163,7 @@ class ScannerTest {
         }
         listen()
 
-        scanner.start()
+        scanner.start(ScanMode.STANDARD)
         finishScan()
 
         assertEquals(listOf(progress(ScanStage.BURST, 1, 2), result), late)
@@ -179,7 +180,7 @@ class ScannerTest {
             report(ScanStage.INDEXING, 2, 2, 60)
             result
         }
-        scanner.start()
+        scanner.start(ScanMode.STANDARD)
         assertTrue(scanner.isRunning)
         assertEquals(listOf<Any>("start"), foreground)
         finishScan()
@@ -188,12 +189,12 @@ class ScannerTest {
             cancel.throwIfCanceled()
             result
         }
-        scanner.start()
+        scanner.start(ScanMode.STANDARD)
         scanner.cancel()
         finishScan()
 
         body = { _, _ -> throw IllegalStateException("query returned null") }
-        scanner.start()
+        scanner.start(ScanMode.STANDARD)
         finishScan()
 
         val expected = listOf<Any>(
@@ -213,7 +214,7 @@ class ScannerTest {
             assertEquals(progress(ScanStage.BURST, 1, 2), scanner.progress)
             result
         }
-        scanner.start()
+        scanner.start(ScanMode.STANDARD)
         finishScan()
 
         assertNull(scanner.progress)

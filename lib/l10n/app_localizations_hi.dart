@@ -214,6 +214,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get scanStageBurst => 'लगातार खींची गई फ़ोटो खोजना';
 
   @override
+  String get scanStageAnalyze => 'हर फ़ोटो का विश्लेषण';
+
+  @override
+  String get scanStageCompare => 'पूरी लाइब्रेरी की तुलना';
+
+  @override
   String get scanBackgroundNotify =>
       'आप इस स्क्रीन से बाहर जा सकते हैं। स्कैन चलता रहेगा और सूचना में दिखेगा।';
 
@@ -402,6 +408,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get filterBurst => 'लगातार खींची गई';
 
   @override
+  String get filterSimilar => 'मिलती-जुलती';
+
+  @override
   String groupTitleExact(String size) {
     return '100% एक जैसी · $size खाली होंगे';
   }
@@ -409,6 +418,11 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String groupTitleBurst(String size) {
     return 'लगातार खींची गई · $size खाली होंगे';
+  }
+
+  @override
+  String groupTitleSimilar(String size) {
+    return 'मिलती-जुलती · $size खाली होंगे';
   }
 
   @override
@@ -468,6 +482,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get resultsShowAll => 'सभी दिखाएँ';
 
   @override
+  String get resultsSimilarButton => 'लाइब्रेरी में मिलती-जुलती फ़ोटो खोजें';
+
+  @override
   String whatIfSelected(int count, String size) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -479,17 +496,32 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String get resultsSimilarButtonPro =>
+      'लाइब्रेरी में मिलती-जुलती फ़ोटो खोजें · Pro';
+
+  @override
   String whatIfTrashNote(String size) {
     return 'ट्रैश में $size तब तक जगह घेरे रहते हैं, जब तक आप उन्हें हमेशा के लिए नहीं हटाते।';
   }
 
   @override
+  String get similarTitle => 'मिलती-जुलती फ़ोटो';
+
+  @override
   String get whatIfTrashButton => 'ट्रैश में भेजें · 30 दिन में वापस लाएँ';
+
+  @override
+  String similarSummary(String groups) {
+    return '$groups. अभी कुछ चुना नहीं गया है।';
+  }
 
   @override
   String whatIfDeleteButton(String size) {
     return 'हमेशा के लिए हटाएँ · अभी $size खाली करें';
   }
+
+  @override
+  String get similarEmptyTitle => 'मिलती-जुलती फ़ोटो नहीं मिली';
 
   @override
   String whatIfCleanButton(int count) {
@@ -501,6 +533,9 @@ class AppLocalizationsHi extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get similarBackButton => 'नतीजों पर वापस जाएँ';
 
   @override
   String get whatIfBarLabel => 'चुने गए आइटम';
@@ -1060,7 +1095,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get proFeatureDuplicates => 'डुप्लिकेट और लगातार खींची गई फ़ोटो';
 
   @override
+  String get proFeatureSimilar => 'पूरी लाइब्रेरी की मिलती-जुलती फ़ोटो';
+
+  @override
   String get proFeatureAds => 'विज्ञापन';
+
+  @override
+  String get proNotIncluded => 'शामिल नहीं';
 
   @override
   String get proAdsFree => 'हाँ';

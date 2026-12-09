@@ -221,6 +221,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get scanStageBurst => 'Ricerca degli scatti in sequenza';
 
   @override
+  String get scanStageAnalyze => 'Analisi di ogni foto';
+
+  @override
+  String get scanStageCompare => 'Confronto dell’intera libreria';
+
+  @override
   String get scanBackgroundNotify =>
       'Puoi lasciare questa schermata. La scansione continua e compare in una notifica.';
 
@@ -416,6 +422,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get filterBurst => 'Scatti in sequenza';
 
   @override
+  String get filterSimilar => 'Simili';
+
+  @override
   String groupTitleExact(String size) {
     return 'Identiche al 100% · libera $size';
   }
@@ -423,6 +432,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String groupTitleBurst(String size) {
     return 'Sequenza · libera $size';
+  }
+
+  @override
+  String groupTitleSimilar(String size) {
+    return 'Simili · libera $size';
   }
 
   @override
@@ -484,6 +498,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get resultsShowAll => 'Mostra tutti';
 
   @override
+  String get resultsSimilarButton => 'Trova foto simili nella libreria';
+
+  @override
   String whatIfSelected(int count, String size) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -496,18 +513,33 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get resultsSimilarButtonPro =>
+      'Trova foto simili nella libreria · Pro';
+
+  @override
   String whatIfTrashNote(String size) {
     return 'Nel cestino, $size occupano ancora spazio finché non li elimini definitivamente.';
   }
+
+  @override
+  String get similarTitle => 'Foto simili';
 
   @override
   String get whatIfTrashButton =>
       'Sposta nel cestino · annulla entro 30 giorni';
 
   @override
+  String similarSummary(String groups) {
+    return '$groups. Nessuna selezione per ora.';
+  }
+
+  @override
   String whatIfDeleteButton(String size) {
     return 'Elimina definitivamente · libera $size subito';
   }
+
+  @override
+  String get similarEmptyTitle => 'Nessuna foto simile trovata';
 
   @override
   String whatIfCleanButton(int count) {
@@ -520,6 +552,9 @@ class AppLocalizationsIt extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get similarBackButton => 'Torna ai risultati';
 
   @override
   String get whatIfBarLabel => 'Elementi selezionati';
@@ -1105,7 +1140,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get proFeatureDuplicates => 'Foto duplicate e scatti in sequenza';
 
   @override
+  String get proFeatureSimilar => 'Foto simili in tutta la libreria';
+
+  @override
   String get proFeatureAds => 'Annunci';
+
+  @override
+  String get proNotIncluded => 'Non incluso';
 
   @override
   String get proAdsFree => 'Sì';

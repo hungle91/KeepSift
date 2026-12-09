@@ -11,6 +11,7 @@ import androidx.test.core.app.ApplicationProvider
 import com.xocami.keepsift.core.PigeonEventSink
 import com.xocami.keepsift.core.ScanCancelled
 import com.xocami.keepsift.core.ScanEvent
+import com.xocami.keepsift.core.ScanMode
 import com.xocami.keepsift.core.ScanProgress
 import com.xocami.keepsift.core.ScanResult
 import com.xocami.keepsift.core.ScanStage
@@ -41,7 +42,7 @@ class ScanServiceTest {
     private val received = mutableListOf<ScanEvent>()
 
     private val scanner = Scanner(
-        scan = { cancel, _ ->
+        scan = { _, cancel, _ ->
             cancel.throwIfCanceled()
             result
         },
@@ -98,7 +99,7 @@ class ScanServiceTest {
 
     @Test
     fun `N01 shows the stage and the count, with a determinate bar, Cancel, and a tap that opens S03`() {
-        val notification = ScanNotification(context).build(ScanProgress(ScanStage.QUICK_HASH, 1240, 3860))
+        val notification = ScanNotification(context).build(ScanProgress(ScanMode.STANDARD, ScanStage.QUICK_HASH, 1240, 3860))
 
         assertEquals("Scanning photos", notification.title)
         assertEquals("Comparing content · 1,240 / 3,860", notification.text)
@@ -113,7 +114,7 @@ class ScanServiceTest {
 
     @Test
     fun `without a total N01 shows the stage alone and an indeterminate bar`() {
-        val notification = ScanNotification(context).build(ScanProgress(ScanStage.BURST, 0, 0))
+        val notification = ScanNotification(context).build(ScanProgress(ScanMode.STANDARD, ScanStage.BURST, 0, 0))
 
         assertEquals("Finding burst shots", notification.text)
         assertTrue(notification.extras.getBoolean(Notification.EXTRA_PROGRESS_INDETERMINATE))
@@ -122,7 +123,7 @@ class ScanServiceTest {
     @Test
     @Config(qualifiers = "vi")
     fun `N01 follows the app language and its number format`() {
-        val notification = ScanNotification(context).build(ScanProgress(ScanStage.QUICK_HASH, 1240, 3860))
+        val notification = ScanNotification(context).build(ScanProgress(ScanMode.STANDARD, ScanStage.QUICK_HASH, 1240, 3860))
 
         assertEquals("Đang quét ảnh", notification.title)
         assertEquals("So sánh nội dung · 1.240 / 3.860", notification.text)
@@ -130,17 +131,17 @@ class ScanServiceTest {
 
     @Test
     fun `updates reach the notification at most once a second, and the last one still shows`() {
-        scanner.start()
+        scanner.start(ScanMode.STANDARD)
         service()
         var clock = 10_000L
         val notification = ScanNotification(context, now = { clock })
         val manager = shadowOf(context.getSystemService(NotificationManager::class.java))
         notification.start()
 
-        notification.update(ScanProgress(ScanStage.INDEXING, 1, 10))
+        notification.update(ScanProgress(ScanMode.STANDARD, ScanStage.INDEXING, 1, 10))
         clock += 500
-        notification.update(ScanProgress(ScanStage.INDEXING, 2, 10))
-        notification.update(ScanProgress(ScanStage.INDEXING, 3, 10))
+        notification.update(ScanProgress(ScanMode.STANDARD, ScanStage.INDEXING, 2, 10))
+        notification.update(ScanProgress(ScanMode.STANDARD, ScanStage.INDEXING, 3, 10))
         assertEquals("Indexing your library · 1 / 10", manager.getNotification(ScanNotification.ID).text)
 
         clock += 500
@@ -153,7 +154,7 @@ class ScanServiceTest {
         val notification = ScanNotification(context)
         notification.start()
 
-        notification.update(ScanProgress(ScanStage.INDEXING, 1, 10))
+        notification.update(ScanProgress(ScanMode.STANDARD, ScanStage.INDEXING, 1, 10))
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(2))
 
         assertEquals(0, shadowOf(context.getSystemService(NotificationManager::class.java)).size())
@@ -161,7 +162,7 @@ class ScanServiceTest {
 
     @Test
     fun `the service goes foreground as dataSync and stays while the scan runs`() {
-        scanner.start()
+        scanner.start(ScanMode.STANDARD)
 
         val service = service()
 
@@ -192,7 +193,7 @@ class ScanServiceTest {
 
     @Test
     fun `a scan that ends after the service went foreground stops the service`() {
-        scanner.start()
+        scanner.start(ScanMode.STANDARD)
         service()
         val notification = ScanNotification(context)
         notification.start()
@@ -204,7 +205,7 @@ class ScanServiceTest {
 
     @Test
     fun `Cancel on N01 ends the scan with ScanCancelled`() {
-        scanner.start()
+        scanner.start(ScanMode.STANDARD)
         service()
 
         service(ScanService.ACTION_CANCEL)
@@ -215,7 +216,7 @@ class ScanServiceTest {
 
     @Test
     fun `when the dataSync time runs out the scan is cancelled and the service stops`() {
-        scanner.start()
+        scanner.start(ScanMode.STANDARD)
         val service = service()
 
         service.onTimeout(1, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)

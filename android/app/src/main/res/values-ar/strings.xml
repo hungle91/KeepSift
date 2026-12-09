@@ -6,6 +6,8 @@
     <string name="scanStageQuickHash">مقارنة المحتوى</string>
     <string name="scanStageFullHash">تأكيد الصور المتطابقة</string>
     <string name="scanStageBurst">البحث عن اللقطات المتتابعة</string>
+    <string name="scanStageAnalyze">تحليل كل صورة</string>
+    <string name="scanStageCompare">مقارنة المكتبة بالكامل</string>
     <string name="scanCancelButton">إلغاء</string>
     <string name="scanNotificationTitle">جارٍ فحص الصور</string>
     <string name="scanNotificationProgress">%1$s · %2$s / %3$s</string>

@@ -6,6 +6,8 @@
     <string name="scanStageQuickHash">内容を比較</string>
     <string name="scanStageFullHash">同一の写真を確認</string>
     <string name="scanStageBurst">連続撮影を検索</string>
+    <string name="scanStageAnalyze">写真を1枚ずつ分析</string>
+    <string name="scanStageCompare">ライブラリ全体を比較</string>
     <string name="scanCancelButton">キャンセル</string>
     <string name="scanNotificationTitle">写真をスキャン中</string>
     <string name="scanNotificationProgress">%1$s · %2$s / %3$s</string>

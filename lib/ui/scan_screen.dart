@@ -8,6 +8,7 @@ import '../logic/media_permission_view_model.dart';
 import '../logic/scan_stage_name.dart';
 import '../logic/scan_view_model.dart';
 import 'results_screen.dart';
+import 'similar_screen.dart';
 import 'state_view.dart';
 import 'theme.dart';
 
@@ -83,6 +84,8 @@ class _ScanScreenState extends State<ScanScreen> {
     // A cancel goes back to S02; a result takes S03's place, so Back from S04 reaches S02.
     if (_cancelling || identical(_model.result, _resultAtOpen)) {
       navigator.pop();
+    } else if (_model.mode == ScanMode.fullLibrary) {
+      navigator.pushReplacement(SimilarScreen.page());
     } else {
       navigator.pushReplacement(ResultsScreen.page());
     }
@@ -99,7 +102,7 @@ class _ScanScreenState extends State<ScanScreen> {
 
   Future<void> _retry() async {
     setState(() => _cancelling = false);
-    await _model.start();
+    await _model.start(_model.mode);
   }
 
   Future<void> _askNotification() async {
@@ -151,7 +154,7 @@ class _ScanScreenState extends State<ScanScreen> {
                       spacing: Space.s16,
                       children: [
                         _Progress(progress),
-                        _Stages(progress.stage),
+                        _Stages(progress.mode, progress.stage),
                         Text(
                           canNotify
                               ? l10n.scanBackgroundNotify
@@ -265,15 +268,34 @@ class ScanBar extends StatelessWidget {
   );
 }
 
-class _Stages extends StatelessWidget {
-  const _Stages(this.current);
+/// The stages S03 lists for a mode, in the order they run (SYSTEM_DESIGN §4).
+List<ScanStage> scanStagesOf(ScanMode mode) => switch (mode) {
+  ScanMode.standard => const [
+    ScanStage.indexing,
+    ScanStage.quickHash,
+    ScanStage.fullHash,
+    ScanStage.burst,
+  ],
+  ScanMode.fullLibrary => const [
+    ScanStage.indexing,
+    ScanStage.quickHash,
+    ScanStage.fullHash,
+    ScanStage.analyze,
+    ScanStage.compare,
+  ],
+};
 
+class _Stages extends StatelessWidget {
+  const _Stages(this.mode, this.current);
+
+  final ScanMode mode;
   final ScanStage current;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final stages = scanStagesOf(mode);
     return Card(
       elevation: 0,
       margin: EdgeInsets.zero,
@@ -287,7 +309,7 @@ class _Stages extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: Space.s8,
           children: [
-            for (final stage in ScanStage.values)
+            for (final stage in stages)
               ConstrainedBox(
                 constraints: const BoxConstraints(minHeight: 56),
                 child: Row(
@@ -295,7 +317,7 @@ class _Stages extends StatelessWidget {
                   children: [
                     SizedBox.square(
                       dimension: 24,
-                      child: stage.index < current.index
+                      child: stages.indexOf(stage) < stages.indexOf(current)
                           ? Icon(
                               Icons.check_circle,
                               color: theme.colorScheme.primary,

@@ -428,11 +428,11 @@ class _ScanSuggestion extends StatelessWidget {
     final Widget card;
     if (scan.running) {
       return const SizedBox();
-    } else if (result != null && result.groups.isNotEmpty) {
+    } else if (result != null && scan.duplicateGroups.isNotEmpty) {
       card = SuggestionCard(
         title: l10n.suggestionDuplicatesTitle(
-          result.groups.length,
-          formatSize(l10n, result.bytesReclaimable),
+          scan.duplicateGroups.length,
+          formatSize(l10n, scan.duplicateBytes),
         ),
         body: l10n.suggestionDuplicatesBody,
         onTap: () => Navigator.of(context).push(ResultsScreen.page()),

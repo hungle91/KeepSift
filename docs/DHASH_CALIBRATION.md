@@ -164,7 +164,7 @@ Bảng được ghi vào `build/app/reports/similar-benchmark.md`. Không có `-
 - Hash sinh ngẫu nhiên theo seed, mọi ảnh cùng kích thước 4000×3000, T = 6.
 - "Ảnh trong cụm nhỏ": phần ảnh nằm trong cụm 2–10 ảnh, mỗi ảnh lệch tâm cụm tối đa 4 bit; ảnh còn lại có hash ngẫu nhiên nên không ghép với ảnh nào.
 - "Ảnh trong cụm lớn": số ảnh lệch một hash chung tối đa 2 bit, nên mọi cặp trong đó đều ghép được (3 000 ảnh là 4,5 triệu cặp). Mô phỏng timelapse hoặc ảnh chụp tài liệu.
-- Thời gian là lần nhanh hơn trong hai lần chạy, trên JVM máy phát triển (JDK 17). Điện thoại chậm hơn vài lần; chưa đo trên thiết bị (việc của #89).
+- Thời gian là lần nhanh hơn trong hai lần chạy, trên JVM máy phát triển (JDK 17). Điện thoại chậm hơn vài lần; chưa đo trên thiết bị.
 
 | Số ảnh | Ảnh trong cụm nhỏ | Ảnh trong cụm lớn | Số nhóm | Thời gian (ms) |
 | --- | --- | --- | --- | --- |

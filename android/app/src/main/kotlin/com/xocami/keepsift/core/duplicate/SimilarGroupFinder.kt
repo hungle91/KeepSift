@@ -8,10 +8,14 @@ class SimilarGroupFinder(private val db: KeepSiftDatabase) {
     /**
      * Blocking; call off the main thread. [ids] are the photos given to `ThumbnailHasher`. Returns
      * groups of at least two ids, each sorted, ordered by first id. Throws `OperationCanceledException`
-     * on [cancel].
+     * on [cancel]. [onProgress] counts the photos of the first pass, which is nearly all the work:
+     * `(0, total)` first, `(total, total)` when it ends.
      */
-    fun find(ids: List<Long>, cancel: CancellationSignal? = null): List<List<Long>> =
-        similarGroupsAmong(comparablePhotos(db, ids)) { cancel?.throwIfCanceled() }
+    fun find(
+        ids: List<Long>,
+        cancel: CancellationSignal? = null,
+        onProgress: (done: Int, total: Int) -> Unit = { _, _ -> },
+    ): List<List<Long>> = similarGroupsAmong(comparablePhotos(db, ids), onProgress) { cancel?.throwIfCanceled() }
 }
 
 /**
@@ -21,9 +25,13 @@ class SimilarGroupFinder(private val db: KeepSiftDatabase) {
  * have a pair at that distance; most of a library has none. [checkCancelled] runs once per photo per
  * pass and stops the work by throwing.
  */
-internal fun similarGroupsAmong(photos: List<SimilarPhoto>, checkCancelled: () -> Unit = {}): List<List<Long>> {
+internal fun similarGroupsAmong(
+    photos: List<SimilarPhoto>,
+    onProgress: (done: Int, total: Int) -> Unit = { _, _ -> },
+    checkCancelled: () -> Unit = {},
+): List<List<Long>> {
     val byId = photos.sortedBy { it.id }
-    val distances = pairDistances(byId, checkCancelled)
+    val distances = pairDistances(byId, onProgress, checkCancelled)
     val merger = GroupMerger()
     for (distance in 0..MAX_HAMMING) {
         val level = byId.filterIndexed { i, _ -> distances[i] and (1 shl distance) != 0 }
@@ -39,9 +47,10 @@ internal fun similarGroupsAmong(photos: List<SimilarPhoto>, checkCancelled: () -
 }
 
 /** For each photo, bit d set if it can pair with another at Hamming distance d. */
-private fun pairDistances(photos: List<SimilarPhoto>, checkCancelled: () -> Unit): IntArray {
+private fun pairDistances(photos: List<SimilarPhoto>, onProgress: (done: Int, total: Int) -> Unit, checkCancelled: () -> Unit): IntArray {
     val hashes = LongArray(photos.size) { photos[it].dhash }
     val distances = IntArray(photos.size)
+    onProgress(0, photos.size)
     for (i in photos.indices) {
         checkCancelled()
         for (j in i + 1 until photos.size) {
@@ -51,6 +60,7 @@ private fun pairDistances(photos: List<SimilarPhoto>, checkCancelled: () -> Unit
                 distances[j] = distances[j] or (1 shl distance)
             }
         }
+        onProgress(i + 1, photos.size)
     }
     return distances
 }

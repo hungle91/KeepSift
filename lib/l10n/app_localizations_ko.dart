@@ -189,6 +189,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get scanStageBurst => '연속 촬영 사진 찾는 중';
 
   @override
+  String get scanStageAnalyze => '사진을 하나씩 분석 중';
+
+  @override
+  String get scanStageCompare => '전체 라이브러리 비교 중';
+
+  @override
   String get scanBackgroundNotify => '이 화면을 나가도 됩니다. 스캔은 계속되며 알림에 표시됩니다.';
 
   @override
@@ -366,6 +372,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get filterBurst => '연속 촬영';
 
   @override
+  String get filterSimilar => '비슷한 사진';
+
+  @override
   String groupTitleExact(String size) {
     return '100% 동일 · $size 확보';
   }
@@ -373,6 +382,11 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String groupTitleBurst(String size) {
     return '연속 촬영 · $size 확보';
+  }
+
+  @override
+  String groupTitleSimilar(String size) {
+    return '비슷한 사진 · $size 확보';
   }
 
   @override
@@ -429,6 +443,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get resultsShowAll => '모두 보기';
 
   @override
+  String get resultsSimilarButton => '라이브러리에서 비슷한 사진 찾기';
+
+  @override
   String whatIfSelected(int count, String size) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -439,17 +456,31 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get resultsSimilarButtonPro => '라이브러리에서 비슷한 사진 찾기 · Pro';
+
+  @override
   String whatIfTrashNote(String size) {
     return '휴지통에서는 완전히 삭제하기 전까지 $size이(가) 계속 공간을 차지합니다.';
   }
 
   @override
+  String get similarTitle => '비슷한 사진';
+
+  @override
   String get whatIfTrashButton => '휴지통으로 이동 · 30일 안에 실행취소 가능';
+
+  @override
+  String similarSummary(String groups) {
+    return '$groups. 아직 선택된 항목이 없습니다.';
+  }
 
   @override
   String whatIfDeleteButton(String size) {
     return '완전히 삭제 · 지금 $size 확보';
   }
+
+  @override
+  String get similarEmptyTitle => '비슷한 사진을 찾지 못했습니다';
 
   @override
   String whatIfCleanButton(int count) {
@@ -460,6 +491,9 @@ class AppLocalizationsKo extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get similarBackButton => '결과로 돌아가기';
 
   @override
   String get whatIfBarLabel => '선택한 항목';
@@ -987,7 +1021,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get proFeatureDuplicates => '중복 사진 및 연속 촬영 사진';
 
   @override
+  String get proFeatureSimilar => '전체 라이브러리의 비슷한 사진';
+
+  @override
   String get proFeatureAds => '광고';
+
+  @override
+  String get proNotIncluded => '포함되지 않음';
 
   @override
   String get proAdsFree => '있음';

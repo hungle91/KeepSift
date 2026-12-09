@@ -144,6 +144,7 @@ Phạm vi sau quyết định: chỉ Android; thiết kế MVP, GĐ 1.5 và 2; F
 - Truy cập một phần hoặc chưa cấp quyền âm thanh làm phần "Khác" phình ra: phải ghi chú ngay trên biểu đồ.
 - `startScan` nhận một `ScanMode` mỗi lần: nút Quét chạy Quét chuẩn (`standard`, Free: trùng 100% + chụp liên tiếp); Quét toàn thư viện (`fullLibrary`, Pro, F26: trùng 100% + ảnh tương tự toàn thư viện) mở từ S04.
 - Banner và thanh What-if cùng muốn nằm cuối màn kết quả.
+- Nút "Tìm ảnh tương tự toàn thư viện" (F26, #89) chỉ có ở S04 trạng thái có kết quả, theo mockup. Người không có nhóm trùng 100% hay chụp liên tiếp (S04 rỗng) và S02 không có lối vào quét toàn thư viện: câu hỏi mở, chưa quyết có thêm nút ở S04 rỗng hay một thẻ ở S02 không.
 - Trạng thái "offline" chỉ ảnh hưởng quảng cáo, giá trong paywall và mua hàng; phần quét và xoá chạy bình thường.
 - Giao diện mẫu bằng tiếng Việt; ngôn ngữ dự phòng của app vẫn là tiếng Anh (SD §16).
 - Phần "Khác" không liệt kê được file (SD §5.2), nên chỉ có lời giải thích (S08), không có danh sách như Q3 đề xuất ban đầu.

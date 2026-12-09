@@ -390,6 +390,18 @@ abstract class AppLocalizations {
   /// **'Finding burst shots'**
   String get scanStageBurst;
 
+  /// Scan stage 4 of a full-library scan in the stage list on the scanning screen and in the scan notification: reading each photo to compare it later. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyzing each photo'**
+  String get scanStageAnalyze;
+
+  /// Scan stage 5 of a full-library scan in the stage list on the scanning screen and in the scan notification: comparing every photo with every other. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Comparing the whole library'**
+  String get scanStageCompare;
+
   /// Note under the stage list when notifications are available: the scan goes on if the user leaves. Wraps. Max 90 characters.
   ///
   /// In en, this message translates to:
@@ -540,7 +552,7 @@ abstract class AppLocalizations {
   /// **'Allow access to photos and videos'**
   String get onboardingAllow;
 
-  /// Title of the tappable card on Home that opens the last scan result. {count} duplicate groups (exact, burst and similar) that can free {size} (already formatted, e.g. 640 MB). Wraps. Max 50 characters.
+  /// Title of the tappable card on Home that opens the last scan result. {count} duplicate groups (exact and burst) that can free {size} (already formatted, e.g. 640 MB). Wraps. Max 50 characters.
   ///
   /// In en, this message translates to:
   /// **'{count, plural, one{{count} duplicate photo group · {size}} other{{count} duplicate photo groups · {size}}}'**
@@ -654,6 +666,12 @@ abstract class AppLocalizations {
   /// **'Burst'**
   String get filterBurst;
 
+  /// Name of the group type for photos that look alike but were not taken in quick succession; the title of a group screen reads this and the photo count. Max 20 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Similar'**
+  String get filterSimilar;
+
   /// Title of a card of identical photos. {size} is the space the group frees, already formatted, e.g. 210 MB. Wraps. Max 40 characters.
   ///
   /// In en, this message translates to:
@@ -665,6 +683,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Burst · frees {size}'**
   String groupTitleBurst(String size);
+
+  /// Title of a card of similar photos. {size} is the space the group frees, already formatted, e.g. 120 MB. Wraps. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Similar · frees {size}'**
+  String groupTitleSimilar(String size);
 
   /// Screen-reader label of the checkbox on a group card. Max 55 characters.
   ///
@@ -744,11 +768,23 @@ abstract class AppLocalizations {
   /// **'Show all'**
   String get resultsShowAll;
 
+  /// Button under the big size on the scan result screen that starts the full-library scan for similar photos. Max 48 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Find similar photos in your library'**
+  String get resultsSimilarButton;
+
   /// Total line of the bar at the bottom of the screen: how many items are selected and the space they take, {size} already formatted. Wraps. Max 40 characters.
   ///
   /// In en, this message translates to:
   /// **'{count, plural, one{{count} item selected} other{{count} items selected}} · {size}'**
   String whatIfSelected(int count, String size);
+
+  /// The same button for a user without Pro: it ends with a middle dot and Pro, and opens the Pro screen. Keep Pro untranslated. Max 56 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Find similar photos in your library · Pro'**
+  String get resultsSimilarButtonPro;
 
   /// Sentence in the selection bar: moved items stay in the trash and still use {size} (already formatted) until deleted for good. Wraps. Max 90 characters.
   ///
@@ -756,11 +792,23 @@ abstract class AppLocalizations {
   /// **'In the trash, {size} still takes up space until you delete it for good.'**
   String whatIfTrashNote(String size);
 
+  /// App bar title of the list of similar photos found by the full-library scan. Max 28 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Similar photos'**
+  String get similarTitle;
+
   /// Main button of the selection bar: moves the selected photos to the trash. Wraps. Max 50 characters.
   ///
   /// In en, this message translates to:
   /// **'Move to trash · undo within 30 days'**
   String get whatIfTrashButton;
+
+  /// Line under the big reclaimable size on the similar photos list. {groups} is the already translated phrase for the number of groups (see resultsGroups), so it reads 420 MB can be freed from 11 groups. Nothing is selected yet. Wraps. Max 70 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'{groups}. Nothing is selected yet.'**
+  String similarSummary(String groups);
 
   /// Button of the selection bar: deletes the selected photos for good. {size} is already formatted. Wraps. Max 50 characters.
   ///
@@ -768,11 +816,23 @@ abstract class AppLocalizations {
   /// **'Delete for good · free {size} now'**
   String whatIfDeleteButton(String size);
 
+  /// Title of the empty state when the full-library scan found no similar photos. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'No similar photos found'**
+  String get similarEmptyTitle;
+
   /// Button of the compact selection bar for very large text; it opens a sheet with the two actions. Wraps. Max 30 characters.
   ///
   /// In en, this message translates to:
   /// **'{count, plural, one{Clean up {count} item} other{Clean up {count} items}}'**
   String whatIfCleanButton(int count);
+
+  /// Button of the empty state of the similar photos list: goes back to the scan result screen. Max 24 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to results'**
+  String get similarBackButton;
 
   /// Screen-reader label of the selection bar. Max 30 characters.
   ///
@@ -1499,11 +1559,23 @@ abstract class AppLocalizations {
   /// **'Duplicate and burst photos'**
   String get proFeatureDuplicates;
 
+  /// Row of the Free/Pro table: similar photos found across the whole library. Max 40 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Similar photos across your library'**
+  String get proFeatureSimilar;
+
   /// Row of the Free/Pro table: advertising. Max 20 characters.
   ///
   /// In en, this message translates to:
   /// **'Ads'**
   String get proFeatureAds;
+
+  /// Screen-reader label of a dash in the Free column of the Free/Pro table: the feature is not in Free. Never shown. Max 30 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Not included'**
+  String get proNotIncluded;
 
   /// Cell of the Ads row under Free: the plan shows ads. Max 12 characters.
   ///

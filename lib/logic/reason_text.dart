@@ -1,7 +1,18 @@
+import '../data/core_api.g.dart' show GroupType;
 import '../l10n/app_localizations.dart';
 import 'format_size.dart';
 
-enum ReasonGroup { exact, burst, similar }
+enum ReasonGroup {
+  exact,
+  burst,
+  similar;
+
+  static ReasonGroup of(GroupType type) => switch (type) {
+    GroupType.exact => exact,
+    GroupType.burst => burst,
+    GroupType.similar => similar,
+  };
+}
 
 /// The reason codes of SYSTEM_DESIGN §5.3; [code] is the string native sends.
 enum ReasonCode {

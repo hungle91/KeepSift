@@ -100,8 +100,10 @@ int _deepHash(Object? value) {
 /// Both modes include exact matching (§5.3).
 enum ScanMode { standard, fullLibrary }
 
-/// The stages of a standard scan, in order, as S03 lists them (§5.3).
-enum ScanStage { indexing, quickHash, fullHash, burst }
+/// The stages of a scan, as S03 lists them (§5.3): a standard scan runs `indexing`,
+/// `quickHash`, `fullHash`, `burst`; a full-library scan `indexing`, `quickHash`,
+/// `fullHash`, `analyze`, `compare`.
+enum ScanStage { indexing, quickHash, fullHash, burst, analyze, compare }
 
 enum GroupType { exact, burst, similar }
 
@@ -683,7 +685,15 @@ class CleanupHistory {
 sealed class ScanEvent {}
 
 class ScanProgress extends ScanEvent {
-  ScanProgress({required this.stage, required this.done, required this.total});
+  ScanProgress({
+    required this.mode,
+    required this.stage,
+    required this.done,
+    required this.total,
+  });
+
+  /// The mode of the running scan, which decides the stages S03 lists.
+  ScanMode mode;
 
   ScanStage stage;
 
@@ -692,7 +702,7 @@ class ScanProgress extends ScanEvent {
   int total;
 
   List<Object?> _toList() {
-    return <Object?>[stage, done, total];
+    return <Object?>[mode, stage, done, total];
   }
 
   Object encode() {
@@ -702,9 +712,10 @@ class ScanProgress extends ScanEvent {
   static ScanProgress decode(Object result) {
     result as List<Object?>;
     return ScanProgress(
-      stage: result[0]! as ScanStage,
-      done: result[1]! as int,
-      total: result[2]! as int,
+      mode: result[0]! as ScanMode,
+      stage: result[1]! as ScanStage,
+      done: result[2]! as int,
+      total: result[3]! as int,
     );
   }
 
@@ -717,7 +728,8 @@ class ScanProgress extends ScanEvent {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(stage, other.stage) &&
+    return _deepEquals(mode, other.mode) &&
+        _deepEquals(stage, other.stage) &&
         _deepEquals(done, other.done) &&
         _deepEquals(total, other.total);
   }
@@ -728,7 +740,7 @@ class ScanProgress extends ScanEvent {
 
   @override
   String toString() {
-    return 'ScanProgress(stage: $stage, done: $done, total: $total)';
+    return 'ScanProgress(mode: $mode, stage: $stage, done: $done, total: $total)';
   }
 }
 

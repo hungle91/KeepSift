@@ -191,6 +191,12 @@ class AppLocalizationsTh extends AppLocalizations {
   String get scanStageBurst => 'กำลังค้นหารูปถ่ายต่อเนื่อง';
 
   @override
+  String get scanStageAnalyze => 'กำลังวิเคราะห์ทีละรูป';
+
+  @override
+  String get scanStageCompare => 'กำลังเปรียบเทียบทั้งคลัง';
+
+  @override
   String get scanBackgroundNotify =>
       'คุณออกจากหน้าจอนี้ได้ การสแกนยังทำงานต่อและแสดงในการแจ้งเตือน';
 
@@ -374,6 +380,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get filterBurst => 'ถ่ายต่อเนื่อง';
 
   @override
+  String get filterSimilar => 'คล้ายกัน';
+
+  @override
   String groupTitleExact(String size) {
     return 'เหมือนกัน 100% · ได้คืน $size';
   }
@@ -381,6 +390,11 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String groupTitleBurst(String size) {
     return 'ถ่ายต่อเนื่อง · ได้คืน $size';
+  }
+
+  @override
+  String groupTitleSimilar(String size) {
+    return 'คล้ายกัน · ได้คืน $size';
   }
 
   @override
@@ -437,6 +451,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get resultsShowAll => 'แสดงทั้งหมด';
 
   @override
+  String get resultsSimilarButton => 'ค้นหารูปที่คล้ายกันในคลัง';
+
+  @override
   String whatIfSelected(int count, String size) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -447,17 +464,31 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
+  String get resultsSimilarButtonPro => 'ค้นหารูปที่คล้ายกันในคลัง · Pro';
+
+  @override
   String whatIfTrashNote(String size) {
     return 'ในถังขยะ $size ยังใช้พื้นที่อยู่จนกว่าจะลบถาวร';
   }
 
   @override
+  String get similarTitle => 'รูปที่คล้ายกัน';
+
+  @override
   String get whatIfTrashButton => 'ย้ายไปถังขยะ · เลิกทำได้ใน 30 วัน';
+
+  @override
+  String similarSummary(String groups) {
+    return '$groups ยังไม่ได้เลือกรายการใด';
+  }
 
   @override
   String whatIfDeleteButton(String size) {
     return 'ลบถาวร · ได้คืน $size ทันที';
   }
+
+  @override
+  String get similarEmptyTitle => 'ไม่พบรูปที่คล้ายกัน';
 
   @override
   String whatIfCleanButton(int count) {
@@ -468,6 +499,9 @@ class AppLocalizationsTh extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get similarBackButton => 'กลับไปที่ผลลัพธ์';
 
   @override
   String get whatIfBarLabel => 'รายการที่เลือก';
@@ -1009,7 +1043,13 @@ class AppLocalizationsTh extends AppLocalizations {
   String get proFeatureDuplicates => 'รูปซ้ำและรูปถ่ายต่อเนื่อง';
 
   @override
+  String get proFeatureSimilar => 'รูปที่คล้ายกันทั้งคลัง';
+
+  @override
   String get proFeatureAds => 'โฆษณา';
+
+  @override
+  String get proNotIncluded => 'ไม่รวม';
 
   @override
   String get proAdsFree => 'มี';

@@ -31,7 +31,7 @@ class GroupScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final model = context.watch<ResultsViewModel>();
-    final group = model.status == ResultsStatus.ready
+    final group = model.groupsStatus == ResultsStatus.ready
         ? model.groupById(groupId)
         : null;
     return Scaffold(
@@ -39,18 +39,17 @@ class GroupScreen extends StatelessWidget {
         title: Text(
           group == null
               ? l10n.groupFallbackTitle
-              : l10n.resultsJoin(
-                  group.type == GroupType.exact
-                      ? l10n.filterExact
-                      : l10n.filterBurst,
-                  l10n.groupScreenPhotos(group.items.length),
-                ),
+              : l10n.resultsJoin(switch (group.type) {
+                  GroupType.exact => l10n.filterExact,
+                  GroupType.burst => l10n.filterBurst,
+                  GroupType.similar => l10n.filterSimilar,
+                }, l10n.groupScreenPhotos(group.items.length)),
         ),
       ),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 640),
-          child: switch (model.status) {
+          child: switch (model.groupsStatus) {
             ResultsStatus.loading => const Skeleton([
               (20, 1),
               (220, 1),
@@ -90,11 +89,14 @@ class _Group extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final reason = reasonText(
       l10n,
-      group.type == GroupType.exact ? ReasonGroup.exact : ReasonGroup.burst,
+      ReasonGroup.of(group.type),
       group.reasonCode,
       group.reasonParams,
       withKeeper: !group.keeperChanged,
     );
+    final scope = group.type == GroupType.similar
+        ? ResultsScope.similar
+        : ResultsScope.listed;
     return Column(
       children: [
         Expanded(
@@ -135,13 +137,17 @@ class _Group extends StatelessWidget {
             },
           ),
         ),
-        if (model.selectedCount > 0)
+        if (model.selectedCountIn(scope) > 0)
           WhatIfBar(
-            count: model.selectedCount,
-            bytes: model.selectedBytes,
-            onTrash: () => runCleanup(context, CleanupAction.trash),
-            onDelete: () =>
-                runCleanup(context, CleanupAction.deletePermanently),
+            count: model.selectedCountIn(scope),
+            bytes: model.selectedBytesIn(scope),
+            onTrash: () =>
+                runCleanup(context, CleanupAction.trash, scope: scope),
+            onDelete: () => runCleanup(
+              context,
+              CleanupAction.deletePermanently,
+              scope: scope,
+            ),
           ),
       ],
     );

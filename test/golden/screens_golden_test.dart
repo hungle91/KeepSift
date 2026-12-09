@@ -15,6 +15,7 @@ import '../group_screen_test.dart' show openGroup;
 import '../home_screen_test.dart' show pumpHome;
 import '../pro_screen_test.dart' as pro;
 import '../results_screen_test.dart' show openResults, threeGroups;
+import '../similar_scan_test.dart' show openSimilar;
 import '../support/fake_billing.dart';
 import '../support/fake_cleanup.dart';
 import '../support/fake_scan.dart';
@@ -85,6 +86,9 @@ Future<void> _openHome(WidgetTester tester) => pumpHome(
 Future<void> _openResults(WidgetTester tester) =>
     openResults(tester, size: _size);
 
+Future<void> _openSimilar(WidgetTester tester) =>
+    openSimilar(tester, size: _size);
+
 Future<void> _openGroup(WidgetTester tester) async {
   tester.view.physicalSize = _size;
   await openGroup(tester);
@@ -129,6 +133,7 @@ Future<void> _openPro(WidgetTester tester) async {
 final _screens = <String, _Open>{
   'S02_home': _openHome,
   'S04_results': _openResults,
+  'S04_similar': _openSimilar,
   'S05_group': _openGroup,
   'S09_cleanup': _openCleanup,
   'S10_trash': _openTrash,

@@ -214,6 +214,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get scanStageBurst => 'Seri çekimler aranıyor';
 
   @override
+  String get scanStageAnalyze => 'Her fotoğraf analiz ediliyor';
+
+  @override
+  String get scanStageCompare => 'Tüm kitaplık karşılaştırılıyor';
+
+  @override
   String get scanBackgroundNotify =>
       'Bu ekrandan çıkabilirsiniz. Tarama devam eder ve bildirimde görünür.';
 
@@ -405,6 +411,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get filterBurst => 'Seri çekimler';
 
   @override
+  String get filterSimilar => 'Benzer';
+
+  @override
   String groupTitleExact(String size) {
     return '%100 aynı · $size boşaltır';
   }
@@ -412,6 +421,11 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String groupTitleBurst(String size) {
     return 'Seri çekim · $size boşaltır';
+  }
+
+  @override
+  String groupTitleSimilar(String size) {
+    return 'Benzer · $size boşaltır';
   }
 
   @override
@@ -470,6 +484,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get resultsShowAll => 'Tümünü göster';
 
   @override
+  String get resultsSimilarButton => 'Kitaplıkta benzer fotoğrafları bul';
+
+  @override
   String whatIfSelected(int count, String size) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -481,17 +498,32 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get resultsSimilarButtonPro =>
+      'Kitaplıkta benzer fotoğrafları bul · Pro';
+
+  @override
   String whatIfTrashNote(String size) {
     return 'Çöp kutusunda $size, siz kalıcı olarak silene kadar yer kaplamaya devam eder.';
   }
 
   @override
+  String get similarTitle => 'Benzer fotoğraflar';
+
+  @override
   String get whatIfTrashButton => 'Çöp kutusuna taşı · 30 gün içinde geri al';
+
+  @override
+  String similarSummary(String groups) {
+    return '$groups. Henüz hiçbir şey seçilmedi.';
+  }
 
   @override
   String whatIfDeleteButton(String size) {
     return 'Kalıcı olarak sil · hemen $size boşalt';
   }
+
+  @override
+  String get similarEmptyTitle => 'Benzer fotoğraf bulunamadı';
 
   @override
   String whatIfCleanButton(int count) {
@@ -503,6 +535,9 @@ class AppLocalizationsTr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get similarBackButton => 'Sonuçlara dön';
 
   @override
   String get whatIfBarLabel => 'Seçilen öğeler';
@@ -1066,7 +1101,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get proFeatureDuplicates => 'Yinelenen ve seri çekim fotoğraflar';
 
   @override
+  String get proFeatureSimilar => 'Tüm kitaplıktaki benzer fotoğraflar';
+
+  @override
   String get proFeatureAds => 'Reklamlar';
+
+  @override
+  String get proNotIncluded => 'Dahil değil';
 
   @override
   String get proAdsFree => 'Var';

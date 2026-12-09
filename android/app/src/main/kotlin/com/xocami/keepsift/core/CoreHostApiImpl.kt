@@ -25,10 +25,7 @@ class CoreHostApiImpl(
     // Pigeon calls on the main thread; the provider blocks.
     override suspend fun getStorageSummary(): StorageSummary = withContext(Dispatchers.IO) { stats.summary() }
 
-    override fun startScan(mode: ScanMode) = when (mode) {
-        ScanMode.STANDARD -> scanner.start()
-        ScanMode.FULL_LIBRARY -> unimplemented()
-    }
+    override fun startScan(mode: ScanMode) = scanner.start(mode)
 
     override fun cancelScan() = scanner.cancel()
 
@@ -73,6 +70,4 @@ class CoreHostApiImpl(
 
     override fun appVersion(): String =
         context.packageManager.getPackageInfo(context.packageName, 0).let { "${it.versionName ?: "?"} (${it.longVersionCode})" }
-
-    private fun unimplemented(): Nothing = throw FlutterError("unimplemented", "Not implemented yet", null)
 }

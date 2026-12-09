@@ -14,6 +14,7 @@ import com.xocami.keepsift.core.ScanEvent
 import com.xocami.keepsift.core.ScanEventsStreamHandler
 import com.xocami.keepsift.core.ScanFailed
 import com.xocami.keepsift.core.ScanFailure
+import com.xocami.keepsift.core.ScanMode
 import com.xocami.keepsift.core.ScanProgress
 import com.xocami.keepsift.core.ScanResult
 import com.xocami.keepsift.core.ScanStage
@@ -35,7 +36,7 @@ interface ScanForeground {
  * exactly one [ScanResult], [ScanCancelled] or [ScanFailed]. Call everything on the main thread.
  */
 class Scanner(
-    private val scan: (cancel: CancellationSignal, onProgress: (stage: ScanStage, done: Int, total: Int) -> Unit) -> ScanResult,
+    private val scan: (mode: ScanMode, cancel: CancellationSignal, onProgress: (stage: ScanStage, done: Int, total: Int) -> Unit) -> ScanResult,
     private val stored: () -> ScanResult?,
     private val foreground: ScanForeground,
     private val worker: Executor = Executors.newSingleThreadExecutor(),
@@ -52,7 +53,7 @@ class Scanner(
     val progress get() = latest
 
     /** Throws `busy` while the previous scan, cancelled or not, has not ended. */
-    fun start() {
+    fun start(mode: ScanMode) {
         if (running != null) throw FlutterError("busy", "The previous scan has not ended", null)
         val cancel = CancellationSignal().also { running = it }
         foreground.start()
@@ -60,12 +61,12 @@ class Scanner(
             var sentStage: ScanStage? = null
             var sentAt = 0L
             val end = try {
-                scan(cancel) { stage, done, total ->
+                scan(mode, cancel) { stage, done, total ->
                     val at = now()
                     if (stage != sentStage || done == 0 || done >= total || at - sentAt >= PROGRESS_INTERVAL_MS) {
                         sentStage = stage
                         sentAt = at
-                        val progress = ScanProgress(stage, done.toLong(), total.toLong())
+                        val progress = ScanProgress(mode, stage, done.toLong(), total.toLong())
                         main.post { send(progress) }
                     }
                 }
@@ -121,7 +122,15 @@ class Scanner(
             instance ?: run {
                 val app = context.applicationContext
                 val db = KeepSiftDatabase.get(app)
-                Scanner(StandardScan(app, db)::run, { storedResult(db) }, ScanNotification(app))
+                val standard = StandardScan(app, db)
+                val full = FullLibraryScan(app, db)
+                val scan = { mode: ScanMode, cancel: CancellationSignal, onProgress: (ScanStage, Int, Int) -> Unit ->
+                    when (mode) {
+                        ScanMode.STANDARD -> standard.run(cancel, onProgress)
+                        ScanMode.FULL_LIBRARY -> full.run(cancel, onProgress)
+                    }
+                }
+                Scanner(scan, { storedResult(db) }, ScanNotification(app))
             }.also { instance = it }
         }
     }

@@ -6,6 +6,8 @@
     <string name="scanStageQuickHash">Сравнение содержимого</string>
     <string name="scanStageFullHash">Подтверждение одинаковых фото</string>
     <string name="scanStageBurst">Поиск серийных снимков</string>
+    <string name="scanStageAnalyze">Анализ каждого фото</string>
+    <string name="scanStageCompare">Сравнение всей библиотеки</string>
     <string name="scanCancelButton">Отмена</string>
     <string name="scanNotificationTitle">Сканирование фото</string>
     <string name="scanNotificationProgress">%1$s · %2$s / %3$s</string>

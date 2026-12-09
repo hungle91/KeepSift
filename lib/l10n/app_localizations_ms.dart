@@ -193,6 +193,12 @@ class AppLocalizationsMs extends AppLocalizations {
   String get scanStageBurst => 'Mencari foto berturutan';
 
   @override
+  String get scanStageAnalyze => 'Menganalisis setiap foto';
+
+  @override
+  String get scanStageCompare => 'Membandingkan seluruh pustaka';
+
+  @override
   String get scanBackgroundNotify =>
       'Anda boleh meninggalkan skrin ini. Imbasan terus berjalan dan ada dalam pemberitahuan.';
 
@@ -380,6 +386,9 @@ class AppLocalizationsMs extends AppLocalizations {
   String get filterBurst => 'Foto berturutan';
 
   @override
+  String get filterSimilar => 'Hampir serupa';
+
+  @override
   String groupTitleExact(String size) {
     return '100% serupa · membebaskan $size';
   }
@@ -387,6 +396,11 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String groupTitleBurst(String size) {
     return 'Berturutan · membebaskan $size';
+  }
+
+  @override
+  String groupTitleSimilar(String size) {
+    return 'Hampir serupa · membebaskan $size';
   }
 
   @override
@@ -444,6 +458,9 @@ class AppLocalizationsMs extends AppLocalizations {
   String get resultsShowAll => 'Tunjuk semua';
 
   @override
+  String get resultsSimilarButton => 'Cari foto hampir serupa dalam pustaka';
+
+  @override
   String whatIfSelected(int count, String size) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -454,17 +471,32 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
+  String get resultsSimilarButtonPro =>
+      'Cari foto hampir serupa dalam pustaka · Pro';
+
+  @override
   String whatIfTrashNote(String size) {
     return 'Dalam sampah, $size masih menggunakan ruang sehingga anda memadamnya secara kekal.';
   }
 
   @override
+  String get similarTitle => 'Foto hampir serupa';
+
+  @override
   String get whatIfTrashButton => 'Alih ke sampah · buat asal dalam 30 hari';
+
+  @override
+  String similarSummary(String groups) {
+    return '$groups. Belum ada yang dipilih.';
+  }
 
   @override
   String whatIfDeleteButton(String size) {
     return 'Padam kekal · bebaskan $size sekarang';
   }
+
+  @override
+  String get similarEmptyTitle => 'Tiada foto hampir serupa ditemui';
 
   @override
   String whatIfCleanButton(int count) {
@@ -475,6 +507,9 @@ class AppLocalizationsMs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get similarBackButton => 'Kembali ke hasil';
 
   @override
   String get whatIfBarLabel => 'Item dipilih';
@@ -1022,7 +1057,13 @@ class AppLocalizationsMs extends AppLocalizations {
   String get proFeatureDuplicates => 'Foto pendua dan foto berturutan';
 
   @override
+  String get proFeatureSimilar => 'Foto hampir serupa di seluruh pustaka';
+
+  @override
   String get proFeatureAds => 'Iklan';
+
+  @override
+  String get proNotIncluded => 'Tidak termasuk';
 
   @override
   String get proAdsFree => 'Ya';
