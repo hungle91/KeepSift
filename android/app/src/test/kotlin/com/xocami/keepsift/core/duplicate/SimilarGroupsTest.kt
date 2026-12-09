@@ -103,4 +103,13 @@ class SimilarGroupsTest {
         assertEquals(expected, similarGroups(listOf(p1 to p2, p2 to p3, p3 to p4)))
         assertEquals(expected, similarGroups(listOf(p3 to p4, p2 to p3, p1 to p2)))
     }
+
+    @Test
+    fun `an original and its copy stay apart even when a third photo pairs with both`() {
+        val original = SimilarPhoto(1, 0, 4000, 3000, null, pairId = 2)
+        val copy = SimilarPhoto(2, 0, 4000, 3000, null, pairId = 1)
+        val other = photo(3)
+
+        assertEquals(listOf(listOf(1L, 3L)), groupsOf(original to other, copy to other))
+    }
 }

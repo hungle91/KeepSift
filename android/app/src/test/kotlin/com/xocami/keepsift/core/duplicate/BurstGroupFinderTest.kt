@@ -91,8 +91,8 @@ class BurstGroupFinderTest {
         photo(3)
         db.compressed().upsert(listOf(CompressedEntry(1, 2, 1001, 10, 0), CompressedEntry(2, 1, 1002, 10, 0)))
 
-        // 3 is not part of the pair, so it still groups with both; with only the pair there is no group.
-        assertEquals(listOf(listOf(1L, 2L, 3L)), BurstGroupFinder(db).find(listOf(1, 2, 3)))
+        // 3 groups with the original only: the copy never joins the original's group.
+        assertEquals(listOf(listOf(1L, 3L)), BurstGroupFinder(db).find(listOf(1, 2, 3)))
         assertEquals(emptyList<List<Long>>(), BurstGroupFinder(db).find(listOf(1, 2)))
     }
 

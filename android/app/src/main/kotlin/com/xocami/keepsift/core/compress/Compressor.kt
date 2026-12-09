@@ -120,7 +120,13 @@ class Compressor(
                 val compressed = KeepSiftDatabase.get(app).compressed()
                 val engine = CompressEngine(app, alreadyCompressed = { compressed.valid().mapTo(HashSet()) { it.mediaId } })
                 val compress = { ids: List<Long>, level: CompressLevel, cancel: CancellationSignal, onProgress: (Int, Int) -> Unit ->
-                    engine.run(ids, level, cancel, onProgress).also { compressed.upsert(it.pairs.toEntries(System.currentTimeMillis())) }
+                    engine.run(ids, level, cancel, onProgress).also {
+                        try {
+                            compressed.upsert(it.pairs.toEntries(System.currentTimeMillis()))
+                        } catch (e: Exception) {
+                            Log.e(TAG, "recording the compressed pairs failed", e)
+                        }
+                    }
                 }
                 Compressor(compress, CompressNotification(app), { Scanner.instance?.isRunning == true })
             }.also { instance = it }
@@ -128,8 +134,8 @@ class Compressor(
     }
 }
 
-/** Both halves of each pair, for the `compressed` table (§6). */
-internal fun List<CompressedPair>.toEntries(ts: Long) = flatMap {
+/** Both halves of each pair, for the `compressed` table (§6); a copy MediaStore did not give back has no date to match and is left out. */
+internal fun List<CompressedPair>.toEntries(ts: Long) = filter { it.copyDateModified != 0L }.flatMap {
     listOf(
         CompressedEntry(it.originalId, it.copyId, it.originalSize, it.originalDateModified, ts),
         CompressedEntry(it.copyId, it.originalId, it.copySize, it.copyDateModified, ts),

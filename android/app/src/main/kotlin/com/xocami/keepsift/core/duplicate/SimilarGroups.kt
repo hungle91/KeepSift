@@ -61,8 +61,9 @@ private fun sameShape(a: SimilarPhoto, b: SimilarPhoto): Boolean {
     return max(ratioA, ratioB) / min(ratioA, ratioB) <= MAX_ASPECT_RATIO
 }
 
-/** Whether [a] and [b] may share a group, even if neither pairs with the other directly. */
-private fun fitTogether(a: SimilarPhoto, b: SimilarPhoto, maxHamming: Int) = hamming(a.dhash, b.dhash) <= 2 * maxHamming && sameShape(a, b)
+/** Whether [a] and [b] may share a group, even if neither pairs with the other directly; never an original and its copy. */
+private fun fitTogether(a: SimilarPhoto, b: SimilarPhoto, maxHamming: Int) =
+    hamming(a.dhash, b.dhash) <= 2 * maxHamming && sameShape(a, b) && a.pairId != b.id && b.pairId != a.id
 
 /**
  * Groups of at least two ids, each sorted, ordered by first id (§5.3 step 5). Pairs that [canPair] join
