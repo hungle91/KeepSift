@@ -248,6 +248,8 @@ Tính năng: F60, F64. Mockup: [s12-compress.html](prototype/s12-compress.html).
 - **Trạng thái:** chưa chọn (nút tắt), đang ước tính, rỗng, lỗi. Người dùng Free chạm thẻ Nén ảnh thì mở S16.
 - **Tương tác:** đổi mức hoặc lựa chọn thì ước tính lại.
 - **Ảnh đã nén** (F64) `[DECISION]`: cả ảnh gốc đã nén lẫn bản nén nằm ở "Đã nén", có nhãn, không chọn được. Tệp bị sửa (đổi dung lượng hoặc ngày sửa) thì mất đánh dấu. Mọi ảnh đã nén: trạng thái rỗng kèm "Xem ảnh đã nén".
+- **Ảnh được liệt kê** (SD §5.5): chỉ JPEG từ 300 KB, không phải motion photo, không phải bản nén. Không còn ảnh nào như vậy thì trạng thái rỗng "Ảnh đã đủ nhỏ".
+- **Quyền vị trí** `[DECISION]`: mỗi lần mở S12 mà chưa có `ACCESS_MEDIA_LOCATION` thì xin qua hộp thoại hệ thống. Bị từ chối thì vẫn cho nén, kèm banner "bản nén sẽ không giữ vị trí chụp" có nút "Cho phép" (hộp thoại, hoặc cài đặt app khi hệ thống không hỏi nữa). Mockup: khung "Thiếu quyền vị trí".
 
 ## S13 – Tiến trình và kết quả nén (GĐ 1.5)
 
@@ -256,6 +258,7 @@ Tính năng: F61. Mockup: [s13-compress-result.html](prototype/s13-compress-resu
 - **Bố cục:** tiến trình huỷ được; kết quả gồm hai số (ảnh gốc, bản nén), nói rõ máy đang dùng thêm chỗ; "Giữ ảnh gốc" (nút chính) và "Chuyển ảnh gốc vào thùng rác".
 - **Trạng thái:** đang nén, xong, lỗi một phần, hết chỗ. Huỷ giữa chừng thì giữ các bản đã tạo, báo số lượng và cho cùng hai lựa chọn như khi xong.
 - **Tương tác:** chuyển ảnh gốc qua hộp thoại hệ thống rồi sang S09. Chỉ chuyển ảnh gốc đã nén thành công.
+- **Theo `CompressFinished`** (SD §5.5) `[DECISION]`: đã có ít nhất một bản nén thì luôn hiện màn kết quả với hai lựa chọn, kể cả khi dừng vì hết chỗ (khung "Hết chỗ khi đã có bản nén": chuyển ảnh gốc vào thùng rác rồi xoá hẳn là cách lấy lại chỗ), mất quyền hay lỗi. Ảnh bị bỏ qua chia hai lý do: không đọc được (`unreadable`) và nén không lợi (`noGain`, bản nén không nhỏ hơn 90%). Chưa có bản nén nào thì hiện `StateView`: hết chỗ như khung "Lỗi hết chỗ"; mất quyền có "Cấp lại quyền" như S03; lỗi khác có "Thử lại"; mọi ảnh đều nén không lợi thì nói ảnh đã đủ nhỏ. Back khi đang nén chỉ rời màn, nén vẫn chạy (N04).
 
 ## S14 – Tự dọn (GĐ 2)
 
@@ -301,9 +304,9 @@ Tính năng: F70. Mockup: [s18-language.html](prototype/s18-language.html).
 - **Trạng thái:** một trạng thái (dữ liệu nằm trong app).
 - **Tương tác:** chọn là áp dụng ngay và ở lại S18 (tiêu đề đổi ngôn ngữ, Back về S17); tiếng Ả Rập đổi sang RTL. Ghi lỗi thì radio về lựa chọn cũ, không thông báo. Locale do Cài đặt hệ thống đặt mà không trùng một dòng (`fr-CA`, `zh-Hant-HK`) thì đánh dấu dòng có bản dịch đang hiện; ngoài 20 ngôn ngữ thì English.
 
-## N01–N03 – Thông báo
+## N01–N04 – Thông báo
 
-Tính năng: F21, F63, F81. Mockup: [n01-notifications.html](prototype/n01-notifications.html). Khung thông báo do hệ thống vẽ; mockup chỉ chốt nội dung và nút.
+Tính năng: F21, F61, F63, F81. Mockup: [n01-notifications.html](prototype/n01-notifications.html). Khung thông báo do hệ thống vẽ; mockup chỉ chốt nội dung và nút.
 
 | Mã | Khi nào | Nút | Chạm thông báo |
 |---|---|---|---|
@@ -311,6 +314,7 @@ Tính năng: F21, F63, F81. Mockup: [n01-notifications.html](prototype/n01-notif
 | N02 đã dọn | Quy tắc chạy, có `MANAGE_MEDIA` | Hoàn tác | S10 |
 | N02 chờ xác nhận | Quy tắc chạy, không có quyền | Xem lại | Danh sách xem lại (S14) |
 | N03 (GĐ 2) | Nhắc hằng tháng | Mở | S02 |
+| N04 (GĐ 1.5) | Suốt lúc nén ảnh (foreground service, SD §5.5), đã có quyền thông báo; nén không tự xin quyền | Huỷ | S13 (không mở chồng nếu S13 đang ở trên cùng) |
 
 Chuỗi thông báo không có engine Flutter nằm ở tài nguyên Android, sinh từ ARB (SD §16.3).
 

@@ -35,6 +35,7 @@ Ngày: 2026-12-04. Trạng thái: **đã duyệt**. Nền tảng: Android (Mater
 | N01 | Thông báo đang quét | Thông báo | MVP |
 | N02 | Thông báo kết quả tự dọn | Thông báo | 2 |
 | N03 | Nhắc dọn hàng tháng | Thông báo | 2 |
+| N04 | Thông báo đang nén | Thông báo | 1.5 |
 | W01 | Widget dung lượng | Màn hình chính máy | 2 |
 
 Giao diện hệ thống (không tự vẽ): hộp thoại quyền, biểu mẫu UMP, hộp thoại chuyển thùng rác/xoá, bảng thanh toán Google Play.
@@ -181,8 +182,13 @@ S16 chỉ liệt kê tính năng đã phát hành: MVP là bỏ quảng cáo; 1.
 
 ```mermaid
 flowchart TD
-  A[S02: Nén ảnh] --> B["S12: chọn ảnh, mức An toàn / Cân bằng / Tối đa<br/>ước tính tiết kiệm"]
+  A[S02: Nén ảnh] --> L{"Đã cho phép đọc vị trí trong ảnh?"}
+  L -->|Chưa| LP[Hộp thoại quyền hệ thống] --> B
+  L -->|Rồi| B
+  B["S12: chọn ảnh, mức An toàn / Cân bằng / Tối đa<br/>ước tính tiết kiệm; banner nếu thiếu quyền vị trí"]
   B --> C["S13: tiến trình, huỷ được"]
+  C -->|Rời màn hoặc ra nền| N["Nén tiếp, N04 hiện suốt lúc nén nếu đã có quyền thông báo"]
+  N -->|Chạm N04| C
   C --> D["S13: bản nén ở Pictures/KeepSift, ảnh gốc còn nguyên"]
   D -->|Giữ ảnh gốc| E[S02]
   D -->|Chuyển ảnh gốc vào thùng rác| F[Hộp thoại hệ thống] --> G[S09]

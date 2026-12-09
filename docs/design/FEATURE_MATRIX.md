@@ -166,7 +166,7 @@ Mã màn hình xem [USER_FLOWS.md](USER_FLOWS.md).
 | S09 Kết quả dọn | F42, F44, F54 |
 | S10 Thùng rác | F43, F44, F45 |
 | S11 Lịch sử dọn | F46 |
-| S12, S13 Nén ảnh | F60, F61, F64 |
+| S12, S13 Nén ảnh, N04 | F60, F61, F64 |
 | S14 Tự dọn, N02 | F06, F07, F62, F63 |
 | S15 Theo album | F82 |
 | S16 Pro | F50, F51, F52, F55 |
