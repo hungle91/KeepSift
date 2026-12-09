@@ -26,8 +26,9 @@ Contact: [support@xocami.com](mailto:support@xocami.com)
 - **Photos and videos.** Needed to measure the space they take, list videos by size, and find duplicate and similar photos. On Android 14 and later you can allow only selected photos; the app then works with those only. On Android 11 and 12 the app asks for storage access instead, which it uses only for media files.
 - **Audio.** Asked only when you open the Audio category.
 - **Notifications.** Asked only when you tap the button on the scan screen, to show scan progress.
+- **Photo location.** Asked only when you open the photo compression screen. The app uses it only to copy the place where a photo was taken from the original photo to its compressed copy. The location stays on your phone and is never sent anywhere. It is optional: if you refuse, the compressed copies have no location and compression still works.
 
-The app reads files only through Android's media library (MediaStore). It does not ask for access to all files, your location, the location stored in photos, your contacts or your accounts.
+The app reads files only through Android's media library (MediaStore). It does not ask for access to all files, your device location, your contacts or your accounts.
 
 ### 2.2 What the app stores on your phone
 
@@ -35,6 +36,7 @@ The app reads files only through Android's media library (MediaStore). It does n
 - Hashes of photos (SHA-1 checksums and perceptual hashes), with sharpness and brightness values, used to find duplicate and similar photos.
 - Groups of duplicate photos, the photo suggested to keep, and the reason for the suggestion.
 - Cleanup history: date, action, number of items and size.
+- Compression records: which original photo each compressed copy came from, so that the app does not suggest an original and its copy as duplicates and can offer to move the originals to the trash. The compressed copies are ordinary photos saved in `Pictures/KeepSift/`; uninstalling the app does not delete them.
 - Settings: whether you have seen the welcome screen, the "Send anonymous data" switch, whether KeepSift Pro is unlocked, your language choice, and the consent choices kept by Google's consent form.
 
 None of this is sent to us or to anyone else. The index, hashes, groups and cleanup history are excluded from Android backup. If backup is on for your device, Android may back up the settings to your Google account under Google's terms.

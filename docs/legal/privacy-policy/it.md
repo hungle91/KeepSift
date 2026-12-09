@@ -26,8 +26,9 @@ Contatti: [support@xocami.com](mailto:support@xocami.com)
 - **Foto e video.** Necessaria per misurare lo spazio che occupano, elencare i video per dimensione e trovare foto duplicate e simili. Su Android 14 e versioni successive puoi consentire solo le foto selezionate; in tal caso l’app lavora solo con quelle. Su Android 11 e 12 l’app chiede invece l’accesso alla memoria, che usa solo per i file multimediali.
 - **Audio.** Richiesta solo quando apri la categoria Audio.
 - **Notifiche.** Richiesta solo quando tocchi il pulsante nella schermata di scansione, per mostrare l’avanzamento della scansione.
+- **Posizione delle foto.** Richiesta solo quando apri la schermata di compressione delle foto. L’app la usa solo per copiare il luogo in cui è stata scattata una foto dalla foto originale alla sua copia compressa. La posizione resta sul telefono e non viene mai inviata da nessuna parte. È facoltativa: se la rifiuti, le copie compresse non hanno la posizione e la compressione funziona comunque.
 
-L’app legge i file solo tramite la libreria multimediale di Android (MediaStore). Non chiede l’accesso a tutti i file, alla tua posizione, alla posizione salvata nelle foto, ai tuoi contatti o ai tuoi account.
+L’app legge i file solo tramite la libreria multimediale di Android (MediaStore). Non chiede l’accesso a tutti i file, alla posizione del tuo dispositivo, ai tuoi contatti o ai tuoi account.
 
 ### 2.2 Cosa salva l’app sul telefono
 
@@ -35,6 +36,7 @@ L’app legge i file solo tramite la libreria multimediale di Android (MediaStor
 - Hash delle foto (checksum SHA-1 e hash percettivi), con valori di nitidezza e luminosità, usati per trovare foto duplicate e simili.
 - Gruppi di foto duplicate, la foto che si suggerisce di tenere e il motivo del suggerimento.
 - Cronologia pulizia: data, azione, numero di elementi e dimensione.
+- Registri di compressione: da quale foto originale proviene ogni copia compressa, così che l’app non suggerisca una foto originale e la sua copia come duplicati e possa proporre di spostare gli originali nel cestino. Le copie compresse sono normali foto salvate in `Pictures/KeepSift/`; disinstallare l’app non le elimina.
 - Impostazioni: se hai visto la schermata di benvenuto, l’interruttore «Invia dati anonimi», se KeepSift Pro è sbloccato, la lingua scelta e le scelte di consenso conservate dal modulo di consenso di Google.
 
 Niente di tutto questo viene inviato a noi o ad altri. L’indice, gli hash, i gruppi e la cronologia pulizia sono esclusi dal backup di Android. Se sul tuo dispositivo il backup è attivo, Android può eseguire il backup delle impostazioni nel tuo Account Google secondo i termini di Google.

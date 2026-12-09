@@ -26,8 +26,9 @@ Kontak: [support@xocami.com](mailto:support@xocami.com)
 - **Foto dan video.** Diperlukan untuk mengukur ruang yang dipakainya, menampilkan daftar video berdasarkan ukuran, serta menemukan foto duplikat dan foto serupa. Di Android 14 dan yang lebih baru, Anda dapat mengizinkan foto tertentu saja; aplikasi lalu hanya bekerja dengan foto tersebut. Di Android 11 dan 12, aplikasi meminta akses penyimpanan sebagai gantinya, dan hanya menggunakannya untuk file media.
 - **Audio.** Hanya diminta saat Anda membuka kategori Audio.
 - **Notifikasi.** Hanya diminta saat Anda mengetuk tombol di layar pemindaian, untuk menampilkan progres pemindaian.
+- **Lokasi foto.** Hanya diminta saat Anda membuka layar kompresi foto. Aplikasi hanya menggunakannya untuk menyalin tempat foto diambil dari foto asli ke salinan terkompresinya. Lokasi tetap di ponsel Anda dan tidak pernah dikirim ke mana pun. Izin ini opsional: jika Anda menolak, salinan terkompresi tidak memiliki lokasi dan kompresi tetap berfungsi.
 
-Aplikasi hanya membaca file melalui pustaka media Android (MediaStore). Aplikasi tidak meminta akses ke semua file, lokasi Anda, lokasi yang tersimpan di foto, kontak, atau akun Anda.
+Aplikasi hanya membaca file melalui pustaka media Android (MediaStore). Aplikasi tidak meminta akses ke semua file, lokasi perangkat Anda, kontak, atau akun Anda.
 
 ### 2.2 Apa yang disimpan aplikasi di ponsel Anda
 
@@ -35,6 +36,7 @@ Aplikasi hanya membaca file melalui pustaka media Android (MediaStore). Aplikasi
 - Hash foto (checksum SHA-1 dan hash perseptual), beserta nilai ketajaman dan kecerahan, yang digunakan untuk menemukan foto duplikat dan foto serupa.
 - Grup foto duplikat, foto yang disarankan untuk disimpan, dan alasan saran tersebut.
 - Riwayat pembersihan: tanggal, tindakan, jumlah item, dan ukuran.
+- Catatan kompresi: dari foto asli mana setiap salinan terkompresi berasal, agar aplikasi tidak menyarankan foto asli dan salinannya sebagai duplikat dan dapat menawarkan untuk memindahkan foto asli ke tempat sampah. Salinan terkompresi adalah foto biasa yang disimpan di `Pictures/KeepSift/`; menghapus aplikasi tidak menghapusnya.
 - Setelan: apakah Anda sudah melihat layar sambutan, sakelar “Kirim data anonim”, apakah KeepSift Pro sudah aktif, pilihan bahasa Anda, dan pilihan persetujuan yang disimpan oleh formulir persetujuan Google.
 
 Tidak satu pun data ini dikirim kepada kami atau kepada pihak lain. Indeks, hash, grup, dan riwayat pembersihan dikecualikan dari pencadangan Android. Jika pencadangan aktif di perangkat Anda, Android dapat mencadangkan setelan ke Akun Google Anda berdasarkan ketentuan Google.

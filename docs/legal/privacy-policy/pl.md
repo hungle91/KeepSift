@@ -26,8 +26,9 @@ Kontakt: [support@xocami.com](mailto:support@xocami.com)
 - **Zdjęcia i filmy.** Potrzebne, aby zmierzyć zajmowane przez nie miejsce, wyświetlić filmy według rozmiaru oraz znaleźć duplikaty i podobne zdjęcia. Na Androidzie 14 i nowszym możesz zezwolić na dostęp tylko do wybranych zdjęć; aplikacja działa wtedy tylko z nimi. Na Androidzie 11 i 12 aplikacja prosi zamiast tego o dostęp do pamięci, z którego korzysta tylko w przypadku plików multimedialnych.
 - **Dźwięk.** Prośba pojawia się tylko wtedy, gdy otworzysz kategorię „Dźwięk”.
 - **Powiadomienia.** Prośba pojawia się tylko wtedy, gdy dotkniesz przycisku na ekranie skanowania, aby pokazywać postęp skanowania.
+- **Lokalizacja zdjęć.** Prośba pojawia się tylko wtedy, gdy otworzysz ekran kompresji zdjęć. Aplikacja używa jej wyłącznie do skopiowania miejsca wykonania zdjęcia z oryginału do skompresowanej kopii. Lokalizacja zostaje na Twoim telefonie i nigdzie nie jest wysyłana. Jest opcjonalna: jeśli odmówisz, skompresowane kopie nie będą miały lokalizacji, a kompresja nadal działa.
 
-Aplikacja odczytuje pliki tylko przez bibliotekę multimediów Androida (MediaStore). Nie prosi o dostęp do wszystkich plików, Twojej lokalizacji, lokalizacji zapisanej w zdjęciach, Twoich kontaktów ani kont.
+Aplikacja odczytuje pliki tylko przez bibliotekę multimediów Androida (MediaStore). Nie prosi o dostęp do wszystkich plików, lokalizacji Twojego urządzenia, Twoich kontaktów ani kont.
 
 ### 2.2 Co aplikacja przechowuje na Twoim telefonie
 
@@ -35,6 +36,7 @@ Aplikacja odczytuje pliki tylko przez bibliotekę multimediów Androida (MediaSt
 - Skróty zdjęć (sumy kontrolne SHA-1 i skróty percepcyjne) wraz z wartościami ostrości i jasności, używane do znajdowania duplikatów i podobnych zdjęć.
 - Grupy duplikatów, zdjęcie proponowane do zachowania i powód tej propozycji.
 - Historię czyszczenia: datę, działanie, liczbę elementów i rozmiar.
+- Zapisy kompresji: z którego oryginalnego zdjęcia pochodzi każda skompresowana kopia, aby aplikacja nie proponowała oryginału i jego kopii jako duplikatów oraz mogła zaproponować przeniesienie oryginałów do kosza. Skompresowane kopie to zwykłe zdjęcia zapisane w `Pictures/KeepSift/`; odinstalowanie aplikacji ich nie usuwa.
 - Ustawienia: czy ekran powitalny został już wyświetlony, stan przełącznika „Wysyłaj dane anonimowe”, czy KeepSift Pro jest odblokowany, wybrany język oraz wybory zgody zapisane przez formularz zgody Google.
 
 Nic z tego nie jest wysyłane do nas ani do nikogo innego. Indeks, skróty, grupy i historia czyszczenia są wyłączone z kopii zapasowej Androida. Jeśli na Twoim urządzeniu włączona jest kopia zapasowa, Android może zapisać ustawienia na Twoim koncie Google zgodnie z warunkami Google.

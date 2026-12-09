@@ -26,8 +26,9 @@ Contact : [support@xocami.com](mailto:support@xocami.com)
 - **Photos et vidéos.** Nécessaires pour mesurer l’espace qu’elles occupent, lister les vidéos par taille et trouver les doublons et les photos similaires. Sur Android 14 et versions ultérieures, vous pouvez n’autoriser que certaines photos ; l’application ne travaille alors qu’avec celles-ci. Sur Android 11 et 12, l’application demande à la place l’accès au stockage, qu’elle utilise uniquement pour les fichiers multimédias.
 - **Audio.** Demandée uniquement lorsque vous ouvrez la catégorie Audio.
 - **Notifications.** Demandée uniquement lorsque vous appuyez sur le bouton de l’écran d’analyse, pour afficher la progression de l’analyse.
+- **Position des photos.** Demandée uniquement lorsque vous ouvrez l’écran de compression des photos. L’application l’utilise uniquement pour copier le lieu de prise de vue d’une photo, de la photo originale vers sa copie compressée. La position reste sur votre téléphone et n’est jamais envoyée nulle part. Elle est facultative : si vous refusez, les copies compressées n’ont pas de position et la compression fonctionne quand même.
 
-L’application lit les fichiers uniquement via la bibliothèque multimédia d’Android (MediaStore). Elle ne demande pas l’accès à tous les fichiers, à votre position, à la position enregistrée dans les photos, à vos contacts ni à vos comptes.
+L’application lit les fichiers uniquement via la bibliothèque multimédia d’Android (MediaStore). Elle ne demande pas l’accès à tous les fichiers, à la position de votre appareil, à vos contacts ni à vos comptes.
 
 ### 2.2 Ce que l’application enregistre sur votre téléphone
 
@@ -35,6 +36,7 @@ L’application lit les fichiers uniquement via la bibliothèque multimédia d�
 - Les empreintes des photos (sommes de contrôle SHA-1 et empreintes perceptuelles), avec des valeurs de netteté et de luminosité, utilisées pour trouver les doublons et les photos similaires.
 - Les groupes de doublons, la photo suggérée à conserver et la raison de cette suggestion.
 - L’historique du nettoyage : date, action, nombre d’éléments et taille.
+- Les enregistrements de compression : de quelle photo originale provient chaque copie compressée, afin que l’application ne suggère pas une photo originale et sa copie comme des doublons et puisse proposer de mettre les originaux à la corbeille. Les copies compressées sont des photos ordinaires enregistrées dans `Pictures/KeepSift/` ; désinstaller l’application ne les supprime pas.
 - Les paramètres : si vous avez vu l’écran de bienvenue, l’interrupteur « Envoyer des données anonymes », si KeepSift Pro est débloqué, votre choix de langue et les choix de consentement conservés par le formulaire de consentement de Google.
 
 Rien de tout cela ne nous est envoyé, ni à personne d’autre. L’index, les empreintes, les groupes et l’historique du nettoyage sont exclus de la sauvegarde Android. Si la sauvegarde est activée sur votre appareil, Android peut sauvegarder les paramètres dans votre compte Google, selon les conditions de Google.

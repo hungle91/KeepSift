@@ -26,8 +26,9 @@ Liên hệ: [support@xocami.com](mailto:support@xocami.com)
 - **Ảnh và video.** Cần để đo dung lượng chúng chiếm, liệt kê video theo kích thước, và tìm ảnh trùng và ảnh tương tự. Từ Android 14, bạn có thể chỉ cho phép một số ảnh đã chọn; khi đó ứng dụng chỉ làm việc với những ảnh đó. Trên Android 11 và 12, ứng dụng xin quyền truy cập bộ nhớ thay thế, và chỉ dùng quyền này cho tệp đa phương tiện.
 - **Âm thanh.** Chỉ xin khi bạn mở danh mục Âm thanh.
 - **Thông báo.** Chỉ xin khi bạn bấm nút trên màn hình quét, để hiện tiến trình quét.
+- **Vị trí ảnh.** Chỉ xin khi bạn mở màn hình nén ảnh. Ứng dụng chỉ dùng quyền này để chép nơi chụp ảnh từ ảnh gốc sang bản nén. Vị trí ở lại trên điện thoại và không bao giờ được gửi đi đâu. Quyền này là tuỳ chọn: nếu bạn từ chối, bản nén không có vị trí và việc nén vẫn hoạt động.
 
-Ứng dụng chỉ đọc tệp qua thư viện đa phương tiện của Android (MediaStore). Ứng dụng không xin quyền truy cập mọi tệp, vị trí của bạn, vị trí lưu trong ảnh, danh bạ hay tài khoản của bạn.
+Ứng dụng chỉ đọc tệp qua thư viện đa phương tiện của Android (MediaStore). Ứng dụng không xin quyền truy cập mọi tệp, vị trí thiết bị của bạn, danh bạ hay tài khoản của bạn.
 
 ### 2.2 Ứng dụng lưu gì trên điện thoại
 
@@ -35,6 +36,7 @@ Liên hệ: [support@xocami.com](mailto:support@xocami.com)
 - Mã băm của ảnh (tổng kiểm SHA-1 và mã băm cảm nhận), kèm giá trị độ nét và độ sáng, dùng để tìm ảnh trùng và ảnh tương tự.
 - Các nhóm ảnh trùng, ảnh được đề xuất giữ, và lý do đề xuất.
 - Lịch sử dọn: ngày, thao tác, số mục và dung lượng.
+- Bản ghi nén: mỗi bản nén được tạo từ ảnh gốc nào, để ứng dụng không đề xuất ảnh gốc và bản nén của nó là ảnh trùng, và có thể đề nghị chuyển ảnh gốc vào thùng rác. Bản nén là ảnh thông thường lưu trong `Pictures/KeepSift/`; gỡ ứng dụng không xoá chúng.
 - Cài đặt: bạn đã xem màn hình chào mừng chưa, công tắc "Gửi dữ liệu ẩn danh", KeepSift Pro đã mở khoá chưa, ngôn ngữ bạn chọn, và các lựa chọn đồng ý do biểu mẫu đồng ý của Google lưu.
 
 Không dữ liệu nào trong số này được gửi cho chúng tôi hay bất kỳ ai. Chỉ mục, mã băm, nhóm ảnh và lịch sử dọn không nằm trong bản sao lưu Android. Nếu máy bạn bật sao lưu, Android có thể sao lưu phần cài đặt vào tài khoản Google của bạn theo điều khoản của Google.

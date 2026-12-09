@@ -26,8 +26,9 @@ KeepSift, Vietnam merkezli bireysel geliştirici Lê Viết Hùng'un ticari adı
 - **Fotoğraflar ve videolar.** Kapladıkları alanı ölçmek, videoları boyuta göre listelemek ve yinelenen ve benzer fotoğrafları bulmak için gereklidir. Android 14 ve sonrasında yalnızca seçtiğiniz fotoğraflara izin verebilirsiniz; uygulama bu durumda yalnızca onlarla çalışır. Android 11 ve 12'de uygulama bunun yerine depolama erişimi ister ve bunu yalnızca medya dosyaları için kullanır.
 - **Ses.** Yalnızca Ses kategorisini açtığınızda istenir.
 - **Bildirimler.** Tarama ilerlemesini göstermek için yalnızca tarama ekranındaki düğmeye dokunduğunuzda istenir.
+- **Fotoğraf konumu.** Yalnızca fotoğraf sıkıştırma ekranını açtığınızda istenir. Uygulama bunu yalnızca bir fotoğrafın çekildiği yeri özgün fotoğraftan sıkıştırılmış kopyasına aktarmak için kullanır. Konum telefonunuzda kalır ve hiçbir yere gönderilmez. İsteğe bağlıdır: reddederseniz sıkıştırılmış kopyalarda konum olmaz ve sıkıştırma yine çalışır.
 
-Uygulama dosyaları yalnızca Android'in medya kitaplığı (MediaStore) üzerinden okur. Tüm dosyalara, konumunuza, fotoğraflarda kayıtlı konuma, kişilerinize veya hesaplarınıza erişim istemez.
+Uygulama dosyaları yalnızca Android'in medya kitaplığı (MediaStore) üzerinden okur. Tüm dosyalara, cihazınızın konumuna, kişilerinize veya hesaplarınıza erişim istemez.
 
 ### 2.2 Uygulamanın telefonunuzda sakladıkları
 
@@ -35,6 +36,7 @@ Uygulama dosyaları yalnızca Android'in medya kitaplığı (MediaStore) üzerin
 - Yinelenen ve benzer fotoğrafları bulmak için kullanılan fotoğraf hash değerleri (SHA-1 sağlama toplamları ve algısal hash değerleri), netlik ve parlaklık değerleriyle birlikte.
 - Yinelenen fotoğraf grupları, saklanması önerilen fotoğraf ve bu önerinin nedeni.
 - Temizlik geçmişi: tarih, işlem, öğe sayısı ve boyut.
+- Sıkıştırma kayıtları: her sıkıştırılmış kopyanın hangi özgün fotoğraftan geldiği; böylece uygulama bir özgün fotoğrafı ve kopyasını yinelenen olarak önermez ve özgünleri çöp kutusuna taşımayı önerebilir. Sıkıştırılmış kopyalar `Pictures/KeepSift/` içine kaydedilen sıradan fotoğraflardır; uygulamayı kaldırmak onları silmez.
 - Ayarlar: karşılama ekranını görüp görmediğiniz, “Anonim veri gönder” anahtarı, KeepSift Pro'nun kilidinin açılıp açılmadığı, dil tercihiniz ve Google'ın onay formunun sakladığı onay seçimleri.
 
 Bunların hiçbiri bize veya başka birine gönderilmez. Dizin, hash değerleri, gruplar ve temizlik geçmişi Android yedeklemesinin dışında tutulur. Cihazınızda yedekleme açıksa Android, ayarları Google'ın şartları kapsamında Google hesabınıza yedekleyebilir.

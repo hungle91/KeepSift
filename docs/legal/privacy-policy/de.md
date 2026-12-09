@@ -26,8 +26,9 @@ Kontakt: [support@xocami.com](mailto:support@xocami.com)
 - **Fotos und Videos.** Nötig, um den Speicherplatz zu messen, den sie belegen, Videos nach Größe aufzulisten und Duplikate und ähnliche Fotos zu finden. Ab Android 14 kannst du nur ausgewählte Fotos erlauben; die App arbeitet dann nur mit diesen. Unter Android 11 und 12 fragt die App stattdessen nach Speicherzugriff, den sie nur für Mediendateien nutzt.
 - **Audio.** Wird nur angefragt, wenn du die Kategorie Audio öffnest.
 - **Benachrichtigungen.** Wird nur angefragt, wenn du auf dem Scan-Bildschirm auf die Schaltfläche tippst, um den Scan-Fortschritt anzuzeigen.
+- **Fotostandort.** Wird nur angefragt, wenn du den Bildschirm zur Fotokomprimierung öffnest. Die App nutzt ihn nur, um den Ort, an dem ein Foto aufgenommen wurde, vom Originalfoto in die komprimierte Kopie zu übernehmen. Der Standort bleibt auf deinem Handy und wird nirgendwohin gesendet. Er ist optional: Lehnst du ab, haben die komprimierten Kopien keinen Standort und die Komprimierung funktioniert trotzdem.
 
-Die App liest Dateien nur über die Medienbibliothek von Android (MediaStore). Sie fragt nicht nach Zugriff auf alle Dateien, deinen Standort, den in Fotos gespeicherten Standort, deine Kontakte oder deine Konten.
+Die App liest Dateien nur über die Medienbibliothek von Android (MediaStore). Sie fragt nicht nach Zugriff auf alle Dateien, den Standort deines Geräts, deine Kontakte oder deine Konten.
 
 ### 2.2 Was die App auf deinem Handy speichert
 
@@ -35,6 +36,7 @@ Die App liest Dateien nur über die Medienbibliothek von Android (MediaStore). S
 - Hashes von Fotos (SHA-1-Prüfsummen und perzeptuelle Hashes) mit Werten für Schärfe und Helligkeit, um Duplikate und ähnliche Fotos zu finden.
 - Gruppen von Duplikaten, das zum Behalten vorgeschlagene Foto und der Grund für den Vorschlag.
 - Bereinigungsverlauf: Datum, Aktion, Anzahl der Elemente und Größe.
+- Komprimierungseinträge: aus welchem Originalfoto jede komprimierte Kopie stammt, damit die App ein Originalfoto und seine Kopie nicht als Duplikate vorschlägt und anbieten kann, die Originale in den Papierkorb zu verschieben. Die komprimierten Kopien sind normale Fotos, die in `Pictures/KeepSift/` gespeichert werden; das Deinstallieren der App löscht sie nicht.
 - Einstellungen: ob du den Willkommensbildschirm gesehen hast, der Schalter „Anonyme Daten senden“, ob KeepSift Pro freigeschaltet ist, deine Sprachwahl und die Einwilligungsentscheidungen, die das Einwilligungsformular von Google speichert.
 
 Nichts davon wird an uns oder an andere gesendet. Index, Hashes, Gruppen und Bereinigungsverlauf sind von der Android-Sicherung ausgeschlossen. Wenn die Sicherung auf deinem Gerät eingeschaltet ist, kann Android die Einstellungen gemäß den Bedingungen von Google in deinem Google-Konto sichern.

@@ -26,8 +26,9 @@ Hubungi: [support@xocami.com](mailto:support@xocami.com)
 - **Foto dan video.** Diperlukan untuk mengukur ruang yang digunakannya, menyenaraikan video mengikut saiz, dan mencari foto pendua dan foto hampir serupa. Pada Android 14 dan lebih baharu, anda boleh membenarkan foto yang dipilih sahaja; aplikasi kemudian hanya berfungsi dengan foto tersebut. Pada Android 11 dan 12, aplikasi meminta akses storan sebaliknya, dan menggunakannya untuk fail media sahaja.
 - **Audio.** Diminta hanya apabila anda membuka kategori Audio.
 - **Pemberitahuan.** Diminta hanya apabila anda mengetik butang pada skrin imbasan, untuk menunjukkan kemajuan imbasan.
+- **Lokasi foto.** Diminta hanya apabila anda membuka skrin pemampatan foto. Aplikasi menggunakannya hanya untuk menyalin tempat foto diambil daripada foto asal ke salinan termampatnya. Lokasi kekal pada telefon anda dan tidak pernah dihantar ke mana-mana. Ia pilihan: jika anda menolak, salinan termampat tidak mempunyai lokasi dan pemampatan masih berfungsi.
 
-Aplikasi membaca fail hanya melalui pustaka media Android (MediaStore). Aplikasi tidak meminta akses kepada semua fail, lokasi anda, lokasi yang disimpan dalam foto, kenalan atau akaun anda.
+Aplikasi membaca fail hanya melalui pustaka media Android (MediaStore). Aplikasi tidak meminta akses kepada semua fail, lokasi peranti anda, kenalan atau akaun anda.
 
 ### 2.2 Perkara yang disimpan oleh aplikasi pada telefon anda
 
@@ -35,6 +36,7 @@ Aplikasi membaca fail hanya melalui pustaka media Android (MediaStore). Aplikasi
 - Cincangan foto (hasil tambah semak SHA-1 dan cincangan persepsi), berserta nilai ketajaman dan kecerahan, yang digunakan untuk mencari foto pendua dan foto hampir serupa.
 - Kumpulan foto pendua, foto yang dicadangkan untuk disimpan, dan sebab cadangan itu.
 - Sejarah pembersihan: tarikh, tindakan, bilangan item dan saiz.
+- Rekod pemampatan: foto asal mana yang menjadi sumber setiap salinan termampat, supaya aplikasi tidak mencadangkan foto asal dan salinannya sebagai pendua dan boleh menawarkan untuk memindahkan foto asal ke tong sampah. Salinan termampat ialah foto biasa yang disimpan dalam `Pictures/KeepSift/`; menyahpasang aplikasi tidak memadamkannya.
 - Tetapan: sama ada anda telah melihat skrin alu-aluan, suis “Hantar data tanpa nama”, sama ada KeepSift Pro telah dibuka kunci, pilihan bahasa anda, dan pilihan persetujuan yang disimpan oleh borang persetujuan Google.
 
 Tiada satu pun daripada data ini dihantar kepada kami atau kepada sesiapa. Indeks, cincangan, kumpulan dan sejarah pembersihan dikecualikan daripada sandaran Android. Jika sandaran dihidupkan pada peranti anda, Android mungkin menyandarkan tetapan ke akaun Google anda di bawah terma Google.

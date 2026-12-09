@@ -26,8 +26,9 @@ Contact: [support@xocami.com](mailto:support@xocami.com)
 - **Foto’s en video’s.** Nodig om te meten hoeveel ruimte ze innemen, video’s op grootte te tonen en dubbele en vergelijkbare foto’s te vinden. Op Android 14 en hoger kun je alleen geselecteerde foto’s toestaan; de app werkt dan alleen met die foto’s. Op Android 11 en 12 vraagt de app in plaats daarvan om toegang tot de opslag, die de app alleen voor mediabestanden gebruikt.
 - **Audio.** Wordt alleen gevraagd als je de categorie Audio opent.
 - **Meldingen.** Wordt alleen gevraagd als je op de knop op het scanscherm tikt, om de voortgang van de scan te tonen.
+- **Locatie van foto’s.** Wordt alleen gevraagd als je het scherm voor fotocompressie opent. De app gebruikt dit alleen om de plaats waar een foto is genomen van de originele foto naar de gecomprimeerde kopie over te nemen. De locatie blijft op je telefoon en wordt nergens naartoe verzonden. Het is optioneel: als je weigert, hebben de gecomprimeerde kopieën geen locatie en werkt compressie nog steeds.
 
-De app leest bestanden alleen via de mediabibliotheek van Android (MediaStore). De app vraagt geen toegang tot alle bestanden, je locatie, de locatie die in foto’s is opgeslagen, je contacten of je accounts.
+De app leest bestanden alleen via de mediabibliotheek van Android (MediaStore). De app vraagt geen toegang tot alle bestanden, de locatie van je apparaat, je contacten of je accounts.
 
 ### 2.2 Wat de app op je telefoon opslaat
 
@@ -35,6 +36,7 @@ De app leest bestanden alleen via de mediabibliotheek van Android (MediaStore). 
 - Hashes van foto’s (SHA-1-controlesommen en perceptuele hashes), met waarden voor scherpte en helderheid, gebruikt om dubbele en vergelijkbare foto’s te vinden.
 - Groepen dubbele foto’s, de foto die wordt voorgesteld om te bewaren en de reden voor dat voorstel.
 - Opschoongeschiedenis: datum, actie, aantal items en grootte.
+- Compressiegegevens: van welke originele foto elke gecomprimeerde kopie afkomstig is, zodat de app een origineel en de kopie niet als duplicaten voorstelt en kan aanbieden de originelen naar de prullenbak te verplaatsen. De gecomprimeerde kopieën zijn gewone foto’s die in `Pictures/KeepSift/` worden opgeslagen; de-installeren van de app verwijdert ze niet.
 - Instellingen: of je het welkomstscherm hebt gezien, de schakelaar “Anonieme gegevens verzenden”, of KeepSift Pro is ontgrendeld, je taalkeuze en de toestemmingskeuzes die het toestemmingsformulier van Google bewaart.
 
 Niets hiervan wordt naar ons of naar iemand anders verzonden. De index, hashes, groepen en opschoongeschiedenis worden uitgesloten van de Android-back-up. Als back-up op je apparaat aanstaat, kan Android de instellingen in je Google-account back-uppen onder de voorwaarden van Google.
